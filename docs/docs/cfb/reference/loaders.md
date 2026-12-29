@@ -9,6 +9,7 @@ sidebar_position: 50
 - **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
+- **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
 
 :::
 
@@ -22,7 +23,7 @@ sidebar_position: 50
 
 # `sdv.cfb` — dataset loaders
 
-97 loaders reading the published sportsdataverse-data releases / sportsdataverse raw data (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+104 loaders reading the published sportsdataverse-data releases / sportsdataverse raw data (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -102,6 +103,7 @@ sidebar_position: 50
 | [`loadNcaaMfbTeams`](#loadncaamfbteams) | [ncaa_mfb_teams](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_teams) | 2013+ |
 | [`loadNcaaMfbTeamStats`](#loadncaamfbteamstats) | [ncaa_mfb_team_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_team_stats) | 2013+ |
 | [`loadNcaaMfbPlayerStats`](#loadncaamfbplayerstats) | [ncaa_mfb_player_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_stats) | 2013+ |
+| [`loadNcaaMfbPlayerDefense`](#loadncaamfbplayerdefense) | [ncaa_mfb_player_defense](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_defense) | 2013+ |
 | [`loadNcaaMfbOfficials`](#loadncaamfbofficials) | [ncaa_mfb_officials](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_officials) | 2013+ |
 | [`loadNcaaMfbLinescore`](#loadncaamfblinescore) | [ncaa_mfb_linescore](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_linescore) | 2013+ |
 | [`loadCfbGroups`](#loadcfbgroups) | [cfb_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_groups) | one asset |
@@ -128,6 +130,12 @@ sidebar_position: 50
 | [`loadCfbAdvStTeam`](#loadcfbadvstteam) | [espn_cfb_adv_st_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_st_team) | 2004+ |
 | [`loadCfbAdvTackles`](#loadcfbadvtackles) | [espn_cfb_adv_tackles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_tackles) | 2014+ |
 | [`loadCfbAdvTeamUsage`](#loadcfbadvteamusage) | [espn_cfb_adv_team_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_team_usage) | 2004+ |
+| [`loadCfbPaperIndexGames`](#loadcfbpaperindexgames) | [cfb_paper_index_games](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_paper_index_games) | 2004+ |
+| [`loadCfbMatchupFeatures`](#loadcfbmatchupfeatures) | [cfb_matchup_features](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_features) | 2014+ |
+| [`loadCfbMatchupLine`](#loadcfbmatchupline) | [cfb_matchup_line](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_line) | 2015+ |
+| [`loadCfbCoaches`](#loadcfbcoaches) | [espn_cfb_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_coaches) | 2026+ |
+| [`loadCfbFutures`](#loadcfbfutures) | [espn_cfb_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_futures) | 2026+ |
+| [`loadCfbEventOdds`](#loadcfbeventodds) | [espn_cfb_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_event_odds) | 2026+ |
 
 ## `loadCfbPbp`
 
@@ -162,15 +170,15 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `pos_team_id` | `string` | Team id of the offense (possession team) on the play. |
 | `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
 | `def_pos_team_id` | `string` | Team id of the defense on the play. |
-| `def_pos_team` | `string` | Team name on defense at the start of the play. |
+| `def_pos_team` | `string` | Name of the team on defense at the start of the play. |
 | `pos_team_score` | `number \| bigint` | Score for the team in possession at the start of the play. |
 | `def_pos_team_score` | `number \| bigint` | Score for the defensive team at the start of the play. |
-| `half` | `number \| bigint` | Half indicator (1 or 2). |
+| `half` | `number \| bigint` | Half of the game: 1 or 2. Overtime counts as 2. |
 | `period` | `number \| bigint` | Period (quarter) number. |
-| `down` | `number \| bigint` | Down of the play (1-4). |
+| `down` | `number \| bigint` | Down of the play, 1 to 4; 0 or -1 on plays without a down, such as kickoffs. |
 | `distance` | `number \| bigint` | Yards to gain for a first down (or to the goal line in goal-to-go situations). |
 | `EPA` | `number` | Expected Points Added on the play (cfbfastR EPA model output). |
-| `wpa` | `number` | Win Probability Added on the play (cfbfastR WP model output). |
+| `wpa` | `number` | Win probability added on the play for the team in possession, from the SportsDataverse model. |
 | `wp_before` | `number` | Win probability for the possession team before the play (0-1). |
 | `wp_after` | `number` | Win probability for the possession team after the play (0-1). |
 | `def_wp_before` | `number` | Win probability for the defensive team before the play (0-1). |
@@ -184,8 +192,8 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `firstD_by_penalty` | `boolean` | Binary flag for a new first down via penalty. |
 | `firstD_by_yards` | `boolean` | Binary flag for a new first down via yards gained. |
 | `def_EPA` | `number` | EPA for the defensive team on the play (sign-flipped offense EPA). |
-| `rz_play` | `boolean` | Binary flag for a red-zone play (yards_to_goal \<= 20). |
-| `scoring_opp` | `boolean` | Binary flag for a scoring opportunity (yards_to_goal \<= 40). |
+| `rz_play` | `boolean` | True when the play started 20 yards or fewer from the opponent's end zone. |
+| `scoring_opp` | `boolean` | True when the play started 40 yards or fewer from the opponent's end zone. |
 | `middle_8` | `boolean` | TRUE for plays in the middle-8 window (final 4 min of 1H, first 4 min of 2H). |
 | `stuffed_run` | `boolean` | True on a rush (any play type the processor counts as a rush, not a kneel) that gained zero or fewer yards; its mean over scrimmage rushes (rush and scrimmage_play) is the stuff rate. |
 | `change_of_pos_team` | `boolean` | Binary flag for change of possession-team on the play. |
@@ -197,11 +205,11 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `home_wp_after` | `number` | Home team win probability after the play (0-1). |
 | `away_wp_after` | `number` | Away team win probability after the play (0-1). |
 | `end_of_half` | `boolean` | Binary flag for the last play of a half. |
-| `orig_play_type` | `string` | Original CFBD play type label before cfbfastR cleaning. |
+| `orig_play_type` | `string` | ESPN's play type before SportsDataverse corrected it. |
 | `offense_score_play` | `boolean` | Binary flag for an offensive scoring play. |
 | `defense_score_play` | `boolean` | Binary flag for a defensive scoring play. |
 | `pos_score_diff` | `number \| bigint` | Score differential from the possession team's perspective. |
-| `change_of_poss` | `boolean` | Binary flag for change of possession on the play (CFBD offense field). |
+| `change_of_poss` | `boolean` | True when the team in possession after the play differs from the one before it. |
 | `rusher_player_name` | `string` | Name of the rusher on a rushing play. |
 | `yds_rushed` | `number \| bigint` | Rushing yards gained on the play. |
 | `passer_player_name` | `string` | Name of the passer on a passing play: ESPN's participant from 2014, else the play text. Text with no passer ("pass incomplete to X", mostly 2021-24) is filled from the box score when the team has exactly one passer there and the throws fit his official attempts. Else it reads TEAM, always so with two or more box passers. |
@@ -218,10 +226,10 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `fumble_forced_player_name` | `string` | Name of the player who forced the fumble. |
 | `fumble_recovered_player_name` | `string` | Name of the player who recovered the fumble. |
 | `yds_fumble_return` | `number \| bigint` | Yards gained on a fumble return. |
-| `punter_player_name` | `string` | Name of the punter. |
+| `punter_player_name` | `string` | Name of the player who punted. |
 | `yds_punted` | `number \| bigint` | Yards the ball traveled on the punt. |
 | `yds_punt_return` | `number \| bigint` | Yards gained on the punt return. |
-| `yds_punt_gained` | `number \| bigint` | Net yards gained on the punt (punt distance minus return). |
+| `yds_punt_gained` | `number \| bigint` | ESPN's yardage for the punt play (its `statYardage`). When the punt is returned this is the return yardage, so it is not the net punting distance. |
 | `punt_block_player_name` | `string` | Name of the player credited with blocking the punt. |
 | `punt_block_return_player_name` | `string` | Name of the player returning a blocked punt. |
 | `fg_kicker_player_name` | `string` | Name of the field goal kicker. |
@@ -240,7 +248,7 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `target` | `boolean` | Binary flag for a targeted receiver on the play. |
 | `sack` | `boolean` | Binary flag for a sack (duplicate of sack_vec for downstream use). |
 | `int` | `boolean` | Binary flag for an interception. |
-| `int_td` | `boolean` | Binary flag for an interception returned for a touchdown. |
+| `int_td` | `boolean` | True when the play had both an interception and a touchdown. |
 | `turnover_vec` | `boolean` | Binary flag for any play classified as a turnover. |
 | `kickoff_play` | `boolean` | Binary flag for a kickoff play. |
 | `scoring_play` | `boolean` | `TRUE` if the play resulted in a score. |
@@ -264,23 +272,23 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `punt_blocked` | `boolean` | Binary flag for a blocked punt. |
 | `penalty_safety` | `boolean` | Binary flag for a safety scored on a penalty. |
 | `fg_made` | `boolean` | TRUE when the field goal attempt was successful. |
-| `fg_make_prob` | `number` | Predicted probability of making the field goal (cfbfastR FG model, 0-1). |
+| `fg_make_prob` | `number` | Modeled probability of making the field goal (0-1). |
 | `penalty_flag` | `boolean` | TRUE when a penalty was flagged on the play. |
 | `penalty_declined` | `boolean` | TRUE when the penalty was declined. |
 | `penalty_no_play` | `boolean` | TRUE when the penalty nullified the play (no play counted). |
 | `penalty_offset` | `boolean` | TRUE when offsetting penalties were called. |
-| `penalty_text` | `string` | TRUE when penalty information is detectable in the play text. |
+| `penalty_text` | `string` | The part of the play text that describes the penalty; null without one. |
 | `lead_wp_before2` | `number` | Value of wp_before 2 plays ahead, used for sequence-aware derivations. |
 | `lead_wp_before` | `number` | Value of wp_before on the next play, used for sequence-aware derivations. |
 | `lead_pos_team2` | `number \| bigint` | Value of pos_team 2 plays ahead, used for sequence-aware derivations. |
-| `id` | `string` | 247Sports referencing id for the recruit. |
+| `id` | `string` | ESPN play id, unique to each play. |
 | `play_id` | `string` | ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. |
 | `sequenceNumber` | `number \| bigint` |  |
 | `text` | `string` | Full play description. |
 | `awayScore` | `number \| bigint` | Away team's running score after the play -- ESPN's awayScore with feed errors repaired (a score rises only on or right after a scoring play); when the repaired score still misses the header final and ESPN's scoring summary adds up to it, rebuilt from that summary. |
 | `homeScore` | `number \| bigint` | Home team's running score after the play -- ESPN's homeScore with feed errors repaired (a score rises only on or right after a scoring play); when the repaired score still misses the header final and ESPN's scoring summary adds up to it, rebuilt from that summary. |
 | `scoringPlay` | `boolean` | ESPN flag marking the play as a scoring play. |
-| `priority` | `boolean` | `TRUE` if ESPN flags the play as a priority highlight. |
+| `priority` | `boolean` | True when ESPN marks the play as a priority play. |
 | `modified` | `string` | ISO timestamp the play record was last modified. |
 | `wallclock` | `string` | Real-world ISO timestamp of the play. |
 | `teamParticipants` | `string` | Raw ESPN team-level participants payload carried through from the plays feed, a list as the live feed sends it, stringified in the release files. |
@@ -408,7 +416,7 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `down_4_end` | `boolean` | True when it is 4th down at the end of the play. |
 | `td_check` | `boolean` | Internal flag used while reconciling whether the play produced a touchdown. |
 | `forced_fumble` | `boolean` | True when the defense forced a fumble on the play. |
-| `is_home` | `boolean` |  |
+| `is_home` | `boolean` | True when the team in possession is the home team. |
 | `lag_HA_score_diff` | `number \| bigint` | Value of HA_score_diff on the previous play, used for sequence-aware derivations. |
 | `HA_score_diff` | `number \| bigint` | Home score minus away score for the play. |
 | `net_HA_score_pts` | `number \| bigint` | Net points the play added to the home-minus-away score margin. |
@@ -539,17 +547,17 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `long_snapper_player_jersey` | `string` | Jersey number of the long snapper, as text: the play text's ("#12 K.Russell" -\> "12"), else the game roster's or box score's for long_snapper_player_id; null when neither has one. |
 | `long_snapper_player_position` | `string` | ESPN position abbreviation of the long snapper ("QB", "P", "LS", ...): ESPN has no long snapper participant, so it is the athlete's position as a participant elsewhere in the game, else the game roster's. |
 | `fg_attempt` | `boolean` | True when the play was a field-goal attempt. |
-| `pos_unit` | `string` | Possession-team unit label (offense or special teams). |
-| `def_pos_unit` | `string` | Defensive possession-team unit label (defense or special teams). |
-| `sp` | `boolean` |  |
+| `pos_unit` | `string` | Unit on the field for the team in possession, for example "Offense" or "Punt Offense". |
+| `def_pos_unit` | `string` | Unit on the field for the other team, for example "Defense" or "Punt Return". |
+| `sp` | `boolean` | True on a special teams play (kickoff, punt or field goal attempt). |
 | `play` | `boolean` | Binary flag indicating the row is a counted play (excludes end markers/timeouts/penalties). |
 | `cleaned_text` | `string` | Play description with overturned-call prefixes stripped; the text the name and team extractors run against. |
 | `kneel_down` | `boolean` | Whether the play is an offensive kneel, from explicit kneel text plus an end-of-half TEAM-rush heuristic. |
 | `scrimmage_play` | `boolean` | True when the play is a play from scrimmage rather than a special-teams or administrative row. |
 | `pos_score_diff_end` | `number \| bigint` | Score differential from the possessing team's perspective at the end of the play. |
-| `fumble_lost` | `boolean` |  |
+| `fumble_lost` | `boolean` | True when the fumble was recovered by the other team. |
 | `fumble_recovered` | `boolean` | True when a fumble on the play was recovered. |
-| `field_goal_result` | `string` |  |
+| `field_goal_result` | `string` | Outcome of the field goal attempt: "made", "missed" or "blocked"; null on other plays. |
 | `extra_point_result` | `string` |  |
 | `two_point_conv_result` | `string` | String result of the two-point conversion attempt: success, failure, or safety (touchback in the defensive end zone). |
 | `defensive_two_point_attempt` | `boolean` |  |
@@ -558,8 +566,8 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `yds_kickoff_source` | `string` | Provenance of yds_kickoff: "text" when the value was present before the special-teams derivation step (parsed from the play text, or set by a flag convention such as a blocked punt's 0), "derived" when that step filled it from field position, null when there is no value. |
 | `yds_punt_return_source` | `string` | Provenance of yds_punt_return: "text" when the value was present before the special-teams derivation step (parsed from the play text, or set by a flag convention such as a blocked punt's 0), "derived" when that step filled it from field position, null when there is no value. |
 | `air_yardsToEndzone` | `number \| bigint` | Yards to the endzone at the catch spot, parsed from the 2025+ vendor catch-spot text; null before 2025 or when unresolvable. |
-| `air_yards` | `number \| bigint` |  |
-| `yards_after_catch` | `number \| bigint` |  |
+| `air_yards` | `number \| bigint` | Yards from the line of scrimmage to the catch or thrown-to spot the play text names, negative behind the line; null when the text names none. |
+| `yards_after_catch` | `number \| bigint` | Yards the receiver gained after the catch, negative when yardage was lost; null when the play text gives no catch spot. |
 | `kickoff_return_player_name` | `string` | Name of the player returning the kickoff, when the play was returned. |
 | `punt_return_player_name` | `string` | Name of the player returning the punt, when the punt was returned. |
 | `lateral_play` | `boolean` | True when the play's text names a lateral ("lateral to ...", "laterals back to ...", 2004's "took lateral"); 2017-20 texts never name one. |
@@ -609,15 +617,15 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `is_st_turnover` | `boolean` | Whether the giveaway happened on a special-teams play (kick or punt snap, or a return). |
 | `is_blocked_punt_turnover` | `boolean` | Blocked-punt possession loss (blocked-punt TD, or the defense recovered); kept out of is_turnover to match ESPN's giveaway-only box. |
 | `is_blocked_fg_turnover` | `boolean` | Blocked-field-goal possession loss (blocked-FG TD, or the defense recovered); kept out of is_turnover to match ESPN's giveaway-only box. |
-| `sack_team` | `number \| bigint` | Team id credited with the sack (the defense). |
-| `interception_team` | `number \| bigint` | Team id credited with the interception (the defense). |
-| `pass_breakup_team` | `number \| bigint` | Team id credited with the pass breakup (the defense). |
-| `forced_fumble_team` | `number \| bigint` | Team id credited with forcing the fumble -- the side opposite the fumbling player (the covering team on returns). |
+| `sack_team` | `number \| bigint` | ESPN team id of the defense, the side a sack is credited to. Filled on every play, not only sacks; filter on `sack`. |
+| `interception_team` | `number \| bigint` | ESPN team id of the defense, the side an interception is credited to. Filled on every play; filter on `int`. |
+| `pass_breakup_team` | `number \| bigint` | ESPN team id of the defense, the side a pass breakup is credited to. Filled on every play, not only breakups. |
+| `forced_fumble_team` | `number \| bigint` | ESPN team id of the side that would be credited with forcing a fumble. Filled on every play; filter on `fumble_vec`. |
 | `fumble_recovery_team` | `number \| bigint` | Team id that recovered the fumble or muff, from parsed text with a giveaway / own-recovery fallback. |
-| `punt_return_team` | `number \| bigint` | Team id of the punt-returning side. |
-| `kick_return_team` | `number \| bigint` | Team id of the kick-returning side. |
-| `fg_team` | `number \| bigint` | Team id attempting the field goal (the kicking team). |
-| `punt_team` | `number \| bigint` | Team id punting the ball (the kicking team). |
+| `punt_return_team` | `number \| bigint` | ESPN team id of the side receiving the kick. Filled on all kicking plays; filter on `punt`. |
+| `kick_return_team` | `number \| bigint` | ESPN team id of the side receiving the kick. Filled on all kicking plays; filter on `kickoff_play`. |
+| `fg_team` | `number \| bigint` | ESPN team id of the kicking side. Filled on all kicking plays, not only field goal attempts. |
+| `punt_team` | `number \| bigint` | ESPN team id of the kicking side. Filled on all kicking plays; filter on `punt`. |
 | `penalized_team` | `number \| bigint` | Team id the penalty was assessed against, from the home/away text resolver with a foul-direction fallback. |
 | `penalty_yards_signed` | `number \| bigint` | yds_penalty as an integer, 0 when none -- signed by the fouling side in the offense's frame (positive when penalized_team is the defense, negative when it is the offense). |
 | `penalty_side` | `string` | Which side committed the penalty -- 'off' (offense) or 'def' (defense). |
@@ -730,8 +738,8 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `cp_game_state` | `number` | Completion probability from the 8-feature game-state booster, scored on every pass play regardless of which model produced cp. On one scale across seasons, so use it (not cp) for anything summed or averaged; null on non-pass plays. |
 | `cp_model` | `string` | Which completion-probability booster scored cp on the play: "air_yards" (the 11-feature model, used where ESPN's play text gives a catch/target spot -- essentially 2025 onward) or "game_state" (the 8-feature model used everywhere else). The two are not on one scale, so group any cpoe aggregate by this column; null on non-pass plays. |
 | `cpoe` | `number` |  |
-| `era` | `number \| bigint` |  |
-| `xpass` | `number` |  |
+| `era` | `number \| bigint` | Rule era used by the models: 0 through 2006, 1 for 2007-2013, 2 for 2014-2020, 3 from 2021. |
+| `xpass` | `number` | Modeled probability of a pass given the game situation (0-1); null outside runs and passes. |
 | `pass_oe` | `number` |  |
 | `drive_start` | `number` | Yard line at which the drive began. |
 | `drive_stopped` | `boolean` | True when the play ended the drive. |
@@ -742,7 +750,7 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `drive_offense_yards` | `number \| bigint` | Offensive yards gained on the drive. |
 | `drive_total_yards` | `number \| bigint` | Total yards gained on the drive. |
 | `qbr_epa` | `number` | EPA variant used as an input to the QBR calculation. |
-| `weight` | `number` | Listed weight (lbs). |
+| `weight` | `number` | Weight the play gets in the QBR average: 0.6 when the team's win probability before the play is below 0.1 or above 0.9, 0.9 when it is 0.1 to 0.2 or 0.8 to 0.9, and 1 otherwise. |
 | `non_fumble_sack` | `boolean` | True when the play was a sack that did not produce a fumble. |
 | `sack_epa` | `number` | EPA credited to the play when it is a sack. |
 | `pass_epa` | `number` | EPA credited to the play when it is a pass. |
@@ -753,7 +761,7 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `rush_weight` | `number` | Weighting applied to the rush component of the play. |
 | `pen_weight` | `number` | Weighting applied to the penalty component of the play. |
 | `action_play` | `boolean` | True when the play advanced the game state -- excludes timeouts, end-of-period markers and other non-action rows. |
-| `athlete_name` | `string` | Player full name. |
+| `athlete_name` | `string` | The passer on a pass play or the rusher on a run, spelled as in the play text, so it can differ from passer_player_name and rusher_player_name. |
 | `rusher_player_id` | `string` | ESPN athlete id of the ball carrier: ESPN's participant from 2014, else the text's name matched on the game roster and box score. Null when unmatched, and when the text's first name is neither his, a form of it nor his initial, unless the box score's counts put the plays in his line (Selvin Young is not Vince Young). Every matched player id follows this rule, with two limits, both nearly all 2004-13. Where the text names one player and ESPN's box score credits a teammate, the id follows the box score (about 64 matches, 261 ids). Where nothing proves a nickname, the id stays null (about 178 correct ids, of the about 2,305 this rule leaves null). |
 | `passer_player_id` | `string` | ESPN athlete id of the passer, matched as rusher_player_id is, with the same two limits, and filled with passer_player_name. A play filed as TEAM has a negative team id or null. |
 | `receiver_player_id` | `string` | ESPN athlete id of the targeted receiver. Matched as rusher_player_id is, with the same two limits. |
@@ -829,7 +837,7 @@ const rows = await sdv.cfb.loadCfbRatings({ seasons: 2024 });
 | `fei_off` | `number` | Drive-level offensive rating from a ridge fit on per-drive EPA, the Fremeau-style drive-efficiency counterpart to adj_off_epa; EPA per drive over the average offense, so the average team sits at 0 (releases built before the league-relative fix measure from a reference team instead). |
 | `fei_def` | `number` | Drive-level defensive rating from the same per-drive ridge fit, on the same scale as fei_off; EPA per drive allowed over the average defense, so lower is better (releases built before the league-relative fix measure from a reference team instead). |
 | `fei_net` | `number` | fei_off minus fei_def, the team's overall drive-efficiency rating; the average team sits at 0 (in releases built before the league-relative fix, a reference team does). |
-| `games` | `number \| bigint` | Number of games included in the ATS summary. |
+| `games` | `number \| bigint` | Number of games counted. |
 | `off_pace` | `number` | Tempo measure: scrimmage plays (pass plus rush) per game, centering near 65 and used as the pace input to the totals model. |
 | `off_rank` | `number \| bigint` | Dense rank of adj_off_epa in descending order, so rank 1 is the season's most efficient offense. |
 | `def_rank` | `number \| bigint` | Dense rank of adj_def_epa in ascending order, so rank 1 is the season's stingiest defense. |
@@ -1003,11 +1011,11 @@ const rows = await sdv.cfb.loadCfbRecruits({ seasons: 2024 });
 | `team_id` | `string` | ESPN team id. |
 | `team_id_247` | `string` | 247Sports' own team key for the recruit's committed or signed school; not interchangeable with the ESPN/CFBD team id. |
 | `team` | `string` | Team name. |
-| `recruit_id` | `string` | ESPN recruit id. |
+| `recruit_id` | `string` | 247Sports key of the recruit. |
 | `player_name` | `string` | Full name of the recruit, including suffixes such as "Jr." when present (e.g., "Chris Durr Jr."). |
 | `stars` | `number \| bigint` | Recruit star rating on the 247Sports scale (2-5). |
-| `grade` | `number` | ESPN recruit grade (0-100; `0` = not rated). |
-| `position` | `string` | Athlete position. |
+| `grade` | `number` | 247Sports rating of the recruit, on a scale that tops out at 100; null when unrated. |
+| `position` | `string` | Position the recruit is listed at. |
 
 ## `loadCfbReturningProduction`
 
@@ -1150,6 +1158,7 @@ const rows = await sdv.cfb.loadCfbRosters({ seasons: 2024 });
 | `cfbd_home_latitude` | `string` | Latitude of the hometown as geocoded by CollegeFootballData, carried as a string exactly as published. Pair with cfbd_home_longitude to map recruiting footprints or compute distance from campus. |
 | `cfbd_home_longitude` | `string` | Longitude of the hometown as geocoded by CollegeFootballData, carried as a string exactly as published. Negative across the United States; pair with cfbd_home_latitude. |
 | `cfbd_home_county_fips` | `string` | Five-digit FIPS code of the hometown county from CollegeFootballData, the join key to United States census and county-level demographic tables. |
+| `details_season` | `number \| bigint` | Season of the ESPN athlete record that supplied the row's biographical details. In past seasons it can be later than season: 2004 rows run from 2004 to 2016. |
 
 ## `loadCfbRostersCfbd`
 
@@ -1284,9 +1293,9 @@ const rows = await sdv.cfb.loadCfbTeamInfo({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `team_id` | `string` | ESPN team id. |
-| `school` | `string` | Team name. |
-| `mascot` | `string` | Team mascot. |
-| `abbreviation` | `string` | Metric abbreviation. |
+| `school` | `string` | School name, such as Alabama or Air Force. |
+| `mascot` | `string` | Team nickname, for example "Crimson Tide". |
+| `abbreviation` | `string` | Team abbreviation, for example "ALA". |
 | `alt_name1` | `string` | Team alternate name 1 (as it appears in `play_text`). |
 | `alt_name2` | `string` | Team alternate name 2 (as it appears in `play_text`). |
 | `alt_name3` | `string` | Team alternate name 3 (as it appears in `play_text`). |
@@ -1294,7 +1303,7 @@ const rows = await sdv.cfb.loadCfbTeamInfo({ seasons: 2024 });
 | `division` | `string` | Division in the conference for the team. |
 | `classification` | `string` | Conference classification (fbs, fcs, ii, iii). |
 | `color` | `string` | Primary team color (hex, no `#`). |
-| `alt_color` | `string` | Team color (alternate). |
+| `alt_color` | `string` | Secondary team color as a hex string. |
 | `logo` | `string` | URL of the team's primary logo image hosted on the College Football Data CDN; null for some teams with no logo listed. |
 | `logo_2` | `string` | URL of the team's alternate dark-background 500-pixel logo on ESPN's CDN, null for programs with no dark variant. |
 | `logos_3` | `string` | URL of the team's logo variant in slot 3 of ESPN's team-info logo list; null when the team publishes fewer variants. |
@@ -1321,7 +1330,7 @@ const rows = await sdv.cfb.loadCfbTeamInfo({ seasons: 2024 });
 | `timezone` | `string` | Time zone in which the venue resides (i.e. Eastern Time -\> "America/New_York"). |
 | `latitude` | `number` | Venue latitude in decimal degrees. |
 | `longitude` | `number` | Venue longitude in decimal degrees. |
-| `elevation` | `string` | Venue elevation above sea level. |
+| `elevation` | `string` | Stadium elevation in meters. Carried as text on the source feed, so cast it before doing arithmetic. |
 | `capacity` | `number` | Stadium capacity. |
 | `year_constructed` | `number` | Year in which the venue was constructed. |
 | `grass` | `boolean` | TRUE/FALSE response on whether the field is grass or not. |
@@ -1621,11 +1630,11 @@ const rows = await sdv.cfb.loadCfbTeamBox({ seasons: 2024 });
 | `totalPenaltiesYards` | `string` | Penalties and penalty yards as a hyphen-separated string, for example 7-64. |
 | `turnovers` | `string` | Turnovers total. |
 | `fumblesLost` | `string` | Number of fumbles the team lost to the opponent, carried as a string. |
-| `interceptions` | `string` | Passing interceptions. |
+| `interceptions` | `string` | Interceptions thrown by the team. |
 | `possessionTime` | `string` | Time of possession as mm:ss; the two teams' values add up to 60 minutes in a regulation game. |
 | `team_id` | `string` | ESPN team id. |
 | `team_abbreviation` | `string` | Team abbreviation. |
-| `team_name` | `string` | Team nickname. |
+| `team_name` | `string` | Full team name, such as "Indiana Hoosiers". |
 | `home_away` | `string` | `home` or `away`. |
 | `game_id` | `string` | ESPN game identifier. |
 | `season` | `number \| bigint` | Season (4-digit year). |
@@ -1665,9 +1674,9 @@ const rows = await sdv.cfb.loadCfbPlayerBox({ seasons: 2024 });
 | `stat_3` | `string` | Third value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. |
 | `stat_4` | `string` | Fourth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. |
 | `stat_5` | `string` | Fifth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. |
-| `category` | `string` | CFBD stats category name (e.g. passing, rushing, defensive). |
+| `category` | `string` | ESPN box-score category of the row, such as passing, rushing, receiving, defensive or fumbles. Columns of other categories are null. |
 | `athlete_id` | `string` | ESPN athlete id. |
-| `athlete_name` | `string` | Player full name. |
+| `athlete_name` | `string` | Full name of the player. |
 | `jersey` | `string` | Jersey number. |
 | `team_id` | `string` | ESPN team id. |
 | `rushingAttempts` | `string` | Rushing attempts. |
@@ -1687,7 +1696,7 @@ const rows = await sdv.cfb.loadCfbPlayerBox({ seasons: 2024 });
 | `passesDefended` | `string` | Passes the player broke up or defended (ESPN box score). |
 | `hurries` | `string` | Quarterback hurries credited to the player (ESPN box score). |
 | `defensiveTouchdowns` | `string` | Touchdowns the player scored on defense (ESPN box score). |
-| `interceptions` | `string` | Passing interceptions. |
+| `interceptions` | `string` | Interceptions thrown on `passing` rows, and interceptions made on `interceptions` rows. |
 | `interceptionYards` | `string` | Yards returned on interceptions. |
 | `interceptionTouchdowns` | `string` | Touchdowns scored on interception returns. |
 | `kickReturns` | `string` | Number of kickoff returns by the player (ESPN box score). |
@@ -1752,21 +1761,21 @@ const rows = await sdv.cfb.loadCfbDrives({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `drive_id` | `string` | CFBD drive identifier the play belongs to. |
+| `drive_id` | `string` | ESPN drive id, unique within the season. |
 | `team_id` | `string` | ESPN team id. |
 | `result` | `string` | Drive result code (e.g. `PUNT`, `TD`). |
 | `display_result` | `string` | Drive-result label (e.g. `Punt`, `Touchdown`). |
 | `short_display_result` | `string` | Short drive-result label. |
-| `description` | `string` | ESPN's description of the stat. |
+| `description` | `string` | Summary of the drive, for example "8 plays, 75 yards, 3:28". |
 | `yards` | `number \| bigint` | Total yards gained on the drive. |
 | `offensive_plays` | `number \| bigint` | Number of offensive plays on the drive. |
 | `is_score` | `boolean` | `TRUE` if the drive resulted in a score. |
 | `start_period` | `number \| bigint` | Period (quarter) in which the drive starts. |
-| `start_yard_line` | `number \| bigint` | Yard line at the start of the play. |
+| `start_yard_line` | `number \| bigint` | Yard line where the drive started, measured from the home team's goal line (0-100). |
 | `start_clock` | `string` | Game clock display value at the start of the drive. |
 | `start_text` | `string` | Field-position text at the start of the drive. |
 | `end_period` | `number \| bigint` | Period (quarter) in which the drive ends. |
-| `end_yard_line` | `number \| bigint` | Yard line at the end of the play. |
+| `end_yard_line` | `number \| bigint` | Yard line where the drive ended, measured from the home team's goal line (0-100). |
 | `end_clock` | `string` | Game clock display value at the end of the drive. |
 | `time_elapsed` | `string` | Elapsed game time for the drive (`MM:SS`). |
 | `n_plays` | `number \| bigint` | Number of entries in ESPN's raw plays array for the drive, which is generally at least offensive_plays because it also counts penalties and other non-offensive snaps. |
@@ -1871,6 +1880,11 @@ const rows = await sdv.cfb.loadCfbPlayParticipants({ seasons: 2024 });
 | `recoverer_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the player who recovered the fumble on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
 | `fumbler_player_ids` | `string` | ESPN athlete ids of every player who fumbled on the play, as a list. |
 | `forced_by_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the defender who forced the fumble on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `blocker_player_name` | `string` | Display name of the player ESPN credits as the blocker -- the FIRST participant in that role on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_player_id` | `string` | ESPN athlete id of the player ESPN credits as the blocker -- the FIRST participant in that role on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_position_id` | `string` | ESPN position id of the player ESPN credits as the blocker -- the FIRST participant in that role on the play, as listed in the game's participants. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_player_names` | `string` | List of the display names of EVERY participant ESPN credits as the blocker on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_player_ids` | `string` | List of the athlete ids of EVERY participant ESPN credits as the blocker on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
 | `kicker_position_id` | `string` | ESPN position id of the kicker -- the FIRST participant in that role on the play, as listed in the game's participants. |
 | `returner_position_id` | `string` | ESPN position id of the player returning the kick or punt -- the FIRST participant in that role on the play, as listed in the game's participants. |
 | `penalized_position_id` | `string` | ESPN position id of the penalized player -- the FIRST participant in that role on the play, as listed in the game's participants. |
@@ -1918,14 +1932,14 @@ const rows = await sdv.cfb.loadCfbGameRosters({ seasons: 2024 });
 | `athlete_type` | `string` | Sport type ESPN assigns to the athlete record (e.g., "football"). |
 | `first_name` | `string` | Athlete first name. |
 | `last_name` | `string` | Athlete last name. |
-| `full_name` | `string` | Venue full name (e.g. `Tenney Stadium`). |
+| `full_name` | `string` | Athlete's full name as ESPN lists it on the game roster. |
 | `athlete_display_name` | `string` | Player display name. |
-| `short_name` | `string` | Ranking source short name (e.g. `AP Poll`). |
+| `short_name` | `string` | Athlete short name, such as "J. Williams". |
 | `weight` | `number` | Listed weight (lbs). |
 | `display_weight` | `string` | Human-readable weight (e.g. `205 lbs`). |
 | `height` | `number` | Listed height (inches). |
 | `display_height` | `string` | Human-readable height (e.g. `6' 1"`). |
-| `slug` | `string` | URL slug for the team. |
+| `slug` | `string` | URL slug of the player. |
 | `jersey` | `string` | Jersey number. |
 | `linked` | `boolean` | Boolean flag ESPN carries on the athlete record; true on every row of the 2024 file. |
 | `active` | `boolean` | `TRUE` if the player was active for the game. |
@@ -1940,13 +1954,19 @@ const rows = await sdv.cfb.loadCfbGameRosters({ seasons: 2024 });
 | `flag_href` | `string` | URL of the birth-country flag image hosted on ESPN's CDN under teamlogos/countries. |
 | `flag_alt` | `string` | Alt text ESPN attaches to the birth-country flag image, which is the country's name spelled out. |
 | `flag_rel` | `string` | Stringified relationship list ESPN ships with the flag image; the only non-null value observed is a single country-flag entry. |
-| `experience_years` | `number` | Years of experience. |
+| `experience_years` | `number` | Class year of the athlete as a number, starting at 1 for a freshman. |
 | `experience_display_value` | `string` | Class-year label for the athlete's eligibility (e.g., "Senior", "Freshman"). |
 | `experience_abbreviation` | `string` | Abbreviated class year of the athlete (e.g., "SR", "FR"). |
-| `status_id` | `string` | ESPN commitment status id. |
-| `status_name` | `string` | Status-type key (e.g. `STATUS_FINAL`). |
-| `status_type` | `string` | Status type. |
+| `status_id` | `string` | ESPN athlete status id: 1 = active, 2 = inactive. |
+| `status_name` | `string` | Athlete status: "Active" or "Inactive". |
+| `status_type` | `string` | Athlete status in lower case: "active" or "inactive". |
 | `status_abbreviation` | `string` | Status label ESPN ships in the abbreviation slot; despite the name it holds the full word (e.g., "Active", "Inactive"). |
+| `position_id` | `string` | ESPN position id. |
+| `position_name` | `string` | Position name (e.g. `Quarterback`). |
+| `position_display_name` | `string` | Human-readable position name. |
+| `position_abbreviation` | `string` | Position abbreviation (e.g. `QB`). |
+| `position_leaf` | `boolean` | `TRUE` for a most-specific (leaf) position. |
+| `position_parent_href` | `string` | ESPN API URL of the broader position group above a leaf position; null for a grouping position. |
 | `hand_type` | `string` | Uppercase handedness code for the athlete (e.g., "LEFT", "RIGHT", "BOTH"); null for most players. |
 | `hand_abbreviation` | `string` | One-letter handedness abbreviation (e.g., "L", "R", "B"); null for most players. |
 | `hand_display_value` | `string` | Display label for the athlete's handedness (e.g., "Left", "Both"); null for most players. |
@@ -1954,26 +1974,26 @@ const rows = await sdv.cfb.loadCfbGameRosters({ seasons: 2024 });
 | `jersey_right` | `string` | Secondary or alternate jersey number display string from ESPN's roster record, distinct from the primary jersey number. |
 | `valid` | `boolean` | `TRUE` if the roster entry is flagged valid by ESPN. |
 | `did_not_play` | `boolean` | `TRUE` if the athlete did not play. |
-| `display_name` | `string` | Human-readable metric name. |
+| `display_name` | `string` | Display name of the athlete. |
 | `athlete_href` | `string` | ESPN Core v2 API reference URL for the athlete's season record, ending in the athlete id. |
 | `position_href` | `string` | ESPN Core v2 API reference URL for the position resource ESPN lists the athlete at. |
 | `statistics_href` | `string` | ESPN Core v2 API reference URL for this athlete's stat line in this game, null for the roughly 71 percent of listed players who recorded no stats. |
 | `team_id` | `string` | ESPN team id. |
-| `order` | `number \| bigint` | Team order within the competition (0 = first). |
+| `order` | `number \| bigint` | ESPN's order of the two teams in the game, 0 or 1. |
 | `home_away` | `string` | `home` or `away`. |
 | `winner` | `boolean` | `TRUE` if this team won the game. |
 | `team_guid` | `string` | ESPN globally unique identifier for the athlete's team, as a hyphenated UUID-style string. |
 | `team_uid` | `string` | ESPN universal identifier for the team, a tilde-delimited string encoding sport, league and team id (e.g., "s:20~l:23~t:48"). |
-| `team_slug` | `string` | Team slug for the stat row. |
+| `team_slug` | `string` | URL slug of the team, such as "army-black-knights". |
 | `team_location` | `string` | Team location / school name. |
 | `team_name` | `string` | Team nickname. |
-| `team_nickname` | `string` | Team nickname label. |
+| `team_nickname` | `string` | Short name of the team, usually the school. |
 | `team_abbreviation` | `string` | Team abbreviation. |
 | `team_display_name` | `string` | Full team display name. |
 | `team_short_display_name` | `string` | Short team display name. |
-| `team_color` | `string` | Primary team color. |
-| `team_alternate_color` | `string` | Alternate team color. |
-| `is_active` | `boolean` | Whether the team is currently active. |
+| `team_color` | `string` | Primary team color as a hex code without the leading #. |
+| `team_alternate_color` | `string` | Alternate team color as a hex code without the leading #. |
+| `is_active` | `boolean` | ESPN's active flag for the team. |
 | `is_all_star` | `boolean` | Whether the team is an all-star team. |
 | `team_alternate_ids_sdr` | `string` | The team's Sportradar alternate identifier, which maps one-to-one with team_id. |
 | `logo_href` | `string` | URL of the default team logo. |
@@ -1985,11 +2005,11 @@ const rows = await sdv.cfb.loadCfbGameRosters({ seasons: 2024 });
 | `middle_name` | `string` | Athlete's middle name or initial (e.g., "J."); null for nearly all rows. |
 | `age` | `number` | Athlete's age in years as listed by ESPN; null for most rows. |
 | `date_of_birth` | `string` | Player date of birth (if published). |
-| `draft_display_text` | `string` |  |
-| `draft_round` | `number` |  |
-| `draft_year` | `number` |  |
-| `draft_selection` | `number` |  |
-| `nickname` | `string` | Team nickname / location label. |
+| `draft_display_text` | `string` | ESPN's summary of the player's NFL draft pick, for example "Year 2021 Round 6 Pick 203"; null when there is none. |
+| `draft_round` | `number` | NFL draft round; null for nearly every row. |
+| `draft_year` | `number` | NFL draft year; null for nearly every row. |
+| `draft_selection` | `number` | Overall NFL draft pick number; null for nearly every row. |
+| `nickname` | `string` | Short name of the team, usually the school. |
 
 ## `loadCfbLinescores`
 
@@ -2015,8 +2035,8 @@ const rows = await sdv.cfb.loadCfbLinescores({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `team_id` | `string` | ESPN team id. |
-| `period` | `number \| bigint` | Period (quarter) number. |
-| `value` | `string` | Metric value. |
+| `period` | `number \| bigint` | Period (quarter) number; 5 and up are overtime. |
+| `value` | `string` | Points the team scored in the period. |
 | `game_id` | `string` | ESPN game identifier. |
 | `season` | `number \| bigint` | Season (4-digit year). |
 
@@ -2047,7 +2067,7 @@ const rows = await sdv.cfb.loadCfbBetting({ seasons: 2024 });
 | `season` | `number \| bigint` | Season (4-digit year). |
 | `week` | `number \| bigint` | Game week of the season. |
 | `game_spread` | `number` | Point spread for the game in points, signed from the home team's side, so a positive value means the home team is the underdog. |
-| `over_under` | `number` | Pre-game over/under total from the selected provider. |
+| `over_under` | `number` | Pregame over/under total. |
 | `home_favorite` | `boolean` | `TRUE` if the home team is the favorite. |
 | `home_team_spread` | `number` | Point spread for the game expressed from the home team's side, in points (e.g., -13.5). |
 | `game_spread_available` | `boolean` | True when a point spread was available for the game from an odds source. |
@@ -2186,7 +2206,7 @@ const rows = await sdv.cfb.loadCfbAdvTeam({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `pos_team_id` | `string` | ESPN team id of the team on offense. Present for every season 2004+. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
+| `pos_team` | `string` | Name of the team the row describes. |
 | `rushing_highlight_yards_per_opp` | `number` | Highlight yards per rushing opportunity. |
 | `total_pen_yards` | `number \| bigint` | Total penalty yards assessed. |
 | `EPA_penalty` | `number` | Total EPA attributed to penalties. |
@@ -2215,9 +2235,13 @@ const rows = await sdv.cfb.loadCfbAdvTeam({ seasons: 2024 });
 | `EPA_explosive_rushing_rate` | `number` | Explosive-play rate on rush plays, over ESPN's qualifying-play denominator. |
 | `EPA_non_explosive_rushing` | `number` | Total EPA on rush plays with explosive plays excluded. |
 | `EPA_non_explosive_rushing_per_play` | `number` | EPA per rush play with explosive plays excluded. |
+| `rushing_attempts` | `number \| bigint` | Team rushing attempts. |
+| `rushing_yards` | `number` | Team rushing yards. |
 | `passes` | `number \| bigint` | Number of pass plays the team ran. |
 | `pass_yards` | `number` | Total yards the team gained on pass plays. |
-| `yards_per_pass` | `number` | Team game yards per pass. |
+| `yards_per_pass` | `number` | Receiving yards per dropback, with a sack counted as a play of 0 yards. |
+| `sack_yards` | `number` | Yards lost to sacks, as a negative number or 0. |
+| `yards_per_dropback` | `number` | Net yards per pass play: pass_yards_net / passes, sacks taken off the yards. |
 | `passing_first_downs_created` | `number \| bigint` | Pass plays that gave the team a first down, by yards or by penalty. `passing_first_downs` is the part by yards. |
 | `passing_first_downs_created_rate` | `number` | Share of pass plays counted in `passing_first_downs_created`. |
 | `EPA_passing_overall` | `number` | Total EPA on pass plays. |
@@ -2294,7 +2318,7 @@ const rows = await sdv.cfb.loadCfbAdvPassing({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `pos_team_id` | `string` | ESPN team id of the team on offense. Present for every season 2004+. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
+| `pos_team` | `string` | Name of the team the row describes. |
 | `passer_player_name` | `string` | Display name of the passer -- the FIRST participant in that role on the play. |
 | `Comp` | `number \| bigint` | Completed passes recorded in the advanced box score. |
 | `Att` | `number \| bigint` | Pass attempts recorded in the advanced box score. |
@@ -2303,7 +2327,7 @@ const rows = await sdv.cfb.loadCfbAdvPassing({ seasons: 2024 });
 | `Pass_TD` | `number \| bigint` | Passing touchdowns. |
 | `Int` | `number \| bigint` | Interceptions thrown. |
 | `YPA` | `number` | Yards per pass attempt. |
-| `EPA` | `number` | Expected Points Added on the play (cfbfastR EPA model output). |
+| `EPA` | `number` | Total expected points added on the passer's plays in the game. |
 | `EPA_per_Play` | `number` | EPA per play on the passer's plays. |
 | `WPA` | `number` | Win Probability Added summed over the passer's plays in the game, on a scale where 1 is a full win; negative values mean the plays lowered the team's chance of winning. |
 | `SR` | `number` | Success rate on the passer's plays. |
@@ -2321,7 +2345,7 @@ const rows = await sdv.cfb.loadCfbAdvPassing({ seasons: 2024 });
 | `pass_epa` | `number` | EPA credited to the player's pass plays. |
 | `rush_epa` | `number` | EPA credited to the player's rush plays. |
 | `pen_epa` | `number` | EPA attributable to penalties on the player's plays. |
-| `spread` | `number` | Pre-game point spread from the selected provider. |
+| `spread` | `number` | Pregame point spread for the passer's team, an input to the QBR model. |
 | `era0` | `number \| bigint` | Rule-era indicator for the earliest modeled era. |
 | `era1` | `number \| bigint` | Rule-era indicator for the second modeled era. |
 | `era2` | `number \| bigint` | Rule-era indicator for the third modeled era. |
@@ -2355,13 +2379,13 @@ const rows = await sdv.cfb.loadCfbAdvRushing({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `pos_team_id` | `string` | ESPN team id of the team on offense. Present for every season 2004+. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
+| `pos_team` | `string` | Name of the team the row describes. |
 | `rusher_player_name` | `string` | Display name of the ball carrier on a rush -- the FIRST participant in that role on the play. |
 | `Car` | `number \| bigint` | Rushing attempts credited to this ball carrier in the game, by the NCAA box convention ESPN's box uses -- a passer's sacks are their rushes and kneel-downs are rushes by `TEAM` (builds before 2026-11 count designed rushes only). |
 | `Yds` | `number` | Rushing yards on the carrier's `Car` attempts, sack yardage included. |
 | `Rush_TD` | `number \| bigint` | Rushing touchdowns scored by this ball carrier in the game. |
 | `YPC` | `number` | Yards per carry, `Yds` over `Car`. |
-| `EPA` | `number` | Expected Points Added on the play (cfbfastR EPA model output). |
+| `EPA` | `number` | Total expected points added on the player's rushes in the game. |
 | `EPA_per_Play` | `number` | EPA per play on the carrier's designed rushes (sacks and kneel-downs excluded). |
 | `WPA` | `number` | Total win probability added on this ball carrier's rushes in the game, as a change in win probability (fraction, not percent). Positive values mean the rushes raised the team's chance of winning. |
 | `SR` | `number` | Success rate on the carrier's designed rushes (sacks and kneel-downs excluded). |
@@ -2395,14 +2419,14 @@ const rows = await sdv.cfb.loadCfbAdvReceiving({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `pos_team_id` | `string` | ESPN team id of the team on offense. Present for every season 2004+. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
+| `pos_team` | `string` | Name of the team the row describes. |
 | `receiver_player_name` | `string` | Display name of the targeted receiver -- the FIRST participant in that role on the play. |
 | `Rec` | `number \| bigint` | Receptions credited to the receiver, the number of completions on plays where this player was the targeted receiver. |
 | `Tar` | `number \| bigint` | Times the player was targeted on a pass attempt, the denominator behind YPT. |
 | `Yds` | `number` | Passing yards from the advanced box score. |
 | `Rec_TD` | `number \| bigint` | Receiving touchdowns, the count of the player's targeted plays that ended in a passing touchdown. |
 | `YPT` | `number` | Receiving yards per target, the mean of receiving yardage over every target rather than over receptions only. |
-| `EPA` | `number` | Expected Points Added on the play (cfbfastR EPA model output). |
+| `EPA` | `number` | Total expected points added on the plays where the player was the targeted receiver. |
 | `EPA_per_Play` | `number` | EPA per play on the passer's plays. |
 | `WPA` | `number` | Win Probability Added summed over the plays on which the player was the targeted receiver; positive values mean the team's chance of winning rose. |
 | `SR` | `number` | Success rate on the passer's plays. |
@@ -2441,12 +2465,12 @@ const rows = await sdv.cfb.loadCfbAdvDefensive({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `def_pos_team_id` | `string` | ESPN team id of the team on defense. Present for every season 2004+. |
-| `def_pos_team` | `string` | Team name on defense at the start of the play. |
+| `def_pos_team` | `string` | Name of the team the row describes (the defense). |
 | `scrimmage_plays` | `number \| bigint` | Number of plays from scrimmage (rushes plus passes), excluding special teams. |
 | `TFL` | `number \| bigint` | Count of scrimmage plays the defense held to negative yardage (non-penalty, non-special-teams, ESPN statYardage below zero) plus every sack. |
 | `TFL_pass` | `number \| bigint` | The TFL count restricted to plays classified as passes, so it covers sacks together with completions and laterals stopped behind the line. |
 | `TFL_rush` | `number \| bigint` | The TFL count restricted to plays classified as rushes, that is rushing attempts the defense stopped for negative yardage. |
-| `havoc_total` | `number \| bigint` | Total havoc rate. |
+| `havoc_total` | `number \| bigint` | Havoc plays by the defense. |
 | `havoc_total_rate` | `number` | Share of the defense's scrimmage plays producing a havoc event, a 0-to-1 fraction equal to havoc_total divided by scrimmage_plays. |
 | `fumbles` | `number \| bigint` | Fumbles the defense forced, counted from plays whose narrative contains the phrase forced by, not the total number of fumbles on the play. |
 | `def_int` | `number \| bigint` | Interceptions the defense recorded, counted from plays ESPN types as Interception Return or Interception Return Touchdown. |
@@ -2454,7 +2478,7 @@ const rows = await sdv.cfb.loadCfbAdvDefensive({ seasons: 2024 });
 | `num_pass_plays` | `number \| bigint` | Number of pass scrimmage plays the defense faced, the denominator behind havoc_total_pass_rate and sacks_rate. |
 | `havoc_total_pass` | `number \| bigint` | Havoc events (tackle for loss, sack, interception, forced fumble, or pass breakup) recorded on the pass plays the defense faced. |
 | `havoc_total_pass_rate` | `number` | havoc_total_pass divided by num_pass_plays, the defense's havoc rate against the pass as a 0-to-1 fraction. |
-| `sacks` | `number \| bigint` | Team sacks. |
+| `sacks` | `number \| bigint` | Sacks by the defense. |
 | `sacks_rate` | `number` | Sacks divided by pass plays faced, the defense's per-pass-play sack rate as a 0-to-1 fraction. |
 | `pass_breakups` | `number \| bigint` | Passes the defense broke up, counted from plays whose narrative contains the phrase broken up by. |
 | `havoc_total_rush` | `number \| bigint` | Havoc events recorded on the rush plays the defense faced, in practice tackles for loss and forced fumbles. |
@@ -2525,7 +2549,7 @@ const rows = await sdv.cfb.loadCfbAdvDrives({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `pos_team_id` | `string` | ESPN team id of the team on offense. Present for every season 2004+. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
+| `pos_team` | `string` | Name of the team the row describes. |
 | `drive_total_available_yards` | `number` | Sum over the team's drives of each drive's starting distance to the opponent end zone, one row per drive. A drive counts under ESPN's drive team (all its snaps when none are that team's), and a start of 0 counts as missing. |
 | `drive_total_gained_yards` | `number \| bigint` | Sum of ESPN's per-drive yardage over the team's drives, one row per drive. |
 | `avg_field_position` | `number` | Mean distance to the opponent end zone at drive start over the team's drives with a known start, one row per drive. |
@@ -2533,6 +2557,7 @@ const rows = await sdv.cfb.loadCfbAdvDrives({ seasons: 2024 });
 | `yards_per_drive` | `number` | Mean of ESPN's per-drive yardage over the team's drives, one row per drive. |
 | `drives` | `number \| bigint` | Number of distinct ESPN drive ids credited to the team: drives ESPN labels with the team on which it ran at least one scrimmage play. |
 | `drive_total_gained_yards_rate` | `number` | Available-yards conversion as a percentage from 0 to 100: each drive's yardage capped at its available yards, summed over the team's drives and divided by drive_total_available_yards. Null when no drive start is known. |
+| `avg_start_ep` | `number` | Mean expected points of the offense's drive starts on sportsdataverse-py's college field-position curve (sportsdataverse.cfb.cfb_field_position.load_fp_curve), each drive valued at its first scrimmage snap; a drive with no scrimmage snap is left out. |
 | `game_id` | `string` | ESPN game identifier. |
 | `season` | `number \| bigint` | Season (4-digit year). |
 | `week` | `number \| bigint` | Game week of the season. |
@@ -2659,7 +2684,7 @@ const rows = await sdv.cfb.loadCfbAdvSpecialists({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `pos_team_id` | `string` | ESPN team id of the team on offense. Present for every season 2004+. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
+| `pos_team` | `string` | Name of the team the row describes. |
 | `player_name` | `string` | Name of the special-teams player (kicker, punter, or kick/punt returner) that the row's per-game totals belong to. |
 | `field_goals` | `number \| bigint` | Field-goal attempts credited to this kicker, counted on field-goal attempts only (never kickoffs or PATs), under the kicking team. |
 | `field_goals_yards` | `number \| bigint` | Sum of the kicker's field-goal attempt distances parsed out of the play text; it stays at zero when no distance could be parsed from the narrative. |
@@ -2697,8 +2722,8 @@ const rows = await sdv.cfb.loadCfbAdvTurnover({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `pos_team_id` | `string` | ESPN team id of the team on offense. Present for every season 2004+. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
-| `turnovers` | `number \| bigint` | Turnovers total. |
+| `pos_team` | `string` | Name of the team the row describes. |
+| `turnovers` | `number \| bigint` | Turnovers committed by the team. |
 | `st_turnovers_lost` | `number \| bigint` | Turnovers the team lost on special-teams plays. |
 | `Int` | `number \| bigint` | Interceptions thrown. |
 | `fumbles_lost` | `number \| bigint` | Fumbles this team lost to the opponent on every play, special teams included: ESPN's team box fumblesLost where the game has one, else the play-by-play count (fumbles_lost_pbp). |
@@ -2750,7 +2775,7 @@ const rows = await sdv.cfb.loadCfbModelPbp({ seasons: 2024, columns: ['game_id',
 | col_name | type | description |
 |---|---|---|
 | `game_id` | `string` | ESPN game identifier. |
-| `id` | `string` | 247Sports referencing id for the recruit. |
+| `id` | `string` | ESPN play id, unique to each play. |
 | `play_id` | `string` | ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. |
 | `sequenceNumber` | `number \| bigint` | ESPN's sequence number for the play, a large integer used to order plays within a game. |
 | `game_play_number` | `number \| bigint` | Sequential play number within the game (excludes timeouts/end markers). |
@@ -2758,8 +2783,8 @@ const rows = await sdv.cfb.loadCfbModelPbp({ seasons: 2024, columns: ['game_id',
 | `season` | `number \| bigint` | Season (4-digit year). |
 | `week` | `number \| bigint` | Game week of the season. |
 | `period` | `number \| bigint` | Period (quarter) number. |
-| `pos_team` | `number \| bigint` | Team name in possession at the start of the play (offense, kickoff-aware). |
-| `def_pos_team` | `number \| bigint` | Team name on defense at the start of the play. |
+| `pos_team` | `number \| bigint` | ESPN team id of the team in possession at the start of the play. |
+| `def_pos_team` | `number \| bigint` | ESPN team id of the team on defense at the start of the play. |
 | `start.pos_team.name` | `string` | School name of the team with possession at the snap, taken from ESPN's team location field so it carries no mascot. |
 | `homeTeamId` | `string` | ESPN team id of the home team, read off the game header and stamped on every play. |
 | `awayTeamId` | `string` | ESPN team id of the away team, read off the game header and stamped on every play. |
@@ -2826,23 +2851,23 @@ const rows = await sdv.cfb.loadCfbPassing({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `team_id` | `string` | ESPN team id. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
-| `division` | `string` | Division in the conference for the team. |
+| `pos_team` | `string` | Name of the team the row describes. |
+| `division` | `string` | Division of the team, such as "fbs". |
 | `conference` | `string` | Conference of the team. |
 | `season` | `number \| bigint` | Season (4-digit year). |
-| `player_id` | `string` | ESPN player id from the roster entry. |
+| `player_id` | `string` | ESPN athlete id of the player; negative when the plays are filed to the team. |
 | `passer_player_name` | `string` | Display name of the passer -- the FIRST participant in that role on the play. |
-| `plays` | `number` | Total qualifying passing plays included in the WEPA calculation. |
-| `games` | `number` | Number of games included in the ATS summary. |
+| `plays` | `number` | Passing plays counted in the season totals. |
+| `games` | `number` | Number of games counted. |
 | `team_games` | `number` | Games the team played, used as the per-game denominator. |
 | `TEPA` | `number` | Total EPA summed over every play. |
 | `EPAplay` | `number` | EPA generated per play. |
-| `yards` | `number` | Total yards gained on the drive. |
+| `yards` | `number` | Total passing yards for the season. |
 | `success` | `number` | Success rate over the passer's dropbacks (completions, incompletions, sacks and interceptions), like EPAplay. A sack keeps its own success value; an interception is never a success. |
 | `comp` | `number` | Completed passes. |
 | `att` | `number` | Pass attempts thrown. |
 | `comppct` | `number` | Completion percentage. |
-| `passing_td` | `number` | Passing touchdowns thrown. |
+| `passing_td` | `number` | Passing touchdowns. |
 | `playsgame` | `number` | Plays per game. |
 | `EPAgame` | `number` | EPA generated per game. |
 | `yardsplay` | `number` | Yards per play. |
@@ -3001,22 +3026,22 @@ const rows = await sdv.cfb.loadCfbReceiving({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `team_id` | `string` | ESPN team id. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
-| `division` | `string` | Division in the conference for the team. |
+| `pos_team` | `string` | Name of the team the row describes. |
+| `division` | `string` | Division of the team, such as "fbs". |
 | `conference` | `string` | Conference of the team. |
 | `season` | `number \| bigint` | Season (4-digit year). |
-| `player_id` | `string` | ESPN player id from the roster entry. |
+| `player_id` | `string` | ESPN athlete id of the player; negative when the plays are filed to the team. |
 | `receiver_player_name` | `string` | Display name of the targeted receiver -- the FIRST participant in that role on the play. |
 | `plays` | `number` | Attributed targets: pass plays naming the receiver as the target or the catcher. |
-| `games` | `number` | Number of games included in the ATS summary. |
+| `games` | `number` | Number of games counted. |
 | `team_games` | `number` | Games the team played, used as the per-game denominator. |
 | `TEPA` | `number` | Total EPA summed over every play. |
 | `EPAplay` | `number` | EPA per target. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. |
-| `yards` | `number \| bigint` | Total yards gained on the drive. |
+| `yards` | `number \| bigint` | Total receiving yards for the season. |
 | `success` | `number` | Success rate over the receiver's targets. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. |
 | `comp` | `number` | Completed passes. |
 | `targets` | `number` | Attributed targets: passes ESPN charts to this receiver. An incompletion that names no receiver counts for nobody, so this undercounts real targets: 22-24% of incompletions name no receiver in 2014-2020, 42-77% in 2021-2024 and under 10% from 2025. |
-| `passing_td` | `number` | Passing touchdowns thrown. |
+| `passing_td` | `number` | Receiving touchdowns. |
 | `fumbles` | `number` | Count of the receiver's targeted pass plays across the season whose play text mentions a fumble by either team. |
 | `playsgame` | `number` | Plays per game. |
 | `EPAgame` | `number` | EPA generated per game. |
@@ -3102,18 +3127,18 @@ const rows = await sdv.cfb.loadCfbRushing({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `team_id` | `string` | ESPN team id. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
-| `division` | `string` | Division in the conference for the team. |
+| `pos_team` | `string` | Name of the team the row describes. |
+| `division` | `string` | Division of the team, such as "fbs". |
 | `conference` | `string` | Conference of the team. |
 | `season` | `number \| bigint` | Season (4-digit year). |
-| `player_id` | `string` | ESPN player id from the roster entry. |
+| `player_id` | `string` | ESPN athlete id of the player; negative when the plays are filed to the team. |
 | `rusher_player_name` | `string` | Display name of the ball carrier on a rush -- the FIRST participant in that role on the play. |
-| `plays` | `number` | Total qualifying passing plays included in the WEPA calculation. |
-| `games` | `number` | Number of games included in the ATS summary. |
+| `plays` | `number` | Rushing plays counted in the season totals. |
+| `games` | `number` | Number of games counted. |
 | `team_games` | `number` | Games the team played, used as the per-game denominator. |
 | `TEPA` | `number` | Total EPA summed over every play. |
 | `EPAplay` | `number` | EPA generated per play. |
-| `yards` | `number \| bigint` | Total yards gained on the drive. |
+| `yards` | `number \| bigint` | Total rushing yards for the season. |
 | `success` | `number` | Success rate across the team plays. |
 | `rushing_td` | `number` | Rushing touchdowns. |
 | `fumbles` | `number` | Count of the ball carrier's rush attempts across the season whose play text mentions a fumble by either team. |
@@ -3204,8 +3229,8 @@ const rows = await sdv.cfb.loadCfbTeamSummaries({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `team_id` | `string` | ESPN team id. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
-| `division` | `string` | Division in the conference for the team. |
+| `pos_team` | `string` | Name of the team the row describes. |
+| `division` | `string` | Division of the team, such as "fbs". |
 | `conference` | `string` | Conference of the team. |
 | `season` | `number \| bigint` | Season (4-digit year). |
 | `passrate_off_n` | `number \| bigint` | Sample size behind passrate_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
@@ -4035,7 +4060,7 @@ const rows = await sdv.cfb.loadCfbAdvTeamGamelog({ seasons: 2024 });
 | `week` | `number \| bigint` | Game week of the season. |
 | `season_type` | `number` | ESPN season type (2 = regular, 3 = postseason). |
 | `game_id` | `string` | ESPN game identifier. |
-| `start_date` | `string` | Season start timestamp (ISO 8601, UTC). |
+| `start_date` | `string` | Kickoff date and time (ISO 8601, UTC). |
 | `team_id` | `string` | ESPN team id. |
 | `team` | `string` | Team name. |
 | `opponent_id` | `string` | ESPN team id of the opponent. |
@@ -4074,9 +4099,13 @@ const rows = await sdv.cfb.loadCfbAdvTeamGamelog({ seasons: 2024 });
 | `EPA_explosive_rushing_rate` | `number` | Explosive-play rate on rush plays, over ESPN's qualifying-play denominator. |
 | `EPA_non_explosive_rushing` | `number` | Total EPA on rush plays with explosive plays excluded. |
 | `EPA_non_explosive_rushing_per_play` | `number` | EPA per rush play with explosive plays excluded. |
+| `rushing_attempts` | `number \| bigint` | Team rushing attempts. |
+| `rushing_yards` | `number` | Team rushing yards. |
 | `passes` | `number \| bigint` | Number of pass plays the team ran. |
 | `pass_yards` | `number` | Total yards the team gained on pass plays. |
-| `yards_per_pass` | `number` | Team game yards per pass. |
+| `yards_per_pass` | `number` | Receiving yards per dropback, with a sack counted as a play of 0 yards. |
+| `sack_yards` | `number` | Yards lost to sacks, as a negative number or 0. |
+| `yards_per_dropback` | `number` | Net yards per pass play: pass_yards_net / passes, sacks taken off the yards. |
 | `passing_first_downs_created` | `number \| bigint` | Pass plays that gave the team a first down, by yards or by penalty. `passing_first_downs` is the part by yards. |
 | `passing_first_downs_created_rate` | `number` | Share of pass plays counted in `passing_first_downs_created`. |
 | `EPA_passing_overall` | `number` | Total EPA on pass plays. |
@@ -4158,7 +4187,7 @@ const rows = await sdv.cfb.loadCfbRatingsWeekly({ seasons: 2024 });
 | `fei_off` | `number` | Drive-level offensive rating at the snapshot week, from a ridge fit on per-drive EPA. |
 | `fei_def` | `number` | Drive-level defensive rating at the snapshot week, from the same per-drive ridge fit and on the same scale as fei_off. |
 | `fei_net` | `number` | fei_off minus fei_def at the snapshot week, the team's overall drive-efficiency rating. |
-| `games` | `number \| bigint` | Number of games included in the ATS summary. |
+| `games` | `number \| bigint` | Number of games counted, through the week of the row. |
 | `off_pace` | `number` | Scrimmage plays per game through the snapshot week, the tempo input consumed by the totals model. |
 | `off_rank` | `number \| bigint` | Dense rank of adj_off_epa in descending order within the snapshot week, so rank 1 is the most efficient offense at that point. |
 | `def_rank` | `number \| bigint` | Dense rank of adj_def_epa in ascending order within the snapshot week, so rank 1 is the stingiest defense at that point. |
@@ -5055,7 +5084,7 @@ const rows = await sdv.cfb.loadCfbTeamAdjustmentLedger({ seasons: 2024 });
 Release: [cfb_adjusted_breakdowns](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_adjusted_breakdowns) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_adjusted_breakdowns/cfb_adjusted_breakdowns_{season}.parquet`
 
 :::caution[Coverage]
-Seasons 2004+. 2004-2013 sit outside the tier fit (2014-2023): the frozen tiers and k apply to them unchanged. Play-by-play covers 67% of FBS-vs-FBS games in 2004 (50 teams have fewer than 6 games with play-by-play; 16 in 2005, 15 in 2006), 85% in 2005, 87% in 2006 and 90% in 2007 (97-100% from 2008), so before 2008 the opponent adjustment rests on partial schedules. On split-half reliability 2004 (only 20 of the 26 published breakdown-sides meet their tier's floor; standard-down defense 0.480) and 2007 (18 of 26; mean 0.492) fall below every 2014-2025 season, and success_rush offense's adjusted value is below 0.50 in 2009 (0.465) and 2010 (0.461). A 2026-10-11 audit found pre-2014 play-by-play yardage agreed poorly with the ESPN box score (2004-2006 near zero), before the 2026-11-22/23 rebuild and not re-measured since; these breakdowns use EPA, down and period, not yardage.
+Seasons 2004+. 2004-2013 sit outside the tier fit (2014-2023): the frozen tiers and k apply to them unchanged. Play-by-play covers 67% of FBS-vs-FBS games in 2004 (50 teams have fewer than 6 games with play-by-play; 16 in 2005, 15 in 2006), 85% in 2005, 87% in 2006 and 90% in 2007 (97-100% from 2008), so before 2008 the opponent adjustment rests on partial schedules. On split-half reliability 2004 (only 20 of the 26 published breakdown-sides meet their tier's floor; standard-down defense 0.480) and 2007 (18 of 26; mean 0.492) fall below every 2014-2025 season, and success_rush offense's adjusted value is below 0.50 in 2009 (0.465) and 2010 (0.461). Early play-by-play yardage agrees poorly with the ESPN box score. Measured in December 2026 on the rebuilt files, a team's rushing yards match exactly in 12% of team-games in 2004, 5% in 2005, 11% in 2006, 32% in 2007 and 63% in 2014 (within 5 yards: 56%, 50%, 59%, 72% and 87%). These breakdowns use EPA, down and period, not yardage.
 :::
 
 | option | type | required | description |
@@ -5244,29 +5273,29 @@ const rows = await sdv.cfb.loadCfbSpecialTeamsPhase({ seasons: 2024 });
 | `games` | `number \| bigint` | The team's FBS-vs-FBS games in the season's play-by-play (FCS opponents and one corrupt 2024 game are not counted): the per-game denominator. |
 | `punt_n` | `number \| bigint` | Opportunities in the phase: punts with EPA outside garbage time (the n in the shrinkage); null when none. |
 | `punt_epa_raw` | `number` | Raw value: the punting team's EPA per punt, mean over its opportunities outside garbage time; null when none. |
-| `punt_epa_shrunk` | `number` | Display value: punt EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 63.1); null when none. |
+| `punt_epa_shrunk` | `number` | Display value: punt EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. |
 | `punt_epa_per_game` | `number` | The shrunk punt EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. |
 | `punt_rank` | `number` | Rank of punt_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on punt_n not null. |
 | `kickoff_n` | `number \| bigint` | Opportunities in the phase: kickoffs with EPA outside garbage time (the n in the shrinkage); null when none. |
 | `kickoff_epa_raw` | `number` | Raw value: the kicking team's EPA per kickoff (the negative of the receiving team's EPA on the play), mean over its opportunities outside garbage time; null when none. |
-| `kickoff_epa_shrunk` | `number` | Display value: kickoff EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 160.2); null when none. |
+| `kickoff_epa_shrunk` | `number` | Display value: kickoff EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. |
 | `kickoff_epa_per_game` | `number` | The shrunk kickoff EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. |
 | `kickoff_rank` | `number` | Rank of kickoff_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on kickoff_n not null. |
 | `punt_return_n` | `number \| bigint` | Opportunities in the phase: opponent punts received with EPA outside garbage time (the n in the shrinkage); null when none. |
 | `punt_return_epa_raw` | `number` | Raw value: the receiving team's EPA per punt received (the negative of the punting team's EPA), mean over its opportunities outside garbage time; null when none. |
-| `punt_return_epa_shrunk` | `number` | Display value: punt return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 215.6); null when none. |
+| `punt_return_epa_shrunk` | `number` | Display value: punt return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. |
 | `punt_return_epa_per_game` | `number` | The shrunk punt return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. |
 | `punt_return_rank` | `number` | Rank of punt_return_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on punt_return_n not null. |
 | `kick_return_n` | `number \| bigint` | Opportunities in the phase: opponent kickoffs received with EPA outside garbage time (the n in the shrinkage); null when none. |
 | `kick_return_epa_raw` | `number` | Raw value: the receiving team's EPA per kickoff received, mean over its opportunities outside garbage time; null when none. |
-| `kick_return_epa_shrunk` | `number` | Display value: kick return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 119.5); null when none. Labeled noisier: kick returns are the one phase whose shrunk value was less reliable split-half than the raw value on 2014-2023 (.259 vs .267), so read it as a weak signal. |
+| `kick_return_epa_shrunk` | `number` | Display value: kick return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. Labeled noisier: kick returns are the one phase whose shrunk value was less reliable split-half than the raw value on 2014-2023 (.251 vs .260), so read it as a weak signal. |
 | `kick_return_epa_per_game` | `number` | The shrunk kick return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. Noisier phase: see kick_return_epa_shrunk. |
 | `kick_return_rank` | `number` | Rank of kick_return_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on kick_return_n not null. Noisier phase: see kick_return_epa_shrunk. |
 | `st_epa_per_game` | `number` | Special-teams EPA per game: the sum of the four phases' per-game values (a phase with no opportunities adds 0), kick returns included. Field goals are not included. |
 | `st_rank` | `number` | Rank of st_epa_per_game (highest = 1, ties averaged). |
 | `fg_att` | `number \| bigint` | Field-goal attempts rated: attempts outside garbage time with EPA, a make probability and a kicker id; null when none. |
 | `fg_moe_raw` | `number` | Raw field-goal makes over expected per attempt: mean of fg_made minus fg_make_prob over the team's rated attempts; null when none. |
-| `fg_moe_shrunk` | `number` | Display value: each kicker's makes over expected per attempt shrunk toward the season's league mean with a beta-binomial prior of 118.6 attempts (n / (n + 118.6)), averaged over the team's kickers by attempts; null when none. |
+| `fg_moe_shrunk` | `number` | Display value: each kicker's makes over expected per attempt shrunk toward the season's league mean with the beta-binomial prior in ``cfb_special_teams_phase``, averaged over the team's kickers by attempts; null when none. |
 | `fg_rank` | `number` | Rank of fg_moe_shrunk (highest = 1, ties averaged); a team with no rated attempt gets a trailing rank with no meaning, so filter on fg_att not null. |
 
 ## `loadCfbUsagePlayers`
@@ -7909,7 +7938,7 @@ const rows = await sdv.cfb.loadCfbPbpR({ seasons: 2024, columns: ['game_id', 'pl
 | `neutral_site` | `boolean` | TRUE/FALSE flag for if the game took place at a neutral site. |
 | `conference_game` | `boolean` | TRUE/FALSE flag for this game qualifying as a conference game. |
 | `season_type` | `string` | ESPN season type (2 = regular, 3 = postseason). |
-| `start_date` | `string` | Season start timestamp (ISO 8601, UTC). |
+| `start_date` | `string` | Kickoff time of the game (ISO 8601, UTC). |
 | `completed` | `boolean` | `TRUE` if the game is complete. |
 | `home_team_id` | `string` | ESPN home team id (parsed from `home_team_ref`). |
 | `home_team` | `string` | Home team name. |
@@ -7982,7 +8011,7 @@ const rows = await sdv.cfb.loadCfbPbpR({ seasons: 2024, columns: ['game_id', 'pl
 | `yds_punted` | `number` | Yards the ball traveled on the punt. |
 | `punt_returner_player_name` | `string` | Name of the punt returner. |
 | `yds_punt_return` | `number` | Yards gained on the punt return. |
-| `yds_punt_gained` | `number` | Net yards gained on the punt (punt distance minus return). |
+| `yds_punt_gained` | `number` | The play's `yards_gained` on punt plays; null otherwise. |
 | `punt_block_player_name` | `string` | Name of the player credited with blocking the punt. |
 | `punt_block_return_player_name` | `string` | Name of the player returning a blocked punt. |
 | `fg_kicker_player_name` | `string` | Name of the field goal kicker. |
@@ -8185,19 +8214,19 @@ const rows = await sdv.cfb.loadNcaaMfbPbp({ seasons: 2024, columns: ['contest_id
 | `down` | `number \| bigint` | Down on which the play was run, from 1 to 4. |
 | `distance` | `number \| bigint` | Yards to gain for a first down (or to the goal line in goal-to-go situations). |
 | `yard_line` | `string` | Ball position at the snap, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU42. |
-| `yard_line_side` | `string` | Which team's territory the ball was on at the snap ('OFF' own side, 'DEF' opponent side); pairs with yard_line_number for absolute field position. |
+| `yard_line_side` | `string` | Abbreviation of the team whose side of the field the ball is on at the snap, such as MSU. |
 | `yard_line_number` | `number \| bigint` | Yard line at the snap (0-50); pairs with yard_line_side for absolute field position. |
-| `play_type` | `string` | CFBD play type label (e.g. "Rush", "Pass Reception", "Field Goal Good"). |
+| `play_type` | `string` | Play type as a lower-case label, such as `rush`, `pass`, `kickoff`, `punt`, `extra_point` or `drive_start`. |
 | `clock` | `string` | Game clock display value at the play (`MM:SS`). |
 | `yards_gained` | `number \| bigint` | Yards gained by the offense on the play, negative for a loss. |
-| `formation` | `string` | Offensive formation or personnel grouping reported for the play (e.g. 'Shotgun', 'I-Formation'), when the source narrative names it. |
+| `formation` | `string` | Formation named in the play text: "Shotgun", "No Huddle" or "No Huddle-Shotgun". |
 | `passer` | `string` | Name of the player who threw the pass on the play, usually in "Last,First" form (e.g., "Rourke,Kurtis"). |
 | `rusher` | `string` | Name of the ball carrier on a rushing play, usually in "Last,First" form (e.g., "Joseph,Lexington"). |
 | `receiver` | `string` | Name of the targeted or receiving player on a pass play, usually in "Last,First" form (e.g., "Sarratt,Elijah"). |
 | `kicker` | `string` | Name of the player who kicked off, punted, or attempted the field goal/PAT on this play. |
 | `punter` | `string` | Name of the player who punted on this play. |
 | `returner` | `string` | Name of the player who fielded or returned the kickoff or punt on this play. |
-| `run_direction` | `string` | Hole or side the ball carrier ran through on a rush play (e.g. 'left end', 'right guard'), when the narrative reports it. |
+| `run_direction` | `string` | Direction of the run: "left", "middle" or "right"; null when the play text omits it. |
 | `qb_scramble` | `boolean` | Whether the play was a quarterback scramble; null on plays where it does not apply. |
 | `pass_complete` | `boolean` | Whether a pass attempt on this play was completed. |
 | `pass_depth` | `string` | Depth classification of a pass attempt (e.g. 'short', 'deep'), when the narrative reports it. |
@@ -8208,8 +8237,27 @@ const rows = await sdv.cfb.loadNcaaMfbPbp({ seasons: 2024, columns: ['contest_id
 | `hurrier_2` | `string` | Name of the second hurrier, when the text names two ("QB hurried by A and B"); null otherwise. |
 | `broken_up_by` | `string` | Name of the defender the text says broke up the pass ("broken up by Last,First"), as the page prints it. |
 | `forced_by` | `string` | Name of the defender the text says forced the fumble ("forced by Last,First"), as the page prints it. |
+| `fumble_recovered_by` | `string` | Name of the player the play text says recovered the last fumble, as the page prints it; TEAM or null when the text names only the team. |
+| `fumble_recovery_team` | `string` | Name of the team that recovered the last fumble; null when there was no recovery, or when the text calls the team by a name that can't be matched to either side. |
 | `holder` | `string` | Name of the holder on a kick try or field goal, from the text's "(H: Last,First, LS: ...)" note. |
 | `long_snapper` | `string` | Name of the long snapper on a kick try or field goal, from the text's "(H: ..., LS: Last,First)" note. |
+| `air_yards` | `number \| bigint` | Yards from the line of scrimmage to the spot of the catch, or to the spot an incomplete pass was thrown to; negative behind the line. Null when the play text names no spot, or writes it in the wrong team's code. |
+| `pass_breakup` | `number` | 1 when the play text says a defender broke up the pass ("broken up by"), else 0. Null in a game whose text never uses the newer wording. |
+| `qb_hurry` | `number` | 1 when the play text says the quarterback was hurried ("QB hurried by"), else 0. |
+| `kickoff_onside` | `number` | 1 when the kickoff was an onside kick, else 0. |
+| `touchback` | `number` | 1 when the play text calls a touchback, else 0. End-zone interceptions and fumbles count as well as kicks. |
+| `muffed` | `number` | 1 when the play text says a kick was muffed, else 0. |
+| `muffed_player_name` | `string` | Name of the player the play text says muffed the kick; null on other plays. |
+| `kick_blocked` | `number` | 1 when the play text says a punt, field goal or try was blocked, else 0. |
+| `kick_block_player_name` | `string` | Name of the player the play text credits with blocking the kick; null when none is named and on other plays. |
+| `penalty_declined` | `number` | 1 when the play text says a penalty was declined, else 0. |
+| `penalty_offset` | `number` | 1 when the play text says penalties offset, else 0. |
+| `replay_or_challenge` | `number` | 1 when the play text mentions a replay review or a coach's challenge, else 0. Null in a game whose text never uses the newer wording. |
+| `replay_or_challenge_result` | `string` | Outcome of the review or challenge as the play text gives it, such as "upheld" or "reversed"; null on other plays. |
+| `timeout_team` | `string` | Team the play text charges the timeout to, without its ranking; null on an official's timeout and on other plays. |
+| `qb_spike` | `number` | 1 when the quarterback spiked the ball to stop the clock, else 0. Null in a game whose text never uses the newer wording. |
+| `targeting` | `number` | 1 when the ruling on the play includes a targeting foul, else 0; a review that only checks for targeting does not count. |
+| `lateral` | `number` | 1 when the play text describes a lateral, else 0. |
 | `kick_yards` | `number \| bigint` | Yards traveled on a kickoff. |
 | `return_yards` | `number \| bigint` | Return yards on a kickoff or punt, parsed from the play text's "return N yards"; null on all other plays (interception and fumble returns are not captured) and on kicks with no return. |
 | `punt_yards` | `number \| bigint` | Gross yards traveled on a punt, before any return. |
@@ -8219,8 +8267,8 @@ const rows = await sdv.cfb.loadNcaaMfbPbp({ seasons: 2024, columns: ['contest_id
 | `is_touchdown` | `boolean` | Whether the play resulted in a touchdown. |
 | `is_safety` | `boolean` | Whether the play resulted in a safety. |
 | `is_fumble` | `boolean` | Whether a fumble occurred on the play, regardless of which team recovered it. |
-| `is_turnover` | `boolean` | True when the play resulted in a turnover. |
-| `turnover_type` | `string` | Kind of turnover on the play, if any (e.g. 'interception', 'fumble lost'); null when no turnover occurred. |
+| `is_turnover` | `boolean` | True when the play is a turnover; null on most other plays. |
+| `turnover_type` | `string` | Kind of turnover: `interception`, `fumble` or `downs`; null when there was none. |
 | `out_of_bounds` | `boolean` | True when the play text mentions "out of bounds", false otherwise; null on non-play rows (drive starts, period markers, timeouts, coin tosses). |
 | `no_play` | `boolean` | Whether the play was negated (e.g. by a penalty on the preceding down) and is excluded from drive/stat totals. |
 | `fair_catch` | `boolean` | Whether the returner called a fair catch on a kickoff or punt. |
@@ -8230,9 +8278,9 @@ const rows = await sdv.cfb.loadNcaaMfbPbp({ seasons: 2024, columns: ['contest_id
 | `penalty_player` | `string` | Name of the player penalized on the play, when a penalty occurred. |
 | `penalty_yards` | `number \| bigint` | Yards assessed for the penalty on the play; null when no penalty occurred. |
 | `end_yard_line` | `string` | Ball position at the end of the play, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU34. |
-| `play_text` | `string` | Free-form text description of the play from the CFBD feed. |
-| `espn_game_id` | `string` |  |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `play_text` | `string` | Play description as written on stats.ncaa.org. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadNcaaMfbPbpCfbfastr`
 
@@ -8257,18 +8305,18 @@ const rows = await sdv.cfb.loadNcaaMfbPbpCfbfastr({ seasons: 2024, columns: ['ga
 
 | col_name | type | description |
 |---|---|---|
-| `game_id` | `string` | ESPN game identifier. |
+| `game_id` | `string` | stats.ncaa.org contest id of the game, as an integer. The ESPN id is in `espn_game_id`. |
 | `id_play` | `string` | Unique play identifier, made of the `game_id` followed by the `game_play_number` padded to four digits. |
 | `drive_id` | `string` | Unique drive identifier, made of the `game_id` followed by the `drive_number` padded to two digits. |
 | `game_play_number` | `number \| bigint` | Sequential play number within the game (excludes timeouts/end markers). |
 | `half_play_number` | `number \| bigint` | Sequential play number within the half. |
 | `drive_play_number` | `number \| bigint` | Sequential play number within the drive. |
 | `drive_number` | `number \| bigint` | Sequential drive number within the game, counting both teams' drives. |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
-| `year` | `number \| bigint` | Four-digit season year (e.g. 2019). |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
+| `year` | `number \| bigint` | Season, as the year it starts in. |
 | `week` | `number \| bigint` | Game week of the season. |
 | `period` | `number \| bigint` | Period (quarter) number. |
-| `half` | `number \| bigint` | Half indicator (1 or 2). |
+| `half` | `number \| bigint` | Half of the game: 1 or 2, and 3 for overtime. |
 | `clock.minutes` | `number \| bigint` | Minutes remaining on the game clock at the start of the play (cfbfastR schema column). |
 | `clock.seconds` | `number \| bigint` | Seconds remaining within the current minute on the game clock at the start of the play (cfbfastR schema column). |
 | `TimeSecsRem` | `number \| bigint` | Seconds remaining in regulation at the start of the play, counting down from 3600 across all four quarters. |
@@ -8297,7 +8345,7 @@ const rows = await sdv.cfb.loadNcaaMfbPbpCfbfastr({ seasons: 2024, columns: ['ga
 | `yards_gained` | `number \| bigint` | Yards gained on the play, negative for a loss. |
 | `play_type` | `string` | CFBD play type label (e.g. "Rush", "Pass Reception", "Field Goal Good"). |
 | `orig_play_type` | `string` | Play type as a lowercase category label, such as `rush`, `extra_point` or `period_marker`. |
-| `play_text` | `string` | Free-form text description of the play from the CFBD feed. |
+| `play_text` | `string` | Play description as written on stats.ncaa.org. |
 | `rush` | `boolean` | True when the play is a rush. |
 | `rush_td` | `boolean` | True when the play is a rushing touchdown. |
 | `pass` | `boolean` | True when the play is a pass play. |
@@ -8354,6 +8402,32 @@ const rows = await sdv.cfb.loadNcaaMfbPbpCfbfastr({ seasons: 2024, columns: ['ga
 | `long_snapper_player_name` | `string` | Long snapper on a kick try or field goal, from the text's "(H: ..., LS: ...)" note, as "First Last". |
 | `formation` | `string` | The page's own formation label at the start of the play text ('Shotgun', 'No Huddle-Shotgun', 'Wildcat', 'Pistol', ...); null when the text names none. |
 | `out_of_bounds` | `boolean` | Whether the play text says the ball carrier went out of bounds. |
+| `qb_scramble` | `boolean` | True when the play was a quarterback scramble, False on other runs; null on a play that was never a run. |
+| `run_direction` | `string` | Direction of the run: "left", "middle" or "right"; null when the play text omits it. |
+| `pass_depth` | `string` | Depth of the pass as the play text gives it, "short" or "deep"; null when the text omits it. |
+| `pass_direction` | `string` | Side of the field the pass was thrown to, "left", "middle" or "right"; null when the play text omits it. |
+| `air_yards` | `number \| bigint` | Yards from the line of scrimmage to the spot of the catch, or to the spot an incomplete pass was thrown to; negative behind the line. Null when the play text names no spot, or writes it in the wrong team's code. |
+| `pass_breakup` | `boolean` | True when the play text says a defender broke up the pass ("broken up by"), else False. Null in a game whose text never uses the newer wording. |
+| `qb_hurry` | `boolean` | True when the play text says the quarterback was hurried ("QB hurried by"), else False. Null on the rows that only sum up an overtime drive. |
+| `kickoff_onside` | `boolean` | True when the kickoff was an onside kick, else False. |
+| `touchback` | `boolean` | True when the play text calls a touchback, else False. End-zone interceptions and fumbles count as well as kicks. Null on the rows that only sum up an overtime drive. |
+| `kickoff_tb` | `boolean` | True on a kickoff ruled a touchback, and from 2018 on a kickoff caught by fair catch inside the 25, which the rules spot like a touchback; False on other rows. Null on the rows that only sum up an overtime drive. |
+| `punt_tb` | `boolean` | True on a punt ruled a touchback; False on other rows. Null on the rows that only sum up an overtime drive. |
+| `kickoff_fair_catch` | `boolean` | True when the kickoff was caught by fair catch; False on other rows. Null on the rows that only sum up an overtime drive. |
+| `kickoff_oob` | `boolean` | True when the text says the kickoff itself went out of bounds, not its returner; False on other rows. Null on the rows that only sum up an overtime drive. |
+| `punt_oob` | `boolean` | True when the text says the punt itself went out of bounds, not its returner; False on other rows. Null on the rows that only sum up an overtime drive. |
+| `kickoff_downed` | `boolean` | True when the text says the kickoff was downed; False when it states another outcome and on other rows; null on a kickoff with no stated outcome. |
+| `punt_downed` | `boolean` | True when the text says the punt was downed, which pages stopped saying about 2022; False when it states another outcome and on other rows; null on a punt with no stated outcome, which can be a downed one. |
+| `muffed` | `boolean` | True when the play text says a kick was muffed, else False. Null on the rows that only sum up an overtime drive. |
+| `muffed_player_name` | `string` | Name of the player the play text says muffed the kick; null on other plays. |
+| `kick_blocked` | `boolean` | True when the play text says a punt, field goal or try was blocked, else False. Null on the rows that only sum up an overtime drive. |
+| `kick_block_player_name` | `string` | Name of the player the play text credits with blocking the kick; null when none is named and on other plays. |
+| `replay_or_challenge` | `number \| bigint` | 1 when the play text mentions a replay review or a coach's challenge, else 0. Null in a game whose text never uses the newer wording. |
+| `replay_or_challenge_result` | `string` | Outcome of the review or challenge as the play text gives it, such as "upheld" or "reversed"; null on other plays. |
+| `timeout_team` | `string` | Team the play text charges the timeout to, without its ranking; null on an official's timeout and on other plays. |
+| `qb_spike` | `boolean` | True when the quarterback spiked the ball to stop the clock, else False. Null in a game whose text never uses the newer wording. |
+| `targeting` | `boolean` | True when the ruling on the play includes a targeting foul, else False; a review that only checks for targeting does not count. Null on the rows that only sum up an overtime drive. |
+| `lateral` | `boolean` | True when the play text describes a lateral, else False. Null on the rows that only sum up an overtime drive. |
 | `yds_rushed` | `number \| bigint` | Yards gained on the rush, negative when the play lost yardage. |
 | `yds_receiving` | `number \| bigint` | Receiving yards gained on the play, negative when the catch lost yardage. |
 | `yds_sacked` | `number \| bigint` | Yards lost on the sack, given as a positive number. |
@@ -8376,7 +8450,19 @@ const rows = await sdv.cfb.loadNcaaMfbPbpCfbfastr({ seasons: 2024, columns: ['ga
 | `change_of_pos_team` | `boolean` | Binary flag for change of possession-team on the play. |
 | `play_after_turnover` | `boolean` | True when the play comes right after a turnover. |
 | `n_plays_in_game` | `number` | Total number of plays in the game this row belongs to, repeated on every row for convenience. |
-| `espn_game_id` | `string` |  |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
+| `ep_before` | `number` | Expected points of the offense at the snap (kickoff from the touchback spot; try 0.92). An overtime snap outside a two-point shootout takes the overtime drive model's P(touchdown) x 7 + P(field goal) x 3 at its down, distance and yards to goal (4.67 at 1st and 10 from the 25), as the ESPN path does. |
+| `ep_after` | `number` | Expected points of the same offense after the play: the next live snap's EP (negated on a change of possession), the points on a scoring play or try, 0 at the end of a half and after an overtime possession that does not score; null on an unresolved transition (no later live play yet in a game not over), so a made field goal still carries 3. |
+| `EPA` | `number` | ep_after - ep_before; 0 on a timeout, period marker or other dead ball; null where ep_after is. |
+| `wp_before` | `number` | Offense win probability at the snap from wp_naive (no spread); timeouts counted from the page's "Timeout \<team\>" rows, starting at 3 per team per half and 1 per overtime window, each named timeout charging its team once (an adjacent repeat counts once, never below 0); a try holds the expected board at the ensuing kickoff. |
+| `wp_after` | `number` | Offense win probability after the play (the next live snap's WP from this offense's view); 1 or 0 (0.5 on a tie) once the game is over and no live play follows; an overtime try in a game not over carries the overtime rules' value; null on any other unresolved transition (no later live play yet in a game not over). |
+| `wpa` | `number` | wp_after - wp_before; 0 on a timeout, period marker or other dead ball; null where wp_after is. |
+| `def_wp_before` | `number` | Defense win probability at the snap (1 - wp_before). |
+| `def_wp_after` | `number` | Defense win probability after the play (1 - wp_after). |
+| `home_wp_before` | `number` | Home team win probability at the snap. |
+| `away_wp_before` | `number` | Away team win probability at the snap. |
+| `home_wp_after` | `number` | Home team win probability after the play. |
+| `away_wp_after` | `number` | Away team win probability after the play. |
 
 ## `loadNcaaMfbDrives`
 
@@ -8405,19 +8491,19 @@ const rows = await sdv.cfb.loadNcaaMfbDrives({ seasons: 2024 });
 | `drive_number` | `number \| bigint` | Sequence number of the drive within the game, counted across both teams and starting at 1. |
 | `quarter` | `number \| bigint` | Quarter in which the drive started (1-4 for regulation, 5+ for overtime periods). |
 | `period` | `number \| bigint` | Period (quarter) number. |
-| `team` | `string` | Team name. |
+| `team` | `string` | Name of the team in possession on the drive. |
 | `start_period` | `number \| bigint` | Period of the game in which the drive started, with 1-4 for the four quarters. |
-| `start_how` | `string` | How the drive began (e.g. 'Kickoff', 'Interception', 'Fumble', 'Downs', 'Punt'). |
+| `start_how` | `string` | How the drive began: KO (kickoff), PUNT, DOWNS, INT (interception), FUMB (fumble), FGA (field goal attempt) or UNKNOWN. |
 | `start_clock` | `string` | Game clock when the drive started, as time remaining in the period in MM:SS format. |
 | `start_yard_line` | `string` | Field position where the drive started, as a team abbreviation for the side of the field followed by the yard line, such as MSU25. |
 | `end_period` | `number \| bigint` | Period of the game in which the drive ended, with 1-4 for the four quarters. |
-| `end_how` | `string` | How the drive ended (e.g. 'Touchdown', 'Punt', 'Interception', 'Fumble', 'End of Half'). |
+| `end_how` | `string` | How the drive ended, such as PUNT, TD, FG, DOWNS, INT, FUMB or HALF. |
 | `end_clock` | `string` | Game clock when the drive ended, as time remaining in the period in MM:SS format. |
 | `end_yard_line` | `string` | Field position where the drive ended, as a team abbreviation for the side of the field followed by the yard line, such as DUQ31. |
 | `n_plays` | `number \| bigint` | Number of plays run during the drive. |
 | `yards` | `number \| bigint` | Net yards gained on the drive, negative when the team lost ground. |
-| `espn_game_id` | `string` |  |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadNcaaMfbSchedule`
 
@@ -8442,20 +8528,20 @@ const rows = await sdv.cfb.loadNcaaMfbSchedule({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `team_id` | `string` | ESPN team id. |
-| `team_name` | `string` | Team nickname. |
-| `date` | `string` | Date of the poll release. |
-| `opponent_id` | `string` | ESPN team id of the opponent. |
-| `opponent` | `string` | Opponent team name. |
-| `result` | `string` | Drive result code (e.g. `PUNT`, `TD`). |
-| `outcome` | `string` | Result of the game from the home team's perspective (e.g. 'W', 'L', 'T'). |
-| `team_score` | `number \| bigint` | Offense team score at the time of the play. |
-| `opponent_score` | `number \| bigint` | Defense / opponent team score at the time of the play. |
+| `team_id` | `string` | stats.ncaa.org team id for the season; not the ESPN team id. |
+| `team_name` | `string` | Team name as shown on its stats.ncaa.org page, which can include the record and a bowl note. |
+| `date` | `string` | Game date (MM/DD/YYYY). |
+| `opponent_id` | `string` | stats.ncaa.org team id of the opponent; not the ESPN team id. |
+| `opponent` | `string` | Opponent as listed on the schedule, with "@ " in front for road games. |
+| `result` | `string` | Result as text, such as "L 21-24". |
+| `outcome` | `string` | W when the row's team won, L when it lost. |
+| `team_score` | `number \| bigint` | Final score of the row's team. |
+| `opponent_score` | `number \| bigint` | Final score of the opponent. |
 | `contest_id` | `string` | NCAA stats-site contest identifier for the game, stored as a numeric string (e.g., "5361965"); null for a few games. |
 | `attendance` | `number \| bigint` | Reported attendance at the game. |
 | `academic_year` | `number` | Academic year the game was played in (the ENDING year of the fall/spring split, e.g. 2025 for the 2024 fall season) -- distinct from `season`, which is the STARTING year. |
-| `espn_game_id` | `string` |  |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadNcaaMfbRosters`
 
@@ -8480,22 +8566,22 @@ const rows = await sdv.cfb.loadNcaaMfbRosters({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `team_id` | `string` | ESPN team id. |
-| `team_name` | `string` | Team nickname. |
-| `player_id` | `string` | ESPN player id from the roster entry. |
-| `player_name` | `string` |  |
+| `team_id` | `string` | stats.ncaa.org team id for the season; not the ESPN team id. |
+| `team_name` | `string` | Name of the team as stats.ncaa.org lists it. |
+| `player_id` | `string` | stats.ncaa.org player id. |
+| `player_name` | `string` | Name of the player as listed on the roster. |
 | `jersey` | `string` | Jersey number. |
 | `statcrew_jersey` | `string` | Jersey number as recorded in the NCAA StatCrew roster feed; can differ from the number a player actually wears on a given game day. |
-| `player_class` | `string` | Player's academic/eligibility class (e.g. 'FR', 'SO', 'JR', 'SR', 'GR'). |
-| `position` | `string` | Athlete position. |
-| `height` | `string` | Listed height (inches). |
+| `player_class` | `string` | Class year, such as "Fr.", "So.", "Jr." or "Sr."; "---" when not listed. |
+| `position` | `string` | Position listed on the roster. |
+| `height` | `string` | Height as feet and inches ("6-2"); "-" when not listed. |
 | `weight` | `number \| bigint` | Listed weight (lbs). |
 | `hometown` | `string` |  |
 | `high_school` | `string` | Name of the high school the player attended, as listed on the NCAA roster (e.g., "Quince Orchard HS"); null when the roster omits it. |
 | `games_played` | `number \| bigint` |  |
 | `games_started` | `number \| bigint` | Number of games the player started during the season, as recorded on the NCAA roster (e.g., 12). |
 | `academic_year` | `number` | Academic year the roster snapshot covers (the ENDING year of the fall/spring split) -- distinct from `season`, which is the STARTING year. |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadNcaaMfbTeams`
 
@@ -8556,17 +8642,21 @@ const rows = await sdv.cfb.loadNcaaMfbTeamStats({ seasons: 2024 });
 | `contest_id` | `string` | stats.ncaa.org contest identifier for the game, stored as a numeric string (e.g., "5336664"); it repeats on every row of the game, one row per category, stat and period. |
 | `category` | `string` | stats.ncaa.org box-score section the stat belongs to (Passing, Rushing, First Downs, Total Offense, Kicking, Punt Returns, Kickoffs and KO Returns, Sacks, Passes Defended); not a CFBD category. |
 | `stat` | `string` |  |
-| `period` | `string` | Period (quarter) number. |
+| `period` | `string` | Period the value covers: "total", a quarter such as "1st Quarter" or an overtime such as "1stOT". |
 | `away_team` | `string` | Away team name. |
 | `away_value` | `string` | Team-stat value for the away team; each row is one stat category for one game, wide by side. |
 | `home_team` | `string` | Home team name. |
 | `home_value` | `string` | Team-stat value for the home team; each row is one stat category for one game, wide by side. |
-| `espn_game_id` | `string` |  |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadNcaaMfbPlayerStats`
 
 Release: [ncaa_mfb_player_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_stats) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mfb_player_stats/ncaa_mfb_player_stats_{season}.parquet`
+
+:::caution[Coverage]
+The statistics depend on the season. The 2013 to 2019 files only list who played, with no numbers; 2020 to 2024 have rushing, passing and receiving; defense, kicking and punt returns start in 2025. For tackles for loss, sacks and other defensive credits before 2025, use load_ncaa_mfb_player_defense.
+:::
 
 | option | type | required | description |
 |---|---|---|---|
@@ -8588,22 +8678,26 @@ const rows = await sdv.cfb.loadNcaaMfbPlayerStats({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `contest_id` | `string` | NCAA stats contest identifier for the game (e.g., "5336664"). |
-| `team_id` | `string` | ESPN team id. |
+| `team_id` | `string` | stats.ncaa.org team id, which changes every season; not the ESPN team id. |
+| `team` | `string` | Name of the player's team, as stats.ncaa.org lists it. |
+| `player_id` | `string` | stats.ncaa.org player id, new every season; null on TEAM and team-name rows, which hold team totals. |
 | `number` | `string` |  |
-| `name` | `string` | Position name (e.g. `Quarterback`). |
-| `position` | `string` | Athlete position. |
+| `name` | `string` | Player name; "TEAM" and team-name rows hold team totals. |
+| `position` | `string` | Position of the player as listed in the box score. |
+| `g` | `string` | Games played, as text: "1" in almost every row. Filled only on the 2020 rushing rows and the 2023 rows of category "other", null elsewhere. |
 | `rush_attempts` | `string` | Rushing attempts (carries) for the game. Populated only on this player-game's 'rushing' category row and null otherwise. |
+| `rush_net_yards` | `string` | Net rushing yards, rush_yds_gained minus rush_yds_lost. Filled only in 2020; in other seasons subtract the two. |
 | `rush_yds_gained` | `string` | Total positive rushing yards gained on carries, before subtracting yards lost to tackles for loss. |
 | `rush_yds_lost` | `string` | Total rushing yards lost to tackles for loss on carries. |
-| `yds_rush` | `string` | Net rushing yards (rush_yds_gained minus rush_yds_lost). |
+| `yds_rush` | `string` | Net rushing yards per carry (rush_yds_gained minus rush_yds_lost, divided by rush_attempts), not the rushing total. |
 | `rush_tds` | `string` | Rushing touchdowns for the game. Populated only on this player-game's 'rushing' category row (null on the 'passing'/'receiving' rows for the same player-game) -- the loader returns one row per player-game-category. |
 | `rush_long` | `string` | Longest single rush of the game. |
-| `category` | `string` | CFBD stats category name (e.g. passing, rushing, defensive). |
-| `espn_game_id` | `string` |  |
+| `category` | `string` | stats.ncaa.org box-score section of the row, such as passing, rushing, receiving, defense, kicking or other. Columns of other sections are null. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
 | `pass_attempts` | `string` | Pass attempts for the game. Populated only on this player-game's 'passing' category row (null on the 'rushing'/'receiving' rows for the same player-game) -- the loader returns one row per player-game-category. |
 | `completions` | `string` | Pass completions for the game. Populated only on this player-game's 'passing' category row and null otherwise. |
 | `pass_yards` | `string` | Passing yards for the game. Populated only on this player-game's 'passing' category row and null otherwise. |
-| `interceptions` | `string` | Passing interceptions. |
+| `interceptions` | `string` | Interceptions thrown. |
 | `pass_tds` | `string` | Passing touchdowns thrown for the game. Populated only on this player-game's 'passing' category row (null on the 'rushing'/'receiving' rows for the same player-game) -- the loader returns one row per player-game-category. |
 | `pass_eff` | `string` | Passer efficiency rating for the game, per the NCAA passer-rating formula. |
 | `yds_per_completion` | `string` | Passing yards divided by completions. |
@@ -8614,10 +8708,10 @@ const rows = await sdv.cfb.loadNcaaMfbPlayerStats({ seasons: 2024 });
 | `yards_per_reception` | `string` | Receiving yards divided by receptions. |
 | `rec_td` | `string` | Receiving touchdowns. |
 | `long_rec` | `string` | Longest reception of the game. |
-| `yds` | `string` | Yards recorded for the player in the stat category of the row (can be negative). |
-| `plays` | `string` | Total qualifying passing plays included in the WEPA calculation. |
+| `yds` | `string` | Total offense yards, rushing and passing together (can be negative). |
+| `plays` | `string` | Total offense plays. |
 | `pbu` | `string` | Passes broken up. |
-| `int` | `string` | Binary flag for an interception. |
+| `int` | `string` | Interceptions made on defense. |
 | `intyds` | `string` | Interception return yards (can be negative). |
 | `int_ret_tds` | `string` | Touchdowns scored on interception returns. |
 | `pdef` | `string` | Passes defended, as emitted by the feed with a decimal component (e.g. '7.00'). |
@@ -8636,7 +8730,50 @@ const rows = await sdv.cfb.loadNcaaMfbPlayerStats({ seasons: 2024 });
 | `punt_ret_yds` | `string` | Punt return yards (can be negative). |
 | `punt_ret_tds` | `string` | Touchdowns scored on punt returns. |
 | `long_pr` | `string` | Longest punt return, in yards. |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
+
+## `loadNcaaMfbPlayerDefense`
+
+Release: [ncaa_mfb_player_defense](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_defense) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mfb_player_defense/ncaa_mfb_player_defense_{season}.parquet`
+
+:::caution[Coverage]
+Tackles for loss, sacks, quarterback hurries, pass breakups, forced fumbles and fumble recoveries per player and game, counted from the stats.ncaa.org play text by cfb_ncaa_player_defense, for games of Division I teams. One row per player credited with at least one of them in a game, so a player with none has no row. These are not the official box score: they match the official team totals of 180 games from 2014 to 2019 in 92 to 99 percent of team-games, by statistic. Tackles are not counted; load_ncaa_mfb_player_stats has the official tackles, sacks and breakups from 2025 on. A sack that lost no yards counts as a sack but not as a tackle for loss, so sacks can be higher than tfl. Credits the text gives to nobody by name are on a TEAM row; drop it before ranking players. Names are as the page prints them and there is no player id, so one player can be spelled two ways from game to game. A game no player is credited in has no rows. Season is the year the season starts in.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2013) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadNcaaMfbPlayerDefense({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.cfb.load_ncaa_mfb_player_defense(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaMfbPlayerDefenseRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `contest_id` | `string` | stats.ncaa.org contest id, as text. |
+| `team` | `string` | Team the player was defending for, as the page's drive titles name it. |
+| `player` | `string` | Defender's name as the page prints it. TEAM holds the credits the text gives to nobody by name. |
+| `solo_tfl` | `number \| bigint` | Tackles for loss the player made alone. |
+| `assist_tfl` | `number \| bigint` | Tackles for loss the player shared with one teammate. |
+| `tfl` | `number` | Tackles for loss, with a shared one counted as half. Sacks that lost yards are included. |
+| `tfl_yards` | `number` | Yards lost on the player's tackles for loss, halved when shared. It follows the play text, where a fumble rolling back can add dozens of yards. |
+| `sacks` | `number` | Sacks, with a shared one counted as half. A sack that lost no yards counts here but not in `tfl`. |
+| `sack_yards` | `number` | Yards lost on the player's sacks, halved when shared. |
+| `qb_hurries` | `number \| bigint` | Quarterback hurries the play text credits to the player. |
+| `pass_breakups` | `number \| bigint` | Passes the player broke up. |
+| `forced_fumbles` | `number \| bigint` | Fumbles the play text credits to the player, or lost on a sack that names only the sacker. |
+| `fumble_recoveries` | `number \| bigint` | Opponent fumbles the player recovered. A team falling on its own fumble does not count. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest, as text; null when no match was found. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadNcaaMfbOfficials`
 
@@ -8663,9 +8800,9 @@ const rows = await sdv.cfb.loadNcaaMfbOfficials({ seasons: 2024 });
 |---|---|---|
 | `contest_id` | `string` | stats.ncaa.org contest (game) identifier for the game the official worked, stored as a numeric string (e.g., "5336664"). |
 | `role` | `string` |  |
-| `official` | `string` | Flag indicating that the media item comes from the official league feed rather than an editorial source. |
-| `espn_game_id` | `string` |  |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `official` | `string` | Name of the official. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadNcaaMfbLinescore`
 
@@ -8693,14 +8830,14 @@ const rows = await sdv.cfb.loadNcaaMfbLinescore({ seasons: 2024 });
 | `contest_id` | `string` | NCAA stats contest identifier for the game, stored as a string (e.g., "5336664"). |
 | `team` | `string` | Team name. |
 | `home_away` | `string` | `home` or `away`. |
-| `period` | `string` | Period (quarter) number. |
-| `points` | `number \| bigint` | Total points accumulated by the school in the poll's weighted voting. |
+| `period` | `string` | Period: 1 to 4 for the quarters, then `1OT`, `2OT` and so on. |
+| `points` | `number \| bigint` | Points the team scored in the period. |
 | `final` | `number \| bigint` | Team's final score for the game, repeated on each period row of that team's linescore. |
-| `game_date` | `string` | Kickoff date-time (ISO 8601, UTC). |
-| `venue` | `string` | Venue name. |
+| `game_date` | `string` | Scheduled kickoff as listed on stats.ncaa.org, as text ("MM/DD/YYYY HH:MM AM"). |
+| `venue` | `string` | Stadium and city. |
 | `attendance` | `number \| bigint` | Reported attendance at the game. |
-| `espn_game_id` | `string` |  |
-| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+| `espn_game_id` | `string` | ESPN game id matched to the NCAA contest; null when no match was found. |
+| `season` | `number \| bigint` | Season, as the year it starts in. |
 
 ## `loadCfbGroups`
 
@@ -9861,5 +9998,552 @@ const rows = await sdv.cfb.loadCfbAdvTeamUsage({ seasons: 2026 });
 | `game_id` | `string` | ESPN game id of the game the row covers (Int64), stamped on every row by the producer. |
 | `season` | `number \| bigint` | Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. |
 | `week` | `number \| bigint` | ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. |
+
+## `loadCfbPaperIndexGames`
+
+Release: [cfb_paper_index_games](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_paper_index_games) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_paper_index_games/cfb_paper_index_games_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, team), two per game: the Paper Index (the win share each team's play deserved) and the eight margins it is fitted on, built from load_espn_cfb_pbp plays. Games need at least 20 scrimmage snaps on both sides. Shares are fitted on who won, so read them as a description of a finished game, not as a forecast; paper_index_span says which seasons the fit saw. Published 2004-2026.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2004) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadCfbPaperIndexGames({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.cfb.load_cfb_paper_index_games(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadCfbPaperIndexGamesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | ESPN game id, typed as the released pbp's game_id (Int64 in espn_cfb_pbp and espn_nfl_pbp). |
+| `team_id` | `string` | ESPN id of the team the row describes, typed as the released pbp's pos_team_id (Int64 in espn_cfb_pbp and espn_nfl_pbp). |
+| `season` | `number \| bigint` | Season of the game, as the pbp keys it (CFB and NFL starting year). |
+| `season_type` | `number \| bigint` | ESPN season type of the game (seasonType): 2 regular season, 3 postseason. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type. |
+| `won` | `boolean` | Whether the team outscored its opponent (final score from the game's last play). |
+| `paper_share` | `number` | The team's Paper Index share in [0, 1]: its deserved-win probability from the eight margins through the league's fitted intercept-free logistic. |
+| `opp_share` | `number` | The opponent's Paper Index share; paper_share + opp_share = 1. |
+| `success_margin` | `number` | Team EPA success rate minus the opponent's, over scrimmage snaps. |
+| `explosive_margin` | `number` | Team explosive-play rate (EPA_explosive) minus the opponent's, over scrimmage snaps. |
+| `explosive_epa_margin` | `number` | Team explosiveness (mean EPA per successful snap) minus the opponent's. |
+| `opp_conversion_margin` | `number` | Team scoring-opportunity conversion (share of opportunity drives that scored; 0.5 with no opportunities) minus the opponent's. |
+| `pts_per_opp_margin` | `number` | Team points per scoring opportunity minus the opponent's (NFL counts made field goals; no opportunities takes the league's train-season average). |
+| `field_position_margin` | `number` | Expected points of the team's average drive start on the league's bundled EP-by-yardline curve minus the opponent's. |
+| `havoc_margin` | `number` | Havoc rate the team's defense created (havoc allowed on opponent snaps) minus the havoc rate its offense allowed. |
+| `turnovers_margin` | `number` | Turnovers the opponent's offense committed minus the team's. |
+| `paper_index_span` | `string` | How the season relates to the fit: "train" (2016-2023), "holdout" (2024-2025) or "out_of_span". |
+
+## `loadCfbMatchupFeatures`
+
+Release: [cfb_matchup_features](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_features) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_features/cfb_matchup_features_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, FBS team): what the team had done before kickoff. Every value is computed from the team's plays in games dated strictly before this one, on offense (off_) and against its opponents (def_), so the frame can feed a pregame model without look-ahead; a team's first game of the season is null. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale, so refit what was trained on them. Published 2014-2026.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2014) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadCfbMatchupFeatures({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.cfb.load_cfb_matchup_features(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadCfbMatchupFeaturesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season of the game (Int64), the calendar year it started in. |
+| `week` | `number \| bigint` | Week of the game as CollegeFootballData numbers it (Int64). |
+| `season_type` | `string` | "regular" or "postseason". |
+| `game_id` | `string` | ESPN game id (Int64); with team_id it keys the row. |
+| `start_date` | `string` | Kickoff as an ISO 8601 UTC timestamp (String). |
+| `team_id` | `string` | ESPN team id (Int64). |
+| `team` | `string` | School name as CollegeFootballData writes it. |
+| `off_plays_per_game` | `number` | Median plays the offense ran per game over the team's earlier games of the season. |
+| `off_3d_per_game` | `number` | Median third-down plays per game over the team's earlier games of the season. |
+| `off_epa` | `number` | Mean EPA per rush or pass over the team's earlier games of the season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `off_pass_epa` | `number` | Mean EPA per pass over the team's earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. |
+| `off_rush_epa` | `number` | Mean EPA per rush over the team's earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. |
+| `off_rroe` | `number` | Rush rate over expected over the team's earlier games of the season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `off_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes over the team's earlier games of the season. |
+| `off_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected over the team's earlier games of the season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `off_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity over the team's earlier games of the season. |
+| `off_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt over the team's earlier games of the season; lower is better field position for the offense. |
+| `off_wepa` | `number` | Mean weighted EPA per play over the team's earlier games of the season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `off_success_rate` | `number` | Share of plays that were successful over the team's earlier games of the season, 0 to 1. |
+| `off_early_success_rate` | `number` | Success rate on first and second down over the team's earlier games of the season, 0 to 1. |
+| `off_late_success_rate` | `number` | Success rate on third down over the team's earlier games of the season, 0 to 1. |
+| `off_pass_success_rate` | `number` | Success rate on passes over the team's earlier games of the season, 0 to 1. |
+| `off_rush_success_rate` | `number` | Success rate on rushes over the team's earlier games of the season, 0 to 1. |
+| `off_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs over the team's earlier games of the season; how often third down came up, not a conversion rate. |
+| `def_plays_per_game` | `number` | Median plays the opponents ran per game by the opponents against the team over its earlier games of the season. |
+| `def_3d_per_game` | `number` | Median third-down plays per game by the opponents against the team over its earlier games of the season. |
+| `def_epa` | `number` | Mean EPA per rush or pass by the opponents against the team over its earlier games of the season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `def_pass_epa` | `number` | Mean EPA per pass by the opponents against the team over its earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. |
+| `def_rush_epa` | `number` | Mean EPA per rush by the opponents against the team over its earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. |
+| `def_rroe` | `number` | Rush rate over expected by the opponents against the team over its earlier games of the season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `def_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes by the opponents against the team over its earlier games of the season. |
+| `def_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected by the opponents against the team over its earlier games of the season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `def_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity by the opponents against the team over its earlier games of the season. |
+| `def_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt by the opponents against the team over its earlier games of the season; lower is better field position for the offense. |
+| `def_wepa` | `number` | Mean weighted EPA per play by the opponents against the team over its earlier games of the season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `def_success_rate` | `number` | Share of plays that were successful by the opponents against the team over its earlier games of the season, 0 to 1. |
+| `def_early_success_rate` | `number` | Success rate on first and second down by the opponents against the team over its earlier games of the season, 0 to 1. |
+| `def_late_success_rate` | `number` | Success rate on third down by the opponents against the team over its earlier games of the season, 0 to 1. |
+| `def_pass_success_rate` | `number` | Success rate on passes by the opponents against the team over its earlier games of the season, 0 to 1. |
+| `def_rush_success_rate` | `number` | Success rate on rushes by the opponents against the team over its earlier games of the season, 0 to 1. |
+| `def_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs by the opponents against the team over its earlier games of the season; how often third down came up, not a conversion rate. |
+| `off_sec_per_play_mean` | `number` | Mean game-clock seconds between consecutive rush or pass plays of a drive over the team's earlier games of the season. |
+| `off_sec_per_play_median` | `number` | Median game-clock seconds between consecutive rush or pass plays of a drive over the team's earlier games of the season. |
+| `def_sec_per_play_mean` | `number` | Mean game-clock seconds between consecutive rush or pass plays of a drive by the opponents against the team over its earlier games of the season. |
+| `def_sec_per_play_median` | `number` | Median game-clock seconds between consecutive rush or pass plays of a drive by the opponents against the team over its earlier games of the season. |
+
+## `loadCfbMatchupLine`
+
+Release: [cfb_matchup_line](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_line) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_line/cfb_matchup_line_{season}.parquet`
+
+:::caution[Coverage]
+One row per game between two FBS teams, wide: both teams' form before the game (the load_cfb_matchup_features blocks), last season's full-season figures (prev_), coaches, talent and returning production, pace, betting lines, weather, venue and opponent Elo. Bowl games are left out, College Football Playoff games kept. Two cautions for a pregame model: the quarterback columns name the season's actual main quarterback, known only afterwards, and team and venue details are the current ones for each school. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale. Published 2015-2026.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2015) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadCfbMatchupLine({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.cfb.load_cfb_matchup_line(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadCfbMatchupLineRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | ESPN game id (Int64); the row's key. |
+| `season` | `number \| bigint` | Season of the game (Int64), the calendar year it started in. |
+| `week` | `number \| bigint` | Week of the game as CollegeFootballData numbers it (Int64). |
+| `season_type` | `string` | "regular" or "postseason". |
+| `start_date` | `Date` | Day of the game (Date). |
+| `venue_id` | `string` | ESPN venue id where the game was played (Int64). |
+| `neutral_site` | `boolean` | Whether the game was at a neutral site. |
+| `conference_game` | `boolean` | Whether it was a conference game. |
+| `notes` | `string` | Name or note of the game, such as a bowl or kickoff game; null for most. |
+| `home_team_id` | `string` | ESPN id of the home team (Int64). |
+| `home_team` | `string` | School name of the home team. |
+| `away_team_id` | `string` | ESPN id of the away team (Int64). |
+| `away_team` | `string` | School name of the away team. |
+| `home_conference` | `string` | Conference of the home team that season. |
+| `away_conference` | `string` | Conference of the away team that season. |
+| `home_division` | `string` | Subdivision of the home team ("fbs"). |
+| `away_division` | `string` | Subdivision of the away team ("fbs"). |
+| `home_pregame_elo` | `number` | CollegeFootballData Elo rating of the home team before the game. |
+| `away_pregame_elo` | `number` | CollegeFootballData Elo rating of the away team before the game. |
+| `home_points` | `number \| bigint` | Final score of the home team; null until the game is played. |
+| `away_points` | `number \| bigint` | Final score of the away team; null until the game is played. |
+| `home_mov` | `number \| bigint` | Margin for the home team: home_points minus away_points; null until the game is played. |
+| `home_join_name` | `string` | Name of the home team as the joins between sources use it. |
+| `home_team_talent_weighted` | `number` | Recruiting talent of the home team's roster: a sum of player ratings that counts the best players most. A roster still being filled sums low. |
+| `home_talent` | `number` | CollegeFootballData talent composite of the home team for the season; 0 for the service academies, which it does not rate. |
+| `home_off_rtprod` | `number` | Share of the home team's offensive production that returned from last season, 0 to 1. |
+| `home_def_rtprod` | `number` | Share of the home team's defensive production that returned from last season, 0 to 1. |
+| `home_ovr_rtprod` | `number` | Share of the home team's production that returned from last season, both sides of the ball, 0 to 1. |
+| `home_head_coach` | `string` | Head coach of the home team at the start of the season. |
+| `home_hc_tenure` | `number \| bigint` | Seasons that coach had led the home team before this one; 0 in the first. |
+| `home_oc_cont` | `number \| bigint` | 1 when the home team's offensive coordinator was the same as last season, else 0. |
+| `home_dc_cont` | `number \| bigint` | 1 when the home team's defensive coordinator was the same as last season, else 0. |
+| `home_athlete_id` | `string` | ESPN athlete id of the home team's main quarterback over the season (Int64). Known only after the season, so leave it out of a pregame model. |
+| `home_qb_name` | `string` | Name of the home team's main quarterback over the season. Known only after the season, so leave it out of a pregame model. |
+| `home_returning_qb` | `number \| bigint` | 1 when the home team's main quarterback also started for it last season (the opener, or the most games), else 0; null for all of 2026. Known only after the season, so leave it out of a pregame model. |
+| `home_qb_starter_years` | `number \| bigint` | Earlier seasons in which the home team's main quarterback was a starter. Known only after the season, so leave it out of a pregame model. |
+| `home_qb_games` | `number \| bigint` | College games in which the home team's main quarterback had thrown a pass before the season began. Known only after the season, so leave it out of a pregame model. |
+| `away_join_name` | `string` | Name of the away team as the joins between sources use it. |
+| `away_team_talent_weighted` | `number` | Recruiting talent of the away team's roster: a sum of player ratings that counts the best players most. A roster still being filled sums low. |
+| `away_talent` | `number` | CollegeFootballData talent composite of the away team for the season; 0 for the service academies, which it does not rate. |
+| `away_off_rtprod` | `number` | Share of the away team's offensive production that returned from last season, 0 to 1. |
+| `away_def_rtprod` | `number` | Share of the away team's defensive production that returned from last season, 0 to 1. |
+| `away_ovr_rtprod` | `number` | Share of the away team's production that returned from last season, both sides of the ball, 0 to 1. |
+| `away_head_coach` | `string` | Head coach of the away team at the start of the season. |
+| `away_hc_tenure` | `number \| bigint` | Seasons that coach had led the away team before this one; 0 in the first. |
+| `away_oc_cont` | `number \| bigint` | 1 when the away team's offensive coordinator was the same as last season, else 0. |
+| `away_dc_cont` | `number \| bigint` | 1 when the away team's defensive coordinator was the same as last season, else 0. |
+| `away_athlete_id` | `string` | ESPN athlete id of the away team's main quarterback over the season (Int64). Known only after the season, so leave it out of a pregame model. |
+| `away_qb_name` | `string` | Name of the away team's main quarterback over the season. Known only after the season, so leave it out of a pregame model. |
+| `away_returning_qb` | `number \| bigint` | 1 when the away team's main quarterback also started for it last season (the opener, or the most games), else 0; null for all of 2026. Known only after the season, so leave it out of a pregame model. |
+| `away_qb_starter_years` | `number \| bigint` | Earlier seasons in which the away team's main quarterback was a starter. Known only after the season, so leave it out of a pregame model. |
+| `away_qb_games` | `number \| bigint` | College games in which the away team's main quarterback had thrown a pass before the season began. Known only after the season, so leave it out of a pregame model. |
+| `home_off_plays_per_game` | `number` | Median plays the offense ran per game for the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_off_3d_per_game` | `number` | Median third-down plays per game for the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_off_epa` | `number` | Mean EPA per rush or pass for the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `home_off_pass_epa` | `number` | Mean EPA per pass for the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `home_off_rush_epa` | `number` | Mean EPA per rush for the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `home_off_rroe` | `number` | Rush rate over expected for the home team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `home_off_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes for the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_off_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected for the home team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `home_off_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity for the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_off_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt for the home team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. |
+| `home_off_wepa` | `number` | Mean weighted EPA per play for the home team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `home_off_success_rate` | `number` | Share of plays that were successful for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_off_early_success_rate` | `number` | Success rate on first and second down for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_off_late_success_rate` | `number` | Success rate on third down for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_off_pass_success_rate` | `number` | Success rate on passes for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_off_rush_success_rate` | `number` | Success rate on rushes for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_off_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs for the home team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. |
+| `home_def_plays_per_game` | `number` | Median plays the opponents ran per game by opponents of the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_def_3d_per_game` | `number` | Median third-down plays per game by opponents of the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_def_epa` | `number` | Mean EPA per rush or pass by opponents of the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `home_def_pass_epa` | `number` | Mean EPA per pass by opponents of the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `home_def_rush_epa` | `number` | Mean EPA per rush by opponents of the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `home_def_rroe` | `number` | Rush rate over expected by opponents of the home team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `home_def_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes by opponents of the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_def_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected by opponents of the home team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `home_def_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity by opponents of the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_def_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt by opponents of the home team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. |
+| `home_def_wepa` | `number` | Mean weighted EPA per play by opponents of the home team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `home_def_success_rate` | `number` | Share of plays that were successful by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_def_early_success_rate` | `number` | Success rate on first and second down by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_def_late_success_rate` | `number` | Success rate on third down by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_def_pass_success_rate` | `number` | Success rate on passes by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_def_rush_success_rate` | `number` | Success rate on rushes by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `home_def_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs by opponents of the home team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. |
+| `away_off_plays_per_game` | `number` | Median plays the offense ran per game for the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_off_3d_per_game` | `number` | Median third-down plays per game for the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_off_epa` | `number` | Mean EPA per rush or pass for the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `away_off_pass_epa` | `number` | Mean EPA per pass for the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `away_off_rush_epa` | `number` | Mean EPA per rush for the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `away_off_rroe` | `number` | Rush rate over expected for the away team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `away_off_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes for the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_off_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected for the away team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `away_off_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity for the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_off_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt for the away team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. |
+| `away_off_wepa` | `number` | Mean weighted EPA per play for the away team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `away_off_success_rate` | `number` | Share of plays that were successful for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_off_early_success_rate` | `number` | Success rate on first and second down for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_off_late_success_rate` | `number` | Success rate on third down for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_off_pass_success_rate` | `number` | Success rate on passes for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_off_rush_success_rate` | `number` | Success rate on rushes for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_off_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs for the away team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. |
+| `away_def_plays_per_game` | `number` | Median plays the opponents ran per game by opponents of the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_def_3d_per_game` | `number` | Median third-down plays per game by opponents of the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_def_epa` | `number` | Mean EPA per rush or pass by opponents of the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `away_def_pass_epa` | `number` | Mean EPA per pass by opponents of the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `away_def_rush_epa` | `number` | Mean EPA per rush by opponents of the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. |
+| `away_def_rroe` | `number` | Rush rate over expected by opponents of the away team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `away_def_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes by opponents of the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_def_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected by opponents of the away team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `away_def_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity by opponents of the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_def_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt by opponents of the away team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. |
+| `away_def_wepa` | `number` | Mean weighted EPA per play by opponents of the away team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `away_def_success_rate` | `number` | Share of plays that were successful by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_def_early_success_rate` | `number` | Success rate on first and second down by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_def_late_success_rate` | `number` | Success rate on third down by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_def_pass_success_rate` | `number` | Success rate on passes by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_def_rush_success_rate` | `number` | Success rate on rushes by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. |
+| `away_def_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs by opponents of the away team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. |
+| `prev_home_off_plays_per_game` | `number` | Median plays the offense ran per game for the home team over all of last season. |
+| `prev_home_off_3d_per_game` | `number` | Median third-down plays per game for the home team over all of last season. |
+| `prev_home_off_epa` | `number` | Mean EPA per rush or pass for the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `prev_home_off_pass_epa` | `number` | Mean EPA per pass for the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_home_off_rush_epa` | `number` | Mean EPA per rush for the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_home_off_rroe` | `number` | Rush rate over expected for the home team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `prev_home_off_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes for the home team over all of last season. |
+| `prev_home_off_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected for the home team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `prev_home_off_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity for the home team over all of last season. |
+| `prev_home_off_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt for the home team over all of last season; lower is better field position for the offense. |
+| `prev_home_off_wepa` | `number` | Mean weighted EPA per play for the home team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `prev_home_off_success_rate` | `number` | Share of plays that were successful for the home team over all of last season, 0 to 1. |
+| `prev_home_off_early_success_rate` | `number` | Success rate on first and second down for the home team over all of last season, 0 to 1. |
+| `prev_home_off_late_success_rate` | `number` | Success rate on third down for the home team over all of last season, 0 to 1. |
+| `prev_home_off_pass_success_rate` | `number` | Success rate on passes for the home team over all of last season, 0 to 1. |
+| `prev_home_off_rush_success_rate` | `number` | Success rate on rushes for the home team over all of last season, 0 to 1. |
+| `prev_home_off_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs for the home team over all of last season; how often third down came up, not a conversion rate. |
+| `prev_home_def_plays_per_game` | `number` | Median plays the opponents ran per game by opponents of the home team over all of last season. |
+| `prev_home_def_3d_per_game` | `number` | Median third-down plays per game by opponents of the home team over all of last season. |
+| `prev_home_def_epa` | `number` | Mean EPA per rush or pass by opponents of the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `prev_home_def_pass_epa` | `number` | Mean EPA per pass by opponents of the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_home_def_rush_epa` | `number` | Mean EPA per rush by opponents of the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_home_def_rroe` | `number` | Rush rate over expected by opponents of the home team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `prev_home_def_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes by opponents of the home team over all of last season. |
+| `prev_home_def_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected by opponents of the home team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `prev_home_def_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity by opponents of the home team over all of last season. |
+| `prev_home_def_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt by opponents of the home team over all of last season; lower is better field position for the offense. |
+| `prev_home_def_wepa` | `number` | Mean weighted EPA per play by opponents of the home team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `prev_home_def_success_rate` | `number` | Share of plays that were successful by opponents of the home team over all of last season, 0 to 1. |
+| `prev_home_def_early_success_rate` | `number` | Success rate on first and second down by opponents of the home team over all of last season, 0 to 1. |
+| `prev_home_def_late_success_rate` | `number` | Success rate on third down by opponents of the home team over all of last season, 0 to 1. |
+| `prev_home_def_pass_success_rate` | `number` | Success rate on passes by opponents of the home team over all of last season, 0 to 1. |
+| `prev_home_def_rush_success_rate` | `number` | Success rate on rushes by opponents of the home team over all of last season, 0 to 1. |
+| `prev_home_def_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs by opponents of the home team over all of last season; how often third down came up, not a conversion rate. |
+| `prev_away_off_plays_per_game` | `number` | Median plays the offense ran per game for the away team over all of last season. |
+| `prev_away_off_3d_per_game` | `number` | Median third-down plays per game for the away team over all of last season. |
+| `prev_away_off_epa` | `number` | Mean EPA per rush or pass for the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `prev_away_off_pass_epa` | `number` | Mean EPA per pass for the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_away_off_rush_epa` | `number` | Mean EPA per rush for the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_away_off_rroe` | `number` | Rush rate over expected for the away team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `prev_away_off_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes for the away team over all of last season. |
+| `prev_away_off_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected for the away team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `prev_away_off_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity for the away team over all of last season. |
+| `prev_away_off_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt for the away team over all of last season; lower is better field position for the offense. |
+| `prev_away_off_wepa` | `number` | Mean weighted EPA per play for the away team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `prev_away_off_success_rate` | `number` | Share of plays that were successful for the away team over all of last season, 0 to 1. |
+| `prev_away_off_early_success_rate` | `number` | Success rate on first and second down for the away team over all of last season, 0 to 1. |
+| `prev_away_off_late_success_rate` | `number` | Success rate on third down for the away team over all of last season, 0 to 1. |
+| `prev_away_off_pass_success_rate` | `number` | Success rate on passes for the away team over all of last season, 0 to 1. |
+| `prev_away_off_rush_success_rate` | `number` | Success rate on rushes for the away team over all of last season, 0 to 1. |
+| `prev_away_off_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs for the away team over all of last season; how often third down came up, not a conversion rate. |
+| `prev_away_def_plays_per_game` | `number` | Median plays the opponents ran per game by opponents of the away team over all of last season. |
+| `prev_away_def_3d_per_game` | `number` | Median third-down plays per game by opponents of the away team over all of last season. |
+| `prev_away_def_epa` | `number` | Mean EPA per rush or pass by opponents of the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). |
+| `prev_away_def_pass_epa` | `number` | Mean EPA per pass by opponents of the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_away_def_rush_epa` | `number` | Mean EPA per rush by opponents of the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. |
+| `prev_away_def_rroe` | `number` | Rush rate over expected by opponents of the away team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. |
+| `prev_away_def_1st_down_rush_rate` | `number` | Share of first-down plays that were rushes by opponents of the away team over all of last season. |
+| `prev_away_def_scoring_opp_rate_oe` | `number` | Scoring-opportunity rate over expected by opponents of the away team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. |
+| `prev_away_def_pts_per_scoring_opp` | `number` | Mean points on the drives that became a scoring opportunity by opponents of the away team over all of last season. |
+| `prev_away_def_starting_fp` | `number` | Mean yards to the end zone at the start of drives that followed a punt by opponents of the away team over all of last season; lower is better field position for the offense. |
+| `prev_away_def_wepa` | `number` | Mean weighted EPA per play by opponents of the away team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. |
+| `prev_away_def_success_rate` | `number` | Share of plays that were successful by opponents of the away team over all of last season, 0 to 1. |
+| `prev_away_def_early_success_rate` | `number` | Success rate on first and second down by opponents of the away team over all of last season, 0 to 1. |
+| `prev_away_def_late_success_rate` | `number` | Success rate on third down by opponents of the away team over all of last season, 0 to 1. |
+| `prev_away_def_pass_success_rate` | `number` | Success rate on passes by opponents of the away team over all of last season, 0 to 1. |
+| `prev_away_def_rush_success_rate` | `number` | Success rate on rushes by opponents of the away team over all of last season, 0 to 1. |
+| `prev_away_def_3rd_down_pct` | `number` | Share of first-, second- and third-down plays that were third downs by opponents of the away team over all of last season; how often third down came up, not a conversion rate. |
+| `home_off_sec_per_play_mean` | `number` | Mean game-clock seconds between consecutive rush or pass plays of a drive for the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_off_sec_per_play_median` | `number` | Median game-clock seconds between consecutive rush or pass plays of a drive for the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_def_sec_per_play_mean` | `number` | Mean game-clock seconds between consecutive rush or pass plays of a drive by opponents of the home team over its earlier games of the season (last season's figure in its opener). |
+| `home_def_sec_per_play_median` | `number` | Median game-clock seconds between consecutive rush or pass plays of a drive by opponents of the home team over its earlier games of the season (last season's figure in its opener). |
+| `away_off_sec_per_play_mean` | `number` | Mean game-clock seconds between consecutive rush or pass plays of a drive for the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_off_sec_per_play_median` | `number` | Median game-clock seconds between consecutive rush or pass plays of a drive for the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_def_sec_per_play_mean` | `number` | Mean game-clock seconds between consecutive rush or pass plays of a drive by opponents of the away team over its earlier games of the season (last season's figure in its opener). |
+| `away_def_sec_per_play_median` | `number` | Median game-clock seconds between consecutive rush or pass plays of a drive by opponents of the away team over its earlier games of the season (last season's figure in its opener). |
+| `spread_open` | `number` | Opening point spread, home team's side (negative = home team favored): mean over the sportsbooks CollegeFootballData lists. |
+| `spread` | `number` | Latest point spread, home team's side (negative = home team favored): mean over the sportsbooks CollegeFootballData lists. |
+| `over_under` | `number` | Latest total points line: mean over the sportsbooks CollegeFootballData lists. |
+| `over_under_open` | `number` | Opening total points line: mean over the sportsbooks CollegeFootballData lists. |
+| `temperature` | `number` | Temperature at the game, in degrees Fahrenheit. |
+| `dew_point` | `number` | Dew point at the game, in degrees Fahrenheit. |
+| `humidity` | `number` | Relative humidity, 0 to 100. |
+| `precipitation` | `number` | Precipitation, in inches. |
+| `snowfall` | `number \| bigint` | Snowfall, in inches. |
+| `wind_direction` | `number \| bigint` | Direction the wind came from, in degrees. |
+| `wind_speed` | `number` | Wind speed, in miles per hour. |
+| `pressure` | `number` | Air pressure, in millibars. The source writes 0 where it has none, so read 0 as missing. |
+| `weather_condition_code` | `number \| bigint` | Weather condition code of the source (Int64). |
+| `weather_condition` | `string` | Weather condition in words ("Clear", "Fog"). |
+| `prev_season` | `number \| bigint` | The season before: season minus 1 (Int64). |
+| `home_mascot` | `string` | Mascot of the home team. |
+| `home_abbreviation` | `string` | Abbreviation of the home team. |
+| `home_alt_name1` | `string` | First alternate name of the home team. |
+| `home_alt_name2` | `string` | Second alternate name of the home team. |
+| `home_alt_name3` | `string` | Third alternate name of the home team. |
+| `home_classification` | `string` | Classification of the home team ("fbs"). |
+| `home_color` | `string` | Primary color of the home team, as a hex code. |
+| `home_alt_color` | `string` | Secondary color of the home team, as a hex code. |
+| `home_logo` | `string` | Address of the home team's logo. |
+| `home_logo_2` | `string` | Address of the home team's logo for dark backgrounds. |
+| `home_twitter` | `string` | Twitter handle of the home team. |
+| `home_venue_id` | `string` | ESPN id of the home team's home venue (even when the game is elsewhere) (Int64). |
+| `home_venue_name` | `string` | Name of the home team's home venue (even when the game is elsewhere). |
+| `home_city` | `string` | City of the home team's home venue (even when the game is elsewhere). |
+| `home_state` | `string` | State of the home team's home venue (even when the game is elsewhere). |
+| `home_zip` | `string` | ZIP code of the home team's home venue (even when the game is elsewhere). |
+| `home_country_code` | `string` | Country code of the home team's home venue (even when the game is elsewhere). |
+| `home_timezone` | `string` | Time zone of the home team's home venue (even when the game is elsewhere). |
+| `home_latitude` | `number` | Latitude of the home team's home venue (even when the game is elsewhere). |
+| `home_longitude` | `number` | Longitude of the home team's home venue (even when the game is elsewhere). |
+| `home_elevation` | `number` | Elevation of the home team's home venue (even when the game is elsewhere), in meters. |
+| `home_capacity` | `number \| bigint` | Capacity of the home team's home venue (even when the game is elsewhere). |
+| `home_year_constructed` | `number \| bigint` | Year the home team's home venue (even when the game is elsewhere) was built. |
+| `home_grass` | `boolean` | Whether the home team's home venue (even when the game is elsewhere) has natural grass. |
+| `home_dome` | `boolean` | Whether the home team's home venue (even when the game is elsewhere) has a dome. |
+| `away_mascot` | `string` | Mascot of the away team. |
+| `away_abbreviation` | `string` | Abbreviation of the away team. |
+| `away_alt_name1` | `string` | First alternate name of the away team. |
+| `away_alt_name2` | `string` | Second alternate name of the away team. |
+| `away_alt_name3` | `string` | Third alternate name of the away team. |
+| `away_classification` | `string` | Classification of the away team ("fbs"). |
+| `away_color` | `string` | Primary color of the away team, as a hex code. |
+| `away_alt_color` | `string` | Secondary color of the away team, as a hex code. |
+| `away_logo` | `string` | Address of the away team's logo. |
+| `away_logo_2` | `string` | Address of the away team's logo for dark backgrounds. |
+| `away_twitter` | `string` | Twitter handle of the away team. |
+| `away_venue_id` | `string` | ESPN id of the away team's home venue (even when the game is elsewhere) (Int64). |
+| `away_venue_name` | `string` | Name of the away team's home venue (even when the game is elsewhere). |
+| `away_city` | `string` | City of the away team's home venue (even when the game is elsewhere). |
+| `away_state` | `string` | State of the away team's home venue (even when the game is elsewhere). |
+| `away_zip` | `string` | ZIP code of the away team's home venue (even when the game is elsewhere). |
+| `away_country_code` | `string` | Country code of the away team's home venue (even when the game is elsewhere). |
+| `away_timezone` | `string` | Time zone of the away team's home venue (even when the game is elsewhere). |
+| `away_latitude` | `number` | Latitude of the away team's home venue (even when the game is elsewhere). |
+| `away_longitude` | `number` | Longitude of the away team's home venue (even when the game is elsewhere). |
+| `away_elevation` | `number` | Elevation of the away team's home venue (even when the game is elsewhere), in meters. |
+| `away_capacity` | `number \| bigint` | Capacity of the away team's home venue (even when the game is elsewhere). |
+| `away_year_constructed` | `number \| bigint` | Year the away team's home venue (even when the game is elsewhere) was built. |
+| `away_grass` | `boolean` | Whether the away team's home venue (even when the game is elsewhere) has natural grass. |
+| `away_dome` | `boolean` | Whether the away team's home venue (even when the game is elsewhere) has a dome. |
+| `home_opp_elo_roll_avg` | `number` | Mean of the pregame Elo ratings of the FBS opponents the home team had faced before the game; last season's final figure in week 1. |
+| `home_opp_elo_roll_median` | `number` | Median of the pregame Elo ratings of the FBS opponents the home team had faced before the game; last season's final figure in week 1. |
+| `home_opp_elo_roll_sum` | `number` | Sum of the pregame Elo ratings of the FBS opponents the home team had faced before the game; last season's final figure in week 1. |
+| `away_opp_elo_roll_avg` | `number` | Mean of the pregame Elo ratings of the FBS opponents the away team had faced before the game; last season's final figure in week 1. |
+| `away_opp_elo_roll_median` | `number` | Median of the pregame Elo ratings of the FBS opponents the away team had faced before the game; last season's final figure in week 1. |
+| `away_opp_elo_roll_sum` | `number` | Sum of the pregame Elo ratings of the FBS opponents the away team had faced before the game; last season's final figure in week 1. |
+| `game_type` | `string` | "regular", or "playoff" for a College Football Playoff game. |
+
+## `loadCfbCoaches`
+
+Release: [espn_cfb_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_coaches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_coaches/coaches_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's college football head coaches as captured daily: one row per (snapshot day, coach), about 270 a day. A school can have more than one row on a day, so count teams on team_id. Published from the December 21, 2026 snapshot on. Snapshots are only added to; ESPN serves no history. season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadCfbCoaches({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.cfb.load_cfb_coaches(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadCfbCoachesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). Every coach repeats on every snapshot, so filter to one as_of_date for the current list. |
+| `league` | `string` | League code ("cfb" on every row). |
+| `season` | `number \| bigint` | Season of the snapshot (Int64), keyed by its starting calendar year (2026 for the season that ends in January 2027). |
+| `coach_id` | `string` | ESPN coach id (Int64). |
+| `first_name` | `string` | Coach's first name. |
+| `last_name` | `string` | Coach's last name. |
+| `team_id` | `string` | ESPN team id of the team they coach (Int64); joins to the ESPN college football teams and schedule datasets. |
+| `experience` | `number \| bigint` | Years of head-coaching experience as ESPN lists it (Int64); null on most rows. |
+
+## `loadCfbFutures`
+
+Release: [espn_cfb_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_futures) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_futures/futures_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's college football futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Every market so far is a team market, priced by DraftKings. A market still open repeats on every as_of_date, so filter to one snapshot before counting. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadCfbFutures({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.cfb.load_cfb_futures(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadCfbFuturesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. |
+| `league` | `string` | League code ("cfb" on every row). |
+| `season` | `number \| bigint` | Season the market belongs to (Int64), keyed by its starting calendar year (2026 for the season that ends in January 2027). |
+| `future_id` | `string` | ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. |
+| `future_name` | `string` | Name of the futures market as ESPN writes it. |
+| `provider_id` | `string` | ESPN id of the sportsbook that set the price (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook that set the price. |
+| `athlete_id` | `string` | ESPN athlete id of the player the price is for (Int64); null on every row so far, as all markets are team markets. |
+| `team_id` | `string` | ESPN team id the price is for (Int64). |
+| `value` | `string` | American price as ESPN writes it, a signed string ("+50000", "-150"). |
+| `odds_american` | `number \| bigint` | value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. |
+
+## `loadCfbEventOdds`
+
+Release: [espn_cfb_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_event_odds) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_event_odds/event_odds_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's college football pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, spread and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the starting calendar year; the file has no season column.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadCfbEventOdds({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.cfb.load_cfb_event_odds(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadCfbEventOddsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A game still to be played repeats on every snapshot, so filter to one as_of_date, or keep the last one per event_id, before counting games. |
+| `league` | `string` | League code ("cfb" on every row). |
+| `event_id` | `string` | ESPN event (game) id (Int64). |
+| `event_date` | `Date` | Scheduled start of the game (UTC). |
+| `status_state` | `string` | State of the game at the snapshot; "pre" (not started) on every row so far. |
+| `provider_id` | `string` | ESPN id of the sportsbook (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook; ESPN writes the same book as both "DraftKings" and "Draft Kings", so group on provider_id. |
+| `details` | `string` | ESPN's short text of the line, naming the favorite (e.g. "UNC -7.5"). |
+| `spread` | `number` | Current spread from the home team's side, in points: negative when the home team is favored. |
+| `over_under` | `number` | Current over/under line for the total points. |
+| `home_team_id` | `string` | ESPN team id of the home team (Int64). |
+| `away_team_id` | `string` | ESPN team id of the away team (Int64). |
+| `home_favorite` | `boolean` | ESPN's flag that the home team is the favorite. |
+| `away_favorite` | `boolean` | ESPN's flag that the away team is the favorite. |
+| `home_moneyline_open` | `number \| bigint` | American moneyline price on the home team when the book opened the game (Int64). |
+| `home_moneyline_close` | `number \| bigint` | American moneyline price on the home team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. |
+| `away_moneyline_open` | `number \| bigint` | American moneyline price on the away team when the book opened the game (Int64). |
+| `away_moneyline_close` | `number \| bigint` | American moneyline price on the away team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. |
+| `home_spread_open` | `number` | Opening spread from the home team's side, in points; negative when the home team was favored. |
+| `home_spread_close` | `number` | Spread at the snapshot from the home team's side, in points; negative when the home team is favored. |
+| `home_spread_odds_open` | `number \| bigint` | American price on the home team's side of the opening spread (Int64). |
+| `home_spread_odds_close` | `number \| bigint` | American price on the home team's side of the spread at the snapshot (Int64). |
+| `away_spread_odds_open` | `number \| bigint` | American price on the away team's side of the opening spread (Int64). |
+| `away_spread_odds_close` | `number \| bigint` | American price on the away team's side of the spread at the snapshot (Int64). |
+| `total_open` | `number` | Opening over/under line for the total points. |
+| `total_close` | `number` | Over/under line for the total points at the snapshot. |
+| `over_odds_open` | `number \| bigint` | American price on the over of the opening total (Int64). |
+| `over_odds_close` | `number \| bigint` | American price on the over of the total at the snapshot (Int64). |
+| `under_odds_open` | `number \| bigint` | American price on the under of the opening total (Int64). |
+| `under_odds_close` | `number \| bigint` | American price on the under of the total at the snapshot (Int64). |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

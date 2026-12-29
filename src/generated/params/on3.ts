@@ -49,7 +49,7 @@ export type On3DraftsByStarsParams = OptionalParams<{ sport_key: number | string
 export type On3DraftsByStarsSummaryParams = OptionalParams<{ sport_key: number | string; year: number | string }> & On3Controls;
 
 /** Params of `on3_drafts_players` (`GET https://api.on3.com/public/rdb/v1/drafts/{org_key}/players`). */
-export type On3DraftsPlayersParams = RequiredParam<"org_key", number | string> & OptionalParams<{ year: number | string }> & On3Controls;
+export type On3DraftsPlayersParams = RequiredParam<"org_key", number | string> & OptionalParams<{ year: number | string; sport_key: number | string }> & On3Controls;
 
 /** Params of `on3_filters_conferences` (`GET https://api.on3.com/public/rdb/v1/filters/conferences`). */
 export type On3FiltersConferencesParams = OptionalParams<{ year: number | string; sport_key: number | string }> & On3Controls;
@@ -79,28 +79,28 @@ export type On3Nil100Params = OptionalParams<{ year: number | string }> & On3Con
 export type On3Nil100V2Params = OptionalParams<{ year: number | string; org_key: number | string; limit: number | string; page: number | string }> & On3Controls;
 
 /** Params of `on3_nil_compliances_state` (`GET https://api.on3.com/public/rdb/v1/nil-compliances/state`). */
-export type On3NilCompliancesStateParams = OptionalParams<{ state_key: number | string }> & On3Controls;
+export type On3NilCompliancesStateParams = OptionalParams<{ state_key: number | string; abr: number | string }> & On3Controls;
 
 /** Params of `on3_nil_rankings` (`GET https://api.on3.com/public/rdb/v1/nil-rankings`). */
 export type On3NilRankingsParams = OptionalParams<{ sport_key: number | string; gender: number | string; year: number | string; org_type: number | string; position_abbr: number | string; state_abbr: number | string }> & On3Controls;
 
 /** Params of `on3_organizations_draft_class_by_state` (`GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/draft-class-by-state`). */
-export type On3OrganizationsDraftClassByStateParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string }> & On3Controls;
+export type On3OrganizationsDraftClassByStateParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string; year: number | string; sport_key: number | string }> & On3Controls;
 
 /** Params of `on3_organizations_draft_class_by_year` (`GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/draft-class-by-year`). */
-export type On3OrganizationsDraftClassByYearParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string }> & On3Controls;
+export type On3OrganizationsDraftClassByYearParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string; year: number | string; sport_key: number | string }> & On3Controls;
 
 /** Params of `on3_organizations_draft_count_by_stars` (`GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/draft-count-by-stars`). */
-export type On3OrganizationsDraftCountByStarsParams = RequiredParam<"organization_key", number | string> & On3Controls;
+export type On3OrganizationsDraftCountByStarsParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ year: number | string; sport_key: number | string }> & On3Controls;
 
 /** Params of `on3_organizations_draft_count_by_year` (`GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/draft-count-by-year`). */
-export type On3OrganizationsDraftCountByYearParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string }> & On3Controls;
+export type On3OrganizationsDraftCountByYearParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string; year: number | string; sport_key: number | string }> & On3Controls;
 
 /** Params of `on3_organizations_draft_ranking_summary` (`GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/draft-ranking-summary`). */
-export type On3OrganizationsDraftRankingSummaryParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ year: number | string }> & On3Controls;
+export type On3OrganizationsDraftRankingSummaryParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ year: number | string; sport_key: number | string }> & On3Controls;
 
 /** Params of `on3_organizations_drafted_players` (`GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/drafted-players`). */
-export type On3OrganizationsDraftedPlayersParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string }> & On3Controls;
+export type On3OrganizationsDraftedPlayersParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ page: number | string; page_size: number | string; year: number | string; sport_key: number | string }> & On3Controls;
 
 /** Params of `on3_organizations_drafts_by_stars_summary` (`GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/drafts-by-stars-summary`). */
 export type On3OrganizationsDraftsByStarsSummaryParams = RequiredParam<"organization_key", number | string> & OptionalParams<{ year: number | string }> & On3Controls;

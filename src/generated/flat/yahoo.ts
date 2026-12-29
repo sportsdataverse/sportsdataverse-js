@@ -8,6 +8,7 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  YahooPlaybookLeagueOddsRow,
   YahooTennisMatchesByDateRow,
   YahooTennisTournamentRow,
   YahooTennisTournamentsByDateRow,
@@ -389,7 +390,8 @@ const COMMON_PILLS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_yahoo_list",
-  "returnsSchema": "native/yahoo/common_pills"
+  "returnsSchema": "native/yahoo/common_pills",
+  "deprecated": "Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26)."
 };
 
 /**
@@ -404,9 +406,13 @@ const COMMON_PILLS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooCommonPills({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
+ * @deprecated Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26).
  */
 export const yahooCommonPills: Wrapper<Row[], YahooCommonPillsParams> = (params: WrapperParams = {}) => callFlat(COMMON_PILLS_DEF, params);
-/** snake_case alias of {@link yahooCommonPills} (py/R parity). */
+/**
+ * snake_case alias of {@link yahooCommonPills} (py/R parity).
+ * @deprecated Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26).
+ */
 export const yahoo_common_pills = yahooCommonPills;
 
 const CONSENSUS_RANKINGS_PHP_DEF: WrapperDef = {
@@ -444,7 +450,8 @@ const CONSENSUS_RANKINGS_PHP_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_yahoo_list",
-  "returnsSchema": "native/yahoo/consensus_rankings_php"
+  "returnsSchema": "native/yahoo/consensus_rankings_php",
+  "deprecated": "Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26)."
 };
 
 /**
@@ -462,9 +469,13 @@ const CONSENSUS_RANKINGS_PHP_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooConsensusRankingsPhp({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
+ * @deprecated Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26).
  */
 export const yahooConsensusRankingsPhp: Wrapper<Row[], YahooConsensusRankingsPhpParams> = (params: WrapperParams = {}) => callFlat(CONSENSUS_RANKINGS_PHP_DEF, params);
-/** snake_case alias of {@link yahooConsensusRankingsPhp} (py/R parity). */
+/**
+ * snake_case alias of {@link yahooConsensusRankingsPhp} (py/R parity).
+ * @deprecated Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26).
+ */
 export const yahoo_consensus_rankings_php = yahooConsensusRankingsPhp;
 
 const DRAFT_DEF: WrapperDef = {
@@ -1973,7 +1984,7 @@ const LEAGUE_GAME_IDS_BY_DATE_DEF: WrapperDef = {
  *
  * @param params.leagues - `number | string` — the `leagues` query parameter.
  * @param params.week - `number | string` — the `week` query parameter.
- * @param params.dates - `number | string` — the `dates` query parameter.
+ * @param params.dates - `number | string` — Date (YYYY-MM-DD).
  * @param params.start_range - `number | string` — the `startRange` query parameter.
  * @param params.end_range - `number | string` — the `endRange` query parameter.
  * @param params.season - `number | string` — the `season` query parameter.
@@ -3327,7 +3338,7 @@ const PLAYBOOK_LEAGUE_ODDS_DEF: WrapperDef = {
       "queryKey": "rangeEndDate"
     }
   ],
-  "parser": "parse_yahoo_list",
+  "parser": "parse_yahoo_league_odds",
   "returnsSchema": "native/yahoo/playbook_league_odds"
 };
 
@@ -3343,11 +3354,11 @@ const PLAYBOOK_LEAGUE_ODDS_DEF: WrapperDef = {
  * @param params.range_start_date - `number | string` — the `rangeStartDate` query parameter.
  * @param params.range_end_date - `number | string` — the `rangeEndDate` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<YahooPlaybookLeagueOddsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooPlaybookLeagueOdds({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
  */
-export const yahooPlaybookLeagueOdds: Wrapper<Row[], YahooPlaybookLeagueOddsParams> = (params: WrapperParams = {}) => callFlat(PLAYBOOK_LEAGUE_ODDS_DEF, params);
+export const yahooPlaybookLeagueOdds: Wrapper<YahooPlaybookLeagueOddsRow[], YahooPlaybookLeagueOddsParams> = (params: WrapperParams = {}) => callFlat(PLAYBOOK_LEAGUE_ODDS_DEF, params);
 /** snake_case alias of {@link yahooPlaybookLeagueOdds} (py/R parity). */
 export const yahoo_playbook_league_odds = yahooPlaybookLeagueOdds;
 

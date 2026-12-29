@@ -17,7 +17,12 @@ import {
   parse_mlb_win_probability,
   parse_mlb_draft_latest,
   parse_mlb_timecodes,
+  parse_mlb_draft,
+  parse_mlb_game_content,
+  parse_mlb_game_context_metrics,
+  parse_mlb_meta,
 } from "./mlb.js";
+import { parse_mlb_pbp } from "./mlb_pbp.js";
 import {
   parse_nhl_web_pbp,
   parse_nhl_web_boxscore,
@@ -122,6 +127,7 @@ import {
   parse_yahoo_scores_boxscore,
 } from "./yahoo_scores.js";
 import {
+  parse_yahoo_league_odds,
   parse_yahoo_list,
   parse_yahoo_stats,
   parse_yahoo_tennis_matches,
@@ -160,6 +166,7 @@ import { parse_nfl_pro_stats } from "./nfl_pro.js";
 import { parse_on3_rdb } from "./on3.js";
 import { parse_asa, parse_asa_goals_added } from "./asa.js";
 import { parse_mls_api, parse_mls_entity, parse_mls_standings, parse_mls_match } from "./mls_api.js";
+import { parse_mls_match_commentary, parse_mls_match_events } from "./mls_match_feed.js";
 import { parse_nwsl_sdp, parse_nwsl_standings, parse_nwsl_stats, parse_nwsl_lineups } from "./nwsl_api.js";
 import { parse_nba_stats_result_sets } from "./nba_stats.js";
 import type { ParsedTables, ParserRow } from "../core/types.js";
@@ -212,6 +219,11 @@ export const PARSERS: Record<string, FlatParserFn> = {
   parse_mlb_win_probability,
   parse_mlb_draft_latest,
   parse_mlb_timecodes,
+  parse_mlb_pbp,
+  parse_mlb_draft,
+  parse_mlb_game_content,
+  parse_mlb_game_context_metrics,
+  parse_mlb_meta,
   // ---- NHL api-web (modern game-feed) ----
   parse_nhl_web_pbp,
   parse_nhl_web_boxscore,
@@ -316,6 +328,7 @@ export const PARSERS: Record<string, FlatParserFn> = {
   parse_yahoo_scores_boxscore,
   // ---- Yahoo Sports stats stats-graph (graphite-secure.sports.yahoo.com) ----
   // Generic GraphQL-envelope flattener (default) + nested stat-array unroller.
+  parse_yahoo_league_odds,
   parse_yahoo_list,
   parse_yahoo_stats,
   parse_yahoo_tennis_matches,
@@ -365,6 +378,8 @@ export const PARSERS: Record<string, FlatParserFn> = {
   parse_mls_entity,
   parse_mls_standings,
   parse_mls_match,
+  parse_mls_match_events,
+  parse_mls_match_commentary,
   parse_nwsl_sdp,
   parse_nwsl_standings,
   parse_nwsl_stats,

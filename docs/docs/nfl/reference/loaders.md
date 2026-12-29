@@ -9,6 +9,7 @@ sidebar_position: 50
 - **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
+- **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
 
 :::
 
@@ -22,7 +23,7 @@ sidebar_position: 50
 
 # `sdv.nfl` — dataset loaders
 
-65 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+84 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -87,6 +88,7 @@ sidebar_position: 50
 | [`loadNflDrives`](#loadnfldrives) | [espn_nfl_drives](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_drives) | 2002+ |
 | [`loadNflPlayerBox`](#loadnflplayerbox) | [espn_nfl_player_box](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_player_box) | 2002+ |
 | [`loadNflEspnDepthCharts`](#loadnflespndepthcharts) | [espn_nfl_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_depthcharts) | 2026+ |
+| [`loadNflEspnPbp`](#loadnflespnpbp) | [espn_nfl_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_pbp) | 2002+ |
 | [`loadNflDefenseVsPosition`](#loadnfldefensevsposition) | [nfl_defense_vs_position](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_defense_vs_position) | 1999+ |
 | [`loadNflLeagueAverages`](#loadnflleagueaverages) | [nfl_league_averages](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_league_averages) | 1999+ |
 | [`loadNflMetricCurves`](#loadnflmetriccurves) | [nfl_metric_curves](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_metric_curves) | 1999+ |
@@ -96,6 +98,24 @@ sidebar_position: 50
 | [`loadNflRushing`](#loadnflrushing) | [nfl_rushing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_rushing) | 1999+ |
 | [`loadNflTeamAdjustmentLedger`](#loadnflteamadjustmentledger) | [nfl_team_adjustment_ledger](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_adjustment_ledger) | 1999+ |
 | [`loadNflTeamOpponentSplits`](#loadnflteamopponentsplits) | [nfl_team_opponent_splits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_opponent_splits) | 1999+ |
+| [`loadNflFutures`](#loadnflfutures) | [espn_nfl_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_futures) | 2026+ |
+| [`loadNflCoaches`](#loadnflcoaches) | [espn_nfl_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_coaches) | 2026+ |
+| [`loadNflOdds`](#loadnflodds) | [yahoo_nfl_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_odds) | 2026+ |
+| [`loadNflYahooInjuries`](#loadnflyahooinjuries) | [yahoo_nfl_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_injuries) | 2026+ |
+| [`loadNflTransactions`](#loadnfltransactions) | [yahoo_nfl_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_transactions) | 2026+ |
+| [`loadNflPaperIndexGames`](#loadnflpaperindexgames) | [nfl_paper_index_games](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_paper_index_games) | 2002+ |
+| [`loadNflAdvTeam`](#loadnfladvteam) | [espn_nfl_adv_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_team) | 2002+ |
+| [`loadNflTeamBox`](#loadnflteambox) | [espn_nfl_team_box](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_box) | 2002+ |
+| [`loadNflEventOdds`](#loadnfleventodds) | [espn_nfl_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_event_odds) | 2026+ |
+| [`loadNflEspnInjuries`](#loadnflespninjuries) | [espn_nfl_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_injuries) | 2026+ |
+| [`loadNflEspnTransactions`](#loadnflespntransactions) | [espn_nfl_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_transactions) | 2026+ |
+| [`loadNflPlayerWar`](#loadnflplayerwar) | [nfl_player_war](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_player_war) | 2006+ |
+| [`loadNflAdjustedBreakdowns`](#loadnfladjustedbreakdowns) | [nfl_adjusted_breakdowns](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_adjusted_breakdowns) | 1999+ |
+| [`loadNflSpecialTeamsPhase`](#loadnflspecialteamsphase) | [nfl_special_teams_phase](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_special_teams_phase) | 1999+ |
+| [`loadNflTeamWeekProfile`](#loadnflteamweekprofile) | [nfl_team_week_profile](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_week_profile) | 1999+ |
+| [`loadNflTeamSummaries`](#loadnflteamsummaries) | [nfl_team_summaries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_summaries) | 1999+ |
+| [`loadNflPassing`](#loadnflpassing) | [nfl_passing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_passing) | 1999+ |
+| [`loadNflPlayParticipants`](#loadnflplayparticipants) | [espn_nfl_play_participants](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_play_participants) | 2014+ |
 
 ## `loadNflPbp`
 
@@ -462,11 +482,11 @@ const rows = await sdv.nfl.loadNflPbp({ seasons: 2024, columns: ['game_id', 'pla
 | `aborted_play` | `number` | Binary indicator if the play description indicates "Aborted". |
 | `success` | `number` | Binary indicator whether epa \> 0 in the given play. |
 | `passer` | `string` | Name of the dropback player (scrambles included) including plays with penalties. |
-| `passer_jersey_number` | `number` | Jersey number of the passer. |
+| `passer_jersey_number` | `number` | Jersey number of the player who threw the pass. |
 | `rusher` | `string` | Name of the rusher (no scrambles) including plays with penalties. |
-| `rusher_jersey_number` | `number` | Jersey number of the rusher. |
+| `rusher_jersey_number` | `number` | Jersey number of the player who ran with the ball. |
 | `receiver` | `string` | Name of the receiver including plays with penalties. |
-| `receiver_jersey_number` | `number` | Jersey number of the receiver. |
+| `receiver_jersey_number` | `number` | Jersey number of the player the pass was thrown to. |
 | `pass` | `number` | Binary indicator if the play was a pass play (sacks and scrambles included). |
 | `rush` | `number` | Binary indicator if the play was a rushing play. |
 | `first_down` | `number` | Binary indicator if the play ended in a first down. |
@@ -1018,6 +1038,12 @@ const rows = await sdv.nfl.loadNflRatingsWeekly({ seasons: 2024 });
 | `def_rank` | `number \| bigint` | Team's rank (1-32) on adjusted defensive EPA as of this week. |
 | `net_rank` | `number \| bigint` | Team's rank (1-32) on adjusted net EPA as of this week. |
 | `net_z` | `number` | Adjusted net rating expressed as a z-score across the league that week. |
+| `fei_off` | `number` | Opponent-adjusted EPA per drive vs an average defense, neutral field (higher is better); absolute level, so compare to the league mean (about -0.05 in 2023), not 0. Kickoffs, punts and kneels excluded; see fei_ratings. Through the snapshot week. |
+| `fei_def` | `number` | Opponent-adjusted EPA allowed per drive vs an average offense, neutral field (lower is better); absolute level, so compare to the league mean (about -0.05 in 2023), not 0. Kickoffs, punts and kneels excluded; see fei_ratings. Through the snapshot week. |
+| `fei_net` | `number` | Opponent-adjusted net EPA per drive (fei_off minus fei_def). Through the snapshot week. |
+| `fei_off_rank` | `number \| bigint` | Dense rank on fei_off descending (best drive offense = 1). Through the snapshot week. |
+| `fei_def_rank` | `number \| bigint` | Dense rank on fei_def ascending (fewer EPA allowed per drive ranks better). Through the snapshot week. |
+| `fei_net_rank` | `number \| bigint` | Dense rank on fei_net descending (best drive net rating = 1). Through the snapshot week. |
 | `as_of_week` | `number` | Week through which the rating was computed; the row is the team's standing at that point in the season. |
 
 ## `loadNflPercentiles`
@@ -1270,6 +1296,10 @@ const rows = await sdv.nfl.loadNflWeeklyRosters({ seasons: 2024 });
 
 Release: [depth_charts](https://github.com/nflverse/nflverse-data/releases/tag/depth_charts) · asset `https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_{season}.parquet`
 
+:::caution[Coverage]
+nflverse changed this file in 2025. The 2001 to 2024 files have one row per team, week and chart spot (club_code, week, depth_team); the files from 2025 on are daily ESPN charts (dt, team, pos_rank). Only gsis_id is in both.
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2001); a season with no published asset throws `NoDataError` |
@@ -1301,6 +1331,20 @@ const rows = await sdv.nfl.loadNflDepthCharts({ seasons: 2024 });
 | `pos_abb` | `string` | Player position abbreviation |
 | `pos_slot` | `number` | A number assigned to each position in a formation |
 | `pos_rank` | `number` | Player's rank on depth chart grouped by pos_slot |
+| `season` | `number` | Season the depth chart belongs to. In the 2001 to 2024 files only. |
+| `club_code` | `string` | Team abbreviation; the newer files call it team. In the 2001 to 2024 files only. |
+| `week` | `number` | Week of the season, playoffs included; null in the bye week before the Super Bowl (game_type SBBYE). In the 2001 to 2024 files only. |
+| `game_type` | `string` | Stage of the season: REG, WC, DIV, CON, SBBYE (the week before the Super Bowl) or SB. In the 2001 to 2024 files only. |
+| `depth_team` | `string` | Place on the depth chart as text: 1 is the starter, 2 the first backup. In the 2001 to 2024 files only. |
+| `last_name` | `string` | Player's last name. In the 2001 to 2024 files only. |
+| `first_name` | `string` | Player's legal first name (Christopher for Chris Lindstrom). In the 2001 to 2024 files only. |
+| `football_name` | `string` | First name the player goes by (Chris for Chris Lindstrom). In the 2001 to 2024 files only. |
+| `formation` | `string` | Unit the chart row is for: Offense, Defense or Special Teams. In the 2001 to 2024 files only. |
+| `jersey_number` | `string` | Player's jersey number, as text. In the 2001 to 2024 files only. |
+| `position` | `string` | Player's roster position (e.g. CB); depth_position is the spot on the chart. In the 2001 to 2024 files only. |
+| `elias_id` | `string` | Player's Elias Sports Bureau id (e.g. LIN451080). In the 2001 to 2024 files only. |
+| `depth_position` | `string` | Spot on the depth chart (e.g. RCB, RG or KR); blank on some rows. In the 2001 to 2024 files only. |
+| `full_name` | `string` | Player's full name. In the 2001 to 2024 files only. |
 
 ## `loadNflInjuries`
 
@@ -1327,7 +1371,7 @@ const rows = await sdv.nfl.loadNflInjuries({ seasons: 2024 });
 |---|---|---|
 | `season` | `number` | 4 digit number indicating to which season(s) the specified timeframe belongs to. |
 | `season_type` | `string` | REG or POST indicating if the timeframe belongs to regular or post season. |
-| `game_type` | `string` | The most recent game type of that season that a player appeared on the roster. |
+| `game_type` | `string` | Part of the season: REG, WC, DIV, CON or SB. |
 | `team` | `string` | NFL team. Uses official abbreviations as per NFL.com |
 | `week` | `number` | Season week. |
 | `gsis_id` | `string` | Game Stats and Info Service ID: the primary ID for play-by-play data. |
@@ -1537,6 +1581,8 @@ const rows = await sdv.nfl.loadNflUsagePlayers({ seasons: 2024 });
 | `rz_targets` | `number \| bigint` | Targets of the player snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the player that scored an offensive touchdown. |
+| `air_yards` | `number` | Air yards summed over the player's targets, incompletions and interceptions included: the numerator of adot. Null when any of the player's games for that team that season lacks the NFL's charting, before 2006, and in files built before that charting was the source. That includes a game built before nfl_model_pbp held it, until the next build. |
+| `air_yards_targets` | `number \| bigint` | The player's targets that carry air yards, the denominator of adot. Null when any of the player's games for that team that season lacks the NFL's charting, before 2006, and in files built before that charting was the source. That includes a game built before nfl_model_pbp held it, until the next build. |
 | `so_rushes` | `number \| bigint` | Rushes by the player snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). |
 | `so_targets` | `number \| bigint` | Targets of the player snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in scoring-opportunity territory. |
@@ -1547,6 +1593,8 @@ const rows = await sdv.nfl.loadNflUsagePlayers({ seasons: 2024 });
 | `team_targets` | `number \| bigint` | The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The team's first downs created on standing scrimmage plays over the same games -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The team's rushes plus completions over the same games -- the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. |
+| `team_rz_targets` | `number \| bigint` | The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |
 | `fd_td_rate` | `number` | fd_or_td / opportunities: the share of opportunities that produced a first down or an offensive touchdown; null with no opportunities. |
 | `explosive_rate` | `number` | explosive_plays / opportunities; null with no opportunities. |
@@ -1558,9 +1606,12 @@ const rows = await sdv.nfl.loadNflUsagePlayers({ seasons: 2024 });
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
 | `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
 | `epa_per_target` | `number` | target_epa / targets; null with no targets. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets. Null with no charted target. Null when any of the player's games for that team that season lacks the NFL's charting, before 2006, and in files built before that charting was the source. That includes a game built before nfl_model_pbp held it, until the next build. |
 | `target_share` | `number` | targets / team_targets: the player's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the player's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the player's share of the team's touches. |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches: the player's share of the team's red-zone touches; null with no team red-zone touches. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets: the player's share of the team's red-zone targets; null with no team red-zone targets. |
 
 ## `loadNflUsagePositionGroups`
 
@@ -1612,6 +1663,8 @@ const rows = await sdv.nfl.loadNflUsagePositionGroups({ seasons: 2024 });
 | `rz_targets` | `number \| bigint` | Targets of the position group snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the position group that scored an offensive touchdown. |
+| `air_yards` | `number` | Air yards summed over the position group's targets, incompletions and interceptions included: the numerator of adot. Null when any of the group's games for that team that season lacks the NFL's charting, before 2006, and in files built before that charting was the source. That includes a game built before nfl_model_pbp held it, until the next build. |
+| `air_yards_targets` | `number \| bigint` | The position group's targets that carry air yards, the denominator of adot. Null when any of the group's games for that team that season lacks the NFL's charting, before 2006, and in files built before that charting was the source. That includes a game built before nfl_model_pbp held it, until the next build. |
 | `so_rushes` | `number \| bigint` | Rushes by the position group snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). |
 | `so_targets` | `number \| bigint` | Targets of the position group snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in scoring-opportunity territory. |
@@ -1622,6 +1675,8 @@ const rows = await sdv.nfl.loadNflUsagePositionGroups({ seasons: 2024 });
 | `team_targets` | `number \| bigint` | The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The team's first downs created on standing scrimmage plays over the same games -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The team's rushes plus completions over the same games -- the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. |
+| `team_rz_targets` | `number \| bigint` | The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |
 | `fd_td_rate` | `number` | fd_or_td / opportunities: the share of opportunities that produced a first down or an offensive touchdown; null with no opportunities. |
 | `explosive_rate` | `number` | explosive_plays / opportunities; null with no opportunities. |
@@ -1633,9 +1688,12 @@ const rows = await sdv.nfl.loadNflUsagePositionGroups({ seasons: 2024 });
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
 | `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
 | `epa_per_target` | `number` | target_epa / targets; null with no targets. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets. Null with no charted target. Null when any of the group's games for that team that season lacks the NFL's charting, before 2006, and in files built before that charting was the source. That includes a game built before nfl_model_pbp held it, until the next build. |
 | `target_share` | `number` | targets / team_targets: the position group's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the position group's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the position group's share of the team's touches. |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches: the position group's share of the team's red-zone touches; null with no team red-zone touches. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets: the position group's share of the team's red-zone targets; null with no team red-zone targets. |
 
 ## `loadNflUsageTackles`
 
@@ -1753,6 +1811,7 @@ const rows = await sdv.nfl.loadNflUsageTeams({ seasons: 2024 });
 | `rushes` | `number \| bigint` | Rushing plays among the standing scrimmage plays. |
 | `targets` | `number \| bigint` | Pass plays with a targeted receiver (the target flag). |
 | `completions` | `number \| bigint` | Completed passes among the standing scrimmage plays. |
+| `touches` | `number \| bigint` | Rushes plus completions among the standing scrimmage plays -- the team's total over the season's games; a player's team_touches is the same total over the player's games with an attributed rush or target. |
 | `first_downs` | `number \| bigint` | Scrimmage plays that created a first down (first_down_created); every touchdown run or catch is one. |
 | `touchdowns` | `number \| bigint` | Scrimmage plays that scored an offensive touchdown. |
 | `explosive_plays` | `number \| bigint` | Scrimmage plays flagged EPA_explosive on the play-by-play. |
@@ -1767,6 +1826,7 @@ const rows = await sdv.nfl.loadNflUsageTeams({ seasons: 2024 });
 | `rz_touchdowns` | `number \| bigint` | Red-zone plays that scored an offensive touchdown. |
 | `rz_targets` | `number \| bigint` | Red-zone pass plays with a targeted receiver. |
 | `rz_rushes` | `number \| bigint` | Red-zone rushing plays. |
+| `rz_touches` | `number \| bigint` | Red-zone rushes plus completions (rz_play: 20 or fewer yards to the end zone at the snap) -- the team's total over the season's games; a player's team_rz_touches is the same total over the player's games with an attributed rush or target. |
 | `rz_trips` | `number \| bigint` | Drives with at least one red-zone play. |
 | `rz_points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the red zone. |
 | `so_plays` | `number \| bigint` | Scrimmage plays snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). |
@@ -1775,6 +1835,7 @@ const rows = await sdv.nfl.loadNflUsageTeams({ seasons: 2024 });
 | `so_touchdowns` | `number \| bigint` | Scoring-opportunity plays that scored an offensive touchdown. |
 | `so_targets` | `number \| bigint` | Scoring-opportunity pass plays with a targeted receiver. |
 | `so_rushes` | `number \| bigint` | Scoring-opportunity rushing plays. |
+| `so_touches` | `number \| bigint` | Scoring-opportunity rushes plus completions (scoring_opp: 40 or fewer yards to the end zone at the snap). |
 | `so_trips` | `number \| bigint` | Drives with at least one play snapped in scoring-opportunity territory (the opponent's 40). |
 | `so_points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the opponent's 40. |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |
@@ -2309,36 +2370,42 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 | `successes_home` | `number` | Plays flagged EPA_success (positive EPA) in the team's home games. |
 | `games_home` | `number` | Distinct home games in which the offense ran at least one standing scrimmage play. |
 | `wins_home` | `number` | Of games_home, the home games the team won (points for above points against, so a tie is not a win). |
+| `ties_home` | `number` | Of games_home, the home games that ended level; losses are games_home - wins_home - ties_home. |
 | `plays_away` | `number` | Plays in the team's away games. |
 | `passes_away` | `number` | Pass plays in the team's away games. |
 | `epa_away` | `number` | Play EPA summed over the plays in the team's away games. |
 | `successes_away` | `number` | Plays flagged EPA_success (positive EPA) in the team's away games. |
 | `games_away` | `number` | Distinct away games in which the offense ran at least one standing scrimmage play. |
 | `wins_away` | `number` | Of games_away, the away games the team won (points for above points against, so a tie is not a win). |
+| `ties_away` | `number` | Of games_away, the away games that ended level; losses are games_away - wins_away - ties_away. |
 | `plays_neutral_site` | `number` | Plays in the team's neutral-site games. |
 | `passes_neutral_site` | `number` | Pass plays in the team's neutral-site games. |
 | `epa_neutral_site` | `number` | Play EPA summed over the plays in the team's neutral-site games. |
 | `successes_neutral_site` | `number` | Plays flagged EPA_success (positive EPA) in the team's neutral-site games. |
 | `games_neutral_site` | `number` | Distinct neutral-site games in which the offense ran at least one standing scrimmage play. |
 | `wins_neutral_site` | `number` | Of games_neutral_site, the neutral-site games the team won (points for above points against, so a tie is not a win). |
+| `ties_neutral_site` | `number` | Of games_neutral_site, the neutral-site games that ended level; losses are games_neutral_site - wins_neutral_site - ties_neutral_site. |
 | `plays_after_bye` | `number` | Plays in the team's games played 13 or more days after the team's previous game. |
 | `passes_after_bye` | `number` | Pass plays in the team's games played 13 or more days after the team's previous game. |
 | `epa_after_bye` | `number` | Play EPA summed over the plays in the team's games played 13 or more days after the team's previous game. |
 | `successes_after_bye` | `number` | Plays flagged EPA_success (positive EPA) in the team's games played 13 or more days after the team's previous game. |
 | `games_after_bye` | `number` | Distinct games played 13 or more days after the team's previous game in which the offense ran at least one standing scrimmage play. |
 | `wins_after_bye` | `number` | Of games_after_bye, the games played 13 or more days after the team's previous game the team won (points for above points against, so a tie is not a win). |
+| `ties_after_bye` | `number` | Of games_after_bye, the games played 13 or more days after the team's previous game that ended level; losses are games_after_bye - wins_after_bye - ties_after_bye. |
 | `plays_opener` | `number` | Plays in the team's regular-season openers. |
 | `passes_opener` | `number` | Pass plays in the team's regular-season openers. |
 | `epa_opener` | `number` | Play EPA summed over the plays in the team's regular-season openers. |
 | `successes_opener` | `number` | Plays flagged EPA_success (positive EPA) in the team's regular-season openers. |
 | `games_opener` | `number` | Distinct regular-season openers in which the offense ran at least one standing scrimmage play. |
 | `wins_opener` | `number` | Of games_opener, the regular-season openers the team won (points for above points against, so a tie is not a win). |
+| `ties_opener` | `number` | Of games_opener, the regular-season openers that ended level; losses are games_opener - wins_opener - ties_opener. |
 | `plays_one_score_game` | `number` | Plays in the team's games decided by 8 points or fewer. |
 | `passes_one_score_game` | `number` | Pass plays in the team's games decided by 8 points or fewer. |
 | `epa_one_score_game` | `number` | Play EPA summed over the plays in the team's games decided by 8 points or fewer. |
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
+| `ties_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer that ended level; losses are games_one_score_game - wins_one_score_game - ties_one_score_game. |
 | `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
 | `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
 | `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
@@ -2604,36 +2671,42 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 | `def_successes_home` | `number` | Defense-allowed twin of successes_home -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's home games. |
 | `def_games_home` | `number` | Defense-allowed twin of games_home -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct home games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_home` | `number` | Defense-allowed twin of wins_home -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_home, the home games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_home` | `number` | Defense-allowed twin of ties_home -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_home, the home games that ended level; losses are def_games_home - def_wins_home - def_ties_home. |
 | `def_plays_away` | `number` | Defense-allowed twin of plays_away -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's away games. |
 | `def_passes_away` | `number` | Defense-allowed twin of passes_away -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's away games. |
 | `def_epa_away` | `number` | Defense-allowed twin of epa_away -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's away games. |
 | `def_successes_away` | `number` | Defense-allowed twin of successes_away -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's away games. |
 | `def_games_away` | `number` | Defense-allowed twin of games_away -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct away games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_away` | `number` | Defense-allowed twin of wins_away -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_away, the away games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_away` | `number` | Defense-allowed twin of ties_away -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_away, the away games that ended level; losses are def_games_away - def_wins_away - def_ties_away. |
 | `def_plays_neutral_site` | `number` | Defense-allowed twin of plays_neutral_site -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's neutral-site games. |
 | `def_passes_neutral_site` | `number` | Defense-allowed twin of passes_neutral_site -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's neutral-site games. |
 | `def_epa_neutral_site` | `number` | Defense-allowed twin of epa_neutral_site -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's neutral-site games. |
 | `def_successes_neutral_site` | `number` | Defense-allowed twin of successes_neutral_site -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's neutral-site games. |
 | `def_games_neutral_site` | `number` | Defense-allowed twin of games_neutral_site -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct neutral-site games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_neutral_site` | `number` | Defense-allowed twin of wins_neutral_site -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_neutral_site, the neutral-site games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_neutral_site` | `number` | Defense-allowed twin of ties_neutral_site -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_neutral_site, the neutral-site games that ended level; losses are def_games_neutral_site - def_wins_neutral_site - def_ties_neutral_site. |
 | `def_plays_after_bye` | `number` | Defense-allowed twin of plays_after_bye -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's games played 13 or more days after the team's previous game. |
 | `def_passes_after_bye` | `number` | Defense-allowed twin of passes_after_bye -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's games played 13 or more days after the team's previous game. |
 | `def_epa_after_bye` | `number` | Defense-allowed twin of epa_after_bye -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's games played 13 or more days after the team's previous game. |
 | `def_successes_after_bye` | `number` | Defense-allowed twin of successes_after_bye -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's games played 13 or more days after the team's previous game. |
 | `def_games_after_bye` | `number` | Defense-allowed twin of games_after_bye -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct games played 13 or more days after the team's previous game in which the offense ran at least one standing scrimmage play. |
 | `def_wins_after_bye` | `number` | Defense-allowed twin of wins_after_bye -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_after_bye, the games played 13 or more days after the team's previous game the team won (points for above points against, so a tie is not a win). |
+| `def_ties_after_bye` | `number` | Defense-allowed twin of ties_after_bye -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_after_bye, the games played 13 or more days after the team's previous game that ended level; losses are def_games_after_bye - def_wins_after_bye - def_ties_after_bye. |
 | `def_plays_opener` | `number` | Defense-allowed twin of plays_opener -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's regular-season openers. |
 | `def_passes_opener` | `number` | Defense-allowed twin of passes_opener -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's regular-season openers. |
 | `def_epa_opener` | `number` | Defense-allowed twin of epa_opener -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's regular-season openers. |
 | `def_successes_opener` | `number` | Defense-allowed twin of successes_opener -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's regular-season openers. |
 | `def_games_opener` | `number` | Defense-allowed twin of games_opener -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct regular-season openers in which the offense ran at least one standing scrimmage play. |
 | `def_wins_opener` | `number` | Defense-allowed twin of wins_opener -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_opener, the regular-season openers the team won (points for above points against, so a tie is not a win). |
+| `def_ties_opener` | `number` | Defense-allowed twin of ties_opener -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_opener, the regular-season openers that ended level; losses are def_games_opener - def_wins_opener - def_ties_opener. |
 | `def_plays_one_score_game` | `number` | Defense-allowed twin of plays_one_score_game -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's games decided by 8 points or fewer. |
 | `def_passes_one_score_game` | `number` | Defense-allowed twin of passes_one_score_game -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's games decided by 8 points or fewer. |
 | `def_epa_one_score_game` | `number` | Defense-allowed twin of epa_one_score_game -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's games decided by 8 points or fewer. |
 | `def_successes_one_score_game` | `number` | Defense-allowed twin of successes_one_score_game -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `def_games_one_score_game` | `number` | Defense-allowed twin of games_one_score_game -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `def_wins_one_score_game` | `number` | Defense-allowed twin of wins_one_score_game -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
+| `def_ties_one_score_game` | `number` | Defense-allowed twin of ties_one_score_game -- the same measure over the opposing offenses' plays while this team's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_one_score_game, the games decided by 8 points or fewer that ended level; losses are def_games_one_score_game - def_wins_one_score_game - def_ties_one_score_game. |
 | `def_drives` | `number` | Defense-allowed twin of drives -- the same measure over the opposing offenses' plays while this team's defense was on the field: offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `def_drives_with_clock` | `number` | Defense-allowed twin of drives_with_clock -- the same measure over the opposing offenses' plays while this team's defense was on the field: drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays). |
 | `def_drive_seconds` | `number` | Defense-allowed twin of drive_seconds -- the same measure over the opposing offenses' plays while this team's defense was on the field: eSPN elapsed drive time in seconds, summed over the drives with a usable clock. |
@@ -2917,36 +2990,42 @@ const rows = await sdv.nfl.loadNflCoachTendencies({ seasons: 2024 });
 | `successes_home` | `number` | Plays flagged EPA_success (positive EPA) in the team's home games. |
 | `games_home` | `number` | Distinct home games in which the offense ran at least one standing scrimmage play. |
 | `wins_home` | `number` | Of games_home, the home games the team won (points for above points against, so a tie is not a win). |
+| `ties_home` | `number` | Of games_home, the home games that ended level; losses are games_home - wins_home - ties_home. |
 | `plays_away` | `number` | Plays in the team's away games. |
 | `passes_away` | `number` | Pass plays in the team's away games. |
 | `epa_away` | `number` | Play EPA summed over the plays in the team's away games. |
 | `successes_away` | `number` | Plays flagged EPA_success (positive EPA) in the team's away games. |
 | `games_away` | `number` | Distinct away games in which the offense ran at least one standing scrimmage play. |
 | `wins_away` | `number` | Of games_away, the away games the team won (points for above points against, so a tie is not a win). |
+| `ties_away` | `number` | Of games_away, the away games that ended level; losses are games_away - wins_away - ties_away. |
 | `plays_neutral_site` | `number` | Plays in the team's neutral-site games. |
 | `passes_neutral_site` | `number` | Pass plays in the team's neutral-site games. |
 | `epa_neutral_site` | `number` | Play EPA summed over the plays in the team's neutral-site games. |
 | `successes_neutral_site` | `number` | Plays flagged EPA_success (positive EPA) in the team's neutral-site games. |
 | `games_neutral_site` | `number` | Distinct neutral-site games in which the offense ran at least one standing scrimmage play. |
 | `wins_neutral_site` | `number` | Of games_neutral_site, the neutral-site games the team won (points for above points against, so a tie is not a win). |
+| `ties_neutral_site` | `number` | Of games_neutral_site, the neutral-site games that ended level; losses are games_neutral_site - wins_neutral_site - ties_neutral_site. |
 | `plays_after_bye` | `number` | Plays in the team's games played 13 or more days after the team's previous game. |
 | `passes_after_bye` | `number` | Pass plays in the team's games played 13 or more days after the team's previous game. |
 | `epa_after_bye` | `number` | Play EPA summed over the plays in the team's games played 13 or more days after the team's previous game. |
 | `successes_after_bye` | `number` | Plays flagged EPA_success (positive EPA) in the team's games played 13 or more days after the team's previous game. |
 | `games_after_bye` | `number` | Distinct games played 13 or more days after the team's previous game in which the offense ran at least one standing scrimmage play. |
 | `wins_after_bye` | `number` | Of games_after_bye, the games played 13 or more days after the team's previous game the team won (points for above points against, so a tie is not a win). |
+| `ties_after_bye` | `number` | Of games_after_bye, the games played 13 or more days after the team's previous game that ended level; losses are games_after_bye - wins_after_bye - ties_after_bye. |
 | `plays_opener` | `number` | Plays in the team's regular-season openers. |
 | `passes_opener` | `number` | Pass plays in the team's regular-season openers. |
 | `epa_opener` | `number` | Play EPA summed over the plays in the team's regular-season openers. |
 | `successes_opener` | `number` | Plays flagged EPA_success (positive EPA) in the team's regular-season openers. |
 | `games_opener` | `number` | Distinct regular-season openers in which the offense ran at least one standing scrimmage play. |
 | `wins_opener` | `number` | Of games_opener, the regular-season openers the team won (points for above points against, so a tie is not a win). |
+| `ties_opener` | `number` | Of games_opener, the regular-season openers that ended level; losses are games_opener - wins_opener - ties_opener. |
 | `plays_one_score_game` | `number` | Plays in the team's games decided by 8 points or fewer. |
 | `passes_one_score_game` | `number` | Pass plays in the team's games decided by 8 points or fewer. |
 | `epa_one_score_game` | `number` | Play EPA summed over the plays in the team's games decided by 8 points or fewer. |
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
+| `ties_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer that ended level; losses are games_one_score_game - wins_one_score_game - ties_one_score_game. |
 | `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
 | `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
 | `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
@@ -3212,36 +3291,42 @@ const rows = await sdv.nfl.loadNflCoachTendencies({ seasons: 2024 });
 | `def_successes_home` | `number` | Defense-allowed twin of successes_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's home games. |
 | `def_games_home` | `number` | Defense-allowed twin of games_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct home games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_home` | `number` | Defense-allowed twin of wins_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_home, the home games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_home` | `number` | Defense-allowed twin of ties_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_home, the home games that ended level; losses are def_games_home - def_wins_home - def_ties_home. |
 | `def_plays_away` | `number` | Defense-allowed twin of plays_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's away games. |
 | `def_passes_away` | `number` | Defense-allowed twin of passes_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's away games. |
 | `def_epa_away` | `number` | Defense-allowed twin of epa_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's away games. |
 | `def_successes_away` | `number` | Defense-allowed twin of successes_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's away games. |
 | `def_games_away` | `number` | Defense-allowed twin of games_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct away games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_away` | `number` | Defense-allowed twin of wins_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_away, the away games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_away` | `number` | Defense-allowed twin of ties_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_away, the away games that ended level; losses are def_games_away - def_wins_away - def_ties_away. |
 | `def_plays_neutral_site` | `number` | Defense-allowed twin of plays_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's neutral-site games. |
 | `def_passes_neutral_site` | `number` | Defense-allowed twin of passes_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's neutral-site games. |
 | `def_epa_neutral_site` | `number` | Defense-allowed twin of epa_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's neutral-site games. |
 | `def_successes_neutral_site` | `number` | Defense-allowed twin of successes_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's neutral-site games. |
 | `def_games_neutral_site` | `number` | Defense-allowed twin of games_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct neutral-site games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_neutral_site` | `number` | Defense-allowed twin of wins_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_neutral_site, the neutral-site games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_neutral_site` | `number` | Defense-allowed twin of ties_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_neutral_site, the neutral-site games that ended level; losses are def_games_neutral_site - def_wins_neutral_site - def_ties_neutral_site. |
 | `def_plays_after_bye` | `number` | Defense-allowed twin of plays_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's games played 13 or more days after the team's previous game. |
 | `def_passes_after_bye` | `number` | Defense-allowed twin of passes_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's games played 13 or more days after the team's previous game. |
 | `def_epa_after_bye` | `number` | Defense-allowed twin of epa_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's games played 13 or more days after the team's previous game. |
 | `def_successes_after_bye` | `number` | Defense-allowed twin of successes_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's games played 13 or more days after the team's previous game. |
 | `def_games_after_bye` | `number` | Defense-allowed twin of games_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct games played 13 or more days after the team's previous game in which the offense ran at least one standing scrimmage play. |
 | `def_wins_after_bye` | `number` | Defense-allowed twin of wins_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_after_bye, the games played 13 or more days after the team's previous game the team won (points for above points against, so a tie is not a win). |
+| `def_ties_after_bye` | `number` | Defense-allowed twin of ties_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_after_bye, the games played 13 or more days after the team's previous game that ended level; losses are def_games_after_bye - def_wins_after_bye - def_ties_after_bye. |
 | `def_plays_opener` | `number` | Defense-allowed twin of plays_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's regular-season openers. |
 | `def_passes_opener` | `number` | Defense-allowed twin of passes_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's regular-season openers. |
 | `def_epa_opener` | `number` | Defense-allowed twin of epa_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's regular-season openers. |
 | `def_successes_opener` | `number` | Defense-allowed twin of successes_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's regular-season openers. |
 | `def_games_opener` | `number` | Defense-allowed twin of games_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct regular-season openers in which the offense ran at least one standing scrimmage play. |
 | `def_wins_opener` | `number` | Defense-allowed twin of wins_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_opener, the regular-season openers the team won (points for above points against, so a tie is not a win). |
+| `def_ties_opener` | `number` | Defense-allowed twin of ties_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_opener, the regular-season openers that ended level; losses are def_games_opener - def_wins_opener - def_ties_opener. |
 | `def_plays_one_score_game` | `number` | Defense-allowed twin of plays_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's games decided by 8 points or fewer. |
 | `def_passes_one_score_game` | `number` | Defense-allowed twin of passes_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's games decided by 8 points or fewer. |
 | `def_epa_one_score_game` | `number` | Defense-allowed twin of epa_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's games decided by 8 points or fewer. |
 | `def_successes_one_score_game` | `number` | Defense-allowed twin of successes_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `def_games_one_score_game` | `number` | Defense-allowed twin of games_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `def_wins_one_score_game` | `number` | Defense-allowed twin of wins_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
+| `def_ties_one_score_game` | `number` | Defense-allowed twin of ties_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_one_score_game, the games decided by 8 points or fewer that ended level; losses are def_games_one_score_game - def_wins_one_score_game - def_ties_one_score_game. |
 | `def_drives` | `number` | Defense-allowed twin of drives -- the same measure over the opposing offenses' plays while this coach's defense was on the field: offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `def_drives_with_clock` | `number` | Defense-allowed twin of drives_with_clock -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays). |
 | `def_drive_seconds` | `number` | Defense-allowed twin of drive_seconds -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN elapsed drive time in seconds, summed over the drives with a usable clock. |
@@ -3525,36 +3610,42 @@ const rows = await sdv.nfl.loadNflCoachCareers();
 | `successes_home` | `number` | Plays flagged EPA_success (positive EPA) in the team's home games. |
 | `games_home` | `number` | Distinct home games in which the offense ran at least one standing scrimmage play. |
 | `wins_home` | `number` | Of games_home, the home games the team won (points for above points against, so a tie is not a win). |
+| `ties_home` | `number` | Of games_home, the home games that ended level; losses are games_home - wins_home - ties_home. |
 | `plays_away` | `number` | Plays in the team's away games. |
 | `passes_away` | `number` | Pass plays in the team's away games. |
 | `epa_away` | `number` | Play EPA summed over the plays in the team's away games. |
 | `successes_away` | `number` | Plays flagged EPA_success (positive EPA) in the team's away games. |
 | `games_away` | `number` | Distinct away games in which the offense ran at least one standing scrimmage play. |
 | `wins_away` | `number` | Of games_away, the away games the team won (points for above points against, so a tie is not a win). |
+| `ties_away` | `number` | Of games_away, the away games that ended level; losses are games_away - wins_away - ties_away. |
 | `plays_neutral_site` | `number` | Plays in the team's neutral-site games. |
 | `passes_neutral_site` | `number` | Pass plays in the team's neutral-site games. |
 | `epa_neutral_site` | `number` | Play EPA summed over the plays in the team's neutral-site games. |
 | `successes_neutral_site` | `number` | Plays flagged EPA_success (positive EPA) in the team's neutral-site games. |
 | `games_neutral_site` | `number` | Distinct neutral-site games in which the offense ran at least one standing scrimmage play. |
 | `wins_neutral_site` | `number` | Of games_neutral_site, the neutral-site games the team won (points for above points against, so a tie is not a win). |
+| `ties_neutral_site` | `number` | Of games_neutral_site, the neutral-site games that ended level; losses are games_neutral_site - wins_neutral_site - ties_neutral_site. |
 | `plays_after_bye` | `number` | Plays in the team's games played 13 or more days after the team's previous game. |
 | `passes_after_bye` | `number` | Pass plays in the team's games played 13 or more days after the team's previous game. |
 | `epa_after_bye` | `number` | Play EPA summed over the plays in the team's games played 13 or more days after the team's previous game. |
 | `successes_after_bye` | `number` | Plays flagged EPA_success (positive EPA) in the team's games played 13 or more days after the team's previous game. |
 | `games_after_bye` | `number` | Distinct games played 13 or more days after the team's previous game in which the offense ran at least one standing scrimmage play. |
 | `wins_after_bye` | `number` | Of games_after_bye, the games played 13 or more days after the team's previous game the team won (points for above points against, so a tie is not a win). |
+| `ties_after_bye` | `number` | Of games_after_bye, the games played 13 or more days after the team's previous game that ended level; losses are games_after_bye - wins_after_bye - ties_after_bye. |
 | `plays_opener` | `number` | Plays in the team's regular-season openers. |
 | `passes_opener` | `number` | Pass plays in the team's regular-season openers. |
 | `epa_opener` | `number` | Play EPA summed over the plays in the team's regular-season openers. |
 | `successes_opener` | `number` | Plays flagged EPA_success (positive EPA) in the team's regular-season openers. |
 | `games_opener` | `number` | Distinct regular-season openers in which the offense ran at least one standing scrimmage play. |
 | `wins_opener` | `number` | Of games_opener, the regular-season openers the team won (points for above points against, so a tie is not a win). |
+| `ties_opener` | `number` | Of games_opener, the regular-season openers that ended level; losses are games_opener - wins_opener - ties_opener. |
 | `plays_one_score_game` | `number` | Plays in the team's games decided by 8 points or fewer. |
 | `passes_one_score_game` | `number` | Pass plays in the team's games decided by 8 points or fewer. |
 | `epa_one_score_game` | `number` | Play EPA summed over the plays in the team's games decided by 8 points or fewer. |
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
+| `ties_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer that ended level; losses are games_one_score_game - wins_one_score_game - ties_one_score_game. |
 | `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
 | `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
 | `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
@@ -3694,36 +3785,42 @@ const rows = await sdv.nfl.loadNflCoachCareers();
 | `def_successes_home` | `number` | Defense-allowed twin of successes_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's home games. |
 | `def_games_home` | `number` | Defense-allowed twin of games_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct home games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_home` | `number` | Defense-allowed twin of wins_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_home, the home games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_home` | `number` | Defense-allowed twin of ties_home -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_home, the home games that ended level; losses are def_games_home - def_wins_home - def_ties_home. |
 | `def_plays_away` | `number` | Defense-allowed twin of plays_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's away games. |
 | `def_passes_away` | `number` | Defense-allowed twin of passes_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's away games. |
 | `def_epa_away` | `number` | Defense-allowed twin of epa_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's away games. |
 | `def_successes_away` | `number` | Defense-allowed twin of successes_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's away games. |
 | `def_games_away` | `number` | Defense-allowed twin of games_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct away games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_away` | `number` | Defense-allowed twin of wins_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_away, the away games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_away` | `number` | Defense-allowed twin of ties_away -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_away, the away games that ended level; losses are def_games_away - def_wins_away - def_ties_away. |
 | `def_plays_neutral_site` | `number` | Defense-allowed twin of plays_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's neutral-site games. |
 | `def_passes_neutral_site` | `number` | Defense-allowed twin of passes_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's neutral-site games. |
 | `def_epa_neutral_site` | `number` | Defense-allowed twin of epa_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's neutral-site games. |
 | `def_successes_neutral_site` | `number` | Defense-allowed twin of successes_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's neutral-site games. |
 | `def_games_neutral_site` | `number` | Defense-allowed twin of games_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct neutral-site games in which the offense ran at least one standing scrimmage play. |
 | `def_wins_neutral_site` | `number` | Defense-allowed twin of wins_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_neutral_site, the neutral-site games the team won (points for above points against, so a tie is not a win). |
+| `def_ties_neutral_site` | `number` | Defense-allowed twin of ties_neutral_site -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_neutral_site, the neutral-site games that ended level; losses are def_games_neutral_site - def_wins_neutral_site - def_ties_neutral_site. |
 | `def_plays_after_bye` | `number` | Defense-allowed twin of plays_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's games played 13 or more days after the team's previous game. |
 | `def_passes_after_bye` | `number` | Defense-allowed twin of passes_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's games played 13 or more days after the team's previous game. |
 | `def_epa_after_bye` | `number` | Defense-allowed twin of epa_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's games played 13 or more days after the team's previous game. |
 | `def_successes_after_bye` | `number` | Defense-allowed twin of successes_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's games played 13 or more days after the team's previous game. |
 | `def_games_after_bye` | `number` | Defense-allowed twin of games_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct games played 13 or more days after the team's previous game in which the offense ran at least one standing scrimmage play. |
 | `def_wins_after_bye` | `number` | Defense-allowed twin of wins_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_after_bye, the games played 13 or more days after the team's previous game the team won (points for above points against, so a tie is not a win). |
+| `def_ties_after_bye` | `number` | Defense-allowed twin of ties_after_bye -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_after_bye, the games played 13 or more days after the team's previous game that ended level; losses are def_games_after_bye - def_wins_after_bye - def_ties_after_bye. |
 | `def_plays_opener` | `number` | Defense-allowed twin of plays_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's regular-season openers. |
 | `def_passes_opener` | `number` | Defense-allowed twin of passes_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's regular-season openers. |
 | `def_epa_opener` | `number` | Defense-allowed twin of epa_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's regular-season openers. |
 | `def_successes_opener` | `number` | Defense-allowed twin of successes_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's regular-season openers. |
 | `def_games_opener` | `number` | Defense-allowed twin of games_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct regular-season openers in which the offense ran at least one standing scrimmage play. |
 | `def_wins_opener` | `number` | Defense-allowed twin of wins_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_opener, the regular-season openers the team won (points for above points against, so a tie is not a win). |
+| `def_ties_opener` | `number` | Defense-allowed twin of ties_opener -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_opener, the regular-season openers that ended level; losses are def_games_opener - def_wins_opener - def_ties_opener. |
 | `def_plays_one_score_game` | `number` | Defense-allowed twin of plays_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays in the team's games decided by 8 points or fewer. |
 | `def_passes_one_score_game` | `number` | Defense-allowed twin of passes_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): pass plays in the team's games decided by 8 points or fewer. |
 | `def_epa_one_score_game` | `number` | Defense-allowed twin of epa_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): play EPA summed over the plays in the team's games decided by 8 points or fewer. |
 | `def_successes_one_score_game` | `number` | Defense-allowed twin of successes_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `def_games_one_score_game` | `number` | Defense-allowed twin of games_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `def_wins_one_score_game` | `number` | Defense-allowed twin of wins_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
+| `def_ties_one_score_game` | `number` | Defense-allowed twin of ties_one_score_game -- the same measure over the opposing offenses' plays while this coach's defense was on the field, with the game context read from the defending team's side (def_ctx_*): of def_games_one_score_game, the games decided by 8 points or fewer that ended level; losses are def_games_one_score_game - def_wins_one_score_game - def_ties_one_score_game. |
 | `def_drives` | `number` | Defense-allowed twin of drives -- the same measure over the opposing offenses' plays while this coach's defense was on the field: offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `def_drives_with_clock` | `number` | Defense-allowed twin of drives_with_clock -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays). |
 | `def_drive_seconds` | `number` | Defense-allowed twin of drive_seconds -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN elapsed drive time in seconds, summed over the drives with a usable clock. |
@@ -4411,7 +4508,7 @@ const rows = await sdv.nfl.loadNflAdvDrives({ seasons: 2026 });
 Release: [espn_nfl_adv_passing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_passing) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_passing/adv_passing_{season}.parquet`
 
 :::caution[Coverage]
-Each row covers one passer for one offense in one game. Sacks count as plays. A passer with only sacks has zero attempts. ESPN provides air yards only on completions from 2025. Check the columns of each season file before combining seasons. Files without CPOE_att have incomplete completion probabilities. Ignore their CPOE values. In files with CPOE_att, nfl-data matches attempts to nfl_model_pbp at build time and counts those with a usable probability. Estimates require at least one scored attempt and 70% coverage. These model fields are null before 2006, in preseason games and in Pro Bowls. Published for 2002-2026. The producer fills missing 2005-2008 descriptions from GSIS. The pen_epa field is zero in 2002-2004. A missing season raises NoDataError.
+Each row covers one passer for one offense in one game. Sacks count as plays. A passer with only sacks has zero attempts. Air yards cover incompletions too, from 2006, in games with the NFL's own charting; preseason games and older files have ESPN's completions only, from 2025. Check the columns of each season file before combining seasons. Files without CPOE_att have incomplete completion probabilities. Ignore their CPOE values. In files with CPOE_att, nfl-data matches attempts to nfl_model_pbp at build time and counts those with a usable probability. Estimates require at least one scored attempt and 70% coverage. These model fields are null before 2006, in preseason games and in Pro Bowls. Published for 2002-2026. The producer fills missing 2005-2008 descriptions from GSIS. The pen_epa field is zero in 2002-2004. A missing season raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -4451,11 +4548,11 @@ const rows = await sdv.nfl.loadNflAdvPassing({ seasons: 2026 });
 | `CompPct` | `number` | Completions divided by all attempts as a fraction. Zero for a passer with no attempts. |
 | `xCompPct` | `number` | In files with CPOE_att, xComp divided by that count. Older files used all attempts as the denominator. |
 | `CPOE` | `number` | In files with CPOE_att, the completion fraction on scored attempts minus xCompPct. A value of 0.05 means five percentage points above expected. Ignore values in files without CPOE_att. |
-| `AirYds` | `number \| bigint` | Air yards summed over the passer's passes that carry them; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). Equal to CompAirYds wherever both are present. |
-| `aDOT` | `number` | Mean air yards over the passer's passes that carry air yards, rounded to 2 decimals: air yards per charted completion, not per attempt; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
-| `CompAirYds` | `number \| bigint` | Air yards on completed passes only; identical to AirYds, since only completions carry air yards; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
-| `YAC` | `number \| bigint` | Yards after catch summed over the passer's charted completions; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
-| `AirYdsPct` | `number` | CompAirYds divided by the summed yds_receiving of the passer's pass plays, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or above 1 on small yardage (-3 to 1.33 in 2026); null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `AirYds` | `number \| bigint` | Air yards summed over the passer's passes, incompletions and interceptions included, from the NFL's own charting (2006 on). Null in a game without that charting, such as a preseason game. Files built before this source hold ESPN's completions only, from 2025: there it equals CompAirYds. |
+| `aDOT` | `number` | Average depth of target: mean air yards per attempt over the charted throws, rounded to 2 decimals; null when AirYds is. In files built before the NFL's charting was the source it is a mean over completions, from 2025, and the two do not compare. |
+| `CompAirYds` | `number \| bigint` | Air yards on completed passes only, from the NFL's own charting (2006 on), or from ESPN's yardsAfterCatch field (2025 on) in a game without it and in older files. With the NFL's charting it counts the NFL's completions; Comp counts ESPN's, and the two differ on 12 to 48 throws a season, so it can be above 0 with no Comp, and 0 with one. |
+| `YAC` | `number \| bigint` | Yards after catch summed over the passer's completions, from the NFL's own charting (2006 on), or from ESPN's yardsAfterCatch field (2025 on) in a game without it and in older files. |
+| `AirYdsPct` | `number` | CompAirYds divided by the summed yds_receiving of the passer's pass plays, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or far above 1 on small yardage; null when CompAirYds is, with no receiving yards, and when the NFL and ESPN disagree on one of the passer's completions, since the air yards count the NFL's and the yards ESPN's. |
 | `qbr_epa` | `number` | Weighted mean of capped EPA over the QB's scrimmage plays as passer or rusher: EPA floored at -5, a fumble set to -3.5, plays weighted 0.6 or 0.9 when the home win probability is lopsided. An input to exp_qbr. |
 | `sack_epa` | `number` | The qbr_epa weighted mean over the QB's non-fumble sacks; 0 when he took none. |
 | `pass_epa` | `number` | The qbr_epa weighted mean over the QB's pass plays; 0 when he had none. |
@@ -4518,8 +4615,8 @@ const rows = await sdv.nfl.loadNflAdvPlayerUsage({ seasons: 2026 });
 | `rz_targets` | `number \| bigint` | Targets of the player snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the player that scored an offensive touchdown. |
-| `air_yards` | `unknown` | Air yards summed over the player's targets, the numerator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
-| `air_yards_targets` | `unknown` | The player's targets that carry air yards, the denominator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `air_yards` | `number` | Air yards summed over the player's targets, incompletions and interceptions included: the numerator of adot. Null in a game without the NFL's charting, before 2006, and in files built before that charting was the source. |
+| `air_yards_targets` | `number \| bigint` | The player's targets that carry air yards, the denominator of adot. Null in a game without the NFL's charting, before 2006, and in files built before that charting was the source. |
 | `so_rushes` | `number \| bigint` | Rushes by the player snapped in scoring-opportunity territory (40 or fewer yards to the end zone). |
 | `so_targets` | `number \| bigint` | Targets of the player snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | Touches by the player snapped in scoring-opportunity territory. |
@@ -4533,7 +4630,7 @@ const rows = await sdv.nfl.loadNflAdvPlayerUsage({ seasons: 2026 });
 | `epa_per_opportunity` | `number` | epa / opportunities; null with no opportunities. |
 | `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
 | `epa_per_target` | `number` | target_epa / targets; null with no targets. It counts only targets with a named receiver, so it can run above a rate over all of the team's targets. |
-| `adot` | `unknown` | Average depth of target: air_yards / air_yards_targets. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets. Null with no charted target. Null in a game without the NFL's charting, before 2006, and in files built before that charting was the source. |
 | `rz_touchdown_rate` | `number` | rz_touchdowns / rz_touches; null with no red-zone touches. |
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third-down opportunity. |
@@ -4649,8 +4746,8 @@ const rows = await sdv.nfl.loadNflAdvPositionGroupUsage({ seasons: 2026 });
 | `rz_targets` | `number \| bigint` | Targets of the position group snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the position group that scored an offensive touchdown. |
-| `air_yards` | `unknown` | Air yards summed over the position group's targets, the numerator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
-| `air_yards_targets` | `unknown` | The position group's targets that carry air yards, the denominator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `air_yards` | `number` | Air yards summed over the position group's targets, incompletions and interceptions included: the numerator of adot. Null in a game without the NFL's charting, before 2006, and in files built before that charting was the source. |
+| `air_yards_targets` | `number \| bigint` | The position group's targets that carry air yards, the denominator of adot. Null in a game without the NFL's charting, before 2006, and in files built before that charting was the source. |
 | `so_rushes` | `number \| bigint` | Rushes by the position group snapped in scoring-opportunity territory (40 or fewer yards to the end zone). |
 | `so_targets` | `number \| bigint` | Targets of the position group snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | Touches by the position group snapped in scoring-opportunity territory. |
@@ -4664,7 +4761,7 @@ const rows = await sdv.nfl.loadNflAdvPositionGroupUsage({ seasons: 2026 });
 | `epa_per_opportunity` | `number` | epa / opportunities; null with no opportunities. |
 | `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
 | `epa_per_target` | `number` | target_epa / targets; null with no targets. It counts only targets with a named receiver whose player has a position group, so it can run above a rate over all of the team's targets. |
-| `adot` | `unknown` | Average depth of target: air_yards / air_yards_targets. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets. Null with no charted target. Null in a game without the NFL's charting, before 2006, and in files built before that charting was the source. |
 | `rz_touchdown_rate` | `number` | rz_touchdowns / rz_touches; null with no red-zone touches. |
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third-down opportunity. |
@@ -4690,7 +4787,7 @@ const rows = await sdv.nfl.loadNflAdvPositionGroupUsage({ seasons: 2026 });
 Release: [espn_nfl_adv_receiving](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_receiving) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_receiving/adv_receiving_{season}.parquet`
 
 :::caution[Coverage]
-One row per (game, offense, receiver name): the receiver section of sdv-py's NFLPlayProcess.create_box_score over scrimmage pass plays, plus, when the team had such plays, one row per team with a null receiver_player_name that collects its pass plays naming no receiver (sacks, throwaways, unattributed targets). The air-yards columns are null before 2025. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); Fum and Fum_Lost are 0 in 2002-2004); a season with no asset raises NoDataError.
+One row per (game, offense, receiver name): the receiver section of sdv-py's NFLPlayProcess.create_box_score over scrimmage pass plays, plus, when the team had such plays, one row per team with a null receiver_player_name that collects its pass plays naming no receiver (sacks, throwaways, unattributed targets). Air yards cover incompletions too, from 2006, in games with the NFL's own charting; preseason games and older files have ESPN's completions only, from 2025. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); Fum and Fum_Lost are 0 in 2002-2004); a season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -4726,11 +4823,11 @@ const rows = await sdv.nfl.loadNflAdvReceiving({ seasons: 2026 });
 | `SR` | `number` | Success rate: share of his pass plays with positive EPA. |
 | `Fum` | `number \| bigint` | His pass plays whose standing text mentions a fumble, interceptions excluded; a play-level flag, not a fumble charged to him. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
 | `Fum_Lost` | `number \| bigint` | His pass plays with a fumble and a change of possession, interceptions excluded. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
-| `AirYds` | `number \| bigint` | Air yards summed over his targets that carry them; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). Equal to CompAirYds wherever both are present. |
-| `aDOT` | `number` | Mean air yards over his targets that carry air yards, rounded to 2 decimals: per charted reception, not per target; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
-| `CompAirYds` | `number \| bigint` | Air yards on his completed targets only; identical to AirYds, since only completions carry air yards; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
-| `YAC` | `number \| bigint` | Yards after catch summed over his charted receptions; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
-| `AirYdsPct` | `number` | CompAirYds divided by his summed yds_receiving, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or far above 1 on small yardage (-24 to 19 in 2026); null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `AirYds` | `number \| bigint` | Air yards summed over his targets, incompletions and interceptions included, from the NFL's own charting (2006 on). Null in a game without that charting, such as a preseason game. Files built before this source hold ESPN's completions only, from 2025: there it equals CompAirYds. |
+| `aDOT` | `number` | Average depth of target: mean air yards per target over the charted throws, rounded to 2 decimals; null when AirYds is. In files built before the NFL's charting was the source it is a mean over completions, from 2025, and the two do not compare. |
+| `CompAirYds` | `number \| bigint` | Air yards on his receptions only, from the NFL's own charting (2006 on), or from ESPN's yardsAfterCatch field (2025 on) in a game without it and in older files. With the NFL's charting it counts the NFL's completions; Rec counts ESPN's, and the two differ on 12 to 48 throws a season, so it can be above 0 with no Rec, and 0 with one. |
+| `YAC` | `number \| bigint` | Yards after catch summed over his receptions, from the NFL's own charting (2006 on), or from ESPN's yardsAfterCatch field (2025 on) in a game without it and in older files. |
+| `AirYdsPct` | `number` | CompAirYds divided by his summed yds_receiving, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or far above 1 on small yardage; null when CompAirYds is, with no receiving yards, and when the NFL and ESPN disagree on one of the receiver's catches, since the air yards count the NFL's and the yards ESPN's. |
 | `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
 | `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
 | `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
@@ -5583,6 +5680,622 @@ const rows = await sdv.nfl.loadNflEspnDepthCharts({ seasons: 2026 });
 | `athlete_short_name` | `string` | Player's abbreviated name as ESPN displays it (e.g. 'A. Al-Shaair'). |
 | `espn_timestamp` | `string` | ESPN's payload timestamp at capture, ISO 8601 UTC text. In 2026 it always falls inside that day's capture run (e.g. '2026-09-08T17:07:49Z'), so it marks when ESPN served the chart rather than when the team last edited it. |
 
+## `loadNflEspnPbp`
+
+Release: [espn_nfl_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_pbp/play_by_play_{season}.parquet`
+
+:::caution[Coverage]
+One row per play of ESPN's NFL play-by-play as sportsdataverse-py's NFLPlayProcess reads it: ESPN's own columns, the parsed play (players, yards, flags, penalties), EPA, WPA, fourth-down and QBR columns, nflverse_game_id and the schedule's lines and weather. Built by sportsdataverse/nfl-data. Published 2002-2026 (season = START year); the 2026 asset also carries preseason games (season_type 1). ESPN lists most 2005-2008 games without play text, so those rows read the NFL's own text (text_source nfl_gsis). ESPN's 2002-04 text names no receiver on an incompletion and no kicker on a kickoff, and a few games of 2002-07 stop in the first quarter. load_nfl_pbp reads nflverse's play-by-play. A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflEspnPbp({ seasons: 2026, columns: ['game_id', 'period', 'text', 'EPA', 'wpa'] });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_espn_pbp(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflEspnPbpRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_play_number` | `number \| bigint` | 1-based order of the row in the game, numbered after duplicate plays are dropped (it skips the coin-toss and end-of-period / half / game rows removed later). |
+| `id` | `string` | Play id (Int64): the ESPN game id followed by the play's number in the game. |
+| `sequenceNumber` | `number \| bigint` | ESPN's sequenceNumber, the feed's ordering number for the play within the game. |
+| `text` | `string` | ESPN's play description, with the HTML entities `&apos;`, `&quot;` and `&amp;` unescaped. |
+| `awayScore` | `number \| bigint` | Away team's running score after the play -- ESPN's awayScore with feed errors repaired (a score rises only on or right after a scoring play). |
+| `homeScore` | `number \| bigint` | Home team's running score after the play -- ESPN's homeScore with feed errors repaired (a score rises only on or right after a scoring play). |
+| `scoringPlay` | `boolean` | ESPN flag marking the play as a scoring play. |
+| `priority` | `boolean` | ESPN's priority flag for the play, passed through as sent. |
+| `modified` | `string` | ESPN's modified timestamp for the play record (ISO 8601, UTC). |
+| `wallclock` | `string` | ESPN's wallclock -- the real-world time of the play (ISO 8601, UTC). |
+| `teamParticipants` | `string` | Raw ESPN team-level participants payload carried through from the plays feed, a list as the live feed sends it, stringified in the release files. |
+| `isPenalty` | `boolean` | ESPN's per-play flag that a penalty occurred on the play. |
+| `statYardage` | `number \| bigint` | Yardage ESPN credits to the play for statistical purposes. |
+| `isTurnover` | `boolean` | ESPN's per-play turnover flag as shipped in the plays feed (broader than the giveaway-based is_turnover derivation). |
+| `type.id` | `string` | ESPN's numeric identifier for the play type. |
+| `type.text` | `string` | ESPN's text label for the play type. |
+| `type.abbreviation` | `string` | ESPN's abbreviation for the play type. |
+| `period.number` | `number \| bigint` | Period (quarter) number in which the play occurred. |
+| `clock.displayValue` | `string` | Game clock at the play, as the displayed mm:ss string. |
+| `start.down` | `number \| bigint` | ESPN's `down` value for the play state at the start of the play; on a Timeout row, the next snap's down when that snap is the same team's in the same half. |
+| `start.distance` | `number \| bigint` | ESPN's `distance` value for the play state at the start of the play. |
+| `start.yardLine` | `number \| bigint` | ESPN's `yardLine` value for the play state at the start of the play. |
+| `start.yardsToEndzone` | `number \| bigint` | ESPN's `yardsToEndzone` value for the play state at the start of the play. |
+| `start.team.id` | `string` | ESPN's `team.id` value for the play state at the start of the play. |
+| `end.down` | `number \| bigint` | ESPN's `down` value for the play state at the end of the play. |
+| `end.distance` | `number \| bigint` | ESPN's `distance` value for the play state at the end of the play. |
+| `end.yardLine` | `number \| bigint` | ESPN's `yardLine` value for the play state at the end of the play. |
+| `end.yardsToEndzone` | `number \| bigint` | ESPN's `yardsToEndzone` value for the play state at the end of the play. |
+| `end.downDistanceText` | `string` | ESPN's `downDistanceText` value for the play state at the end of the play. |
+| `end.shortDownDistanceText` | `string` | ESPN's `shortDownDistanceText` value for the play state at the end of the play. |
+| `end.possessionText` | `string` | ESPN's `possessionText` value for the play state at the end of the play. |
+| `end.team.id` | `string` | ESPN's `team.id` value for the play state at the end of the play. |
+| `start.downDistanceText` | `string` | ESPN's `downDistanceText` value for the play state at the start of the play. |
+| `start.shortDownDistanceText` | `string` | ESPN's `shortDownDistanceText` value for the play state at the start of the play. |
+| `start.possessionText` | `string` | ESPN's `possessionText` value for the play state at the start of the play. |
+| `yardsAfterCatch` | `number \| bigint` | ESPN's yards after catch on a completed pass; null otherwise and on seasons ESPN does not carry it. |
+| `penalty.yards` | `number \| bigint` | ESPN's structured yardage for the play's penalty; null when ESPN attaches no penalty object. Present on recent seasons only. |
+| `penalty.type.slug` | `string` | ESPN's penalty type, as a slug (false-start, defensive-holding, kickoff-out-of-bounds, ...); null when ESPN attaches no penalty object. |
+| `penalty.type.text` | `string` | ESPN's penalty type, as display text (False Start, Defensive Holding, ...); null when ESPN attaches no penalty object. |
+| `penalty.status.slug` | `string` | ESPN's status of the play's penalty, as a slug (accepted, declined, offsetting); null when ESPN attaches no penalty object to the play. |
+| `penalty.status.text` | `string` | ESPN's status of the play's penalty, as display text (Accepted, Declined, ...); null when ESPN attaches no penalty object. |
+| `scoringType.name` | `string` | ESPN's name for the scoring type (e.g. touchdown, field goal). |
+| `scoringType.displayName` | `string` | ESPN's display label for the scoring type. |
+| `scoringType.abbreviation` | `string` | ESPN's abbreviation for the scoring type. |
+| `pointAfterAttempt.id` | `string` | ESPN identifier for the point-after attempt type on the scoring play. |
+| `pointAfterAttempt.text` | `string` | ESPN description of the point-after attempt and its result. |
+| `pointAfterAttempt.abbreviation` | `string` | ESPN abbreviation of the point-after attempt type; drives the extra-point / two-point result derivation. |
+| `pointAfterAttempt.value` | `number \| bigint` | Points ESPN credits for the point-after attempt (1.0 made extra point, 2.0 made two-point try). |
+| `drive.id` | `string` | ESPN's `id` field for the drive containing this play. |
+| `drive.displayResult` | `string` | ESPN's `displayResult` field for the drive containing this play. |
+| `drive.isScore` | `boolean` | ESPN's `isScore` field for the drive containing this play. |
+| `drive.team.shortDisplayName` | `string` | ESPN's `team.shortDisplayName` field for the drive containing this play. |
+| `drive.team.displayName` | `string` | ESPN's `team.displayName` field for the drive containing this play. |
+| `drive.team.name` | `string` | ESPN's `team.name` field for the drive containing this play. |
+| `drive.team.abbreviation` | `string` | ESPN's `team.abbreviation` field for the drive containing this play. |
+| `drive.yards` | `number \| bigint` | ESPN's `yards` field for the drive containing this play. |
+| `drive.offensivePlays` | `number \| bigint` | ESPN's `offensivePlays` field for the drive containing this play. |
+| `drive.result` | `string` | ESPN's `result` field for the drive containing this play. |
+| `drive.description` | `string` | ESPN's `description` field for the drive containing this play. |
+| `drive.shortDisplayResult` | `string` | ESPN's `shortDisplayResult` field for the drive containing this play. |
+| `drive.timeElapsed.displayValue` | `string` | ESPN's `timeElapsed.displayValue` field for the drive containing this play. |
+| `drive.start.period.number` | `number \| bigint` | ESPN's `start.period.number` field for the drive containing this play. |
+| `drive.start.period.type` | `string` | ESPN's `start.period.type` field for the drive containing this play. |
+| `drive.start.yardLine` | `number \| bigint` | ESPN's `start.yardLine` field for the drive containing this play. |
+| `drive.start.clock.displayValue` | `string` | ESPN's `start.clock.displayValue` field for the drive containing this play. |
+| `drive.start.text` | `string` | ESPN's `start.text` field for the drive containing this play. |
+| `drive.end.period.number` | `number \| bigint` | ESPN's `end.period.number` field for the drive containing this play. |
+| `drive.end.period.type` | `string` | ESPN's `end.period.type` field for the drive containing this play. |
+| `drive.end.yardLine` | `number \| bigint` | ESPN's `end.yardLine` field for the drive containing this play. |
+| `drive.end.clock.displayValue` | `string` | ESPN's `end.clock.displayValue` field for the drive containing this play. |
+| `game_id` | `string` | ESPN game id (Int64, e.g. 401872656); nflverse_game_id has the nflverse one. |
+| `season` | `number \| bigint` | Season as its starting calendar year (2026 = the 2026-27 season). |
+| `seasonType` | `number \| bigint` | ESPN season type for the game (2 = regular season, 3 = postseason). |
+| `week` | `number \| bigint` | Week of the season type; the four playoff rounds continue the regular season's count. |
+| `status_type_completed` | `boolean` | True when ESPN's game header marks the game completed (one value per game). |
+| `homeTeamId` | `string` | ESPN's home-team Id for the game, stamped on every play. |
+| `awayTeamId` | `string` | ESPN's away-team Id for the game, stamped on every play. |
+| `homeTeamName` | `string` | ESPN's home-team Name for the game, stamped on every play. |
+| `awayTeamName` | `string` | ESPN's away-team Name for the game, stamped on every play. |
+| `homeTeamMascot` | `string` | ESPN's home-team Mascot for the game, stamped on every play. |
+| `awayTeamMascot` | `string` | ESPN's away-team Mascot for the game, stamped on every play. |
+| `homeTeamAbbrev` | `string` | ESPN's home-team Abbrev for the game, stamped on every play. |
+| `awayTeamAbbrev` | `string` | ESPN's away-team Abbrev for the game, stamped on every play. |
+| `homeTeamNameAlt` | `string` | ESPN's home-team NameAlt for the game, stamped on every play. |
+| `awayTeamNameAlt` | `string` | ESPN's away-team NameAlt for the game, stamped on every play. |
+| `gameSpread` | `number` | Point spread used as an input to the win-probability model. |
+| `homeFavorite` | `boolean` | True when the home team was favored by the spread. |
+| `gameSpreadAvailable` | `boolean` | True when gameSpread / homeFavorite are a market line, False when no line was found and they are the neutral default model inputs. |
+| `overUnder` | `number` | Over/under total used as a model input. |
+| `roof` | `string` | outdoors, dome, closed or open, from the schedule. |
+| `nflverse_game_id` | `string` | nflverse game_id (YYYY_WW_AWAY_HOME) built from the ESPN header -- nflverse's week count and team abbreviations for the season; null for a game between non-NFL sides (the Pro Bowl). |
+| `homeTeamSpread` | `number` | ESPN's home-team Spread for the game, stamped on every play. |
+| `clock.minutes` | `number \| bigint` | Minutes on the game clock at the play. On a scoring play from 2014 on, at the snap where it is known; clock.displayValue keeps the end-of-play clock ESPN stamps. |
+| `clock.seconds` | `number \| bigint` | Seconds part of the game clock at the play, read the same way as clock.minutes. |
+| `half` | `number \| bigint` | Half of the game -- 1 for periods 1-2, 2 for period 3 onward (overtime included). |
+| `lag_half` | `number \| bigint` | Value of half on the previous play, used for sequence-aware derivations. |
+| `lead_half` | `number \| bigint` | Value of half on the next play, used for sequence-aware derivations. |
+| `start.TimeSecsRem` | `number \| bigint` | Seconds remaining in the half when the play started; tops out at 1800. A scoring play from 2014 on whose snap clock is not known keeps ESPN's end-of-play clock. |
+| `start.adj_TimeSecsRem` | `number \| bigint` | Seconds left in the game when the play starts, worked out by the parser. |
+| `orig_play_type` | `string` | ESPN's play type (type.text) as the feed sent it, before the processor re-classifies plays (only a mistyped two-minute warning is relabelled first). |
+| `penalty_no_play` | `boolean` | True when the penalty wiped the play out ("No Play" / "nullified by penalty"). |
+| `lead_text` | `string` | Value of text on the next play, used for sequence-aware derivations. |
+| `lead_start_team` | `string` | Value of start_team on the next play, used for sequence-aware derivations. |
+| `lead_start_yardsToEndzone` | `number \| bigint` | Value of start_yardsToEndzone on the next play, used for sequence-aware derivations. |
+| `lead_start_down` | `number \| bigint` | Value of start_down on the next play, used for sequence-aware derivations. |
+| `lead_start_distance` | `number \| bigint` | Value of start_distance on the next play, used for sequence-aware derivations. |
+| `lead_scoringPlay` | `boolean` | Value of scoringPlay on the next play, used for sequence-aware derivations. |
+| `text_dupe` | `boolean` | Always False in the emitted frame -- the duplicate-row filter it gates runs before the column is returned, so it marks nothing and is retained only for schema stability. |
+| `start.pos_team.id` | `string` | ESPN id of the team with the ball at the start of the play, as the parser reads it; on a kickoff, the receiving team. |
+| `start.def_pos_team.id` | `string` | ESPN id of the team without the ball at the start of the play, as the parser reads it; on a kickoff, the kicking team. |
+| `end.def_pos_team.id` | `string` | ESPN id of the team without the ball at the end of the play, as the parser reads it; on a kickoff, the kicking team. |
+| `end.pos_team.id` | `string` | ESPN id of the team with the ball at the end of the play, as the parser reads it; on a kickoff, the receiving team. |
+| `start.pos_team.name` | `string` | Name of the team with the ball at the start of the play, as the parser reads it. |
+| `start.def_pos_team.name` | `string` | Name of the team without the ball at the start of the play, as the parser reads it. |
+| `end.pos_team.name` | `string` | Name of the team with the ball at the end of the play, as the parser reads it. |
+| `end.def_pos_team.name` | `string` | Name of the team without the ball at the end of the play, as the parser reads it. |
+| `start.is_home` | `boolean` | True when the team with the ball at the start of the play is the home team. |
+| `end.is_home` | `boolean` | True when the team with the ball at the end of the play is the home team. |
+| `homeTimeoutCalled` | `boolean` | True when the home team called a timeout on the play. |
+| `awayTimeoutCalled` | `boolean` | True when the away team called a timeout on the play. |
+| `end.homeTeamTimeouts` | `number \| bigint` | Timeouts the home team has left at the end of the play, counted by the parser from the timeouts taken. |
+| `end.awayTeamTimeouts` | `number \| bigint` | Timeouts the away team has left at the end of the play, counted by the parser from the timeouts taken. |
+| `start.homeTeamTimeouts` | `number \| bigint` | Timeouts the home team has left at the start of the play, counted by the parser from the timeouts taken. |
+| `start.awayTeamTimeouts` | `number \| bigint` | Timeouts the away team has left at the start of the play, counted by the parser from the timeouts taken. |
+| `end.TimeSecsRem` | `number \| bigint` | Seconds left in the half when the next play starts; 0 on the last play of a half or an overtime. |
+| `end.adj_TimeSecsRem` | `number \| bigint` | Seconds left in the game when the next play starts, worked out by the parser. |
+| `start.posTeamTimeouts` | `number \| bigint` | Timeouts the team with the ball has left at the start of the play, counted by the parser from the timeouts taken. |
+| `start.defPosTeamTimeouts` | `number \| bigint` | Timeouts the team without the ball has left at the start of the play, counted by the parser from the timeouts taken. |
+| `end.posTeamTimeouts` | `number \| bigint` | Timeouts the team with the ball has left at the end of the play, counted by the parser from the timeouts taken. |
+| `end.defPosTeamTimeouts` | `number \| bigint` | Timeouts the team without the ball has left at the end of the play, counted by the parser from the timeouts taken. |
+| `firstHalfKickoffTeamId` | `string` | ESPN id of the team that kicked the opening kickoff (it receives the second-half kickoff), one value per game. |
+| `period` | `number \| bigint` | Quarter of the game from ESPN's period.number (5 and up in overtime), with out-of-place periods repaired. |
+| `start.yard` | `number \| bigint` | ESPN's `yard` value for the play state at the start of the play. |
+| `end.yard` | `number \| bigint` | ESPN's `yard` value for the play state at the end of the play. |
+| `lag_scoringPlay` | `boolean` | Value of scoringPlay on the previous play, used for sequence-aware derivations. |
+| `end_of_half` | `boolean` | True on the play that ends a half -- the first half's last play, regulation's last play before overtime, and a completed game's last play (clock stoppages excluded). |
+| `down_1` | `boolean` | True when it is 1st down at the start of the play. |
+| `down_2` | `boolean` | True when it is 2nd down at the start of the play. |
+| `down_3` | `boolean` | True when it is 3rd down at the start of the play. |
+| `down_4` | `boolean` | True when it is 4th down at the start of the play. |
+| `down_1_end` | `boolean` | True when it is 1st down at the end of the play. |
+| `down_2_end` | `boolean` | True when it is 2nd down at the end of the play. |
+| `down_3_end` | `boolean` | True when it is 3rd down at the end of the play. |
+| `down_4_end` | `boolean` | True when it is 4th down at the end of the play. |
+| `scoring_play` | `boolean` | True when ESPN's play type is in the processor's scoring list (touchdowns other than kickoff returns, a made field goal, safeties, a defensive two-point return); a try is not one. |
+| `td_play` | `boolean` | True when the play text or type names a touchdown that stood ("touchdown", "for a TD"). |
+| `touchdown` | `boolean` | True on: touchdown scored on the play. |
+| `td_check` | `boolean` | Internal flag used while reconciling whether the play produced a touchdown. |
+| `safety` | `boolean` | True on: safety. |
+| `fumble_vec` | `boolean` | True when the text of the ruling that stands mentions a fumble -- a fumble the replay reversed ("... the play was REVERSED.") is none. A muff is not one. |
+| `kickoff_play` | `boolean` | True when ESPN's play type is a kickoff type (kickoff, kickoff return or touchdown, kicking-team recovery, kickoff safety, kickoff penalty). |
+| `kickoff_tb` | `boolean` | True on a kickoff whose text says touchback (or ends in "kickoff"). |
+| `kickoff_onside` | `boolean` | True on a kickoff whose text calls it onside. |
+| `kickoff_oob` | `boolean` | True on a kickoff whose text says it went out of bounds. |
+| `kickoff_fair_catch` | `boolean` | True on: kickoff fair catch. |
+| `kickoff_downed` | `boolean` | True on: kickoff downed. |
+| `kick_play` | `boolean` | True when the play text mentions a kick (kickoffs, and any text naming a kick). |
+| `kickoff_safety` | `boolean` | True on a safety whose text mentions a kickoff (a blocked punt or penalty excluded). |
+| `punt` | `boolean` | True when ESPN's play type is a punt type (punt, punt return or touchdown, blocked punt, punt safety, ...). |
+| `punt_play` | `boolean` | True when the play text mentions a punt (including the "(Punt formation)" annotation). |
+| `punt_tb` | `boolean` | True on a punt whose text says touchback. |
+| `punt_oob` | `boolean` | True on a punt whose text says it went out of bounds. |
+| `punt_fair_catch` | `boolean` | True on: punt fair catch. |
+| `punt_downed` | `boolean` | True on: punt downed. |
+| `punt_safety` | `boolean` | True on a safety whose text mentions a punt. |
+| `punt_blocked` | `boolean` | True on: blocked punt. |
+| `penalty_safety` | `boolean` | True on a safety that ESPN types "Penalty". |
+| `rush` | `boolean` | True on: a designed run with a rusher (not a kneel or a pass), nflfastR clean_pbp's rush. |
+| `pass` | `boolean` | True on: a dropback (pass, sack or scramble text), nflfastR clean_pbp's pass. |
+| `sack_vec` | `boolean` | True when ESPN types the play a sack, or a fumble recovery on a pass whose text says "sacked". |
+| `pos_team_id` | `string` | Team id of the offense (possession team) on the play. |
+| `pos_team` | `string` | Name of the team with the ball; pos_team_id has its ESPN id. |
+| `def_pos_team_id` | `string` | Team id of the defense on the play. |
+| `def_pos_team` | `string` | Name of the team without the ball; def_pos_team_id has its ESPN id. |
+| `is_home` | `boolean` | True when the possession team (pos_team) is the home team. |
+| `lag_HA_score_diff` | `number \| bigint` | Value of HA_score_diff on the previous play, used for sequence-aware derivations. |
+| `HA_score_diff` | `number \| bigint` | Home score minus away score for the play. |
+| `net_HA_score_pts` | `number \| bigint` | Net points the play added to the home-minus-away score margin. |
+| `H_score_diff` | `number \| bigint` | Home team's score minus the away team's, from the home perspective. |
+| `A_score_diff` | `number \| bigint` | Away team's score minus the home team's, from the away perspective. |
+| `lag_homeScore` | `number \| bigint` | Value of homeScore on the previous play, used for sequence-aware derivations. |
+| `lag_awayScore` | `number \| bigint` | Value of awayScore on the previous play, used for sequence-aware derivations. |
+| `start.homeScore` | `number \| bigint` | Home team's score at the start of the play -- the previous play's repaired `homeScore` (0 on the first play). |
+| `start.awayScore` | `number \| bigint` | Away team's score at the start of the play -- the previous play's repaired `awayScore` (0 on the first play). |
+| `end.homeScore` | `number \| bigint` | Home team's score at the end of the play -- the repaired `homeScore` (not the raw ESPN value). |
+| `end.awayScore` | `number \| bigint` | Away team's score at the end of the play -- the repaired `awayScore` (not the raw ESPN value). |
+| `pos_team_score` | `number \| bigint` | Possession team's score after the play. |
+| `def_pos_team_score` | `number \| bigint` | Defensive team's score after the play. |
+| `start.pos_team_score` | `number \| bigint` | Points of the team with the ball at the start of the play, from the parser's repaired score. |
+| `start.def_pos_team_score` | `number \| bigint` | Points of the team without the ball at the start of the play, from the parser's repaired score. |
+| `start.pos_score_diff` | `number \| bigint` | Points of the team with the ball minus the other team's at the start of the play, from the parser's repaired score. |
+| `end.pos_team_score` | `number \| bigint` | Points of the team with the ball at the end of the play, from the parser's repaired score. |
+| `end.def_pos_team_score` | `number \| bigint` | Points of the team without the ball at the end of the play, from the parser's repaired score. |
+| `end.pos_score_diff` | `number \| bigint` | Points of the team with the ball minus the other team's at the end of the play, from the parser's repaired score. |
+| `lag_pos_team` | `number \| bigint` | Previous row's possession team id; this row's own on the first row. |
+| `lead_pos_team` | `number \| bigint` | Next row's possession team id; null on the last row. |
+| `lead_pos_team2` | `number \| bigint` | Value of pos_team 2 plays ahead, used for sequence-aware derivations. |
+| `pos_score_diff` | `number \| bigint` | Possession team's score minus the defense's, after the play. |
+| `lag_pos_score_diff` | `number \| bigint` | Previous row's pos_score_diff (from that row's possession team's side); 0 on the first row. |
+| `pos_score_pts` | `number \| bigint` | Points the play put on the board, from the possession team's side (negative when the defense scored). |
+| `pos_score_diff_start` | `number \| bigint` | Possession team's score differential before the play -- the previous row's pos_score_diff, sign-flipped when that row's possession team was the other team. |
+| `start.pos_team_receives_2H_kickoff` | `boolean` | ESPN's `pos_team_receives_2H_kickoff` value for the play state at the start of the play. |
+| `end.pos_team_receives_2H_kickoff` | `boolean` | ESPN's `pos_team_receives_2H_kickoff` value for the play state at the end of the play. |
+| `change_of_poss` | `boolean` | True when ESPN's end-of-play team differs from the start-of-play possession team. |
+| `penalty_flag` | `boolean` | True when ESPN types the play "Penalty" or the text reads "PENALTY on". |
+| `penalty_declined` | `boolean` | True when the play text mentions a penalty that was declined. |
+| `penalty_offset` | `boolean` | True when the play text mentions offsetting penalties. |
+| `penalty_1st_conv` | `boolean` | True when an accepted foul by the defense gave the offense a first down -- an automatic first-down foul, or one whose yardage reached the line to gain (never on a kickoff, touchdown, try, possession change or offsetting fouls). |
+| `penalty_in_text` | `boolean` | True when the play description mentions a penalty. |
+| `penalty_detail` | `string` | Name of the foul -- ESPN's penalty.type.text when the feed has it, else matched from the text; "Offsetting" / "Declined" / "Missing" when no foul name is found, null on plays with no penalty. |
+| `penalty_text` | `string` | The play text after "Penalty" (" on NE-M.Onwenu, False Start, 5 yards, ..."); null when no penalty is flagged. |
+| `yds_penalty` | `number \| bigint` | Penalty yards as a signed whole number (Int64; a numeric string before 2026-12) -- from the penalty clause ("5 yards") or ESPN's penalty.yards, else ESPN's statYardage less the play's own gain; null when no penalty or an implausible number. |
+| `penalty_count` | `number \| bigint` | Number of penalties flagged on the play (0-4 observed). |
+| `penalty_declined_count` | `number \| bigint` | Number of the flagged penalties that were declined. |
+| `penalty_all_declined` | `boolean` | Whether every penalty flagged on the play was declined. |
+| `penalty_enforcement` | `string` | How the penalty was resolved: one of no_play, declined, offsetting, negating_foul, play_stands, unknown. |
+| `penalty_negated_play` | `boolean` | Whether the penalty negated the play's result. |
+| `sack` | `boolean` | True when the play is a sack, a sack that ended in a fumble included. |
+| `int` | `boolean` | True when ESPN types the play "Interception Return" or "Interception Return Touchdown". |
+| `int_td` | `boolean` | True when ESPN types the play "Interception Return Touchdown". |
+| `completion` | `boolean` | True on a completed pass; False when a penalty wiped the play out. |
+| `pass_attempt` | `boolean` | True on a pass attempt (complete, incomplete or intercepted). |
+| `target` | `boolean` | True on a pass attempt that targeted a receiver (any pass that is not a sack); False when a penalty wiped the play out. |
+| `pass_breakup` | `boolean` | True when a defender broke up the pass. |
+| `pass_td` | `boolean` | True on the offense's passing touchdown; False on a return touchdown and on a touchdown that did not stand. |
+| `rush_td` | `boolean` | True on the offense's rushing touchdown; False on a return touchdown and on a touchdown that did not stand. |
+| `pass_depth` | `string` | Pass depth named in the play text ("short" or "deep"); null when the text names none. |
+| `pass_direction` | `string` | Pass direction parsed from ESPN play text ("left", "middle", or "right"); null when the text omits it. |
+| `rush_direction` | `string` | Rush direction parsed from ESPN play text ("left", "middle", or "right"); null when the text omits it. |
+| `turnover_vec` | `boolean` | True when ESPN's play type is a turnover type (interception, opponent fumble recovery, blocked or missed field goal, blocked punt, punt-return touchdown, ...). |
+| `offense_score_play` | `boolean` | True when ESPN's play type is an offensive score (passing, rushing or kick-return touchdown, made field goal, ...). |
+| `defense_score_play` | `boolean` | True when ESPN's play type is a defensive score (return touchdown, safety, defensive two-point return, ...). |
+| `downs_turnover` | `boolean` | True on a 4th-down rush, pass or sack whose ESPN statYardage fell short of the distance and drew no penalty first down. |
+| `yds_punted` | `number \| bigint` | Distance of the punt in yards ("punts 46 yards"), 0 on a blocked punt; null on other plays. |
+| `yds_punt_gained` | `number \| bigint` | ESPN's statYardage on a punt play; null on other plays. |
+| `fg_attempt` | `boolean` | True when the play was a field-goal attempt. |
+| `fg_made` | `boolean` | True when ESPN types the play "Field Goal Good". |
+| `yds_fg` | `number \| bigint` | Distance of the field-goal attempt in yards, parsed from the play text; null on other plays. |
+| `pos_unit` | `string` | Possession team's unit on the play -- "Punt Offense", "Kickoff Return", "Field Goal Offense" or "Offense". |
+| `def_pos_unit` | `string` | Defensive unit on the play -- "Punt Return", "Kickoff Defense", "Field Goal Defense" or "Defense". |
+| `lead_play_type` | `string` | Play type (type.text, as the processor has re-typed it) of the next row; null on the last row. |
+| `sp` | `boolean` | True on a special-teams play (kickoff, punt, field goal, extra point). |
+| `play` | `boolean` | True on a play from scrimmage or a kick that counts; False on a penalty that wiped the play out, a timeout or another administrative row. |
+| `kneel_down` | `boolean` | Whether the play is an offensive kneel, from explicit kneel text plus an end-of-half TEAM-rush heuristic. |
+| `scrimmage_play` | `boolean` | True when the play is a play from scrimmage rather than a special-teams or administrative row. |
+| `change_of_pos_team` | `boolean` | True when the next row's possession team differs from this one's, and on the game's last row. |
+| `pos_score_diff_end` | `number \| bigint` | Score differential from the possessing team's perspective at the end of the play. |
+| `fumble_lost` | `boolean` | True on: fumble recovered by the other team. |
+| `fumble_recovered` | `boolean` | True when a fumble on the play was recovered. |
+| `field_goal_result` | `string` | made, missed or blocked. |
+| `extra_point_result` | `string` | good, failed or blocked. |
+| `two_point_conv_result` | `string` | success or failure. |
+| `qb_hurry` | `boolean` | Whether ESPN's play text says the quarterback was hurried into the throw ("hurried by ..."). ESPN's NFL feed does not write the phrase (no play in the 2002, 2010, 2018 and 2024-26 summaries checked), so it is False on every play; it is kept to match the CFB processor's columns. |
+| `xp_attempt` | `boolean` | Whether an extra-point kick was attempted on the play. |
+| `xp_made` | `boolean` | Whether the extra-point kick was successful. |
+| `two_point_attempt` | `boolean` | Binary indicator for two point conversion attempt. |
+| `defensive_two_point_attempt` | `boolean` | True when the defense returned a failed or blocked try. |
+| `defensive_two_point_conv` | `boolean` | True when the defense scored two points on a returned try. |
+| `two_point_pass` | `boolean` | True on a two-point try whose text describes a pass. |
+| `two_point_rush` | `boolean` | True on a two-point try whose text describes no pass. |
+| `yds_rushed` | `number \| bigint` | Rushing yards credited on a rush (ESPN's statYardage on a plain run, the gain to the spot of an offensive foul, 0 when a penalty wiped it out); null on non-rush plays. |
+| `yds_receiving` | `number \| bigint` | Receiving yards credited on a pass play (0 on an incompletion, sack or interception, the gain to the spot of an offensive foul); null on non-pass plays. |
+| `yds_int_return` | `number \| bigint` | Yards the interception was returned (0 when the text gives none); null on other plays. |
+| `yds_kickoff` | `number \| bigint` | Distance of the kickoff in yards ("kicks 65 yards"); null on other plays. |
+| `yds_kickoff_return` | `number \| bigint` | Kickoff return yards (0 on a fair catch or no gain); on a touchback, the season's touchback yard line (the 30 in 2024); null on other plays. |
+| `yds_punt_return` | `number \| bigint` | Punt return yards (0 on a fair catch, touchback, downed or out-of-bounds punt); null on other plays. |
+| `yds_fumble_return` | `number \| bigint` | Yards the recovering player returned the fumble (0 when the text gives none); null when there was no fumble. |
+| `yds_sacked` | `number \| bigint` | Yards lost on the sack, as a negative number; null on other plays. |
+| `sack_players` | `unknown` | The play text after "sacked by" on a sack or fumbled pass (the college phrasing); null when the text has none. |
+| `xp_kicker_player_name` | `string` | Name of the kicker attempting the extra point. |
+| `passer_player_name` | `string` | Name of the passer on a pass or sack: ESPN's participant where it lists one, else the name in the play text (D.Prescott). |
+| `rusher_player_name` | `string` | Name of the ball carrier on a run: ESPN's participant where it lists one, else the name in the play text (T.Barber). |
+| `receiver_player_name` | `string` | Name of the targeted receiver: ESPN's participant where it lists one, else the name in the play text. |
+| `sack_player_name` | `string` | Name of the sacker: ESPN's participant where it lists one, else the name in the play text. |
+| `sack_player_name2` | `string` | Second defender on a split sack ("sack split by A and B") -- ESPN's second sackedBy participant, else parsed from the play text. |
+| `pass_breakup_player_name` | `string` | Name of the defender credited with defending the pass (not an interceptor) -- ESPN's per-play participant name, else parsed from the play text. |
+| `interception_player_name` | `string` | Name of the player who intercepted the pass: ESPN's participant where it lists one, else the name in the play text. |
+| `fg_kicker_player_name` | `string` | Name of the field-goal kicker -- ESPN's per-play participant name, else parsed from the play text; null on other plays. |
+| `fg_block_player_name` | `string` | Name of the player who blocked the field goal, parsed from the play text; null when none. |
+| `fg_return_player_name` | `unknown` | Name of the player returning a blocked or missed field goal, parsed from the play text. |
+| `kickoff_player_name` | `string` | Name of the kicker on a kickoff, parsed from the play text ("C.Little kicks 65 yards ..."). |
+| `kickoff_return_player_name` | `string` | Name of the player returning the kickoff, when the play was returned. |
+| `punter_player_name` | `string` | Name of the punter: ESPN's participant where it lists one, else the name in the play text. |
+| `punt_block_player_name` | `string` | Name of the player who blocked the punt, parsed from the play text; null when none. |
+| `punt_return_player_name` | `string` | Name of the player returning the punt, when the punt was returned. |
+| `punt_block_return_player_name` | `string` | Name of the player returning a blocked punt, parsed from the play text. |
+| `fumble_player_name` | `string` | Name of the player who fumbled, or muffed a punt -- ESPN's fumbler participant, else parsed from the play text (the ball carrier the ruling that stands names before FUMBLES, a return's returner); null on other plays. |
+| `fumble_forced_player_name` | `string` | Name of the player who forced the fumble -- ESPN's per-play participant name, else parsed from the play text. |
+| `fumble_recovered_player_name` | `string` | Name of the player who recovered the fumble -- ESPN's per-play participant name, else parsed from the play text. |
+| `kicking_team` | `number \| bigint` | Team id of the kicking team on kickoff, punt, and field-goal plays. |
+| `return_team` | `number \| bigint` | Team id of the returning side; set on interception, fumble, kickoff, punt, and blocked-kick returns. |
+| `fumble_or_muff` | `boolean` | Whether the play includes a fumble or a muffed kick or punt (widened beyond ESPN's fumble play types). |
+| `recovery_team` | `number \| bigint` | Team id parsed from the play text as recovering the fumble or muff. |
+| `recovery_team_2` | `number \| bigint` | Team id of the second recovery in a multi-recovery scramble, parsed from the play text. |
+| `penalty_spot_yardline` | `number \| bigint` | Yard line (0-50) at which the penalty was spotted. |
+| `penalty_spot_side` | `string` | Side of the field the penalty was spotted on: 'home', 'away' or 'mid' (midfield). |
+| `penalty_spot_yardsToEndzone` | `number \| bigint` | Yards from the penalty spot to the end zone (0-100). |
+| `fumbling_team` | `number \| bigint` | Team id of the side that fumbled or muffed the ball, parsed from the play text. |
+| `int_turnover` | `boolean` | Whether the play is an interception giveaway. |
+| `pos_fumble_lost` | `boolean` | Whether the possession team fumbled and lost the ball. |
+| `def_fumble_lost` | `boolean` | Whether the defending team (e.g. a returner after a takeaway) fumbled and lost the ball back. |
+| `is_pos_team_turnover` | `boolean` | Whether the possession team committed a giveaway (interception or fumble lost). |
+| `is_def_pos_team_turnover` | `boolean` | Whether the defending team gave the ball back via a lost fumble. |
+| `is_turnover` | `boolean` | True when the play is a giveaway-based turnover (interception thrown or fumble lost); blocked kicks recovered by the defense are carried by the blocked-kick fields instead. |
+| `turnover_team` | `number \| bigint` | Team id charged with the giveaway on the play. |
+| `is_st_turnover` | `boolean` | Whether the giveaway happened on a special-teams play (kick or punt snap, or a return). |
+| `is_blocked_punt_turnover` | `boolean` | Blocked-punt possession loss (blocked-punt TD, or the defense recovered); kept out of is_turnover to match ESPN's giveaway-only box. |
+| `is_blocked_fg_turnover` | `boolean` | Blocked-field-goal possession loss (blocked-FG TD, or the defense recovered); kept out of is_turnover to match ESPN's giveaway-only box. |
+| `sack_team` | `number \| bigint` | Team id credited with the sack (the defense). |
+| `interception_team` | `number \| bigint` | Team id credited with the interception (the defense). |
+| `pass_breakup_team` | `number \| bigint` | Team id credited with the pass breakup (the defense). |
+| `forced_fumble_team` | `number \| bigint` | Team id credited with forcing the fumble -- the side opposite the fumbling player (the covering team on returns). |
+| `fumble_recovery_team` | `number \| bigint` | Team id that recovered the fumble or muff, from parsed text with a giveaway / own-recovery fallback. |
+| `punt_return_team` | `number \| bigint` | Team id of the punt-returning side. |
+| `kick_return_team` | `number \| bigint` | Team id of the kick-returning side. |
+| `fg_team` | `number \| bigint` | Team id attempting the field goal (the kicking team). |
+| `punt_team` | `number \| bigint` | Team id punting the ball (the kicking team). |
+| `penalized_team` | `number \| bigint` | Team id the penalty was assessed against, from the home/away text resolver with a foul-direction fallback. |
+| `penalty_yards_signed` | `number \| bigint` | Penalty yardage parsed from the play text with era-aware bounds; the printed sign is retained but is not a reliable enforcement direction (NFL; college signs it by the fouling side). |
+| `penalty_side` | `string` | Which side committed the penalty -- 'off' (offense) or 'def' (defense). |
+| `penalty_yards_net` | `number \| bigint` | Net yardage assessed for the penalty, signed relative to the possession team (observed -25 to 25). |
+| `penalty_team_id` | `string` | Team id of the side that committed the penalty. |
+| `lateral_player_name` | `string` | After a completed pass, the player the ball was lateraled to ("Lateral to ..."); null otherwise. |
+| `yds_lateral` | `number \| bigint` | After a completed pass, the yards gained by the player the ball was lateraled to; null otherwise. |
+| `yards_after_catch` | `number \| bigint` | Yards the receiver gained after the catch. From the NFL's own charting since 2006 (air_yards_source nfl), otherwise from ESPN's yardsAfterCatch on completions since 2025 (air_yards_source espn). A completion the NFL left uncharted keeps ESPN's value with a null air_yards_source. Files without air_yards_source hold only ESPN's. |
+| `air_yards` | `number \| bigint` | Yards the pass traveled past the line of scrimmage, negative behind it. From the NFL's own charting on every throw since 2006 (air_yards_source nfl), otherwise from ESPN's yardsAfterCatch on completions since 2025 (air_yards_source espn). Null on a throw the NFL left uncharted. Files without air_yards_source hold only the second. |
+| `air_yardsToEndzone` | `number \| bigint` | Yards from the catch spot or target to the end zone: start.yardsToEndzone less the air yards; null without air yards. |
+| `new_down` | `number \| bigint` | Down after the play, including any penalty enforcement. |
+| `new_distance` | `number \| bigint` | Distance to go after the play, including any penalty enforcement. |
+| `middle_8` | `boolean` | True in the middle eight minutes -- the last four of the first half and the first four of the second (34:00 to 26:00 of game time remaining). |
+| `rz_play` | `boolean` | True when the play starts 20 or fewer yards from the end zone. |
+| `under_2` | `boolean` | Whether the play began with two minutes or less remaining in the half. |
+| `goal_to_go` | `boolean` | True on: goal-to-go situation. |
+| `scoring_opp` | `boolean` | True when the play starts 40 or fewer yards from the end zone. |
+| `stuffed_run` | `boolean` | True on a rush (any play type the processor counts as a rush, not a kneel) that gained zero or fewer yards; its mean over scrimmage rushes (rush and scrimmage_play) is the stuff rate. |
+| `stopped_run` | `boolean` | True on a rush (any play type the processor counts as a rush, not a kneel) that gained two or fewer yards; a rushing touchdown of one or two yards counts. |
+| `opportunity_run` | `boolean` | True on a rush that gained 4 or more yards. |
+| `highlight_run` | `boolean` | True when the rush gained 8 or more yards. |
+| `adj_rush_yardage` | `number \| bigint` | Rushing yards capped at 10, the input to the line-yards split. |
+| `line_yards` | `number` | Yards credited to the offensive line on a rush: 1.2x the yardage on a loss, all of yards 0-4, half of each yard from 5 to 10, nothing beyond 10. Line, second-level and open-field yards sum to the carry on every gain. |
+| `second_level_yards` | `number` | The ball carrier's half of yards 5-10 of a rush (the line takes the other half); 0 on carries of 4 yards or fewer. |
+| `open_field_yards` | `number \| bigint` | Rushing yards gained beyond 10, credited to the ball carrier rather than the line. |
+| `highlight_yards` | `number` | Second-level plus open-field yards -- the yardage credited to the carrier. |
+| `opp_highlight_yards` | `number` | Highlight yards earned on opportunity runs: the carrier's production on carries where the blocking succeeded. |
+| `short_rush_success` | `boolean` | True when a short-yardage rush gained the yardage needed. |
+| `short_rush_attempt` | `boolean` | True when the play is a rush in a short-yardage situation. |
+| `power_rush_success` | `boolean` | True when a power rushing attempt gained the yardage needed. |
+| `power_rush_attempt` | `boolean` | True when the play is a short-yardage power rushing attempt. |
+| `early_down` | `boolean` | True when the play is a scrimmage play on first or second down. |
+| `late_down` | `boolean` | True when the play is a scrimmage play on third or fourth down. |
+| `early_down_pass` | `boolean` | True when the play is a pass on an early down. |
+| `early_down_rush` | `boolean` | True when the play is a rush on an early down. |
+| `late_down_pass` | `boolean` | True when the play is a pass on a late down. |
+| `late_down_rush` | `boolean` | True when the play is a rush on a late down. |
+| `standard_down` | `boolean` | True when the offense is on schedule for the series -- first down, second down needing fewer than 8, or third/fourth down needing fewer than 5. |
+| `passing_down` | `boolean` | True when the offense is behind schedule for the series -- second down needing 8 or more, or third/fourth down needing 5 or more. |
+| `TFL` | `boolean` | True when the play was a tackle for loss. |
+| `TFL_pass` | `boolean` | True when the play was a tackle for loss on a pass play (a sack). |
+| `TFL_rush` | `boolean` | True when the play was a tackle for loss on a rush play. |
+| `havoc` | `boolean` | True when the defense disrupted the play: a pass breakup, tackle for loss, interception or forced fumble. |
+| `forced_fumble` | `boolean` | True when the defense forced a fumble on the play. |
+| `first_down_yards` | `boolean` | Whether the play gained enough yardage to earn a first down. |
+| `first_down_penalty` | `boolean` | True on: first down awarded by penalty. |
+| `first_down_earned` | `boolean` | Whether the play earned a first down, by yards or by penalty. |
+| `new_series` | `boolean` | True on the first play of a series of downs -- a half's first row, a new drive, or the play after a first down earned by yards or penalty (cfbfastR's rule). |
+| `firstD_by_kickoff` | `boolean` | Series-start flag (cfbfastR's rule) set on every kickoff; not an earned first down. |
+| `firstD_by_poss` | `boolean` | Series-start flag (cfbfastR's rule), True on a possession's first play -- after a kickoff, punt, turnover, turnover on downs or scoring play, or a drive's first play that is not a kickoff; not an earned first down. |
+| `firstD_by_penalty` | `boolean` | Series-start flag (cfbfastR's rule), True on the play after a first down earned by penalty with no change of possession (a timeout or end-of-period row in between is skipped). |
+| `firstD_by_yards` | `boolean` | Series-start flag (cfbfastR's rule), True on the play after a first down earned by yards with no change of possession (a timeout or end-of-period row in between is skipped). |
+| `start.pos_team_spread` | `number` | Pregame spread (homeTeamSpread) from the side of the team with the ball at the start of the play. |
+| `start.elapsed_share` | `number` | Share of the 3,600 seconds of regulation gone at the start of the play, 0 to 1. |
+| `start.spread_time` | `number` | start.pos_team_spread shrunk as the game goes on, by an exponential decay in start.elapsed_share. |
+| `end.pos_team_spread` | `number` | Pregame spread (homeTeamSpread) from the side of the team with the ball at the end of the play. |
+| `end.elapsed_share` | `number` | Share of the 3,600 seconds of regulation gone at the end of the play, 0 to 1. |
+| `end.spread_time` | `number` | end.pos_team_spread shrunk as the game goes on, by an exponential decay in end.elapsed_share. |
+| `pass_length` | `string` | short or deep, from the text. |
+| `pass_location` | `string` | left, middle or right, from the text. |
+| `shotgun` | `number \| bigint` | 1 when the play text opens with a shotgun formation ("(Shotgun)", "(No Huddle, Shotgun)"), else 0; a text that never states the formation reads 0. |
+| `no_huddle` | `number \| bigint` | 1 when the play text opens with "(No Huddle)" or "(No Huddle, Shotgun)", else 0; a text that never states the formation reads 0. |
+| `aborted_play` | `number \| bigint` | Binary indicator (1/0) that the play text contains "Aborted" (a botched snap or exchange), nflfastR's clean_pbp rule. |
+| `play_type_nfl` | `string` | nflverse NFL play type (PASS, RUSH, SACK, PENALTY, KICK_OFF, XP_KICK, ...) mapped from ESPN's type.text -- PENALTY on a no-play penalty and then SACK on a sack, whatever ESPN typed (a nullified sack is PENALTY), PASS / RUSH from the play flags on a fumble or safety type, UNSPECIFIED for an ESPN type with no mapping. |
+| `pass_middle` | `number \| bigint` | 1 when the pass location parsed from the text is "middle", else 0. |
+| `out_of_bounds` | `number \| bigint` | Binary indicator (1/0) that the play text says the ball carrier went out of bounds (ran ob, pushed ob or sacked ob), nflfastR's rule; a kick out of bounds is 0. ESPN's text carries the wording from week 8 of 2008 on, so earlier games read 0. |
+| `replay_or_challenge` | `number \| bigint` | Binary indicator (1/0) that the play text mentions a review (a booth review or a coach's challenge), nflfastR's rule; 0 means no review is in the text, not that the play was not reviewed. ESPN's text carries the wording from week 8 of 2008 on, so earlier games read 0, and from 2025 ESPN records some reviews the text never mentions (an automatic touchdown review) only in review.type / review.upheld. |
+| `replay_or_challenge_result` | `string` | Result of the review read from the play text (upheld, reversed, confirmed, else denied), nflfastR's rule; null when the text mentions no review, which includes a review recorded only in review.type / review.upheld. |
+| `touchback` | `number \| bigint` | Binary indicator (1/0) that the play text mentions a touchback (kickoff, punt, interception or fumble), nflfastR's rule; kickoff_tb / punt_tb remain the kick-specific flags. ESPN's text names it from week 8 of 2008 on; 2005-08 games read the NFL's own text (text_source nfl_gsis). |
+| `penalty_type` | `string` | The penalty named in the play text ("PENALTY on X, \<type\>, N yards"), nflfastR's rule, on a play with a penalty flag; the two dynamic-kickoff fouls (2024+) are named as nflverse names them. Null on a declined or offsetting foul ("Penalty on X, \<type\>, declined."), on a foul not written in that form (no uppercase "PENALTY on" or no yardage), as nflverse's own column is. ESPN's text names it from week 8 of 2008 on; 2005-08 games read the NFL's own text (text_source nfl_gsis). |
+| `qb_scramble` | `number \| bigint` | Binary indicator (1/0) that the play text says the quarterback scrambled (" scrambles"), nflfastR's rule. With source="shield" the column is nflverse's own, whose fix_scrambles also marks 1999-2005 scrambles the text does not name. ESPN's text names it from week 8 of 2008 on; 2005-08 games read the NFL's own text (text_source nfl_gsis). |
+| `qb_spike` | `number \| bigint` | Binary indicator (1/0) that the play text says the ball was spiked (" spiked"), nflfastR's rule. ESPN's text names it from week 8 of 2008 on; 2005-08 games read the NFL's own text (text_source nfl_gsis). |
+| `run_gap` | `string` | The gap of a run as the play text names it (end, tackle or guard; "left end" is end), nflfastR's rule; null on a run up the middle, on a no-play, on a play that is not a run. ESPN's text names it from week 8 of 2008 on; 2005-08 games read the NFL's own text (text_source nfl_gsis). |
+| `qb_hit` | `number \| bigint` | Binary indicator (1/0) that the passer was hit: a bracketed name in the play text ("[A.Name]"), or a sack credited to a defender that is neither out of bounds nor a fumble (read from the ruling that stands after a review), as nflverse's stat feed counts it; 0 on a no-play. The nflverse view's qb_hit counts every sack. ESPN's text names it from week 8 of 2008 on; 2005-08 games read the NFL's own text (text_source nfl_gsis). |
+| `qb_hit_1_player_name` | `string` | Name of the player who hit the passer, as the play text writes it: the bracketed name, else the credited sacker (the first of a split sack). Null when qb_hit is 0. |
+| `down` | `number \| bigint` | Down; null on kickoffs, tries and timeouts. |
+| `distance` | `number \| bigint` | Yards to go for a first down at the start of the play (10 on a kickoff). |
+| `start.yardsToEndzone.touchback` | `number \| bigint` | ESPN's `yardsToEndzone.touchback` value for the play state at the start of the play. |
+| `penalty_assessed_on_kickoff` | `boolean` | Whether a penalty was assessed on a kickoff; such plays take the kickoff/touchback win-probability handling. |
+| `EP_start_touchback` | `number` | Expected points the offense would have had from a touchback on this play. |
+| `EP_start` | `number` | Expected points for the offense at the start of the play. |
+| `EP_end` | `number` | Expected points for the offense at the end of the play. |
+| `EP_penalty_cf` | `number` | Counterfactual expected points for the penalty branch -- the EP had the alternative penalty outcome been taken (null unless a penalty decision existed). |
+| `penalty_cf_yardsToEndzone` | `number \| bigint` | Yards to the end zone in the counterfactual penalty branch. |
+| `lag_EP_end` | `number` | Value of EP_end on the previous play, used for sequence-aware derivations. |
+| `lag_change_of_pos_team` | `boolean` | Previous row's change_of_pos_team within the game; False on the first row. |
+| `EP_between` | `number` | Change in expected points across the play, before penalty adjustment. |
+| `EPA` | `number` | Expected points added, EP_end - EP_start from the bundled ESPN EP model with nflfastR's rules -- 0 on a clock stoppage; -EP_start on an unscored play that ends a half (this rule wins); otherwise plus EP_between (the gap from the previous play's end EP, sign-adjusted for a possession change) on a play whose text carries a penalty and that is neither a kickoff nor typed "Penalty". |
+| `def_EPA` | `number` | EPA for the defensive team on the play (-1 * EPA). |
+| `EPA_scrimmage` | `number` | EPA credited to the play on plays from scrimmage. |
+| `EPA_rush` | `number` | EPA credited to the play on rush plays. |
+| `EPA_pass` | `number` | EPA credited to the play on pass plays. |
+| `EPA_explosive` | `boolean` | True when the play was explosive. |
+| `EPA_non_explosive` | `number` | EPA credited to the play on non-explosive plays. |
+| `EPA_explosive_pass` | `boolean` | True when the pass play was explosive. |
+| `EPA_explosive_rush` | `boolean` | True when the rush play was explosive. |
+| `first_down_created` | `boolean` | True when the play gave the offense a first down, by yards or by penalty, as ESPN's box counts them: a touchdown counts when it passed the line to gain, a goal-to-go touchdown does not. |
+| `EPA_success` | `boolean` | True when the play was successful by EPA. |
+| `EPA_success_early_down` | `boolean` | True when the play on an early down was successful by EPA. |
+| `EPA_success_early_down_pass` | `boolean` | True when the pass play on an early down was successful by EPA. |
+| `EPA_success_early_down_rush` | `boolean` | True when the rush play on an early down was successful by EPA. |
+| `EPA_success_late_down` | `boolean` | True when the play on a late down was successful by EPA. |
+| `EPA_success_late_down_pass` | `boolean` | True when the pass play on a late down was successful by EPA. |
+| `EPA_success_late_down_rush` | `boolean` | True when the rush play on a late down was successful by EPA. |
+| `EPA_success_standard_down` | `boolean` | True when the play on a standard down was successful by EPA. |
+| `EPA_success_passing_down` | `boolean` | True when the play on a passing down was successful by EPA. |
+| `EPA_success_pass` | `boolean` | True when the pass play was successful by EPA. |
+| `EPA_success_rush` | `boolean` | True when the rush play was successful by EPA. |
+| `EPA_success_EPA` | `number` | EPA on successful plays. |
+| `EPA_success_standard_down_EPA` | `number` | EPA on successful plays on a standard down. |
+| `EPA_success_passing_down_EPA` | `number` | EPA on successful plays on a passing down. |
+| `EPA_success_pass_EPA` | `number` | EPA on successful pass plays. |
+| `EPA_success_rush_EPA` | `number` | EPA on successful rush plays. |
+| `EPA_middle_8_success` | `boolean` | True when the play in the middle eight was successful by EPA. |
+| `EPA_middle_8_success_pass` | `boolean` | True when the pass play in the middle eight was successful by EPA. |
+| `EPA_middle_8_success_rush` | `boolean` | True when the rush play in the middle eight was successful by EPA. |
+| `EPA_penalty` | `number` | EPA credited to the play attributable to penalties. |
+| `EPA_penalty_direct` | `number` | EPA attributable directly to the penalty on the play, separated from the EPA of the play itself (observed -11.7 to 8.05; null when no penalty applied). |
+| `EPA_sp` | `number` | EPA credited to the play on special-teams plays. |
+| `EPA_fg` | `number` | EPA credited to the play on field-goal attempts. |
+| `EPA_punt` | `number` | EPA credited to the play on punt plays. |
+| `EPA_kickoff` | `number` | EPA credited to the play on kickoff plays. |
+| `qb_epa` | `number` | Gives QB credit for EPA for up to the point where a receiver lost a fumble after a completed catch and makes EPA work more like passing yards on plays with fumbles. |
+| `start.ExpScoreDiff_touchback` | `number` | start.ExpScoreDiff with the expected points a touchback would give, worked out by the parser. |
+| `start.ExpScoreDiff` | `number` | Score margin of the team with the ball plus its expected points at the start of the play, worked out by the parser. |
+| `start.ExpScoreDiff_Time_Ratio_touchback` | `number` | start.ExpScoreDiff_touchback divided by the seconds left in the game plus one. |
+| `start.ExpScoreDiff_Time_Ratio` | `number` | start.ExpScoreDiff divided by the seconds left in the game plus one. |
+| `end.ExpScoreDiff` | `number` | Score margin of the team with the ball plus its expected points at the end of the play, worked out by the parser. |
+| `end.ExpScoreDiff_Time_Ratio` | `number` | end.ExpScoreDiff divided by the seconds left in the game plus one. |
+| `wp_before` | `number` | Win probability before the play for the possession team (0-1), from the bundled spread-adjusted wp_spread model; a kickoff takes the touchback state's value. |
+| `wp_touchback` | `number` | Win probability the offense would have had starting from a touchback. |
+| `wp_after` | `number` | Win probability after the play for the team that had the ball at the snap (0-1), from the bundled wp_spread model; 1 or 0 on a completed game's last play. |
+| `def_wp_before` | `number` | Defensive team's win probability before the play (1 - wp_before). |
+| `home_wp_before` | `number` | Home team's win probability before the play (0-1). |
+| `away_wp_before` | `number` | Away team's win probability before the play (0-1). |
+| `lead_wp_before` | `number` | Value of wp_before on the next play, used for sequence-aware derivations. |
+| `lead_wp_before2` | `number` | Value of wp_before 2 plays ahead, used for sequence-aware derivations. |
+| `def_wp_after` | `number` | Defensive team's win probability after the play (1 - wp_after). |
+| `home_wp_after` | `number` | Home team's win probability after the play (0-1). |
+| `away_wp_after` | `number` | Away team's win probability after the play (0-1). |
+| `wpa` | `number` | Win probability added by the play for the team with the ball. |
+| `wp` | `number` | Win probability of the team with the ball before the play. |
+| `vegas_wp` | `number` | Win probability of the team with the ball before the play, from the model that also reads the point spread. |
+| `def_wp` | `number` | Win probability of the defense before the play (1 - wp). |
+| `home_wp` | `number` | Win probability of the home team before the play. |
+| `away_wp` | `number` | Win probability of the away team before the play. |
+| `wp_before_naive` | `number` | Pre-snap possession-team win probability from the spread-free (naive) WP model. |
+| `wp_after_naive` | `number` | End-of-play possession-team win probability from the naive model, after the game-logic adjustment chain, which takes the next real play's wp_before_naive restated for this play's team (within a period, or a half of regulation), so a game's wpa_naive telescopes. |
+| `wpa_naive` | `number` | Win probability added on the play under the spread-free (naive) model. |
+| `def_wp_before_naive` | `number` | Pre-snap defense win probability under the naive model (1 - wp_before_naive). |
+| `def_wp_after_naive` | `number` | End-of-play defense win probability under the naive model. |
+| `home_wp_before_naive` | `number` | Pre-snap naive win probability mapped to the home team. |
+| `home_wp_after_naive` | `number` | End-of-play naive win probability mapped to the home team. |
+| `lead_wp_before_naive` | `number` | Next play's pre-snap naive win probability, used in the end-of-half and change-of-possession adjustments. |
+| `lead_wp_before2_naive` | `number` | Pre-snap naive win probability two plays ahead, used where the immediately following row is a non-play. |
+| `wp_touchback_naive` | `number` | Naive-model win probability for the kickoff-touchback substitute state, used as the pre-snap WP on kickoffs. |
+| `away_wp_before_naive` | `number` | Pre-snap naive win probability mapped to the away team. |
+| `away_wp_after_naive` | `number` | End-of-play naive win probability mapped to the away team. |
+| `cp` | `number` | Completion probability of the pass; null without air yards. |
+| `cpoe` | `number` | Completion percentage over expected on the pass: 100 * (complete - cp); null without air yards. |
+| `xpass` | `number` | Probability that the play is a dropback, from the game situation; null before 2006. |
+| `pass_oe` | `number` | Pass rate over expected on the play: 100 * (dropback - xpass). |
+| `xyac_epa` | `unknown` | Expected EPA from yards after the catch; null in every season so far. |
+| `xyac_mean_yardage` | `unknown` | Expected mean yards after the catch; null in every season so far. |
+| `xyac_median_yardage` | `unknown` | Expected median yards after the catch; null in every season so far. |
+| `xyac_success` | `unknown` | Probability that the yards after the catch make the play a success; null in every season so far. |
+| `xyac_fd` | `unknown` | Probability that the yards after the catch reach a first down; null in every season so far. |
+| `drive_start` | `number` | Yard line at which the drive began. |
+| `drive_stopped` | `boolean` | True when the play ended the drive. |
+| `drive_play_index` | `number \| bigint` | Sequence number of the play within its drive. |
+| `drive_offense_plays` | `number \| bigint` | Offensive plays run on the drive. |
+| `prog_drive_EPA` | `number` | Cumulative EPA accrued by the drive up to and including this play. |
+| `prog_drive_WPA` | `number` | Cumulative win-probability added by the drive up to and including this play. |
+| `drive_offense_yards` | `number \| bigint` | Offensive yards gained on the drive. |
+| `drive_total_yards` | `number \| bigint` | Total yards gained on the drive. |
+| `drive_start_transition` | `string` | How the possession began, in nflverse's vocabulary (KICKOFF, PUNT, INTERCEPTION, FUMBLE, DOWNS, MISSED_FG, BLOCKED_FG, BLOCKED_PUNT, MUFFED_PUNT, ONSIDE_KICK), read from the previous ESPN drive's result (older spellings mapped): a score, the end of a half or a defensive / return touchdown is followed by a KICKOFF; ONSIDE_KICK, MUFFED_PUNT and a return FUMBLE are read from the plays and need the same team to keep the ball. Constant within a drive; null where ESPN states no previous result, outside the vocabulary, and on a college overtime possession. |
+| `short_field` | `number \| bigint` | Binary indicator (1/0) that the drive began in the opponent's territory after a turnover: an interception, fumble, turnover on downs, blocked kick or muffed punt. Constant within a drive. |
+| `two_minute_drill` | `number \| bigint` | Binary indicator (1/0) that the drive began with 2:00 or less left in the 2nd or 4th quarter, and in the 4th the offense was not ahead. Constant within a drive. |
+| `hurry_up` | `number \| bigint` | Binary indicator (1/0) that at least half of the drive's snaps were no-huddle. Constant within a drive; null on a game whose feed tags no no-huddle snap (CFB's is partial before 2025; the NFL feeds tag it stadium by stadium, e.g. seven 2010 home teams never). |
+| `after_timeout` | `number \| bigint` | Binary indicator (1/0) that this is the first snap after a team timeout, with no down or kick between (an official timeout, the two-minute warning and college's two-minute timeout are not one). |
+| `secs_since_prev_snap` | `number` | Wall-clock seconds since the drive's previous snap, from ESPN's wallclock. Null on a drive's first snap, on a play that is not a snap, where the gap is 0 s, negative or over 15 minutes, right after a 0 s gap, in a game whose wallclock is mostly frozen (CFB 2014-24 often records an update time), and before 2014 (no wallclock). |
+| `garbage_time` | `number \| bigint` | Binary indicator (1/0) that the margin says the result is settled (owner's rule, 2026-12-05): the margin is above 28 points in the 3rd quarter, above 21 in the 4th or overtime, or above 16 in the last 5:00. 4.5% of 2026 nflverse run / pass plays. |
+| `success_yards` | `number \| bigint` | Binary indicator (1/0) that a run or pass gained at least 50% of the distance on 1st down, 70% on 2nd, or all of it on 3rd / 4th (or the offense scored; 0 on an interception or lost fumble): the yards-based success rate, beside the EPA-based success flags. A sack counts as a pass. Null on a play that is not a run or pass, a no-play, a kneel-down or a spike, and when the feed lost the run's or sack's yards. |
+| `explosive_yards` | `number \| bigint` | Binary indicator (1/0) that a run gained 10 or more yards, or a pass 15 or more (the offense's own yards; 0 on an interception or lost fumble). Null on a play that is not a run or pass, a no-play, a kneel-down or a spike, and when the feed lost the run's or sack's yards. |
+| `fake_punt` | `number \| bigint` | Binary indicator (1/0) that the punt unit ran or passed instead of punting: the NFL's text names the formation ("(Punt formation)"); in CFB the passer or rusher is the punter on 4th down, so a fake field goal by a punter who holds counts here. A botched snap the unit had to run with counts. Null on a play that is not a run or pass, a no-play, a kneel-down or a spike. |
+| `fake_fg` | `number \| bigint` | Binary indicator (1/0) that the field-goal unit ran or passed instead of kicking: the NFL's text names the formation ("(Field Goal formation)"); in CFB the passer or rusher is the place-kicker on 4th down. A botched snap counts. Null on a play that is not a run or pass, a no-play, a kneel-down or a spike. |
+| `fixed_drive` | `number \| bigint` | Drive number in the game, from ESPN's own drives. |
+| `fixed_drive_result` | `string` | How the drive ended (Touchdown, Punt, Field goal, Turnover, ...): nflfastR's drive-result cascade over ESPN's drive. |
+| `series` | `number \| bigint` | Series number in the game (a new series on each first down or new drive), nflfastR's add_series_data on ESPN's drives. |
+| `series_result` | `string` | How the series ended, nflfastR's ladder over its plays: First down, Touchdown, Opp touchdown, Field goal, Missed field goal, Safety, Punt, Turnover, Turnover on downs, QB kneel or End of half; null when no play of the series has an outcome. |
+| `series_success` | `number \| bigint` | Binary indicator (1/0) that the series ended in a first down or a touchdown (nflfastR's add_series_data). |
+| `go_wp` | `number` | Win probability of going for it on fourth down: the mean of the converted and failed states, weighted by the chance of converting (nfl4th port). |
+| `first_down_prob` | `number` | Modeled probability of converting the fourth down when going for it. |
+| `wp_succeed` | `number` | Mean win probability across yardage outcomes given the fourth-down attempt converts. |
+| `wp_fail` | `number` | Mean win probability given the fourth-down attempt fails. |
+| `fg_make_prob` | `number` | Fourth downs only. Probability a field-goal attempt from this spot is good, from the bundled nfl4th fg_model; null on every other row. |
+| `make_fg_wp` | `number` | Win probability given the field-goal attempt is made. |
+| `miss_fg_wp` | `number` | Win probability given the field-goal attempt misses. |
+| `fg_wp` | `number` | Make-probability-weighted win probability of attempting the field goal. |
+| `punt_wp` | `number` | Win probability of punting, from the bundled punt-outcome distribution. |
+| `go_boost` | `number` | nfl4th's headline number: 100 * (go_wp - max(fg_wp, punt_wp)), in percentage points. |
+| `go_wp_diff` | `number` | go_wp minus the recommended option's WP (0 when going for it is the recommendation, otherwise \<= 0). |
+| `punt_wp_diff` | `number` | punt_wp minus the recommended option's WP (0 when punting is the recommendation, otherwise \<= 0). |
+| `fg_wp_diff` | `number` | fg_wp minus the recommended option's WP (0 when the field goal is the recommendation, otherwise \<= 0). |
+| `fourth_down_recommendation` | `string` | Max-WP fourth-down choice among "go", "punt", and "field_goal". |
+| `two_pt_wp` | `number` | Win probability of going for two after a touchdown, weighted by the chance of converting (nfl4th port). |
+| `xp_wp` | `number` | Touchdowns with a try only. Win probability of kicking the extra point for the scoring team (the make probability at the PAT spot weighs the 1- and 0-point outcomes, nfl4th's method); null on every other row. |
+| `prob_2pt` | `number` | Touchdowns with a try only. Two-point conversion probability for the scoring team, from the bundled nfl4th two-point model; null on every other row. |
+| `two_pt_wp_diff` | `number` | two_pt_wp minus xp_wp; positive favors going for two. |
+| `two_pt_recommendation` | `string` | Point-after recommendation: "go_for_2" when two_pt_wp exceeds xp_wp, otherwise "kick_xp". |
+| `qbr_epa` | `number` | The quarterback's EPA on the play as the QBR model reads it, floored at -5 and set to -3.5 on a fumble. |
+| `weight` | `number` | The play's weight in the QBR model: below 1 once the score makes the play matter less. |
+| `non_fumble_sack` | `boolean` | True for a sack with no fumble on the play (QBR model input). |
+| `sack_epa` | `number` | qbr_epa on sacks without a fumble, null otherwise (QBR model input). |
+| `pass_epa` | `number` | qbr_epa on pass plays, null otherwise (QBR model input). |
+| `rush_epa` | `number` | qbr_epa on rushing plays, null otherwise (QBR model input). |
+| `pen_epa` | `number` | qbr_epa on plays with a penalty, null otherwise (QBR model input). |
+| `sack_weight` | `number` | The play's QBR weight on sacks without a fumble, null otherwise. |
+| `pass_weight` | `number` | The play's QBR weight on pass plays, null otherwise. |
+| `rush_weight` | `number` | The play's QBR weight on rushing plays, null otherwise. |
+| `pen_weight` | `number` | The play's QBR weight on plays with a penalty, null otherwise. |
+| `action_play` | `boolean` | True when the play's qb_epa is non-zero, i.e. the play counts toward the QBR model's inputs. |
+| `athlete_name` | `string` | The play's passer, else its rusher (passer_player_name, then rusher_player_name); null when neither. |
+| `sack_player_id2` | `string` | ESPN athlete id of the second sacker on a split sack (regex fallback for an ESPN sidecar blind spot). |
+| `passer_player_id` | `string` | ESPN athlete id of the passer. |
+| `rusher_player_id` | `string` | ESPN athlete id of the rusher. |
+| `receiver_player_id` | `string` | ESPN athlete id of the targeted receiver. |
+| `punter_player_id` | `string` | ESPN athlete id of the punter. Matched as rusher_player_id is, with the same two limits. |
+| `fg_kicker_player_id` | `string` | ESPN athlete id of the field-goal kicker. |
+| `sack_player_id` | `string` | ESPN athlete id of the sacker. |
+| `punt_return_player_id` | `string` | ESPN athlete id of the punt returner. |
+| `kickoff_return_player_id` | `string` | ESPN athlete id of the kickoff returner. |
+| `interception_player_id` | `string` | ESPN athlete id of the player who intercepted the pass. |
+| `pass_breakup_player_id` | `string` | ESPN athlete id of the defender credited with defending the pass (the play's participants, else matched by name in the game's box score). |
+| `fumble_forced_player_id` | `string` | ESPN athlete id of the player who forced the fumble (the play's participants, else matched by name in the game's box score). |
+| `fumble_recovered_player_id` | `string` | ESPN athlete id of the player who recovered the fumble (the play's participants, else matched by name in the game's box score). |
+| `fumble_player_id` | `string` | ESPN athlete id of the player who fumbled, or muffed a punt (nflverse's fumble) -- ESPN's fumbler participant, else matched by name and team in the game's box score. |
+| `punt_block_player_id` | `string` | ESPN athlete id of the player who blocked the punt. |
+| `punt_block_return_player_id` | `unknown` | ESPN athlete id of the player who returned the blocked punt. Matched as rusher_player_id is, with the same two limits. |
+| `kickoff_player_id` | `string` | ESPN athlete id of the player kicking off. |
+| `fg_block_player_id` | `string` | ESPN athlete id of the player who blocked the field goal. |
+| `fg_return_player_id` | `unknown` | ESPN athlete id of the player who returned the blocked or missed field goal. Matched as rusher_player_id is, with the same two limits. |
+| `xp_kicker_player_id` | `string` | ESPN athlete id of the extra-point kicker, matched by name and team in the game's box score. |
+| `solo_tackle_1_player_id` | `string` | ESPN athlete id of the solo tackler -- ESPN's lone tackler with no assist, or a lone sacker with no tackler (nflverse's rule); null on a no-play. |
+| `solo_tackle_1_player_name` | `string` | Name of the solo tackler, ESPN's participant display name. |
+| `tackle_with_assist_1_player_id` | `string` | ESPN athlete id of the tackler on an assisted tackle -- ESPN's tackler beside an assisted_by, or, where ESPN lists only the assister, its other participant the text's "(A, B)" names first (nflverse's rule). |
+| `tackle_with_assist_1_player_name` | `string` | Name of the tackler on an assisted tackle, ESPN's participant display name. |
+| `assist_tackle_1_player_id` | `string` | ESPN athlete id of the first assisting tackler (ESPN's first assisted_by, or the first of two split sackers). |
+| `assist_tackle_1_player_name` | `string` | Name of the first assisting tackler, ESPN's participant display name. |
+| `assist_tackle_2_player_id` | `string` | ESPN athlete id of the second assisting tackler (ESPN's second assisted_by, or the second of two split sackers). |
+| `assist_tackle_2_player_name` | `string` | Name of the second assisting tackler, ESPN's participant display name. |
+| `tackle_for_loss_1_player_id` | `string` | ESPN athlete id credited with the tackle for loss (nflverse's rule) -- the tackler on a run or completed pass that loses yards (not a fumble), or a lone sacker on a sack for lost yards. |
+| `tackle_for_loss_1_player_name` | `string` | Name of the player credited with the tackle for loss, ESPN's participant display name. |
+| `tackle_for_loss_2_player_id` | `unknown` | Second tackle-for-loss credit, kept for nflverse's schema; nflverse credits one player per play (0 of 79,831 2025-26 plays fill it), so it is null. |
+| `tackle_for_loss_2_player_name` | `unknown` | Name of the second tackle-for-loss credit; null (see tackle_for_loss_2_player_id). |
+| `penalty_player_id` | `string` | ESPN athlete id of the penalized player (ESPN's penalized participant), kept on a no-play. |
+| `penalty_player_name` | `string` | Name of the penalized player, ESPN's participant display name. |
+| `td_player_id` | `string` | ESPN athlete id of the player who scored the touchdown (ESPN's scorer participant); null off touchdowns. |
+| `td_player_name` | `string` | Name of the touchdown scorer, ESPN's participant display name. |
+| `blocked_player_id` | `string` | ESPN athlete id of the player who blocked a kick or punt -- ESPN's blocker participant, else the text's ("is BLOCKED (93-S.Harris)") matched in the box score. |
+| `blocked_player_name` | `string` | Name of the player who blocked the kick, ESPN's participant display name. |
+| `holder_player_id` | `string` | ESPN athlete id of the holder on a field goal or extra point (ESPN's holder participant; an SDV extension, nflverse has no holder column). On a touchdown row it is the try's holder. |
+| `holder_player_name` | `string` | Name of the holder, ESPN's participant display name. |
+| `long_snapper_player_id` | `string` | ESPN athlete id of the long snapper on a field goal or extra point (ESPN's snapper participant; an SDV extension, nflverse has no long-snapper column). On a touchdown row it is the try's snapper. |
+| `long_snapper_player_name` | `string` | Name of the long snapper, ESPN's participant display name. |
+| `review.team.$ref` | `string` | ESPN Core API link to the team that challenged the ruling; null for a booth review or an unreviewed play. |
+| `review.type` | `string` | ESPN's review type (CHALLENGE for a coach's challenge, OFFICIAL TD for an automatic touchdown review); null when the play was not reviewed or ESPN attaches no review object. |
+| `review.upheld` | `boolean` | True when ESPN records the reviewed ruling as upheld, False when reversed; null when the play was not reviewed or ESPN attaches no review object. |
+| `air_yards_source` | `string` | Where air_yards and yards_after_catch come from on the pass: nfl (the NFL's own charting, 2006 on) or espn (worked out from ESPN's yardsAfterCatch, since 2025). Null on every other play and without air yards. |
+| `text_source` | `string` | Where the play text came from: "espn", or "nfl_gsis" for the 2005-08 games ESPN lists without text. |
+| `season_type` | `number \| bigint` | ESPN season type: 1 preseason, 2 regular season, 3 postseason. |
+
 ## `loadNflDefenseVsPosition`
 
 Release: [nfl_defense_vs_position](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_defense_vs_position) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_defense_vs_position/defense_vs_position_{season}.parquet`
@@ -6142,5 +6855,2093 @@ const rows = await sdv.nfl.loadNflTeamOpponentSplits({ seasons: 2026 });
 | `neutral_site` | `boolean` | ESPN's neutral-site flag (e.g. international games) from nfl-raw's crosswalk; null where the crosswalk has no event. |
 | `game_date` | `Date` | Kickoff's calendar day in US/Eastern, from the same crosswalk row; null where it has none. |
 | `win` | `boolean` | points_for \> points_against; null for a tie. |
+
+## `loadNflFutures`
+
+Release: [espn_nfl_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_futures) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_futures/futures_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NFL futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Markets cover the Super Bowl, conferences, divisions, making the playoffs, awards and season leaders; every price so far is DraftKings'. A market still open repeats on every as_of_date, so filter to one snapshot before counting. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history, so 2026 is the first season.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflFutures({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_futures(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflFuturesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. |
+| `league` | `string` | League code ("nfl" on every row). |
+| `season` | `number \| bigint` | Season the market belongs to (Int64), keyed by its starting calendar year (2026 for the 2026-27 season). |
+| `future_id` | `string` | ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. |
+| `future_name` | `string` | Name of the futures market as ESPN writes it. |
+| `provider_id` | `string` | ESPN id of the sportsbook that set the price (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook that set the price. |
+| `athlete_id` | `string` | ESPN athlete id of the player the price is for (Int64); null in a team market. |
+| `team_id` | `string` | ESPN team id the price is for (Int64); null in a player market. |
+| `value` | `string` | American price as ESPN writes it, a signed string ("+50000", "-150"). |
+| `odds_american` | `number \| bigint` | value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. |
+
+## `loadNflCoaches`
+
+Release: [espn_nfl_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_coaches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_coaches/coaches_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NFL head coaches as captured daily: one row per (snapshot day, team), 32 a day. A change of coach shows as a new coach_id from one as_of_date to the next. Snapshots start on December 16, 2026 and are only added to; ESPN lists the current coach, so nothing before that day is dated here.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflCoaches({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_coaches(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflCoachesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). Every team repeats on every snapshot, so filter to one as_of_date for the current list. |
+| `league` | `string` | League code ("nfl" on every row). |
+| `season` | `number \| bigint` | Season of the snapshot (Int64), keyed by its starting calendar year (2026 for the 2026-27 season). |
+| `coach_id` | `string` | ESPN coach id (Int64). |
+| `first_name` | `string` | Coach's first name. |
+| `last_name` | `string` | Coach's last name. |
+| `team_id` | `string` | ESPN team id of the team they coach (Int64); joins to the ESPN NFL teams and schedule datasets. |
+| `experience` | `number \| bigint` | Years of head-coaching experience as ESPN lists it (Int64). |
+
+## `loadNflOdds`
+
+Release: [yahoo_nfl_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_odds) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/yahoo_nfl_odds/odds_{season}.parquet`
+
+:::caution[Coverage]
+Yahoo's NFL betting lines as captured daily: one row per (snapshot day, game, bet, option), covering money lines, spreads and totals with the share of wagers on each side where Yahoo gives it. An open bet repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to, so 2026 is the first season. For one closing line per game across seasons use the spread columns of load_nfl_schedule.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflOdds({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_odds(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflOddsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). An open bet repeats on every snapshot, so filter to one as_of_date before counting. |
+| `league` | `string` | League code ("nfl" on every row). |
+| `yahoo_game_id` | `string` | Yahoo game id, "nfl.g." and a number ("nfl.g.20261220020"). |
+| `game_status` | `string` | Yahoo's status of the game at the snapshot: PREGAME or FINAL. |
+| `start_time` | `Date` | Scheduled start of the game, in UTC (Datetime). |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season). |
+| `yahoo_home_team_id` | `string` | Yahoo team id of the home team ("nfl.t.2"). |
+| `yahoo_away_team_id` | `string` | Yahoo team id of the away team ("nfl.t.13"). |
+| `espn_home_team_id` | `string` | ESPN team id of the home team (Int64), from the number in Yahoo's id: the two sources number the teams alike. |
+| `espn_away_team_id` | `string` | ESPN team id of the away team (Int64), from the number in Yahoo's id: the two sources number the teams alike. |
+| `bet_id` | `string` | Yahoo id of the bet (Int64); a bet holds two options. |
+| `bet_type` | `string` | MONEY_LINE, SPREAD or OVER_UNDER. |
+| `bet_status` | `string` | AVAILABLE while the bet is offered, CLOSED after. |
+| `bet_event_state` | `string` | Whether the bet is on the game before it starts (PREGAME) or while it is played (LIVE). |
+| `provider` | `string` | Source of the price as Yahoo names it ("ACTION_NETWORK"). |
+| `option_id` | `string` | Yahoo id of the option within the bet (Int64); with as_of_date, yahoo_game_id and bet_id it keys the row. |
+| `option_name` | `string` | The option as Yahoo writes it: the team, with its points in a spread, or the over or under and its total. |
+| `yahoo_option_team_id` | `string` | Yahoo team id the option is on; null in an OVER_UNDER bet. |
+| `espn_option_team_id` | `string` | ESPN team id the option is on (Int64); null in an OVER_UNDER bet. |
+| `option_key` | `string` | "over" or "under" in an OVER_UNDER bet, "points" in a SPREAD; null in a MONEY_LINE. |
+| `option_value` | `number` | Points of a SPREAD option (negative for the favorite) or the total of an OVER_UNDER; null in a MONEY_LINE. |
+| `odds_american` | `number \| bigint` | American price of the option (Int64). |
+| `odds_decimal` | `number` | Decimal price of the option: what a stake of 1 returns, stake included. |
+| `wager_percentage` | `number` | Share of the wagers on this option, 0 to 100, the two options of a bet adding to 100; null on many bets. |
+
+## `loadNflYahooInjuries`
+
+Release: [yahoo_nfl_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_injuries) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/yahoo_nfl_injuries/injuries_{season}.parquet`
+
+:::caution[Coverage]
+Yahoo's NFL injury list as captured daily: one row per (snapshot day, player). An injury that stays listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on December 16, 2026 and are only added to, so 2026 is the first season. load_nfl_injuries is nflverse's table of the official weekly reports, 2009 on, with practice status.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflYahooInjuries({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_yahoo_injuries(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflYahooInjuriesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A listed injury repeats on every snapshot. |
+| `league` | `string` | League code ("nfl" on every row). |
+| `yahoo_team_id` | `string` | Yahoo team id ("nfl.t.2"). |
+| `espn_team_id` | `string` | ESPN team id (Int64), from the number in Yahoo's id: the two sources number the teams alike. |
+| `team_abbreviation` | `string` | Abbreviation of the player's team. |
+| `team_display_name` | `string` | Full name of the player's team. |
+| `yahoo_player_id` | `string` | Yahoo player id ("nfl.p.30772"). |
+| `player_display_name` | `string` | Player's full name as Yahoo writes it, such as D'Ernest Johnson. |
+| `player_position` | `string` | Player's position. |
+| `injury_type_id` | `string` | Yahoo's status code: "Q" questionable, "D" doubtful, "O" out, "IR" and "IR_R" injured reserve, "PUP_R" physically unable to perform, "NFI_R" non-football injury, "SUSP" suspended, "NA" inactive (a code, not a missing value). |
+| `injury_type_name` | `string` | The status in words, as Yahoo writes it. |
+| `injury_description` | `string` | Body part or reason, as Yahoo writes it. |
+| `injury_start_date` | `Date` | Day Yahoo dates the injury or status from (Date). |
+
+## `loadNflTransactions`
+
+Release: [yahoo_nfl_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_transactions) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/yahoo_nfl_transactions/transactions_{season}.parquet`
+
+:::caution[Coverage]
+Yahoo's NFL transaction pages: one row per (transaction, club page that lists it), covering signings, releases, trades, waiver claims, practice squad and injured reserve moves. A move between two clubs is on both clubs' pages, so it has two rows with different yahoo_team_id; to count it once, keep one row per transaction_date, yahoo_player_id, type_id, yahoo_team_from_id and yahoo_team_to_id. Rows are kept after they leave Yahoo's page. The 2026 file starts on February 8, 2026, and 2026 is the first season.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflTransactions({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_transactions(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflTransactionsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day the transaction was last seen in Yahoo's feed (Date, UTC); not the day it happened, which is transaction_date. |
+| `league` | `string` | League code ("nfl" on every row). |
+| `transaction_date` | `Date` | Day of the transaction (Date). |
+| `yahoo_team_id` | `string` | Yahoo id of the team whose page lists the transaction ("nfl.t.2"). |
+| `espn_team_id` | `string` | ESPN id of the team whose page lists the transaction (Int64), from the number in Yahoo's id: the two sources number the teams alike. |
+| `yahoo_team_from_id` | `string` | Yahoo id of the team the player left; null when they came from no team, and equal to yahoo_team_to_id for a move within one club. |
+| `yahoo_team_to_id` | `string` | Yahoo id of the team the player joined; null when they went to no team. |
+| `type_id` | `string` | Yahoo id of the transaction type ("nfl.trans_type.42"). |
+| `type_short_name` | `string` | Short name of the transaction type. |
+| `type_name` | `string` | Full name of the transaction type. |
+| `comment` | `string` | Yahoo's note on the transaction, when it has one. |
+| `yahoo_player_id` | `string` | Yahoo player id ("nfl.p.30772"). |
+| `player_display_name` | `string` | Player's full name as Yahoo writes it, such as D'Ernest Johnson. |
+| `player_position` | `string` | Player's position. |
+| `transaction_key` | `string` | Key of the row: a SHA-1 hash of transaction_date, yahoo_team_id, yahoo_player_id and type_id. It keeps a transaction seen on several days to one row. |
+
+## `loadNflPaperIndexGames`
+
+Release: [nfl_paper_index_games](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_paper_index_games) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_paper_index_games/paper_index_games_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, team), two per game: the Paper Index (the win share each team's play deserved) and the eight margins it is fitted on, built from ESPN's plays. Games need at least 20 scrimmage snaps on both sides. Shares are fitted on who won, so read them as a description of a finished game, not as a forecast; paper_index_span says which seasons the fit saw. Published 2002-2026.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflPaperIndexGames({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_paper_index_games(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflPaperIndexGamesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | ESPN game id, typed as the released pbp's game_id (Int64 in espn_cfb_pbp and espn_nfl_pbp). |
+| `team_id` | `string` | ESPN id of the team the row describes, typed as the released pbp's pos_team_id (Int64 in espn_cfb_pbp and espn_nfl_pbp). |
+| `season` | `number \| bigint` | Season of the game, as the pbp keys it (CFB and NFL starting year). |
+| `season_type` | `number \| bigint` | ESPN season type of the game (seasonType): 1 preseason (2026 file only), 2 regular season, 3 postseason. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type. |
+| `won` | `boolean` | Whether the team outscored its opponent (final score from the game's last play). |
+| `paper_share` | `number` | The team's Paper Index share in [0, 1]: its deserved-win probability from the eight margins through the league's fitted intercept-free logistic. |
+| `opp_share` | `number` | The opponent's Paper Index share; paper_share + opp_share = 1. |
+| `success_margin` | `number` | Team EPA success rate minus the opponent's, over scrimmage snaps. |
+| `explosive_margin` | `number` | Team explosive-play rate (EPA_explosive) minus the opponent's, over scrimmage snaps. |
+| `explosive_epa_margin` | `number` | Team explosiveness (mean EPA per successful snap) minus the opponent's. |
+| `opp_conversion_margin` | `number` | Team scoring-opportunity conversion (share of opportunity drives that scored; 0.5 with no opportunities) minus the opponent's. |
+| `pts_per_opp_margin` | `number` | Team points per scoring opportunity minus the opponent's (NFL counts made field goals; no opportunities takes the league's train-season average). |
+| `field_position_margin` | `number` | Expected points of the team's average drive start on the league's bundled EP-by-yardline curve minus the opponent's. |
+| `havoc_margin` | `number` | Havoc rate the team's defense created (havoc allowed on opponent snaps) minus the havoc rate its offense allowed. |
+| `turnovers_margin` | `number` | Turnovers the opponent's offense committed minus the team's. |
+| `paper_index_span` | `string` | How the season relates to the fit: "train" (2016-2021), "holdout" (2022-2025) or "out_of_span". |
+
+## `loadNflAdvTeam`
+
+Release: [espn_nfl_adv_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_team) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_team/adv_team_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense): the team section of the advanced box score, with success, explosiveness, EPA, scoring opportunities, havoc allowed, penalties and turnovers, computed from ESPN's plays. The NFL twin of load_cfb_adv_team. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed). The 2026 file holds preseason games as well, so filter on season_type.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvTeam({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_team(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvTeamRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `penalties` | `number \| bigint` | Number of penalties assessed against the team. |
+| `penalty_yards` | `number \| bigint` | Net penalty yardage assessed against the team; can be negative when enforcement moved the team forward on balance. |
+| `first_downs` | `number \| bigint` | First downs the team gained, the sum of its passing, rushing and penalty parts. Each play counts once. A touchdown that reached the line to gain counts; a goal-to-go touchdown does not. The usage tables' `first_downs` counts only scrimmage plays that stood. |
+| `passing_first_downs` | `number \| bigint` | Part of `first_downs` gained by yards on pass plays, touchdowns included unless goal-to-go. |
+| `rushing_first_downs` | `number \| bigint` | Part of `first_downs` gained by yards on every play that is not a pass, touchdowns included unless goal-to-go. |
+| `penalty_first_downs` | `number \| bigint` | Part of `first_downs` awarded by a penalty on a play that did not gain the line itself. |
+| `rushing_highlight_yards_per_opp` | `number` | Highlight yards per rushing opportunity. |
+| `total_pen_yards` | `number \| bigint` | Total penalty yards assessed. |
+| `EPA_penalty` | `number` | Total EPA attributed to penalties. |
+| `penalty_first_downs_created` | `number \| bigint` | Accepted penalties that awarded the team a first down. The same play can also count in `first_downs_created`; see `penalty_first_downs`. |
+| `penalty_first_downs_created_rate` | `number` | Share of the flagged plays with the team in possession, special teams included, on which an accepted penalty awarded a first down. |
+| `special_teams_plays` | `number \| bigint` | Number of special-teams plays. |
+| `EPA_sp` | `number` | Total special-teams EPA, ESPN's abbreviated field for the same phase. |
+| `EPA_special_teams` | `number` | Total EPA generated on special-teams plays. |
+| `field_goals` | `number \| bigint` | Number of field-goal attempts. |
+| `EPA_fg` | `number` | Total EPA on field-goal attempts. |
+| `punt_plays` | `number \| bigint` | Number of punt plays. |
+| `EPA_punt` | `number` | Total EPA on punt plays. |
+| `kickoff_plays` | `number \| bigint` | Number of kickoff plays. |
+| `EPA_kickoff` | `number` | Total EPA on kickoff plays. |
+| `rushes` | `number \| bigint` | Number of designed rushing attempts (sacks and kneel-downs excluded); the per-rush rates (`yards_per_rush`, `EPA_rushing_per_play`, `rushing_first_downs_created_rate`) divide by it. |
+| `rush_yards` | `number` | Yards the team gained on designed rushes (sacks and kneel-downs excluded). |
+| `yards_per_rush` | `number` | Yards gained per rushing attempt. |
+| `rushing_power_rate` | `number` | Share of carries that were power rushing attempts. |
+| `rushing_first_downs_created` | `number \| bigint` | Rush plays that gave the team a first down, by yards or by penalty. `rushing_first_downs` is the part by yards. |
+| `rushing_first_downs_created_rate` | `number` | Share of rush plays counted in `rushing_first_downs_created`. |
+| `EPA_rushing_overall` | `number` | Total EPA on rush plays. |
+| `EPA_rushing_per_play` | `number` | EPA per rush play. |
+| `EPA_explosive_rushing` | `number \| bigint` | Count of explosive rush plays. A play count, not an EPA total. |
+| `EPA_explosive_rushing_rate` | `number` | Explosive-play rate on rush plays, over ESPN's qualifying-play denominator. |
+| `EPA_non_explosive_rushing` | `number` | Total EPA on rush plays with explosive plays excluded. |
+| `EPA_non_explosive_rushing_per_play` | `number` | EPA per rush play with explosive plays excluded. |
+| `rushing_attempts` | `number \| bigint` | Rushes as the box score counts them, kneel-downs included (Int64); rushes counts scrimmage rushes only. |
+| `rushing_yards` | `number` | Rushing yards as the box score counts them, kneel-downs included; rush_yards counts scrimmage rushes only. |
+| `passes` | `number \| bigint` | Number of pass plays the team ran. |
+| `pass_yards` | `number` | Total yards the team gained on pass plays. |
+| `pass_yards_net` | `number` | Net passing yards: pass_yards plus sack_yards (sack_yards is zero or negative). |
+| `sack_yards` | `number` | Yards lost to sacks, as a negative number or 0. |
+| `yards_per_pass` | `number` | Yards per pass attempt: pass_yards / passes, sacks left out of the yards. |
+| `yards_per_dropback` | `number` | Net yards per pass play: pass_yards_net / passes, sacks taken off the yards. |
+| `passing_first_downs_created` | `number \| bigint` | Pass plays that gave the team a first down, by yards or by penalty. `passing_first_downs` is the part by yards. |
+| `passing_first_downs_created_rate` | `number` | Share of pass plays counted in `passing_first_downs_created`. |
+| `EPA_passing_overall` | `number` | Total EPA on pass plays. |
+| `EPA_passing_per_play` | `number` | EPA per pass play. |
+| `EPA_explosive_passing` | `number \| bigint` | Count of explosive pass plays. A play count, not an EPA total. |
+| `EPA_explosive_passing_rate` | `number` | Explosive-play rate on pass plays, over ESPN's qualifying-play denominator. |
+| `EPA_non_explosive_passing` | `number` | Total EPA on pass plays with explosive plays excluded. |
+| `EPA_non_explosive_passing_per_play` | `number` | EPA per pass play with explosive plays excluded. |
+| `scrimmage_plays` | `number \| bigint` | Number of plays from scrimmage (rushes plus passes), excluding special teams. |
+| `EPA_overall_off` | `number` | Total offensive EPA for the team. Duplicated exactly by EPA_overall_offense in every published season checked -- prefer one and ignore the other. |
+| `EPA_overall_offense` | `number` | Total offensive EPA. An exact duplicate of EPA_overall_off. |
+| `EPA_per_play` | `number` | Offensive EPA per play. |
+| `EPA_non_explosive` | `number` | Total EPA with explosive plays excluded, isolating the team's routine-down production. |
+| `EPA_non_explosive_per_play` | `number` | EPA per play with explosive plays excluded. |
+| `EPA_explosive` | `number \| bigint` | Count of explosive plays, per ESPN's advanced box score. Despite the EPA_ prefix this is a play COUNT, not an EPA total. |
+| `EPA_explosive_rate` | `number` | Explosive-play rate. Note this is NOT EPA_explosive divided by EPA_plays -- ESPN divides by its own smaller qualifying-play count, so deriving it yourself will not reproduce this value. |
+| `passes_rate` | `number` | Share of the team's plays from scrimmage that were pass plays. |
+| `off_yards` | `number \| bigint` | Offensive yards gained from scrimmage. |
+| `total_off_yards` | `number \| bigint` | Total offensive yards across all plays. |
+| `yards_per_play` | `number` | Yards gained per play. |
+| `EPA_plays` | `number \| bigint` | Number of plays ESPN's advanced box score scored for the team. |
+| `total_yards` | `number \| bigint` | Total yards the team gained across all plays. |
+| `EPA_overall_total` | `number` | Total EPA across all phases, which is why it differs from the offense-only EPA_overall_off. |
+| `rushes_rate` | `number` | Share of the team's plays from scrimmage that were rush plays. |
+| `first_downs_created` | `number \| bigint` | Scrimmage plays that gave the team a first down, by yards or by penalty. `first_downs` also counts the penalty first downs of plays that were no snap. |
+| `first_downs_created_rate` | `number` | Share of the team's scrimmage plays counted in `first_downs_created`. |
+| `EPA_rushing_power` | `number` | Total EPA on power rushing situations, as classified by ESPN's advanced box score. |
+| `EPA_rushing_power_per_play` | `number` | EPA per play on power rushing situations. |
+| `rushing_power_success` | `number \| bigint` | Count of power rushing attempts that gained the yardage needed. An integer count, not a rate -- the rate is published separately as rushing_power_success_rate. |
+| `rushing_power_success_rate` | `number` | Share of power rushing attempts that succeeded. |
+| `rushing_power` | `number \| bigint` | Count of power rushing attempts, in short-yardage situations as classified by ESPN's advanced box score. |
+| `rushing_stuff` | `number \| bigint` | Count of stuffed rushing attempts. |
+| `rushing_stuff_rate` | `number` | Share of the team's carries that were stuffed at or behind the line of scrimmage. |
+| `rushing_stopped` | `number \| bigint` | Count of rushing attempts stopped at or behind the line of scrimmage. |
+| `rushing_stopped_rate` | `number` | Share of carries stopped at or behind the line of scrimmage. |
+| `rushing_opportunity` | `number \| bigint` | Count of rushing opportunities -- carries that reached ESPN's opportunity threshold. |
+| `rushing_opportunity_rate` | `number` | Share of carries that qualified as rushing opportunities. |
+| `rushing_highlight` | `number \| bigint` | Highlight yards -- rushing yardage credited to the back rather than the offensive line. |
+| `rushing_highlight_rate` | `number` | Share of rushing yardage that was highlight (back-credited) yardage. |
+| `rushing_highlight_yards` | `number` | Total highlight yards the team accumulated -- the yardage credited to ball carriers rather than the line. The per-carry figure is rushing_highlight_yards_per_opp. |
+| `line_yards` | `number` | Line yards -- the portion of rushing yardage credited to the offensive line under the standard rushing decomposition. ESPN applies its own qualifying threshold for the yardage split. |
+| `line_yards_per_carry` | `number` | Line yards per rushing attempt. |
+| `second_level_yards` | `number` | Second-level yards -- rushing yardage earned just beyond the line of scrimmage. |
+| `open_field_yards` | `number` | Open-field yards -- rushing yardage earned well downfield, past the second level. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflTeamBox`
+
+Release: [espn_nfl_team_box](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_box) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_team_box/team_box_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, team): ESPN's team box score, with ESPN's own statistic names and text values as published. Cast the counts before arithmetic, and split the paired ones ("4-12", "16/26"). Published 2002-2026.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflTeamBox({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_team_box(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflTeamBoxRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `firstDowns` | `string` | First downs, all kinds (String). |
+| `firstDownsPassing` | `string` | First downs by pass (String). |
+| `firstDownsRushing` | `string` | First downs by rush (String). |
+| `firstDownsPenalty` | `string` | First downs by penalty (String). |
+| `thirdDownEff` | `string` | Third downs converted and attempted, "4-12" (String). |
+| `fourthDownEff` | `string` | Fourth downs converted and attempted, "1-2" (String). |
+| `totalOffensivePlays` | `string` | Offensive plays: pass attempts, sacks taken and rushes (String). |
+| `totalYards` | `string` | Total yards: netPassingYards plus rushingYards (String). |
+| `yardsPerPlay` | `string` | Total yards per offensive play (String). |
+| `totalDrives` | `string` | Offensive drives (String). |
+| `netPassingYards` | `string` | Passing yards less the yards lost to sacks (String). |
+| `completionAttempts` | `string` | Completions and attempts, "16/26" (String). |
+| `yardsPerPass` | `string` | Net passing yards per pass play: netPassingYards over attempts plus sacks (String). |
+| `interceptions` | `string` | Interceptions the team threw (String). |
+| `sacksYardsLost` | `string` | Sacks taken and the yards lost, "3-10" (String). |
+| `rushingYards` | `string` | Rushing yards (String). |
+| `rushingAttempts` | `string` | Rushes (String). |
+| `yardsPerRushAttempt` | `string` | Rushing yards per rush (String). |
+| `redZoneAttempts` | `string` | Red-zone trips that scored a touchdown and all red-zone trips, "1-5" (String). |
+| `totalPenaltiesYards` | `string` | Penalties and penalty yards, "5-29" (String). |
+| `turnovers` | `string` | Turnovers: interceptions plus fumblesLost (String). |
+| `fumblesLost` | `string` | Fumbles lost (String). |
+| `defensiveTouchdowns` | `string` | Touchdowns by the defense and special teams, as ESPN counts them (String). |
+| `possessionTime` | `string` | Time of possession, "27:32" (String). |
+| `team_id` | `string` | ESPN team id (Int64); joins to the ESPN NFL teams and schedule datasets. |
+| `team_abbreviation` | `string` | Team abbreviation as ESPN writes it. |
+| `team_name` | `string` | Team name as ESPN writes it. |
+| `home_away` | `string` | "home" or "away". |
+| `game_id` | `string` | ESPN event id of the game (Int64); with team_id it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflEventOdds`
+
+Release: [espn_nfl_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_event_odds) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_event_odds/event_odds_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NFL pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, spread and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the starting calendar year; the file has no season column.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflEventOdds({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_event_odds(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflEventOddsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A game still to be played repeats on every snapshot, so filter to one as_of_date, or keep the last one per event_id, before counting games. |
+| `league` | `string` | League code ("nfl" on every row). |
+| `event_id` | `string` | ESPN event (game) id (Int64). |
+| `event_date` | `Date` | Scheduled start of the game (UTC). |
+| `status_state` | `string` | State of the game at the snapshot; "pre" (not started) on every row so far. |
+| `provider_id` | `string` | ESPN id of the sportsbook (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook; ESPN writes the same book as both "DraftKings" and "Draft Kings", so group on provider_id. |
+| `details` | `string` | ESPN's short text of the line, naming the favorite (e.g. "CIN -8.5"). |
+| `spread` | `number` | Current spread from the home team's side, in points: negative when the home team is favored. |
+| `over_under` | `number` | Current over/under line for the total points. |
+| `home_team_id` | `string` | ESPN team id of the home team (Int64). |
+| `away_team_id` | `string` | ESPN team id of the away team (Int64). |
+| `home_favorite` | `boolean` | ESPN's flag that the home team is the favorite. |
+| `away_favorite` | `boolean` | ESPN's flag that the away team is the favorite. |
+| `home_moneyline_open` | `number \| bigint` | American moneyline price on the home team when the book opened the game (Int64). |
+| `home_moneyline_close` | `number \| bigint` | American moneyline price on the home team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. |
+| `away_moneyline_open` | `number \| bigint` | American moneyline price on the away team when the book opened the game (Int64). |
+| `away_moneyline_close` | `number \| bigint` | American moneyline price on the away team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. |
+| `home_spread_open` | `number` | Opening spread from the home team's side, in points; negative when the home team was favored. |
+| `home_spread_close` | `number` | Spread at the snapshot from the home team's side, in points; negative when the home team is favored. |
+| `home_spread_odds_open` | `number \| bigint` | American price on the home team's side of the opening spread (Int64). |
+| `home_spread_odds_close` | `number \| bigint` | American price on the home team's side of the spread at the snapshot (Int64). |
+| `away_spread_odds_open` | `number \| bigint` | American price on the away team's side of the opening spread (Int64). |
+| `away_spread_odds_close` | `number \| bigint` | American price on the away team's side of the spread at the snapshot (Int64). |
+| `total_open` | `number` | Opening over/under line for the total points. |
+| `total_close` | `number` | Over/under line for the total points at the snapshot. |
+| `over_odds_open` | `number \| bigint` | American price on the over of the opening total (Int64). |
+| `over_odds_close` | `number \| bigint` | American price on the over of the total at the snapshot (Int64). |
+| `under_odds_open` | `number \| bigint` | American price on the under of the opening total (Int64). |
+| `under_odds_close` | `number \| bigint` | American price on the under of the total at the snapshot (Int64). |
+
+## `loadNflEspnInjuries`
+
+Release: [espn_nfl_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_injuries) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_injuries/injuries_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NFL injury list as captured daily: one row per (snapshot day, athlete). A player still listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on September 8, 2026 and are only added to: ESPN lists the present, not the past. season is the starting calendar year. load_nfl_injuries is the official game-status report from nflverse, a different source.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflEspnInjuries({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_espn_injuries(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflEspnInjuriesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | UTC date the snapshot was taken. ESPN reports current state only, so the file stacks one snapshot per day (a rerun replaces that day's rows). |
+| `league` | `string` | League code ("nfl" on every row). |
+| `season` | `number \| bigint` | Season ESPN's injuries payload reports (Int64), keyed by its starting calendar year (2026 for the 2026-27 season). |
+| `team_id` | `string` | ESPN team id (Int64; joins to the ESPN roster and schedule assets). |
+| `team_display_name` | `string` | Team's full display name on ESPN (e.g. Atlanta Falcons). |
+| `injury_id` | `string` | ESPN identifier of the injury record. |
+| `athlete_id` | `string` | ESPN athlete id (Int64), recovered from the player-card link (or the headshot URL) because ESPN omits athlete.id on this endpoint. |
+| `athlete_display_name` | `string` | Athlete's full name on ESPN. |
+| `athlete_short_name` | `string` | Athlete's short name on ESPN (e.g. J. Williams). |
+| `athlete_position` | `string` | Position abbreviation (e.g. WR, LB). |
+| `athlete_position_name` | `string` | Position name (e.g. Wide Receiver). |
+| `status` | `string` | Injury status as displayed (e.g. Questionable, Injured Reserve). |
+| `injury_date` | `string` | Date and time ESPN gives the injury record, ISO 8601 in UTC (e.g. 2026-09-08T20:42Z); can be long before as_of_date. |
+| `type_id` | `string` | ESPN identifier of the injury status type. |
+| `type_name` | `string` | ESPN constant naming the injury status (e.g. INJURY_STATUS_OUT). |
+| `type_abbreviation` | `string` | Injury status abbreviation (e.g. Q, IR). |
+| `type_description` | `string` | Injury status in words, mostly lower case (e.g. out, questionable). |
+| `detail_type` | `string` | Body part or kind of injury from ESPN's details object (e.g. Knee, Ankle); null when ESPN sends no details, as on most NFL rows. |
+| `detail_location` | `string` | Body region of the injury (e.g. Leg, Arm); null when ESPN sends no details, as on most NFL rows. |
+| `detail_detail` | `string` | Finer detail of the injury (e.g. Surgery, Sprain); null when ESPN sends no details, as on most NFL rows. |
+| `detail_side` | `string` | Side of the body injured (Left, Right or Not Specified); null when not given. |
+| `detail_return_date` | `string` | Expected return date as ESPN lists it, a YYYY-MM-DD string; null when ESPN sends no details, as on most NFL rows. |
+| `detail_fantasy_status` | `string` | Fantasy-game status label (e.g. QUESTIONABLE, IR); null when ESPN sends no details, as on most NFL rows. |
+| `short_comment` | `string` | Short news note on the injury; often only the status word. |
+| `long_comment` | `string` | Longer news note on the injury; often only the status word. |
+| `source_id` | `string` | ESPN identifier of the injury record's source. |
+| `source_description` | `string` | Where ESPN's injury record came from (e.g. basic/manual). |
+
+## `loadNflEspnTransactions`
+
+Release: [espn_nfl_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_transactions) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_transactions/transactions_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NFL transactions feed as captured daily since December 16, 2026: one row per team and day of moves, each kept once (unique transaction_key). ESPN's feed reached back to the start of January 2026 at the first capture, so moves of the season before are in the file too: go by transaction_date. load_nfl_transactions reads Yahoo's feed, a different source.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflEspnTransactions({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_espn_transactions(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflEspnTransactionsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day the transaction was first captured (Date, UTC), not the day it happened; see transaction_date. |
+| `league` | `string` | League code ("nfl" on every row). |
+| `season` | `number \| bigint` | Season ESPN's transactions feed reported at capture (Int64), keyed by its starting calendar year (2026 for the 2026-27 season). It is the same on every row of the file, so moves made before that season began carry it too. |
+| `transaction_date` | `Date` | Day ESPN dates the transaction, stored as midnight Pacific time in UTC (07:00 or 08:00 UTC). |
+| `team_id` | `string` | ESPN team id of the team that made the move (Int64); joins to the ESPN NFL teams and schedule datasets. |
+| `team_abbreviation` | `string` | ESPN abbreviation of the team that made the move. |
+| `team_display_name` | `string` | Team's full display name on ESPN (e.g. Atlanta Falcons). |
+| `description` | `string` | ESPN's text of the team's moves that day; one row can describe several moves and several players. |
+| `transaction_key` | `string` | SHA-1 key of the row, unique in the file: it is how a move already captured is not added twice. |
+
+## `loadNflPlayerWar`
+
+Release: [nfl_player_war](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_player_war) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_player_war/nfl_player_war_{season}.parquet`
+
+:::caution[Coverage]
+One row per player and regular season: wins above replacement for quarterbacks, runners and receivers by the method of the nflWAR paper, split into its passing and rushing parts. season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2006); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflPlayerWar({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_player_war(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflPlayerWarRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | NFL season the WAR was fit on (regular season only; each season is fit on its own). |
+| `player_id` | `string` | GSIS player id (`00-00xxxxx`). |
+| `player_name` | `string` | The name the play-by-play gives the player most often that season. |
+| `position` | `string` | `QB`, `RB` (RB and FB), `WR` or `TE`, from the roster. |
+| `team` | `string` | Team they made the most model plays for that season. |
+| `pass_attempts` | `number \| bigint` | Targeted passes in the pass models (QBs; 0 for others). |
+| `sacks` | `number \| bigint` | Sacks taken, rated as rushes (QBs; 0 for others). |
+| `rush_attempts` | `number \| bigint` | Rushes in the rush models, scrambles included, sacks excluded. |
+| `targets` | `number \| bigint` | Targets in the pass models (RB, WR, TE; 0 for QBs). |
+| `replacement_passer` | `boolean` | QB pooled into the replacement level (under 10% of every team's QB plays); null for others. |
+| `replacement_receiver` | `boolean` | Receiver past the position's league depth by targets; null for QBs. |
+| `replacement_rusher` | `boolean` | Non-QB rusher past the league depth by rushes of their rushing pool (RBs alone; WRs and TEs ranked together); null for QBs. |
+| `air_ipa` | `number` | Air-yards WPA added per pass (QB) or target (others): the model intercept. |
+| `yac_ipa` | `number` | Yards-after-catch WPA added per pass or target. |
+| `rush_ipa` | `number` | WPA added per rush (QBs: rushes and sacks). |
+| `air_war` | `number` | Air wins above replacement: plays x (`air_ipa` - replacement level's). |
+| `yac_war` | `number` | Yards-after-catch wins above replacement. |
+| `rush_war` | `number` | Rushing wins above replacement. |
+| `war` | `number` | Total wins above replacement (the three parts summed). |
+| `war_sd` | `number` | Standard deviation of `war` over the drive resamples; null when `n_boot` is 0. |
+| `war_lower` | `number` | 2.5th percentile of `war` over the drive resamples; null when `n_boot` is 0. |
+| `war_upper` | `number` | 97.5th percentile of `war` over the drive resamples; null when `n_boot` is 0. |
+| `n_boot` | `number \| bigint` | Drive resamples behind the interval (0 when none; a resample too thin to fit is not counted). |
+
+## `loadNflAdjustedBreakdowns`
+
+Release: [nfl_adjusted_breakdowns](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_adjusted_breakdowns) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_adjusted_breakdowns/adjusted_breakdowns_{season}.parquet`
+
+:::caution[Coverage]
+One row per team and regular season: EPA per play and success rate by down group and play type on offense and defense, raw and shrunk toward the league mean. The opponent-adjusted columns are null: no NFL breakdown passed the reliability rule. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdjustedBreakdowns({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adjusted_breakdowns(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdjustedBreakdownsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its starting calendar year; regular season only. |
+| `team_id` | `string` | Team the row rates: the nflverse abbreviation (posteam / defteam), the character join key. |
+| `pos_team` | `string` | Team abbreviation, the same value as team_id. |
+| `team_name` | `string` | Team name, today's rather than the season's (e.g. 'Atlanta Falcons'). |
+| `conference` | `string` | 'AFC' or 'NFC' (today's alignment). |
+| `division` | `string` | Division of the team (e.g. 'NFC South'): today's alignment, not re-dated for 1999-2001. |
+| `epa_all_off_raw` | `number` | Raw EPA per play the offense gained on all downs (pass and rush plays outside garbage time). |
+| `epa_all_off_adj` | `number` | Always null: EPA per play on all downs for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_all_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on all downs, shrunk toward the league mean by n / (n + 357.0). |
+| `epa_all_off_n` | `number` | Plays behind the offense values: its plays on all downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_all_off_rank` | `number` | Rank of epa_all_off_shrunk (highest = 1, ties averaged). |
+| `epa_all_def_raw` | `number` | Raw EPA per play the defense allowed on all downs (pass and rush plays outside garbage time). |
+| `epa_all_def_adj` | `number` | Always null: EPA per play on all downs for the defense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_all_def_shrunk` | `number` | Display value: the raw EPA per play the defense allowed on all downs, shrunk toward the league mean by n / (n + 867.2). |
+| `epa_all_def_n` | `number` | Plays behind the defense values: its plays on all downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_all_def_rank` | `number` | Rank of epa_all_def_shrunk (lowest = 1, ties averaged). |
+| `success_all_off_raw` | `number` | Raw success rate (share of plays with positive EPA) the offense gained on all downs (pass and rush plays outside garbage time). |
+| `success_all_off_adj` | `number` | Always null: success rate (share of plays with positive EPA) on all downs for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `success_all_off_shrunk` | `number` | Display value: the raw success rate (share of plays with positive EPA) the offense gained on all downs, shrunk toward the league mean by n / (n + 361.4). |
+| `success_all_off_n` | `number` | Plays behind the offense values: its plays on all downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `success_all_off_rank` | `number` | Rank of success_all_off_shrunk (highest = 1, ties averaged). |
+| `success_all_def_raw` | `number` | Raw success rate (share of plays with positive EPA) the defense allowed on all downs (pass and rush plays outside garbage time). |
+| `success_all_def_adj` | `number` | Always null: success rate (share of plays with positive EPA) on all downs for the defense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `success_all_def_shrunk` | `number` | Display value: the raw success rate (share of plays with positive EPA) the defense allowed on all downs, shrunk toward the league mean by n / (n + 976.7). |
+| `success_all_def_n` | `number` | Plays behind the defense values: its plays on all downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `success_all_def_rank` | `number` | Rank of success_all_def_shrunk (lowest = 1, ties averaged). |
+| `epa_early_down_off_raw` | `number` | Raw EPA per play the offense gained on first and second downs (pass and rush plays outside garbage time). |
+| `epa_early_down_off_adj` | `number` | Always null: EPA per play on first and second downs for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_early_down_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on first and second downs, shrunk toward the league mean by n / (n + 399.4). |
+| `epa_early_down_off_n` | `number` | Plays behind the offense values: its plays on first and second downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_early_down_off_rank` | `number` | Rank of epa_early_down_off_shrunk (highest = 1, ties averaged). |
+| `epa_early_down_def_raw` | `number` | Raw EPA per play the defense allowed on first and second downs (pass and rush plays outside garbage time). |
+| `epa_early_down_def_adj` | `number` | Always null: EPA per play on first and second downs for the defense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_early_down_def_shrunk` | `number` | Display value: the raw EPA per play the defense allowed on first and second downs, shrunk toward the league mean by n / (n + 951.8). |
+| `epa_early_down_def_n` | `number` | Plays behind the defense values: its plays on first and second downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_early_down_def_rank` | `number` | Rank of epa_early_down_def_shrunk (lowest = 1, ties averaged). |
+| `epa_standard_down_off_raw` | `number` | Raw EPA per play the offense gained on standard downs (pass and rush plays outside garbage time). |
+| `epa_standard_down_off_adj` | `number` | Always null: EPA per play on standard downs for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_standard_down_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on standard downs, shrunk toward the league mean by n / (n + 488.3). |
+| `epa_standard_down_off_n` | `number` | Plays behind the offense values: its plays on standard downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_standard_down_off_rank` | `number` | Rank of epa_standard_down_off_shrunk (highest = 1, ties averaged). |
+| `epa_first_half_off_raw` | `number` | Raw EPA per play the offense gained on first-half plays (pass and rush plays outside garbage time). |
+| `epa_first_half_off_adj` | `number` | Always null: EPA per play on first-half plays for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_first_half_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on first-half plays, shrunk toward the league mean by n / (n + 382.5). |
+| `epa_first_half_off_n` | `number` | Plays behind the offense values: its first-half plays outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_first_half_off_rank` | `number` | Rank of epa_first_half_off_shrunk (highest = 1, ties averaged). |
+| `epa_pass_off_raw` | `number` | Raw EPA per play the offense gained on pass plays outside garbage time. |
+| `epa_pass_off_adj` | `number` | Always null: EPA per play on pass plays for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_pass_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on pass plays, shrunk toward the league mean by n / (n + 262.7). |
+| `epa_pass_off_n` | `number` | Plays behind the offense values: its pass plays outside garbage time (the n in the shrinkage). |
+| `epa_pass_off_rank` | `number` | Rank of epa_pass_off_shrunk (highest = 1, ties averaged). |
+| `success_pass_off_raw` | `number` | Raw success rate (share of plays with positive EPA) the offense gained on pass plays outside garbage time. |
+| `success_pass_off_adj` | `number` | Always null: success rate (share of plays with positive EPA) on pass plays for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `success_pass_off_shrunk` | `number` | Display value: the raw success rate (share of plays with positive EPA) the offense gained on pass plays, shrunk toward the league mean by n / (n + 214.5). |
+| `success_pass_off_n` | `number` | Plays behind the offense values: its pass plays outside garbage time (the n in the shrinkage). |
+| `success_pass_off_rank` | `number` | Rank of success_pass_off_shrunk (highest = 1, ties averaged). |
+| `epa_rush_off_raw` | `number` | Raw EPA per play the offense gained on rush plays outside garbage time. |
+| `epa_rush_off_adj` | `number` | Always null: EPA per play on rush plays for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_rush_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on rush plays, shrunk toward the league mean by n / (n + 404.0). |
+| `epa_rush_off_n` | `number` | Plays behind the offense values: its rush plays outside garbage time (the n in the shrinkage). |
+| `epa_rush_off_rank` | `number` | Rank of epa_rush_off_shrunk (highest = 1, ties averaged). |
+| `success_rush_off_raw` | `number` | Raw success rate (share of plays with positive EPA) the offense gained on rush plays outside garbage time. |
+| `success_rush_off_adj` | `number` | Always null: success rate (share of plays with positive EPA) on rush plays for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `success_rush_off_shrunk` | `number` | Display value: the raw success rate (share of plays with positive EPA) the offense gained on rush plays, shrunk toward the league mean by n / (n + 381.2). |
+| `success_rush_off_n` | `number` | Plays behind the offense values: its rush plays outside garbage time (the n in the shrinkage). |
+| `success_rush_off_rank` | `number` | Rank of success_rush_off_shrunk (highest = 1, ties averaged). |
+| `success_rush_def_raw` | `number` | Raw success rate (share of plays with positive EPA) the defense allowed on rush plays outside garbage time. |
+| `success_rush_def_adj` | `number` | Always null: success rate (share of plays with positive EPA) on rush plays for the defense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `success_rush_def_shrunk` | `number` | Display value: the raw success rate (share of plays with positive EPA) the defense allowed on rush plays, shrunk toward the league mean by n / (n + 446.5). |
+| `success_rush_def_n` | `number` | Plays behind the defense values: its rush plays outside garbage time (the n in the shrinkage). |
+| `success_rush_def_rank` | `number` | Rank of success_rush_def_shrunk (lowest = 1, ties averaged). |
+| `epa_passing_down_off_raw` | `number` | Raw EPA per play the offense gained on passing downs (pass and rush plays outside garbage time). |
+| `epa_passing_down_off_adj` | `number` | Always null: EPA per play on passing downs for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_passing_down_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on passing downs, shrunk toward the league mean by n / (n + 258.6). |
+| `epa_passing_down_off_n` | `number` | Plays behind the offense values: its plays on passing downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_passing_down_off_rank` | `number` | Rank of epa_passing_down_off_shrunk (highest = 1, ties averaged). |
+| `explosive_rate_off_raw` | `number` | Raw explosive-play rate (pass EPA at least 2.4, rush EPA at least 1.8) the offense gained on all downs (pass and rush plays outside garbage time). |
+| `explosive_rate_off_adj` | `number` | Always null: explosive-play rate (pass EPA at least 2.4, rush EPA at least 1.8) on all downs for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `explosive_rate_off_shrunk` | `number` | Display value: the raw explosive-play rate (pass EPA at least 2.4, rush EPA at least 1.8) the offense gained on all downs, shrunk toward the league mean by n / (n + 1108.3). |
+| `explosive_rate_off_n` | `number` | Plays behind the offense values: its plays on all downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `explosive_rate_off_rank` | `number` | Rank of explosive_rate_off_shrunk (highest = 1, ties averaged). |
+| `success_late_down_off_raw` | `number` | Raw success rate (share of plays with positive EPA) the offense gained on third and fourth downs (pass and rush plays outside garbage time). |
+| `success_late_down_off_adj` | `number` | Always null: success rate (share of plays with positive EPA) on third and fourth downs for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `success_late_down_off_shrunk` | `number` | Display value: the raw success rate (share of plays with positive EPA) the offense gained on third and fourth downs, shrunk toward the league mean by n / (n + 187.7). |
+| `success_late_down_off_n` | `number` | Plays behind the offense values: its plays on third and fourth downs outside garbage time, pass and rush only (the n in the shrinkage). |
+| `success_late_down_off_rank` | `number` | Rank of success_late_down_off_shrunk (highest = 1, ties averaged). |
+| `epa_q4_off_raw` | `number` | Raw EPA per play the offense gained on fourth-quarter plays (pass and rush plays outside garbage time). |
+| `epa_q4_off_adj` | `number` | Always null: EPA per play on fourth-quarter plays for the offense is published raw. No NFL breakdown passed the pre-registered reliability rule for the opponent adjustment. |
+| `epa_q4_off_shrunk` | `number` | Display value: the raw EPA per play the offense gained on fourth-quarter plays, shrunk toward the league mean by n / (n + 281.9). |
+| `epa_q4_off_n` | `number` | Plays behind the offense values: its fourth-quarter plays outside garbage time, pass and rush only (the n in the shrinkage). |
+| `epa_q4_off_rank` | `number` | Rank of epa_q4_off_shrunk (highest = 1, ties averaged). |
+
+## `loadNflSpecialTeamsPhase`
+
+Release: [nfl_special_teams_phase](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_special_teams_phase) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_special_teams_phase/special_teams_phase_{season}.parquet`
+
+:::caution[Coverage]
+One row per team and regular season: EPA by special-teams phase (field goals, punts, kickoffs and their returns) with ranks. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflSpecialTeamsPhase({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_special_teams_phase(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflSpecialTeamsPhaseRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its starting calendar year; regular season only. |
+| `team_id` | `string` | Team the row rates: the nflverse abbreviation (posteam / defteam), the character join key. |
+| `pos_team` | `string` | Team abbreviation, the same value as team_id. |
+| `team_name` | `string` | Team name, today's rather than the season's (e.g. 'Atlanta Falcons'). |
+| `conference` | `string` | 'AFC' or 'NFC' (today's alignment). |
+| `division` | `string` | Division of the team (e.g. 'NFC South'): today's alignment, not re-dated for 1999-2001. |
+| `games` | `number` | Games the team appears in within the input plays (the per-game denominator): 17 for a full regular season. |
+| `punt_n` | `number` | Opportunities in the phase: punts outside garbage time (the n in the shrinkage); null when none. |
+| `punt_epa_raw` | `number` | Raw value: the punting team's EPA per punt, mean over its opportunities outside garbage time. |
+| `punt_epa_shrunk` | `number` | Display value: punt EPA per opportunity shrunk toward the league mean of the phase by n / (n + 154.1). |
+| `punt_epa_per_game` | `number` | The shrunk punt EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game. |
+| `punt_rank` | `number` | Rank of punt_epa_shrunk (highest = 1, ties averaged). |
+| `kickoff_n` | `number` | Opportunities in the phase: kickoffs outside garbage time (the n in the shrinkage); null when none. |
+| `kickoff_epa_raw` | `number` | Raw value: the kicking team's EPA per kickoff (the negative of the receiving team's EPA on the play), mean over its opportunities outside garbage time. |
+| `kickoff_epa_shrunk` | `number` | Display value: kickoff EPA per opportunity shrunk toward the league mean of the phase by n / (n + 159.3). Its shrunk value was less reliable split-half than the raw value on 2014-2023, so it reads as the noisier phase. |
+| `kickoff_epa_per_game` | `number` | The shrunk kickoff EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game. |
+| `kickoff_rank` | `number` | Rank of kickoff_epa_shrunk (highest = 1, ties averaged). |
+| `punt_return_n` | `number` | Opportunities in the phase: opponent punts received outside garbage time (the n in the shrinkage); null when none. |
+| `punt_return_epa_raw` | `number` | Raw value: the returning team's EPA per punt received (the negative of the punting team's EPA), mean over its opportunities outside garbage time. |
+| `punt_return_epa_shrunk` | `number` | Display value: punt return EPA per opportunity shrunk toward the league mean of the phase by n / (n + 211.5). |
+| `punt_return_epa_per_game` | `number` | The shrunk punt return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game. |
+| `punt_return_rank` | `number` | Rank of punt_return_epa_shrunk (highest = 1, ties averaged). |
+| `kick_return_n` | `number` | Opportunities in the phase: opponent kickoffs received outside garbage time (the n in the shrinkage); null when none. |
+| `kick_return_epa_raw` | `number` | Raw value: the receiving team's EPA per kickoff received, mean over its opportunities outside garbage time. |
+| `kick_return_epa_shrunk` | `number` | Display value: kick return EPA per opportunity shrunk toward the league mean of the phase by n / (n + 933.1). Its shrunk value was less reliable split-half than the raw value on 2014-2023, so it reads as the noisier phase. |
+| `kick_return_epa_per_game` | `number` | The shrunk kick return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game. |
+| `kick_return_rank` | `number` | Rank of kick_return_epa_shrunk (highest = 1, ties averaged). |
+| `st_epa_per_game` | `number` | Special-teams EPA per game: the sum of the four phases' per-game values (a phase with no opportunities adds 0). Field goals are not included. |
+| `st_rank` | `number` | Rank of st_epa_per_game (highest = 1, ties averaged). |
+| `fg_att` | `number` | Field-goal attempts rated: attempts outside garbage time with EPA, a kicker id and a make probability. An attempt tried before fourth down, where nfl_model_pbp has no fg_make_prob, is scored with the same bundled field-goal model when it has a spot and a season; if that model cannot load it stays unrated (with a warning). |
+| `fg_moe_raw` | `number` | Raw field-goal makes over expected per attempt: mean of fg_made minus fg_make_prob over the team's rated attempts. |
+| `fg_moe_shrunk` | `number` | Display value: each kicker's makes over expected per attempt shrunk toward the season's league mean with a beta-binomial prior of 116.0 attempts (n / (n + 116.0)), averaged over the team's kickers by attempts. |
+| `fg_rank` | `number` | Rank of fg_moe_shrunk (highest = 1, ties averaged). |
+
+## `loadNflTeamWeekProfile`
+
+Release: [nfl_team_week_profile](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_week_profile) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_team_week_profile/team_week_profile_{season}.parquet`
+
+:::caution[Coverage]
+One row per team, game and side of the ball (off, def): the game's EPA, success rate and explosiveness, with the team's running form before and after it. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflTeamWeekProfile({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_team_week_profile(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflTeamWeekProfileRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season of the game. |
+| `week` | `number \| bigint` | Week of the game (nflverse numbering; the postseason continues the count). |
+| `season_type` | `number \| bigint` | nflverse season type, 'REG' or 'POST'. |
+| `game_id` | `string` | The nflverse game id, e.g. '2024_01_BAL_KC' (season, week, away team, home team). |
+| `nflverse_game_id` | `string` | nflverse game id (e.g. '2025_01_ARI_NO'). |
+| `team_id` | `string` | ESPN team id of the team (Int64). |
+| `team` | `string` | Team the row describes (nflverse abbreviation). |
+| `opponent_id` | `string` | ESPN team id of the opponent (Int64). |
+| `opponent` | `string` | The team it played in this game. |
+| `side` | `string` | 'off': the team's offense; 'def': what its defense allowed (the opponent's offense in the same game). |
+| `plays` | `number` | Scrimmage plays on this side in the game (pass and run with an EPA and a down). |
+| `drives` | `number` | Drives on this side in the game (nflverse fixed_drive) with at least one scrimmage play. |
+| `games_std` | `number` | Games the team played this season before this one. |
+| `plays_per_game_std` | `number` | Scrimmage plays per game on this side over the games before this one; null in the first game. |
+| `epa_per_play` | `number` | This game: EPA per play. |
+| `epa_per_play_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): EPA per play; null in the first game. |
+| `epa_per_play_std_rank` | `number` | Rank of epa_per_play_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `success_rate` | `number` | This game: success rate (share of plays with success = 1, positive EPA). |
+| `success_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): success rate (share of plays with success = 1, positive EPA); null in the first game. |
+| `success_rate_std_rank` | `number` | Rank of success_rate_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `early_down_epa` | `number` | This game: EPA per first- and second-down play. |
+| `early_down_epa_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): EPA per first- and second-down play; null in the first game. |
+| `early_down_epa_std_rank` | `number` | Rank of early_down_epa_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `early_down_success_rate` | `number` | This game: success rate on first and second downs. |
+| `early_down_success_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): success rate on first and second downs; null in the first game. |
+| `early_down_success_rate_std_rank` | `number` | Rank of early_down_success_rate_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `pass_epa` | `number` | This game: EPA per dropback (pass plays, sacks and scrambles included). |
+| `pass_epa_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): EPA per dropback (pass plays, sacks and scrambles included); null in the first game. |
+| `pass_epa_std_rank` | `number` | Rank of pass_epa_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `pass_success_rate` | `number` | This game: success rate on dropbacks. |
+| `pass_success_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): success rate on dropbacks; null in the first game. |
+| `pass_success_rate_std_rank` | `number` | Rank of pass_success_rate_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `explosive_pass_rate` | `number` | This game: share of dropbacks gaining 20 or more yards. |
+| `explosive_pass_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): share of dropbacks gaining 20 or more yards; null in the first game. |
+| `explosive_pass_rate_std_rank` | `number` | Rank of explosive_pass_rate_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `rush_epa` | `number` | This game: EPA per designed run. |
+| `rush_epa_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): EPA per designed run; null in the first game. |
+| `rush_epa_std_rank` | `number` | Rank of rush_epa_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `rush_success_rate` | `number` | This game: success rate on designed runs. |
+| `rush_success_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): success rate on designed runs; null in the first game. |
+| `rush_success_rate_std_rank` | `number` | Rank of rush_success_rate_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `explosive_rush_rate` | `number` | This game: share of designed runs gaining 10 or more yards. |
+| `explosive_rush_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): share of designed runs gaining 10 or more yards; null in the first game. |
+| `explosive_rush_rate_std_rank` | `number` | Rank of explosive_rush_rate_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `cpoe` | `number` | This game: mean completion percentage over expected (nflverse cpoe) over dropbacks that carry one. |
+| `cpoe_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): mean completion percentage over expected (nflverse cpoe) over dropbacks that carry one; null in the first game. |
+| `cpoe_std_rank` | `number` | Rank of cpoe_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `neutral_epa_per_play` | `number` | This game: EPA per neutral-script play. |
+| `neutral_epa_per_play_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): EPA per neutral-script play; null in the first game. |
+| `neutral_epa_per_play_std_rank` | `number` | Rank of neutral_epa_per_play_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `neutral_success_rate` | `number` | This game: success rate on neutral-script plays. |
+| `neutral_success_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): success rate on neutral-script plays; null in the first game. |
+| `neutral_success_rate_std_rank` | `number` | Rank of neutral_success_rate_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `neutral_pass_rate` | `number` | This game: share of neutral-script plays that are dropbacks. |
+| `neutral_pass_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): share of neutral-script plays that are dropbacks; null in the first game. |
+| `neutral_pass_rate_std_rank` | `number` | Rank of neutral_pass_rate_std among that week's rows of the same side (1 = highest; ties share the lower rank). |
+| `neutral_proe` | `number` | This game: neutral-script pass rate over expected: mean of (dropback - xpass). nflfastR's xpass runs slightly above the dropback rate, so the league mean sits a little below zero (2024: about -0.016). |
+| `neutral_proe_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): neutral-script pass rate over expected: mean of (dropback - xpass); null in the first game. |
+| `neutral_proe_std_rank` | `number` | Rank of neutral_proe_std among that week's rows of the same side (1 = highest; ties share the lower rank). |
+| `neutral_shotgun_rate` | `number` | This game: share of neutral-script snaps from shotgun. |
+| `neutral_shotgun_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): share of neutral-script snaps from shotgun; null in the first game. |
+| `neutral_shotgun_rate_std_rank` | `number` | Rank of neutral_shotgun_rate_std among that week's rows of the same side (1 = highest; ties share the lower rank). |
+| `neutral_no_huddle_rate` | `number` | This game: share of neutral-script snaps with no huddle. |
+| `neutral_no_huddle_rate_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): share of neutral-script snaps with no huddle; null in the first game. |
+| `neutral_no_huddle_rate_std_rank` | `number` | Rank of neutral_no_huddle_rate_std among that week's rows of the same side (1 = highest; ties share the lower rank). |
+| `neutral_seconds_per_play` | `number` | This game: mean game-clock seconds since the previous scrimmage snap of the same drive, over neutral-script plays (pace). |
+| `neutral_seconds_per_play_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): mean game-clock seconds since the previous scrimmage snap of the same drive, over neutral-script plays (pace); null in the first game. |
+| `neutral_seconds_per_play_std_rank` | `number` | Rank of neutral_seconds_per_play_std among that week's rows of the same side (1 = highest; ties share the lower rank). |
+| `epa_per_drive` | `number` | This game: EPA per drive (sum of the drive's scrimmage-play EPA). |
+| `epa_per_drive_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): EPA per drive (sum of the drive's scrimmage-play EPA); null in the first game. |
+| `epa_per_drive_std_rank` | `number` | Rank of epa_per_drive_std among that week's rows of the same side (1 = best: offense highest, defense lowest; ties share the lower rank). |
+| `drive_start_yardline_100` | `number` | This game: mean yards to the end zone the offense attacks at the drive's first scrimmage snap (its first pass or run with an EPA and a down), over drives whose first such snap has a spot; on a def row, the opposing offense's distance. |
+| `drive_start_yardline_100_std` | `number` | Season to date entering the game (strictly earlier weeks, numerators and denominators summed): mean yards to the end zone the offense attacks at the drive's first scrimmage snap (its first pass or run with an EPA and a down; on a def row, the opposing offense's distance); null in the first game. |
+| `drive_start_yardline_100_std_rank` | `number` | Rank of drive_start_yardline_100_std among that week's rows of the same side (1 = best: offense lowest, defense highest; ties share the lower rank). |
+
+## `loadNflTeamSummaries`
+
+Release: [nfl_team_summaries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_summaries) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_team_summaries/team_summaries_{season}.parquet`
+
+:::caution[Coverage]
+One row per team and regular season with 858 columns: every efficiency, tempo, situational and luck metric on offense and defense, each with its sample size, league rank and conference percentile. Pick the columns you need. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflTeamSummaries({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_team_summaries(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflTeamSummariesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `team_id` | `string` | ESPN team id (Int64); a relocated franchise keeps one id. |
+| `pos_team` | `string` | nflverse abbreviation of the team (the current franchise: a relocated club's old seasons read LV, LAC, LA). |
+| `team_name` | `string` | Team name, today's rather than the season's (e.g. 'Atlanta Falcons'). |
+| `division` | `string` | Division of the team (e.g. 'NFC South'): today's alignment, not re-dated for 1999-2001. |
+| `conference` | `string` | 'AFC' or 'NFC' (today's alignment). |
+| `season` | `number \| bigint` | Season (Int64), keyed by its starting calendar year; regular season only. |
+| `passrate_off_n` | `number \| bigint` | Sample size behind passrate_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `rushrate_off_n` | `number \| bigint` | Sample size behind rushrate_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `havoc_off_n` | `number \| bigint` | Sample size behind havoc_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `explosive_off_n` | `number \| bigint` | Sample size behind explosive_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAplay_off_n` | `number \| bigint` | Sample size behind EPAplay_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsplay_off_n` | `number \| bigint` | Sample size behind yardsplay_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `play_stuffed_off_n` | `number \| bigint` | Sample size behind play_stuffed_off: the number of rushes it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `success_off_n` | `number \| bigint` | Sample size behind success_off: the number of plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `red_zone_success_off_n` | `number \| bigint` | Sample size behind red_zone_success_off: the number of red-zone plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `third_down_success_off_n` | `number \| bigint` | Sample size behind third_down_success_off: the number of third-down plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `third_down_distance_off_n` | `number \| bigint` | Sample size behind third_down_distance_off: the number of third-down plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `late_down_success_off_n` | `number \| bigint` | Sample size behind late_down_success_off: the number of third- and fourth-down plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `early_down_EPA_off_n` | `number \| bigint` | Sample size behind early_down_EPA_off: the number of early-down plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `nonExplosiveEpaPerPlay_off_n` | `number \| bigint` | Sample size behind nonExplosiveEpaPerPlay_off: the number of non-explosive plays it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `line_yards_off_n` | `number \| bigint` | Sample size behind line_yards_off: the number of rushes it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `opportunity_rate_off_n` | `number \| bigint` | Sample size behind opportunity_rate_off: the number of rushes it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `plays_off` | `number` | Plays run, with the team on offense. |
+| `passrate_off` | `number` | Share of plays that were pass plays, with the team on offense. |
+| `rushrate_off` | `number` | Share of plays that were rush plays, with the team on offense. |
+| `havoc_off` | `number` | Havoc rate -- the share of plays carrying the defensive-disruption flag, with the team on offense. |
+| `explosive_off` | `number` | Explosive-play rate -- the share of plays carrying the explosive flag, with the team on offense. |
+| `TEPA_off` | `number` | Total EPA summed over every play, with the team on offense. |
+| `EPAplay_off` | `number` | EPA per play, with the team on offense. |
+| `yards_off` | `number` | Total yards gained (an interception counts as 0 yards), with the team on offense. |
+| `yardsplay_off` | `number` | Yards gained per play (an interception counts as 0 yards), with the team on offense. |
+| `play_stuffed_off` | `number` | Run-stuff rate -- the share of rushes stopped for 0 or fewer yards, with the team on offense. |
+| `success_off` | `number` | Success rate -- the share of plays flagged as successful by EPA, with the team on offense. |
+| `red_zone_success_off` | `number` | Success rate on red-zone plays, with the team on offense. |
+| `third_down_success_off` | `number` | Success rate on third-down plays, with the team on offense. |
+| `third_down_distance_off` | `number` | Average yards to go on third down, with the team on offense. |
+| `late_down_success_off` | `number` | Success rate on late-down plays, with the team on offense. |
+| `early_down_EPA_off` | `number` | EPA per early-down play, with the team on offense. |
+| `nonExplosiveEpaPerPlay_off` | `number` | EPA per play with explosive plays excluded, with the team on offense. |
+| `line_yards_off` | `number` | Average line yards credited to the offensive line on rushes, with the team on offense. |
+| `opportunity_rate_off` | `number` | Opportunity rate -- the share of rushes gaining 4 or more yards, with the team on offense. |
+| `playsgame_off_n` | `number \| bigint` | Sample size behind playsgame_off: the number of games it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAgame_off_n` | `number \| bigint` | Sample size behind EPAgame_off: the number of games it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsgame_off_n` | `number \| bigint` | Sample size behind yardsgame_off: the number of games it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `drivesgame_off_n` | `number \| bigint` | Sample size behind drivesgame_off: the number of games it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAdrive_off_n` | `number \| bigint` | Sample size behind EPAdrive_off: the number of drives it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsdrive_off_n` | `number \| bigint` | Sample size behind yardsdrive_off: the number of drives it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `playsdrive_off_n` | `number \| bigint` | Sample size behind playsdrive_off: the number of drives it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `playsgame_off` | `number` | Plays run per game, with the team on offense. |
+| `EPAdrive_off` | `number` | EPA per drive (total EPA divided by drives), with the team on offense. |
+| `EPAgame_off` | `number` | EPA per game (total EPA divided by games), with the team on offense. |
+| `yardsgame_off` | `number` | Yards gained per game, with the team on offense. |
+| `drives_off` | `number` | Offensive drives, with the team on offense. |
+| `drivesgame_off` | `number` | Drives per game, with the team on offense. |
+| `yardsdrive_off` | `number` | Yards gained per drive, with the team on offense. |
+| `playsdrive_off` | `number` | Plays run per drive, with the team on offense. |
+| `playsgame_off_rank` | `number` | League rank of the team's plays run per game with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_off_rank` | `number` | League rank of the team's total EPA summed over every play with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_off_rank` | `number` | League rank of the team's EPA per game (total EPA divided by games) with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_off_rank` | `number` | League rank of the team's EPA per play with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_off_rank` | `number` | League rank of the team's EPA per drive (total EPA divided by drives) with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `early_down_EPA_off_rank` | `number` | League rank of the team's EPA per early-down play with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_off_rank` | `number` | League rank of the team's success rate -- the share of plays flagged as successful by EPA with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yards_off_rank` | `number` | League rank of the team's total yards gained (an interception counts as 0 yards) with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_off_rank` | `number` | League rank of the team's yards gained per play (an interception counts as 0 yards) with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsgame_off_rank` | `number` | League rank of the team's yards gained per game with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drivesgame_off_rank` | `number` | League rank of the team's drives per game with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsdrive_off_rank` | `number` | League rank of the team's yards gained per drive with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `playsdrive_off_rank` | `number` | League rank of the team's plays run per drive with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `play_stuffed_off_rank` | `number` | League rank of the team's run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `red_zone_success_off_rank` | `number` | League rank of the team's success rate on red-zone plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_success_off_rank` | `number` | League rank of the team's success rate on third-down plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `late_down_success_off_rank` | `number` | League rank of the team's success rate on late-down plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_distance_off_rank` | `number` | League rank of the team's average yards to go on third down with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_off_rank` | `number` | League rank of the team's havoc rate -- the share of plays carrying the defensive-disruption flag with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `explosive_off_rank` | `number` | League rank of the team's explosive-play rate -- the share of plays carrying the explosive flag with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_off_rank` | `number` | League rank of the team's share of plays that were pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `rushrate_off_rank` | `number` | League rank of the team's share of plays that were rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `nonExplosiveEpaPerPlay_off_rank` | `number` | League rank of the team's EPA per play with explosive plays excluded with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `line_yards_off_rank` | `number` | League rank of the team's average line yards credited to the offensive line on rushes with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `opportunity_rate_off_rank` | `number` | League rank of the team's opportunity rate -- the share of rushes gaining 4 or more yards with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_def_n` | `number \| bigint` | Sample size behind passrate_def: the number of plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `rushrate_def_n` | `number \| bigint` | Sample size behind rushrate_def: the number of plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `havoc_def_n` | `number \| bigint` | Sample size behind havoc_def: the number of plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `explosive_def_n` | `number \| bigint` | Sample size behind explosive_def: the number of plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAplay_def_n` | `number \| bigint` | Sample size behind EPAplay_def: the number of plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsplay_def_n` | `number \| bigint` | Sample size behind yardsplay_def: the number of plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `play_stuffed_def_n` | `number \| bigint` | Sample size behind play_stuffed_def: the number of rushes it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `success_def_n` | `number \| bigint` | Sample size behind success_def: the number of plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `red_zone_success_def_n` | `number \| bigint` | Sample size behind red_zone_success_def: the number of red-zone plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `third_down_success_def_n` | `number \| bigint` | Sample size behind third_down_success_def: the number of third-down plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `third_down_distance_def_n` | `number \| bigint` | Sample size behind third_down_distance_def: the number of third-down plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `late_down_success_def_n` | `number \| bigint` | Sample size behind late_down_success_def: the number of third- and fourth-down plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `early_down_EPA_def_n` | `number \| bigint` | Sample size behind early_down_EPA_def: the number of early-down plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `nonExplosiveEpaPerPlay_def_n` | `number \| bigint` | Sample size behind nonExplosiveEpaPerPlay_def: the number of non-explosive plays it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `line_yards_def_n` | `number \| bigint` | Sample size behind line_yards_def: the number of rushes it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `opportunity_rate_def_n` | `number \| bigint` | Sample size behind opportunity_rate_def: the number of rushes it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `plays_def` | `number` | Plays run, with the team on defense (i.e. allowed to opponents). |
+| `passrate_def` | `number` | Share of plays that were pass plays, with the team on defense (i.e. allowed to opponents). |
+| `rushrate_def` | `number` | Share of plays that were rush plays, with the team on defense (i.e. allowed to opponents). |
+| `havoc_def` | `number` | Havoc rate -- the share of plays carrying the defensive-disruption flag, with the team on defense (i.e. allowed to opponents). |
+| `explosive_def` | `number` | Explosive-play rate -- the share of plays carrying the explosive flag, with the team on defense (i.e. allowed to opponents). |
+| `TEPA_def` | `number` | Total EPA summed over every play, with the team on defense (i.e. allowed to opponents). |
+| `EPAplay_def` | `number` | EPA per play, with the team on defense (i.e. allowed to opponents). |
+| `yards_def` | `number` | Total yards gained (an interception counts as 0 yards), with the team on defense (i.e. allowed to opponents). |
+| `yardsplay_def` | `number` | Yards gained per play (an interception counts as 0 yards), with the team on defense (i.e. allowed to opponents). |
+| `play_stuffed_def` | `number` | Run-stuff rate -- the share of rushes stopped for 0 or fewer yards, with the team on defense (i.e. allowed to opponents). |
+| `success_def` | `number` | Success rate -- the share of plays flagged as successful by EPA, with the team on defense (i.e. allowed to opponents). |
+| `red_zone_success_def` | `number` | Success rate on red-zone plays, with the team on defense (i.e. allowed to opponents). |
+| `third_down_success_def` | `number` | Success rate on third-down plays, with the team on defense (i.e. allowed to opponents). |
+| `third_down_distance_def` | `number` | Average yards to go on third down, with the team on defense (i.e. allowed to opponents). |
+| `late_down_success_def` | `number` | Success rate on late-down plays, with the team on defense (i.e. allowed to opponents). |
+| `early_down_EPA_def` | `number` | EPA per early-down play, with the team on defense (i.e. allowed to opponents). |
+| `nonExplosiveEpaPerPlay_def` | `number` | EPA per play with explosive plays excluded, with the team on defense (i.e. allowed to opponents). |
+| `line_yards_def` | `number` | Average line yards credited to the offensive line on rushes, with the team on defense (i.e. allowed to opponents). |
+| `opportunity_rate_def` | `number` | Opportunity rate -- the share of rushes gaining 4 or more yards, with the team on defense (i.e. allowed to opponents). |
+| `playsgame_def_n` | `number \| bigint` | Sample size behind playsgame_def: the number of games it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAgame_def_n` | `number \| bigint` | Sample size behind EPAgame_def: the number of games it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsgame_def_n` | `number \| bigint` | Sample size behind yardsgame_def: the number of games it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `drivesgame_def_n` | `number \| bigint` | Sample size behind drivesgame_def: the number of games it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAdrive_def_n` | `number \| bigint` | Sample size behind EPAdrive_def: the number of drives it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsdrive_def_n` | `number \| bigint` | Sample size behind yardsdrive_def: the number of drives it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `playsdrive_def_n` | `number \| bigint` | Sample size behind playsdrive_def: the number of drives it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `playsgame_def` | `number` | Plays run per game, with the team on defense (i.e. allowed to opponents). |
+| `EPAdrive_def` | `number` | EPA per drive (total EPA divided by drives), with the team on defense (i.e. allowed to opponents). |
+| `EPAgame_def` | `number` | EPA per game (total EPA divided by games), with the team on defense (i.e. allowed to opponents). |
+| `yardsgame_def` | `number` | Yards gained per game, with the team on defense (i.e. allowed to opponents). |
+| `drives_def` | `number` | Offensive drives, with the team on defense (i.e. allowed to opponents). |
+| `drivesgame_def` | `number` | Drives per game, with the team on defense (i.e. allowed to opponents). |
+| `yardsdrive_def` | `number` | Yards gained per drive, with the team on defense (i.e. allowed to opponents). |
+| `playsdrive_def` | `number` | Plays run per drive, with the team on defense (i.e. allowed to opponents). |
+| `playsgame_def_rank` | `number` | League rank of the team's plays run per game with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_def_rank` | `number` | League rank of the team's total EPA summed over every play with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_def_rank` | `number` | League rank of the team's EPA per game (total EPA divided by games) with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_def_rank` | `number` | League rank of the team's EPA per play with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_def_rank` | `number` | League rank of the team's EPA per drive (total EPA divided by drives) with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `early_down_EPA_def_rank` | `number` | League rank of the team's EPA per early-down play with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_def_rank` | `number` | League rank of the team's success rate -- the share of plays flagged as successful by EPA with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yards_def_rank` | `number` | League rank of the team's total yards gained (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_def_rank` | `number` | League rank of the team's yards gained per play (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsgame_def_rank` | `number` | League rank of the team's yards gained per game with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drivesgame_def_rank` | `number` | League rank of the team's drives per game with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsdrive_def_rank` | `number` | League rank of the team's yards gained per drive with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `playsdrive_def_rank` | `number` | League rank of the team's plays run per drive with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `play_stuffed_def_rank` | `number` | League rank of the team's run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `red_zone_success_def_rank` | `number` | League rank of the team's success rate on red-zone plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_success_def_rank` | `number` | League rank of the team's success rate on third-down plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `late_down_success_def_rank` | `number` | League rank of the team's success rate on late-down plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_distance_def_rank` | `number` | League rank of the team's average yards to go on third down with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_def_rank` | `number` | League rank of the team's havoc rate -- the share of plays carrying the defensive-disruption flag with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `explosive_def_rank` | `number` | League rank of the team's explosive-play rate -- the share of plays carrying the explosive flag with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_def_rank` | `number` | League rank of the team's share of plays that were pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `rushrate_def_rank` | `number` | League rank of the team's share of plays that were rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `nonExplosiveEpaPerPlay_def_rank` | `number` | League rank of the team's EPA per play with explosive plays excluded with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `line_yards_def_rank` | `number` | League rank of the team's average line yards credited to the offensive line on rushes with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `opportunity_rate_def_rank` | `number` | League rank of the team's opportunity rate -- the share of rushes gaining 4 or more yards with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_margin` | `number` | Margin in total EPA summed over every play: the team's offensive value minus the value it allowed on defense. |
+| `EPAplay_margin` | `number` | Margin in EPA per play: the team's offensive value minus the value it allowed on defense. |
+| `EPAdrive_margin` | `number` | Margin in EPA per drive (total EPA divided by drives): the team's offensive value minus the value it allowed on defense. |
+| `EPAgame_margin` | `number` | Margin in EPA per game (total EPA divided by games): the team's offensive value minus the value it allowed on defense. |
+| `success_margin` | `number` | Margin in success rate -- the share of plays flagged as successful by EPA: the team's offensive value minus the value it allowed on defense. |
+| `yardsplay_margin` | `number` | Margin in yards gained per play (an interception counts as 0 yards): the team's offensive value minus the value it allowed on defense. |
+| `TEPA_margin_rank` | `number` | Margin in total EPA summed over every play: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_margin_rank` | `number` | Margin in EPA per play: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_margin_rank` | `number` | Margin in EPA per drive (total EPA divided by drives): the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_margin_rank` | `number` | Margin in EPA per game (total EPA divided by games): the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_margin_rank` | `number` | Margin in success rate -- the share of plays flagged as successful by EPA: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_margin_rank` | `number` | Margin in yards gained per play (an interception counts as 0 yards): the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `explosive_margin` | `number` | Margin in explosive-play rate -- the share of plays carrying the explosive flag: the team's offensive value minus the value it allowed on defense. |
+| `havoc_margin` | `number` | Havoc-rate margin, as a share of plays: the havoc rate the defense created (havoc_def) minus the rate the offense allowed (havoc_off). Positive is good -- the team disrupts more than it is disrupted. Runs created minus allowed, the opposite direction from the offense-minus-defense margins. |
+| `explosive_margin_rank` | `number` | Margin in explosive-play rate -- the share of plays carrying the explosive flag: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_margin_rank` | `number` | League rank of havoc_margin, 1 = largest margin. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `total_available_yards_off` | `number \| bigint` | Available yards are the yards a drive could theoretically gain, summed from each drive's starting distance to the opponent goal line. Total available yards on the team's own drives (ESPN's drive team). A drive's start is its header oriented to agree with its first snap, or that snap when the header is a 0 or missing placeholder. |
+| `total_gained_yards_off` | `number \| bigint` | Total yards the team gained across its own drives, each drive's gain capped at its available yards. |
+| `pts_per_opp_off_n` | `number \| bigint` | Sample size behind pts_per_opp_off: the number of scoring opportunities on the team's own drives. 0 when there were none, and pts_per_opp_off is then null. |
+| `pts_per_drive_off_n` | `number \| bigint` | Sample size behind pts_per_drive_off: the number of the team's own drives it is computed over. 0 when there were none, and pts_per_drive_off is then null. Can sit slightly below drives_off, which also counts drive ids holding only a stray snap. |
+| `start_position_off` | `number` | Average drive start position, measured in yards from the opponent goal line, with the team on offense. |
+| `start_position_off_n` | `number \| bigint` | Sample size behind start_position_off: the number of plays with a known drive start it is computed over, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `drive_start_ep_off` | `number` | Average expected points (EP) at the first snap of a drive, over the drives the side owned, with the team on offense. |
+| `available_yards_pct_off` | `number` | Share of available yards the team's offense actually gained (total_gained_yards_off divided by total_available_yards_off), from 0 to 1. Null when no available yards are on record. Higher is better. |
+| `pts_per_opp_off` | `number` | Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores the drive as pts_per_drive does, 7 for the owner's touchdown, 3 for its field goal and 0 otherwise. Counted on the team's own drives. Null when the team had no scoring opportunity. |
+| `pts_per_drive_off` | `number` | Points per drive: 7 for a touchdown (whatever the try), 3 for a field goal and 0 otherwise, read from the drive's plays and not from ESPN's drive result, so a defensive or return touchdown scores 0 for the offense that gave it up. A drive is one with at least one run or pass snap (kneel-downs excluded) in a regular-season game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. Counted on the team's own drives. Higher is better. Null when the team owned no drive. |
+| `available_yards_pct_off_rank` | `number` | League rank of the team's offensive available-yards share, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `pts_per_opp_off_rank` | `number` | League rank of pts_per_opp_off, where 1 is best (most points per opportunity). Null when pts_per_opp_off is null: unranked, not last. |
+| `pts_per_drive_off_rank` | `number` | League rank of pts_per_drive_off, where 1 is best (most points per drive). Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_off is null: unranked, not last. |
+| `start_position_off_rank` | `number` | League rank of the team's average drive start position, measured in yards from the opponent goal line with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drive_start_ep_off_rank` | `number` | League rank of the team's average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `total_available_yards_def` | `number \| bigint` | Available yards are the yards a drive could theoretically gain, summed from each drive's starting distance to the opponent goal line. Total available yards on opponents' drives against the team's defense (ESPN's drive team). A drive's start is its header oriented to agree with its first snap, or that snap when the header is a 0 or missing placeholder. |
+| `total_gained_yards_def` | `number \| bigint` | Total yards the team allowed across opponents' drives against its defense, each drive's gain capped at its available yards. |
+| `pts_per_opp_def_n` | `number \| bigint` | Sample size behind pts_per_opp_def: the number of scoring opportunities on opponents' drives against the team's defense. 0 when there were none, and pts_per_opp_def is then null. |
+| `pts_per_drive_def_n` | `number \| bigint` | Sample size behind pts_per_drive_def: the number of opponents' drives against the team's defense it is computed over. 0 when there were none, and pts_per_drive_def is then null. Can sit slightly below drives_def, which also counts drive ids holding only a stray snap. |
+| `start_position_def` | `number` | Average drive start position, measured in yards from the opponent goal line, with the team on defense (i.e. allowed to opponents). |
+| `start_position_def_n` | `number \| bigint` | Sample size behind start_position_def: the number of plays with a known drive start it is computed over, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `drive_start_ep_def` | `number` | Average expected points (EP) at the first snap of a drive, over the drives the side owned, with the team on defense (i.e. allowed to opponents). |
+| `available_yards_pct_def` | `number` | Share of available yards the team's defense allowed opponents to gain (total_gained_yards_def divided by total_available_yards_def), from 0 to 1. Null when no available yards are on record. Lower is better. |
+| `pts_per_opp_def` | `number` | Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores the drive as pts_per_drive does, 7 for the owner's touchdown, 3 for its field goal and 0 otherwise. Counted on opponents' drives against the team's defense. Null when opponents had no scoring opportunity. |
+| `pts_per_drive_def` | `number` | Points per drive: 7 for a touchdown (whatever the try), 3 for a field goal and 0 otherwise, read from the drive's plays and not from ESPN's drive result, so a defensive or return touchdown scores 0 for the offense that gave it up. A drive is one with at least one run or pass snap (kneel-downs excluded) in a regular-season game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. Counted on opponents' drives against the team's defense. Lower is better. Null when opponents owned no drive. |
+| `available_yards_pct_def_rank` | `number` | League rank of the team's defensive available-yards share, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `pts_per_opp_def_rank` | `number` | League rank of pts_per_opp_def, where 1 is best (fewest points allowed per opportunity). Null when pts_per_opp_def is null: unranked, not last. |
+| `pts_per_drive_def_rank` | `number` | League rank of pts_per_drive_def, where 1 is best (fewest points allowed per drive). Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_def is null: unranked, not last. |
+| `start_position_def_rank` | `number` | League rank of the team's average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drive_start_ep_def_rank` | `number` | League rank of the team's average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `total_available_yards_margin` | `number \| bigint` | Available yards on the team's own drives minus available yards on drives it defended. |
+| `total_gained_yards_margin` | `number \| bigint` | Yards the team gained minus yards it allowed. |
+| `available_yards_pct_margin` | `number` | Available-yards share gained by the offense minus the share allowed by the defense. Higher is better. |
+| `pts_per_opp_margin` | `number` | pts_per_opp_off minus pts_per_opp_def. Null when either side is null. Higher is better. |
+| `pts_per_drive_margin` | `number` | pts_per_drive_off minus pts_per_drive_def: the team's points per drive minus its opponents'. Null when either side is null. Higher is better. |
+| `start_position_margin` | `number` | Field-position margin: the team's own average starting field position minus the average starting field position it allowed, both measured as yards gained from their own goal line. Positive means the team started closer to scoring than its opponents. |
+| `drive_start_ep_margin` | `number` | Margin in average expected points (EP) at the first snap of a drive, over the drives the side owned: the team's offensive value minus the value it allowed on defense. |
+| `total_available_yards_margin_rank` | `number` | League rank of total_available_yards_margin, 1 = largest margin. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `total_gained_yards_margin_rank` | `number` | League rank of total_gained_yards_margin, 1 = largest margin. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `available_yards_pct_margin_rank` | `number` | League rank of available_yards_pct_margin, 1 = largest margin. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `pts_per_opp_margin_rank` | `number` | League rank of pts_per_opp_margin, 1 = largest margin. Null when pts_per_opp_margin is null: unranked, not last. |
+| `pts_per_drive_margin_rank` | `number` | League rank of pts_per_drive_margin, 1 = largest margin. Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_margin is null: unranked, not last. |
+| `start_position_margin_rank` | `number` | Field-position margin: the team's own average starting field position minus the average starting field position it allowed, both measured as yards gained from their own goal line. Positive means the team started closer to scoring than its opponents. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drive_start_ep_margin_rank` | `number` | Margin in average expected points (EP) at the first snap of a drive, over the drives the side owned: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_off_pass_n` | `number \| bigint` | Sample size behind passrate_off_pass: the number of plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `rushrate_off_pass_n` | `number \| bigint` | Sample size behind rushrate_off_pass: the number of plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `havoc_off_pass_n` | `number \| bigint` | Sample size behind havoc_off_pass: the number of plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `explosive_off_pass_n` | `number \| bigint` | Sample size behind explosive_off_pass: the number of plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAplay_off_pass_n` | `number \| bigint` | Sample size behind EPAplay_off_pass: the number of plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsplay_off_pass_n` | `number \| bigint` | Sample size behind yardsplay_off_pass: the number of plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `play_stuffed_off_pass_n` | `number \| bigint` | Sample size behind play_stuffed_off_pass: the number of rushes it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. Always 0 here: only rushes carry the stuffed flag. |
+| `success_off_pass_n` | `number \| bigint` | Sample size behind success_off_pass: the number of plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `red_zone_success_off_pass_n` | `number \| bigint` | Sample size behind red_zone_success_off_pass: the number of red-zone plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `third_down_success_off_pass_n` | `number \| bigint` | Sample size behind third_down_success_off_pass: the number of third-down plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `third_down_distance_off_pass_n` | `number \| bigint` | Sample size behind third_down_distance_off_pass: the number of third-down plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `late_down_success_off_pass_n` | `number \| bigint` | Sample size behind late_down_success_off_pass: the number of third- and fourth-down plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `early_down_EPA_off_pass_n` | `number \| bigint` | Sample size behind early_down_EPA_off_pass: the number of early-down plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `nonExplosiveEpaPerPlay_off_pass_n` | `number \| bigint` | Sample size behind nonExplosiveEpaPerPlay_off_pass: the number of non-explosive plays it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `line_yards_off_pass_n` | `number \| bigint` | Sample size behind line_yards_off_pass: the number of rushes it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. Always 0 here: line yards are credited only on rushes. |
+| `opportunity_rate_off_pass_n` | `number \| bigint` | Sample size behind opportunity_rate_off_pass: the number of rushes it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. Always 0 here: only rushes carry the opportunity flag. |
+| `plays_off_pass` | `number` | Plays run on pass plays, with the team on offense. |
+| `passrate_off_pass` | `number` | Share of plays that were pass plays on pass plays, with the team on offense. |
+| `rushrate_off_pass` | `number` | Share of plays that were rush plays on pass plays, with the team on offense. |
+| `havoc_off_pass` | `number` | Havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays, with the team on offense. |
+| `explosive_off_pass` | `number` | Explosive-play rate -- the share of plays carrying the explosive flag on pass plays, with the team on offense. |
+| `TEPA_off_pass` | `number` | Total EPA summed over every play on pass plays, with the team on offense. |
+| `EPAplay_off_pass` | `number` | EPA per play on pass plays, with the team on offense. |
+| `yards_off_pass` | `number` | Total yards gained (an interception counts as 0 yards) on pass plays, with the team on offense. |
+| `yardsplay_off_pass` | `number` | Yards gained per play (an interception counts as 0 yards) on pass plays, with the team on offense. |
+| `play_stuffed_off_pass` | `number` | Run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays, with the team on offense. |
+| `success_off_pass` | `number` | Success rate -- the share of plays flagged as successful by EPA on pass plays, with the team on offense. |
+| `red_zone_success_off_pass` | `number` | Success rate on red-zone plays on pass plays, with the team on offense. |
+| `third_down_success_off_pass` | `number` | Success rate on third-down plays on pass plays, with the team on offense. |
+| `third_down_distance_off_pass` | `number` | Average yards to go on third down on pass plays, with the team on offense. |
+| `late_down_success_off_pass` | `number` | Success rate on late-down plays on pass plays, with the team on offense. |
+| `early_down_EPA_off_pass` | `number` | EPA per early-down play on pass plays, with the team on offense. |
+| `nonExplosiveEpaPerPlay_off_pass` | `number` | EPA per play with explosive plays excluded on pass plays, with the team on offense. |
+| `line_yards_off_pass` | `number` | Average line yards credited to the offensive line on rushes on pass plays, with the team on offense. |
+| `opportunity_rate_off_pass` | `number` | Opportunity rate (always null: only rushes carry the opportunity flag) on pass plays, with the team on offense. |
+| `playsgame_off_pass_n` | `number \| bigint` | Sample size behind playsgame_off_pass: the number of games it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAgame_off_pass_n` | `number \| bigint` | Sample size behind EPAgame_off_pass: the number of games it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsgame_off_pass_n` | `number \| bigint` | Sample size behind yardsgame_off_pass: the number of games it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `drivesgame_off_pass_n` | `number \| bigint` | Sample size behind drivesgame_off_pass: the number of games it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAdrive_off_pass_n` | `number \| bigint` | Sample size behind EPAdrive_off_pass: the number of drives it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsdrive_off_pass_n` | `number \| bigint` | Sample size behind yardsdrive_off_pass: the number of drives it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `playsdrive_off_pass_n` | `number \| bigint` | Sample size behind playsdrive_off_pass: the number of drives it is computed over on pass plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `playsgame_off_pass` | `number` | Plays run per game on pass plays, with the team on offense. |
+| `EPAdrive_off_pass` | `number` | EPA per drive (total EPA divided by drives) on pass plays, with the team on offense. |
+| `EPAgame_off_pass` | `number` | EPA per game (total EPA divided by games) on pass plays, with the team on offense. |
+| `yardsgame_off_pass` | `number` | Yards gained per game on pass plays, with the team on offense. |
+| `drives_off_pass` | `number` | Offensive drives on pass plays, with the team on offense. |
+| `drivesgame_off_pass` | `number` | Drives per game on pass plays, with the team on offense. |
+| `yardsdrive_off_pass` | `number` | Yards gained per drive on pass plays, with the team on offense. |
+| `playsdrive_off_pass` | `number` | Plays run per drive on pass plays, with the team on offense. |
+| `playsgame_off_pass_rank` | `number` | League rank of the team's plays run per game on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_off_pass_rank` | `number` | League rank of the team's total EPA summed over every play on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_off_pass_rank` | `number` | League rank of the team's EPA per game (total EPA divided by games) on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_off_pass_rank` | `number` | League rank of the team's EPA per play on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_off_pass_rank` | `number` | League rank of the team's EPA per drive (total EPA divided by drives) on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `early_down_EPA_off_pass_rank` | `number` | League rank of the team's EPA per early-down play on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_off_pass_rank` | `number` | League rank of the team's success rate -- the share of plays flagged as successful by EPA on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yards_off_pass_rank` | `number` | League rank of the team's total yards gained (an interception counts as 0 yards) on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_off_pass_rank` | `number` | League rank of the team's yards gained per play (an interception counts as 0 yards) on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsgame_off_pass_rank` | `number` | League rank of the team's yards gained per game on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drivesgame_off_pass_rank` | `number` | League rank of the team's drives per game on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsdrive_off_pass_rank` | `number` | League rank of the team's yards gained per drive on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `playsdrive_off_pass_rank` | `number` | League rank of the team's plays run per drive on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `play_stuffed_off_pass_rank` | `number` | League rank of the team's run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `red_zone_success_off_pass_rank` | `number` | League rank of the team's success rate on red-zone plays on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_success_off_pass_rank` | `number` | League rank of the team's success rate on third-down plays on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `late_down_success_off_pass_rank` | `number` | League rank of the team's success rate on late-down plays on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_distance_off_pass_rank` | `number` | League rank of the team's average yards to go on third down on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_off_pass_rank` | `number` | League rank of the team's havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `explosive_off_pass_rank` | `number` | League rank of the team's explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_off_pass_rank` | `number` | League rank of the team's share of plays that were pass plays on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `rushrate_off_pass_rank` | `number` | League rank of the team's share of plays that were rush plays on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `nonExplosiveEpaPerPlay_off_pass_rank` | `number` | League rank of the team's EPA per play with explosive plays excluded on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `line_yards_off_pass_rank` | `number` | League rank of the team's average line yards credited to the offensive line on rushes on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `opportunity_rate_off_pass_rank` | `number` | League rank of the team's opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_def_pass_n` | `number \| bigint` | Sample size behind passrate_def_pass: the number of plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `rushrate_def_pass_n` | `number \| bigint` | Sample size behind rushrate_def_pass: the number of plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `havoc_def_pass_n` | `number \| bigint` | Sample size behind havoc_def_pass: the number of plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `explosive_def_pass_n` | `number \| bigint` | Sample size behind explosive_def_pass: the number of plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAplay_def_pass_n` | `number \| bigint` | Sample size behind EPAplay_def_pass: the number of plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsplay_def_pass_n` | `number \| bigint` | Sample size behind yardsplay_def_pass: the number of plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `play_stuffed_def_pass_n` | `number \| bigint` | Sample size behind play_stuffed_def_pass: the number of rushes it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. Always 0 here: only rushes carry the stuffed flag. |
+| `success_def_pass_n` | `number \| bigint` | Sample size behind success_def_pass: the number of plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `red_zone_success_def_pass_n` | `number \| bigint` | Sample size behind red_zone_success_def_pass: the number of red-zone plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `third_down_success_def_pass_n` | `number \| bigint` | Sample size behind third_down_success_def_pass: the number of third-down plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `third_down_distance_def_pass_n` | `number \| bigint` | Sample size behind third_down_distance_def_pass: the number of third-down plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `late_down_success_def_pass_n` | `number \| bigint` | Sample size behind late_down_success_def_pass: the number of third- and fourth-down plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `early_down_EPA_def_pass_n` | `number \| bigint` | Sample size behind early_down_EPA_def_pass: the number of early-down plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `nonExplosiveEpaPerPlay_def_pass_n` | `number \| bigint` | Sample size behind nonExplosiveEpaPerPlay_def_pass: the number of non-explosive plays it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `line_yards_def_pass_n` | `number \| bigint` | Sample size behind line_yards_def_pass: the number of rushes it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. Always 0 here: line yards are credited only on rushes. |
+| `opportunity_rate_def_pass_n` | `number \| bigint` | Sample size behind opportunity_rate_def_pass: the number of rushes it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. Always 0 here: only rushes carry the opportunity flag. |
+| `plays_def_pass` | `number` | Plays run on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `passrate_def_pass` | `number` | Share of plays that were pass plays on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `rushrate_def_pass` | `number` | Share of plays that were rush plays on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `havoc_def_pass` | `number` | Havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `explosive_def_pass` | `number` | Explosive-play rate -- the share of plays carrying the explosive flag on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `TEPA_def_pass` | `number` | Total EPA summed over every play on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `EPAplay_def_pass` | `number` | EPA per play on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `yards_def_pass` | `number` | Total yards gained (an interception counts as 0 yards) on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `yardsplay_def_pass` | `number` | Yards gained per play (an interception counts as 0 yards) on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `play_stuffed_def_pass` | `number` | Run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `success_def_pass` | `number` | Success rate -- the share of plays flagged as successful by EPA on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `red_zone_success_def_pass` | `number` | Success rate on red-zone plays on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `third_down_success_def_pass` | `number` | Success rate on third-down plays on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `third_down_distance_def_pass` | `number` | Average yards to go on third down on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `late_down_success_def_pass` | `number` | Success rate on late-down plays on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `early_down_EPA_def_pass` | `number` | EPA per early-down play on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `nonExplosiveEpaPerPlay_def_pass` | `number` | EPA per play with explosive plays excluded on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `line_yards_def_pass` | `number` | Average line yards credited to the offensive line on rushes on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `opportunity_rate_def_pass` | `number` | Opportunity rate (always null: only rushes carry the opportunity flag) on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `playsgame_def_pass_n` | `number \| bigint` | Sample size behind playsgame_def_pass: the number of games it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAgame_def_pass_n` | `number \| bigint` | Sample size behind EPAgame_def_pass: the number of games it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsgame_def_pass_n` | `number \| bigint` | Sample size behind yardsgame_def_pass: the number of games it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `drivesgame_def_pass_n` | `number \| bigint` | Sample size behind drivesgame_def_pass: the number of games it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAdrive_def_pass_n` | `number \| bigint` | Sample size behind EPAdrive_def_pass: the number of drives it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsdrive_def_pass_n` | `number \| bigint` | Sample size behind yardsdrive_def_pass: the number of drives it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `playsdrive_def_pass_n` | `number \| bigint` | Sample size behind playsdrive_def_pass: the number of drives it is computed over on pass plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `playsgame_def_pass` | `number` | Plays run per game on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `EPAdrive_def_pass` | `number` | EPA per drive (total EPA divided by drives) on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `EPAgame_def_pass` | `number` | EPA per game (total EPA divided by games) on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `yardsgame_def_pass` | `number` | Yards gained per game on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `drives_def_pass` | `number` | Offensive drives on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `drivesgame_def_pass` | `number` | Drives per game on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `yardsdrive_def_pass` | `number` | Yards gained per drive on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `playsdrive_def_pass` | `number` | Plays run per drive on pass plays, with the team on defense (i.e. allowed to opponents). |
+| `playsgame_def_pass_rank` | `number` | League rank of the team's plays run per game on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_def_pass_rank` | `number` | League rank of the team's total EPA summed over every play on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_def_pass_rank` | `number` | League rank of the team's EPA per game (total EPA divided by games) on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_def_pass_rank` | `number` | League rank of the team's EPA per play on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_def_pass_rank` | `number` | League rank of the team's EPA per drive (total EPA divided by drives) on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `early_down_EPA_def_pass_rank` | `number` | League rank of the team's EPA per early-down play on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_def_pass_rank` | `number` | League rank of the team's success rate -- the share of plays flagged as successful by EPA on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yards_def_pass_rank` | `number` | League rank of the team's total yards gained (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_def_pass_rank` | `number` | League rank of the team's yards gained per play (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsgame_def_pass_rank` | `number` | League rank of the team's yards gained per game on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drivesgame_def_pass_rank` | `number` | League rank of the team's drives per game on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsdrive_def_pass_rank` | `number` | League rank of the team's yards gained per drive on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `playsdrive_def_pass_rank` | `number` | League rank of the team's plays run per drive on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `play_stuffed_def_pass_rank` | `number` | League rank of the team's run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `red_zone_success_def_pass_rank` | `number` | League rank of the team's success rate on red-zone plays on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_success_def_pass_rank` | `number` | League rank of the team's success rate on third-down plays on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `late_down_success_def_pass_rank` | `number` | League rank of the team's success rate on late-down plays on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_distance_def_pass_rank` | `number` | League rank of the team's average yards to go on third down on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_def_pass_rank` | `number` | League rank of the team's havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `explosive_def_pass_rank` | `number` | League rank of the team's explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_def_pass_rank` | `number` | League rank of the team's share of plays that were pass plays on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `rushrate_def_pass_rank` | `number` | League rank of the team's share of plays that were rush plays on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `nonExplosiveEpaPerPlay_def_pass_rank` | `number` | League rank of the team's EPA per play with explosive plays excluded on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `line_yards_def_pass_rank` | `number` | League rank of the team's average line yards credited to the offensive line on rushes on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `opportunity_rate_def_pass_rank` | `number` | League rank of the team's opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_margin_pass` | `number` | Margin in total EPA summed over every play on pass plays: the team's offensive value minus the value it allowed on defense. |
+| `EPAplay_margin_pass` | `number` | Margin in EPA per play on pass plays: the team's offensive value minus the value it allowed on defense. |
+| `EPAdrive_margin_pass` | `number` | Margin in EPA per drive (total EPA divided by drives) on pass plays: the team's offensive value minus the value it allowed on defense. |
+| `EPAgame_margin_pass` | `number` | Margin in EPA per game (total EPA divided by games) on pass plays: the team's offensive value minus the value it allowed on defense. |
+| `success_margin_pass` | `number` | Margin in success rate -- the share of plays flagged as successful by EPA on pass plays: the team's offensive value minus the value it allowed on defense. |
+| `yardsplay_margin_pass` | `number` | Margin in yards gained per play (an interception counts as 0 yards) on pass plays: the team's offensive value minus the value it allowed on defense. |
+| `TEPA_margin_pass_rank` | `number` | Margin in total EPA summed over every play on pass plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_margin_pass_rank` | `number` | Margin in EPA per play on pass plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_margin_pass_rank` | `number` | Margin in EPA per drive (total EPA divided by drives) on pass plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_margin_pass_rank` | `number` | Margin in EPA per game (total EPA divided by games) on pass plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_margin_pass_rank` | `number` | Margin in success rate -- the share of plays flagged as successful by EPA on pass plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_margin_pass_rank` | `number` | Margin in yards gained per play (an interception counts as 0 yards) on pass plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_off_rush_n` | `number \| bigint` | Sample size behind passrate_off_rush: the number of plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `rushrate_off_rush_n` | `number \| bigint` | Sample size behind rushrate_off_rush: the number of plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `havoc_off_rush_n` | `number \| bigint` | Sample size behind havoc_off_rush: the number of plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `explosive_off_rush_n` | `number \| bigint` | Sample size behind explosive_off_rush: the number of plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAplay_off_rush_n` | `number \| bigint` | Sample size behind EPAplay_off_rush: the number of plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsplay_off_rush_n` | `number \| bigint` | Sample size behind yardsplay_off_rush: the number of plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `play_stuffed_off_rush_n` | `number \| bigint` | Sample size behind play_stuffed_off_rush: the number of rushes it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `success_off_rush_n` | `number \| bigint` | Sample size behind success_off_rush: the number of plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `red_zone_success_off_rush_n` | `number \| bigint` | Sample size behind red_zone_success_off_rush: the number of red-zone plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `third_down_success_off_rush_n` | `number \| bigint` | Sample size behind third_down_success_off_rush: the number of third-down plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `third_down_distance_off_rush_n` | `number \| bigint` | Sample size behind third_down_distance_off_rush: the number of third-down plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `late_down_success_off_rush_n` | `number \| bigint` | Sample size behind late_down_success_off_rush: the number of third- and fourth-down plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `early_down_EPA_off_rush_n` | `number \| bigint` | Sample size behind early_down_EPA_off_rush: the number of early-down plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `nonExplosiveEpaPerPlay_off_rush_n` | `number \| bigint` | Sample size behind nonExplosiveEpaPerPlay_off_rush: the number of non-explosive plays it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `line_yards_off_rush_n` | `number \| bigint` | Sample size behind line_yards_off_rush: the number of rushes it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `opportunity_rate_off_rush_n` | `number \| bigint` | Sample size behind opportunity_rate_off_rush: the number of rushes it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `plays_off_rush` | `number` | Plays run on rush plays, with the team on offense. |
+| `passrate_off_rush` | `number` | Share of plays that were pass plays on rush plays, with the team on offense. |
+| `rushrate_off_rush` | `number` | Share of plays that were rush plays on rush plays, with the team on offense. |
+| `havoc_off_rush` | `number` | Havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays, with the team on offense. |
+| `explosive_off_rush` | `number` | Explosive-play rate -- the share of plays carrying the explosive flag on rush plays, with the team on offense. |
+| `TEPA_off_rush` | `number` | Total EPA summed over every play on rush plays, with the team on offense. |
+| `EPAplay_off_rush` | `number` | EPA per play on rush plays, with the team on offense. |
+| `yards_off_rush` | `number` | Total yards gained (an interception counts as 0 yards) on rush plays, with the team on offense. |
+| `yardsplay_off_rush` | `number` | Yards gained per play (an interception counts as 0 yards) on rush plays, with the team on offense. |
+| `play_stuffed_off_rush` | `number` | Run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays, with the team on offense. |
+| `success_off_rush` | `number` | Success rate -- the share of plays flagged as successful by EPA on rush plays, with the team on offense. |
+| `red_zone_success_off_rush` | `number` | Success rate on red-zone plays on rush plays, with the team on offense. |
+| `third_down_success_off_rush` | `number` | Success rate on third-down plays on rush plays, with the team on offense. |
+| `third_down_distance_off_rush` | `number` | Average yards to go on third down on rush plays, with the team on offense. |
+| `late_down_success_off_rush` | `number` | Success rate on late-down plays on rush plays, with the team on offense. |
+| `early_down_EPA_off_rush` | `number` | EPA per early-down play on rush plays, with the team on offense. |
+| `nonExplosiveEpaPerPlay_off_rush` | `number` | EPA per play with explosive plays excluded on rush plays, with the team on offense. |
+| `line_yards_off_rush` | `number` | Average line yards credited to the offensive line on rushes on rush plays, with the team on offense. |
+| `opportunity_rate_off_rush` | `number` | Opportunity rate -- the share of rushes gaining 4 or more yards on rush plays, with the team on offense. |
+| `playsgame_off_rush_n` | `number \| bigint` | Sample size behind playsgame_off_rush: the number of games it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAgame_off_rush_n` | `number \| bigint` | Sample size behind EPAgame_off_rush: the number of games it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsgame_off_rush_n` | `number \| bigint` | Sample size behind yardsgame_off_rush: the number of games it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `drivesgame_off_rush_n` | `number \| bigint` | Sample size behind drivesgame_off_rush: the number of games it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `EPAdrive_off_rush_n` | `number \| bigint` | Sample size behind EPAdrive_off_rush: the number of drives it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `yardsdrive_off_rush_n` | `number \| bigint` | Sample size behind yardsdrive_off_rush: the number of drives it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `playsdrive_off_rush_n` | `number \| bigint` | Sample size behind playsdrive_off_rush: the number of drives it is computed over on rush plays, with the team on offense. Null when the team has no rows in that split; read it as 0. |
+| `playsgame_off_rush` | `number` | Plays run per game on rush plays, with the team on offense. |
+| `EPAdrive_off_rush` | `number` | EPA per drive (total EPA divided by drives) on rush plays, with the team on offense. |
+| `EPAgame_off_rush` | `number` | EPA per game (total EPA divided by games) on rush plays, with the team on offense. |
+| `yardsgame_off_rush` | `number` | Yards gained per game on rush plays, with the team on offense. |
+| `drives_off_rush` | `number` | Offensive drives on rush plays, with the team on offense. |
+| `drivesgame_off_rush` | `number` | Drives per game on rush plays, with the team on offense. |
+| `yardsdrive_off_rush` | `number` | Yards gained per drive on rush plays, with the team on offense. |
+| `playsdrive_off_rush` | `number` | Plays run per drive on rush plays, with the team on offense. |
+| `playsgame_off_rush_rank` | `number` | League rank of the team's plays run per game on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_off_rush_rank` | `number` | League rank of the team's total EPA summed over every play on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_off_rush_rank` | `number` | League rank of the team's EPA per game (total EPA divided by games) on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_off_rush_rank` | `number` | League rank of the team's EPA per play on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_off_rush_rank` | `number` | League rank of the team's EPA per drive (total EPA divided by drives) on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `early_down_EPA_off_rush_rank` | `number` | League rank of the team's EPA per early-down play on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_off_rush_rank` | `number` | League rank of the team's success rate -- the share of plays flagged as successful by EPA on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yards_off_rush_rank` | `number` | League rank of the team's total yards gained (an interception counts as 0 yards) on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_off_rush_rank` | `number` | League rank of the team's yards gained per play (an interception counts as 0 yards) on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsgame_off_rush_rank` | `number` | League rank of the team's yards gained per game on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drivesgame_off_rush_rank` | `number` | League rank of the team's drives per game on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsdrive_off_rush_rank` | `number` | League rank of the team's yards gained per drive on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `playsdrive_off_rush_rank` | `number` | League rank of the team's plays run per drive on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `play_stuffed_off_rush_rank` | `number` | League rank of the team's run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `red_zone_success_off_rush_rank` | `number` | League rank of the team's success rate on red-zone plays on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_success_off_rush_rank` | `number` | League rank of the team's success rate on third-down plays on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `late_down_success_off_rush_rank` | `number` | League rank of the team's success rate on late-down plays on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_distance_off_rush_rank` | `number` | League rank of the team's average yards to go on third down on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_off_rush_rank` | `number` | League rank of the team's havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `explosive_off_rush_rank` | `number` | League rank of the team's explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_off_rush_rank` | `number` | League rank of the team's share of plays that were pass plays on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `rushrate_off_rush_rank` | `number` | League rank of the team's share of plays that were rush plays on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `nonExplosiveEpaPerPlay_off_rush_rank` | `number` | League rank of the team's EPA per play with explosive plays excluded on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `line_yards_off_rush_rank` | `number` | League rank of the team's average line yards credited to the offensive line on rushes on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `opportunity_rate_off_rush_rank` | `number` | League rank of the team's opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_def_rush_n` | `number \| bigint` | Sample size behind passrate_def_rush: the number of plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `rushrate_def_rush_n` | `number \| bigint` | Sample size behind rushrate_def_rush: the number of plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `havoc_def_rush_n` | `number \| bigint` | Sample size behind havoc_def_rush: the number of plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `explosive_def_rush_n` | `number \| bigint` | Sample size behind explosive_def_rush: the number of plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAplay_def_rush_n` | `number \| bigint` | Sample size behind EPAplay_def_rush: the number of plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsplay_def_rush_n` | `number \| bigint` | Sample size behind yardsplay_def_rush: the number of plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `play_stuffed_def_rush_n` | `number \| bigint` | Sample size behind play_stuffed_def_rush: the number of rushes it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `success_def_rush_n` | `number \| bigint` | Sample size behind success_def_rush: the number of plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `red_zone_success_def_rush_n` | `number \| bigint` | Sample size behind red_zone_success_def_rush: the number of red-zone plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `third_down_success_def_rush_n` | `number \| bigint` | Sample size behind third_down_success_def_rush: the number of third-down plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `third_down_distance_def_rush_n` | `number \| bigint` | Sample size behind third_down_distance_def_rush: the number of third-down plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `late_down_success_def_rush_n` | `number \| bigint` | Sample size behind late_down_success_def_rush: the number of third- and fourth-down plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `early_down_EPA_def_rush_n` | `number \| bigint` | Sample size behind early_down_EPA_def_rush: the number of early-down plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `nonExplosiveEpaPerPlay_def_rush_n` | `number \| bigint` | Sample size behind nonExplosiveEpaPerPlay_def_rush: the number of non-explosive plays it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `line_yards_def_rush_n` | `number \| bigint` | Sample size behind line_yards_def_rush: the number of rushes it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `opportunity_rate_def_rush_n` | `number \| bigint` | Sample size behind opportunity_rate_def_rush: the number of rushes it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `plays_def_rush` | `number` | Plays run on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `passrate_def_rush` | `number` | Share of plays that were pass plays on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `rushrate_def_rush` | `number` | Share of plays that were rush plays on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `havoc_def_rush` | `number` | Havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `explosive_def_rush` | `number` | Explosive-play rate -- the share of plays carrying the explosive flag on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `TEPA_def_rush` | `number` | Total EPA summed over every play on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `EPAplay_def_rush` | `number` | EPA per play on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `yards_def_rush` | `number` | Total yards gained (an interception counts as 0 yards) on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `yardsplay_def_rush` | `number` | Yards gained per play (an interception counts as 0 yards) on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `play_stuffed_def_rush` | `number` | Run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `success_def_rush` | `number` | Success rate -- the share of plays flagged as successful by EPA on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `red_zone_success_def_rush` | `number` | Success rate on red-zone plays on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `third_down_success_def_rush` | `number` | Success rate on third-down plays on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `third_down_distance_def_rush` | `number` | Average yards to go on third down on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `late_down_success_def_rush` | `number` | Success rate on late-down plays on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `early_down_EPA_def_rush` | `number` | EPA per early-down play on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `nonExplosiveEpaPerPlay_def_rush` | `number` | EPA per play with explosive plays excluded on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `line_yards_def_rush` | `number` | Average line yards credited to the offensive line on rushes on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `opportunity_rate_def_rush` | `number` | Opportunity rate -- the share of rushes gaining 4 or more yards on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `playsgame_def_rush_n` | `number \| bigint` | Sample size behind playsgame_def_rush: the number of games it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAgame_def_rush_n` | `number \| bigint` | Sample size behind EPAgame_def_rush: the number of games it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsgame_def_rush_n` | `number \| bigint` | Sample size behind yardsgame_def_rush: the number of games it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `drivesgame_def_rush_n` | `number \| bigint` | Sample size behind drivesgame_def_rush: the number of games it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `EPAdrive_def_rush_n` | `number \| bigint` | Sample size behind EPAdrive_def_rush: the number of drives it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `yardsdrive_def_rush_n` | `number \| bigint` | Sample size behind yardsdrive_def_rush: the number of drives it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `playsdrive_def_rush_n` | `number \| bigint` | Sample size behind playsdrive_def_rush: the number of drives it is computed over on rush plays, with the team on defense (i.e. allowed to opponents). Null when the team has no rows in that split; read it as 0. |
+| `playsgame_def_rush` | `number` | Plays run per game on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `EPAdrive_def_rush` | `number` | EPA per drive (total EPA divided by drives) on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `EPAgame_def_rush` | `number` | EPA per game (total EPA divided by games) on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `yardsgame_def_rush` | `number` | Yards gained per game on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `drives_def_rush` | `number` | Offensive drives on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `drivesgame_def_rush` | `number` | Drives per game on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `yardsdrive_def_rush` | `number` | Yards gained per drive on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `playsdrive_def_rush` | `number` | Plays run per drive on rush plays, with the team on defense (i.e. allowed to opponents). |
+| `playsgame_def_rush_rank` | `number` | League rank of the team's plays run per game on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_def_rush_rank` | `number` | League rank of the team's total EPA summed over every play on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_def_rush_rank` | `number` | League rank of the team's EPA per game (total EPA divided by games) on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_def_rush_rank` | `number` | League rank of the team's EPA per play on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_def_rush_rank` | `number` | League rank of the team's EPA per drive (total EPA divided by drives) on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `early_down_EPA_def_rush_rank` | `number` | League rank of the team's EPA per early-down play on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_def_rush_rank` | `number` | League rank of the team's success rate -- the share of plays flagged as successful by EPA on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yards_def_rush_rank` | `number` | League rank of the team's total yards gained (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_def_rush_rank` | `number` | League rank of the team's yards gained per play (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsgame_def_rush_rank` | `number` | League rank of the team's yards gained per game on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `drivesgame_def_rush_rank` | `number` | League rank of the team's drives per game on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsdrive_def_rush_rank` | `number` | League rank of the team's yards gained per drive on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `playsdrive_def_rush_rank` | `number` | League rank of the team's plays run per drive on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `play_stuffed_def_rush_rank` | `number` | League rank of the team's run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `red_zone_success_def_rush_rank` | `number` | League rank of the team's success rate on red-zone plays on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_success_def_rush_rank` | `number` | League rank of the team's success rate on third-down plays on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `late_down_success_def_rush_rank` | `number` | League rank of the team's success rate on late-down plays on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `third_down_distance_def_rush_rank` | `number` | League rank of the team's average yards to go on third down on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_def_rush_rank` | `number` | League rank of the team's havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `explosive_def_rush_rank` | `number` | League rank of the team's explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `passrate_def_rush_rank` | `number` | League rank of the team's share of plays that were pass plays on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `rushrate_def_rush_rank` | `number` | League rank of the team's share of plays that were rush plays on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `nonExplosiveEpaPerPlay_def_rush_rank` | `number` | League rank of the team's EPA per play with explosive plays excluded on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `line_yards_def_rush_rank` | `number` | League rank of the team's average line yards credited to the offensive line on rushes on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `opportunity_rate_def_rush_rank` | `number` | League rank of the team's opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `TEPA_margin_rush` | `number` | Margin in total EPA summed over every play on rush plays: the team's offensive value minus the value it allowed on defense. |
+| `EPAplay_margin_rush` | `number` | Margin in EPA per play on rush plays: the team's offensive value minus the value it allowed on defense. |
+| `EPAdrive_margin_rush` | `number` | Margin in EPA per drive (total EPA divided by drives) on rush plays: the team's offensive value minus the value it allowed on defense. |
+| `EPAgame_margin_rush` | `number` | Margin in EPA per game (total EPA divided by games) on rush plays: the team's offensive value minus the value it allowed on defense. |
+| `success_margin_rush` | `number` | Margin in success rate -- the share of plays flagged as successful by EPA on rush plays: the team's offensive value minus the value it allowed on defense. |
+| `yardsplay_margin_rush` | `number` | Margin in yards gained per play (an interception counts as 0 yards) on rush plays: the team's offensive value minus the value it allowed on defense. |
+| `TEPA_margin_rush_rank` | `number` | Margin in total EPA summed over every play on rush plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAplay_margin_rush_rank` | `number` | Margin in EPA per play on rush plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAdrive_margin_rush_rank` | `number` | Margin in EPA per drive (total EPA divided by drives) on rush plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `EPAgame_margin_rush_rank` | `number` | Margin in EPA per game (total EPA divided by games) on rush plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `success_margin_rush_rank` | `number` | Margin in success rate -- the share of plays flagged as successful by EPA on rush plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `yardsplay_margin_rush_rank` | `number` | Margin in yards gained per play (an interception counts as 0 yards) on rush plays: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `turnovers_off` | `number` | Giveaways per game: interceptions and lost fumbles on every play, special teams included (a muffed punt counts against the return team). Lower is better. |
+| `turnovers_def` | `number` | Takeaways per game: the opponents' giveaways, counted the same way. Higher is better. |
+| `turnover_margin` | `number` | Turnover margin per game: turnovers_def minus turnovers_off (takeaways minus giveaways). Higher is better. Spelled singular; there is no turnovers_margin column. |
+| `turnovers_off_rank` | `number` | League rank of turnovers_off, where 1 is best (fewest giveaways per game). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `turnovers_def_rank` | `number` | League rank of turnovers_def, where 1 is best (most takeaways per game). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `turnover_margin_rank` | `number` | League rank of turnover_margin, 1 = largest margin. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_EPAgame_off` | `number` | EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps, with the team on offense. |
+| `havoc_EPAgame_def` | `number` | EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps, with the team on defense (i.e. allowed to opponents). |
+| `havoc_EPAgame_margin` | `number` | Margin in EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps: the team's offensive value minus the value it allowed on defense. |
+| `expected_turnovers_off` | `number` | Expected giveaways per game: half of every scrimmage fumble, plus interceptions at the season's national share of passes defensed (INT + PBU) that were intercepted, counted on the team's own plays. Breakups come from ESPN's game box passesDefended (breakups only, so passes defensed = INT + PD) in seasons where it covers at least 95% of team-games (2024 on), and from the play text otherwise. Lower is better. |
+| `expected_turnovers_def` | `number` | Expected takeaways per game: half of every scrimmage fumble, plus interceptions at the season's national share of passes defensed (INT + PBU) that were intercepted, counted on opponents' plays against the team's defense. Breakups come from ESPN's game box passesDefended (breakups only, so passes defensed = INT + PD) in seasons where it covers at least 95% of team-games (2024 on), and from the play text otherwise. Higher is better. |
+| `expected_turnover_margin` | `number` | Expected turnover margin per game: expected_turnovers_def minus expected_turnovers_off (expected takeaways minus expected giveaways). Higher is better. Spelled singular, like turnover_margin. |
+| `havoc_EPAgame_off_rank` | `number` | League rank of the team's EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_EPAgame_def_rank` | `number` | League rank of the team's EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `havoc_EPAgame_margin_rank` | `number` | Margin in EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps: the team's offensive value minus the value it allowed on defense. League rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `expected_turnovers_off_rank` | `number` | League rank of expected_turnovers_off, where 1 is best (fewest expected giveaways per game). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `expected_turnovers_def_rank` | `number` | League rank of expected_turnovers_def, where 1 is best (most expected takeaways per game). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `expected_turnover_margin_rank` | `number` | League rank of expected_turnover_margin, 1 = largest margin. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `turnover_luck_off` | `number` | Offensive turnover luck in points per game: 5 points for every giveaway fewer than expected -- 5 x (expected_turnovers_off minus turnovers_off). Positive = lucky. |
+| `turnover_luck_def` | `number` | Defensive turnover luck in points per game: 5 points for every takeaway more than expected -- 5 x (turnovers_def minus expected_turnovers_def). Positive = lucky. |
+| `turnover_luck` | `number` | Turnover luck in points per game: 5 x (turnover_margin minus expected_turnover_margin), the part of the turnover margin the team's fumble and pass-defensed volume did not earn; turnover_luck_off plus turnover_luck_def. Positive = lucky. |
+| `turnover_luck_off_rank` | `number` | League rank of turnover_luck_off, 1 = luckiest (largest). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `turnover_luck_def_rank` | `number` | League rank of turnover_luck_def, 1 = luckiest (largest). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `turnover_luck_rank` | `number` | League rank of turnover_luck, 1 = luckiest (largest). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `fbs_class` | `string` | Always 'NFL': the college tables' Power / Group classification column, kept so a filter shared with the college tables works. |
+| `valid_games` | `number` | Number of the team's games that produced both an offensive and a defensive adjusted-EPA value; teams below two valid games are dropped from the adjusted ratings. |
+| `adj_off_epa` | `number` | Offensive opponent-adjusted EPA per play from the ridge (RAPM-style) regression on offense/defense team indicators plus home field -- cfbfastR's adjust_epa adjustment, fit in-sample across the season, so the value is descriptive of that window rather than predictive. |
+| `adj_def_epa` | `number` | Defensive opponent-adjusted EPA per play from the ridge (RAPM-style) regression on offense/defense team indicators plus home field -- cfbfastR's adjust_epa adjustment, fit in-sample across the season, so the value is descriptive of that window rather than predictive. Lower is better -- it is EPA allowed. |
+| `off_strength_faced` | `number` | Average strength of the opposing offenses the team's defense faced: the mean over its games of each opponent's ridge-fitted offensive EPA per play. Higher means a tougher slate. Null when the team has fewer than two valid games. |
+| `def_strength_faced` | `number` | Average strength of the opposing defenses the team's offense faced: the mean over its games of the EPA per play each opponent's defense is fitted to allow. Lower means a tougher slate. Null when the team has fewer than two valid games. |
+| `net_adj_epa` | `number` | Net opponent-adjusted EPA per play: adj_off_epa minus adj_def_epa. Higher is better. |
+| `adj_off_epa_rank` | `number` | League rank of the team's adj_off_epa, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `adj_def_epa_rank` | `number` | League rank of the team's adj_def_epa, where 1 is best (fewest EPA allowed). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `net_adj_epa_rank` | `number` | League rank of the team's net_adj_epa, 1 = largest net adjusted EPA. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `off_strength_faced_rank` | `number` | League rank of off_strength_faced, where 1 = toughest slate (the strongest opposing offenses). Ties share the best place (1, 2, 2, 4). Null when off_strength_faced is null: unranked, not last. |
+| `def_strength_faced_rank` | `number` | League rank of def_strength_faced, where 1 = toughest slate (the strongest opposing defenses, i.e. the lowest def_strength_faced). Ties share the best place (1, 2, 2, 4). Null when def_strength_faced is null: unranked, not last. |
+| `pass_rate_off` | `number` | Share of the offense's plays that are passes, over plays with an expected pass probability. |
+| `xpass_rate_off` | `number` | Average expected pass probability of the offense's plays, from the bundled expected-pass model. |
+| `pass_oe_off` | `number` | Pass rate over expected, in percentage points: 100 x (pass_rate_off - xpass_rate_off). |
+| `neutral_pass_rate_off` | `number` | pass_rate_off over neutral plays only. Neutral: first and second down, win probability 0.2 to 0.8, quarters 1 to 3, more than two minutes left in the half. |
+| `neutral_xpass_rate_off` | `number` | xpass_rate_off over neutral plays only. Neutral: first and second down, win probability 0.2 to 0.8, quarters 1 to 3, more than two minutes left in the half. |
+| `neutral_pass_oe_off` | `number` | pass_oe_off over neutral plays only. Neutral: first and second down, win probability 0.2 to 0.8, quarters 1 to 3, more than two minutes left in the half. |
+| `pass_rate_off_n` | `number \| bigint` | Sample size of pass_rate_off: plays with an expected pass probability. |
+| `xpass_rate_off_n` | `number \| bigint` | Sample size of xpass_rate_off: plays with an expected pass probability. |
+| `pass_oe_off_n` | `number \| bigint` | Sample size of pass_oe_off: plays with an expected pass probability. |
+| `neutral_pass_rate_off_n` | `number \| bigint` | Sample size of neutral_pass_rate_off: neutral plays. |
+| `neutral_xpass_rate_off_n` | `number \| bigint` | Sample size of neutral_xpass_rate_off: neutral plays. |
+| `neutral_pass_oe_off_n` | `number \| bigint` | Sample size of neutral_pass_oe_off: neutral plays. |
+| `fourth_decisions_off` | `number` | Fourth-down snaps the offense resolved with a pass, run, punt or field goal and the model could price. |
+| `fourth_go_rate_off` | `number` | Share of fourth_decisions_off on which the offense went for it. |
+| `fourth_go_expected_off` | `number` | Share of fourth_decisions_off on which the fourth-down model says to go for it. |
+| `fourth_go_boost_off` | `number` | Average win probability gained by going for it, in percentage points, over the decisions where the model says to go. |
+| `fourth_go_when_recommended_off` | `number` | Share of the decisions where the model says to go on which the offense did. |
+| `fourth_go_rate_off_n` | `number \| bigint` | Sample size of fourth_go_rate_off: fourth-down decisions. |
+| `fourth_go_expected_off_n` | `number \| bigint` | Sample size of fourth_go_expected_off: fourth-down decisions. |
+| `fourth_go_over_expected_off_n` | `number \| bigint` | Sample size of fourth_go_over_expected_off: fourth-down decisions. |
+| `fourth_go_boost_off_n` | `number \| bigint` | Sample size of fourth_go_boost_off: fourth-down decisions where the model says to go. |
+| `fourth_go_when_recommended_off_n` | `number \| bigint` | Sample size of fourth_go_when_recommended_off: fourth-down decisions where the model says to go. |
+| `fourth_go_over_expected_off` | `number` | fourth_go_rate_off - fourth_go_expected_off, as a fraction. |
+| `fumbles_off` | `number \| bigint` | The team's own fumbles and muffs over every play of the team's games, special teams included, less plays a penalty wiped out. A running count, not per game. |
+| `luck_fumble_rec_pct_off` | `number` | Share (0 to 1) of the team's own fumbles it kept: 1 minus fumbles lost / fumbles_off. Null with no fumbles. Higher is luckier. |
+| `luck_fumble_rec_pct_off_n` | `number \| bigint` | Sample size behind luck_fumble_rec_pct_off: the team's own fumbles, equal to fumbles_off. |
+| `fumbles_forced_def` | `number \| bigint` | The opponents' fumbles and muffs over every play of the team's games, special teams included, less plays a penalty wiped out. Counts every opponent fumble, forced or not. A running count, not per game. |
+| `luck_fumble_rec_pct_def` | `number` | Share (0 to 1) of the opponents' fumbles they lost to the team: opponents' fumbles lost / fumbles_forced_def. Null with no opponent fumbles. Higher is luckier. |
+| `luck_fumble_rec_pct_def_n` | `number \| bigint` | Sample size behind luck_fumble_rec_pct_def: the opponents' fumbles, equal to fumbles_forced_def. |
+| `opp_fg_att_def` | `number \| bigint` | Opponents' field-goal attempts against the team, less attempts a penalty nullified. A running count, not per game. |
+| `luck_opp_fg_pct_def` | `number` | Opponents' field-goal percentage against the team, as a share (0 to 1): makes / opp_fg_att_def. Null with no attempts. Lower is luckier. |
+| `luck_opp_fg_pct_def_n` | `number \| bigint` | Sample size behind luck_opp_fg_pct_def: the opponents' field-goal attempts, equal to opp_fg_att_def. |
+| `series_conv_off` | `number` | Share of the offense's series that ended in a first down or a touchdown. |
+| `series_conv_def` | `number` | Share of opponents' series that ended in a first down or a touchdown; lower is better. |
+| `series_conv_off_n` | `number \| bigint` | Sample size of series_conv_off: series. |
+| `series_conv_def_n` | `number \| bigint` | Sample size of series_conv_def: series. |
+| `pass_rate_off_rank` | `number` | League rank of the share of the offense's plays that are passes, where 1 is the highest. It describes style, not quality. Null when the metric is null or the column holds fewer than two distinct values. |
+| `xpass_rate_off_rank` | `number` | League rank of the average expected pass probability of the offense's plays, where 1 is the highest. It describes style, not quality. Null when the metric is null or the column holds fewer than two distinct values. |
+| `pass_oe_off_rank` | `number` | League rank of the pass rate over expected, in percentage points, where 1 is the highest. It describes style, not quality. Null when the metric is null or the column holds fewer than two distinct values. |
+| `neutral_pass_rate_off_rank` | `number` | League rank of the pass rate in neutral situations, where 1 is the highest. It describes style, not quality. Null when the metric is null or the column holds fewer than two distinct values. |
+| `neutral_xpass_rate_off_rank` | `number` | League rank of the expected pass rate in neutral situations, where 1 is the highest. It describes style, not quality. Null when the metric is null or the column holds fewer than two distinct values. |
+| `neutral_pass_oe_off_rank` | `number` | League rank of the pass rate over expected in neutral situations, in percentage points, where 1 is the highest. It describes style, not quality. Null when the metric is null or the column holds fewer than two distinct values. |
+| `fourth_decisions_off_rank` | `number` | League rank of the number of fourth-down decisions, where 1 is the highest. It describes style, not quality. Null when the metric is null or the column holds fewer than two distinct values. |
+| `fourth_go_rate_off_rank` | `number` | League rank of the share of fourth-down decisions on which the offense went for it, where 1 is the highest. Null when the metric is null or the column holds fewer than two distinct values. |
+| `fourth_go_expected_off_rank` | `number` | League rank of the share of fourth-down decisions on which the model says to go, where 1 is the highest. Null when the metric is null or the column holds fewer than two distinct values. |
+| `fourth_go_over_expected_off_rank` | `number` | League rank of the fourth-down go rate less the share the model recommends, where 1 is the highest. Null when the metric is null or the column holds fewer than two distinct values. |
+| `fourth_go_boost_off_rank` | `number` | League rank of the average win probability gained by going for it, over the decisions where the model says to go, where 1 is the highest. Null when the metric is null or the column holds fewer than two distinct values. |
+| `fourth_go_when_recommended_off_rank` | `number` | League rank of the share of the model's go recommendations the offense followed, where 1 is the highest. Null when the metric is null or the column holds fewer than two distinct values. |
+| `luck_fumble_rec_pct_off_rank` | `number` | League rank of luck_fumble_rec_pct_off, 1 = luckiest (kept the largest share of its own fumbles). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `luck_fumble_rec_pct_def_rank` | `number` | League rank of luck_fumble_rec_pct_def, 1 = luckiest (took the largest share of the opponents' fumbles). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `luck_opp_fg_pct_def_rank` | `number` | League rank of luck_opp_fg_pct_def, 1 = luckiest (opponents made the smallest share of their field goals). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. |
+| `series_conv_off_rank` | `number` | League rank of the share of the offense's series that ended in a first down or touchdown, where 1 is the highest. Null when the metric is null or the column holds fewer than two distinct values. |
+| `series_conv_def_rank` | `number` | League rank of the share of opponents' series that ended in a first down or touchdown, where 1 is the lowest. Null when the metric is null or the column holds fewer than two distinct values. |
+| `playsgame_off_conf_pct` | `number` | Percentile (0-100) of plays run per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_off_conf_pct` | `number` | Percentile (0-100) of total EPA summed over every play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_off_conf_pct` | `number` | Percentile (0-100) of EPA per game (total EPA divided by games) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_off_conf_pct` | `number` | Percentile (0-100) of EPA per play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_off_conf_pct` | `number` | Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `early_down_EPA_off_conf_pct` | `number` | Percentile (0-100) of EPA per early-down play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_off_conf_pct` | `number` | Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yards_off_conf_pct` | `number` | Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_off_conf_pct` | `number` | Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsgame_off_conf_pct` | `number` | Percentile (0-100) of yards gained per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drivesgame_off_conf_pct` | `number` | Percentile (0-100) of drives per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsdrive_off_conf_pct` | `number` | Percentile (0-100) of yards gained per drive with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsdrive_off_conf_pct` | `number` | Percentile (0-100) of plays run per drive with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `play_stuffed_off_conf_pct` | `number` | Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `red_zone_success_off_conf_pct` | `number` | Percentile (0-100) of success rate on red-zone plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_success_off_conf_pct` | `number` | Percentile (0-100) of success rate on third-down plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `late_down_success_off_conf_pct` | `number` | Percentile (0-100) of success rate on late-down plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_distance_off_conf_pct` | `number` | Percentile (0-100) of average yards to go on third down with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_off_conf_pct` | `number` | Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `explosive_off_conf_pct` | `number` | Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `passrate_off_conf_pct` | `number` | Percentile (0-100) of share of plays that were pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `rushrate_off_conf_pct` | `number` | Percentile (0-100) of share of plays that were rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `nonExplosiveEpaPerPlay_off_conf_pct` | `number` | Percentile (0-100) of EPA per play with explosive plays excluded with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `line_yards_off_conf_pct` | `number` | Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `opportunity_rate_off_conf_pct` | `number` | Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsgame_def_conf_pct` | `number` | Percentile (0-100) of plays run per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_def_conf_pct` | `number` | Percentile (0-100) of total EPA summed over every play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_def_conf_pct` | `number` | Percentile (0-100) of EPA per game (total EPA divided by games) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_def_conf_pct` | `number` | Percentile (0-100) of EPA per play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_def_conf_pct` | `number` | Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `early_down_EPA_def_conf_pct` | `number` | Percentile (0-100) of EPA per early-down play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_def_conf_pct` | `number` | Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yards_def_conf_pct` | `number` | Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_def_conf_pct` | `number` | Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsgame_def_conf_pct` | `number` | Percentile (0-100) of yards gained per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drivesgame_def_conf_pct` | `number` | Percentile (0-100) of drives per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsdrive_def_conf_pct` | `number` | Percentile (0-100) of yards gained per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsdrive_def_conf_pct` | `number` | Percentile (0-100) of plays run per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `play_stuffed_def_conf_pct` | `number` | Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `red_zone_success_def_conf_pct` | `number` | Percentile (0-100) of success rate on red-zone plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_success_def_conf_pct` | `number` | Percentile (0-100) of success rate on third-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `late_down_success_def_conf_pct` | `number` | Percentile (0-100) of success rate on late-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_distance_def_conf_pct` | `number` | Percentile (0-100) of average yards to go on third down with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_def_conf_pct` | `number` | Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `explosive_def_conf_pct` | `number` | Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `passrate_def_conf_pct` | `number` | Percentile (0-100) of share of plays that were pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `rushrate_def_conf_pct` | `number` | Percentile (0-100) of share of plays that were rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `nonExplosiveEpaPerPlay_def_conf_pct` | `number` | Percentile (0-100) of EPA per play with explosive plays excluded with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `line_yards_def_conf_pct` | `number` | Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `opportunity_rate_def_conf_pct` | `number` | Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_margin_conf_pct` | `number` | Percentile (0-100) of the margin in total EPA summed over every play (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_margin_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per play (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_margin_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_margin_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per game (total EPA divided by games) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_margin_conf_pct` | `number` | Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_margin_conf_pct` | `number` | Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `explosive_margin_conf_pct` | `number` | Percentile (0-100) of the margin in explosive-play rate -- the share of plays carrying the explosive flag (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_margin_conf_pct` | `number` | Percentile (0-100) of the margin in havoc rate -- the share of plays carrying the defensive-disruption flag (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `available_yards_pct_off_conf_pct` | `number` | Percentile (0-100) of available_yards_pct_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `pts_per_opp_off_conf_pct` | `number` | Percentile (0-100) of pts_per_opp_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `pts_per_drive_off_conf_pct` | `number` | Percentile (0-100) of pts_per_drive_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `start_position_off_conf_pct` | `number` | Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drive_start_ep_off_conf_pct` | `number` | Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `available_yards_pct_def_conf_pct` | `number` | Percentile (0-100) of available_yards_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `pts_per_opp_def_conf_pct` | `number` | Percentile (0-100) of pts_per_opp_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `pts_per_drive_def_conf_pct` | `number` | Percentile (0-100) of pts_per_drive_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `start_position_def_conf_pct` | `number` | Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drive_start_ep_def_conf_pct` | `number` | Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `total_available_yards_margin_conf_pct` | `number` | Percentile (0-100) of total_available_yards_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `total_gained_yards_margin_conf_pct` | `number` | Percentile (0-100) of total_gained_yards_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `available_yards_pct_margin_conf_pct` | `number` | Percentile (0-100) of available_yards_pct_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `pts_per_opp_margin_conf_pct` | `number` | Percentile (0-100) of pts_per_opp_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `pts_per_drive_margin_conf_pct` | `number` | Percentile (0-100) of pts_per_drive_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `start_position_margin_conf_pct` | `number` | Percentile (0-100) of the margin in average drive start position, measured in yards from the opponent goal line (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drive_start_ep_margin_conf_pct` | `number` | Percentile (0-100) of the margin in average expected points (EP) at the first snap of a drive, over the drives the side owned (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsgame_off_pass_conf_pct` | `number` | Percentile (0-100) of plays run per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_off_pass_conf_pct` | `number` | Percentile (0-100) of total EPA summed over every play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_off_pass_conf_pct` | `number` | Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_off_pass_conf_pct` | `number` | Percentile (0-100) of EPA per play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_off_pass_conf_pct` | `number` | Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `early_down_EPA_off_pass_conf_pct` | `number` | Percentile (0-100) of EPA per early-down play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_off_pass_conf_pct` | `number` | Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yards_off_pass_conf_pct` | `number` | Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_off_pass_conf_pct` | `number` | Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsgame_off_pass_conf_pct` | `number` | Percentile (0-100) of yards gained per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drivesgame_off_pass_conf_pct` | `number` | Percentile (0-100) of drives per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsdrive_off_pass_conf_pct` | `number` | Percentile (0-100) of yards gained per drive on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsdrive_off_pass_conf_pct` | `number` | Percentile (0-100) of plays run per drive on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `play_stuffed_off_pass_conf_pct` | `number` | Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `red_zone_success_off_pass_conf_pct` | `number` | Percentile (0-100) of success rate on red-zone plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_success_off_pass_conf_pct` | `number` | Percentile (0-100) of success rate on third-down plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `late_down_success_off_pass_conf_pct` | `number` | Percentile (0-100) of success rate on late-down plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_distance_off_pass_conf_pct` | `number` | Percentile (0-100) of average yards to go on third down on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_off_pass_conf_pct` | `number` | Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `explosive_off_pass_conf_pct` | `number` | Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `passrate_off_pass_conf_pct` | `number` | Percentile (0-100) of share of plays that were pass plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `rushrate_off_pass_conf_pct` | `number` | Percentile (0-100) of share of plays that were rush plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `nonExplosiveEpaPerPlay_off_pass_conf_pct` | `number` | Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `line_yards_off_pass_conf_pct` | `number` | Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `opportunity_rate_off_pass_conf_pct` | `number` | Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsgame_def_pass_conf_pct` | `number` | Percentile (0-100) of plays run per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_def_pass_conf_pct` | `number` | Percentile (0-100) of total EPA summed over every play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_def_pass_conf_pct` | `number` | Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_def_pass_conf_pct` | `number` | Percentile (0-100) of EPA per play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_def_pass_conf_pct` | `number` | Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `early_down_EPA_def_pass_conf_pct` | `number` | Percentile (0-100) of EPA per early-down play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_def_pass_conf_pct` | `number` | Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yards_def_pass_conf_pct` | `number` | Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_def_pass_conf_pct` | `number` | Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsgame_def_pass_conf_pct` | `number` | Percentile (0-100) of yards gained per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drivesgame_def_pass_conf_pct` | `number` | Percentile (0-100) of drives per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsdrive_def_pass_conf_pct` | `number` | Percentile (0-100) of yards gained per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsdrive_def_pass_conf_pct` | `number` | Percentile (0-100) of plays run per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `play_stuffed_def_pass_conf_pct` | `number` | Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `red_zone_success_def_pass_conf_pct` | `number` | Percentile (0-100) of success rate on red-zone plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_success_def_pass_conf_pct` | `number` | Percentile (0-100) of success rate on third-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `late_down_success_def_pass_conf_pct` | `number` | Percentile (0-100) of success rate on late-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_distance_def_pass_conf_pct` | `number` | Percentile (0-100) of average yards to go on third down on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_def_pass_conf_pct` | `number` | Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `explosive_def_pass_conf_pct` | `number` | Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `passrate_def_pass_conf_pct` | `number` | Percentile (0-100) of share of plays that were pass plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `rushrate_def_pass_conf_pct` | `number` | Percentile (0-100) of share of plays that were rush plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `nonExplosiveEpaPerPlay_def_pass_conf_pct` | `number` | Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `line_yards_def_pass_conf_pct` | `number` | Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `opportunity_rate_def_pass_conf_pct` | `number` | Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_margin_pass_conf_pct` | `number` | Percentile (0-100) of the margin in total EPA summed over every play on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_margin_pass_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per play on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_margin_pass_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_margin_pass_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_margin_pass_conf_pct` | `number` | Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_margin_pass_conf_pct` | `number` | Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsgame_off_rush_conf_pct` | `number` | Percentile (0-100) of plays run per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_off_rush_conf_pct` | `number` | Percentile (0-100) of total EPA summed over every play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_off_rush_conf_pct` | `number` | Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_off_rush_conf_pct` | `number` | Percentile (0-100) of EPA per play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_off_rush_conf_pct` | `number` | Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `early_down_EPA_off_rush_conf_pct` | `number` | Percentile (0-100) of EPA per early-down play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_off_rush_conf_pct` | `number` | Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yards_off_rush_conf_pct` | `number` | Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_off_rush_conf_pct` | `number` | Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsgame_off_rush_conf_pct` | `number` | Percentile (0-100) of yards gained per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drivesgame_off_rush_conf_pct` | `number` | Percentile (0-100) of drives per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsdrive_off_rush_conf_pct` | `number` | Percentile (0-100) of yards gained per drive on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsdrive_off_rush_conf_pct` | `number` | Percentile (0-100) of plays run per drive on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `play_stuffed_off_rush_conf_pct` | `number` | Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `red_zone_success_off_rush_conf_pct` | `number` | Percentile (0-100) of success rate on red-zone plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_success_off_rush_conf_pct` | `number` | Percentile (0-100) of success rate on third-down plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `late_down_success_off_rush_conf_pct` | `number` | Percentile (0-100) of success rate on late-down plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_distance_off_rush_conf_pct` | `number` | Percentile (0-100) of average yards to go on third down on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_off_rush_conf_pct` | `number` | Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `explosive_off_rush_conf_pct` | `number` | Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `passrate_off_rush_conf_pct` | `number` | Percentile (0-100) of share of plays that were pass plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `rushrate_off_rush_conf_pct` | `number` | Percentile (0-100) of share of plays that were rush plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `nonExplosiveEpaPerPlay_off_rush_conf_pct` | `number` | Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `line_yards_off_rush_conf_pct` | `number` | Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `opportunity_rate_off_rush_conf_pct` | `number` | Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsgame_def_rush_conf_pct` | `number` | Percentile (0-100) of plays run per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_def_rush_conf_pct` | `number` | Percentile (0-100) of total EPA summed over every play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_def_rush_conf_pct` | `number` | Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_def_rush_conf_pct` | `number` | Percentile (0-100) of EPA per play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_def_rush_conf_pct` | `number` | Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `early_down_EPA_def_rush_conf_pct` | `number` | Percentile (0-100) of EPA per early-down play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_def_rush_conf_pct` | `number` | Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yards_def_rush_conf_pct` | `number` | Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_def_rush_conf_pct` | `number` | Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsgame_def_rush_conf_pct` | `number` | Percentile (0-100) of yards gained per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `drivesgame_def_rush_conf_pct` | `number` | Percentile (0-100) of drives per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsdrive_def_rush_conf_pct` | `number` | Percentile (0-100) of yards gained per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `playsdrive_def_rush_conf_pct` | `number` | Percentile (0-100) of plays run per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `play_stuffed_def_rush_conf_pct` | `number` | Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `red_zone_success_def_rush_conf_pct` | `number` | Percentile (0-100) of success rate on red-zone plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_success_def_rush_conf_pct` | `number` | Percentile (0-100) of success rate on third-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `late_down_success_def_rush_conf_pct` | `number` | Percentile (0-100) of success rate on late-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `third_down_distance_def_rush_conf_pct` | `number` | Percentile (0-100) of average yards to go on third down on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_def_rush_conf_pct` | `number` | Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `explosive_def_rush_conf_pct` | `number` | Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `passrate_def_rush_conf_pct` | `number` | Percentile (0-100) of share of plays that were pass plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `rushrate_def_rush_conf_pct` | `number` | Percentile (0-100) of share of plays that were rush plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `nonExplosiveEpaPerPlay_def_rush_conf_pct` | `number` | Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `line_yards_def_rush_conf_pct` | `number` | Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `opportunity_rate_def_rush_conf_pct` | `number` | Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `TEPA_margin_rush_conf_pct` | `number` | Percentile (0-100) of the margin in total EPA summed over every play on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_margin_rush_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per play on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAdrive_margin_rush_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_margin_rush_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_margin_rush_conf_pct` | `number` | Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_margin_rush_conf_pct` | `number` | Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `turnovers_off_conf_pct` | `number` | Percentile (0-100) of turnovers_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `turnovers_def_conf_pct` | `number` | Percentile (0-100) of turnovers_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `turnover_margin_conf_pct` | `number` | Percentile (0-100) of turnover_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_EPAgame_off_conf_pct` | `number` | Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_EPAgame_def_conf_pct` | `number` | Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `havoc_EPAgame_margin_conf_pct` | `number` | Percentile (0-100) of the margin in EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `expected_turnovers_off_conf_pct` | `number` | Percentile (0-100) of expected_turnovers_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `expected_turnovers_def_conf_pct` | `number` | Percentile (0-100) of expected_turnovers_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `expected_turnover_margin_conf_pct` | `number` | Percentile (0-100) of expected_turnover_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `turnover_luck_off_conf_pct` | `number` | Percentile (0-100) of turnover_luck_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `turnover_luck_def_conf_pct` | `number` | Percentile (0-100) of turnover_luck_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `turnover_luck_conf_pct` | `number` | Percentile (0-100) of turnover_luck among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `adj_off_epa_conf_pct` | `number` | Percentile (0-100) of adj_off_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `adj_def_epa_conf_pct` | `number` | Percentile (0-100) of adj_def_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `net_adj_epa_conf_pct` | `number` | Percentile (0-100) of net_adj_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `off_strength_faced_conf_pct` | `number` | Percentile (0-100) of off_strength_faced among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `def_strength_faced_conf_pct` | `number` | Percentile (0-100) of def_strength_faced among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `pass_rate_off_conf_pct` | `number` | Percentile (0-100) of pass_rate_off among teams in the same conference, in the order of pass_rate_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `xpass_rate_off_conf_pct` | `number` | Percentile (0-100) of xpass_rate_off among teams in the same conference, in the order of xpass_rate_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `pass_oe_off_conf_pct` | `number` | Percentile (0-100) of pass_oe_off among teams in the same conference, in the order of pass_oe_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `neutral_pass_rate_off_conf_pct` | `number` | Percentile (0-100) of neutral_pass_rate_off among teams in the same conference, in the order of neutral_pass_rate_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `neutral_xpass_rate_off_conf_pct` | `number` | Percentile (0-100) of neutral_xpass_rate_off among teams in the same conference, in the order of neutral_xpass_rate_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `neutral_pass_oe_off_conf_pct` | `number` | Percentile (0-100) of neutral_pass_oe_off among teams in the same conference, in the order of neutral_pass_oe_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `fourth_decisions_off_conf_pct` | `number` | Percentile (0-100) of fourth_decisions_off among teams in the same conference, in the order of fourth_decisions_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `fourth_go_rate_off_conf_pct` | `number` | Percentile (0-100) of fourth_go_rate_off among teams in the same conference, in the order of fourth_go_rate_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `fourth_go_expected_off_conf_pct` | `number` | Percentile (0-100) of fourth_go_expected_off among teams in the same conference, in the order of fourth_go_expected_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `fourth_go_over_expected_off_conf_pct` | `number` | Percentile (0-100) of fourth_go_over_expected_off among teams in the same conference, in the order of fourth_go_over_expected_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `fourth_go_boost_off_conf_pct` | `number` | Percentile (0-100) of fourth_go_boost_off among teams in the same conference, in the order of fourth_go_boost_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `fourth_go_when_recommended_off_conf_pct` | `number` | Percentile (0-100) of fourth_go_when_recommended_off among teams in the same conference, in the order of fourth_go_when_recommended_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `luck_fumble_rec_pct_off_conf_pct` | `number` | Percentile (0-100) of luck_fumble_rec_pct_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `luck_fumble_rec_pct_def_conf_pct` | `number` | Percentile (0-100) of luck_fumble_rec_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `luck_opp_fg_pct_def_conf_pct` | `number` | Percentile (0-100) of luck_opp_fg_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. |
+| `series_conv_off_conf_pct` | `number` | Percentile (0-100) of series_conv_off among teams in the same conference, in the order of series_conv_off_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `series_conv_def_conf_pct` | `number` | Percentile (0-100) of series_conv_def among teams in the same conference, in the order of series_conv_def_rank (rank 1 scores highest). The best of n scores 100 * n / (n + 1), less in a tie, so never 100. |
+| `deserved_wins` | `number` | Sum of the team's paper_share over the games in the row's span: the wins the Paper Index says its play earned (sportsdataverse.analytics.paper_index.deserved_wins). |
+| `luck_wins` | `number` | wins minus deserved_wins; positive means the team won more games than its play deserved. |
+| `luck_z` | `number` | luck_wins / sqrt(sum(p * (1 - p))) over the team's game shares p: luck in standard deviations of a sum of independent Bernoulli(p) wins; null when that variance is 0. |
+| `luck_wins_rank` | `number` | League rank of luck_wins, 1 = the most wins above what its play deserved. Null when luck_wins is null: unranked, not last. |
+| `luck_z_rank` | `number` | League rank of luck_z, 1 = the luckiest in standard deviations. Null when luck_z is null: unranked, not last. |
+| `paper_index_games_n` | `number \| bigint` | Games in the row's span that the Paper Index scored for the team (completed, not tied, both sides at least 20 scrimmage snaps); deserved_wins and luck are sums over these games. |
+| `paper_index_span` | `string` | Where the season sits relative to the Paper Index fit (sportsdataverse.analytics.paper_index TRAIN_SEASONS / HOLDOUT_SEASONS): train (in-sample, its games were part of the fit), holdout (scored out of sample) or out_of_span (scored, never seen by the fit). |
+| `paper_index_wins` | `number \| bigint` | Games the team actually won among the paper_index_games_n the Paper Index scored, the result deserved_wins is set against (0 when the team has no scored game). |
+
+## `loadNflPassing`
+
+Release: [nfl_passing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_passing) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_passing/passing_{season}.parquet`
+
+:::caution[Coverage]
+One row per passer and regular season: EPA per play, success rate, CPOE, sacks and the EPA and CPOE composite, with ranks and percentiles among passers with at least 14 dropbacks per team game. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflPassing({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_passing(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflPassingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `team_id` | `string` | ESPN team id (Int64) of the team the player's plays were for, via nfl-data's vendored crosswalk; a player traded mid-season has one row per team. |
+| `pos_team` | `string` | nflverse abbreviation of the team (the current franchise: a relocated club's old seasons read LV, LAC, LA). |
+| `team_name` | `string` | Team name, today's rather than the season's (e.g. 'Atlanta Falcons'). |
+| `division` | `string` | Division of the team (e.g. 'NFC South'): today's alignment, not re-dated for 1999-2001. |
+| `conference` | `string` | 'AFC' or 'NFC' (today's alignment). |
+| `season` | `number \| bigint` | Season (Int64), keyed by its starting calendar year; regular season only. |
+| `player_id` | `string` | ESPN athlete id of the player; negative when the plays are filed to the team. |
+| `passer_player_name` | `string` | Display name of the passer -- the FIRST participant in that role on the play. |
+| `plays` | `number` | Passing plays counted in the season totals. |
+| `games` | `number` | Number of games counted. |
+| `team_games` | `number` | Games the team played, used as the per-game denominator. |
+| `TEPA` | `number` | Total EPA summed over every play. |
+| `yards` | `number` | Total passing yards for the season. |
+| `success` | `number` | Success rate over the passer's dropbacks (completions, incompletions, sacks and interceptions), like EPAplay. A sack keeps its own success value; an interception is never a success. |
+| `comp` | `number` | Completed passes. |
+| `att` | `number` | Pass attempts thrown. |
+| `passing_td` | `number` | Passing touchdowns. |
+| `sacked` | `number` | Times the passer was sacked. |
+| `sack_yds` | `number` | Yards lost to sacks. |
+| `pass_int` | `number` | Interceptions thrown. |
+| `dropbacks` | `number` | Dropbacks taken by the passer. |
+| `comppct` | `number` | Completion percentage. |
+| `sack_adj_yards` | `number` | Passing yards adjusted for sack yardage lost. |
+| `EPAplay` | `number` | EPA generated per play. |
+| `yardsdropback` | `number` | Yards per dropback. |
+| `detmer` | `number` | Detmer rating -- the composite passing-efficiency measure this pipeline publishes, named for the college passing-efficiency tradition. |
+| `detmergame` | `number` | Detmer rating expressed per game. |
+| `playsgame` | `number` | Plays per game. |
+| `EPAgame` | `number` | EPA generated per game. |
+| `yardsplay` | `number` | Yards per play. |
+| `yardsgame` | `number` | Yards per game. |
+| `cpoe` | `number` | Completion percentage over expected, in percentage points: the average over the dropbacks that have one. |
+| `qb_epa_play` | `number` | Average nflverse qb_epa per dropback, which credits the passer up to the point of a receiver's fumble. |
+| `cpoe_n` | `number \| bigint` | Sample size of cpoe: dropbacks with a completion probability. |
+| `qb_epa_play_n` | `number \| bigint` | Sample size of qb_epa_play: dropbacks with a qb_epa. |
+| `epa_cpoe_composite` | `number` | Average of the z-scores of EPAplay and cpoe among passers clearing the leaderboard minimum of 14 dropbacks per team game; null below it. |
+| `dispersion_games` | `number \| bigint` | Games with at least one dropback by the passer: the sample the dispersion columns (EPAplay_sd, EPAplay_p10, EPAplay_p90, boom_rate, bust_rate) are computed over. Those five are null below 3 games. |
+| `EPAplay_sd` | `number` | Population standard deviation (ddof=0) of the passer's per-game EPA per play (a game's EPA summed over the passer's dropbacks, divided by those dropbacks), across dispersion_games. Null when dispersion_games is below 3. |
+| `EPAplay_p10` | `number` | 10th percentile (the floor) of the passer's per-game EPA per play (a game's EPA summed over the passer's dropbacks, divided by those dropbacks), across dispersion_games; linear interpolation (R type 7). Null when dispersion_games is below 3. |
+| `EPAplay_p90` | `number` | 90th percentile (the ceiling) of the passer's per-game EPA per play (a game's EPA summed over the passer's dropbacks, divided by those dropbacks), across dispersion_games; linear interpolation (R type 7). Null when dispersion_games is below 3. |
+| `boom_rate` | `number` | Share of dispersion_games in which the passer's EPA per play was more than one EPAplay_sd ABOVE their own unweighted per-game mean (not the play-weighted EPAplay). Strict, so a player whose games are all equal is neither a boom nor a bust. Null when dispersion_games is below 3. |
+| `bust_rate` | `number` | Share of dispersion_games in which the passer's EPA per play was more than one EPAplay_sd BELOW their own unweighted per-game mean (not the play-weighted EPAplay). Strict, so a player whose games are all equal is neither a boom nor a bust. Null when dispersion_games is below 3. |
+| `TEPA_rank` | `number` | Rank of the passer's total EPA summed over every play among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `EPAgame_rank` | `number` | Rank of the passer's EPA generated per game among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `EPAplay_rank` | `number` | Rank of the passer's EPA generated per play among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `success_rank` | `number` | Rank of the passer's success rate across their plays among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `comppct_rank` | `number` | Rank of the passer's completion percentage among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `yards_rank` | `number` | Rank of the passer's total yards among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `yardsplay_rank` | `number` | Rank of the passer's yards per play among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `yardsgame_rank` | `number` | Rank of the passer's yards per game among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `sack_adj_yards_rank` | `number` | Rank of the passer's passing yards adjusted for sack yardage lost among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `yardsdropback_rank` | `number` | Rank of the passer's yards per dropback among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `detmer_rank` | `number` | Rank of the passer's detmer rating -- the composite passing-efficiency measure this pipeline publishes, named for the college passing-efficiency tradition among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `detmergame_rank` | `number` | Rank of the passer's detmer rating expressed per game among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `passing_td_rank` | `number` | Ordinal rank of the player's passing touchdowns among qualifying players that season; ties share a fractional rank. |
+| `pass_int_rank` | `number` | Ordinal rank of the player's interceptions thrown among qualifying players that season; ties share a fractional rank. |
+| `sacked_rank` | `number` | Ordinal rank of the player's times sacked among qualifying players that season; ties share a fractional rank. |
+| `cpoe_rank` | `number` | Rank of the passer's completion percentage over expected among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best; null below it. |
+| `qb_epa_play_rank` | `number` | Rank of the passer's QB EPA per dropback among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best; null below it. |
+| `epa_cpoe_composite_rank` | `number` | Rank of the passer's EPA and CPOE composite among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best; null below it. |
+| `boom_rate_rank` | `number` | Rank of the passer's boom rate (share of games more than one standard deviation above their own per-game EPA per play) among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 1 is best. |
+| `TEPA_pct` | `number` | Percentile position (0-100) of the player's total EPA among qualifying players that season. |
+| `EPAgame_pct` | `number` | Percentile position (0-100) of the player's EPA per game among qualifying players that season. |
+| `EPAplay_pct` | `number` | Percentile position (0-100) of the player's EPA per play among qualifying players that season. |
+| `success_pct` | `number` | Percentile position (0-100) of the player's success rate among qualifying players that season. |
+| `comppct_pct` | `number` | Percentile position (0-100) of the player's completion percentage among qualifying players that season. |
+| `yards_pct` | `number` | Percentile position (0-100) of the player's yards among qualifying players that season. |
+| `yardsplay_pct` | `number` | Percentile position (0-100) of the player's yards per play among qualifying players that season. |
+| `yardsgame_pct` | `number` | Percentile position (0-100) of the player's yards per game among qualifying players that season. |
+| `sack_adj_yards_pct` | `number` | Percentile position (0-100) of the player's sack-adjusted yards among qualifying players that season. |
+| `yardsdropback_pct` | `number` | Percentile position (0-100) of the player's yards per dropback among qualifying players that season. |
+| `detmer_pct` | `number` | Percentile position (0-100) of the player's Detmer rating among qualifying players that season. |
+| `detmergame_pct` | `number` | Percentile position (0-100) of the player's Detmer rating per game among qualifying players that season. |
+| `passing_td_pct` | `number` | Percentile position (0-100) of the player's passing touchdowns among qualifying players that season. |
+| `pass_int_pct` | `number` | Percentile position (0-100) of the player's interceptions thrown among qualifying players that season. |
+| `sacked_pct` | `number` | Percentile position (0-100) of the player's times sacked among qualifying players that season. |
+| `cpoe_pct` | `number` | Percentile (0-100) of the passer's completion percentage over expected among passers clearing the leaderboard minimum of 14 dropbacks per team game; null below it. |
+| `qb_epa_play_pct` | `number` | Percentile (0-100) of the passer's QB EPA per dropback among passers clearing the leaderboard minimum of 14 dropbacks per team game; null below it. |
+| `epa_cpoe_composite_pct` | `number` | Percentile (0-100) of the passer's EPA and CPOE composite among passers clearing the leaderboard minimum of 14 dropbacks per team game; null below it. |
+| `boom_rate_pct` | `number` | Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among passers clearing the leaderboard minimum of 14 dropbacks per team game, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, and null rows are excluded from the denominator. |
+| `EPAplay_n` | `number \| bigint` | Sample size behind EPAplay: the number of dropbacks (completions, incompletions, sacks and interceptions) the passer's value is computed over. 0 where EPAplay is null. |
+| `yardsdropback_n` | `number \| bigint` | Sample size behind yardsdropback: the number of dropbacks (completions, incompletions, sacks and interceptions) the passer's value is computed over. 0 where yardsdropback is null. |
+| `success_n` | `number \| bigint` | Sample size behind success: the number of dropbacks (completions, incompletions, sacks and interceptions) the passer's value is computed over. 0 where success is null. |
+| `comppct_n` | `number \| bigint` | Sample size behind comppct: the number of throws (including interceptions, excluding sacks) the passer's value is computed over. 0 where comppct is null. |
+| `yardsplay_n` | `number \| bigint` | Sample size behind yardsplay: the number of completions and incompletions (interceptions and sacks excluded) the passer's value is computed over. 0 where yardsplay is null. nfl-data's nfl_passing table counts its yardsplay_n over pass attempts instead: interceptions included, sacks still excluded. |
+| `detmer_n` | `number \| bigint` | Sample size behind detmer: the number of games the passer's value is computed over. 0 where detmer is null. |
+| `detmergame_n` | `number \| bigint` | Sample size behind detmergame: the number of games the passer's value is computed over. 0 where detmergame is null. |
+| `EPAgame_n` | `number \| bigint` | Sample size behind EPAgame: the number of games the passer's value is computed over. 0 where EPAgame is null. |
+| `yardsgame_n` | `number \| bigint` | Sample size behind yardsgame: the number of games the passer's value is computed over. 0 where yardsgame is null. |
+| `playsgame_n` | `number \| bigint` | Sample size behind playsgame: the number of games the passer's value is computed over. 0 where playsgame is null. |
+| `fbs_class` | `string` | Always 'NFL': the college tables' Power / Group classification column, kept so a filter shared with the college tables works. |
+| `position_group` | `string` | Position group from the season's ESPN roster (espn_cfb_rosters position_abbreviation): QB; RB (RB and FB); WR; TE; other for any other listed position. Null when the player is not on the season roster, is listed without a position ('-'), or is listed under two different groups. The cohort of the _pos_pct columns. |
+| `TEPA_pos_pct` | `number` | Percentile (0-100) of total EPA summed over every play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAgame_pos_pct` | `number` | Percentile (0-100) of EPA generated per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `EPAplay_pos_pct` | `number` | Percentile (0-100) of EPA generated per play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `success_pos_pct` | `number` | Percentile (0-100) of success rate across their plays among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `comppct_pos_pct` | `number` | Percentile (0-100) of completion percentage among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `yards_pos_pct` | `number` | Percentile (0-100) of total yards among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsplay_pos_pct` | `number` | Percentile (0-100) of yards per play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsgame_pos_pct` | `number` | Percentile (0-100) of yards per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `sack_adj_yards_pos_pct` | `number` | Percentile (0-100) of passing yards adjusted for sack yardage lost among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `yardsdropback_pos_pct` | `number` | Percentile (0-100) of yards per dropback among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `detmer_pos_pct` | `number` | Percentile (0-100) of detmer rating -- the composite passing-efficiency measure this pipeline publishes, named for the college passing-efficiency tradition among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `detmergame_pos_pct` | `number` | Percentile (0-100) of detmer rating expressed per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `passing_td_pos_pct` | `number` | Percentile (0-100) of passing touchdowns among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `pass_int_pos_pct` | `number` | Percentile (0-100) of interceptions thrown among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `sacked_pos_pct` | `number` | Percentile (0-100) of times sacked among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+| `cpoe_pos_pct` | `number` | Percentile (0-100) of the passer's completion percentage over expected among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group; null below it. |
+| `qb_epa_play_pos_pct` | `number` | Percentile (0-100) of the passer's QB EPA per dropback among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group; null below it. |
+| `epa_cpoe_composite_pos_pct` | `number` | Percentile (0-100) of the passer's EPA and CPOE composite among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group; null below it. |
+| `boom_rate_pos_pct` | `number` | Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. |
+
+## `loadNflPlayParticipants`
+
+Release: [espn_nfl_play_participants](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_play_participants) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_play_participants/play_participants_{season}.parquet`
+
+:::caution[Coverage]
+One row per play (unique game_id, play_id) with the players ESPN credits in each role: the first player of a role, and every player of it as a JSON list in text. Seasons 2014 to 2024 also carry five downed_by_* columns ESPN no longer sends (as published, ids as text), and earlier files lack the roles ESPN added later. Built by nfl-data. season is the starting calendar year.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2014); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflPlayParticipants({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_play_participants(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflPlayParticipantsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | ESPN game (event) id (Int64). |
+| `play_id` | `string` | ESPN play id (Int64), unique within the game; joins to the ESPN NFL play-by-play. |
+| `kicker_player_name` | `string` | Display name of the kicker -- the FIRST participant in that role on the play. |
+| `returner_player_name` | `string` | Display name of the player returning the kick or punt -- the FIRST participant in that role on the play. |
+| `tackler_player_name` | `string` | Display name of a defender credited with the tackle -- the FIRST participant in that role on the play. |
+| `rusher_player_name` | `string` | Display name of the ball carrier on a rush -- the FIRST participant in that role on the play. |
+| `assisted_by_player_name` | `string` | Display name of a defender credited with an assisted tackle -- the FIRST participant in that role on the play. |
+| `passer_player_name` | `string` | Display name of the passer -- the FIRST participant in that role on the play. |
+| `receiver_player_name` | `string` | Display name of the targeted receiver -- the FIRST participant in that role on the play. |
+| `penalized_player_name` | `string` | Display name of the penalized player -- the FIRST participant in that role on the play. |
+| `sacked_by_player_name` | `string` | Display name of a defender credited with the sack -- the FIRST participant in that role on the play. |
+| `punter_player_name` | `string` | Display name of the punter -- the FIRST participant in that role on the play. |
+| `other_player_name` | `string` | Display name of a participant ESPN lists with no more exact role: the first one listed on the play. ESPN lists this role from 2025. |
+| `pass_defender_player_name` | `string` | Display name of the defender credited with defending the pass -- the FIRST participant in that role on the play. |
+| `scorer_player_name` | `string` | Display name of the player credited with the score -- the FIRST participant in that role on the play. |
+| `pat_scorer_player_name` | `string` | Display name of the player credited with the point-after score -- the FIRST participant in that role on the play. |
+| `snapper_player_name` | `string` | Display name of the long snapper: the first one listed on the play. ESPN lists this role from 2024. |
+| `holder_player_name` | `string` | Display name of the holder on the kick: the first one listed on the play. ESPN lists this role from 2024. |
+| `kicker_player_id` | `string` | ESPN athlete id of the kicker -- the FIRST participant in that role on the play. |
+| `returner_player_id` | `string` | ESPN athlete id of the player returning the kick or punt -- the FIRST participant in that role on the play. |
+| `tackler_player_id` | `string` | ESPN athlete id of a defender credited with the tackle -- the FIRST participant in that role on the play. |
+| `rusher_player_id` | `string` | ESPN athlete id of the ball carrier on a rush -- the FIRST participant in that role on the play. |
+| `assisted_by_player_id` | `string` | ESPN athlete id of a defender credited with an assisted tackle -- the FIRST participant in that role on the play. |
+| `passer_player_id` | `string` | ESPN athlete id of the passer -- the FIRST participant in that role on the play. |
+| `receiver_player_id` | `string` | ESPN athlete id of the targeted receiver -- the FIRST participant in that role on the play. |
+| `penalized_player_id` | `string` | ESPN athlete id of the penalized player -- the FIRST participant in that role on the play. |
+| `sacked_by_player_id` | `string` | ESPN athlete id of a defender credited with the sack -- the FIRST participant in that role on the play. |
+| `punter_player_id` | `string` | ESPN athlete id of the punter -- the FIRST participant in that role on the play. |
+| `other_player_id` | `string` | ESPN athlete id of a participant ESPN lists with no more exact role: the first one listed on the play. ESPN lists this role from 2025. |
+| `pass_defender_player_id` | `string` | ESPN athlete id of the defender credited with defending the pass -- the FIRST participant in that role on the play. |
+| `scorer_player_id` | `string` | ESPN athlete id of the player credited with the score -- the FIRST participant in that role on the play. |
+| `pat_scorer_player_id` | `string` | ESPN athlete id of the player credited with the point-after score -- the FIRST participant in that role on the play. |
+| `snapper_player_id` | `string` | ESPN athlete id of the long snapper: the first one listed on the play. ESPN lists this role from 2024. |
+| `holder_player_id` | `string` | ESPN athlete id of the holder on the kick: the first one listed on the play. ESPN lists this role from 2024. |
+| `kicker_position_id` | `string` | ESPN position id of the kicker -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `returner_position_id` | `string` | ESPN position id of the player returning the kick or punt -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `tackler_position_id` | `string` | ESPN position id of a defender credited with the tackle -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `rusher_position_id` | `string` | ESPN position id of the ball carrier on a rush -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `assisted_by_position_id` | `string` | ESPN position id of a defender credited with an assisted tackle -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `passer_position_id` | `string` | ESPN position id of the passer -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `receiver_position_id` | `string` | ESPN position id of the targeted receiver -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `penalized_position_id` | `string` | ESPN position id of the penalized player -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `sacked_by_position_id` | `string` | ESPN position id of a defender credited with the sack -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `punter_position_id` | `string` | ESPN position id of the punter -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `other_position_id` | `string` | ESPN position id of a participant ESPN lists with no more exact role: the first one listed on the play. ESPN lists this role from 2025. |
+| `pass_defender_position_id` | `string` | ESPN position id of the defender credited with defending the pass -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `scorer_position_id` | `string` | ESPN position id of the player credited with the score -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `pat_scorer_position_id` | `string` | ESPN position id of the player credited with the point-after score -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `snapper_position_id` | `string` | ESPN position id of the long snapper: the first one listed on the play. ESPN lists this role from 2024. |
+| `holder_position_id` | `string` | ESPN position id of the holder on the kick: the first one listed on the play. ESPN lists this role from 2024. |
+| `kicker_player_names` | `string` | List of the display names of EVERY participant credited as the kicker on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `returner_player_names` | `string` | List of the display names of EVERY participant credited as the player returning the kick or punt on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `tackler_player_names` | `string` | List of the display names of EVERY participant credited as a defender credited with the tackle on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `rusher_player_names` | `string` | List of the display names of EVERY participant credited as the ball carrier on a rush on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `assisted_by_player_names` | `string` | List of the display names of EVERY participant credited as a defender credited with an assisted tackle on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `passer_player_names` | `string` | List of the display names of EVERY participant credited as the passer on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `receiver_player_names` | `string` | List of the display names of EVERY participant credited as the targeted receiver on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `penalized_player_names` | `string` | List of the display names of EVERY participant credited as the penalized player on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `sacked_by_player_names` | `string` | List of the display names of EVERY participant credited as a defender credited with the sack on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `punter_player_names` | `string` | List of the display names of EVERY participant credited as the punter on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `other_player_names` | `string` | Display names of every player listed in this role on the play (a participant ESPN lists with no more exact role), as a JSON list in one text value. ESPN lists this role from 2025. |
+| `pass_defender_player_names` | `string` | List of the display names of EVERY participant credited as the defender credited with defending the pass on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `scorer_player_names` | `string` | List of the display names of EVERY participant credited as the player credited with the score on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `pat_scorer_player_names` | `string` | List of the display names of EVERY participant credited as the player credited with the point-after score on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `snapper_player_names` | `string` | Display names of every player listed in this role on the play (the long snapper), as a JSON list in one text value. ESPN lists this role from 2024. |
+| `holder_player_names` | `string` | Display names of every player listed in this role on the play (the holder on the kick), as a JSON list in one text value. ESPN lists this role from 2024. |
+| `kicker_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the kicker on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `returner_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the player returning the kick or punt on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `tackler_player_ids` | `string` | List of the athlete ids of EVERY participant credited as a defender credited with the tackle on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `rusher_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the ball carrier on a rush on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `assisted_by_player_ids` | `string` | List of the athlete ids of EVERY participant credited as a defender credited with an assisted tackle on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `passer_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the passer on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `receiver_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the targeted receiver on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `penalized_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the penalized player on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `sacked_by_player_ids` | `string` | List of the athlete ids of EVERY participant credited as a defender credited with the sack on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `punter_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the punter on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `other_player_ids` | `string` | ESPN athlete ids of every player listed in this role on the play (a participant ESPN lists with no more exact role), as a JSON list in one text value. ESPN lists this role from 2025. |
+| `pass_defender_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the defender credited with defending the pass on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `scorer_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the player credited with the score on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `pat_scorer_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the player credited with the point-after score on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `snapper_player_ids` | `string` | ESPN athlete ids of every player listed in this role on the play (the long snapper), as a JSON list in one text value. ESPN lists this role from 2024. |
+| `holder_player_ids` | `string` | ESPN athlete ids of every player listed in this role on the play (the holder on the kick), as a JSON list in one text value. ESPN lists this role from 2024. |
+| `season` | `number \| bigint` | Season (Int64), keyed by its starting calendar year. |
+| `week` | `number \| bigint` | Week of the season as ESPN numbers it (Int64); it starts again at 1 in the postseason. |
+| `season_type` | `number \| bigint` | ESPN season type (Int64): 1 preseason, 2 regular season, 3 postseason. |
+| `nflverse_game_id` | `string` | nflverse game id (e.g. '2026_01_DAL_PHI'); null on the Pro Bowl, which nflverse does not list. |
+| `recoverer_player_name` | `string` | Display name of the player who recovered the fumble -- the FIRST participant in that role on the play. |
+| `fumbler_player_name` | `string` | Display name of the first (primary) player who fumbled on the play, from ESPN's per-play participants. |
+| `forced_by_player_name` | `string` | Display name of the defender who forced the fumble -- the FIRST participant in that role on the play. |
+| `recoverer_player_id` | `string` | ESPN athlete id of the player who recovered the fumble -- the FIRST participant in that role on the play. |
+| `fumbler_player_id` | `string` | ESPN athlete id of the first (primary) player who fumbled on the play. |
+| `forced_by_player_id` | `string` | ESPN athlete id of the defender who forced the fumble -- the FIRST participant in that role on the play. |
+| `recoverer_position_id` | `string` | ESPN position id of the player who recovered the fumble -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `fumbler_position_id` | `string` | ESPN position id of the fumbler -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `forced_by_position_id` | `string` | ESPN position id of the defender who forced the fumble -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `recoverer_player_names` | `string` | List of the display names of EVERY participant credited as the player who recovered the fumble on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `fumbler_player_names` | `string` | Display names of every player who fumbled on the play, as a list. |
+| `forced_by_player_names` | `string` | List of the display names of EVERY participant credited as the defender who forced the fumble on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `recoverer_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the player who recovered the fumble on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `fumbler_player_ids` | `string` | ESPN athlete ids of every player who fumbled on the play, as a list. |
+| `forced_by_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the defender who forced the fumble on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `pat_passer_player_name` | `string` | Display name of the passer on the point-after attempt -- the FIRST participant in that role on the play. |
+| `pat_passer_player_id` | `string` | ESPN athlete id of the passer on the point-after attempt -- the FIRST participant in that role on the play. |
+| `pat_passer_position_id` | `string` | ESPN position id of the passer on the point-after attempt -- the FIRST participant in that role on the play, as listed in the game's participants. |
+| `pat_passer_player_names` | `string` | List of the display names of EVERY participant credited as the passer on the point-after attempt on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `pat_passer_player_ids` | `string` | List of the athlete ids of EVERY participant credited as the passer on the point-after attempt on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. |
+| `blocker_player_name` | `string` | Display name of the player ESPN credits as the blocker -- the FIRST participant in that role on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_player_id` | `string` | ESPN athlete id of the player ESPN credits as the blocker -- the FIRST participant in that role on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_position_id` | `string` | ESPN position id of the player ESPN credits as the blocker -- the FIRST participant in that role on the play, as listed in the game's participants. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_player_names` | `string` | List of the display names of EVERY participant ESPN credits as the blocker on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `blocker_player_ids` | `string` | List of the athlete ids of EVERY participant ESPN credits as the blocker on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. |
+| `pat_rusher_player_name` | `string` | Display name of the player who ran for the conversion after a touchdown: the first one listed on the play. A season's file has it only when one was tried. |
+| `pat_rusher_player_id` | `string` | ESPN athlete id of the player who ran for the conversion after a touchdown: the first one listed on the play. A season's file has it only when one was tried. |
+| `pat_rusher_position_id` | `string` | ESPN position id of the player who ran for the conversion after a touchdown: the first one listed on the play. A season's file has it only when one was tried. |
+| `pat_rusher_player_names` | `string` | Display names of every player listed in this role on the play (the player who ran for the conversion after a touchdown), as a JSON list in one text value. A season's file has it only when one was tried. |
+| `pat_rusher_player_ids` | `string` | ESPN athlete ids of every player listed in this role on the play (the player who ran for the conversion after a touchdown), as a JSON list in one text value. A season's file has it only when one was tried. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

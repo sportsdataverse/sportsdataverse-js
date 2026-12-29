@@ -14,6 +14,7 @@ export { MULTI_TABLE_SECTIONS } from "./_frames.js";
 // chosen by `section`).
 export { parse_asa_goals_added_tables } from "./asa.js";
 export { parse_mls_standings_tables, parse_mls_match_tables } from "./mls_api.js";
+export { parse_mls_match_events_tables, parse_mls_match_commentary_tables } from "./mls_match_feed.js";
 export { parse_nwsl_lineups_tables } from "./nwsl_api.js";
 // Subscription families (pure JSON, browser-safe): PFF Developer API + NFL Pro.
 export {

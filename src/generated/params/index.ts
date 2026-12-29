@@ -494,6 +494,8 @@ export type {
   MlsContentSeasonParams,
   MlsContentSeasonsParams,
   MlsMatchParams,
+  MlsMatchCommentaryParams,
+  MlsMatchEventsParams,
   MlsSeasonMatchesParams,
   MlsSportapiClubPlayersParams,
   MlsSportapiClubsBySportecIdsParams,

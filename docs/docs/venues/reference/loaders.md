@@ -9,6 +9,7 @@ sidebar_position: 1
 - **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
+- **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
 
 :::
 
@@ -79,18 +80,19 @@ const rows = await sdv.venues.loadEspnVenues();
 | `n_games` | `number` | Games of those leagues there, scheduled ones included. |
 | `n_neutral_games` | `number` | How many of n_games were at a neutral site. |
 | `notes` | `string` | Null unless a curated placement needs an explanation. |
+| `nfl_stadium_id` | `string` | nflverse's code for the stadium ("DEN00"), its stadium_id; null for a venue it has no code for. Two venues can share one, as ESPN has two ids for some stadiums. |
 
 ## `loadGameLocations`
 
 Release: [game_locations](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/game_locations) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/game_locations/{league}_game_locations_{season}.parquet`
 
 :::caution[Coverage]
-One file per league (nba, wnba, mbb, wbb, cfb, nfl, nhl, mlb) and season: team_game_locations over the league's whole schedule, one row per team and game, built by `tools/build_game_locations.py`; the season being played is rebuilt daily. First seasons: 2001 cfb and mlb, 2002 nba, wnba and mbb, 2006 nfl, 2011 nhl, 2012 wbb. Hand-written loader: `venues/venues_loaders.py`.
+One file per league (nba, wnba, mbb, wbb, cfb, nfl, nhl, mlb, pwhl) and season: team_game_locations over the league's whole schedule, one row per team and game, built by `tools/build_game_locations.py`; the season being played is rebuilt daily. First seasons: 2001 cfb and mlb, 2002 nba, wnba and mbb, 2006 nfl, 2011 nhl, 2012 wbb, 2024 pwhl. Hand-written loader: `venues/venues_loaders.py`.
 :::
 
 | option | type | required | description |
 |---|---|---|---|
-| `league` | `string` | yes | one of `"nba"` (from 2002), `"wnba"` (from 2002), `"mbb"` (from 2002), `"wbb"` (from 2012), `"cfb"` (from 2001), `"nfl"` (from 2006), `"nhl"` (from 2011), `"mlb"` (from 2001) |
+| `league` | `string` | yes | one of `"nba"` (from 2002), `"wnba"` (from 2002), `"mbb"` (from 2002), `"wbb"` (from 2012), `"cfb"` (from 2001), `"nfl"` (from 2006), `"nhl"` (from 2011), `"mlb"` (from 2001), `"pwhl"` (from 2024) |
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2001) |
 | `columns` | `string[]` | no | read only these columns |
 | `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
@@ -108,16 +110,16 @@ const rows = await sdv.venues.loadGameLocations({ league: 'nba', seasons: 2025 }
 
 | col_name | type | description |
 |---|---|---|
-| `game_id` | `string` | Game id, as the league's schedule gives it (ESPN's, or the NHL's or MLB's own). |
-| `season` | `number \| bigint` | Season, as the league's schedule numbers it (ending year for the NBA, NHL and college basketball). |
+| `game_id` | `string` | Game id, as the league's schedule gives it (ESPN's, or the NHL's, MLB's or PWHL's own). |
+| `season` | `number \| bigint` | Season, as the league's schedule numbers it (ending year for the NBA, NHL, PWHL and college basketball). |
 | `season_type` | `number \| bigint` | Season type (2 regular season, 3 postseason). |
 | `game_date` | `Date` | Date of the game. |
 | `start_utc` | `Date` | Scheduled start in UTC; null when the schedule has no date. |
-| `team_id` | `string` | Id of the team the row describes (ESPN's, or the NHL's or MLB's own). |
+| `team_id` | `string` | Id of the team the row describes (ESPN's, or the NHL's, MLB's or PWHL's own). |
 | `opponent_id` | `string` | The opponent's id, from the same source as team_id. |
 | `is_home` | `boolean` | Whether the team is listed as the home team. |
-| `neutral_site` | `boolean` | Whether the site is neutral; includes the 2020 bubbles, which ESPN lists as home games. |
-| `venue_id` | `string` | Venue of the game, a row of load_espn_venues (for MLB, the Stats API's venue id); null when unknown. |
+| `neutral_site` | `boolean` | Whether the site is neutral; includes the 2020 bubbles, which ESPN lists as home games, and the PWHL's Takeover Tour. |
+| `venue_id` | `string` | Venue of the game, a row of load_espn_venues (for MLB, the Stats API's venue id; for the PWHL, HockeyTech's); null when unknown. |
 | `venue_source` | `string` | "schedule", or "home_venue" when the schedule named no venue. |
 | `home_venue_id` | `string` | Venue id of the team's home that season. |
 | `home_venue_source` | `string` | "schedule" (the team's most-used venue), "override" (from its nearest season that names venues) or "listed" (the building ESPN lists for the team today). |

@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 97 dataset loaders for `sdv.cfb`: each reads a published
+// 104 dataset loaders for `sdv.cfb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -82,6 +82,7 @@ import type {
   LoadNcaaMfbTeamsRow,
   LoadNcaaMfbTeamStatsRow,
   LoadNcaaMfbPlayerStatsRow,
+  LoadNcaaMfbPlayerDefenseRow,
   LoadNcaaMfbOfficialsRow,
   LoadNcaaMfbLinescoreRow,
   LoadCfbGroupsRow,
@@ -108,6 +109,12 @@ import type {
   LoadCfbAdvStTeamRow,
   LoadCfbAdvTacklesRow,
   LoadCfbAdvTeamUsageRow,
+  LoadCfbPaperIndexGamesRow,
+  LoadCfbMatchupFeaturesRow,
+  LoadCfbMatchupLineRow,
+  LoadCfbCoachesRow,
+  LoadCfbFuturesRow,
+  LoadCfbEventOddsRow,
 } from "../loader_rows/cfb.js";
 
 const LOAD_CFB_PBP: ReleaseLoaderDef = {"fn":"load_cfb_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_pbp/play_by_play_{season}.parquet","minSeason":2004};
@@ -1145,7 +1152,7 @@ const LOAD_CFB_ADJUSTED_BREAKDOWNS: ReleaseLoaderDef = {"fn":"load_cfb_adjusted_
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_adjusted_breakdowns
  *
- * Note: Seasons 2004+. 2004-2013 sit outside the tier fit (2014-2023): the frozen tiers and k apply to them unchanged. Play-by-play covers 67% of FBS-vs-FBS games in 2004 (50 teams have fewer than 6 games with play-by-play; 16 in 2005, 15 in 2006), 85% in 2005, 87% in 2006 and 90% in 2007 (97-100% from 2008), so before 2008 the opponent adjustment rests on partial schedules. On split-half reliability 2004 (only 20 of the 26 published breakdown-sides meet their tier's floor; standard-down defense 0.480) and 2007 (18 of 26; mean 0.492) fall below every 2014-2025 season, and success_rush offense's adjusted value is below 0.50 in 2009 (0.465) and 2010 (0.461). A 2026-10-11 audit found pre-2014 play-by-play yardage agreed poorly with the ESPN box score (2004-2006 near zero), before the 2026-11-22/23 rebuild and not re-measured since; these breakdowns use EPA, down and period, not yardage.
+ * Note: Seasons 2004+. 2004-2013 sit outside the tier fit (2014-2023): the frozen tiers and k apply to them unchanged. Play-by-play covers 67% of FBS-vs-FBS games in 2004 (50 teams have fewer than 6 games with play-by-play; 16 in 2005, 15 in 2006), 85% in 2005, 87% in 2006 and 90% in 2007 (97-100% from 2008), so before 2008 the opponent adjustment rests on partial schedules. On split-half reliability 2004 (only 20 of the 26 published breakdown-sides meet their tier's floor; standard-down defense 0.480) and 2007 (18 of 26; mean 0.492) fall below every 2014-2025 season, and success_rush offense's adjusted value is below 0.50 in 2009 (0.465) and 2010 (0.461). Early play-by-play yardage agrees poorly with the ESPN box score. Measured in December 2026 on the rebuilt files, a team's rushing yards match exactly in 12% of team-games in 2004, 5% in 2005, 11% in 2006, 32% in 2007 and 63% in 2014 (within 5 yards: 56%, 50%, 59%, 72% and 87%). These breakdowns use EPA, down and period, not yardage.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -1696,6 +1703,8 @@ const LOAD_NCAA_MFB_PLAYER_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_mfb_player
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_stats
  *
+ * Note: The statistics depend on the season. The 2013 to 2019 files only list who played, with no numbers; 2020 to 2024 have rushing, passing and receiving; defense, kicking and punt returns start in 2025. For tackles for loss, sacks and other defensive credits before 2025, use load_ncaa_mfb_player_defense.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2013); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
@@ -1710,6 +1719,30 @@ const LOAD_NCAA_MFB_PLAYER_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_mfb_player
 export const loadNcaaMfbPlayerStats = seasonLoader<LoadNcaaMfbPlayerStatsRow>(LOAD_NCAA_MFB_PLAYER_STATS);
 /** snake_case alias of {@link loadNcaaMfbPlayerStats} (py/R parity). */
 export const load_ncaa_mfb_player_stats = loadNcaaMfbPlayerStats;
+
+const LOAD_NCAA_MFB_PLAYER_DEFENSE: ReleaseLoaderDef = {"fn":"load_ncaa_mfb_player_defense","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mfb_player_defense/ncaa_mfb_player_defense_{season}.parquet","minSeason":2013};
+
+/**
+ * Load `ncaa_mfb_player_defense` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_defense
+ *
+ * Note: Tackles for loss, sacks, quarterback hurries, pass breakups, forced fumbles and fumble recoveries per player and game, counted from the stats.ncaa.org play text by cfb_ncaa_player_defense, for games of Division I teams. One row per player credited with at least one of them in a game, so a player with none has no row. These are not the official box score: they match the official team totals of 180 games from 2014 to 2019 in 92 to 99 percent of team-games, by statistic. Tackles are not counted; load_ncaa_mfb_player_stats has the official tackles, sacks and breakups from 2025 on. A sack that lost no yards counts as a sack but not as a tackle for loss, so sacks can be higher than tfl. Credits the text gives to nobody by name are on a TEAM row; drop it before ranking players. Names are as the page prints them and there is no player id, so one player can be spelled two ways from game to game. A game no player is credited in has no rows. Season is the year the season starts in.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2013); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2013.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadNcaaMfbPlayerDefense({ seasons: 2024 });
+ */
+export const loadNcaaMfbPlayerDefense = seasonLoader<LoadNcaaMfbPlayerDefenseRow>(LOAD_NCAA_MFB_PLAYER_DEFENSE);
+/** snake_case alias of {@link loadNcaaMfbPlayerDefense} (py/R parity). */
+export const load_ncaa_mfb_player_defense = loadNcaaMfbPlayerDefense;
 
 const LOAD_NCAA_MFB_OFFICIALS: ReleaseLoaderDef = {"fn":"load_ncaa_mfb_officials","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mfb_officials/ncaa_mfb_officials_{season}.parquet","minSeason":2013};
 
@@ -2325,3 +2358,147 @@ const LOAD_CFB_ADV_TEAM_USAGE: ReleaseLoaderDef = {"fn":"load_cfb_adv_team_usage
 export const loadCfbAdvTeamUsage = seasonLoader<LoadCfbAdvTeamUsageRow>(LOAD_CFB_ADV_TEAM_USAGE);
 /** snake_case alias of {@link loadCfbAdvTeamUsage} (py/R parity). */
 export const load_cfb_adv_team_usage = loadCfbAdvTeamUsage;
+
+const LOAD_CFB_PAPER_INDEX_GAMES: ReleaseLoaderDef = {"fn":"load_cfb_paper_index_games","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_paper_index_games/cfb_paper_index_games_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_paper_index_games` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_paper_index_games
+ *
+ * Note: One row per (game, team), two per game: the Paper Index (the win share each team's play deserved) and the eight margins it is fitted on, built from load_espn_cfb_pbp plays. Games need at least 20 scrimmage snaps on both sides. Shares are fitted on who won, so read them as a description of a finished game, not as a forecast; paper_index_span says which seasons the fit saw. Published 2004-2026.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbPaperIndexGames({ seasons: 2025 });
+ */
+export const loadCfbPaperIndexGames = seasonLoader<LoadCfbPaperIndexGamesRow>(LOAD_CFB_PAPER_INDEX_GAMES);
+/** snake_case alias of {@link loadCfbPaperIndexGames} (py/R parity). */
+export const load_cfb_paper_index_games = loadCfbPaperIndexGames;
+
+const LOAD_CFB_MATCHUP_FEATURES: ReleaseLoaderDef = {"fn":"load_cfb_matchup_features","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_features/cfb_matchup_features_{season}.parquet","minSeason":2014};
+
+/**
+ * Load `cfb_matchup_features` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_features
+ *
+ * Note: One row per (game, FBS team): what the team had done before kickoff. Every value is computed from the team's plays in games dated strictly before this one, on offense (off_) and against its opponents (def_), so the frame can feed a pregame model without look-ahead; a team's first game of the season is null. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale, so refit what was trained on them. Published 2014-2026.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2014.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbMatchupFeatures({ seasons: 2025 });
+ */
+export const loadCfbMatchupFeatures = seasonLoader<LoadCfbMatchupFeaturesRow>(LOAD_CFB_MATCHUP_FEATURES);
+/** snake_case alias of {@link loadCfbMatchupFeatures} (py/R parity). */
+export const load_cfb_matchup_features = loadCfbMatchupFeatures;
+
+const LOAD_CFB_MATCHUP_LINE: ReleaseLoaderDef = {"fn":"load_cfb_matchup_line","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_line/cfb_matchup_line_{season}.parquet","minSeason":2015};
+
+/**
+ * Load `cfb_matchup_line` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_line
+ *
+ * Note: One row per game between two FBS teams, wide: both teams' form before the game (the load_cfb_matchup_features blocks), last season's full-season figures (prev_), coaches, talent and returning production, pace, betting lines, weather, venue and opponent Elo. Bowl games are left out, College Football Playoff games kept. Two cautions for a pregame model: the quarterback columns name the season's actual main quarterback, known only afterwards, and team and venue details are the current ones for each school. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale. Published 2015-2026.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbMatchupLine({ seasons: 2025 });
+ */
+export const loadCfbMatchupLine = seasonLoader<LoadCfbMatchupLineRow>(LOAD_CFB_MATCHUP_LINE);
+/** snake_case alias of {@link loadCfbMatchupLine} (py/R parity). */
+export const load_cfb_matchup_line = loadCfbMatchupLine;
+
+const LOAD_CFB_COACHES: ReleaseLoaderDef = {"fn":"load_cfb_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_coaches/coaches_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_cfb_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_coaches
+ *
+ * Note: ESPN's college football head coaches as captured daily: one row per (snapshot day, coach), about 270 a day. A school can have more than one row on a day, so count teams on team_id. Published from the December 21, 2026 snapshot on. Snapshots are only added to; ESPN serves no history. season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbCoaches({ seasons: 2026 });
+ */
+export const loadCfbCoaches = seasonLoader<LoadCfbCoachesRow>(LOAD_CFB_COACHES);
+/** snake_case alias of {@link loadCfbCoaches} (py/R parity). */
+export const load_cfb_coaches = loadCfbCoaches;
+
+const LOAD_CFB_FUTURES: ReleaseLoaderDef = {"fn":"load_cfb_futures","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_futures/futures_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_cfb_futures` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_futures
+ *
+ * Note: ESPN's college football futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Every market so far is a team market, priced by DraftKings. A market still open repeats on every as_of_date, so filter to one snapshot before counting. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbFutures({ seasons: 2026 });
+ */
+export const loadCfbFutures = seasonLoader<LoadCfbFuturesRow>(LOAD_CFB_FUTURES);
+/** snake_case alias of {@link loadCfbFutures} (py/R parity). */
+export const load_cfb_futures = loadCfbFutures;
+
+const LOAD_CFB_EVENT_ODDS: ReleaseLoaderDef = {"fn":"load_cfb_event_odds","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_event_odds/event_odds_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_cfb_event_odds` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_event_odds
+ *
+ * Note: ESPN's college football pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, spread and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the starting calendar year; the file has no season column.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbEventOdds({ seasons: 2026 });
+ */
+export const loadCfbEventOdds = seasonLoader<LoadCfbEventOddsRow>(LOAD_CFB_EVENT_ODDS);
+/** snake_case alias of {@link loadCfbEventOdds} (py/R parity). */
+export const load_cfb_event_odds = loadCfbEventOdds;

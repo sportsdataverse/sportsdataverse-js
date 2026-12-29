@@ -23,7 +23,7 @@ export interface LoadMlbRe24MatrixRow {
 
 /** One row of `sdv.mlb.loadMlbWeTable` (`mlb_game_state`; sdv-py loader schema `load_mlb_we_table`). */
 export interface LoadMlbWeTableRow {
-  /** Inning number with the ninth and every extra inning collapsed into 9, so extras share the ninth-inning win-expectancy cells. `Int64` */
+  /** Inning number, with every inning past the scheduled ones as 10. Until December 2026 it stopped at 9 and mixed the ninth with extra innings. `Int64` */
   inning_capped?: number | bigint | null;
   /** Half of the inning in which the plate appearance occurred, either "top" (away team batting) or "bottom" (home team batting). `String` */
   half?: string | null;
@@ -33,6 +33,8 @@ export interface LoadMlbWeTableRow {
   outs_start?: number | bigint | null;
   /** Home score minus away score before the play, clipped to the range -6 through +6 so blowouts collapse into the end buckets. `Int64` */
   score_diff_bucket?: number | bigint | null;
+  /** Innings the game was scheduled for: 7 for most doubleheader games of 2020 and 2021, otherwise 9. `Int64` */
+  scheduled_innings?: number | bigint | null;
   /** Home team win expectancy before the play. `Float64` */
   home_win_exp?: number | null;
   /** Plate appearances observed in this state bucket, the sample size behind the Laplace-smoothed home_win_exp. `UInt32` */
@@ -61,7 +63,7 @@ export interface LoadMlbWpaRow {
 
 /** One row of `sdv.mlb.loadMlbLeverageIndex` (`mlb_game_state`; sdv-py loader schema `load_mlb_leverage_index`). */
 export interface LoadMlbLeverageIndexRow {
-  /** Inning number with the ninth and every extra inning collapsed into 9, the same buckets as load_mlb_we_table. `Int64` */
+  /** Inning number, with every inning past the scheduled ones as 10, the same buckets as load_mlb_we_table. `Int64` */
   inning_capped?: number | bigint | null;
   /** Half-inning, top (away team batting) or bottom (home team batting). `String` */
   half?: string | null;
@@ -71,6 +73,8 @@ export interface LoadMlbLeverageIndexRow {
   outs_start?: number | bigint | null;
   /** Home score minus away score before the play, clipped to the range -6 through +6. `Int64` */
   score_diff_bucket?: number | bigint | null;
+  /** Innings the game was scheduled for: 7 for most doubleheader games of 2020 and 2021, otherwise 9. `Int64` */
+  scheduled_innings?: number | bigint | null;
   /** Expected absolute change in home win expectancy that a plate appearance starting in this state causes (WE read from one table pooled over the 2015-2026 regular seasons; the game's result after its last PA), divided by the season's plate-appearance-weighted average of that quantity, so 1.0 is an average situation and 2.0 twice as pivotal. `Float64` */
   leverage_index?: number | null;
   /** Plate appearances observed in this state bucket that season, the sample behind leverage_index. `UInt32` */
@@ -181,6 +185,12 @@ export interface LoadMlbPitchesRow {
   trajectory?: string | null;
   /** Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. `String` */
   hardness?: string | null;
+  /** MLB team id of the team that challenged this pitch's ball or strike call (MLB's Automated Ball-Strike, or ABS, challenge system). Null when the feed records no challenge. Regular-season and postseason games have challenges from 2026. `Int64` (an id) */
+  abs_challenge_team_id?: string | null;
+  /** MLB player id of the batter, pitcher or catcher who challenged the call; null when the feed records no challenge. `Int64` (an id) */
+  abs_challenge_player_id?: string | null;
+  /** True when the challenge changed the call, False when the call stood, null when the feed records no challenge. `call_code` is the call after the challenge. `Boolean` */
+  abs_challenge_overturned?: boolean | null;
   /** True for each pitch of a plate appearance whose pitches look made up in MLB's own feed, 1988 to 1999 only: one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, in a long run of such plate appearances or through a 1999 game's extra innings. Intentional walks and hit batters among them are marked too. A SportsDataverse rule, not an MLB field; False means the rule did not find it. Leave these rows out of pitch counts. `Boolean` */
   is_placeholder?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
@@ -629,6 +639,8 @@ export interface LoadMlbOaaDirectionRow {
 export interface LoadMlbCatcherFramingRow {
   /** MLBAM identifier of the receiving catcher, taken from Savant's fielder_2 and published as a string rather than an integer. `String` (an id) */
   catcher_id?: string | null;
+  /** True on 2026 and later rows, when players could challenge a ball or strike call and Savant places the pitch at the middle of the plate against the ABS zone. Those seasons were left out when the model was fit and get their own rows. `Boolean` */
+  abs_era?: boolean | null;
   /** Called strikes plus balls the catcher received across the season, a pure workload count; the framing figures themselves sum only over the shadow-zone subset of these. `UInt32` */
   takes?: number | null;
   /** Runs saved by receiving, summing actual called strike minus modeled strike probability times that count's strike run value over shadow-zone takes only. `Float64` */
@@ -1443,7 +1455,7 @@ export interface LoadMlbParkDimensionsRow {
   turf_type?: string | null;
   /** Roof: "Open", "Retractable" or "Dome". `String` */
   roof_type?: string | null;
-  /** MLB's azimuthAngle: degrees clockwise from north of the line from home plate to center field (Fenway Park 45, Progressive Field 0). `Float64` */
+  /** MLB's azimuthAngle: degrees clockwise from north of the line from home plate to center field (Fenway Park 45, Progressive Field 0). Target Field and Truist Park are measured from USGS lidar instead, since MLB's values for them are wrong (see notes). `Float64` */
   azimuth_deg?: number | null;
   /** Elevation of the venue in feet above sea level. `Int32` */
   elevation_ft?: number | null;
@@ -1453,6 +1465,44 @@ export interface LoadMlbParkDimensionsRow {
   longitude?: number | null;
   /** Null unless a curated correction applies to the row; then which columns changed, from what to what, why, and the citation. `String` */
   notes?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbParkOutlines` (`mlb_parks`; sdv-py loader schema `load_mlb_park_outlines`). */
+export interface LoadMlbParkOutlinesRow {
+  /** League code of the table ("mlb"). `String` */
+  league?: string | null;
+  /** MLB Stats API venue id (venue.id in MLB game feeds and schedules); joins load_mlb_park_dimensions. `Int64` (an id) */
+  venue_id?: string | null;
+  /** First season the outline holds for, the first of the run of seasons around the survey in which the park's posted distances stayed the same. `Int32` */
+  valid_from?: number | null;
+  /** Last season the outline holds for; it grows each year while the park's posted distances stay the same. `Int32` */
+  valid_to?: number | null;
+  /** Degrees from the line through home plate and second base, -45 (left-field line) to 45 (right-field line), every half degree. `Float64` */
+  bearing_deg?: number | null;
+  /** Level distance in feet from the back tip of home plate to the wall at this bearing. At -45 and 45 it is the foul pole's, where the survey shows the pole. `Float64` */
+  distance_ft?: number | null;
+  /** Feet to the right of the line from home plate to second base (negative toward left field). `Float64` */
+  x_ft?: number | null;
+  /** Feet from home plate along the line to second base. `Float64` */
+  y_ft?: number | null;
+  /** Laser returns on the wall within a degree of the bearing; 0 where the wall is drawn straight across a gap. `Int32` */
+  returns?: number | null;
+  /** Name of the USGS lidar survey the outline was measured in. `String` */
+  survey?: string | null;
+  /** Day the survey was flown; null for older surveys whose files carry no date. `Date` */
+  surveyed_on?: Date | null;
+  /** Distance in feet from home plate to the left-field foul pole; null where the survey does not show it. `Float64` */
+  left_pole_ft?: number | null;
+  /** Distance in feet from home plate to the right-field foul pole; null where the survey does not show it. `Float64` */
+  right_pole_ft?: number | null;
+  /** Latitude of home plate in decimal degrees, from the same survey. `Float64` */
+  home_latitude?: number | null;
+  /** Longitude of home plate in decimal degrees, from the same survey. `Float64` */
+  home_longitude?: number | null;
+  /** Degrees clockwise from north of the line from home plate to second base. `Float64` */
+  azimuth_deg?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -2449,6 +2499,280 @@ export interface LoadMlbLahmanSalariesRow {
   player_id?: string | null;
   /** Salary for the season in US dollars, not adjusted for inflation. `Int64` */
   salary?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaSoftballGroups` (`ncaa_softball_groups`; sdv-py loader schema `load_ncaa_softball_groups`). */
+export interface LoadNcaaSoftballGroupsRow {
+  /** League code of the table ("ncaa_softball"); the prefix of every group_id in it. `String` */
+  league?: string | null;
+  /** SDV group id, {league}:{slug}. It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. `String` (an id) */
+  group_id?: string | null;
+  /** Hierarchy level of the group: "league", "subdivision", "conference" or "division". `String` */
+  level?: string | null;
+  /** First season in which the group had at least one member (calendar year). `Int32` */
+  first_season?: number | null;
+  /** Last season in which the group had at least one member (calendar year). `Int32` */
+  last_season?: number | null;
+  /** Builder notes on the group: the lineage decisions behind its group_id and any source caveats. `String` */
+  notes?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaSoftballGroupSeasons` (`ncaa_softball_groups`; sdv-py loader schema `load_ncaa_softball_group_seasons`). */
+export interface LoadNcaaSoftballGroupSeasonsRow {
+  /** League code of the table ("ncaa_softball"); the prefix of every group_id in it. `String` */
+  league?: string | null;
+  /** SDV group id, {league}:{slug}. It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. `String` (an id) */
+  group_id?: string | null;
+  /** Season the row describes (calendar year). `Int32` */
+  season?: number | null;
+  /** Hierarchy level of the group: "league", "subdivision", "conference" or "division". `String` */
+  level?: string | null;
+  /** Full name of the group as of that season -- the label in use then, not today's name. `String` */
+  name?: string | null;
+  /** Short display name of the group as of that season. `String` */
+  short_name?: string | null;
+  /** Abbreviation of the group as of that season. `String` */
+  abbreviation?: string | null;
+  /** group_id one level up as of that season (division -> conference -> subdivision -> league); null at the top level or where no higher group applied that season. `String` (an id) */
+  parent_group_id?: string | null;
+  /** Number of member teams in the group that season. `Int32` */
+  n_teams?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaSoftballGroupAliases` (`ncaa_softball_groups`; sdv-py loader schema `load_ncaa_softball_group_aliases`). */
+export interface LoadNcaaSoftballGroupAliasesRow {
+  /** League code of the table ("ncaa_softball"); the prefix of every group_id in it. `String` */
+  league?: string | null;
+  /** SDV group id, {league}:{slug}. It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. `String` (an id) */
+  group_id?: string | null;
+  /** Source that uses this label or id (in this table: ncaa, sdv); "sdv" marks SDV's own labels. `String` */
+  source?: string | null;
+  /** The source's own id for the group (ESPN group id, NCAA conf_id, CFBD id, MLB division id) when it has one; null otherwise. `String` (an id) */
+  source_id?: string | null;
+  /** Kind of label in value: "name", "short_name", "abbreviation", "slug" or "code". `String` */
+  name_kind?: string | null;
+  /** The label exactly as the source writes it; match a source's conference or division label against it to reach group_id. `String` */
+  value?: string | null;
+  /** First season the alias is valid for, inclusive (calendar year); null = unbounded. `Int32` */
+  valid_from?: number | null;
+  /** Last season the alias is valid for, inclusive (calendar year); null = unbounded (still in use). `Int32` */
+  valid_to?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaSoftballTeamGroupSeasons` (`ncaa_softball_groups`; sdv-py loader schema `load_ncaa_softball_team_group_seasons`). */
+export interface LoadNcaaSoftballTeamGroupSeasonsRow {
+  /** League code of the table ("ncaa_softball"); the prefix of every group_id in it. `String` */
+  league?: string | null;
+  /** Season of the membership (calendar year). `Int32` */
+  season?: number | null;
+  /** Team id as a string: the ESPN team id where ESPN covers the team, otherwise the league's own id; team_id_source says which. `String` (an id) */
+  team_id?: string | null;
+  /** Id space of team_id (in this table: ncaa_org, espn). The two overlap, so filter on this column before joining on team_id. `String` */
+  team_id_source?: string | null;
+  /** Team name as of that season, not today's. `String` */
+  team_name?: string | null;
+  /** SDV group_id of the team's subdivision that season (e.g. FBS / FCS, Division I); null where the league has no subdivision level. `String` (an id) */
+  subdivision_id?: string | null;
+  /** SDV group_id of the team's conference that season; null where the team had no conference (an independent, or a season played without conferences). `String` (an id) */
+  conference_id?: string | null;
+  /** SDV group_id of the team's division that season; null where the level does not apply. `String` (an id) */
+  division_id?: string | null;
+  /** Source the membership was taken from -- the most reliable per-season source for that era. `String` */
+  source?: string | null;
+  /** Whether ESPN's conference agreed with the membership; null when only one source covers the team and season (every season before 2026). `Boolean` */
+  sources_agree?: boolean | null;
+  /** Builder notes on the team-season, such as a source disagreement, a membership carried from another season's or sport's list, or ncaa_org_id=N on an ESPN copy. `String` */
+  notes?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbCoaches` (`espn_mlb_coaches`; sdv-py loader schema `load_mlb_coaches`). */
+export interface LoadMlbCoachesRow {
+  /** Day of the snapshot (Date, UTC). Every coach repeats on every snapshot, so filter to one as_of_date for the current list. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("mlb" on every row). `String` */
+  league?: string | null;
+  /** Season of the snapshot (Int64), the calendar year. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN coach id of the manager (Int64). `Int64` (an id) */
+  coach_id?: string | null;
+  /** Manager's first name. `String` */
+  first_name?: string | null;
+  /** Manager's last name. `String` */
+  last_name?: string | null;
+  /** ESPN team id of the team they coach (Int64); null when ESPN's coach record names no team (one manager a day so far). Joins to the ESPN MLB teams and schedule datasets. `Int64` (an id) */
+  team_id?: string | null;
+  /** Years of experience as a manager, as ESPN lists it (Int64). `Int64` */
+  experience?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbFutures` (`espn_mlb_futures`; sdv-py loader schema `load_mlb_futures`). */
+export interface LoadMlbFuturesRow {
+  /** Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("mlb" on every row). `String` */
+  league?: string | null;
+  /** Season the market belongs to (Int64), the calendar year. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. `Int64` (an id) */
+  future_id?: string | null;
+  /** Name of the futures market as ESPN writes it. `String` */
+  future_name?: string | null;
+  /** ESPN id of the sportsbook that set the price (Int64; 58 = ESPN BET on every row so far). `Int64` (an id) */
+  provider_id?: string | null;
+  /** Name of the sportsbook that set the price. `String` */
+  provider_name?: string | null;
+  /** ESPN athlete id of the player the price is for (Int64); null on every row so far, as all markets are team markets. `Int64` (an id) */
+  athlete_id?: string | null;
+  /** ESPN team id the price is for (Int64). `Int64` (an id) */
+  team_id?: string | null;
+  /** American price as ESPN writes it, a signed string ("+50000", "-150"). `String` */
+  value?: string | null;
+  /** value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. `Int64` */
+  odds_american?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbInjuries` (`espn_mlb_injuries`; sdv-py loader schema `load_mlb_injuries`). */
+export interface LoadMlbInjuriesRow {
+  /** UTC date the snapshot was taken. ESPN reports current state only, so the file stacks one snapshot per day (a rerun replaces that day's rows). `Date` */
+  as_of_date?: Date | null;
+  /** League code ("mlb" on every row). `String` */
+  league?: string | null;
+  /** Season ESPN's injuries payload reports (Int64), the calendar year. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN team id (Int64; joins to the ESPN roster and schedule assets). `Int64` (an id) */
+  team_id?: string | null;
+  /** Team's full display name on ESPN (e.g. Minnesota Twins). `String` */
+  team_display_name?: string | null;
+  /** ESPN identifier of the injury record. `Int64` (an id) */
+  injury_id?: string | null;
+  /** ESPN athlete id (Int64), recovered from the player-card link (or the headshot URL) because ESPN omits athlete.id on this endpoint. `Int64` (an id) */
+  athlete_id?: string | null;
+  /** Athlete's full name on ESPN. `String` */
+  athlete_display_name?: string | null;
+  /** Athlete's short name on ESPN (e.g. R. Helsley). `String` */
+  athlete_short_name?: string | null;
+  /** Position abbreviation (e.g. RP, CF). `String` */
+  athlete_position?: string | null;
+  /** Position name (e.g. Relief Pitcher). `String` */
+  athlete_position_name?: string | null;
+  /** Injury status as displayed (e.g. 15-Day-IL, Out). `String` */
+  status?: string | null;
+  /** Date and time ESPN gives the injury record, ISO 8601 in UTC (e.g. 2026-09-08T20:42Z); can be long before as_of_date. `String` */
+  injury_date?: string | null;
+  /** ESPN identifier of the injury status type. `Int64` (an id) */
+  type_id?: string | null;
+  /** ESPN constant naming the injury status (e.g. INJURY_STATUS_OUT). `String` */
+  type_name?: string | null;
+  /** Injury status abbreviation (e.g. IL15, O). `String` */
+  type_abbreviation?: string | null;
+  /** Injury status in words (e.g. out, 15-day IL). `String` */
+  type_description?: string | null;
+  /** Body part or kind of injury from ESPN's details object (e.g. Knee, Ankle). `String` */
+  detail_type?: string | null;
+  /** Body region of the injury; null in every MLB row published so far. `String` */
+  detail_location?: string | null;
+  /** Finer detail of the injury (e.g. Surgery, Strain); null when not given. `String` */
+  detail_detail?: string | null;
+  /** Side of the body injured (Left, Right or Not Specified); null when not given. `String` */
+  detail_side?: string | null;
+  /** Expected return date as ESPN lists it, a YYYY-MM-DD string. `String` */
+  detail_return_date?: string | null;
+  /** Fantasy-game status label (e.g. 15-Day IL, OUT). `String` */
+  detail_fantasy_status?: string | null;
+  /** Short news note on the injury. `String` */
+  short_comment?: string | null;
+  /** Longer news note on the injury. `String` */
+  long_comment?: string | null;
+  /** ESPN identifier of the injury record's source. `Int64` (an id) */
+  source_id?: string | null;
+  /** Where ESPN's injury record came from (e.g. basic/manual). `String` */
+  source_description?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbTransactions` (`espn_mlb_transactions`; sdv-py loader schema `load_mlb_transactions`). */
+export interface LoadMlbTransactionsRow {
+  /** Day the transaction was first captured (Date, UTC), not the day it happened; see transaction_date. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("mlb" on every row). `String` */
+  league?: string | null;
+  /** Season ESPN's transactions feed reported at capture (Int64), the calendar year. It is the same on every row of the file, so moves made before that season began carry it too. `Int64` */
+  season?: number | bigint | null;
+  /** Day ESPN dates the transaction, stored as midnight Pacific time in UTC (07:00 or 08:00 UTC). `Datetime(time_unit='us', time_zone='UTC')` */
+  transaction_date?: Date | null;
+  /** ESPN team id of the team that made the move (Int64); joins to the ESPN MLB teams and schedule datasets. `Int64` (an id) */
+  team_id?: string | null;
+  /** ESPN abbreviation of the team that made the move. `String` */
+  team_abbreviation?: string | null;
+  /** Team's full display name on ESPN (e.g. Minnesota Twins). `String` */
+  team_display_name?: string | null;
+  /** ESPN's text of the team's moves that day; one row can describe several moves and several players. `String` */
+  description?: string | null;
+  /** SHA-1 key of the row, unique in the file: it is how a move already captured is not added twice. `String` */
+  transaction_key?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaBaseballEspnTeamCrosswalk` (`ncaa_baseball_crosswalk`; sdv-py loader schema `load_ncaa_baseball_espn_team_crosswalk`). */
+export interface LoadNcaaBaseballEspnTeamCrosswalkRow {
+  /** Season of the team-season (the spring year, Int64), 2010-2026. `Int64` */
+  season?: number | bigint | null;
+  /** stats.ncaa.org org id of the school (Int64), stable across seasons (not the per-season team id). `Int64` (an id) */
+  ncaa_team_id?: string | null;
+  /** stats.ncaa.org per-season team id (Int64), the one in its team page links; null on 14 rows. `Int64` (an id) */
+  ncaa_season_team_id?: string | null;
+  /** stats.ncaa.org's name for the school (e.g. 'A&M-Corpus Christi'). `String` */
+  ncaa_team?: string | null;
+  /** Conference of the team that season, as stats.ncaa.org names it. `String` */
+  ncaa_conference?: string | null;
+  /** SDV group id of the team's conference that season (e.g. 'ncaa_baseball:sec'), mapped from ncaa_conference; null on 7 rows, all independents. `String` (an id) */
+  conference_id?: string | null;
+  /** ESPN college-baseball team id (Int64, cast from the published numeric string), e.g. 148 for Alabama; one ESPN id per school across seasons. `Int64` (an id) */
+  espn_team_id?: string | null;
+  /** ESPN's display name for the team (e.g. 'Akron Zips'): today's name, not the season's. `String` */
+  espn_display_name?: string | null;
+  /** ESPN's location name for the team (e.g. 'Akron'): today's name, not the season's. `String` */
+  espn_location?: string | null;
+  /** ESPN's team name field, the mascot (e.g. 'Zips'): today's name, not the season's. `String` */
+  espn_mascot?: string | null;
+  /** ESPN's abbreviation for the team (e.g. 'AKR'): today's, not the season's. `String` */
+  espn_abbreviation?: string | null;
+  /** How espn_team_id was found: 'exact' (the normalized stats.ncaa.org name matches one ESPN baseball team), 'school_hint' (the school's ESPN basketball name matches one) or 'alias' (checked by hand). `String` */
+  match_method?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaBaseballEspnSchools` (`ncaa_baseball_crosswalk`; sdv-py loader schema `load_ncaa_baseball_espn_schools`). */
+export interface LoadNcaaBaseballEspnSchoolsRow {
+  /** stats.ncaa.org org id of the school (Int64), stable across seasons; one row per id. `Int64` (an id) */
+  ncaa_team_id?: string | null;
+  /** stats.ncaa.org's name for the school in its latest D-I season (e.g. 'Abilene Christian'). `String` */
+  ncaa_team?: string | null;
+  /** First D-I baseball season of the school in the crosswalk (spring year, Int64), 2010 at the earliest; a school can have gaps between first_season and last_season. `Int64` */
+  first_season?: number | bigint | null;
+  /** Last D-I baseball season of the school in the crosswalk (spring year, Int64); 2026 for a current D-I program. `Int64` */
+  last_season?: number | bigint | null;
+  /** The school's ESPN college-baseball team id (Int64, cast from the published numeric string), e.g. 148 for Alabama. `Int64` (an id) */
+  espn_team_id?: string | null;
+  /** ESPN's display name for that team (e.g. 'Abilene Christian Wildcats'). `String` */
+  espn_display_name?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

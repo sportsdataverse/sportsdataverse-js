@@ -170,6 +170,23 @@ export function parse_yahoo_list(raw: unknown): ParserRow[] {
 }
 
 /**
+ * Parse a `playbookLeagueOdds` payload into one row per game = sdv-py's `parse_yahoo_league_odds`.
+ *
+ * The games sit under `data.leagues[].<league>Games`. College football puts a `conferences` list
+ * beside them, where the generic parser stops one level up, so this one takes the games of every
+ * league and leaves the conference list out. `[]` when the payload holds no games.
+ */
+export function parse_yahoo_league_odds(raw: unknown): ParserRow[] {
+  const data = isPlainObject(raw) ? raw.data : undefined;
+  const leagues = isPlainObject(data) && Array.isArray(data.leagues) ? data.leagues.filter(isPlainObject) : [];
+  return pyFrame(
+    leagues.flatMap((league) =>
+      Object.entries(league).flatMap(([key, rows]) => (key.endsWith("Games") && Array.isArray(rows) ? rows : []))
+    )
+  );
+}
+
+/**
  * Stats-query parser (seasonStats* / seasonTeamStats* / leagueStats* /
  * teamStatsLeadersV2): sdv-py's `parse_yahoo_shangrila_tables` returns one frame
  * per `data` collection; this returns its `leagues` frame (the leaders / team

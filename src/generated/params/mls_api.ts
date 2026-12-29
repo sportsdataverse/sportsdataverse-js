@@ -27,6 +27,12 @@ export type MlsContentSeasonsParams = OptionalParams<{ competition_sportec_id: n
 /** Params of `mls_match` (`GET https://stats-api.mlssoccer.com/matches/{match_id}`). */
 export type MlsMatchParams = RequiredParam<"match_id", number | string> & MlsApiControls;
 
+/** Params of `mls_match_commentary` (`GET https://stats-api.mlssoccer.com/matches/{match_id}/commentary`). */
+export type MlsMatchCommentaryParams = RequiredParam<"match_id", number | string> & OptionalParams<{ per_page: number | string; page_token: number | string }> & MlsApiControls;
+
+/** Params of `mls_match_events` (`GET https://stats-api.mlssoccer.com/matches/{match_id}/key_events`). */
+export type MlsMatchEventsParams = RequiredParam<"match_id", number | string> & OptionalParams<{ per_page: number | string; page_token: number | string }> & MlsApiControls;
+
 /** Params of `mls_season_matches` (`GET https://stats-api.mlssoccer.com/matches/seasons/{season_id}`). */
 export type MlsSeasonMatchesParams = RequiredParam<"season_id", number | string> & OptionalParams<{ match_date_gte: number | string; match_date_lte: number | string; competition_id: number | string; per_page: number | string; sort: number | string; series_name: number | string }> & MlsApiControls;
 

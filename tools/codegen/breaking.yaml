@@ -299,6 +299,12 @@ entries:
       One row per match for `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` (they gave one row per tournament, matches as JSON text), and the tournament itself for `yahoo_playbook_golf_tournament` (it gave a stat definition). Mirrors sdv-py #1879 and #1881. Raw mode is unchanged.
     changelog_anchor: yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows
   - version: "5.0.0"
+    surface: flat:yahoo
+    title: "Yahoo college football odds parsed: one row per game"
+    note: >-
+      `yahoo_playbook_league_odds({ league: 'ncaaf' })` gives one row per game, like the other leagues (it gave one row with every game as JSON text). Raw mode is unchanged.
+    changelog_anchor: yahoo-college-football-odds-parsed-one-row-per-game
+  - version: "5.0.0"
     surface: [flat:asa, flat:mls_api, flat:nwsl_api]
     title: "Five row types of ASA, MLS and NWSL are renamed after their table"
     note: >-
@@ -364,6 +370,12 @@ entries:
     note: >-
       TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`.
     changelog_anchor: six-columns-of-three-loader-row-types-are-retyped
+  - version: "5.0.0"
+    surface: loaders
+    title: "Two college play-by-play row types lose seven columns"
+    note: >-
+      TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry.
+    changelog_anchor: two-college-play-by-play-row-types-lose-seven-columns
   - version: "5.0.0"
     surface: flat:sports247_site_pages
     title: "247Sports site pages parsed: jerseys, colors and postal codes are text"

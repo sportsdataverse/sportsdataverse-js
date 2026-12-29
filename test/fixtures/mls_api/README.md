@@ -14,6 +14,11 @@ Real, trimmed responses from the three auth-free mlssoccer.com hosts, captured
 | `sportapi_match_single.json` | sportapi | `/api/matches/{matchId}` |
 | `sportapi_players_byclub.json` | sportapi | `/api/players/byClub/{clubId}` |
 | `dapi_seasons_query.json` | dapi | `/v2/content/en-us/seasons` |
+| `match_events.json` | stats-api | `/matches/MLS-MAT-0009HM/key_events` (saved 2026-12-25, whole: 84 events) |
+| `match_commentary.json` | stats-api | `/matches/MLS-MAT-0009HM/commentary` (saved 2026-12-26, whole: 87 items) |
+
+The two match feeds are copied from sportsdataverse-py@22e0d82e80 `tests/fixtures/mls_api/`; sdv-py's output on them is in
+`../py/oracle/mls_api.json.gz`.
 
 Row arrays are trimmed to three entries. Note these captures are the ground
 truth where the OpenAPI spec disagrees: `/competitions`, the seasons list, the

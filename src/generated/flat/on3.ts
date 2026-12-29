@@ -658,6 +658,10 @@ const DRAFTS_PLAYERS_DEF: WrapperDef = {
     {
       "name": "year",
       "queryKey": "year"
+    },
+    {
+      "name": "sport_key",
+      "queryKey": "sportKey"
     }
   ],
   "parser": "parse_on3_rdb",
@@ -671,6 +675,7 @@ const DRAFTS_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.org_key - `number | string` — the `{org_key}` path segment.
  * @param params.year - `number | string` — the `year` query parameter.
+ * @param params.sport_key - `number | string` — the `sportKey` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3DraftsPlayers({ org_key: '…' });
@@ -1011,6 +1016,10 @@ const NIL_COMPLIANCES_STATE_DEF: WrapperDef = {
     {
       "name": "state_key",
       "queryKey": "stateKey"
+    },
+    {
+      "name": "abr",
+      "queryKey": "abr"
     }
   ],
   "parser": "parse_on3_rdb",
@@ -1023,6 +1032,7 @@ const NIL_COMPLIANCES_STATE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.on3.com/public/rdb/v1/nil-compliances/state`
  *
  * @param params.state_key - `number | string` — the `stateKey` query parameter.
+ * @param params.abr - `number | string` — the `abr` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3NilCompliancesState({});
@@ -1110,6 +1120,14 @@ const ORGANIZATIONS_DRAFT_CLASS_BY_STATE_DEF: WrapperDef = {
     {
       "name": "page_size",
       "queryKey": "pageSize"
+    },
+    {
+      "name": "year",
+      "queryKey": "year"
+    },
+    {
+      "name": "sport_key",
+      "queryKey": "sportKey"
     }
   ],
   "parser": "parse_on3_rdb",
@@ -1124,6 +1142,8 @@ const ORGANIZATIONS_DRAFT_CLASS_BY_STATE_DEF: WrapperDef = {
  * @param params.organization_key - `number | string` — the `{organization_key}` path segment.
  * @param params.page - `number | string` — the `page` query parameter.
  * @param params.page_size - `number | string` — the `pageSize` query parameter.
+ * @param params.year - `number | string` — the `year` query parameter.
+ * @param params.sport_key - `number | string` — the `sportKey` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3OrganizationsDraftClassByState({ organization_key: '…' });
@@ -1153,6 +1173,14 @@ const ORGANIZATIONS_DRAFT_CLASS_BY_YEAR_DEF: WrapperDef = {
     {
       "name": "page_size",
       "queryKey": "pageSize"
+    },
+    {
+      "name": "year",
+      "queryKey": "year"
+    },
+    {
+      "name": "sport_key",
+      "queryKey": "sportKey"
     }
   ],
   "parser": "parse_on3_rdb",
@@ -1167,6 +1195,8 @@ const ORGANIZATIONS_DRAFT_CLASS_BY_YEAR_DEF: WrapperDef = {
  * @param params.organization_key - `number | string` — the `{organization_key}` path segment.
  * @param params.page - `number | string` — the `page` query parameter.
  * @param params.page_size - `number | string` — the `pageSize` query parameter.
+ * @param params.year - `number | string` — the `year` query parameter.
+ * @param params.sport_key - `number | string` — the `sportKey` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3OrganizationsDraftClassByYear({ organization_key: '…' });
@@ -1188,7 +1218,16 @@ const ORGANIZATIONS_DRAFT_COUNT_BY_STARS_DEF: WrapperDef = {
       "name": "organization_key"
     }
   ],
-  "queryParams": [],
+  "queryParams": [
+    {
+      "name": "year",
+      "queryKey": "year"
+    },
+    {
+      "name": "sport_key",
+      "queryKey": "sportKey"
+    }
+  ],
   "parser": "parse_on3_rdb",
   "returnsSchema": "native/on3/organizations_draft_count_by_stars"
 };
@@ -1199,6 +1238,8 @@ const ORGANIZATIONS_DRAFT_COUNT_BY_STARS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.on3.com/public/rdb/v1/organizations/{organization_key}/draft-count-by-stars`
  *
  * @param params.organization_key - `number | string` — the `{organization_key}` path segment.
+ * @param params.year - `number | string` — the `year` query parameter.
+ * @param params.sport_key - `number | string` — the `sportKey` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3OrganizationsDraftCountByStars({ organization_key: '…' });
@@ -1228,6 +1269,14 @@ const ORGANIZATIONS_DRAFT_COUNT_BY_YEAR_DEF: WrapperDef = {
     {
       "name": "page_size",
       "queryKey": "pageSize"
+    },
+    {
+      "name": "year",
+      "queryKey": "year"
+    },
+    {
+      "name": "sport_key",
+      "queryKey": "sportKey"
     }
   ],
   "parser": "parse_on3_rdb",
@@ -1242,6 +1291,8 @@ const ORGANIZATIONS_DRAFT_COUNT_BY_YEAR_DEF: WrapperDef = {
  * @param params.organization_key - `number | string` — the `{organization_key}` path segment.
  * @param params.page - `number | string` — the `page` query parameter.
  * @param params.page_size - `number | string` — the `pageSize` query parameter.
+ * @param params.year - `number | string` — the `year` query parameter.
+ * @param params.sport_key - `number | string` — the `sportKey` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3OrganizationsDraftCountByYear({ organization_key: '…' });
@@ -1267,6 +1318,10 @@ const ORGANIZATIONS_DRAFT_RANKING_SUMMARY_DEF: WrapperDef = {
     {
       "name": "year",
       "queryKey": "year"
+    },
+    {
+      "name": "sport_key",
+      "queryKey": "sportKey"
     }
   ],
   "parser": "parse_on3_rdb",
@@ -1280,6 +1335,7 @@ const ORGANIZATIONS_DRAFT_RANKING_SUMMARY_DEF: WrapperDef = {
  *
  * @param params.organization_key - `number | string` — the `{organization_key}` path segment.
  * @param params.year - `number | string` — the `year` query parameter.
+ * @param params.sport_key - `number | string` — the `sportKey` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3OrganizationsDraftRankingSummary({ organization_key: '…' });
@@ -1309,6 +1365,14 @@ const ORGANIZATIONS_DRAFTED_PLAYERS_DEF: WrapperDef = {
     {
       "name": "page_size",
       "queryKey": "pageSize"
+    },
+    {
+      "name": "year",
+      "queryKey": "year"
+    },
+    {
+      "name": "sport_key",
+      "queryKey": "sportKey"
     }
   ],
   "parser": "parse_on3_rdb",
@@ -1323,6 +1387,8 @@ const ORGANIZATIONS_DRAFTED_PLAYERS_DEF: WrapperDef = {
  * @param params.organization_key - `number | string` — the `{organization_key}` path segment.
  * @param params.page - `number | string` — the `page` query parameter.
  * @param params.page_size - `number | string` — the `pageSize` query parameter.
+ * @param params.year - `number | string` — the `year` query parameter.
+ * @param params.sport_key - `number | string` — the `sportKey` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3OrganizationsDraftedPlayers({ organization_key: '…' });

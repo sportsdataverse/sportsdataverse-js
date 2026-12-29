@@ -9,6 +9,7 @@ sidebar_position: 50
 - **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
+- **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
 
 :::
 
@@ -22,7 +23,7 @@ sidebar_position: 50
 
 # `sdv.nba` — dataset loaders
 
-68 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+90 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -75,6 +76,9 @@ sidebar_position: 50
 | [`loadNbaTeamCrosswalk`](#loadnbateamcrosswalk) | [nba_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_crosswalk) | 2002+ |
 | [`loadNbaPlayerCore`](#loadnbaplayercore) | [espn_nba_player_core](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_core) | 1994+ |
 | [`loadNbaPlayerImpact`](#loadnbaplayerimpact) | [nba_player_impact](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_player_impact) | 1997+ |
+| [`loadNbaBestStretches`](#loadnbabeststretches) | [nba_best_stretches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_best_stretches) | one asset |
+| [`loadNbaPlayersFromCollege`](#loadnbaplayersfromcollege) | [nba_college_to_pro](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_college_to_pro) | one asset |
+| [`loadNbaCollegeSeasons`](#loadnbacollegeseasons) | [nba_college_to_pro](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_college_to_pro) | one asset |
 | [`loadNbaCurrentImpact`](#loadnbacurrentimpact) | [nba_current_impact](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_current_impact) | 2007+ |
 | [`loadNbaShotValue`](#loadnbashotvalue) | [nba_shot_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_value) | 1997+ |
 | [`loadNbaShotXfg`](#loadnbashotxfg) | [nba_shot_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_value) | 1997+ |
@@ -99,6 +103,25 @@ sidebar_position: 50
 | [`loadNbaStatsShotQuality`](#loadnbastatsshotquality) | [nba_stats_shot_quality](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_shot_quality) | 2025+ |
 | [`loadNbaStatsTeamStrength`](#loadnbastatsteamstrength) | [nba_stats_team_strength](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_team_strength) | 1996+ |
 | [`loadNbaStatsZoneDefense`](#loadnbastatszonedefense) | [nba_stats_zone_defense](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_zone_defense) | 2025+ |
+| [`loadNbaOdds`](#loadnbaodds) | [yahoo_nba_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nba_odds) | 2026+ |
+| [`loadNbaStatsGravity`](#loadnbastatsgravity) | [nba_stats_gravity](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_gravity) | 2025+ |
+| [`loadNbaStatsLeverage`](#loadnbastatsleverage) | [nba_stats_leverage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_leverage) | 2025+ |
+| [`loadNbaOfficialSeasons`](#loadnbaofficialseasons) | [espn_nba_official_seasons](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_official_seasons) | 2000+ |
+| [`loadNbaGameTeamSplits`](#loadnbagameteamsplits) | [espn_nba_game_team_splits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_game_team_splits) | 2007+ |
+| [`loadNbaGamePlayerSplits`](#loadnbagameplayersplits) | [espn_nba_game_player_splits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_game_player_splits) | 2007+ |
+| [`loadNbaShotLineups`](#loadnbashotlineups) | [nba_shot_lineups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_lineups) | 1997+ |
+| [`loadNbaCoaches`](#loadnbacoaches) | [espn_nba_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_coaches) | 2027+ |
+| [`loadNbaFutures`](#loadnbafutures) | [espn_nba_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_futures) | 2027+ |
+| [`loadNbaEventOdds`](#loadnbaeventodds) | [espn_nba_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_event_odds) | 2027+ |
+| [`loadNbaInjuries`](#loadnbainjuries) | [espn_nba_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_injuries) | 2027+ |
+| [`loadNbaTransactions`](#loadnbatransactions) | [espn_nba_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_transactions) | 2027+ |
+| [`loadNbaStatsGameRotations`](#loadnbastatsgamerotations) | [nba_stats_game_rotations](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_rotations) | 2015+ |
+| [`loadNbaStatsGameHustle`](#loadnbastatsgamehustle) | [nba_stats_game_hustle](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_hustle) | 2015+ |
+| [`loadNbaTimeoutHabitsTeam`](#loadnbatimeouthabitsteam) | [nba_timeout_habits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_timeout_habits) | one asset |
+| [`loadNbaTimeoutHabitsCoach`](#loadnbatimeouthabitscoach) | [nba_timeout_habits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_timeout_habits) | one asset |
+| [`loadNbaGameStints`](#loadnbagamestints) | [nba_game_stints](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_game_stints) | 1997+ |
+| [`loadNbaGameUnits`](#loadnbagameunits) | [nba_game_units](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_game_units) | 1997+ |
+| [`loadNbaGameOnOff`](#loadnbagameonoff) | [nba_game_on_off](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_game_on_off) | 1997+ |
 
 ## `loadNbaPbp`
 
@@ -127,15 +150,15 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 
 | col_name | type | description |
 |---|---|---|
-| `game_play_number` | `number` | Sequential play number within the game. |
+| `game_play_number` | `number` | ESPN's play number within the game, starting at 1. Some plays are numbered out of step with the score. Season files carry the corrected order in order_index and in their row order: sort by order_index when the column is there, else by game_play_number. |
 | `id` | `string` | Id. |
 | `play_id` | `string` | ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. |
-| `sequence_number` | `number` | Sequence number representing a shot-possession (V3 PBP). |
+| `sequence_number` | `number` | ESPN's sequence number for the play. Don't sort by it: in most games some plays would move out of time order. Season files carry the corrected order in order_index; without that column, use game_play_number. |
 | `type_id` | `string` | Type identifier (numeric). |
 | `type_text` | `string` | Display text for the type field. |
 | `text` | `string` | Text description of the play / record. |
-| `away_score` | `number` | Away team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. |
-| `home_score` | `number` | Home team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. |
+| `away_score` | `number` | Away team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. |
+| `home_score` | `number` | Home team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. |
 | `period_number` | `number` | Numeric period (1-4 for quarters; 5+ for OT). |
 | `period_display_value` | `string` | Period display label (e.g. '1st Quarter', 'OT'). |
 | `clock_display_value` | `string` | Game clock display string (e.g. '8:32'). |
@@ -144,7 +167,7 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `team_id` | `string` | Unique team identifier. |
 | `athlete_id_1` | `string` | Primary athlete identifier (e.g. shooter). |
 | `athlete_id_2` | `string` | Secondary athlete identifier (e.g. assister / fouler). |
-| `athlete_id_3` | `string` | Athlete id 3. |
+| `athlete_id_3` | `string` | ESPN athlete id of the third player named on the play; usually null. |
 | `wallclock` | `string` | Wallclock. |
 | `shooting_play` | `boolean` | TRUE if the play was a shooting attempt. |
 | `coordinate_x_raw` | `number` | X coordinate as returned by the API before any adjustment. |
@@ -156,12 +179,12 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `season_type` | `number` | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
 | `home_team_id` | `string` | Unique identifier for the home team. |
 | `home_team_name` | `string` | Home team name. |
-| `home_team_mascot` | `string` | Home team mascot. |
+| `home_team_mascot` | `string` | Nickname of the home team, for example "Blue Devils". |
 | `home_team_abbrev` | `string` | Home team three-letter abbreviation. |
 | `home_team_name_alt` | `string` | Alternate home team name. |
 | `away_team_id` | `string` | Unique identifier for the away team. |
 | `away_team_name` | `string` | Away team name. |
-| `away_team_mascot` | `string` | Away team mascot. |
+| `away_team_mascot` | `string` | Nickname of the away team, for example "Tar Heels". |
 | `away_team_abbrev` | `string` | Away team three-letter abbreviation. |
 | `away_team_name_alt` | `string` | Alternate away team name. |
 | `game_spread` | `number` | The home team's line as ESPN gives it (negative = home favored, e.g. -5.5), the negation of home_team_spread. Null when the game has no line. |
@@ -178,8 +201,8 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `game_half` | `number` | Half of the game (1 or 2). |
 | `lag_qtr` | `number` | Quarter lag (the previous-play's quarter). |
 | `lead_qtr` | `number` | Quarter lead (the next-play's quarter). |
-| `lag_half` | `number` | A lag column on the half |
-| `lead_half` | `number` | A lead column on the half |
+| `lag_half` | `number` | Half of the previous play. |
+| `lead_half` | `number` | Half of the next play. |
 | `start_quarter_seconds_remaining` | `number` | Seconds remaining in the period at the start of the play. |
 | `start_half_seconds_remaining` | `number` | Seconds remaining in the half at the start of the play. |
 | `start_game_seconds_remaining` | `number` | Seconds remaining in the game at the start of the play. |
@@ -195,7 +218,7 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `athlete_name_2` | `string` | Name of the secondary athlete involved in the play (e.g. the assister or fouled player). |
 | `athlete_name_3` | `string` | Name of the tertiary athlete involved in the play. |
 | `type_abbreviation` | `string` | Type abbreviation. |
-| `score_source` | `string` | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). Absent from seasons published before the repair. Select it by name: it is the play-by-play builder's last column, but a release can carry columns after it. |
+| `score_source` | `string` | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). Absent from seasons published before the repair. Select it by name: it is the play-by-play builder's last column, but a release can carry columns after it. |
 | `order_index` | `number \| bigint` | 0-based position of the play in the placed order within its game (Int64); game_play_number keeps ESPN's array position. |
 | `order_repair` | `string` | The R1 / R2 repair that moved this row, in a game left to R1 / R2 or in a tick of a v3-placed game where no row aligned to v3: "andone_ft_after_basket" (R1, a made basket moved ahead of the foul and free throw of its own trip) or "putback_rebound_before_basket" (R2, a rebound moved ahead of its putback); null for a row no named repair moved, including every row v3 placement ordered. |
 | `order_source` | `string` | Per game: "v3_placement" when its rows were ordered inside each ESPN clock tick by the aligned stats.nba.com / stats.wnba.com v3 actions; otherwise the R1 / R2 result, "espn_array+R1/R2" when a repair moved any row, else "espn_array". The helper_\<lg\>_play_by_play builders give "espn_array+scores_kept" to a game they leave in array order because it keeps ESPN's posted scores although a move applies. |
@@ -267,7 +290,7 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `is_looseball_foul` | `boolean` | True on a loose-ball foul; False on other fouls and off fouls; null on a college foul whose text names no class. |
 | `turnover_type_std` | `string` | Canonical turnover type, read from the text first, then from ``type_text`` (not the college catch-all ``Lost Ball Turnover``): offensive_goaltending, out_of_bounds_bad_pass, out_of_bounds_lost_ball, out_of_bounds_step, bad_pass, lost_ball, offensive_foul, shot_clock, traveling, backcourt, three_seconds, five_seconds, eight_seconds, ten_seconds, palming, double_dribble, discontinued_dribble, kicked_ball, inbound, lane_violation, jump_ball_violation, illegal_assist, illegal_screen, basket_from_below, too_many_players, excess_timeout or out_of_bounds; unspecified when neither names one; null off turnovers. |
 | `is_live_ball_turnover` | `boolean` | True on a turnover the other team stole: its text names the stealer. False otherwise. |
-| `is_team_turnover` | `boolean` | True on a turnover charged to the team: no athlete_id_1 in a game whose plays name athletes, or text that starts ``Team``; False otherwise. |
+| `is_team_turnover` | `boolean` | True on a turnover charged to the team: no athlete_id_1, nor a player in rebound_player_name or turnover_player_name, in a game whose plays name athletes, o, or a player id ESPN uses for the team, or text that starts ``Team``; False otherwise. |
 | `violation_type` | `string` | Violation kind, from the text first, then from ``type_text``: kicked_ball, delay_of_game, defensive_goaltending, illegal_defense, jump_ball, lane, double_lane or no_violation; null on any other row, a violation scored as a turnover included. |
 | `timeout_type` | `string` | Timeout kind: official (an official or TV timeout), short, or full (full or regular); null off timeouts and on a timeout that names no kind. |
 | `challenge_outcome` | `string` | Ruling on a challenge or review row: overturned, stands (upheld) or supported, read from the text first (ESPN's college challenge types are swapped), then the type; null off those rows and on a review that names no ruling. |
@@ -275,11 +298,11 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `challenge_timeout_retained` | `boolean` | On a challenge or review row, True when the text says the team retains its timeout and False when it names the timeout otherwise; null when the text names no timeout. False off those rows. |
 | `is_offensive_rebound` | `boolean` | True on a rebound whose type or text says offensive; False otherwise. ESPN's ``Deadball Team Rebound`` never says offensive, so it is False there. |
 | `is_deadball_rebound` | `boolean` | True on a rebound whose type or text says dead ball; False otherwise. |
-| `is_team_play` | `boolean` | True on a rebound or turnover credited to the team (no athlete_id_1, in a game whose plays name athletes), or a rebound, turnover, field goal or free throw whose text says team (``team rebound``, a text starting ``Team``); False otherwise. |
+| `is_team_play` | `boolean` | True on a rebound or turnover credited to the team (no athlete_id_1, nor a player in rebound_player_name or turnover_player_name, in a game whose plays name athletes, or a player id ESPN uses for the team), or a rebound, turnover, field goal or free throw whose text says team (``team rebound``, a text starting ``Team``); False otherwise. |
 | `possession_start_type` | `string` | How the row's possession began: period_start for a period's first possession; otherwise the last hand-over since the previous possession began: after_made_fg, after_made_ft (not a technical or flagrant free throw, after which the ball stays), after_live_ball_turnover, after_dead_ball_turnover, after_jump_ball, or after_def_rebound for a missed shot or free throw that a player's rebound won (ESPN keys that rebound on the new possession); after_other_dead_ball when a team rebound won the miss (out of bounds, an inbound) or no hand-over came, unless a held ball opens the possession at the team rebound's clock (a tie-up on the rebound) or after no hand-over (after_jump_ball). Null on a row in no possession. |
 | `is_ato` | `boolean` | True on every row of a possession that begins after a team timeout (not an official one) called between the hand-over (or the possession's first-row rebound, or a held ball that opens it as after_jump_ball) and its first field-goal attempt, free throw or turnover; False otherwise; null on a row in no possession. |
 | `seconds_into_possession` | `number` | Period-clock seconds since the possession began, Float64: since the hand-over, the period's start for period_start (12:00 for an NBA quarter, 10:00 for a WNBA or women's college quarter, 20:00 for a half, 5:00 for an overtime), the rebound when the possession's first row is a rebound that won a miss, or the held ball that opens an after_jump_ball possession; never negative. Null on a row in no possession. |
-| `is_putback` | `boolean` | True on an unassisted field-goal attempt whose previous attempt, rebound, free throw or timeout is a live (not dead-ball) offensive rebound in the same possession at most 3 seconds earlier (a dead ball since means an inbound came first); False otherwise. |
+| `is_putback` | `boolean` | True on an unassisted field-goal attempt whose previous attempt, rebound, free throw, timeout, held ball or foul (other than one at the shot's own clock) is a player's live (not dead-ball) offensive rebound in the same possession at most 3 seconds earlier (a dead ball since means an inbound came first); False otherwise. |
 | `is_and_one` | `boolean` | True on a made field goal with a foul by the other team at its clock whose team then shoots the next free throw alone and regular (1 of 1) within 5 seconds, or listed that lone free throw just before the make at the same clock; False when that free throw is a technical or flagrant one, and on other rows; null where the next free throw names no n of m (older ESPN college finals: ``missed Free Throw.``). |
 | `ft_trip_id` | `string` | On free-throw rows, the trip, numbered 1, 2, ... in the game by its first row, Int32: a run of one team's free throws, each within 5 seconds of the last, in which the j-th 1 of m, 2 of m, ... of one kind and length make trip j (so rows out of order, two trips run together or a technical keyed inside a trip read right). Null off free throws. |
 | `ft_trip_kind` | `string` | The trip's kind, on its free-throw rows: technical or flagrant (the free throw, or the last foul within 5 seconds, says so), and_one, away_from_play, shooting (the other team's foul at that clock, or the last one within 5 seconds, is a shooting foul) or bonus (a classed non-shooting foul); null off free throws and when no foul tells the kind. |
@@ -290,14 +313,14 @@ const rows = await sdv.nba.loadNbaPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `is_foul_to_give` | `boolean` | True on a non-shooting defensive foul (personal, take, loose ball, blocking or inbound; never a transition take or clear-path foul, which give free throws and the ball at any count) that leaves the fouling team short of the penalty, with a shot clock (24 seconds) or less left in the period; False otherwise. Null on a row with no clock. |
 | `is_intentional_foul` | `boolean` | True on a non-shooting defensive foul by the trailing team, down 1 to 10 points before the play, in the last 60 seconds of regulation's last period or of an overtime (the foul to stop the clock, not the officials' intentional-foul call); False otherwise. Null on a row with no clock and in a game where no made shot moves the home score (a truncated frame). |
 | `two_for_one` | `string` | Pro quarters games only, on every row of the possession: the 2-for-1 choice when the change clock (the previous possession's last row in the period; a period's first possession, its own first row) falls in (33, 46] seconds: went when the first field-goal attempt leaves at least 27 seconds, held when not and the possession ends with 24 or fewer left, other otherwise. Null outside the window, on a row in no possession, and in college and halves games. |
-| `is_transition` | `boolean` | On every row of the possession: True when it starts after a made field goal or free throw, a defensive rebound or a live-ball turnover, has no team timeout before its first shot (is_ato), and gets that first field-goal attempt within 8 seconds (pro) or 10 (college) of the change clock; False otherwise; null on a row in no possession. |
+| `is_transition` | `boolean` | On every row of the possession: True when it starts after a made field goal or free throw, a defensive rebound or a live-ball turnover, has no team timeout before its first shot (is_ato), and gets that first field-goal attempt within 8 seconds (pro) or 10 (college) of the previous possession's last play (a substitution, timeout, foul or technical free throw logged after it does not count), or of its last row when the possession opens on the defensive rebound; False otherwise; null on a row in no possession. |
 | `is_garbage_time` | `boolean` | On every row of the possession: True when some row of it, in regulation's last period, has a margin of 25 or more with 10:00 or less left, 20 with 5:00, or 15 with 2:00 (bigballR's bands), or comes in an overtime with a margin of 15 or more. ESPN names no on-floor players, so bigballR's starters clause is not applied. False otherwise; null on a row in no possession. |
 | `possession_number` | `number \| bigint` | The play's possession, 1-based within the game, Int64: a field-goal attempt, a free throw that is not a technical, a turnover or a rebound names the offense, and a possession runs until such a play is the other team's or the period ends. Null on a play before its period's first play that names an offense. |
 | `offense_team_id` | `string` | ESPN team id of the possession's offense, Int32; null where possession_number is. |
 | `chance_number` | `number \| bigint` | 1 + the possession's offensive rebounds before this play (team rebounds included; not the dead-ball one between two free throws, one after a technical free throw or one with no time left). Null where possession_number is null. |
 | `is_second_chance_possession` | `boolean` | The play's possession has an offensive rebound (true on every play of it, before the rebound too). Null where possession_number is null. |
-| `is_second_chance_play` | `boolean` | The play is after the possession's first offensive rebound, to the end of the possession (chance_number \>= 2); the rebound itself is not. Defensive plays in the window are flagged but count nothing. Null where possession_number is null. |
-| `sc_play_pts` | `number \| bigint` | Points the offense scored on this play as a counted second-chance make: 2, 3 or 1 (a free throw), else 0. |
+| `is_second_chance_play` | `boolean` | The play is after the possession's first offensive rebound, to the end of the possession (chance_number \>= 2); the rebound itself is not, nor are the free throws of a technical called after the side's own basket. Defensive plays in the window are flagged but count nothing. Null where possession_number is null. |
+| `sc_play_pts` | `number \| bigint` | Points the offense scored on this play as a counted second-chance make: 2, 3 or 1 (a free throw), else 0. A free throw's row whose text tells other baskets too counts each: at least 1, less what the other team's score rose on the row, at most what the offense's rose. |
 
 ## `loadNbaPercentiles`
 
@@ -407,9 +430,9 @@ const rows = await sdv.nba.loadNbaPlayerBoxscore({ seasons: 2024 });
 | `points` | `number` | Points scored. |
 | `starter` | `boolean` | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | `ejected` | `boolean` | TRUE if the player was ejected from the game. |
-| `did_not_play` | `boolean` | TRUE if the player did not appear in the game. |
-| `reason` | `string` | Reason. |
-| `active` | `boolean` | TRUE if the row represents an active record (player / team / season). |
+| `did_not_play` | `boolean` | True when ESPN lists the player and they did not play; such a row has no minutes. To find who played, check minutes too: up to 300 rows a season (6,600 to 10,900 in 2006 to 2012) are false with no minutes. |
+| `reason` | `string` | ESPN's reason for not playing, such as an injury. Read it only when did_not_play is true: ESPN writes COACH'S DECISION for nearly every player who did play. Only 2013 on. |
+| `active` | `boolean` | True for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is false. Nobody is marked before 2002, nor in more than half of the 2002 team-games. |
 | `athlete_jersey` | `string` | Athlete jersey number. |
 | `athlete_short_name` | `string` | Athlete short display name. |
 | `athlete_headshot_href` | `string` | Athlete headshot image URL. |
@@ -434,6 +457,17 @@ const rows = await sdv.nba.loadNbaPlayerBoxscore({ seasons: 2024 });
 | `opponent_team_color` | `string` | Opponent team primary color (hex). |
 | `opponent_team_alternate_color` | `string` | Opponent team alternate color (hex). |
 | `opponent_team_score` | `number` | Opponent team's score. |
+| `sc_fga` | `number \| bigint` | Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). |
+| `sc_fgm` | `number \| bigint` | Second-chance field goals made. |
+| `sc_fg3a` | `number \| bigint` | Second-chance three-point attempts. |
+| `sc_fg3m` | `number \| bigint` | Second-chance threes made. |
+| `sc_fta` | `number \| bigint` | Second-chance free-throw attempts (the offense's technical free throws in the window included). |
+| `sc_ftm` | `number \| bigint` | Second-chance free throws made. |
+| `sc_fg_pts` | `number \| bigint` | Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. |
+| `sc_ft_pts` | `number \| bigint` | Second-chance free-throw points: sc_ftm. |
+| `sc_pts` | `number \| bigint` | The player's second-chance points: sc_fg_pts + sc_ft_pts. |
+| `sc_ast` | `number \| bigint` | Second-chance field goals the player assisted (the make's play text names them as the passer). |
+| `sc_fg_pct` | `number` | sc_fgm / sc_fga; null without an attempt. |
 
 ## `loadNbaSchedule`
 
@@ -462,31 +496,31 @@ const rows = await sdv.nba.loadNbaSchedule({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `id` | `string` | Id. |
+| `id` | `string` | ESPN game id, the same value as game_id. |
 | `uid` | `string` | ESPN UID string. |
 | `date` | `string` | Date in YYYY-MM-DD format. |
 | `attendance` | `number` | Reported attendance. |
-| `time_valid` | `boolean` | Time valid. |
+| `time_valid` | `boolean` | True when ESPN lists a confirmed start time; false when the time is still to be announced. |
 | `neutral_site` | `boolean` | Neutral site. |
 | `conference_competition` | `boolean` | Conference competition. |
 | `play_by_play_available` | `boolean` | ESPN's flag for whether play-by-play data is available for the game. |
-| `recent` | `boolean` | Recent. |
+| `recent` | `boolean` | ESPN's flag for a recently played game. |
 | `start_date` | `string` | Start date (YYYY-MM-DD). |
-| `broadcast` | `string` | Broadcast information string. |
+| `broadcast` | `string` | Networks and streams showing the game, separated by slashes. |
 | `highlights` | `string` | Stringified list of ESPN highlight-video entries for the game (each with ad bundle, title, links and similar metadata); "[]" when the game has no highlights. |
-| `notes_type` | `string` | Notes type. |
-| `notes_headline` | `string` | Notes headline. |
-| `broadcast_market` | `string` | Broadcast market label (e.g. 'national', 'home'). |
-| `broadcast_name` | `string` | Broadcast name. |
-| `type_id` | `string` | Type identifier (numeric). |
-| `type_abbreviation` | `string` | Type abbreviation. |
+| `notes_type` | `string` | Type of ESPN's note on the game ("event" for a named event or round); empty when there is none. |
+| `notes_headline` | `string` | ESPN's headline for the game, such as the tournament and round; empty when there is none. |
+| `broadcast_market` | `string` | Market of the listed broadcast ("national", "home" or "away"); empty when none is listed. |
+| `broadcast_name` | `string` | Network or stream of the listed broadcast; empty when none is listed. |
+| `type_id` | `string` | ESPN code for the kind of game; type_abbreviation spells it out. |
+| `type_abbreviation` | `string` | ESPN's kind of game, for example "STD" (standard), "ALLSTAR", "SEMI" or "FINAL" (a playoff round). |
 | `venue_id` | `string` | Unique venue identifier. |
 | `venue_full_name` | `string` | Venue full name. |
 | `venue_address_city` | `string` | Venue address city. |
 | `venue_indoor` | `boolean` | TRUE if the venue is indoors. |
-| `status_clock` | `number` | Status clock. |
-| `status_display_clock` | `string` | Status display clock. |
-| `status_period` | `number` | Status period. |
+| `status_clock` | `number` | Seconds left on the game clock when the schedule was read. |
+| `status_display_clock` | `string` | Game clock as text when the schedule was read, for example "0:00". |
+| `status_period` | `number` | Period the game had reached when the schedule was read; for a finished game, the last period played. |
 | `status_type_id` | `string` | ESPN's numeric game-status code, passed through unchanged. ESPN publishes no reference for these codes, so read status_type_name rather than hard-coding numbers. |
 | `status_type_name` | `string` | ESPN's game-status enum (STATUS_FINAL, STATUS_SCHEDULED, STATUS_POSTPONED, STATUS_CANCELED, ...), passed through unchanged. ESPN does not document the full set, and no value certifies an ordinary final as distinct from a forfeit or an awarded result. |
 | `status_type_state` | `string` | ESPN's coarse game state, passed through unchanged: pre, in or post. post covers every game that is over, whatever the reason. |
@@ -494,51 +528,53 @@ const rows = await sdv.nba.loadNbaSchedule({ seasons: 2024 });
 | `status_type_description` | `string` | ESPN's display text for the game status (for example "Final" or "Postponed"), passed through unchanged. |
 | `status_type_detail` | `string` | ESPN's longer status text, passed through unchanged; an overtime final reads like "Final/OT". |
 | `status_type_short_detail` | `string` | ESPN's short status text for scoreboards, passed through unchanged. |
-| `format_regulation_periods` | `number` | Format regulation periods. |
-| `home_id` | `string` | Unique identifier for home. |
-| `home_uid` | `string` | Home team's uid. |
+| `format_regulation_periods` | `number` | Periods in regulation: 2 for halves, 4 for quarters. |
+| `home_id` | `string` | ESPN team id of the home team. |
+| `home_uid` | `string` | ESPN universal id string of the home team. |
 | `home_location` | `string` | Home team's location. |
-| `home_name` | `string` | Home name. |
+| `home_name` | `string` | Nickname of the home team, for example "Blue Devils". |
 | `home_abbreviation` | `string` | Home team's abbreviation. |
-| `home_display_name` | `string` | Home display name. |
-| `home_short_display_name` | `string` | Home short display name. |
-| `home_color` | `string` | Color code (hex) for home. |
-| `home_alternate_color` | `string` | Color code (hex) for home alternate. |
-| `home_is_active` | `boolean` | Home team's is active. |
-| `home_venue_id` | `string` | Unique identifier for home venue. |
+| `home_display_name` | `string` | Full name of the home team, for example "Duke Blue Devils". |
+| `home_short_display_name` | `string` | Short name of the home team, for example "Duke". |
+| `home_color` | `string` | Primary color of the home team as a hex string without the leading "#". |
+| `home_alternate_color` | `string` | Secondary color of the home team as a hex string without the leading "#". |
+| `home_is_active` | `boolean` | ESPN's flag for whether the home team is an active program or franchise. |
+| `home_venue_id` | `string` | ESPN venue id of the home team's usual arena, not always where this game was played. |
 | `home_logo` | `string` | Home team logo URL. |
 | `home_score` | `number` | Home team's points as ESPN reports them: once the game is final, the full-game total including every overtime period. ESPN corrects a score in place, so this is the value ESPN showed when the release was last built. Not a final score until status_type_completed is true. |
-| `home_winner` | `boolean` | Home team's winner. |
+| `home_winner` | `boolean` | True when the home team won. |
 | `home_linescores` | `string` | Period-by-period points for the home team, stringified from ESPN's linescores array. |
 | `home_records` | `string` | Home team's records at game time (overall, home, away), stringified from ESPN. |
-| `away_id` | `string` | Unique identifier for away. |
-| `away_uid` | `string` | Away team's uid. |
+| `away_id` | `string` | ESPN team id of the away team. |
+| `away_uid` | `string` | ESPN universal id string of the away team. |
 | `away_location` | `string` | Away team's location. |
-| `away_name` | `string` | Away name. |
+| `away_name` | `string` | Nickname of the away team, for example "Tar Heels". |
 | `away_abbreviation` | `string` | Away team's abbreviation. |
-| `away_display_name` | `string` | Away display name. |
-| `away_short_display_name` | `string` | Away short display name. |
-| `away_color` | `string` | Color code (hex) for away. |
-| `away_alternate_color` | `string` | Color code (hex) for away alternate. |
-| `away_is_active` | `boolean` | Away team's is active. |
-| `away_venue_id` | `string` | Unique identifier for away venue. |
+| `away_display_name` | `string` | Full name of the away team, for example "North Carolina Tar Heels". |
+| `away_short_display_name` | `string` | Short name of the away team, for example "North Carolina". |
+| `away_color` | `string` | Primary color of the away team as a hex string without the leading "#". |
+| `away_alternate_color` | `string` | Secondary color of the away team as a hex string without the leading "#". |
+| `away_is_active` | `boolean` | ESPN's flag for whether the away team is an active program or franchise. |
+| `away_venue_id` | `string` | ESPN venue id of the away team's usual arena. |
 | `away_logo` | `string` | Away team logo URL. |
 | `away_score` | `number` | Away team's points as ESPN reports them: once the game is final, the full-game total including every overtime period. ESPN corrects a score in place, so this is the value ESPN showed when the release was last built. Not a final score until status_type_completed is true. |
-| `away_winner` | `boolean` | Away team's winner. |
+| `away_winner` | `boolean` | True when the away team won. |
 | `away_linescores` | `string` | Period-by-period points for the away team, stringified from ESPN's linescores array. |
 | `away_records` | `string` | Away team's records at game time (overall, home, away), stringified from ESPN. |
 | `game_id` | `string` | Unique game identifier. |
 | `season` | `number` | Season year. |
-| `season_type` | `number` | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| `season_type` | `number` | ESPN season phase: 2 for the regular season, 3 for the playoffs, 5 for the play-in. |
+| `home_logo_dark` | `string` | URL of the home team's logo variant for dark backgrounds. |
+| `away_logo_dark` | `string` | URL of the away team's logo variant for dark backgrounds. |
 | `venue_address_state` | `string` | Venue address state / region. |
-| `status_type_alt_detail` | `string` | Status type alt detail. |
-| `game_json` | `boolean` |  |
+| `status_type_alt_detail` | `string` | Overtime label for a game that went past regulation ("OT", "2OT"); null otherwise. |
+| `game_json` | `boolean` | True when the processed game file is available. |
 | `game_json_url` | `string` | URL of the game's processed JSON file in the sportsdataverse hoopR-nba raw data repository on GitHub. |
 | `game_date_time` | `Date` | Game start date/time (ISO 8601). |
 | `game_date` | `Date` | Game date (YYYY-MM-DD). |
-| `PBP` | `boolean` |  |
-| `team_box` | `boolean` | Team box. |
-| `player_box` | `boolean` | Player box. |
+| `PBP` | `boolean` | True when play-by-play is available for the game. |
+| `team_box` | `boolean` | True when a team box score is available for the game. |
+| `player_box` | `boolean` | True when a player box score is available for the game. |
 
 ## `loadNbaTeamBoxscore`
 
@@ -579,7 +615,7 @@ const rows = await sdv.nba.loadNbaTeamBoxscore({ seasons: 2024 });
 | `team_color` | `string` | Team primary color (hex without leading '#'). |
 | `team_alternate_color` | `string` | Team alternate color (hex without leading '#'). |
 | `team_logo` | `string` | Team logo image URL. |
-| `team_home_away` | `string` | Team home away. |
+| `team_home_away` | `string` | Whether the row's team was "home" or "away". |
 | `team_score` | `number` | Team's score / final score. |
 | `team_winner` | `boolean` | TRUE if the team won this game. |
 | `assists` | `number` | Total assists. |
@@ -603,25 +639,54 @@ const rows = await sdv.nba.loadNbaTeamBoxscore({ seasons: 2024 });
 | `three_point_field_goal_pct` | `number` | Three-point field goal percentage (0-1). |
 | `three_point_field_goals_made` | `number` | Three-point field goals made. |
 | `three_point_field_goals_attempted` | `number` | Three-point field goal attempts. |
-| `total_rebounds` | `number` | Total rebounds. |
+| `total_rebounds` | `number` | Offensive plus defensive rebounds. |
 | `total_technical_fouls` | `number` | Total technical fouls (player + team). |
 | `total_turnovers` | `number` | Total turnovers (player + team). |
-| `turnover_points` | `string` | Turnover points. |
+| `turnover_points` | `string` | Points scored off the opponent's turnovers. |
 | `turnovers` | `number` | Total turnovers. |
 | `opponent_team_id` | `string` | Unique identifier for the opponent team. |
-| `opponent_team_uid` | `string` | Opponent team uid. |
-| `opponent_team_slug` | `string` | Opponent team slug. |
+| `opponent_team_uid` | `string` | ESPN universal id string of the opponent. |
+| `opponent_team_slug` | `string` | URL slug of the opponent. |
 | `opponent_team_location` | `string` | Opponent team city / location. |
 | `opponent_team_name` | `string` | Opponent team display name. |
 | `opponent_team_abbreviation` | `string` | Opponent team abbreviation. |
 | `opponent_team_display_name` | `string` | Opponent team full display name. |
-| `opponent_team_short_display_name` | `string` | Opponent team short display name. |
+| `opponent_team_short_display_name` | `string` | Short name of the opponent. |
 | `opponent_team_color` | `string` | Opponent team primary color (hex). |
 | `opponent_team_alternate_color` | `string` | Opponent team alternate color (hex). |
 | `opponent_team_logo` | `string` | Opponent team logo URL. |
 | `opponent_team_score` | `number` | Opponent team's score. |
-| `lead_changes` | `string` | Lead changes. |
+| `lead_changes` | `string` | Times the lead changed hands in the game. |
 | `lead_percentage` | `string` | Percentage of the game the team held the lead, from ESPN's team box score stats. |
+| `sc_poss` | `number \| bigint` | Possessions with an offensive rebound. |
+| `sc_fga` | `number \| bigint` | Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). |
+| `sc_fgm` | `number \| bigint` | Second-chance field goals made. |
+| `sc_fg3a` | `number \| bigint` | Second-chance three-point attempts. |
+| `sc_fg3m` | `number \| bigint` | Second-chance threes made. |
+| `sc_fta` | `number \| bigint` | Second-chance free-throw attempts (the offense's technical free throws in the window included). |
+| `sc_ftm` | `number \| bigint` | Second-chance free throws made. |
+| `sc_fg_pts` | `number \| bigint` | Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. |
+| `sc_ft_pts` | `number \| bigint` | Second-chance free-throw points: sc_ftm. |
+| `sc_pts` | `number \| bigint` | Second-chance points from the running score: the rise of the offense's highest score so far on each play after its first offensive rebound, to the end of the possession. The game story's second_chance_points. |
+| `sc_ast` | `number \| bigint` | Assisted second-chance field goals: makes whose play text credits an assist and names the passer. |
+| `sc_pts_unattributed` | `number \| bigint` | sc_pts - sc_fg_pts - sc_ft_pts: 0 unless the feed's running score and its plays disagree (a stale or corrected score row). |
+| `sc_fg_pct` | `number` | sc_fgm / sc_fga; null without an attempt. |
+| `sc_fg3_pct` | `number` | sc_fg3m / sc_fg3a; null without an attempt. |
+| `sc_ft_pct` | `number` | sc_ftm / sc_fta; null without an attempt. |
+| `sc_ppp` | `number` | Second-chance points per second-chance possession, sc_pts / sc_poss; null without one. |
+| `opp_sc_poss` | `number \| bigint` | The opponent's sc_poss. |
+| `opp_sc_fga` | `number \| bigint` | The opponent's sc_fga. |
+| `opp_sc_fgm` | `number \| bigint` | The opponent's sc_fgm. |
+| `opp_sc_fg3a` | `number \| bigint` | The opponent's sc_fg3a. |
+| `opp_sc_fg3m` | `number \| bigint` | The opponent's sc_fg3m. |
+| `opp_sc_fta` | `number \| bigint` | The opponent's sc_fta. |
+| `opp_sc_ftm` | `number \| bigint` | The opponent's sc_ftm. |
+| `opp_sc_fg_pts` | `number \| bigint` | The opponent's sc_fg_pts. |
+| `opp_sc_ft_pts` | `number \| bigint` | The opponent's sc_ft_pts. |
+| `opp_sc_pts` | `number \| bigint` | The opponent's sc_pts. |
+| `opp_sc_ast` | `number \| bigint` | The opponent's sc_ast. |
+| `opp_sc_fg_pct` | `number` | The opponent's sc_fg_pct. |
+| `opp_sc_ppp` | `number` | The opponent's sc_ppp. |
 
 ## `loadNbaGameRosters`
 
@@ -664,10 +729,10 @@ const rows = await sdv.nba.loadNbaGameRosters({ seasons: 2002 });
 | `athlete_position` | `string` | Athlete position. |
 | `athlete_headshot` | `string` | URL of the player's headshot image. |
 | `starter` | `boolean` | TRUE if the player was in the starting lineup; FALSE otherwise. |
-| `did_not_play` | `boolean` | TRUE if the player did not appear in the game. |
-| `active` | `boolean` | TRUE if the row represents an active record (player / team / season). |
+| `did_not_play` | `boolean` | True when ESPN lists the player and they did not play. Some rows are false for a player with no minutes; the player box score has the minutes. |
+| `active` | `boolean` | True for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is false. Nobody is marked before 2002, nor in more than half of the 2002 team-games. |
 | `ejected` | `boolean` | TRUE if the player was ejected from the game. |
-| `reason` | `string` | Reason. |
+| `reason` | `string` | ESPN's reason for not playing, such as an injury. Read it only when did_not_play is true: ESPN writes COACH'S DECISION for nearly every player who did play. Empty before 2013. |
 
 ## `loadNbaOfficials`
 
@@ -895,10 +960,10 @@ const rows = await sdv.nba.loadNbaDraft({ seasons: 2025 });
 | col_name | type | description |
 |---|---|---|
 | `season` | `number` | Season year. |
-| `round` | `number` | Tournament / playoff round. |
+| `round` | `number` | Draft round the pick was made in, starting at 1. |
 | `round_display_name` | `string` | ESPN's display label for the draft round a pick belongs to, read from the round object's displayName; the NBA payload supplies no round metadata, so this is null for every released season 2003 through 2025. |
 | `pick` | `number` | Pick number within the round. |
-| `overall_pick` | `number` | Overall pick. |
+| `overall_pick` | `number` | Pick number counted across all rounds. |
 | `pick_traded` | `string` | ESPN's traded flag for the pick, carried through as a string rather than a boolean; every released NBA row reads FALSE, so it does not currently identify traded picks. |
 | `pick_notes` | `string` | Free-text note ESPN can attach to a pick, read from the pick's notes or note field; the NBA draft payload never populates it, so it is null across all released seasons. |
 | `athlete_id` | `string` | Unique athlete identifier (ESPN). |
@@ -914,9 +979,9 @@ const rows = await sdv.nba.loadNbaDraft({ seasons: 2025 });
 | `athlete_position_abbreviation` | `string` | Athlete position abbreviation (G / F / C). |
 | `athlete_position_name` | `string` | Athlete position ('Guard', 'Forward', 'Center'). |
 | `athlete_headshot_href` | `string` | Athlete headshot image URL. |
-| `college_id` | `string` | Unique identifier for college. |
-| `college_name` | `string` | College / pre-draft team. |
-| `college_short_name` | `string` |  |
+| `college_id` | `string` | ESPN id of the player's college; null when ESPN lists none. |
+| `college_name` | `string` | Name of the player's college; null when ESPN lists none. |
+| `college_short_name` | `string` | Short name of the player's college; null when ESPN lists none. |
 | `college_abbreviation` | `string` | Abbreviation of the drafted player's college taken from the pick's nested college block; the ESPN NBA draft feed omits that block entirely, so this and the other college columns are null throughout. |
 | `team_id` | `string` | Unique team identifier. |
 | `team_uid` | `string` | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
@@ -1081,6 +1146,10 @@ const rows = await sdv.nba.loadNbaStatsSchedules({ seasons: 2025 });
 
 Release: [nba_stats_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_coaches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_coaches/coaches_{season + 1}.parquet`
 
+:::caution[Coverage]
+Each file is the staff list stats.nba.com gave when the season was captured. For a finished season that is usually after it ended, so the list can hold the next season's hires and leave out a coach replaced during the season: ``load_nba_stats_coaches(2020)`` lists Ime Udoka at Boston, who took over for 2021-22. Don't use it to say who coached a season's games; ``nba_coach_seasons`` works that out.
+:::
+
 Pass the season's START year (e.g. `1996` for the 1996-97 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
 
 | option | type | required | description |
@@ -1108,7 +1177,7 @@ const rows = await sdv.nba.loadNbaStatsCoaches({ seasons: 2025 });
 | `first_name` | `string` | Player's first name. |
 | `last_name` | `string` | Player's last name. |
 | `coach_name` | `string` | Coach's full name. |
-| `is_assistant` | `number \| bigint` | Numeric flag from the NBA Stats API distinguishing assistants from head coaches. |
+| `is_assistant` | `number \| bigint` | Staff-role code, not a yes/no flag: 1 head coach, 2 assistant coach (0 in the 1996-97 to 1998-99 files). Higher codes include other coaches (15 interim head coach, 9 associate head coach) and trainers, so filter on coach_type, which names the role. |
 | `coach_type` | `string` | Coach role description (e.g. "Head Coach", "Assistant Coach"). |
 | `sort_sequence` | `number \| bigint` | Sort order of the coach within the team's staff listing. |
 | `sub_sort_sequence` | `number \| bigint` | Secondary sort order within the coach type. |
@@ -1316,6 +1385,16 @@ const rows = await sdv.nba.loadNbaStatsLineups({ seasons: 2025 });
 | `pfd_rank` | `number \| bigint` | League rank of the row's personal fouls drawn for the season and split. |
 | `pts_rank` | `number \| bigint` | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | `number \| bigint` | League rank of the row's plus-minus point differential while on the floor for the season and split. |
+| `fta_rate` | `number` | The lineup's free-throw attempts per field-goal attempt, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_efg_pct` | `number` | Opponents' effective field-goal percentage while the lineup is on the court, as a decimal (made threes count one and a half times). Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_fta_rate` | `number` | Opponents' free-throw attempts per field-goal attempt while the lineup is on the court, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_tov_pct` | `number` | Opponents' turnovers per possession while the lineup is on the court, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_oreb_pct` | `number` | Share of available offensive rebounds the opponents get while the lineup is on the court, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `fta_rate_rank` | `number \| bigint` | League rank of the row's fta_rate; 1 is the highest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_efg_pct_rank` | `number \| bigint` | League rank of the row's opp_efg_pct; 1 is the lowest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_fta_rate_rank` | `number \| bigint` | League rank of the row's opp_fta_rate; 1 is the lowest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_tov_pct_rank` | `number \| bigint` | League rank of the row's opp_tov_pct; 1 is the highest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_oreb_pct_rank` | `number \| bigint` | League rank of the row's opp_oreb_pct; 1 is the lowest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
 | `pts_off_tov` | `number` | Points scored off opponent turnovers over the split. |
 | `pts_2nd_chance` | `number` | Second-chance points over the split. |
 | `pts_fb` | `number` | Fast-break points over the split. |
@@ -1587,6 +1666,55 @@ const rows = await sdv.nba.loadNbaStatsPbp({ seasons: 2025, columns: ['game_id',
 | `is_jump_ball` | `boolean` | Whether the event is a jump ball. |
 | `is_timeout` | `boolean` | Whether the event is a timeout. |
 | `is_period` | `boolean` | Whether the event is a period start or end marker. |
+| `order_repair` | `string` | The event-order repair that moved this row, when one did: sub_before_last_ft, putback_reb_before_make, reb_after_its_miss, replay_at_typed_position, period_row_at_typed_position, ft_in_typed_order, ft_in_trip_order or own_sub_after_own_events; null on a row left in its period, clock and action_id order. |
+| `is_steal` | `boolean` | True on a v3 steal row (an empty action_type, X STEAL (n STL)); the turnover just before it is is_live_ball_turnover. False otherwise. |
+| `is_block` | `boolean` | True on a v3 block row (an empty action_type, X BLOCK (n BLK)); the miss just before it is is_blocked. False otherwise. |
+| `shot_family` | `string` | Family of the field-goal attempt from sub_type, first match wins: heave, dunk, tip, hook, layup (a finger roll too), else jump_shot; the ESPN vocabulary. Null off field goals. |
+| `is_driving` | `boolean` | True when the field-goal attempt's sub_type says driving (Driving Layup Shot); False otherwise, and off field goals. |
+| `is_pullup` | `boolean` | True when the field-goal attempt's sub_type says pull-up (Pullup Jump Shot); False otherwise, and off field goals. |
+| `is_step_back` | `boolean` | True when the field-goal attempt's sub_type says step-back (Step Back Jump Shot); False otherwise, and off field goals. |
+| `is_floater` | `boolean` | True when the field-goal attempt's sub_type says floater (Floating Jump Shot); False otherwise, and off field goals. |
+| `is_turnaround` | `boolean` | True when the field-goal attempt's sub_type says turnaround (Turnaround Jump Shot); False otherwise, and off field goals. |
+| `is_fadeaway` | `boolean` | True when the field-goal attempt's sub_type says fadeaway (Fade Away Jump Shot); False otherwise, and off field goals. |
+| `is_running` | `boolean` | True when the field-goal attempt's sub_type says running (Running Layup Shot); False otherwise, and off field goals. |
+| `is_cutting` | `boolean` | True when the field-goal attempt's sub_type says cutting (Cutting Dunk Shot); False otherwise, and off field goals. |
+| `is_alley_oop` | `boolean` | True when the field-goal attempt's sub_type says alley-oop (Alley Oop Dunk Shot); False otherwise, and off field goals. |
+| `is_putback_type` | `boolean` | True when the field-goal attempt's sub_type says putback (Putback Layup Shot; the shot's type, not is_putback's timing); False otherwise, and off field goals. |
+| `is_tip` | `boolean` | True when the field-goal attempt's sub_type says tip (tip, tip-in, tipped) (Tip Dunk Shot); False otherwise, and off field goals. |
+| `is_bank` | `boolean` | True when the field-goal attempt's sub_type says bank (Driving Floating Bank Jump Shot); False otherwise, and off field goals. |
+| `is_reverse` | `boolean` | True when the field-goal attempt's sub_type says reverse (Reverse Layup Shot); False otherwise, and off field goals. |
+| `is_finger_roll` | `boolean` | True when the field-goal attempt's sub_type says finger roll (Finger Roll Layup Shot); False otherwise, and off field goals. |
+| `is_assisted` | `boolean` | True on a made field goal whose description credits an assist ((X n AST)); False otherwise. |
+| `is_blocked` | `boolean` | True on a missed field goal whose next row in the event order is a block row; False otherwise. |
+| `ft_number` | `number` | Which free throw of the trip this attempt is (the 1 of Free Throw 1 of 2; 1 on the G League's one-shot Free Throw 2PT); null on technical and other free throws without an n of m, and off free throws. |
+| `ft_attempts` | `number` | Free throws in the trip (the 2 of Free Throw 1 of 2; 1 on the G League's one-shot Free Throw 2PT); null where ft_number is. |
+| `ft_kind` | `string` | Kind of free throw from sub_type: technical, flagrant or regular; null off free throws and on a free throw with no sub_type. |
+| `foul_class` | `string` | Foul class from sub_type, first match wins, the ESPN and NCAA vocabulary: double_technical, defensive_three_seconds, flagrant_2, flagrant_1, transition_take, take, shooting_block, blocking, technical, shooting, charge, offensive, loose_ball, away_from_play, clear_path, double_personal, inbound or personal. Null on non-foul rows and on a foul whose sub_type is blank or names no class. |
+| `is_shooting_foul` | `boolean` | True on a shooting foul (foul_class shooting or shooting_block); False otherwise, a foul with no class included. |
+| `is_offensive_foul` | `boolean` | True on an offensive foul or charge; False otherwise, a foul with no class included. |
+| `is_flagrant` | `boolean` | True on a flagrant 1 or 2 foul; False otherwise, a foul with no class included. |
+| `is_technical` | `boolean` | True on a technical foul (technical, double technical or defensive three seconds); False otherwise, a foul with no class included. |
+| `is_take_foul` | `boolean` | True on a take or transition-take foul; False otherwise, a foul with no class included. |
+| `is_looseball_foul` | `boolean` | True on a loose-ball foul; False otherwise, a foul with no class included. |
+| `turnover_type_std` | `string` | Canonical turnover type from sub_type, the ESPN vocabulary (bad_pass, lost_ball, traveling, shot_clock, offensive_foul, also for a bare Foul, out_of_bounds_bad_pass, out_of_bounds_lost_ball, out_of_bounds_step, backcourt, three_seconds, five_seconds, eight_seconds, ten_seconds, palming, double_dribble, discontinued_dribble, kicked_ball, inbound, lane_violation, jump_ball_violation, illegal_assist, illegal_screen, basket_from_below, too_many_players, excess_timeout, offensive_goaltending or out_of_bounds); unspecified when it names none; null off turnovers. |
+| `is_live_ball_turnover` | `boolean` | True on a turnover whose next row in the event order is a steal row; False otherwise. |
+| `is_team_turnover` | `boolean` | True on a turnover charged to the team: a person_id set and either equal to team_id or with team_id 0 (the team's id is in person_id); False otherwise. |
+| `violation_type` | `string` | Violation kind on a Violation row from sub_type: kicked_ball, delay_of_game, defensive_goaltending, lane, double_lane or jump_ball; null on other rows and on a kind not mapped. |
+| `timeout_type` | `string` | Timeout kind: full (Regular), short, official (Official and Official TV) or challenge. Null on other rows and on a kind not mapped (the WNBA's Reset, blank). |
+| `challenge_outcome` | `string` | Ruling of an Instant Replay row from sub_type: overturned (Overturn, the G League's Changed), stands or supported; null off replay rows and on one that names no ruling. |
+| `is_ref_review` | `boolean` | True on an Instant Replay row that is not a coach's challenge (the referees' own review); False otherwise. |
+| `challenge_timeout_retained` | `boolean` | False except on a coach's challenge, where it is null: v3 does not say whether the challenger kept its timeout. |
+| `is_offensive_rebound` | `boolean` | True on a rebound by the team of the last missed shot or free throw in the event order, team rebounds included; False otherwise. Independent of is_deadball_rebound: the dead-ball board after a shooter's non-final miss is their team's, so offensive too. |
+| `is_deadball_rebound` | `boolean` | True on a rebound after a missed free throw that is not the trip's last (its ft_number below ft_attempts); False otherwise. |
+| `is_team_play` | `boolean` | True on a rebound, turnover, field goal or free throw credited to the team: a person_id set and either equal to team_id or with team_id 0; False otherwise. |
+| `player_fouls` | `number` | On a foul row, the fouler's personal fouls so far, this one included, from the description's (P4.T3) (the 4); null on other rows and on a foul whose description carries no counter. |
+| `team_fouls_period` | `number` | On a foul row, the fouling team's fouls in the period from the description's (P4.T3) (the 3); null on other rows, on a foul in the penalty ((P2.PN), no count) and on one that ships (P2) only. |
+| `in_penalty` | `boolean` | On a foul row with a team counter, True when it reads PN ((P2.PN): the fouling team is in the penalty) and False when it reads a count ((P4.T3)); null on other rows and on a foul with no team counter ((P2) only, or none). |
+| `official_name` | `string` | Name of the official stats.nba.com lists on the row, first initial and last name (e.g. J.Goble), read from the end of the description; null when none is named. |
+| `assist_player_name` | `string` | On a made field goal, the assister's name from the description's (Miller 3 AST); null elsewhere and on an unassisted make. |
+| `timeouts_remaining_full` | `number` | On a timeout row, the team's full timeouts left from the description's (Full 6 Short 0) / (Reg.5 Short 0) (the 6 / 5); null elsewhere and when the description carries no counter. |
+| `timeouts_remaining_short` | `number` | On a timeout row, the team's short timeouts left from the description's (Full 6 Short 0) (the 0); null elsewhere and when the description carries no counter. |
+| `jump_ball_recoverer_name` | `string` | On a jump-ball row, the player who gained the tip, from the description's Tip to X; null elsewhere and when none is named. |
 | `possession_number` | `number \| bigint` | Possession number. |
 | `off_player_1` | `number \| bigint` | NBA Stats player id of offensive on-court player 1 of 5 during the event. |
 | `off_player_2` | `number \| bigint` | NBA Stats player id of offensive on-court player 2 of 5 during the event. |
@@ -1598,6 +1726,17 @@ const rows = await sdv.nba.loadNbaStatsPbp({ seasons: 2025, columns: ['game_id',
 | `def_player_3` | `number \| bigint` | NBA Stats player id of defensive on-court player 3 of 5 during the event. |
 | `def_player_4` | `number \| bigint` | NBA Stats player id of defensive on-court player 4 of 5 during the event. |
 | `def_player_5` | `number \| bigint` | NBA Stats player id of defensive on-court player 5 of 5 during the event. |
+| `possession_start_type` | `string` | How the row's possession began: period_start for a period's first possession; otherwise the last hand-over since the previous possession began: after_made_fg, after_made_ft (not a technical or flagrant free throw, after which the ball stays), after_live_ball_turnover, after_dead_ball_turnover, after_jump_ball, or after_def_rebound for a miss that a player rebounded; after_other_dead_ball when a team rebound won the miss (out of bounds, an inbound) or no hand-over came. A held ball that opens the possession on a team rebound, or with no hand-over, makes it after_jump_ball. Null on a row outside every possession (period rows and the opening jump ball). |
+| `is_ato` | `boolean` | True on every row of a possession that begins after a team timeout (not an official one) called between the hand-over and the possession's first field-goal attempt, free throw or turnover; False otherwise. Null on a row outside every possession (period rows and the opening jump ball). |
+| `seconds_into_possession` | `number` | Game-clock seconds since the possession began: since the hand-over, the start of the period for period_start, or the rebound or held ball when the possession's first row is one; never negative. Null on a row outside every possession (period rows and the opening jump ball). |
+| `is_putback` | `boolean` | True on an unassisted field-goal attempt whose previous attempt, rebound, free throw or timeout is a live (not dead-ball) offensive rebound in the same possession at most 3 seconds earlier; False otherwise. |
+| `is_and_one` | `boolean` | True on a made field goal with a foul by the other team at its clock whose team then shoots the next free throw alone and regular (1 of 1) within 5 seconds, or listed that lone free throw just before the make at the same clock; False when that free throw is a technical or flagrant one, and on other rows. |
+| `ft_trip_id` | `string` | On free-throw rows, the trip, numbered 1, 2, ... in the game by its first row: one team's free throws, each within 5 seconds of the last, split by kind and length, so a technical taken inside a trip is its own trip. Null off free throws. |
+| `ft_trip_kind` | `string` | The trip's kind, on its free-throw rows: technical or flagrant (the free throw says so), and_one, away_from_play, shooting (the other team's foul at that clock is a shooting foul) or bonus (a classed non-shooting foul); null off free throws and when no foul tells the kind. |
+| `is_end_period_heave` | `boolean` | True on a field-goal attempt with 4 seconds or less left in the period that is typed a heave or comes from 40 feet or more; False on other attempts and off field goals; null on an attempt with no period clock. |
+| `is_clutch` | `boolean` | True in the last 5:00 of the fourth quarter or of an overtime, with the score within 5 points before the play; False otherwise. |
+| `is_foul_to_give` | `boolean` | True on a non-shooting defensive foul (personal, take, loose ball, blocking or inbound; never a transition take or clear-path foul) that leaves the fouling team short of the penalty, with 24 seconds or less left in the period; False otherwise. Null on a row with no clock. |
+| `is_intentional_foul` | `boolean` | True on a non-shooting defensive foul by the trailing team, down 1 to 10 points before the play, in the last 60 seconds of the fourth quarter or of an overtime: the foul to stop the clock, not a call by the officials. False otherwise. Null on a row with no clock. |
 | `season` | `number \| bigint` | Season year. |
 
 ## `loadNbaStatsPossessions`
@@ -1664,6 +1803,17 @@ const rows = await sdv.nba.loadNbaStatsPossessions({ seasons: 2025 });
 | `def_player_5` | `number \| bigint` | NBA Stats player id of defensive on-court player 5 of 5 for the possession. |
 | `lineup_source` | `string` | Provenance of the on-court lineup identification for the row (how the five-man units were resolved). |
 | `season` | `number \| bigint` | Season year. |
+| `seconds_to_first_shot` | `number` | Seconds from the change of possession (change_clock) to the possession's first field-goal attempt; null when it has none. |
+| `is_transition` | `boolean` | True when the possession starts off a made shot, a missed shot or a live-ball turnover, is not its period's first, and gets its first field-goal attempt within 8 seconds. |
+| `is_garbage_time` | `boolean` | True from the possession where the game goes out of reach to its end: a lead of 25 or more with 10:00 or less left in regulation, 20 with 5:00, or 15 with 2:00 or in overtime, and at most 3 of the 10 starters on the floor. |
+| `change_clock` | `number` | Seconds left in the period at the change of possession (the previous possession's last event; a period's first possession uses its own first event), the moment seconds_to_first_shot counts from. Set on every possession. |
+| `first_shot_clock` | `number` | Seconds left in the period at the possession's first field-goal attempt (change_clock minus seconds_to_first_shot); null when it has no field-goal attempt. |
+| `two_for_one` | `string` | The 2-for-1 choice, null outside the window, a change_clock above 33 and up to 46 seconds. went when the first shot leaves at least 27 seconds, held when not and the possession ends with 24 or fewer left (the opponent can hold for the last shot), other otherwise (an early turnover or foul trip, or an end between 24 and 27). |
+| `extra_possession` | `boolean` | In the two_for_one window, whether the offense has the ball again after the defense has had it, in the same period, on a possession whose change clock is above 0 (a last-second heave counts; keeping the ball does not); null outside it. |
+| `sequence_points` | `number \| bigint` | In the two_for_one window, the offense's points on this possession and its later ones in the period; null outside it. |
+| `sequence_points_allowed` | `number \| bigint` | In the two_for_one window, the defense's points on its possessions after this one in the period; null outside it. |
+| `sequence_net` | `number \| bigint` | sequence_points minus sequence_points_allowed; null outside the window. |
+| `margin_at_change` | `number \| bigint` | The offense's score minus the defense's at the change of possession, from the play-by-play running score. Set on every possession, except null for a game whose home side the score cannot tell. |
 
 ## `loadNbaStatsGameLineups`
 
@@ -1891,6 +2041,55 @@ const rows = await sdv.nba.loadNbaStatsPbpV3({ seasons: 2025, columns: ['game_id
 | `is_jump_ball` | `boolean` | Whether the event is a jump ball. |
 | `is_timeout` | `boolean` | Whether the event is a timeout. |
 | `is_period` | `boolean` | Whether the event is a period start or end marker. |
+| `order_repair` | `string` | The event-order repair that moved this row, when one did: sub_before_last_ft, putback_reb_before_make, reb_after_its_miss, replay_at_typed_position, period_row_at_typed_position, ft_in_typed_order, ft_in_trip_order or own_sub_after_own_events; null on a row left in its period, clock and action_id order. |
+| `is_steal` | `boolean` | True on a v3 steal row (an empty action_type, X STEAL (n STL)); the turnover just before it is is_live_ball_turnover. False otherwise. |
+| `is_block` | `boolean` | True on a v3 block row (an empty action_type, X BLOCK (n BLK)); the miss just before it is is_blocked. False otherwise. |
+| `shot_family` | `string` | Family of the field-goal attempt from sub_type, first match wins: heave, dunk, tip, hook, layup (a finger roll too), else jump_shot; the ESPN vocabulary. Null off field goals. |
+| `is_driving` | `boolean` | True when the field-goal attempt's sub_type says driving (Driving Layup Shot); False otherwise, and off field goals. |
+| `is_pullup` | `boolean` | True when the field-goal attempt's sub_type says pull-up (Pullup Jump Shot); False otherwise, and off field goals. |
+| `is_step_back` | `boolean` | True when the field-goal attempt's sub_type says step-back (Step Back Jump Shot); False otherwise, and off field goals. |
+| `is_floater` | `boolean` | True when the field-goal attempt's sub_type says floater (Floating Jump Shot); False otherwise, and off field goals. |
+| `is_turnaround` | `boolean` | True when the field-goal attempt's sub_type says turnaround (Turnaround Jump Shot); False otherwise, and off field goals. |
+| `is_fadeaway` | `boolean` | True when the field-goal attempt's sub_type says fadeaway (Fade Away Jump Shot); False otherwise, and off field goals. |
+| `is_running` | `boolean` | True when the field-goal attempt's sub_type says running (Running Layup Shot); False otherwise, and off field goals. |
+| `is_cutting` | `boolean` | True when the field-goal attempt's sub_type says cutting (Cutting Dunk Shot); False otherwise, and off field goals. |
+| `is_alley_oop` | `boolean` | True when the field-goal attempt's sub_type says alley-oop (Alley Oop Dunk Shot); False otherwise, and off field goals. |
+| `is_putback_type` | `boolean` | True when the field-goal attempt's sub_type says putback (Putback Layup Shot; the shot's type, not is_putback's timing); False otherwise, and off field goals. |
+| `is_tip` | `boolean` | True when the field-goal attempt's sub_type says tip (tip, tip-in, tipped) (Tip Dunk Shot); False otherwise, and off field goals. |
+| `is_bank` | `boolean` | True when the field-goal attempt's sub_type says bank (Driving Floating Bank Jump Shot); False otherwise, and off field goals. |
+| `is_reverse` | `boolean` | True when the field-goal attempt's sub_type says reverse (Reverse Layup Shot); False otherwise, and off field goals. |
+| `is_finger_roll` | `boolean` | True when the field-goal attempt's sub_type says finger roll (Finger Roll Layup Shot); False otherwise, and off field goals. |
+| `is_assisted` | `boolean` | True on a made field goal whose description credits an assist ((X n AST)); False otherwise. |
+| `is_blocked` | `boolean` | True on a missed field goal whose next row in the event order is a block row; False otherwise. |
+| `ft_number` | `number` | Which free throw of the trip this attempt is (the 1 of Free Throw 1 of 2; 1 on the G League's one-shot Free Throw 2PT); null on technical and other free throws without an n of m, and off free throws. |
+| `ft_attempts` | `number` | Free throws in the trip (the 2 of Free Throw 1 of 2; 1 on the G League's one-shot Free Throw 2PT); null where ft_number is. |
+| `ft_kind` | `string` | Kind of free throw from sub_type: technical, flagrant or regular; null off free throws and on a free throw with no sub_type. |
+| `foul_class` | `string` | Foul class from sub_type, first match wins, the ESPN and NCAA vocabulary: double_technical, defensive_three_seconds, flagrant_2, flagrant_1, transition_take, take, shooting_block, blocking, technical, shooting, charge, offensive, loose_ball, away_from_play, clear_path, double_personal, inbound or personal. Null on non-foul rows and on a foul whose sub_type is blank or names no class. |
+| `is_shooting_foul` | `boolean` | True on a shooting foul (foul_class shooting or shooting_block); False otherwise, a foul with no class included. |
+| `is_offensive_foul` | `boolean` | True on an offensive foul or charge; False otherwise, a foul with no class included. |
+| `is_flagrant` | `boolean` | True on a flagrant 1 or 2 foul; False otherwise, a foul with no class included. |
+| `is_technical` | `boolean` | True on a technical foul (technical, double technical or defensive three seconds); False otherwise, a foul with no class included. |
+| `is_take_foul` | `boolean` | True on a take or transition-take foul; False otherwise, a foul with no class included. |
+| `is_looseball_foul` | `boolean` | True on a loose-ball foul; False otherwise, a foul with no class included. |
+| `turnover_type_std` | `string` | Canonical turnover type from sub_type, the ESPN vocabulary (bad_pass, lost_ball, traveling, shot_clock, offensive_foul, also for a bare Foul, out_of_bounds_bad_pass, out_of_bounds_lost_ball, out_of_bounds_step, backcourt, three_seconds, five_seconds, eight_seconds, ten_seconds, palming, double_dribble, discontinued_dribble, kicked_ball, inbound, lane_violation, jump_ball_violation, illegal_assist, illegal_screen, basket_from_below, too_many_players, excess_timeout, offensive_goaltending or out_of_bounds); unspecified when it names none; null off turnovers. |
+| `is_live_ball_turnover` | `boolean` | True on a turnover whose next row in the event order is a steal row; False otherwise. |
+| `is_team_turnover` | `boolean` | True on a turnover charged to the team: a person_id set and either equal to team_id or with team_id 0 (the team's id is in person_id); False otherwise. |
+| `violation_type` | `string` | Violation kind on a Violation row from sub_type: kicked_ball, delay_of_game, defensive_goaltending, lane, double_lane or jump_ball; null on other rows and on a kind not mapped. |
+| `timeout_type` | `string` | Timeout kind: full (Regular), short, official (Official and Official TV) or challenge. Null on other rows and on a kind not mapped (the WNBA's Reset, blank). |
+| `challenge_outcome` | `string` | Ruling of an Instant Replay row from sub_type: overturned (Overturn, the G League's Changed), stands or supported; null off replay rows and on one that names no ruling. |
+| `is_ref_review` | `boolean` | True on an Instant Replay row that is not a coach's challenge (the referees' own review); False otherwise. |
+| `challenge_timeout_retained` | `boolean` | False except on a coach's challenge, where it is null: v3 does not say whether the challenger kept its timeout. |
+| `is_offensive_rebound` | `boolean` | True on a rebound by the team of the last missed shot or free throw in the event order, team rebounds included; False otherwise. Independent of is_deadball_rebound: the dead-ball board after a shooter's non-final miss is their team's, so offensive too. |
+| `is_deadball_rebound` | `boolean` | True on a rebound after a missed free throw that is not the trip's last (its ft_number below ft_attempts); False otherwise. |
+| `is_team_play` | `boolean` | True on a rebound, turnover, field goal or free throw credited to the team: a person_id set and either equal to team_id or with team_id 0; False otherwise. |
+| `player_fouls` | `number` | On a foul row, the fouler's personal fouls so far, this one included, from the description's (P4.T3) (the 4); null on other rows and on a foul whose description carries no counter. |
+| `team_fouls_period` | `number` | On a foul row, the fouling team's fouls in the period from the description's (P4.T3) (the 3); null on other rows, on a foul in the penalty ((P2.PN), no count) and on one that ships (P2) only. |
+| `in_penalty` | `boolean` | On a foul row with a team counter, True when it reads PN ((P2.PN): the fouling team is in the penalty) and False when it reads a count ((P4.T3)); null on other rows and on a foul with no team counter ((P2) only, or none). |
+| `official_name` | `string` | Name of the official stats.nba.com lists on the row, first initial and last name (e.g. J.Goble), read from the end of the description; null when none is named. |
+| `assist_player_name` | `string` | On a made field goal, the assister's name from the description's (Miller 3 AST); null elsewhere and on an unassisted make. |
+| `timeouts_remaining_full` | `number` | On a timeout row, the team's full timeouts left from the description's (Full 6 Short 0) / (Reg.5 Short 0) (the 6 / 5); null elsewhere and when the description carries no counter. |
+| `timeouts_remaining_short` | `number` | On a timeout row, the team's short timeouts left from the description's (Full 6 Short 0) (the 0); null elsewhere and when the description carries no counter. |
+| `jump_ball_recoverer_name` | `string` | On a jump-ball row, the player who gained the tip, from the description's Tip to X; null elsewhere and when none is named. |
 | `possession_number` | `number \| bigint` | Possession number. |
 | `off_player_1` | `number \| bigint` | NBA Stats player id of offensive on-court player 1 of 5 during the event. |
 | `off_player_2` | `number \| bigint` | NBA Stats player id of offensive on-court player 2 of 5 during the event. |
@@ -1902,6 +2101,17 @@ const rows = await sdv.nba.loadNbaStatsPbpV3({ seasons: 2025, columns: ['game_id
 | `def_player_3` | `number \| bigint` | NBA Stats player id of defensive on-court player 3 of 5 during the event. |
 | `def_player_4` | `number \| bigint` | NBA Stats player id of defensive on-court player 4 of 5 during the event. |
 | `def_player_5` | `number \| bigint` | NBA Stats player id of defensive on-court player 5 of 5 during the event. |
+| `possession_start_type` | `string` | How the row's possession began: period_start for a period's first possession; otherwise the last hand-over since the previous possession began: after_made_fg, after_made_ft (not a technical or flagrant free throw, after which the ball stays), after_live_ball_turnover, after_dead_ball_turnover, after_jump_ball, or after_def_rebound for a miss that a player rebounded; after_other_dead_ball when a team rebound won the miss (out of bounds, an inbound) or no hand-over came. A held ball that opens the possession on a team rebound, or with no hand-over, makes it after_jump_ball. Null on a row outside every possession (period rows and the opening jump ball). |
+| `is_ato` | `boolean` | True on every row of a possession that begins after a team timeout (not an official one) called between the hand-over and the possession's first field-goal attempt, free throw or turnover; False otherwise. Null on a row outside every possession (period rows and the opening jump ball). |
+| `seconds_into_possession` | `number` | Game-clock seconds since the possession began: since the hand-over, the start of the period for period_start, or the rebound or held ball when the possession's first row is one; never negative. Null on a row outside every possession (period rows and the opening jump ball). |
+| `is_putback` | `boolean` | True on an unassisted field-goal attempt whose previous attempt, rebound, free throw or timeout is a live (not dead-ball) offensive rebound in the same possession at most 3 seconds earlier; False otherwise. |
+| `is_and_one` | `boolean` | True on a made field goal with a foul by the other team at its clock whose team then shoots the next free throw alone and regular (1 of 1) within 5 seconds, or listed that lone free throw just before the make at the same clock; False when that free throw is a technical or flagrant one, and on other rows. |
+| `ft_trip_id` | `string` | On free-throw rows, the trip, numbered 1, 2, ... in the game by its first row: one team's free throws, each within 5 seconds of the last, split by kind and length, so a technical taken inside a trip is its own trip. Null off free throws. |
+| `ft_trip_kind` | `string` | The trip's kind, on its free-throw rows: technical or flagrant (the free throw says so), and_one, away_from_play, shooting (the other team's foul at that clock is a shooting foul) or bonus (a classed non-shooting foul); null off free throws and when no foul tells the kind. |
+| `is_end_period_heave` | `boolean` | True on a field-goal attempt with 4 seconds or less left in the period that is typed a heave or comes from 40 feet or more; False on other attempts and off field goals; null on an attempt with no period clock. |
+| `is_clutch` | `boolean` | True in the last 5:00 of the fourth quarter or of an overtime, with the score within 5 points before the play; False otherwise. |
+| `is_foul_to_give` | `boolean` | True on a non-shooting defensive foul (personal, take, loose ball, blocking or inbound; never a transition take or clear-path foul) that leaves the fouling team short of the penalty, with 24 seconds or less left in the period; False otherwise. Null on a row with no clock. |
+| `is_intentional_foul` | `boolean` | True on a non-shooting defensive foul by the trailing team, down 1 to 10 points before the play, in the last 60 seconds of the fourth quarter or of an overtime: the foul to stop the clock, not a call by the officials. False otherwise. Null on a row with no clock. |
 | `season` | `number \| bigint` | Season year. |
 
 ## `loadNbaStatsPlayerBoxscores`
@@ -2218,6 +2428,7 @@ const rows = await sdv.nba.loadNbaStatsPlayerSeasonStats({ seasons: 2025 });
 | `dd2` | `number \| bigint` | Double-doubles recorded over the split. |
 | `td3` | `number \| bigint` | Triple-doubles recorded over the split. |
 | `wnba_fantasy_pts` | `number` | Fantasy points under the WNBA's fantasy scoring formula. |
+| `fp_high_score` | `number` | A second fantasy point total for the row, not a single-game high. On the totals rows it equals points + rebounds + 2 * assists + 3 * steals + 3 * blocks, with no charge for turnovers; nba_fantasy_pts weighs rebounds at 1.2, assists at 1.5 and turnovers at -1. Filled on measure_type "base" rows only, from the 2026-27 file on. |
 | `fg3m_rank` | `number \| bigint` | League rank of the row's three-point field goals made for the season and split. |
 | `fg3a_rank` | `number \| bigint` | League rank of the row's three-point field goals attempted for the season and split. |
 | `fg3_pct_rank` | `number \| bigint` | League rank of the row's three-point field goal percentage for the season and split. |
@@ -2240,6 +2451,7 @@ const rows = await sdv.nba.loadNbaStatsPlayerSeasonStats({ seasons: 2025 });
 | `dd2_rank` | `number \| bigint` | League rank of the row's double-doubles for the season and split. |
 | `td3_rank` | `number \| bigint` | League rank of the row's triple-doubles for the season and split. |
 | `wnba_fantasy_pts_rank` | `number \| bigint` | League rank of the row's WNBA fantasy points (league scoring formula) for the season and split. |
+| `fp_high_score_rank` | `number \| bigint` | League rank of the row's fp_high_score; 1 is the highest. Filled on measure_type "base" rows only, from the 2026-27 file on. |
 | `pct_dreb` | `number` | Share of the team's defensive rebounds accounted for by the player while on the floor, as a decimal. |
 | `pct_stl` | `number` | Share of the team's steals accounted for by the player while on the floor, as a decimal. |
 | `pct_blk` | `number` | Share of the team's blocked shots accounted for by the player while on the floor, as a decimal. |
@@ -2388,6 +2600,17 @@ const rows = await sdv.nba.loadNbaStatsPossessionsV3({ seasons: 2025 });
 | `def_player_5` | `number \| bigint` | NBA Stats player id of defensive on-court player 5 of 5 for the possession. |
 | `lineup_source` | `string` | Provenance of the on-court lineup identification for the row (how the five-man units were resolved). |
 | `season` | `number \| bigint` | Season year. |
+| `seconds_to_first_shot` | `number` | Seconds from the change of possession (change_clock) to the possession's first field-goal attempt; null when it has none. |
+| `is_transition` | `boolean` | True when the possession starts off a made shot, a missed shot or a live-ball turnover, is not its period's first, and gets its first field-goal attempt within 8 seconds. |
+| `is_garbage_time` | `boolean` | True from the possession where the game goes out of reach to its end: a lead of 25 or more with 10:00 or less left in regulation, 20 with 5:00, or 15 with 2:00 or in overtime, and at most 3 of the 10 starters on the floor. |
+| `change_clock` | `number` | Seconds left in the period at the change of possession (the previous possession's last event; a period's first possession uses its own first event), the moment seconds_to_first_shot counts from. Set on every possession. |
+| `first_shot_clock` | `number` | Seconds left in the period at the possession's first field-goal attempt (change_clock minus seconds_to_first_shot); null when it has no field-goal attempt. |
+| `two_for_one` | `string` | The 2-for-1 choice, null outside the window, a change_clock above 33 and up to 46 seconds. went when the first shot leaves at least 27 seconds, held when not and the possession ends with 24 or fewer left (the opponent can hold for the last shot), other otherwise (an early turnover or foul trip, or an end between 24 and 27). |
+| `extra_possession` | `boolean` | In the two_for_one window, whether the offense has the ball again after the defense has had it, in the same period, on a possession whose change clock is above 0 (a last-second heave counts; keeping the ball does not); null outside it. |
+| `sequence_points` | `number \| bigint` | In the two_for_one window, the offense's points on this possession and its later ones in the period; null outside it. |
+| `sequence_points_allowed` | `number \| bigint` | In the two_for_one window, the defense's points on its possessions after this one in the period; null outside it. |
+| `sequence_net` | `number \| bigint` | sequence_points minus sequence_points_allowed; null outside the window. |
+| `margin_at_change` | `number \| bigint` | The offense's score minus the defense's at the change of possession, from the play-by-play running score. Set on every possession, except null for a game whose home side the score cannot tell. |
 
 ## `loadNbaStatsRollingWindows`
 
@@ -2837,6 +3060,16 @@ const rows = await sdv.nba.loadNbaStatsTeamSeasonStats({ seasons: 2025 });
 | `opp_pts_2nd_chance_rank` | `number \| bigint` | League rank of the row's opponent second-chance points for the season and split. |
 | `opp_pts_fb_rank` | `number \| bigint` | League rank of the row's opponent fast-break points for the season and split. |
 | `opp_pts_paint_rank` | `number \| bigint` | League rank of the row's opponent points in the paint for the season and split. |
+| `fta_rate` | `number` | The team's free-throw attempts per field-goal attempt, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_efg_pct` | `number` | Opponents' effective field-goal percentage, as a decimal (made threes count one and a half times). Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_fta_rate` | `number` | Opponents' free-throw attempts per field-goal attempt, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_tov_pct` | `number` | Opponents' turnovers per possession, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_oreb_pct` | `number` | Share of available offensive rebounds the opponents get, as a decimal. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `fta_rate_rank` | `number \| bigint` | League rank of the row's fta_rate; 1 is the highest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_efg_pct_rank` | `number \| bigint` | League rank of the row's opp_efg_pct; 1 is the lowest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_fta_rate_rank` | `number \| bigint` | League rank of the row's opp_fta_rate; 1 is the lowest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_tov_pct_rank` | `number \| bigint` | League rank of the row's opp_tov_pct; 1 is the highest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
+| `opp_oreb_pct_rank` | `number \| bigint` | League rank of the row's opp_oreb_pct; 1 is the lowest. Filled on measure_type "four-factors" rows only, from the 2026-27 file on. |
 | `pts_off_tov` | `number` | Points scored off opponent turnovers over the split. |
 | `pts_2nd_chance` | `number` | Second-chance points over the split. |
 | `pts_fb` | `number` | Fast-break points over the split. |
@@ -3224,6 +3457,163 @@ const rows = await sdv.nba.loadNbaPlayerImpact({ seasons: 2024 });
 | `boban_filtered_skill_pct` | `number` | Percentile of boban_filtered_skill_rank, 100 * (n + 1 - rank) / (n + 1) over the n ranked players of the season and season type; null where the rank is. |
 | `boban_projected_rating_pct` | `number` | Percentile of boban_projected_rating_rank, 100 * (n + 1 - rank) / (n + 1) over the n ranked players of the season and season type; null where the rank is. |
 | `boban_projected_sd_pct` | `number` | Percentile of boban_projected_sd_rank, 100 * (n + 1 - rank) / (n + 1): high means a more certain projection (a smaller sd), not a larger one; null where the rank is. |
+| `o_box_prior` | `number` | Offensive box-score prior, points per 100 possessions: the impact a model trained on other seasons expects from the player's box-score profile. Regular Season rows only; null on Playoffs rows and in a season with no box prior model. |
+| `d_box_prior` | `number` | Defensive box-score prior, points per 100 possessions, positive for a better defender: the impact a model trained on other seasons expects from the player's box-score profile. Regular Season rows only; null on Playoffs rows and in a season with no box prior model. |
+| `box_prior` | `number` | Box-score prior, points per 100 possessions: o_box_prior + d_box_prior. Regular Season rows only; null on Playoffs rows and in a season with no box prior model. |
+| `o_reml_rapm` | `number` | Offensive RAPM shrunk toward o_box_prior instead of toward 0, points per 100 possessions. Regular Season rows only; null on Playoffs rows and in a season with no box prior model. |
+| `d_reml_rapm` | `number` | Defensive RAPM shrunk toward d_box_prior instead of toward 0, points per 100 possessions, positive for a better defender. Regular Season rows only; null on Playoffs rows and in a season with no box prior model. |
+| `reml_rapm` | `number` | RAPM shrunk toward the box-score prior instead of toward 0, points per 100 possessions: o_reml_rapm + d_reml_rapm. Regular Season rows only; null on Playoffs rows and in a season with no box prior model. |
+
+## `loadNbaBestStretches`
+
+Release: [nba_best_stretches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_best_stretches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_best_stretches/nba_best_stretches.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per player and window of one to five straight regular seasons from 1996-97, from one regularized plus-minus fit over all of the window's possessions, in points per 100 possessions. A player needs at least 2,000 offensive possessions a season on average and 1,000 in every season of the window. Compare ratings only within one n_seasons: a longer window is pulled toward zero less. The typical rating_se is about 2.3 for one season and 1.4 for five, so the top places are close to ties.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaBestStretches();
+// snake_case alias (py/R parity): sdv.nba.load_nba_best_stretches(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaBestStretchesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `n_seasons` | `number \| bigint` | Length of the window in seasons, 1 to 5. Compare ratings only within one length. |
+| `first_season` | `number \| bigint` | First season of the window (END year: 2025 for 2024-25). |
+| `last_season` | `number \| bigint` | Last season of the window (END year). |
+| `decade` | `number \| bigint` | Decade of the window's last season, e.g. 2010 for 2010 to 2019. |
+| `player_id` | `string` | stats.nba.com player identifier; joins to the nba_stats loaders. |
+| `player_name` | `string` | Player's full name. |
+| `rating` | `number` | Regularized plus-minus per 100 possessions over the whole window, o_rating plus d_rating. Zero is the league average over the window. |
+| `o_rating` | `number` | Offensive part of rating, in points per 100 possessions. |
+| `d_rating` | `number` | Defensive part of rating, in points per 100 possessions; positive is good defense. |
+| `rating_se` | `number` | Standard error of rating, in points per 100 possessions. |
+| `off_poss` | `number \| bigint` | Offensive possessions the player was on the floor for in the window (regular season). |
+| `def_poss` | `number \| bigint` | Defensive possessions the player was on the floor for in the window (regular season). |
+| `min_season_poss` | `number \| bigint` | Offensive possessions in the window's lightest season; at least 1,000 in every row. |
+| `rating_rank` | `number \| bigint` | Rank of rating among every window of the same length, 1 the best. |
+| `window_rank` | `number \| bigint` | Rank of rating among the players of the same window (same length and first season), 1 the best. |
+| `player_best` | `boolean` | True for the player's best window of that length. |
+
+## `loadNbaPlayersFromCollege`
+
+Release: [nba_college_to_pro](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_college_to_pro) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_college_to_pro/nba_players_from_college.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per NBA person, every draft pick from 2003 on plus every undrafted player first seen in the NBA from 2003-04 on, with the ESPN college id where one was found and NBA regular-season totals. ESPN hardly covers college basketball in 2002-03 and 2003-04, so those drafts are mostly unlinked. load_nba_college_seasons has the linked college seasons. The ids are text: cast nba_id to Int64 to join player_id in the nba_stats loaders.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaPlayersFromCollege();
+// snake_case alias (py/R parity): sdv.nba.load_nba_players_from_college(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaPlayersFromCollegeRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `nba_id` | `string` | stats.nba.com player identifier as text; cast it before joining to the nba_stats loaders. |
+| `player_name` | `string` | Player's full name. |
+| `draft_year` | `number \| bigint` | Year of the NBA draft the player was picked in; null if undrafted. |
+| `draft_round` | `number \| bigint` | Draft round; null if undrafted. |
+| `overall_pick` | `number \| bigint` | Overall draft pick; null if undrafted. |
+| `draft_team` | `string` | Abbreviation of the team that made the pick; null if undrafted. |
+| `organization` | `string` | College, club or school the player was drafted from, as the NBA lists it. |
+| `organization_type` | `string` | Kind of organization, e.g. 'College/University', 'Other Team/Club' or 'High School'. |
+| `country` | `string` | Player's country as stats.nba.com lists it. |
+| `drafted` | `boolean` | True if the player was picked in an NBA draft. |
+| `school` | `string` | College stats.nba.com lists for the player; null for a player who didn't go to one. |
+| `class_year` | `number \| bigint` | Draft year, or for an undrafted player the year before the first NBA season. |
+| `college_espn_id` | `string` | ESPN college player id as text (espn_id of load_nba_college_seasons); null when not linked. |
+| `college_match` | `string` | How the college and NBA player were linked: 'espn_id', 'draft_slot', 'name_school', 'name_variant' or 'name_only'; null when not linked. |
+| `first_college_season` | `number \| bigint` | First college season found (END year); null when not linked. |
+| `last_college_season` | `number \| bigint` | Last college season found (END year); null when not linked. |
+| `college_history_complete` | `boolean` | True when the first college season found is 2005-06 or later, so earlier ones can't be missing; null when not linked. |
+| `first_nba_season` | `number \| bigint` | First NBA regular season played (END year); null if none. |
+| `last_nba_season` | `number \| bigint` | Last NBA regular season played (END year); null if none. |
+| `nba_seasons` | `number \| bigint` | NBA regular seasons played, through the last finished one. |
+| `nba_games` | `number \| bigint` | NBA regular-season games played. |
+| `nba_minutes` | `number` | NBA regular-season minutes played. |
+| `nba_war` | `number` | Wins above replacement summed over the NBA regular seasons, from load_nba_player_impact. |
+| `first4_minutes` | `number` | NBA regular-season minutes in the four seasons after the class year. |
+| `first4_war` | `number` | Wins above replacement in the four seasons after the class year. |
+| `best_adj_rapm` | `number` | Best single-season adjusted plus-minus (adj_rapm of load_nba_player_impact) with at least 1,000 offensive possessions; null without such a season. |
+| `first4_complete` | `boolean` | True when all of the four seasons after the class year have been played. Don't train on career totals where it is False. |
+
+## `loadNbaCollegeSeasons`
+
+Release: [nba_college_to_pro](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_college_to_pro) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_college_to_pro/mens_college_seasons_to_nba.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per men's college player and season on ESPN from 2002-03 on, with box plus-minus from 2005-06 and, where the player is linked to an NBA person, the later draft slot and NBA regular-season totals. The NBA columns are null for a player who was never linked, which is not proof of never having played in the NBA. load_nba_players_from_college has one row per NBA person.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaCollegeSeasons();
+// snake_case alias (py/R parity): sdv.nba.load_nba_college_seasons(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaCollegeSeasonsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `espn_id` | `string` | ESPN college player id as text. |
+| `college_name` | `string` | Player's name on ESPN's college pages. |
+| `season` | `number \| bigint` | College season END year (2025 for 2024-25). |
+| `team_id` | `string` | ESPN college team id as text. |
+| `min` | `number` | Minutes the box plus-minus covers; null before 2005-06. |
+| `box_obpm` | `number` | Offensive box plus-minus per 100 possessions, from load_mbb_player_value; null before 2005-06. |
+| `box_dbpm` | `number` | Defensive box plus-minus per 100 possessions, from load_mbb_player_value; null before 2005-06. |
+| `box_bpm` | `number` | Box plus-minus per 100 possessions, from load_mbb_player_value; null before 2005-06. |
+| `gp` | `number` | Games played in the season. |
+| `mpg` | `number` | Minutes per game. |
+| `college_team` | `string` | College team's full name on ESPN. |
+| `class_year` | `number \| bigint` | Draft year, or for an undrafted player the year before the first NBA season; null when not linked. |
+| `nba_id` | `string` | stats.nba.com player identifier as text; null when the player isn't linked to an NBA person. |
+| `drafted` | `boolean` | True if the player was later picked in an NBA draft; null when not linked. |
+| `draft_year` | `number \| bigint` | Year of the NBA draft the player was picked in; null if undrafted. |
+| `draft_round` | `number \| bigint` | Draft round; null if undrafted. |
+| `overall_pick` | `number \| bigint` | Overall draft pick; null if undrafted. |
+| `college_match` | `string` | How the college and NBA player were linked: 'espn_id', 'draft_slot', 'name_school', 'name_variant' or 'name_only'; null when not linked. |
+| `nba_seasons` | `number \| bigint` | NBA regular seasons played, through the last finished one. |
+| `nba_games` | `number \| bigint` | NBA regular-season games played. |
+| `nba_minutes` | `number` | NBA regular-season minutes played. |
+| `nba_war` | `number` | Wins above replacement summed over the NBA regular seasons, from load_nba_player_impact. |
+| `first4_minutes` | `number` | NBA regular-season minutes in the four seasons after the class year. |
+| `first4_war` | `number` | Wins above replacement in the four seasons after the class year. |
+| `first4_complete` | `boolean` | True when all of the four seasons after the class year have been played. Don't train on career totals where it is False. |
+| `best_adj_rapm` | `number` | Best single-season adjusted plus-minus (adj_rapm of load_nba_player_impact) with at least 1,000 offensive possessions; null without such a season. |
+| `years_before_class` | `number \| bigint` | class_year minus season: 0 for the last season before the draft; null when not linked. |
 
 ## `loadNbaCurrentImpact`
 
@@ -4601,5 +4991,1081 @@ const rows = await sdv.nba.loadNbaStatsZoneDefense({ seasons: 2026 });
 | `oreb_pct_no_zone_rank` | `number \| bigint` | Rank of oreb_pct_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. |
 | `fg_pct_no_zone_rank` | `number \| bigint` | Rank of fg_pct_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. |
 | `fg3_pct_no_zone_rank` | `number \| bigint` | Rank of fg3_pct_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+
+## `loadNbaOdds`
+
+Release: [yahoo_nba_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nba_odds) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/yahoo_nba_odds/odds_{season + 1}.parquet`
+
+:::caution[Coverage]
+Yahoo's NBA betting lines as captured daily: one row per (snapshot day, game, bet, option), covering money lines, spreads and totals with the share of wagers on each side where Yahoo gives it. An open bet repeats on every as_of_date. Files are named by the season's END year while the season column keeps Yahoo's START year, so seasons=2026 reads odds_2027.parquet and returns season 2026 (the 2026-27 season). Snapshots start on December 16, 2026 and are only added to, so 2026 is the first season.
+:::
+
+Pass the season's START year (e.g. `2026` for the 2026-27 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaOdds({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_odds(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaOddsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). An open bet repeats on every snapshot, so filter to one as_of_date before counting. |
+| `league` | `string` | League code ("nba" on every row). |
+| `yahoo_game_id` | `string` | Yahoo game id, "nba.g." and a number ("nba.g.2026121602"). |
+| `game_status` | `string` | Yahoo's status of the game at the snapshot: PREGAME or FINAL. |
+| `start_time` | `Date` | Scheduled start of the game, in UTC (Datetime). |
+| `season` | `number \| bigint` | Season of the game as Yahoo keys it (Int64): its START year, 2026 for the 2026-27 season, equal to the loader's seasons argument. The file name and most other NBA tables use the END year. |
+| `yahoo_home_team_id` | `string` | Yahoo team id of the home team ("nba.t.2"). |
+| `yahoo_away_team_id` | `string` | Yahoo team id of the away team ("nba.t.13"). |
+| `espn_home_team_id` | `string` | ESPN team id of the home team (Int64), from the number in Yahoo's id: the two sources number the teams alike. |
+| `espn_away_team_id` | `string` | ESPN team id of the away team (Int64), from the number in Yahoo's id: the two sources number the teams alike. |
+| `bet_id` | `string` | Yahoo id of the bet (Int64); a bet holds two options. |
+| `bet_type` | `string` | MONEY_LINE, SPREAD or OVER_UNDER. |
+| `bet_status` | `string` | AVAILABLE while the bet is offered, CLOSED after. |
+| `bet_event_state` | `string` | Whether the bet is on the game before it starts (PREGAME) or while it is played (LIVE). |
+| `provider` | `string` | Source of the price as Yahoo names it ("ACTION_NETWORK"). |
+| `option_id` | `string` | Yahoo id of the option within the bet (Int64); with as_of_date, yahoo_game_id and bet_id it keys the row. |
+| `option_name` | `string` | The option as Yahoo writes it: the team, with its points in a spread, or the over or under and its total. |
+| `yahoo_option_team_id` | `string` | Yahoo team id the option is on; null in an OVER_UNDER bet. |
+| `espn_option_team_id` | `string` | ESPN team id the option is on (Int64); null in an OVER_UNDER bet. |
+| `option_key` | `string` | "over" or "under" in an OVER_UNDER bet, "points" in a SPREAD; null in a MONEY_LINE. |
+| `option_value` | `number` | Points of a SPREAD option (negative for the favorite) or the total of an OVER_UNDER; null in a MONEY_LINE. |
+| `odds_american` | `number \| bigint` | American price of the option (Int64). |
+| `odds_decimal` | `number` | Decimal price of the option: what a stake of 1 returns, stake included. |
+| `wager_percentage` | `number` | Share of the wagers on this option, 0 to 100, the two options of a bet adding to 100; null on many bets. |
+
+## `loadNbaStatsGravity`
+
+Release: [nba_stats_gravity](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_gravity) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_gravity/gravity_{season + 1}.parquet`
+
+:::caution[Coverage]
+One row per qualified player per season type from stats.nba.com's gravityleaders endpoint: how much defensive attention the player draws on and off the ball, on the perimeter and inside. Built by hoopR-nba-stats-data. The endpoint filters to qualified players server-side (55 games and 8.4 minutes a game for the full 2025-26 season, 234 players), so a missing player was below the bar. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26); nba.com serves no earlier season, and a season with no asset is skipped. Ids are returned as published (no casts).
+:::
+
+Pass the season's START year (e.g. `2025` for the 2025-26 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2025) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaStatsGravity({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_stats_gravity(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaStatsGravityRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). |
+| `season_type` | `string` | Season type of the capture as the raw store's slug: regular-season or playoffs. |
+| `player_id` | `string` | stats.nba.com person id of the player (Int64); joins player_id / person_id in the other nba_stats_* loaders. |
+| `first_name` | `string` | Player's first name, as the nba.com feed spells it. |
+| `last_name` | `string` | Player's last name, as the nba.com feed spells it. |
+| `jersey_num` | `string` | Player's jersey number. |
+| `team_id` | `string` | stats.nba.com team id of the player's team (Int64, e.g. 1610612737 = Atlanta Hawks). |
+| `team_abbreviation` | `string` | Three-letter abbreviation of the player's team ("ATL"). |
+| `team_name` | `string` | Nickname of the player's team. |
+| `team_city` | `string` | City or region of the player's team. |
+| `frames` | `number \| bigint` | Tracking frames counted for the player; the four ``*frames`` columns below sum to it. |
+| `gravity_score` | `number` | Gravity score: nba.com's model of how much defensive attention the player draws (higher = pulls defenders toward them; can be negative). Unpublished formula. |
+| `avg_gravity_score` | `number` | nba.com's averaged gravity score, a second aggregation of the same measure; its weighting is not published. |
+| `on_ball_perimeter_frames` | `number \| bigint` | Tracking frames with the player with the ball on the perimeter. |
+| `on_ball_perimeter_gravity_score` | `number` | Gravity score on the frames with the player with the ball on the perimeter. |
+| `avg_on_ball_perimeter_gravity_score` | `number` | Averaged gravity score on the frames with the player with the ball on the perimeter (as ``avg_gravity_score``). |
+| `off_ball_perimeter_frames` | `number \| bigint` | Tracking frames with the player off the ball on the perimeter. |
+| `off_ball_perimeter_gravity_score` | `number` | Gravity score on the frames with the player off the ball on the perimeter. |
+| `avg_off_ball_perimeter_gravity_score` | `number` | Averaged gravity score on the frames with the player off the ball on the perimeter (as ``avg_gravity_score``). |
+| `on_ball_interior_frames` | `number \| bigint` | Tracking frames with the player with the ball in the interior. |
+| `on_ball_interior_gravity_score` | `number` | Gravity score on the frames with the player with the ball in the interior. |
+| `avg_on_ball_interior_gravity_score` | `number` | Averaged gravity score on the frames with the player with the ball in the interior (as ``avg_gravity_score``). |
+| `off_ball_interior_frames` | `number \| bigint` | Tracking frames with the player off the ball in the interior. |
+| `off_ball_interior_gravity_score` | `number` | Gravity score on the frames with the player off the ball in the interior. |
+| `avg_off_ball_interior_gravity_score` | `number` | Averaged gravity score on the frames with the player off the ball in the interior (as ``avg_gravity_score``). |
+| `games_played` | `number \| bigint` | Games played in the season type (Int64). |
+| `minutes` | `number` | Minutes per game, as decimal minutes (e.g. ``33.3``), not MM:SS. |
+| `pts` | `number` | Points per game. |
+| `reb` | `number` | Rebounds per game. |
+| `ast` | `number` | Assists per game. |
+
+## `loadNbaStatsLeverage`
+
+Release: [nba_stats_leverage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_leverage) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_leverage/leverage_{season + 1}.parquet`
+
+:::caution[Coverage]
+One row per qualified player per season type from stats.nba.com's leverageleaders endpoint: modeled offensive and defensive impact with its shooting, turnover, rebounding, creation and on-ball defense parts. Built by hoopR-nba-stats-data. The endpoint filters to qualified players server-side (57 games and 8.5 minutes a game for the full 2025-26 season), so a missing player was below the bar. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26); nba.com serves no earlier season, and a season with no asset is skipped. The WNBA has no such table. Ids are returned as published (no casts).
+:::
+
+Pass the season's START year (e.g. `2025` for the 2025-26 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2025) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaStatsLeverage({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_stats_leverage(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaStatsLeverageRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). |
+| `season_type` | `string` | Season type of the capture as the raw store's slug: regular-season or playoffs. |
+| `player_id` | `string` | stats.nba.com person id of the player (Int64); joins player_id / person_id in the other nba_stats_* loaders. |
+| `first_name` | `string` | Player's first name, as the nba.com feed spells it. |
+| `last_name` | `string` | Player's last name, as the nba.com feed spells it. |
+| `team_id` | `string` | stats.nba.com team id of the player's team (Int64, e.g. 1610612737 = Atlanta Hawks). |
+| `team_abbreviation` | `string` | Three-letter abbreviation of the player's team ("ATL"). |
+| `team_name` | `string` | Nickname of the player's team. |
+| `team_city` | `string` | City or region of the player's team. |
+| `offense` | `number` | Offensive leverage: nba.com's modeled offensive impact (unpublished formula). Not the sum of the four offensive components. |
+| `defense` | `number` | Defensive leverage: nba.com's modeled defensive impact (unpublished formula). |
+| `full` | `number` | Full leverage: offense + defense (to rounding, within 0.0004). |
+| `shooting` | `number` | Shooting component of offensive leverage. |
+| `turnovers` | `number` | Turnover component of offensive leverage; zero or negative, because turnovers cost value. |
+| `rebounds` | `number` | Rebounding component of leverage; positive. |
+| `creation` | `number` | Shot-creation component of offensive leverage. |
+| `on_ball_def` | `number` | On-ball defense component of defensive leverage. |
+| `games_played` | `number \| bigint` | Games played in the season type (Int64). |
+| `minutes` | `number` | Minutes per game, as decimal minutes (e.g. ``33.3``), not MM:SS. |
+| `pts` | `number` | Points per game. |
+| `reb` | `number` | Rebounds per game. |
+| `ast` | `number` | Assists per game. |
+
+## `loadNbaOfficialSeasons`
+
+Release: [espn_nba_official_seasons](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_official_seasons) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_official_seasons/official_seasons_{season}.parquet`
+
+:::caution[Coverage]
+One row per official and NBA season: how the regular-season games they worked were played (fouls, free throws, pace, home results), built by sportsdataverse.nba.nba_official_seasons. It describes the games, not the official's calls, and the officials of a game share its numbers. ESPN names the officials without an id, so official_id is null: match seasons on official_name. Season is the ending year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2000) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaOfficialSeasons({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_official_seasons(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaOfficialSeasonsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season, named by the year it ends (the WNBA season is its calendar year). |
+| `official_id` | `string` | ESPN official id where the officials release carries one (WNBA, WBB); null where it has names only (NBA, MBB). |
+| `official_name` | `string` | Official's name, whitespace-normalized; the key when official_id is null. |
+| `games` | `number \| bigint` | Completed games of the season type the officials table lists the official on. |
+| `fouls_per_game` | `number` | Both teams' fouls per game (ESPN team box fouls), over fouls_per_game_n games. |
+| `fouls_per_game_n` | `number \| bigint` | Games with a two-team box behind fouls_per_game. |
+| `fta_per_game` | `number` | Both teams' free-throw attempts per game, over fta_per_game_n games. |
+| `fta_per_game_n` | `number \| bigint` | Games with a two-team box behind fta_per_game. |
+| `pace` | `number` | Possessions (FGA - ORB + TOV + 0.44 FTA, averaged over the two teams) per regulation length (48 minutes NBA, 40 otherwise), over the games' minutes including overtime. |
+| `pace_n` | `number \| bigint` | Games with a box possession estimate and a known last period behind pace. |
+| `home_win_pct` | `number` | Share of the official's non-neutral-site games with a recorded winner that the home team won. |
+| `home_win_pct_n` | `number \| bigint` | Non-neutral-site games with a recorded home winner behind home_win_pct. |
+| `home_minus_away_fouls` | `number` | Home team's fouls minus the away team's, per non-neutral-site game. |
+| `home_minus_away_fouls_n` | `number \| bigint` | Non-neutral-site games with a two-team box behind home_minus_away_fouls. |
+
+## `loadNbaGameTeamSplits`
+
+Release: [espn_nba_game_team_splits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_game_team_splits) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_game_team_splits/game_team_splits_{season}.parquet`
+
+:::caution[Coverage]
+One row per team and NBA game, built from ESPN's play-by-play by sportsdataverse.nba.team_game_splits: transition and half court, second chances, points off turnovers, shot zones and scoring runs. A game ESPN has no plays for has no row, and seasons before 2007 are not published because their plays miss too much of the scoring. 2016 is left out too: ESPN's plays lack about one basket per team-game that season. Season is the ending year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2007) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaGameTeamSplits({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_game_team_splits(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaGameTeamSplitsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | ESPN game id, the join key to the play-by-play and box-score frames. |
+| `season` | `number` | Season, named by the year it ends (the WNBA season is its calendar year). |
+| `team_id` | `string` | ESPN team id, the join key to the team box score. |
+| `points` | `number \| bigint` | Every point the team scored, from the play-by-play's running score (the score so far in a live game). |
+| `possessions` | `number \| bigint` | Counted possessions: runs of one offense in the play-by-play (a field-goal attempt, a non-technical free throw, a turnover or a rebound names the offense); about 3% below the box estimate in the pros. |
+| `ppp` | `number` | Points per possession, points / possessions (ORtg / 100); null with no possessions. |
+| `non_possession_points` | `number \| bigint` | Points scored while the opponent had the ball (technical free throws), so the split families add up to points minus this. |
+| `avg_possession_seconds` | `number` | Mean game clock from the change of possession to the possession's last event. |
+| `transition_poss` | `number \| bigint` | Count of transition possessions: a live start (after a made shot, a defensive rebound or a steal; not a period's first) with the first field-goal attempt within 8 seconds (pros) or 10 (college) of the change of possession and no timeout between. |
+| `transition_pts` | `number \| bigint` | Points scored on the transition possessions. |
+| `transition_ppp` | `number` | Points per transition possession; null with none. |
+| `half_court_poss` | `number \| bigint` | Count of half-court possessions: every possession that is not transition. |
+| `half_court_pts` | `number \| bigint` | Points scored on the half-court possessions. |
+| `half_court_ppp` | `number` | Points per half-court possession; null with none. |
+| `second_chance_poss` | `number \| bigint` | Count of second-chance possessions: those with an offensive rebound (not the dead-ball one between two free throws of a trip, after a technical free throw, or with no time left). |
+| `second_chance_pts` | `number \| bigint` | Points scored on the second-chance possessions. |
+| `second_chance_ppp` | `number` | Points per second-chance possession; null with none. |
+| `first_chance_poss` | `number \| bigint` | Count of first-chance possessions: those with no offensive rebound. |
+| `first_chance_pts` | `number \| bigint` | Points scored on the first-chance possessions. |
+| `first_chance_ppp` | `number` | Points per first-chance possession; null with none. |
+| `tov` | `number \| bigint` | Turnovers counted from the plays (team turnovers included). |
+| `live_tov` | `number \| bigint` | Live-ball turnovers: those with a steal credited (the steal in the turnover text, or college's own Steal play next to it). |
+| `dead_tov` | `number \| bigint` | Dead-ball turnovers: tov - live_tov. |
+| `tov_pct` | `number` | Turnovers per counted possession; null with no possessions. |
+| `pts_off_live_tov` | `number \| bigint` | Points the team scored on possessions that started from the opponent's live-ball turnovers. |
+| `pts_off_dead_tov` | `number \| bigint` | Points the team scored on possessions that started from the opponent's dead-ball turnovers. |
+| `fga` | `number \| bigint` | Field-goal attempts on the plays. |
+| `fgm` | `number \| bigint` | Field goals made on the plays. |
+| `rim_fga` | `number \| bigint` | Attempts: twos under 4 feet from the rim (play coordinates). |
+| `rim_fgm` | `number \| bigint` | Makes: twos under 4 feet from the rim (play coordinates). |
+| `rim_fg_pct` | `number` | Field-goal percentage: twos under 4 feet from the rim (play coordinates); null with no attempts. |
+| `mid_fga` | `number \| bigint` | Attempts: located twos 4 feet or more from the rim. |
+| `mid_fgm` | `number \| bigint` | Makes: located twos 4 feet or more from the rim. |
+| `mid_fg_pct` | `number` | Field-goal percentage: located twos 4 feet or more from the rim; null with no attempts. |
+| `fg2_unlocated_fga` | `number \| bigint` | Attempts: twos without a play location. |
+| `fg2_unlocated_fgm` | `number \| bigint` | Makes: twos without a play location. |
+| `fg2_unlocated_fg_pct` | `number` | Field-goal percentage: twos without a play location; null with no attempts. |
+| `fg3_fga` | `number \| bigint` | Attempts: threes. |
+| `fg3_fgm` | `number \| bigint` | Makes: threes (three-point field goals made). |
+| `fg3_fg_pct` | `number` | Field-goal percentage: threes; null with no attempts. |
+| `corner3_fga` | `number \| bigint` | Attempts: located threes at or below 8.75 feet above the rim line (y_legacy 87.5). |
+| `corner3_fgm` | `number \| bigint` | Makes: located threes at or below 8.75 feet above the rim line (y_legacy 87.5). |
+| `corner3_fg_pct` | `number` | Field-goal percentage: located threes at or below 8.75 feet above the rim line (y_legacy 87.5); null with no attempts. |
+| `above_break3_fga` | `number \| bigint` | Attempts: located threes above the break. |
+| `above_break3_fgm` | `number \| bigint` | Makes: located threes above the break. |
+| `above_break3_fg_pct` | `number` | Field-goal percentage: located threes above the break; null with no attempts. |
+| `fg3_unlocated_fga` | `number \| bigint` | Attempts: threes without a play location. |
+| `fg3_unlocated_fgm` | `number \| bigint` | Makes: threes without a play location. |
+| `fg3_unlocated_fg_pct` | `number` | Field-goal percentage: threes without a play location; null with no attempts. |
+| `layup_dunk_fga` | `number \| bigint` | Attempts: shots whose play type names a layup or a dunk. |
+| `layup_dunk_fgm` | `number \| bigint` | Makes: shots whose play type names a layup or a dunk. |
+| `layup_dunk_fg_pct` | `number` | Field-goal percentage: shots whose play type names a layup or a dunk; null with no attempts. |
+| `rim_rate` | `number` | Share of field-goal attempts at the rim, rim_fga / fga. |
+| `fg3a_rate` | `number` | Share of field-goal attempts from three, fg3_fga / fga. |
+| `avg_fg2_distance` | `number` | Mean distance in feet of the located two-point attempts. |
+| `assisted_fgm` | `number \| bigint` | Made field goals whose play text credits an assist. |
+| `assisted_share` | `number` | Share of made field goals that were assisted, assisted_fgm / fgm. |
+| `fta` | `number \| bigint` | Free-throw attempts on the plays (technicals included). |
+| `ftm` | `number \| bigint` | Free throws made on the plays. |
+| `ft_rate` | `number` | Free-throw rate, fta / fga. |
+| `bench_points` | `number \| bigint` | Points by players the box does not mark as starters; null without a starter flag. |
+| `largest_lead` | `number \| bigint` | The team's biggest lead in points (0 if never ahead). |
+| `max_run` | `number \| bigint` | The team's biggest unanswered scoring run in points. |
+| `sc_poss` | `number \| bigint` | Possessions with an offensive rebound (equals team_game_splits' second_chance_poss). |
+| `sc_fga` | `number \| bigint` | Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). |
+| `sc_fgm` | `number \| bigint` | Second-chance field goals made. |
+| `sc_fg3a` | `number \| bigint` | Second-chance three-point attempts. |
+| `sc_fg3m` | `number \| bigint` | Second-chance threes made. |
+| `sc_fta` | `number \| bigint` | Second-chance free-throw attempts (the offense's technical free throws in the window included). |
+| `sc_ftm` | `number \| bigint` | Second-chance free throws made. |
+| `sc_fg_pts` | `number \| bigint` | Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. |
+| `sc_ft_pts` | `number \| bigint` | Second-chance free-throw points: sc_ftm. |
+| `sc_pts` | `number \| bigint` | Second-chance points from the running score: the rise of the offense's highest score so far on each play after its first offensive rebound, to the end of the possession. The basketball game story's second_chance_points. |
+| `sc_ast` | `number \| bigint` | Assisted second-chance field goals (the make's text credits an assist and names the passer, athlete_id_2); a player's are the passes the player made. |
+| `sc_pts_unattributed` | `number \| bigint` | sc_pts - sc_fg_pts - sc_ft_pts: 0 unless the feed's running score and its plays disagree (a stale or corrected score row). |
+| `sc_fg_pct` | `number` | sc_fgm / sc_fga; null without an attempt. |
+| `sc_fg3_pct` | `number` | sc_fg3m / sc_fg3a; null without an attempt. |
+| `sc_ft_pct` | `number` | sc_ftm / sc_fta; null without an attempt. |
+| `sc_ppp` | `number` | Second-chance points per second-chance possession, sc_pts / sc_poss; null without one. |
+| `opp_sc_poss` | `number \| bigint` | The opponent's sc_poss. |
+| `opp_sc_fga` | `number \| bigint` | The opponent's sc_fga. |
+| `opp_sc_fgm` | `number \| bigint` | The opponent's sc_fgm. |
+| `opp_sc_fg3a` | `number \| bigint` | The opponent's sc_fg3a. |
+| `opp_sc_fg3m` | `number \| bigint` | The opponent's sc_fg3m. |
+| `opp_sc_fta` | `number \| bigint` | The opponent's sc_fta. |
+| `opp_sc_ftm` | `number \| bigint` | The opponent's sc_ftm. |
+| `opp_sc_fg_pts` | `number \| bigint` | The opponent's sc_fg_pts. |
+| `opp_sc_ft_pts` | `number \| bigint` | The opponent's sc_ft_pts. |
+| `opp_sc_pts` | `number \| bigint` | The opponent's sc_pts. |
+| `opp_sc_ast` | `number \| bigint` | The opponent's sc_ast. |
+| `opp_sc_fg_pct` | `number` | The opponent's sc_fg_pct. |
+| `opp_sc_ppp` | `number` | The opponent's sc_ppp. |
+
+## `loadNbaGamePlayerSplits`
+
+Release: [espn_nba_game_player_splits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_game_player_splits) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_game_player_splits/game_player_splits_{season}.parquet`
+
+:::caution[Coverage]
+One row per player and NBA game, built from ESPN's play-by-play by sportsdataverse.nba.player_game_splits: shots by zone, how many were assisted, second-chance and transition scoring, and rates per 100 possessions. A game without plays or without a box score has no row, and seasons before 2007 are not published because their plays miss too much of the scoring. 2016 is left out too: ESPN's plays lack about one basket per team-game that season. Season is the ending year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2007) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaGamePlayerSplits({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_game_player_splits(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaGamePlayerSplitsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | ESPN game id, the join key to the play-by-play and box-score frames. |
+| `season` | `number` | Season, named by the year it ends (the WNBA season is its calendar year). |
+| `athlete_id` | `string` | ESPN athlete id, the join key to the player box score. |
+| `team_id` | `string` | ESPN team id, the join key to the team box score. |
+| `minutes` | `number` | Minutes from the player box (null without a box). |
+| `est_possessions` | `number` | Estimated possessions on the floor: the team's counted possessions times the player's share of the team's minutes (minutes / (team minutes / 5)); not an on-court count. |
+| `points` | `number \| bigint` | Points from the player's made shots and free throws on the plays. |
+| `fga` | `number \| bigint` | Field-goal attempts. |
+| `fgm` | `number \| bigint` | Field goals made. |
+| `assisted_fgm` | `number \| bigint` | Made field goals whose play text credits an assist. |
+| `assisted_share` | `number` | Share of the player's makes that were assisted. |
+| `rim_fga` | `number \| bigint` | Attempts at the rim (twos under 4 feet). |
+| `rim_fgm` | `number \| bigint` | Makes at the rim. |
+| `rim_assisted_fgm` | `number \| bigint` | Assisted makes at the rim. |
+| `rim_assisted_share` | `number` | Share of makes at the rim that were assisted; null with none. |
+| `fg3a` | `number \| bigint` | Three-point attempts. |
+| `fg3m` | `number \| bigint` | Threes made (three-point field goals). |
+| `fg3_assisted_fgm` | `number \| bigint` | Assisted threes. |
+| `fg3_assisted_share` | `number` | Share of made threes that were assisted; null with none. |
+| `assists` | `number \| bigint` | Made field goals crediting the player as the passer. |
+| `rebounds` | `number \| bigint` | Rebounds credited to the player on the plays (team rebounds excluded). |
+| `tov` | `number \| bigint` | Turnovers credited to the player. |
+| `live_tov` | `number \| bigint` | The player's turnovers with a steal credited. |
+| `pts_per100` | `number` | Points per 100 estimated possessions; null without minutes or with no counted team possessions yet. |
+| `ast_per100` | `number` | Assists per 100 estimated possessions; null without minutes or with no counted team possessions yet. |
+| `reb_per100` | `number` | Rebounds per 100 estimated possessions; null without minutes or with no counted team possessions yet. |
+| `tov_per100` | `number` | Turnovers per 100 estimated possessions; null without minutes or with no counted team possessions yet. |
+| `sc_fga` | `number \| bigint` | Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). |
+| `sc_fgm` | `number \| bigint` | Second-chance field goals made. |
+| `sc_fg3a` | `number \| bigint` | Second-chance three-point attempts. |
+| `sc_fg3m` | `number \| bigint` | Second-chance threes made. |
+| `sc_fta` | `number \| bigint` | Second-chance free-throw attempts (the offense's technical free throws in the window included). |
+| `sc_ftm` | `number \| bigint` | Second-chance free throws made. |
+| `sc_fg_pts` | `number \| bigint` | Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. |
+| `sc_ft_pts` | `number \| bigint` | Second-chance free-throw points: sc_ftm. |
+| `sc_pts` | `number \| bigint` | The player's second-chance points: sc_fg_pts + sc_ft_pts. |
+| `sc_ast` | `number \| bigint` | Assisted second-chance field goals (the make's text credits an assist and names the passer, athlete_id_2); a player's are the passes the player made. |
+| `sc_fg_pct` | `number` | sc_fgm / sc_fga; null without an attempt. |
+
+## `loadNbaShotLineups`
+
+Release: [nba_shot_lineups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_lineups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_shot_lineups/shot_lineups_{season}.parquet`
+
+:::caution[Coverage]
+One row per NBA field-goal attempt with the five players of each side on the court, built from the league's shot chart and possessions. matched is False where no possession of the shooting team holds the shot's clock, and the players are null there. game_id and the player and team ids are the league's own, not ESPN's. Season is the ending year, so 2026 is 2025-26. load_nba_stats_shots and load_nba_stats_possessions name the same season by its first year, so 2026 here is 2025 there.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1997) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaShotLineups({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_shot_lineups(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaShotLineupsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season, named by the year it ends (the WNBA season is its calendar year). |
+| `game_id` | `string` | The league's own game id (ten digits, as text), the join key to the stats shots and possessions. |
+| `period` | `number \| bigint` | Period of the game; 5 and up are overtimes. |
+| `clock_seconds` | `number` | Seconds left in the period when the shot was taken. |
+| `team_id` | `string` | League id of the shooting team. |
+| `opp_team_id` | `string` | League id of the defending team. |
+| `shooter_id` | `string` | League person id of the shooter. |
+| `shot_value` | `number \| bigint` | 2 or 3, the points the shot is worth. |
+| `made` | `boolean` | True when the shot went in. |
+| `x_legacy` | `number \| bigint` | Shot location, tenths of a foot left or right of the hoop. |
+| `y_legacy` | `number \| bigint` | Shot location, tenths of a foot from the hoop toward midcourt. |
+| `off_player_1` | `number \| bigint` | League person id of the shooting team's player 1 of 5 on the court, in no order of position. |
+| `off_player_2` | `number \| bigint` | League person id of the shooting team's player 2 of 5 on the court, in no order of position. |
+| `off_player_3` | `number \| bigint` | League person id of the shooting team's player 3 of 5 on the court, in no order of position. |
+| `off_player_4` | `number \| bigint` | League person id of the shooting team's player 4 of 5 on the court, in no order of position. |
+| `off_player_5` | `number \| bigint` | League person id of the shooting team's player 5 of 5 on the court, in no order of position. |
+| `def_player_1` | `number \| bigint` | League person id of the defending team's player 1 of 5 on the court, in no order of position. |
+| `def_player_2` | `number \| bigint` | League person id of the defending team's player 2 of 5 on the court, in no order of position. |
+| `def_player_3` | `number \| bigint` | League person id of the defending team's player 3 of 5 on the court, in no order of position. |
+| `def_player_4` | `number \| bigint` | League person id of the defending team's player 4 of 5 on the court, in no order of position. |
+| `def_player_5` | `number \| bigint` | League person id of the defending team's player 5 of 5 on the court, in no order of position. |
+| `matched` | `boolean` | True when a possession of the shooting team holds the shot's clock. |
+| `full_lineup` | `boolean` | True when all ten players are known. |
+
+## `loadNbaCoaches`
+
+Release: [espn_nba_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_coaches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_coaches/coaches_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NBA head coaches as captured daily: one row per (snapshot day, team), 30 a day. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the END year like the other NBA loaders, so 2027 is the 2026-27 season and the first one published.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaCoaches({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_coaches(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaCoachesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). Every coach repeats on every snapshot, so filter to one as_of_date for the current list. |
+| `league` | `string` | League code ("nba" on every row). |
+| `season` | `number \| bigint` | Season of the snapshot (Int64), keyed by its END year (2027 for the 2026-27 season). |
+| `coach_id` | `string` | ESPN coach id (Int64). |
+| `first_name` | `string` | Coach's first name. |
+| `last_name` | `string` | Coach's last name. |
+| `team_id` | `string` | ESPN team id of the team they coach (Int64); joins to the ESPN NBA teams and schedule datasets. |
+| `experience` | `number \| bigint` | Years of head-coaching experience as ESPN lists it (Int64). |
+
+## `loadNbaFutures`
+
+Release: [espn_nba_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_futures) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_futures/futures_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NBA futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Team markets, awards and season leaders. A market still open repeats on every as_of_date, so filter to one snapshot before counting. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the END year like the other NBA loaders, so 2027 is the 2026-27 season and the first one published.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaFutures({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_futures(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaFuturesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. |
+| `league` | `string` | League code ("nba" on every row). |
+| `season` | `number \| bigint` | Season the market belongs to (Int64), keyed by its END year (2027 for the 2026-27 season). |
+| `future_id` | `string` | ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. |
+| `future_name` | `string` | Name of the futures market as ESPN writes it. |
+| `provider_id` | `string` | ESPN id of the sportsbook that set the price (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook that set the price. |
+| `athlete_id` | `string` | ESPN athlete id of the player the price is for (Int64); null in a team market. |
+| `team_id` | `string` | ESPN team id the price is for (Int64); null in a player market. |
+| `value` | `string` | American price as ESPN writes it, a signed string ("+50000", "-150"). |
+| `odds_american` | `number \| bigint` | value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. |
+
+## `loadNbaEventOdds`
+
+Release: [espn_nba_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_event_odds) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_event_odds/event_odds_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NBA pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, spread and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the END year, so 2027 is the 2026-27 season and the first one published; the file has no season column.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaEventOdds({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_event_odds(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaEventOddsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A game still to be played repeats on every snapshot, so filter to one as_of_date, or keep the last one per event_id, before counting games. |
+| `league` | `string` | League code ("nba" on every row). |
+| `event_id` | `string` | ESPN event (game) id (Int64). |
+| `event_date` | `Date` | Scheduled start of the game (UTC). |
+| `status_state` | `string` | State of the game at the snapshot; "pre" (not started) on every row so far. |
+| `provider_id` | `string` | ESPN id of the sportsbook (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook; ESPN writes the same book as both "DraftKings" and "Draft Kings", so group on provider_id. |
+| `details` | `string` | ESPN's short text of the line, naming the favorite (e.g. "POR -5.5"). |
+| `spread` | `number` | Current spread from the home team's side, in points: negative when the home team is favored. |
+| `over_under` | `number` | Current over/under line for the total points. Null when the book had taken the price down. |
+| `home_team_id` | `string` | ESPN team id of the home team (Int64). |
+| `away_team_id` | `string` | ESPN team id of the away team (Int64). |
+| `home_favorite` | `boolean` | ESPN's flag that the home team is the favorite. |
+| `away_favorite` | `boolean` | ESPN's flag that the away team is the favorite. |
+| `home_moneyline_open` | `number \| bigint` | American moneyline price on the home team when the book opened the game (Int64). |
+| `home_moneyline_close` | `number \| bigint` | American moneyline price on the home team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. Null when the book had taken the price down. |
+| `away_moneyline_open` | `number \| bigint` | American moneyline price on the away team when the book opened the game (Int64). |
+| `away_moneyline_close` | `number \| bigint` | American moneyline price on the away team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. Null when the book had taken the price down. |
+| `home_spread_open` | `number` | Opening spread from the home team's side, in points; negative when the home team was favored. |
+| `home_spread_close` | `number` | Spread at the snapshot from the home team's side, in points; negative when the home team is favored. |
+| `home_spread_odds_open` | `number \| bigint` | American price on the home team's side of the opening spread (Int64). |
+| `home_spread_odds_close` | `number \| bigint` | American price on the home team's side of the spread at the snapshot (Int64). Null when the book had taken the price down. |
+| `away_spread_odds_open` | `number \| bigint` | American price on the away team's side of the opening spread (Int64). |
+| `away_spread_odds_close` | `number \| bigint` | American price on the away team's side of the spread at the snapshot (Int64). Null when the book had taken the price down. |
+| `total_open` | `number` | Opening over/under line for the total points. |
+| `total_close` | `number` | Over/under line for the total points at the snapshot. Null when the book had taken the price down. |
+| `over_odds_open` | `number \| bigint` | American price on the over of the opening total (Int64). |
+| `over_odds_close` | `number \| bigint` | American price on the over of the total at the snapshot (Int64). Null when the book had taken the price down. |
+| `under_odds_open` | `number \| bigint` | American price on the under of the opening total (Int64). |
+| `under_odds_close` | `number \| bigint` | American price on the under of the total at the snapshot (Int64). Null when the book had taken the price down. |
+
+## `loadNbaInjuries`
+
+Release: [espn_nba_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_injuries) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_injuries/injuries_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NBA injury list as captured daily: one row per (snapshot day, athlete). A player still listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on September 8, 2026 and are only added to: ESPN lists the present, not the past. season is the END year like the other NBA loaders, so 2027 is the 2026-27 season and the first one published.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaInjuries({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_injuries(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaInjuriesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | UTC date the snapshot was taken. ESPN reports current state only, so the file stacks one snapshot per day (a rerun replaces that day's rows). |
+| `league` | `string` | League code ("nba" on every row). |
+| `season` | `number \| bigint` | Season ESPN's injuries payload reports (Int64), keyed by its END year (2027 for the 2026-27 season). |
+| `team_id` | `string` | ESPN team id (Int64; joins to the ESPN roster and schedule assets). |
+| `team_display_name` | `string` | Team's full display name on ESPN (e.g. Memphis Grizzlies). |
+| `injury_id` | `string` | ESPN identifier of the injury record. |
+| `athlete_id` | `string` | ESPN athlete id (Int64), recovered from the player-card link (or the headshot URL) because ESPN omits athlete.id on this endpoint. |
+| `athlete_display_name` | `string` | Athlete's full name on ESPN. |
+| `athlete_short_name` | `string` | Athlete's short name on ESPN (e.g. J. Williams). |
+| `athlete_position` | `string` | Position abbreviation (e.g. G, F). |
+| `athlete_position_name` | `string` | Position name (e.g. Guard). |
+| `status` | `string` | Injury status as displayed (e.g. Out, Day-To-Day). |
+| `injury_date` | `string` | Date and time ESPN gives the injury record, ISO 8601 in UTC (e.g. 2026-09-08T20:42Z); can be long before as_of_date. |
+| `type_id` | `string` | ESPN identifier of the injury status type. |
+| `type_name` | `string` | ESPN constant naming the injury status (e.g. INJURY_STATUS_OUT). |
+| `type_abbreviation` | `string` | Injury status abbreviation (e.g. O, DD). |
+| `type_description` | `string` | Injury status in words, mostly lower case (e.g. out, day-to-day). |
+| `detail_type` | `string` | Body part or kind of injury from ESPN's details object (e.g. Knee, Ankle). |
+| `detail_location` | `string` | Body region of the injury (e.g. Leg, Arm). |
+| `detail_detail` | `string` | Finer detail of the injury (e.g. Surgery, Sprain); null on about a third of rows. |
+| `detail_side` | `string` | Side of the body injured (Left, Right or Not Specified); null when not given. |
+| `detail_return_date` | `string` | Expected return date as ESPN lists it, a YYYY-MM-DD string. |
+| `detail_fantasy_status` | `string` | Fantasy-game status label (e.g. GTD, OUT, OFS). |
+| `short_comment` | `string` | Short news note on the injury. |
+| `long_comment` | `string` | Longer news note on the injury. |
+| `source_id` | `string` | ESPN identifier of the injury record's source. |
+| `source_description` | `string` | Where ESPN's injury record came from (e.g. basic/manual). |
+
+## `loadNbaTransactions`
+
+Release: [espn_nba_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_transactions) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_transactions/transactions_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NBA transactions feed as captured daily since December 26, 2026: one row per team and day of moves, each kept once (unique transaction_key). ESPN's feed reached back to the start of January 2026 at the first capture, so moves of the season before are in the file too: go by transaction_date. The file is named by the season's END year (2027 is 2026-27).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaTransactions({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_transactions(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaTransactionsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day the transaction was first captured (Date, UTC), not the day it happened; see transaction_date. |
+| `league` | `string` | League code ("nba" on every row). |
+| `season` | `number \| bigint` | Season ESPN's transactions feed reported at capture (Int64), keyed by its END year (2027 for the 2026-27 season). It is the same on every row of the file, so moves made before that season began carry it too. |
+| `transaction_date` | `Date` | Day ESPN dates the transaction, stored as midnight Pacific time in UTC (07:00 or 08:00 UTC). |
+| `team_id` | `string` | ESPN team id of the team that made the move (Int64); joins to the ESPN NBA teams and schedule datasets. |
+| `team_abbreviation` | `string` | ESPN abbreviation of the team that made the move. |
+| `team_display_name` | `string` | Team's full display name on ESPN (e.g. Memphis Grizzlies). |
+| `description` | `string` | ESPN's text of the team's moves that day; one row can describe several moves and several players. |
+| `transaction_key` | `string` | SHA-1 key of the row, unique in the file: it is how a move already captured is not added twice. |
+
+## `loadNbaStatsGameRotations`
+
+Release: [nba_stats_game_rotations](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_rotations) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_game_rotations/game_rotations_{season + 1}.parquet`
+
+:::caution[Coverage]
+One row per stint of a player in a game, from stats.nba.com's gamerotation: when the player came in and went out, points and scoring margin. Times are tenths of a second of game time since the tip. The league's feed lacks stints in about one team game in 220; rotation_complete is False there. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data.
+:::
+
+Pass the season's START year (e.g. `2015` for the 2015-16 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2015) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaStatsGameRotations({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_stats_game_rotations(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaStatsGameRotationsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | NBA Stats game id (String, 10 characters, e.g. 0022500001). |
+| `team_id` | `string` | NBA Stats team id (Int64). |
+| `team_city` | `string` | City in the team's name. |
+| `team_name` | `string` | Nickname of the team. |
+| `person_id` | `string` | NBA Stats player id (Int64); joins player_id in the other NBA Stats datasets. |
+| `player_first` | `string` | Player's first name. |
+| `player_last` | `string` | Player's last name. |
+| `in_time_real` | `number \| bigint` | Game clock when the player came in, in tenths of a second of game time since the tip: a quarter is 7,200, regulation ends at 28,800 and each overtime adds 3,000. |
+| `out_time_real` | `number \| bigint` | Game clock when the player went out, on the same scale as in_time_real; the stint lasts (out_time_real - in_time_real) / 600 minutes. |
+| `player_pts` | `number \| bigint` | Points the player scored in the stint. |
+| `pt_diff` | `number \| bigint` | Team's scoring margin during the stint: its points less the opponent's. |
+| `usg_pct` | `number` | Player's usage share in the stint, as a fraction (0.3 is 30%). |
+| `season` | `number` | Season (Int32), keyed by its END year (2026 for 2025-26). |
+| `season_type_id` | `string` | NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final. |
+| `side` | `string` | "home" or "away". |
+| `rotation_complete` | `boolean` | Whether the team's stints cover the whole game with five players on the floor. False for about one team game in 220, where the league's feed lacks stints: filter on it before adding up minutes. |
+
+## `loadNbaStatsGameHustle`
+
+Release: [nba_stats_game_hustle](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_hustle) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_game_hustle/game_hustle_{season + 1}.parquet`
+
+:::caution[Coverage]
+One row per player and game from stats.nba.com's hustle box score: contested shots, deflections, screen assists, loose balls and box outs. 2015-16 is published for the playoffs only, when tracking began, and box outs start in 2017-18. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data.
+:::
+
+Pass the season's START year (e.g. `2015` for the 2015-16 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2015) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaStatsGameHustle({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_stats_game_hustle(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaStatsGameHustleRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | `string` | NBA Stats game id (String, 10 characters, e.g. 0022500001). |
+| `team_id` | `string` | NBA Stats team id (Int64). |
+| `team_abbreviation` | `string` | Team abbreviation. |
+| `team_city` | `string` | City in the team's name. |
+| `player_id` | `string` | NBA Stats player id (Int64). |
+| `player_name` | `string` | Player's full name. |
+| `start_position` | `string` | Starting position (G, F or C); an empty string for a player who came off the bench. |
+| `comment` | `string` | NBA Stats' note on a player; an empty string on every row so far. |
+| `minutes` | `string` | Minutes played as a "MM:SS" string. |
+| `pts` | `number \| bigint` | Points the player scored. |
+| `contested_shots` | `number \| bigint` | Opponent shots the player contested: contested_shots_2_pt + contested_shots_3_pt. |
+| `contested_shots_2_pt` | `number \| bigint` | Opponent two-point shots the player contested. |
+| `contested_shots_3_pt` | `number \| bigint` | Opponent three-point shots the player contested. |
+| `deflections` | `number \| bigint` | Times the player got a hand on the ball on defense on a play that was not a shot attempt. |
+| `charges_drawn` | `number \| bigint` | Offensive fouls drawn by taking a charge. |
+| `screen_assists` | `number \| bigint` | Screens that led directly to a teammate's made basket. |
+| `screen_ast_pts` | `number \| bigint` | Points teammates scored on the player's screen assists. |
+| `off_loose_balls_recovered` | `number \| bigint` | Loose balls recovered on offense; null before 2017-18, when it was not tracked. |
+| `def_loose_balls_recovered` | `number \| bigint` | Loose balls recovered on defense; null before 2017-18, when it was not tracked. |
+| `loose_balls_recovered` | `number \| bigint` | Loose balls recovered, both ends. |
+| `off_boxouts` | `number \| bigint` | Box outs on the offensive glass; null before 2017-18, when it was not tracked. |
+| `def_boxouts` | `number \| bigint` | Box outs on the defensive glass; null before 2017-18, when it was not tracked. |
+| `box_out_player_team_rebs` | `number \| bigint` | Box outs after which the player's team got the rebound; null before 2017-18, when it was not tracked. |
+| `box_out_player_rebs` | `number \| bigint` | Box outs after which the player got the rebound; null before 2017-18, when it was not tracked. |
+| `box_outs` | `number \| bigint` | Box outs, both ends; null before 2017-18, when it was not tracked. |
+| `season` | `number` | Season (Int32), keyed by its END year (2026 for 2025-26). |
+| `season_type_id` | `string` | NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final. |
+
+## `loadNbaTimeoutHabitsTeam`
+
+Release: [nba_timeout_habits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_timeout_habits) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_timeout_habits/nba_timeout_habits_team.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per NBA team and regular season with how it used its timeouts: how many, how early, after how large a run and how many were left late. How a team spends its timeouts depends on its games too, so these are habits, not grades. season is the END year, 1997 on. Built by hoopR-nba-stats-data from the league's play-by-play.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaTimeoutHabitsTeam();
+// snake_case alias (py/R parity): sdv.nba.load_nba_timeout_habits_team(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaTimeoutHabitsTeamRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `team_id` | `string` | NBA Stats team id (Int64). |
+| `team_abbreviation` | `string` | Team abbreviation that season. |
+| `games` | `number \| bigint` | Regular-season games of the team with at least one timeout on record. |
+| `timeouts` | `number \| bigint` | Charged timeouts, full and 20-second, in the first four quarters. |
+| `timeouts_per_game` | `number` | timeouts per game. |
+| `challenge_timeouts` | `number \| bigint` | Timeouts called for a coach's challenge: they count as used, and are left out of the habit columns. |
+| `first_timeout_minutes` | `number` | Average game minutes since the tip at the team's first timeout, challenges left out. |
+| `early_timeout_games` | `number \| bigint` | Games with a timeout in the first quarter before the 7:00 mark, challenges left out. No mandatory timeout comes that early, so each one is the coach's choice. |
+| `early_timeout_share` | `number` | early_timeout_games per game, as a fraction. |
+| `possessions_down_5` | `number \| bigint` | Possessions the team began with the ball after being outscored by five or more over the previous six possessions of the quarter, both teams' counted. The fourth quarter's last two minutes are left out. |
+| `timeouts_down_5` | `number \| bigint` | Of possessions_down_5, those on which the team called a timeout before the possession ended. |
+| `timeout_share_down_5` | `number` | timeouts_down_5 / possessions_down_5, as a fraction; null with no such possessions. |
+| `run_against_at_timeout` | `number` | Average net points against the team over the previous six possessions, at each of its timeouts. |
+| `left_at_3_min` | `number` | Average timeouts left with 3:00 to play in the fourth quarter, out of seven a game; null before 2017-18, when the rules were different. |
+| `under_2_left_at_3_min_share` | `number` | Share of games with fewer than two timeouts left at that point; null before 2017-18. |
+
+## `loadNbaTimeoutHabitsCoach`
+
+Release: [nba_timeout_habits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_timeout_habits) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_timeout_habits/nba_timeout_habits_coach.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per NBA head coach, team and regular season with how they used timeouts: how many, how early, after how large a run and how many were left late. How a team spends its timeouts depends on its games too, so these are habits, not grades. season is the END year, 1997 on. Built by hoopR-nba-stats-data from the league's play-by-play. The coach of each game comes from Wikipedia's lists of coaching changes, so this table is under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): credit Wikipedia, and share anything you adapt from it under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaTimeoutHabitsCoach();
+// snake_case alias (py/R parity): sdv.nba.load_nba_timeout_habits_coach(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaTimeoutHabitsCoachRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `team_id` | `string` | NBA Stats team id (Int64). |
+| `team_abbreviation` | `string` | Team abbreviation that season. |
+| `coach_id` | `string` | NBA Stats coach id as text, or the coach's name where the source gives no id (75 of 1,013 coach seasons). |
+| `coach_name` | `string` | Head coach's name; the coach of each game comes from Wikipedia's lists of coaching changes. |
+| `is_interim` | `boolean` | Whether the coach was an interim that season; null where the source does not say. |
+| `games` | `number \| bigint` | Regular-season games of the coach's team with at least one timeout on record. A game run by a stand-in stays with the head coach. |
+| `timeouts` | `number \| bigint` | Charged timeouts, full and 20-second, in the first four quarters. |
+| `timeouts_per_game` | `number` | timeouts per game. |
+| `challenge_timeouts` | `number \| bigint` | Timeouts called for a coach's challenge: they count as used, and are left out of the habit columns. |
+| `first_timeout_minutes` | `number` | Average game minutes since the tip at the team's first timeout, challenges left out. |
+| `early_timeout_games` | `number \| bigint` | Games with a timeout in the first quarter before the 7:00 mark, challenges left out. No mandatory timeout comes that early, so each one is the coach's choice. |
+| `early_timeout_share` | `number` | early_timeout_games per game, as a fraction. |
+| `possessions_down_5` | `number \| bigint` | Possessions the team began with the ball after being outscored by five or more over the previous six possessions of the quarter, both teams' counted. The fourth quarter's last two minutes are left out. |
+| `timeouts_down_5` | `number \| bigint` | Of possessions_down_5, those on which the team called a timeout before the possession ended. |
+| `timeout_share_down_5` | `number` | timeouts_down_5 / possessions_down_5, as a fraction; null with no such possessions. |
+| `run_against_at_timeout` | `number` | Average net points against the team over the previous six possessions, at each of its timeouts. |
+| `left_at_3_min` | `number` | Average timeouts left with 3:00 to play in the fourth quarter, out of seven a game; null before 2017-18, when the rules were different. |
+| `under_2_left_at_3_min_share` | `number` | Share of games with fewer than two timeouts left at that point; null before 2017-18. |
+
+## `loadNbaGameStints`
+
+Release: [nba_game_stints](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_game_stints) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_game_stints/nba_game_stints_{season}.parquet`
+
+:::caution[Coverage]
+One row per player stint, a stretch of one period with the player on the floor: the clock at both ends, points and possessions of each side, and the player's own box score in it. Built from stats.nba.com's play-by-play by hoopR-nba-stats-data. season is the END year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1997) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaGameStints({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_game_stints(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaGameStintsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `game_id` | `string` | stats.nba.com game id (e.g. 0022500101). |
+| `team_id` | `string` | stats.nba.com team id. |
+| `opp_team_id` | `string` | The opponent's team id. |
+| `player_id` | `string` | stats.nba.com player (person) id. |
+| `stint_number` | `number \| bigint` | The stint's place among the player's stints in the game, from 1 in game order. A stint is a run of consecutive actions of one period with them on the floor. |
+| `period` | `number \| bigint` | Period of the stint (a stint never spans a period end). |
+| `clock_in` | `number` | Period clock (seconds left) when the stint began: the clock at the action before their first. |
+| `clock_out` | `number` | Period clock (seconds left) when the stint ended: the clock at their last action. |
+| `seconds` | `number` | Game-clock seconds of the stint: the clock that ran into each of its actions. |
+| `minutes` | `number` | Game-clock minutes of the stint (seconds / 60). |
+| `poss` | `number \| bigint` | Offensive possessions that started during the stint (each counted on the lineup at the action that starts it). |
+| `opp_poss` | `number \| bigint` | Defensive possessions that started during the stint, counted as poss is. |
+| `pts` | `number \| bigint` | The team's points during the stint, each scoring action credited to the lineup at that action (a free throw to the lineup at the last foul). |
+| `opp_pts` | `number \| bigint` | The opponent's points during the stint, credited as pts is. |
+| `plus_minus` | `number \| bigint` | The stint's +/-: pts - opp_pts. |
+| `points` | `number \| bigint` | Points the player scored: 2 or 3 per made field goal and 1 per made free throw, their own, on the stint's actions. |
+| `fgm` | `number \| bigint` | Field goals made, their own, on the stint's actions. |
+| `fga` | `number \| bigint` | Field goals attempted, their own, on the stint's actions. |
+| `fg3m` | `number \| bigint` | Three-pointers made, their own, on the stint's actions. |
+| `fg3a` | `number \| bigint` | Three-pointers attempted, their own, on the stint's actions. |
+| `ftm` | `number \| bigint` | Free throws made, their own, on the stint's actions. |
+| `fta` | `number \| bigint` | Free throws attempted, their own, on the stint's actions. |
+| `oreb` | `number \| bigint` | Offensive rebounds (a team rebound is no player's), their own, on the stint's actions. |
+| `dreb` | `number \| bigint` | Defensive rebounds (a team rebound is no player's), their own, on the stint's actions. |
+| `reb` | `number \| bigint` | Total rebounds in the stint: oreb + dreb. |
+| `ast` | `number \| bigint` | Assists: made field goals the play-by-play credits them as the passer on, their own, on the stint's actions. |
+| `stl` | `number \| bigint` | Steals, their own, on the stint's actions. |
+| `blk` | `number \| bigint` | Blocked shots, their own, on the stint's actions. |
+| `tov` | `number \| bigint` | Turnovers (a team turnover is no player's), their own, on the stint's actions. |
+| `pf` | `number \| bigint` | Personal fouls (technicals are not counted), their own, on the stint's actions. |
+
+## `loadNbaGameUnits`
+
+Release: [nba_game_units](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_game_units) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_game_units/nba_game_units_{season}.parquet`
+
+:::caution[Coverage]
+One row per game, team and unit of one to five players (n_players): its minutes, possessions and points for and against in that game, with shooting and four-factor rates. Keep n_players 5 for full lineups. Built from stats.nba.com's play-by-play by hoopR-nba-stats-data. season is the END year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1997) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaGameUnits({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_game_units(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaGameUnitsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `game_id` | `string` | stats.nba.com game id (e.g. 0022500101). |
+| `team_id` | `string` | stats.nba.com team id. |
+| `opp_team_id` | `string` | The opponent's team id. |
+| `n_players` | `number \| bigint` | Unit size: 1 to 5 players. |
+| `lineup_id` | `string` | The unit's player ids, sorted and joined with '-'. |
+| `player_1` | `number \| bigint` | Player 1 of the unit, in lineup_id order; null past n_players. |
+| `player_2` | `number \| bigint` | Player 2 of the unit, in lineup_id order; null past n_players. |
+| `player_3` | `number \| bigint` | Player 3 of the unit, in lineup_id order; null past n_players. |
+| `player_4` | `number \| bigint` | Player 4 of the unit, in lineup_id order; null past n_players. |
+| `player_5` | `number \| bigint` | Player 5 of the unit, in lineup_id order; null past n_players. |
+| `minutes` | `number` | Game-clock minutes the unit's players were all on the floor together (seconds / 60). |
+| `seconds` | `number` | Game-clock seconds the unit's players were all on the floor together. |
+| `poss` | `number \| bigint` | Offensive possessions with the unit on the floor (a possession counts for the five on the floor when it starts). |
+| `opp_poss` | `number \| bigint` | Defensive possessions with the unit on the floor, counted as poss is. |
+| `pts` | `number \| bigint` | The team's points with the unit on the floor, each scoring action credited to the lineup at that action (a free throw to the lineup at the last foul). |
+| `opp_pts` | `number \| bigint` | The opponent's points with the unit on the floor, credited as pts is. |
+| `plus_minus` | `number \| bigint` | The unit's +/- in the game: pts - opp_pts. |
+| `off_rtg` | `number` | Offensive rating: pts per 100 poss. Null with a zero denominator. |
+| `def_rtg` | `number` | Defensive rating: opp_pts per 100 opp_poss. Null with a zero denominator. |
+| `net_rtg` | `number` | Net rating: off_rtg - def_rtg; null when either is null. |
+| `efg_pct` | `number` | Effective field-goal percentage, (FGM + 0.5 * 3PM) / FGA, as a fraction. Null with a zero denominator. |
+| `tov_pct` | `number` | Turnovers per offensive possession, as a fraction. Null with a zero denominator. |
+| `orb_pct` | `number` | Offensive-rebound rate: own offensive rebounds over own offensive rebounds plus the opponent's defensive rebounds. Null with a zero denominator. |
+| `ft_rate` | `number` | Free-throw rate: FTA / FGA. Null with a zero denominator. |
+| `opp_efg_pct` | `number` | The opponent's effective field-goal percentage with the unit on the floor. Null with a zero denominator. |
+| `opp_tov_pct` | `number` | The opponent's turnovers per defensive possession, as a fraction. Null with a zero denominator. |
+| `opp_orb_pct` | `number` | The opponent's offensive-rebound rate with the unit on the floor. Null with a zero denominator. |
+| `opp_ft_rate` | `number` | The opponent's free-throw rate: FTA / FGA. Null with a zero denominator. |
+| `rim_rate` | `number` | Share of the unit's field-goal attempts at the rim (a two under 4 feet). Null with a zero denominator. |
+| `mid_rate` | `number` | Share of the unit's field-goal attempts that are other twos (mid-range). Null with a zero denominator. |
+| `fg3_rate` | `number` | Share of the unit's field-goal attempts that are threes. Null with a zero denominator. |
+| `rim_pct` | `number` | Field-goal percentage at the rim, as a fraction. Null with a zero denominator. |
+| `mid_pct` | `number` | Mid-range field-goal percentage, as a fraction. Null with a zero denominator. |
+| `fg3_pct` | `number` | Three-point percentage, as a fraction. Null with a zero denominator. |
+| `opp_rim_rate` | `number` | Share of the opponent's field-goal attempts at the rim with the unit on the floor. Null with a zero denominator. |
+| `opp_mid_rate` | `number` | Share of the opponent's field-goal attempts that are mid-range twos. Null with a zero denominator. |
+| `opp_fg3_rate` | `number` | Share of the opponent's field-goal attempts that are threes. Null with a zero denominator. |
+| `opp_rim_pct` | `number` | The opponent's field-goal percentage at the rim. Null with a zero denominator. |
+| `opp_mid_pct` | `number` | The opponent's mid-range field-goal percentage with the unit on the floor. Null with a zero denominator. |
+| `opp_fg3_pct` | `number` | The opponent's three-point percentage with the unit on the floor. Null with a zero denominator. |
+| `off_rtg_n` | `number \| bigint` | Sample size of off_rtg: poss. |
+| `def_rtg_n` | `number \| bigint` | Sample size of def_rtg: opp_poss. |
+| `net_rtg_n` | `number \| bigint` | Sample size of net_rtg: poss + opp_poss. |
+| `efg_pct_n` | `number \| bigint` | Sample size of efg_pct: the unit's field-goal attempts. |
+| `tov_pct_n` | `number \| bigint` | Sample size of tov_pct: poss. |
+| `orb_pct_n` | `number \| bigint` | Sample size of orb_pct: the unit's offensive-rebound chances. |
+| `ft_rate_n` | `number \| bigint` | Sample size of ft_rate: the unit's field-goal attempts. |
+| `opp_efg_pct_n` | `number \| bigint` | Sample size of opp_efg_pct: the opponent's field-goal attempts. |
+| `opp_tov_pct_n` | `number \| bigint` | Sample size of opp_tov_pct: opp_poss. |
+| `opp_orb_pct_n` | `number \| bigint` | Sample size of opp_orb_pct: the opponent's offensive-rebound chances. |
+| `opp_ft_rate_n` | `number \| bigint` | Sample size of opp_ft_rate: the opponent's field-goal attempts. |
+| `rim_rate_n` | `number \| bigint` | Sample size of rim_rate: the unit's field-goal attempts. |
+| `mid_rate_n` | `number \| bigint` | Sample size of mid_rate: the unit's field-goal attempts. |
+| `fg3_rate_n` | `number \| bigint` | Sample size of fg3_rate: the unit's field-goal attempts. |
+| `rim_pct_n` | `number \| bigint` | Sample size of rim_pct: the unit's rim attempts. |
+| `mid_pct_n` | `number \| bigint` | Sample size of mid_pct: the unit's mid-range attempts. |
+| `fg3_pct_n` | `number \| bigint` | Sample size of fg3_pct: the unit's three-point attempts. |
+| `opp_rim_rate_n` | `number \| bigint` | Sample size of opp_rim_rate: the opponent's field-goal attempts. |
+| `opp_mid_rate_n` | `number \| bigint` | Sample size of opp_mid_rate: the opponent's field-goal attempts. |
+| `opp_fg3_rate_n` | `number \| bigint` | Sample size of opp_fg3_rate: the opponent's field-goal attempts. |
+| `opp_rim_pct_n` | `number \| bigint` | Sample size of opp_rim_pct: the opponent's rim attempts. |
+| `opp_mid_pct_n` | `number \| bigint` | Sample size of opp_mid_pct: the opponent's mid-range attempts. |
+| `opp_fg3_pct_n` | `number \| bigint` | Sample size of opp_fg3_pct: the opponent's three-point attempts. |
+
+## `loadNbaGameOnOff`
+
+Release: [nba_game_on_off](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_game_on_off) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_game_on_off/nba_game_on_off_{season}.parquet`
+
+:::caution[Coverage]
+One row per player and game: the team's points and possessions with the player on the floor and off it. Built from stats.nba.com's play-by-play by hoopR-nba-stats-data. season is the END year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1997) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaGameOnOff({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_game_on_off(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaGameOnOffRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `game_id` | `string` | stats.nba.com game id (e.g. 0022500101). |
+| `team_id` | `string` | stats.nba.com team id. |
+| `opp_team_id` | `string` | The opponent's team id. |
+| `player_id` | `string` | stats.nba.com player (person) id. |
+| `minutes_on` | `number` | Game-clock minutes of the team's game with the player on the floor. |
+| `poss_on` | `number \| bigint` | The team's offensive possessions with the player on the floor (a possession belongs to the five on the floor when it starts). |
+| `opp_poss_on` | `number \| bigint` | The team's defensive possessions with the player on the floor. |
+| `pts_on` | `number \| bigint` | The team's points with the player on the floor, each scoring action credited to the lineup at that action (a free throw to the lineup at the last foul). |
+| `opp_pts_on` | `number \| bigint` | The opponent's points with the player on the floor, credited as pts_on is. |
+| `plus_minus_on` | `number \| bigint` | pts_on - opp_pts_on. |
+| `off_rtg_on` | `number` | Offensive rating with the player on the floor: pts_on per 100 poss_on; null with no possessions. |
+| `def_rtg_on` | `number` | Defensive rating with the player on the floor: opp_pts_on per 100 opp_poss_on; null with no possessions. |
+| `net_rtg_on` | `number` | Net rating with the player on the floor: off_rtg_on - def_rtg_on; null when either is null. |
+| `minutes_off` | `number` | Game-clock minutes of the team's game with the player off the floor (the rest of the team's game). |
+| `poss_off` | `number \| bigint` | The team's offensive possessions with the player off the floor (the rest of the team's game) (a possession belongs to the five on the floor when it starts). |
+| `opp_poss_off` | `number \| bigint` | The team's defensive possessions with the player off the floor (the rest of the team's game). |
+| `pts_off` | `number \| bigint` | The team's points with the player off the floor (the rest of the team's game), each scoring action credited to the lineup at that action (a free throw to the lineup at the last foul). |
+| `opp_pts_off` | `number \| bigint` | The opponent's points with the player off the floor (the rest of the team's game), credited as pts_off is. |
+| `plus_minus_off` | `number \| bigint` | pts_off - opp_pts_off. |
+| `off_rtg_off` | `number` | Offensive rating with the player off the floor (the rest of the team's game): pts_off per 100 poss_off; null with no possessions. |
+| `def_rtg_off` | `number` | Defensive rating with the player off the floor (the rest of the team's game): opp_pts_off per 100 opp_poss_off; null with no possessions. |
+| `net_rtg_off` | `number` | Net rating with the player off the floor (the rest of the team's game): off_rtg_off - def_rtg_off; null when either is null. |
+| `off_rtg_diff` | `number` | On-off offensive rating: off_rtg_on - off_rtg_off; null when either is null. |
+| `def_rtg_diff` | `number` | On-off defensive rating: def_rtg_on - def_rtg_off; null when either is null. |
+| `net_rtg_diff` | `number` | On-off net rating: net_rtg_on - net_rtg_off; null when either is null. |
+| `off_rtg_on_n` | `number \| bigint` | Sample size of off_rtg_on: poss_on. |
+| `def_rtg_on_n` | `number \| bigint` | Sample size of def_rtg_on: opp_poss_on. |
+| `net_rtg_on_n` | `number \| bigint` | Sample size of net_rtg_on: poss_on + opp_poss_on. |
+| `off_rtg_off_n` | `number \| bigint` | Sample size of off_rtg_off: poss_off. |
+| `def_rtg_off_n` | `number \| bigint` | Sample size of def_rtg_off: opp_poss_off. |
+| `net_rtg_off_n` | `number \| bigint` | Sample size of net_rtg_off: poss_off + opp_poss_off. |
+| `off_rtg_diff_n` | `number \| bigint` | Sample size of off_rtg_diff: the smaller of off_rtg_on_n and off_rtg_off_n. |
+| `def_rtg_diff_n` | `number \| bigint` | Sample size of def_rtg_diff: the smaller of def_rtg_on_n and def_rtg_off_n. |
+| `net_rtg_diff_n` | `number \| bigint` | Sample size of net_rtg_diff: the smaller of net_rtg_on_n and net_rtg_off_n. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

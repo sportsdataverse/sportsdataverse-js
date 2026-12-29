@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 65 dataset loaders for `sdv.nfl`: each reads a published
+// 84 dataset loaders for `sdv.nfl`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -67,6 +67,7 @@ import type {
   LoadNflDrivesRow,
   LoadNflPlayerBoxRow,
   LoadNflEspnDepthChartsRow,
+  LoadNflEspnPbpRow,
   LoadNflDefenseVsPositionRow,
   LoadNflLeagueAveragesRow,
   LoadNflMetricCurvesRow,
@@ -76,6 +77,24 @@ import type {
   LoadNflRushingRow,
   LoadNflTeamAdjustmentLedgerRow,
   LoadNflTeamOpponentSplitsRow,
+  LoadNflFuturesRow,
+  LoadNflCoachesRow,
+  LoadNflOddsRow,
+  LoadNflYahooInjuriesRow,
+  LoadNflTransactionsRow,
+  LoadNflPaperIndexGamesRow,
+  LoadNflAdvTeamRow,
+  LoadNflTeamBoxRow,
+  LoadNflEventOddsRow,
+  LoadNflEspnInjuriesRow,
+  LoadNflEspnTransactionsRow,
+  LoadNflPlayerWarRow,
+  LoadNflAdjustedBreakdownsRow,
+  LoadNflSpecialTeamsPhaseRow,
+  LoadNflTeamWeekProfileRow,
+  LoadNflTeamSummariesRow,
+  LoadNflPassingRow,
+  LoadNflPlayParticipantsRow,
 } from "../loader_rows/nfl.js";
 
 const LOAD_NFL_PBP: ReleaseLoaderDef = {"fn":"load_nfl_pbp","url":"https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{season}.parquet","minSeason":1999,"onMissing":"raise"};
@@ -247,6 +266,8 @@ const LOAD_NFL_DEPTH_CHARTS: ReleaseLoaderDef = {"fn":"load_nfl_depth_charts","u
  * Load `depth_charts` (nflverse data releases).
  *
  * Source: https://github.com/nflverse/nflverse-data/releases/tag/depth_charts
+ *
+ * Note: nflverse changed this file in 2025. The 2001 to 2024 files have one row per team, week and chart spot (club_code, week, depth_team); the files from 2025 on are daily ESPN charts (dt, team, pos_rank). Only gsis_id is in both.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2001); one with no published asset throws `NoDataError` (sdv-py parity).
  * @param opts.columns - read only these columns (default: all).
@@ -976,7 +997,7 @@ const LOAD_NFL_ADV_PASSING: ReleaseLoaderDef = {"fn":"load_nfl_adv_passing","url
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_passing
  *
- * Note: Each row covers one passer for one offense in one game. Sacks count as plays. A passer with only sacks has zero attempts. ESPN provides air yards only on completions from 2025. Check the columns of each season file before combining seasons. Files without CPOE_att have incomplete completion probabilities. Ignore their CPOE values. In files with CPOE_att, nfl-data matches attempts to nfl_model_pbp at build time and counts those with a usable probability. Estimates require at least one scored attempt and 70% coverage. These model fields are null before 2006, in preseason games and in Pro Bowls. Published for 2002-2026. The producer fills missing 2005-2008 descriptions from GSIS. The pen_epa field is zero in 2002-2004. A missing season raises NoDataError.
+ * Note: Each row covers one passer for one offense in one game. Sacks count as plays. A passer with only sacks has zero attempts. Air yards cover incompletions too, from 2006, in games with the NFL's own charting; preseason games and older files have ESPN's completions only, from 2025. Check the columns of each season file before combining seasons. Files without CPOE_att have incomplete completion probabilities. Ignore their CPOE values. In files with CPOE_att, nfl-data matches attempts to nfl_model_pbp at build time and counts those with a usable probability. Estimates require at least one scored attempt and 70% coverage. These model fields are null before 2006, in preseason games and in Pro Bowls. Published for 2002-2026. The producer fills missing 2005-2008 descriptions from GSIS. The pen_epa field is zero in 2002-2004. A missing season raises NoDataError.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset throws `NoDataError` (sdv-py parity).
  * @param opts.columns - read only these columns (default: all).
@@ -1076,7 +1097,7 @@ const LOAD_NFL_ADV_RECEIVING: ReleaseLoaderDef = {"fn":"load_nfl_adv_receiving",
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_receiving
  *
- * Note: One row per (game, offense, receiver name): the receiver section of sdv-py's NFLPlayProcess.create_box_score over scrimmage pass plays, plus, when the team had such plays, one row per team with a null receiver_player_name that collects its pass plays naming no receiver (sacks, throwaways, unattributed targets). The air-yards columns are null before 2025. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); Fum and Fum_Lost are 0 in 2002-2004); a season with no asset raises NoDataError.
+ * Note: One row per (game, offense, receiver name): the receiver section of sdv-py's NFLPlayProcess.create_box_score over scrimmage pass plays, plus, when the team had such plays, one row per team with a null receiver_player_name that collects its pass plays naming no receiver (sacks, throwaways, unattributed targets). Air yards cover incompletions too, from 2006, in games with the NFL's own charting; preseason games and older files have ESPN's completions only, from 2025. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); Fum and Fum_Lost are 0 in 2002-2004); a season with no asset raises NoDataError.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset throws `NoDataError` (sdv-py parity).
  * @param opts.columns - read only these columns (default: all).
@@ -1444,6 +1465,31 @@ export const loadNflEspnDepthCharts = seasonLoader<LoadNflEspnDepthChartsRow>(LO
 /** snake_case alias of {@link loadNflEspnDepthCharts} (py/R parity). */
 export const load_nfl_espn_depth_charts = loadNflEspnDepthCharts;
 
+const LOAD_NFL_ESPN_PBP: ReleaseLoaderDef = {"fn":"load_nfl_espn_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_pbp/play_by_play_{season}.parquet","minSeason":2002,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_pbp` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_pbp
+ *
+ * Note: One row per play of ESPN's NFL play-by-play as sportsdataverse-py's NFLPlayProcess reads it: ESPN's own columns, the parsed play (players, yards, flags, penalties), EPA, WPA, fourth-down and QBR columns, nflverse_game_id and the schedule's lines and weather. Built by sportsdataverse/nfl-data. Published 2002-2026 (season = START year); the 2026 asset also carries preseason games (season_type 1). ESPN lists most 2005-2008 games without play text, so those rows read the NFL's own text (text_source nfl_gsis). ESPN's 2002-04 text names no receiver on an incompletion and no kicker on a kickoff, and a few games of 2002-07 stop in the first quarter. load_nfl_pbp reads nflverse's play-by-play. A season with no asset raises NoDataError.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2002.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflEspnPbp({ seasons: 2026, columns: ['game_id', 'period', 'text', 'EPA', 'wpa'] });
+ */
+export const loadNflEspnPbp = seasonLoader<LoadNflEspnPbpRow>(LOAD_NFL_ESPN_PBP);
+/** snake_case alias of {@link loadNflEspnPbp} (py/R parity). */
+export const load_nfl_espn_pbp = loadNflEspnPbp;
+
 const LOAD_NFL_DEFENSE_VS_POSITION: ReleaseLoaderDef = {"fn":"load_nfl_defense_vs_position","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_defense_vs_position/defense_vs_position_{season}.parquet","minSeason":1999,"onMissing":"raise"};
 
 /**
@@ -1668,3 +1714,453 @@ const LOAD_NFL_TEAM_OPPONENT_SPLITS: ReleaseLoaderDef = {"fn":"load_nfl_team_opp
 export const loadNflTeamOpponentSplits = seasonLoader<LoadNflTeamOpponentSplitsRow>(LOAD_NFL_TEAM_OPPONENT_SPLITS);
 /** snake_case alias of {@link loadNflTeamOpponentSplits} (py/R parity). */
 export const load_nfl_team_opponent_splits = loadNflTeamOpponentSplits;
+
+const LOAD_NFL_FUTURES: ReleaseLoaderDef = {"fn":"load_nfl_futures","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_futures/futures_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_futures` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_futures
+ *
+ * Note: ESPN's NFL futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Markets cover the Super Bowl, conferences, divisions, making the playoffs, awards and season leaders; every price so far is DraftKings'. A market still open repeats on every as_of_date, so filter to one snapshot before counting. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history, so 2026 is the first season.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflFutures({ seasons: 2026 });
+ */
+export const loadNflFutures = seasonLoader<LoadNflFuturesRow>(LOAD_NFL_FUTURES);
+/** snake_case alias of {@link loadNflFutures} (py/R parity). */
+export const load_nfl_futures = loadNflFutures;
+
+const LOAD_NFL_COACHES: ReleaseLoaderDef = {"fn":"load_nfl_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_coaches/coaches_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_coaches
+ *
+ * Note: ESPN's NFL head coaches as captured daily: one row per (snapshot day, team), 32 a day. A change of coach shows as a new coach_id from one as_of_date to the next. Snapshots start on December 16, 2026 and are only added to; ESPN lists the current coach, so nothing before that day is dated here.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflCoaches({ seasons: 2026 });
+ */
+export const loadNflCoaches = seasonLoader<LoadNflCoachesRow>(LOAD_NFL_COACHES);
+/** snake_case alias of {@link loadNflCoaches} (py/R parity). */
+export const load_nfl_coaches = loadNflCoaches;
+
+const LOAD_NFL_ODDS: ReleaseLoaderDef = {"fn":"load_nfl_odds","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/yahoo_nfl_odds/odds_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `yahoo_nfl_odds` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_odds
+ *
+ * Note: Yahoo's NFL betting lines as captured daily: one row per (snapshot day, game, bet, option), covering money lines, spreads and totals with the share of wagers on each side where Yahoo gives it. An open bet repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to, so 2026 is the first season. For one closing line per game across seasons use the spread columns of load_nfl_schedule.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflOdds({ seasons: 2026 });
+ */
+export const loadNflOdds = seasonLoader<LoadNflOddsRow>(LOAD_NFL_ODDS);
+/** snake_case alias of {@link loadNflOdds} (py/R parity). */
+export const load_nfl_odds = loadNflOdds;
+
+const LOAD_NFL_YAHOO_INJURIES: ReleaseLoaderDef = {"fn":"load_nfl_yahoo_injuries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/yahoo_nfl_injuries/injuries_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `yahoo_nfl_injuries` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_injuries
+ *
+ * Note: Yahoo's NFL injury list as captured daily: one row per (snapshot day, player). An injury that stays listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on December 16, 2026 and are only added to, so 2026 is the first season. load_nfl_injuries is nflverse's table of the official weekly reports, 2009 on, with practice status.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflYahooInjuries({ seasons: 2026 });
+ */
+export const loadNflYahooInjuries = seasonLoader<LoadNflYahooInjuriesRow>(LOAD_NFL_YAHOO_INJURIES);
+/** snake_case alias of {@link loadNflYahooInjuries} (py/R parity). */
+export const load_nfl_yahoo_injuries = loadNflYahooInjuries;
+
+const LOAD_NFL_TRANSACTIONS: ReleaseLoaderDef = {"fn":"load_nfl_transactions","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/yahoo_nfl_transactions/transactions_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `yahoo_nfl_transactions` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/yahoo_nfl_transactions
+ *
+ * Note: Yahoo's NFL transaction pages: one row per (transaction, club page that lists it), covering signings, releases, trades, waiver claims, practice squad and injured reserve moves. A move between two clubs is on both clubs' pages, so it has two rows with different yahoo_team_id; to count it once, keep one row per transaction_date, yahoo_player_id, type_id, yahoo_team_from_id and yahoo_team_to_id. Rows are kept after they leave Yahoo's page. The 2026 file starts on February 8, 2026, and 2026 is the first season.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflTransactions({ seasons: 2026 });
+ */
+export const loadNflTransactions = seasonLoader<LoadNflTransactionsRow>(LOAD_NFL_TRANSACTIONS);
+/** snake_case alias of {@link loadNflTransactions} (py/R parity). */
+export const load_nfl_transactions = loadNflTransactions;
+
+const LOAD_NFL_PAPER_INDEX_GAMES: ReleaseLoaderDef = {"fn":"load_nfl_paper_index_games","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_paper_index_games/paper_index_games_{season}.parquet","minSeason":2002,"onMissing":"raise"};
+
+/**
+ * Load `nfl_paper_index_games` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_paper_index_games
+ *
+ * Note: One row per (game, team), two per game: the Paper Index (the win share each team's play deserved) and the eight margins it is fitted on, built from ESPN's plays. Games need at least 20 scrimmage snaps on both sides. Shares are fitted on who won, so read them as a description of a finished game, not as a forecast; paper_index_span says which seasons the fit saw. Published 2002-2026.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2002.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflPaperIndexGames({ seasons: 2025 });
+ */
+export const loadNflPaperIndexGames = seasonLoader<LoadNflPaperIndexGamesRow>(LOAD_NFL_PAPER_INDEX_GAMES);
+/** snake_case alias of {@link loadNflPaperIndexGames} (py/R parity). */
+export const load_nfl_paper_index_games = loadNflPaperIndexGames;
+
+const LOAD_NFL_ADV_TEAM: ReleaseLoaderDef = {"fn":"load_nfl_adv_team","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_team/adv_team_{season}.parquet","minSeason":2002,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_adv_team` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_team
+ *
+ * Note: One row per (game, offense): the team section of the advanced box score, with success, explosiveness, EPA, scoring opportunities, havoc allowed, penalties and turnovers, computed from ESPN's plays. The NFL twin of load_cfb_adv_team. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed). The 2026 file holds preseason games as well, so filter on season_type.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2002.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflAdvTeam({ seasons: 2026 });
+ */
+export const loadNflAdvTeam = seasonLoader<LoadNflAdvTeamRow>(LOAD_NFL_ADV_TEAM);
+/** snake_case alias of {@link loadNflAdvTeam} (py/R parity). */
+export const load_nfl_adv_team = loadNflAdvTeam;
+
+const LOAD_NFL_TEAM_BOX: ReleaseLoaderDef = {"fn":"load_nfl_team_box","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_team_box/team_box_{season}.parquet","minSeason":2002,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_team_box` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_box
+ *
+ * Note: One row per (game, team): ESPN's team box score, with ESPN's own statistic names and text values as published. Cast the counts before arithmetic, and split the paired ones ("4-12", "16/26"). Published 2002-2026.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2002.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflTeamBox({ seasons: 2026 });
+ */
+export const loadNflTeamBox = seasonLoader<LoadNflTeamBoxRow>(LOAD_NFL_TEAM_BOX);
+/** snake_case alias of {@link loadNflTeamBox} (py/R parity). */
+export const load_nfl_team_box = loadNflTeamBox;
+
+const LOAD_NFL_EVENT_ODDS: ReleaseLoaderDef = {"fn":"load_nfl_event_odds","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_event_odds/event_odds_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_event_odds` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_event_odds
+ *
+ * Note: ESPN's NFL pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, spread and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the starting calendar year; the file has no season column.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflEventOdds({ seasons: 2026 });
+ */
+export const loadNflEventOdds = seasonLoader<LoadNflEventOddsRow>(LOAD_NFL_EVENT_ODDS);
+/** snake_case alias of {@link loadNflEventOdds} (py/R parity). */
+export const load_nfl_event_odds = loadNflEventOdds;
+
+const LOAD_NFL_ESPN_INJURIES: ReleaseLoaderDef = {"fn":"load_nfl_espn_injuries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_injuries/injuries_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_injuries` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_injuries
+ *
+ * Note: ESPN's NFL injury list as captured daily: one row per (snapshot day, athlete). A player still listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on September 8, 2026 and are only added to: ESPN lists the present, not the past. season is the starting calendar year. load_nfl_injuries is the official game-status report from nflverse, a different source.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflEspnInjuries({ seasons: 2026 });
+ */
+export const loadNflEspnInjuries = seasonLoader<LoadNflEspnInjuriesRow>(LOAD_NFL_ESPN_INJURIES);
+/** snake_case alias of {@link loadNflEspnInjuries} (py/R parity). */
+export const load_nfl_espn_injuries = loadNflEspnInjuries;
+
+const LOAD_NFL_ESPN_TRANSACTIONS: ReleaseLoaderDef = {"fn":"load_nfl_espn_transactions","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_transactions/transactions_{season}.parquet","minSeason":2026,"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_transactions` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_transactions
+ *
+ * Note: ESPN's NFL transactions feed as captured daily since December 16, 2026: one row per team and day of moves, each kept once (unique transaction_key). ESPN's feed reached back to the start of January 2026 at the first capture, so moves of the season before are in the file too: go by transaction_date. load_nfl_transactions reads Yahoo's feed, a different source.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflEspnTransactions({ seasons: 2026 });
+ */
+export const loadNflEspnTransactions = seasonLoader<LoadNflEspnTransactionsRow>(LOAD_NFL_ESPN_TRANSACTIONS);
+/** snake_case alias of {@link loadNflEspnTransactions} (py/R parity). */
+export const load_nfl_espn_transactions = loadNflEspnTransactions;
+
+const LOAD_NFL_PLAYER_WAR: ReleaseLoaderDef = {"fn":"load_nfl_player_war","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_player_war/nfl_player_war_{season}.parquet","minSeason":2006,"onMissing":"raise"};
+
+/**
+ * Load `nfl_player_war` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_player_war
+ *
+ * Note: One row per player and regular season: wins above replacement for quarterbacks, runners and receivers by the method of the nflWAR paper, split into its passing and rushing parts. season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2006); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2006.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflPlayerWar({ seasons: 2026 });
+ */
+export const loadNflPlayerWar = seasonLoader<LoadNflPlayerWarRow>(LOAD_NFL_PLAYER_WAR);
+/** snake_case alias of {@link loadNflPlayerWar} (py/R parity). */
+export const load_nfl_player_war = loadNflPlayerWar;
+
+const LOAD_NFL_ADJUSTED_BREAKDOWNS: ReleaseLoaderDef = {"fn":"load_nfl_adjusted_breakdowns","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_adjusted_breakdowns/adjusted_breakdowns_{season}.parquet","minSeason":1999,"onMissing":"raise"};
+
+/**
+ * Load `nfl_adjusted_breakdowns` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_adjusted_breakdowns
+ *
+ * Note: One row per team and regular season: EPA per play and success rate by down group and play type on offense and defense, raw and shrunk toward the league mean. The opponent-adjusted columns are null: no NFL breakdown passed the reliability rule. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflAdjustedBreakdowns({ seasons: 2026 });
+ */
+export const loadNflAdjustedBreakdowns = seasonLoader<LoadNflAdjustedBreakdownsRow>(LOAD_NFL_ADJUSTED_BREAKDOWNS);
+/** snake_case alias of {@link loadNflAdjustedBreakdowns} (py/R parity). */
+export const load_nfl_adjusted_breakdowns = loadNflAdjustedBreakdowns;
+
+const LOAD_NFL_SPECIAL_TEAMS_PHASE: ReleaseLoaderDef = {"fn":"load_nfl_special_teams_phase","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_special_teams_phase/special_teams_phase_{season}.parquet","minSeason":1999,"onMissing":"raise"};
+
+/**
+ * Load `nfl_special_teams_phase` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_special_teams_phase
+ *
+ * Note: One row per team and regular season: EPA by special-teams phase (field goals, punts, kickoffs and their returns) with ranks. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflSpecialTeamsPhase({ seasons: 2026 });
+ */
+export const loadNflSpecialTeamsPhase = seasonLoader<LoadNflSpecialTeamsPhaseRow>(LOAD_NFL_SPECIAL_TEAMS_PHASE);
+/** snake_case alias of {@link loadNflSpecialTeamsPhase} (py/R parity). */
+export const load_nfl_special_teams_phase = loadNflSpecialTeamsPhase;
+
+const LOAD_NFL_TEAM_WEEK_PROFILE: ReleaseLoaderDef = {"fn":"load_nfl_team_week_profile","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_team_week_profile/team_week_profile_{season}.parquet","minSeason":1999,"onMissing":"raise"};
+
+/**
+ * Load `nfl_team_week_profile` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_week_profile
+ *
+ * Note: One row per team, game and side of the ball (off, def): the game's EPA, success rate and explosiveness, with the team's running form before and after it. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflTeamWeekProfile({ seasons: 2026 });
+ */
+export const loadNflTeamWeekProfile = seasonLoader<LoadNflTeamWeekProfileRow>(LOAD_NFL_TEAM_WEEK_PROFILE);
+/** snake_case alias of {@link loadNflTeamWeekProfile} (py/R parity). */
+export const load_nfl_team_week_profile = loadNflTeamWeekProfile;
+
+const LOAD_NFL_TEAM_SUMMARIES: ReleaseLoaderDef = {"fn":"load_nfl_team_summaries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_team_summaries/team_summaries_{season}.parquet","minSeason":1999,"onMissing":"raise"};
+
+/**
+ * Load `nfl_team_summaries` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_summaries
+ *
+ * Note: One row per team and regular season with 858 columns: every efficiency, tempo, situational and luck metric on offense and defense, each with its sample size, league rank and conference percentile. Pick the columns you need. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflTeamSummaries({ seasons: 2026 });
+ */
+export const loadNflTeamSummaries = seasonLoader<LoadNflTeamSummariesRow>(LOAD_NFL_TEAM_SUMMARIES);
+/** snake_case alias of {@link loadNflTeamSummaries} (py/R parity). */
+export const load_nfl_team_summaries = loadNflTeamSummaries;
+
+const LOAD_NFL_PASSING: ReleaseLoaderDef = {"fn":"load_nfl_passing","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_passing/passing_{season}.parquet","minSeason":1999,"onMissing":"raise"};
+
+/**
+ * Load `nfl_passing` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_passing
+ *
+ * Note: One row per passer and regular season: EPA per play, success rate, CPOE, sacks and the EPA and CPOE composite, with ranks and percentiles among passers with at least 14 dropbacks per team game. Built by nfl-data from ESPN's play-by-play; 1999 to 2002 come largely from nflverse-data plays (CC BY 4.0). season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflPassing({ seasons: 2026 });
+ */
+export const loadNflPassing = seasonLoader<LoadNflPassingRow>(LOAD_NFL_PASSING);
+/** snake_case alias of {@link loadNflPassing} (py/R parity). */
+export const load_nfl_passing = loadNflPassing;
+
+const LOAD_NFL_PLAY_PARTICIPANTS: ReleaseLoaderDef = {"fn":"load_nfl_play_participants","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_play_participants/play_participants_{season}.parquet","minSeason":2014,"idInt64":["kicker_player_id","returner_player_id","tackler_player_id","rusher_player_id","assisted_by_player_id","passer_player_id","receiver_player_id","penalized_player_id","sacked_by_player_id","punter_player_id","other_player_id","pass_defender_player_id","scorer_player_id","pat_scorer_player_id","snapper_player_id","holder_player_id","kicker_position_id","returner_position_id","tackler_position_id","rusher_position_id","assisted_by_position_id","passer_position_id","receiver_position_id","penalized_position_id","sacked_by_position_id","punter_position_id","other_position_id","pass_defender_position_id","scorer_position_id","pat_scorer_position_id","snapper_position_id","holder_position_id","recoverer_player_id","fumbler_player_id","forced_by_player_id","recoverer_position_id","fumbler_position_id","forced_by_position_id","pat_passer_player_id","pat_passer_position_id","blocker_player_id","blocker_position_id","pat_rusher_player_id","pat_rusher_position_id"],"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_play_participants` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_play_participants
+ *
+ * Note: One row per play (unique game_id, play_id) with the players ESPN credits in each role: the first player of a role, and every player of it as a JSON list in text. Seasons 2014 to 2024 also carry five downed_by_* columns ESPN no longer sends (as published, ids as text), and earlier files lack the roles ESPN added later. Built by nfl-data. season is the starting calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2014.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflPlayParticipants({ seasons: 2026 });
+ */
+export const loadNflPlayParticipants = seasonLoader<LoadNflPlayParticipantsRow>(LOAD_NFL_PLAY_PARTICIPANTS);
+/** snake_case alias of {@link loadNflPlayParticipants} (py/R parity). */
+export const load_nfl_play_participants = loadNflPlayParticipants;

@@ -1,17 +1,17 @@
 {
   "_doc": "Parser-parity coverage of the vendored py returns tables, written by test/parsers/parity.test.js (SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden (parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no declaration). verified = documented endpoints checked on a real sdv-py capture; generated row types are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a request parameter picks) is always unverified: a capture records no request parameter to pick it by.",
-  "source_ref": "4a8bc29cd5ca9ee38d16bfec758a5428505e203d",
+  "source_ref": "22e0d82e802a3c459563a4f01de827145c26b249",
   "totals": {
-    "py_tables": 1155,
-    "documented": 657,
-    "no_schema": 73,
-    "incompatible": 212,
+    "py_tables": 1157,
+    "documented": 665,
+    "no_schema": 68,
+    "incompatible": 211,
     "overridden": 26,
     "overlay_schema": 0,
     "undeclared": 187,
-    "verified": 464,
+    "verified": 472,
     "unverified": 193,
-    "unexercised_columns": 1852
+    "unexercised_columns": 1869
   },
   "families": {
     "asa": {
@@ -172,13 +172,13 @@
     },
     "mlb": {
       "py_tables": 64,
-      "documented": 46,
-      "no_schema": 16,
+      "documented": 51,
+      "no_schema": 11,
       "incompatible": 0,
       "overridden": 2,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 46,
+      "verified": 51,
       "unverified": 0,
       "verified_endpoints": {
         "all_star_ballot": {
@@ -226,6 +226,11 @@
           "exercised": 7,
           "unexercised_columns": []
         },
+        "draft": {
+          "columns": 73,
+          "exercised": 73,
+          "unexercised_columns": []
+        },
         "draft_latest": {
           "columns": 94,
           "exercised": 94,
@@ -239,6 +244,16 @@
         "game_changes": {
           "columns": 64,
           "exercised": 64,
+          "unexercised_columns": []
+        },
+        "game_content": {
+          "columns": 21,
+          "exercised": 21,
+          "unexercised_columns": []
+        },
+        "game_context_metrics": {
+          "columns": 66,
+          "exercised": 66,
           "unexercised_columns": []
         },
         "game_pace": {
@@ -286,10 +301,34 @@
           "exercised": 10,
           "unexercised_columns": []
         },
+        "meta": {
+          "columns": 2,
+          "exercised": 2,
+          "unexercised_columns": []
+        },
         "official_scorers": {
           "columns": 7,
           "exercised": 7,
           "unexercised_columns": []
+        },
+        "pbp": {
+          "columns": 168,
+          "exercised": 155,
+          "unexercised_columns": [
+            "umpire_id",
+            "details_violation_player_id",
+            "pfx_id",
+            "injury_type",
+            "details_violation_type",
+            "details_violation_description",
+            "details_violation_player_full_name",
+            "play_review_details_challenge_team_id",
+            "play_review_details_player_id",
+            "play_review_details_review_type",
+            "play_review_details_player_full_name",
+            "play_review_details_is_overturned",
+            "play_review_details_in_progress"
+          ]
         },
         "people": {
           "columns": 43,
@@ -442,14 +481,14 @@
       }
     },
     "mls_api": {
-      "py_tables": 12,
-      "documented": 12,
+      "py_tables": 14,
+      "documented": 14,
       "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 9,
+      "verified": 11,
       "unverified": 3,
       "verified_endpoints": {
         "club": {
@@ -477,6 +516,20 @@
           "exercised": 105,
           "unexercised_columns": [
             "teams.official_staff"
+          ]
+        },
+        "match_commentary": {
+          "columns": 29,
+          "exercised": 29,
+          "unexercised_columns": []
+        },
+        "match_events": {
+          "columns": 74,
+          "exercised": 71,
+          "unexercised_columns": [
+            "shots.second_assist_player_id",
+            "shots.second_assist_player_name",
+            "shots.woodwork_location"
           ]
         },
         "season_matches": {
@@ -4561,15 +4614,22 @@
     },
     "yahoo": {
       "py_tables": 105,
-      "documented": 3,
+      "documented": 4,
       "no_schema": 0,
-      "incompatible": 92,
+      "incompatible": 91,
       "overridden": 10,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 3,
+      "verified": 4,
       "unverified": 0,
       "verified_endpoints": {
+        "playbook_league_odds": {
+          "columns": 69,
+          "exercised": 68,
+          "unexercised_columns": [
+            "tournament_id"
+          ]
+        },
         "tennis_matches_by_date": {
           "columns": 57,
           "exercised": 46,

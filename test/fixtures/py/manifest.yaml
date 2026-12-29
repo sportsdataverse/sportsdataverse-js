@@ -17,6 +17,15 @@ mlb:
   py/mlb/sports.json: sports
   py/mlb/conferences.json: conferences
   py/mlb/conference.json: conference
+  py/mlb/pbp_716390.json.gz: pbp
+  py/mlb/feed_plays_716390.json.gz: pbp
+  py/mlb/feed_half_innings_578943.json.gz: pbp
+  py/mlb/feed_half_innings_816933.json.gz: pbp
+  py/mlb/feed_half_innings_137101.json.gz: pbp
+  py/mlb/draft_2024.json.gz: draft
+  py/mlb/game_content_716390.json.gz: game_content
+  py/mlb/game_context_metrics_716390.json: game_context_metrics
+  py/mlb/meta_game_types.json: meta
   py/mlb/draft_latest.json: draft_latest
   py/mlb/game_timestamps.json: game_timestamps
   py/mlb/game_changes.json.gz: game_changes
@@ -222,6 +231,8 @@ mls_api:
   mls_api/statsapi_matches_by_season.json: season_matches
   mls_api/statsapi_standings_conference.json: standings
   mls_api/statsapi_match_single.json: match
+  mls_api/match_events.json: match_events
+  mls_api/match_commentary.json: match_commentary
   mls_api/statsapi_club_single.json: club
   mls_api/sportapi_match_single.json: sportapi_match
   mls_api/sportapi_players_byclub.json: sportapi_club_players
@@ -553,6 +564,7 @@ fox:
 yahoo:
   yahoo/shangrila_season_stats_football_passing_ncaaf.json: season_stats_football_passing_ncaaf
   yahoo/playbook_golf_tournament.json: playbook_golf_tournament
+  yahoo/playbook_league_odds_nfl.json: playbook_league_odds
   yahoo/tennis_matches_by_date_20260701.json: tennis_matches_by_date
   yahoo/tennis_tournament_wimbledon_2026.json: tennis_tournament
   yahoo/tennis_tournaments_by_date_20260701.json: tennis_tournaments_by_date

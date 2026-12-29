@@ -428,7 +428,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Name of the institution: a school, or a professional team in league lists. |
 | `type` | character | Institution type code (college / pro / high school). |
 | `group` | character | Institution group (division/level) bitmask code. |
 | `location` | integer | FK -\> Location (`/Institution/\{Location\}/Location.json`). |
@@ -437,7 +437,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `longitude` | numeric |  |
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
-| `abbreviation` | character |  |
+| `abbreviation` | character | Abbreviation of the institution's name (e.g. `UF`). |
 | `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
 | `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
@@ -567,7 +567,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character | Full event name, normally the matchup written as away team at home team. |
+| `name` | character | Name of the recruiting event, without the year (e.g. `The Opening Regional`). |
 | `event_group` | integer | Grouping or series the event belongs to (e.g. a camp circuit) on 247Sports. |
 | `event_type` | integer | Numeric code for the kind of 247Sports recruiting event on this row. |
 | `event_date` | character | Date and time of the recruiting event as a US-format text timestamp (M/D/YYYY h:mm:ss AM/PM). |
@@ -583,7 +583,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Name of the institution: a school, or a professional team in league lists. |
 | `type` | character | Institution type code (college / pro / high school). |
 | `group` | character | Institution group (division/level) bitmask code. |
 | `location` | integer | FK -\> Location (`/Institution/\{Location\}/Location.json`). |
@@ -592,7 +592,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `longitude` | numeric |  |
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
-| `abbreviation` | character |  |
+| `abbreviation` | character | Abbreviation of the institution's name (e.g. `UF`). |
 | `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
 | `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
@@ -612,7 +612,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Name of the institution: a school, or a professional team in league lists. |
 | `type` | character | Institution type code (college / pro / high school). |
 | `group` | character | Institution group (division/level) bitmask code. |
 | `location` | integer | FK -\> Location (`/Institution/\{Location\}/Location.json`). |
@@ -621,7 +621,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `longitude` | numeric |  |
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
-| `abbreviation` | character |  |
+| `abbreviation` | character | Abbreviation of the institution's name (e.g. `UF`). |
 | `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
 | `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
@@ -696,7 +696,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Name of the institution: a school, or a professional team in league lists. |
 | `type` | character | Institution type code (college / pro / high school). |
 | `group` | character | Institution group (division/level) bitmask code. |
 | `location` | integer | FK -\> Location (`/Institution/\{Location\}/Location.json`). |
@@ -705,7 +705,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `longitude` | numeric |  |
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
-| `abbreviation` | character |  |
+| `abbreviation` | character | Abbreviation of the institution's name (e.g. `UF`). |
 | `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
 | `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
@@ -809,7 +809,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `next_institution_type` | character | Level of the player's next institution (e.g. college, professional), per 247Sports. |
 | `next_institution_group` | character | Grouping (e.g. conference/division) of the player's next institution, per 247Sports. |
 | `start_year` | integer |  |
-| `start_date` | character |  |
+| `start_date` | character | Date the player's time at the institution starts, as a US-format text timestamp (M/D/YYYY h:mm:ss AM/PM); null when 247Sports has none. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -846,7 +846,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `next_institution_type` | character | Level of the player's next institution (e.g. college, professional), per 247Sports. |
 | `next_institution_group` | character | Grouping (e.g. conference/division) of the player's next institution, per 247Sports. |
 | `start_year` | integer |  |
-| `start_date` | character |  |
+| `start_date` | character | Date the player's time at the institution starts, as a US-format text timestamp (M/D/YYYY h:mm:ss AM/PM); null when 247Sports has none. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -883,7 +883,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `next_institution_type` | character | Level of the player's next institution (e.g. college, professional), per 247Sports. |
 | `next_institution_group` | character | Grouping (e.g. conference/division) of the player's next institution, per 247Sports. |
 | `start_year` | integer |  |
-| `start_date` | character |  |
+| `start_date` | character | Date the player's time at the institution starts, as a US-format text timestamp (M/D/YYYY h:mm:ss AM/PM); null when 247Sports has none. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1069,7 +1069,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `next_institution_type` | character | Level of the player's next institution (e.g. college, professional), per 247Sports. |
 | `next_institution_group` | character | Grouping (e.g. conference/division) of the player's next institution, per 247Sports. |
 | `start_year` | integer |  |
-| `start_date` | character |  |
+| `start_date` | character | Date the player's time at the institution starts, as a US-format text timestamp (M/D/YYYY h:mm:ss AM/PM); null when 247Sports has none. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1227,7 +1227,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Name of the institution: a school, or a professional team in league lists. |
 | `type` | character | Institution type code (college / pro / high school). |
 | `group` | character | Institution group (division/level) bitmask code. |
 | `location` | integer | FK -\> Location (`/Institution/\{Location\}/Location.json`). |
@@ -1236,7 +1236,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `longitude` | numeric |  |
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
-| `abbreviation` | character |  |
+| `abbreviation` | character | Abbreviation of the institution's name (e.g. `UF`). |
 | `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
 | `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
@@ -1256,7 +1256,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Name of the institution: a school, or a professional team in league lists. |
 | `type` | character | Institution type code (college / pro / high school). |
 | `group` | character | Institution group (division/level) bitmask code. |
 | `location` | integer | FK -\> Location (`/Institution/\{Location\}/Location.json`). |
@@ -1265,7 +1265,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `longitude` | numeric |  |
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
-| `abbreviation` | character |  |
+| `abbreviation` | character | Abbreviation of the institution's name (e.g. `UF`). |
 | `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
 | `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
@@ -1285,7 +1285,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Name of the institution: a school, or a professional team in league lists. |
 | `type` | character | Institution type code (college / pro / high school). |
 | `group` | character | Institution group (division/level) bitmask code. |
 | `location` | integer | FK -\> Location (`/Institution/\{Location\}/Location.json`). |
@@ -1294,7 +1294,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `longitude` | numeric |  |
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
-| `abbreviation` | character |  |
+| `abbreviation` | character | Abbreviation of the institution's name (e.g. `UF`). |
 | `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
 | `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |

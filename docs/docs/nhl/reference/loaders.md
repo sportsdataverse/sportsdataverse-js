@@ -9,6 +9,7 @@ sidebar_position: 50
 - **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
+- **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
 
 :::
 
@@ -22,7 +23,7 @@ sidebar_position: 50
 
 # `sdv.nhl` — dataset loaders
 
-38 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+57 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -69,6 +70,25 @@ sidebar_position: 50
 | [`loadNcaaWhockeyGroupSeasons`](#loadncaawhockeygroupseasons) | [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) | one asset |
 | [`loadNcaaWhockeyGroupAliases`](#loadncaawhockeygroupaliases) | [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) | one asset |
 | [`loadNcaaWhockeyTeamGroupSeasons`](#loadncaawhockeyteamgroupseasons) | [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) | 1999+ |
+| [`loadNhlFutures`](#loadnhlfutures) | [espn_nhl_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_futures) | 2027+ |
+| [`loadNhlEdgeSkaterSeason`](#loadnhledgeskaterseason) | [nhl_edge_skater_season](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_skater_season) | 2022+ |
+| [`loadNhlEdgeGoalieSeason`](#loadnhledgegoalieseason) | [nhl_edge_goalie_season](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_goalie_season) | 2022+ |
+| [`loadNhlEdgeTeamSeason`](#loadnhledgeteamseason) | [nhl_edge_team_season](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_team_season) | 2022+ |
+| [`loadNhlEdgeSkatingValue`](#loadnhledgeskatingvalue) | [nhl_edge_skating_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_skating_value) | 2022+ |
+| [`loadNhlCoaches`](#loadnhlcoaches) | [espn_nhl_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_coaches) | 2027+ |
+| [`loadNhlEventOdds`](#loadnhleventodds) | [espn_nhl_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_event_odds) | 2027+ |
+| [`loadNhlInjuries`](#loadnhlinjuries) | [espn_nhl_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_injuries) | 2026+ |
+| [`loadNhlTransactions`](#loadnhltransactions) | [espn_nhl_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_transactions) | 2027+ |
+| [`loadNhlUnitRatings`](#loadnhlunitratings) | [nhl_unit_ratings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_unit_ratings) | 2010+ |
+| [`loadNhlTotalGoalsDistribution`](#loadnhltotalgoalsdistribution) | [nhl_total_goals_distribution](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_total_goals_distribution) | 2010+ |
+| [`loadNhlTeamRatings`](#loadnhlteamratings) | [nhl_team_ratings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_team_ratings) | 2010+ |
+| [`loadNhlSpecialTeamsValue`](#loadnhlspecialteamsvalue) | [nhl_special_teams_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_special_teams_value) | 2010+ |
+| [`loadNhlSkaterWar`](#loadnhlskaterwar) | [nhl_skater_war](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_skater_war) | 2010+ |
+| [`loadNhlSkaterRapm`](#loadnhlskaterrapm) | [nhl_skater_rapm](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_skater_rapm) | 2010+ |
+| [`loadNhlScoreDistribution`](#loadnhlscoredistribution) | [nhl_score_distribution](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_score_distribution) | 2010+ |
+| [`loadNhlPlayerProps`](#loadnhlplayerprops) | [nhl_player_props](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_props) | 2010+ |
+| [`loadNhlGoalieGsax`](#loadnhlgoaliegsax) | [nhl_goalie_gsax](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_goalie_gsax) | 2010+ |
+| [`loadNhlGamePredictions`](#loadnhlgamepredictions) | [nhl_game_predictions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_game_predictions) | 2010+ |
 
 ## `loadNhlPbp`
 
@@ -99,7 +119,7 @@ const rows = await sdv.nhl.loadNhlPbp({ seasons: 2024, columns: ['game_id', 'per
 |---|---|---|
 | `event_type` | `string` | Normalized NHL event type: GOAL, SHOT, MISSED_SHOT, BLOCKED_SHOT, FACEOFF, HIT, GIVEAWAY, TAKEAWAY, PENALTY, DELAYED_PENALTY, FAILED_SHOT_ATTEMPT, STOP, PERIOD_START, PERIOD_END, SHOOTOUT_COMPLETE, GAME_END, and CHANGE (shift changes, which load_nhl_pbp_lite drops). A shootout attempt that scores is GOAL with period_type SHOOTOUT; exclude period_type == "SHOOTOUT" to count goals. |
 | `event` | `string` | Event description label. |
-| `secondary_type` | `string` | Secondary event type (e.g. shot type). |
+| `secondary_type` | `string` | Shot type on shots, or the infraction on penalties. |
 | `event_team_abbr` | `string` | Abbreviation of the team credited with the event. |
 | `event_team_type` | `string` | Whether the event team is home or away. |
 | `description` | `string` | Full text description of the event. |
@@ -107,7 +127,7 @@ const rows = await sdv.nhl.loadNhlPbp({ seasons: 2024, columns: ['game_id', 'per
 | `period_type` | `string` | REGULAR, OVERTIME or SHOOTOUT. Shootouts are regular season only and are period 5 (a playoff overtime can also reach period 5, as OVERTIME); every shootout row has a null xg, and strength_state is "1v0" or "0v1" (a few 2010 and 2020 rows read null or a skater count such as "5v5"). |
 | `period_time` | `string` | Elapsed time in the period (MM:SS). |
 | `period_seconds` | `number \| bigint` | Elapsed seconds in the period. |
-| `period_seconds_remaining` | `number \| bigint` | Seconds remaining in the period. |
+| `period_seconds_remaining` | `number \| bigint` | Seconds left in the period at the time of the event. |
 | `period_time_remaining` | `string` | Time remaining in the period (MM:SS). |
 | `game_seconds` | `number \| bigint` | Elapsed seconds in the game. |
 | `game_seconds_remaining` | `number \| bigint` | Seconds remaining in regulation. |
@@ -122,17 +142,17 @@ const rows = await sdv.nhl.loadNhlPbp({ seasons: 2024, columns: ['game_id', 'per
 | `event_player_3_name` | `string` | Name of the tertiary event player. |
 | `event_player_3_type` | `string` | Role of the tertiary event player. |
 | `event_player_3_id` | `string` | Player ID of the tertiary event player. |
-| `event_goalie_name` | `string` | Name of the goalie on the event. |
+| `event_goalie_name` | `string` | Name of the goalie facing the shot. |
 | `event_goalie_id` | `string` | Player id of the goalie on the event. |
-| `penalty_severity` | `string` | Severity of the penalty. |
+| `penalty_severity` | `string` | Class of the penalty, for example "Minor" or "Major". |
 | `penalty_minutes` | `number \| bigint` | Penalty minutes. |
 | `strength_state` | `string` | Strength state (e.g. 5v5, 5v4). |
 | `strength_code` | `string` | Strength state code (e.g., all, even, pp, pk). |
 | `strength` | `string` | Strength label (Even, Power Play, Shorthanded). |
 | `empty_net` | `boolean` | Whether the net was empty. |
 | `extra_attacker` | `boolean` | Whether an extra attacker was on the ice. |
-| `x` | `number \| bigint` | Raw x-coordinate of the event. |
-| `y` | `number \| bigint` | Raw y-coordinate of the event. |
+| `x` | `number \| bigint` | Horizontal rink coordinate in feet, -99 to 99, center ice at 0. |
+| `y` | `number \| bigint` | Vertical rink coordinate in feet, -42 to 42, center ice at 0. |
 | `x_fixed` | `number \| bigint` | Normalized x coordinate (home shoots right). |
 | `y_fixed` | `number \| bigint` | Normalized y coordinate (home shoots right). |
 | `shot_distance` | `number` | Distance of the shot from the net. |
@@ -145,14 +165,14 @@ const rows = await sdv.nhl.loadNhlPbp({ seasons: 2024, columns: ['game_id', 'per
 | `home_on_4` | `string` | Name of home skater 4 on the ice. |
 | `home_on_5` | `string` | Name of home skater 5 on the ice. |
 | `home_on_6` | `string` | Name of home skater 6 on the ice. |
-| `home_on_7` | `string` | Name of home skater 7 on the ice. |
+| `home_on_7` | `string` | Name of a seventh home skater listed on the ice; almost always null. |
 | `away_on_1` | `string` | Name of away skater 1 on the ice. |
 | `away_on_2` | `string` | Name of away skater 2 on the ice. |
 | `away_on_3` | `string` | Name of away skater 3 on the ice. |
 | `away_on_4` | `string` | Name of away skater 4 on the ice. |
 | `away_on_5` | `string` | Name of away skater 5 on the ice. |
 | `away_on_6` | `string` | Name of away skater 6 on the ice. |
-| `away_on_7` | `string` | Name of away skater 7 on the ice. |
+| `away_on_7` | `string` | Name of a seventh away skater listed on the ice; almost always null. |
 | `home_goalie` | `string` | Name of the home goalie on the ice. |
 | `away_goalie` | `string` | Name of the away goalie on the ice. |
 | `num_on` | `number \| bigint` | Number of players coming on (line change). |
@@ -161,15 +181,15 @@ const rows = await sdv.nhl.loadNhlPbp({ seasons: 2024, columns: ['game_id', 'per
 | `players_off` | `string` | Names of players going off. |
 | `game_id` | `string` | Unique game identifier. |
 | `season` | `string` | Season year (echoed from arg). |
-| `season_type` | `string` | Season type code (echoed from arg). |
+| `season_type` | `string` | Season phase: R for regular season, P for playoffs. |
 | `home_abbr` | `string` | Home team abbreviation. |
 | `away_abbr` | `string` | Away team abbreviation. |
 | `event_idx` | `number \| bigint` | Sequential event index within the game. |
-| `event_id` | `string` | ESPN event id (echoed from arg). |
+| `event_id` | `string` | Event number within the game; the same value as event_idx. |
 | `pptReplayUrl` | `string` | URL to the play replay, if available. |
 | `away_goalie_in` | `number \| bigint` | Whether the away goalie is on the ice (1/0). |
 | `home_goalie_in` | `number \| bigint` | Whether the home goalie is on the ice (1/0). |
-| `reason` | `string` | Reason for the event (e.g. stoppage reason). |
+| `reason` | `string` | Reason for a stoppage, miss or other event, as the NHL codes it. |
 | `secondaryReason` | `string` | Secondary reason for a stoppage. |
 | `ids_on` | `string` | Player ids coming on. |
 | `ids_off` | `string` | Player ids going off. |
@@ -191,6 +211,8 @@ const rows = await sdv.nhl.loadNhlPbp({ seasons: 2024, columns: ['game_id', 'per
 | `away_goalie_id` | `string` | Player ID of the away goalie on the ice. |
 | `xg` | `number` | Expected goals value for the shot event. |
 | `game_date` | `string` | Game date. |
+| `home_win_prob` | `number` | Live probability (0 to 1) that the home team wins, as of this play, from the score and the regulation time left. Every game starts from the same home-ice value, about 0.54, not from the two teams' strength. It settles to 1 or 0 once no regulation clock is left and a side is ahead. Shootout rows are scored as tied, even-strength overtime. |
+| `away_win_prob` | `number` | Live probability (0 to 1) that the away team wins, as of this play: 1 - home_win_prob. |
 
 ## `loadNhlPlayerBoxscore`
 
@@ -228,11 +250,11 @@ const rows = await sdv.nhl.loadNhlPlayerBoxscore({ seasons: 2024 });
 | `plus_minus` | `number \| bigint` | Plus/minus rating. |
 | `pim` | `number \| bigint` | Penalty minutes. |
 | `hits` | `number \| bigint` | Hits. |
-| `power_play_goals` | `number \| bigint` | Power-play goals. |
-| `shots_on_goal` | `number \| bigint` | Shots on goal. |
+| `power_play_goals` | `number \| bigint` | Goals scored on the power play. |
+| `shots_on_goal` | `number \| bigint` | Shots that were saved or scored. |
 | `faceoff_winning_pctg` | `number` | Faceoff win percentage. |
 | `toi` | `string` | Time on ice. |
-| `blocked_shots` | `number \| bigint` | Blocked shots. |
+| `blocked_shots` | `number \| bigint` | Opponents' shot attempts blocked by the player. |
 | `shifts` | `number \| bigint` | CONSTANT false in every published row: the shift-chart block is not carried on this asset. An availability flag, not a shift count. |
 | `giveaways` | `number \| bigint` | Giveaways. |
 | `takeaways` | `number \| bigint` | Takeaways. |
@@ -244,9 +266,9 @@ const rows = await sdv.nhl.loadNhlPlayerBoxscore({ seasons: 2024 });
 | `shorthanded_shots_against` | `string` | Shorthanded shots against (saves/total). |
 | `save_shots_against` | `string` | Total shots against (saves/total). |
 | `save_pctg` | `number` | Save percentage. |
-| `even_strength_goals_against` | `number \| bigint` | Even-strength goals against. |
-| `power_play_goals_against` | `number \| bigint` | Power-play goals against. |
-| `shorthanded_goals_against` | `number \| bigint` | Shorthanded goals against. |
+| `even_strength_goals_against` | `number \| bigint` | Goals the goalie allowed at even strength. |
+| `power_play_goals_against` | `number \| bigint` | Goals the goalie allowed while the other team was on the power play. |
+| `shorthanded_goals_against` | `number \| bigint` | Goals the goalie allowed while the other team was shorthanded. |
 | `goals_against` | `number \| bigint` | Goals against. |
 | `starter` | `boolean` | Whether the goalie started the game. |
 | `decision` | `string` | Goalie decision (W/L/O). |
@@ -277,20 +299,20 @@ const rows = await sdv.nhl.loadNhlSchedule({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `game_id` | `string` | Unique game identifier. |
-| `season_full` | `string` | Full season label (e.g. 20212022). |
-| `game_type` | `string` | Game type the row belongs to. |
+| `season_full` | `string` | Both years of the season run together, for example "20252026". |
+| `game_type` | `string` | Season phase: R for regular season, P for playoffs. |
 | `game_date` | `string` | Game date. |
-| `game_time` | `string` | Scheduled start time of the game. |
+| `game_time` | `string` | Scheduled start in UTC. |
 | `home_team_abbr` | `string` | Home team abbreviation. |
 | `away_team_abbr` | `string` | Away team abbreviation. |
 | `home_team_name` | `string` | Home team name. |
 | `away_team_name` | `string` | Away team name. |
 | `home_score` | `number` | Home team final score. |
 | `away_score` | `number` | Away team final score. |
-| `game_state` | `string` | Game state (e.g., FINAL, LIVE). |
+| `game_state` | `string` | NHL status code of the game, for example "OFF" once the result is official. |
 | `venue` | `string` | Venue where the game was played. |
 | `series_letter` | `string` | Playoff series identifier letter, populated only for postseason games (88 of 1,400 rows in 2024) and null for the regular season. |
-| `playoff_round` | `number` | Playoff round identifier. |
+| `playoff_round` | `number` | Playoff round, 1 to 4; null in the regular season. |
 | `series_game_number` | `number` | Game number within the playoff series (e.g., 7 for a Game 7), populated only for postseason games and null for all other games. |
 | `season` | `number` | Season year (echoed from arg). |
 | `game_json` | `boolean` | Whether processed game JSON is available. |
@@ -310,7 +332,7 @@ const rows = await sdv.nhl.loadNhlSchedule({ seasons: 2024 });
 | `shifts` | `boolean` | CONSTANT false in every published row: the shift-chart block is not carried on this asset. An availability flag, not a shift count. |
 | `officials` | `boolean` | Whether officials data is available. |
 | `shots_by_period` | `boolean` | Whether shots-by-period data is available. |
-| `shootout` | `boolean` | Whether shootout data is available. |
+| `shootout` | `boolean` | True when shootout data is available for the game. |
 
 ## `loadNhlTeamBoxscore`
 
@@ -340,13 +362,13 @@ const rows = await sdv.nhl.loadNhlTeamBoxscore({ seasons: 2024 });
 | `team_abbrev` | `string` | Team abbreviation. |
 | `team_name` | `string` | Team name. |
 | `goals` | `number \| bigint` | Goals scored. |
-| `shots_on_goal` | `number \| bigint` | Shots on goal. |
+| `shots_on_goal` | `number \| bigint` | Shots that were saved or scored. |
 | `pim` | `number \| bigint` | Penalty minutes. |
 | `hits` | `number \| bigint` | Hits. |
-| `blocked_shots` | `number \| bigint` | Blocked shots. |
+| `blocked_shots` | `number \| bigint` | Opponents' shot attempts blocked by the team. |
 | `giveaways` | `number \| bigint` | Giveaways. |
 | `takeaways` | `number \| bigint` | Takeaways. |
-| `power_play_goals` | `number \| bigint` | Power-play goals. |
+| `power_play_goals` | `number \| bigint` | Goals scored on the power play. |
 | `faceoff_win_pctg` | `number` | Faceoff win percentage. |
 | `saves` | `number \| bigint` | Saves made. |
 | `save_pctg` | `number` | Save percentage. |
@@ -426,14 +448,14 @@ const rows = await sdv.nhl.loadNhlGameInfo({ seasons: 2024 });
 |---|---|---|
 | `game_id` | `string` | Unique game identifier. |
 | `season` | `number \| bigint` | Season year (echoed from arg). |
-| `game_type` | `string` | Game type the row belongs to. |
+| `game_type` | `string` | Season phase: R for regular season, P for playoffs. |
 | `game_date` | `string` | Game date. |
 | `venue` | `string` | Venue where the game was played. |
 | `home_team_abbr` | `string` | Home team abbreviation. |
 | `away_team_abbr` | `string` | Away team abbreviation. |
 | `home_score` | `number \| bigint` | Home team final score. |
 | `away_score` | `number \| bigint` | Away team final score. |
-| `game_state` | `string` | Game state (e.g., FINAL, LIVE). |
+| `game_state` | `string` | NHL status code of the game, for example "OFF" once the result is official. |
 
 ## `loadNhlGameRosters`
 
@@ -505,9 +527,9 @@ const rows = await sdv.nhl.loadNhlGoalieBoxscores({ seasons: 2024 });
 | `shorthanded_shots_against` | `string` | Shorthanded shots against (saves/total). |
 | `save_shots_against` | `string` | Total shots against (saves/total). |
 | `save_pctg` | `number` | Save percentage. |
-| `even_strength_goals_against` | `number \| bigint` | Even-strength goals against. |
-| `power_play_goals_against` | `number \| bigint` | Power-play goals against. |
-| `shorthanded_goals_against` | `number \| bigint` | Shorthanded goals against. |
+| `even_strength_goals_against` | `number \| bigint` | Goals the goalie allowed at even strength. |
+| `power_play_goals_against` | `number \| bigint` | Goals the goalie allowed while the other team was on the power play. |
+| `shorthanded_goals_against` | `number \| bigint` | Goals the goalie allowed while the other team was shorthanded. |
 | `pim` | `number \| bigint` | Penalty minutes. |
 | `goals_against` | `number \| bigint` | Goals against. |
 | `toi` | `string` | Time on ice. |
@@ -545,13 +567,13 @@ const rows = await sdv.nhl.loadNhlLinescore({ seasons: 2024 });
 | `game_id` | `string` | Unique game identifier. |
 | `home_team_id` | `string` | Home team identifier. |
 | `home_team_abbr` | `string` | Home team abbreviation. |
-| `home_goals` | `number \| bigint` | Home goals in the period. |
-| `home_shots` | `number \| bigint` | Home team shots in the period. |
+| `home_goals` | `number \| bigint` | Goals by the home team in the game. |
+| `home_shots` | `number \| bigint` | Shots on goal by the home team in the game. |
 | `away_team_id` | `string` | Away team identifier. |
 | `away_team_abbr` | `string` | Away team abbreviation. |
-| `away_goals` | `number \| bigint` | Away goals in the period. |
-| `away_shots` | `number \| bigint` | Away team shots in the period. |
-| `has_shootout` | `boolean` | Flag for whether the game went to shootout. |
+| `away_goals` | `number \| bigint` | Goals by the away team in the game. |
+| `away_shots` | `number \| bigint` | Shots on goal by the away team in the game. |
+| `has_shootout` | `boolean` | True when the game went to a shootout. |
 
 ## `loadNhlOfficials`
 
@@ -703,6 +725,8 @@ const rows = await sdv.nhl.loadNhlPbpFull({ seasons: 2010, columns: ['game_id', 
 | `away_goalie_id` | `string` | Player ID of the away goalie on the ice. |
 | `xg` | `number` | Expected goals value for the shot event. |
 | `game_date` | `string` | Game date. |
+| `home_win_prob` | `number` | Live probability (0 to 1) that the home team wins, as of this play, from the score and the regulation time left. Every game starts from the same home-ice value, about 0.54, not from the two teams' strength. It settles to 1 or 0 once no regulation clock is left and a side is ahead. Shootout rows are scored as tied, even-strength overtime. |
+| `away_win_prob` | `number` | Live probability (0 to 1) that the away team wins, as of this play: 1 - home_win_prob. |
 
 ## `loadNhlPbpLite`
 
@@ -824,6 +848,9 @@ const rows = await sdv.nhl.loadNhlPbpLite({ seasons: 2010, columns: ['game_id', 
 | `home_goalie_id` | `string` | Player ID of the home goalie on the ice. |
 | `away_goalie_id` | `string` | Player ID of the away goalie on the ice. |
 | `xg` | `number` | Expected goals value for the shot event. |
+| `game_date` | `string` | Game date. |
+| `home_win_prob` | `number` | Live probability (0 to 1) that the home team wins, as of this play, from the score and the regulation time left. Every game starts from the same home-ice value, about 0.54, not from the two teams' strength. It settles to 1 or 0 once no regulation clock is left and a side is ahead. Shootout rows are scored as tied, even-strength overtime. |
+| `away_win_prob` | `number` | Live probability (0 to 1) that the away team wins, as of this play: 1 - home_win_prob. |
 
 ## `loadNhlPenalties`
 
@@ -849,7 +876,7 @@ const rows = await sdv.nhl.loadNhlPenalties({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `timeInPeriod` | `string` | Time within the period the penalty occurred. |
-| `type` | `string` | Competitor type (e.g. "team"). |
+| `type` | `string` | Class of penalty: MIN (minor), MAJ (major), BEN (bench), MIS (misconduct), GAM (game misconduct), MAT (match) or PS (penalty shot). |
 | `duration` | `number \| bigint` | Penalty duration in minutes. |
 | `committedByPlayer.firstName.default` | `string` | Given name of the penalized player as published in the NHL feed's default English locale. |
 | `committedByPlayer.firstName.cs` | `string` | Alternate given name for the penalized player under the NHL feed's Czech key. Verified against the data it is frequently a different name form rather than a re-spelling (Joshua published as Josh, Aliaksei as Alexei), so it is not a reliable transliteration of the default. |
@@ -886,7 +913,7 @@ const rows = await sdv.nhl.loadNhlPenalties({ seasons: 2024 });
 | `drawnBy.lastName.sv` | `string` | Alternate rendering of the family name published under the NHL feed's Swedish key. It differs from the default in orthography -- usually restoring diacritics the default folds to ASCII, though for some names it strips them instead -- so treat it as an alternate spelling, not a canonical one. |
 | `drawnBy.lastName.fr` | `string` | Alternate rendering of the family name published under the NHL feed's French key. It differs from the default in orthography -- usually restoring diacritics the default folds to ASCII, though for some names it strips them instead -- so treat it as an alternate spelling, not a canonical one. |
 | `drawnBy.sweaterNumber` | `number \| bigint` | Jersey number of the opposing player credited with drawing the infraction; null whenever no victim is credited, as on all bench and game-misconduct penalties. |
-| `descKey` | `string` | Penalty description key. |
+| `descKey` | `string` | Infraction as the NHL codes it, for example "tripping". |
 | `game_id` | `string` | Unique game identifier. |
 | `period_number` | `number \| bigint` | Period number (1-3 regulation, 4+ OT). |
 | `period_type` | `string` | Period type (REG/OT/SO). |
@@ -934,11 +961,11 @@ const rows = await sdv.nhl.loadNhlPlayerBoxscores({ seasons: 2010 });
 | `plus_minus` | `number \| bigint` | Plus/minus rating. |
 | `pim` | `number \| bigint` | Penalty minutes. |
 | `hits` | `number \| bigint` | Hits. |
-| `power_play_goals` | `number \| bigint` | Power-play goals. |
-| `shots_on_goal` | `number \| bigint` | Shots on goal. |
+| `power_play_goals` | `number \| bigint` | Goals scored on the power play. |
+| `shots_on_goal` | `number \| bigint` | Shots that were saved or scored. |
 | `faceoff_winning_pctg` | `number` | Faceoff win percentage. |
 | `toi` | `string` | Time on ice. |
-| `blocked_shots` | `number \| bigint` | Blocked shots. |
+| `blocked_shots` | `number \| bigint` | Opponents' shot attempts blocked by the player. |
 | `shifts` | `number \| bigint` | CONSTANT false in every published row: the shift-chart block is not carried on this asset. An availability flag, not a shift count. |
 | `giveaways` | `number \| bigint` | Giveaways. |
 | `takeaways` | `number \| bigint` | Takeaways. |
@@ -950,9 +977,9 @@ const rows = await sdv.nhl.loadNhlPlayerBoxscores({ seasons: 2010 });
 | `shorthanded_shots_against` | `string` | Shorthanded shots against (saves/total). |
 | `save_shots_against` | `string` | Total shots against (saves/total). |
 | `save_pctg` | `number` | Save percentage. |
-| `even_strength_goals_against` | `number \| bigint` | Even-strength goals against. |
-| `power_play_goals_against` | `number \| bigint` | Power-play goals against. |
-| `shorthanded_goals_against` | `number \| bigint` | Shorthanded goals against. |
+| `even_strength_goals_against` | `number \| bigint` | Goals the goalie allowed at even strength. |
+| `power_play_goals_against` | `number \| bigint` | Goals the goalie allowed while the other team was on the power play. |
+| `shorthanded_goals_against` | `number \| bigint` | Goals the goalie allowed while the other team was shorthanded. |
 | `goals_against` | `number \| bigint` | Goals against. |
 | `starter` | `boolean` | Whether the goalie started the game. |
 | `decision` | `string` | Goalie decision (W/L/O). |
@@ -1035,6 +1062,7 @@ const rows = await sdv.nhl.loadNhlRosters({ seasons: 2010 });
 | `sweater_number` | `number` | Jersey number. |
 | `season` | `number` | Season year (echoed from arg). |
 | `game_date` | `string` | Game date. |
+| `shoots_catches` | `string` | Handedness (shoots/catches). |
 
 ## `loadNhlSchedules`
 
@@ -1118,10 +1146,10 @@ const rows = await sdv.nhl.loadNhlScoring({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `situationCode` | `string` | Strength/situation code for the goal. |
+| `situationCode` | `string` | Four digits for the players on the ice: away goalie, away skaters, home skaters, home goalie. |
 | `eventId` | `string` | Event identifier within the game. |
-| `strength` | `string` | Strength label (Even, Power Play, Shorthanded). |
-| `playerId` | `string` | Player identifier involved in the event. |
+| `strength` | `string` | Strength of the scoring team: ev (even), pp (power play) or sh (shorthanded). |
+| `playerId` | `string` | NHL player id of the scorer. |
 | `firstName.default` | `string` | Given name of the goal scorer as rendered in the NHL feed's default English locale. |
 | `firstName.cs` | `string` | Alternate given name for the player under the NHL feed's Czech key. Verified against the data it is frequently a different name form rather than a re-spelling (Joshua published as Josh, Aliaksei as Alexei), so it is not a reliable transliteration of the default. |
 | `firstName.de` | `string` | Alternate given name for the player under the NHL feed's German key. Verified against the data it is frequently a different name form rather than a re-spelling (Joshua published as Josh, Aliaksei as Alexei), so it is not a reliable transliteration of the default. |
@@ -1151,13 +1179,13 @@ const rows = await sdv.nhl.loadNhlScoring({ seasons: 2024 });
 | `highlightClipSharingUrl` | `string` | Shareable URL for the goal highlight clip. |
 | `highlightClip` | `number \| bigint` | Highlight clip identifier. |
 | `discreteClip` | `number \| bigint` | Discrete clip identifier. |
-| `goalsToDate` | `number \| bigint` | Scorer goal total to date in the season. |
+| `goalsToDate` | `number \| bigint` | Goals the scorer has this season, this one included. |
 | `awayScore` | `number \| bigint` | Away team score after the goal. |
 | `homeScore` | `number \| bigint` | Home team score after the goal. |
 | `leadingTeamAbbrev.default` | `string` | Three-letter code of the team ahead on the scoreboard immediately after this goal, null exactly when the goal tied the game and not always the scoring team. |
-| `timeInPeriod` | `string` | Time within the period the penalty occurred. |
+| `timeInPeriod` | `string` | Time elapsed in the period when the goal was scored (MM:SS). |
 | `shotType` | `string` | Type of shot on the goal. |
-| `goalModifier` | `string` | Goal modifier (e.g. empty-net, power-play). |
+| `goalModifier` | `string` | Special kind of goal, for example "empty-net" or "own-goal"; "none" otherwise. |
 | `assists` | `string` | Assists. |
 | `pptReplayUrl` | `string` | URL to the play replay, if available. |
 | `homeTeamDefendingSide` | `string` | Side of the ice the home team is defending. |
@@ -1364,11 +1392,11 @@ const rows = await sdv.nhl.loadNhlSkaterBoxscores({ seasons: 2024 });
 | `plus_minus` | `number \| bigint` | Plus/minus rating. |
 | `pim` | `number \| bigint` | Penalty minutes. |
 | `hits` | `number \| bigint` | Hits. |
-| `power_play_goals` | `number \| bigint` | Power-play goals. |
-| `shots_on_goal` | `number \| bigint` | Shots on goal. |
+| `power_play_goals` | `number \| bigint` | Goals scored on the power play. |
+| `shots_on_goal` | `number \| bigint` | Shots that were saved or scored. |
 | `faceoff_winning_pctg` | `number` | Faceoff win percentage. |
 | `toi` | `string` | Time on ice. |
-| `blocked_shots` | `number \| bigint` | Blocked shots. |
+| `blocked_shots` | `number \| bigint` | Opponents' shot attempts blocked by the player. |
 | `shifts` | `number \| bigint` | CONSTANT false in every published row: the shift-chart block is not carried on this asset. An availability flag, not a shift count. |
 | `giveaways` | `number \| bigint` | Giveaways. |
 | `takeaways` | `number \| bigint` | Takeaways. |
@@ -1404,13 +1432,13 @@ const rows = await sdv.nhl.loadNhlTeamBoxscores({ seasons: 2010 });
 | `team_abbrev` | `string` | Team abbreviation. |
 | `team_name` | `string` | Team name. |
 | `goals` | `number \| bigint` | Goals scored. |
-| `shots_on_goal` | `number \| bigint` | Shots on goal. |
+| `shots_on_goal` | `number \| bigint` | Shots that were saved or scored. |
 | `pim` | `number \| bigint` | Penalty minutes. |
 | `hits` | `number \| bigint` | Hits. |
-| `blocked_shots` | `number \| bigint` | Blocked shots. |
+| `blocked_shots` | `number \| bigint` | Opponents' shot attempts blocked by the team. |
 | `giveaways` | `number \| bigint` | Giveaways. |
 | `takeaways` | `number \| bigint` | Takeaways. |
-| `power_play_goals` | `number \| bigint` | Power-play goals. |
+| `power_play_goals` | `number \| bigint` | Goals scored on the power play. |
 | `faceoff_win_pctg` | `number` | Faceoff win percentage. |
 | `saves` | `number \| bigint` | Saves made. |
 | `save_pctg` | `number` | Save percentage. |
@@ -1443,8 +1471,8 @@ const rows = await sdv.nhl.loadNhlThreeStars({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `star` | `number \| bigint` | Star ranking (1, 2, or 3). |
-| `playerId` | `string` | Player identifier involved in the event. |
-| `teamAbbrev` | `string` | Penalized team abbreviation (localized list). |
+| `playerId` | `string` | NHL player id of the star. |
+| `teamAbbrev` | `string` | Team abbreviation of the star. |
 | `headshot` | `string` | URL to the player headshot image. |
 | `name.default` | `string` | Abbreviated name of the player as published in the NHL feed's default English locale. |
 | `name.cs` | `string` | Alternate abbreviated name (first initial plus family name) published under the NHL feed's Czech key, differing from the default by diacritics or by an alternate given-name form. |
@@ -1462,9 +1490,9 @@ const rows = await sdv.nhl.loadNhlThreeStars({ seasons: 2024 });
 | `goalsAgainstAverage` | `number` | Goals-against average (goalies). |
 | `savePctg` | `number` | Save percentage (goalies). |
 | `game_id` | `string` | Unique game identifier. |
-| `winner_id` | `string` | Player id of the winning goalie. |
+| `winner_id` | `string` | NHL player id of the winning goalie. |
 | `winner_name` | `string` | Name of the winning goalie. |
-| `loser_id` | `string` | Player id of the losing goalie. |
+| `loser_id` | `string` | NHL player id of the losing goalie. |
 | `loser_name` | `string` | Name of the losing goalie. |
 
 ## `loadNhlGroups`
@@ -1934,5 +1962,961 @@ const rows = await sdv.nhl.loadNcaaWhockeyTeamGroupSeasons({ seasons: 2026 });
 | `source` | `string` | Source the membership was taken from; always 'uscho' (USCHO's per-season D-I standings). |
 | `sources_agree` | `boolean` | Whether a second source agreed on the membership; always null here, because ESPN lists no women's college-hockey groups and USCHO is the only source. |
 | `notes` | `string` | Builder notes: 'uscho=\<USCHO team slug\>', then '; independent' for a team with no conference. |
+
+## `loadNhlFutures`
+
+Release: [espn_nhl_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_futures) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_futures/futures_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NHL futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Every price so far is DraftKings'. A market still open repeats on every as_of_date, so filter to one snapshot before counting. season is the END year like the other NHL loaders, so 2027 is the 2026-27 season and the first one published. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlFutures({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_futures(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlFuturesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. |
+| `league` | `string` | League code ("nhl" on every row). |
+| `season` | `number \| bigint` | Season the market belongs to (Int64), keyed by its END year (2027 for the 2026-27 season). |
+| `future_id` | `string` | ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. |
+| `future_name` | `string` | Name of the futures market as ESPN writes it. |
+| `provider_id` | `string` | ESPN id of the sportsbook that set the price (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook that set the price. |
+| `athlete_id` | `string` | ESPN athlete id of the player the price is for (Int64); null in a team market. |
+| `team_id` | `string` | ESPN team id the price is for (Int64); null in a player market. |
+| `value` | `string` | American price as ESPN writes it, a signed string ("+50000", "-150"). |
+| `odds_american` | `number \| bigint` | value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. |
+
+## `loadNhlEdgeSkaterSeason`
+
+Release: [nhl_edge_skater_season](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_skater_season) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_skater_season/nhl_edge_skater_season_{season}.parquet`
+
+:::caution[Coverage]
+One row per (skater, game type): skating speed, bursts and distance, shot speed, zone time, zone starts, and shots by distance. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. game_type is 2 for the regular season and 3 for the playoffs: filter on it before adding or ranking rows. current_team_abbrev is the club EDGE lists for the player today, not the season's club. Percentiles are among the season's forwards or defensemen, whichever the skater is. Speeds are in km/h, while burst and shot-speed bands are in mph. The live source is nhl_edge_season.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2022) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlEdgeSkaterSeason({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_edge_skater_season(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlEdgeSkaterSeasonRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season's end year (2024 for 2023-24). |
+| `game_type` | `number \| bigint` | 2 for the regular season, 3 for the playoffs. |
+| `player_id` | `string` | NHL player id of the skater (Int64). |
+| `player_name` | `string` | Player's first and last name. |
+| `current_team_abbrev` | `string` | The player's current or last club as EDGE lists it today, not the season's club. |
+| `position` | `string` | Skater's position: C, L, R or D. |
+| `shoots` | `string` | Hand the skater shoots with, L or R. |
+| `games_played` | `number \| bigint` | Games played, over every club the player was with that season. |
+| `assists` | `number \| bigint` | Assists by the skater. |
+| `points` | `number \| bigint` | Points: goals plus assists. |
+| `top_speed` | `number` | Top skating speed in km/h. |
+| `top_speed_percentile` | `number` | EDGE percentile of top_speed among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `speed_bursts_18` | `number \| bigint` | Skating bursts from 18 to 20 mph. |
+| `speed_bursts_18_percentile` | `number` | EDGE percentile of speed_bursts_18 among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `speed_bursts_20` | `number \| bigint` | Skating bursts from 20 to 22 mph. |
+| `speed_bursts_20_percentile` | `number` | EDGE percentile of speed_bursts_20 among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `speed_bursts_22` | `number \| bigint` | Skating bursts over 22 mph. |
+| `speed_bursts_22_percentile` | `number` | EDGE percentile of speed_bursts_22 among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `distance_km` | `number` | Kilometers skated. |
+| `distance_km_percentile` | `number` | EDGE percentile of distance_km among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `distance_km_per_60` | `number` | Kilometers skated per 60 minutes. |
+| `distance_km_per_60_percentile` | `number` | EDGE percentile of distance_km_per_60 among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `distance_km_es` | `number` | Kilometers skated at even strength. |
+| `distance_km_per_60_es` | `number` | Kilometers skated per 60 minutes at even strength. |
+| `distance_km_pp` | `number` | Kilometers skated on the power play. |
+| `distance_km_per_60_pp` | `number` | Kilometers skated per 60 minutes on the power play. |
+| `distance_km_pk` | `number` | Kilometers skated on the penalty kill. |
+| `distance_km_per_60_pk` | `number` | Kilometers skated per 60 minutes on the penalty kill. |
+| `distance_km_max_game` | `number` | Most kilometers skated in one game. |
+| `distance_km_max_game_percentile` | `number` | EDGE percentile of distance_km_max_game among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `distance_km_max_period` | `number` | Most kilometers skated in one period. |
+| `distance_km_max_period_percentile` | `number` | EDGE percentile of distance_km_max_period among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `top_shot_speed` | `number` | Hardest shot in km/h. |
+| `top_shot_speed_percentile` | `number` | EDGE percentile of top_shot_speed among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `avg_shot_speed` | `number` | Average shot speed in km/h. |
+| `avg_shot_speed_percentile` | `number` | EDGE percentile of avg_shot_speed among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shots_70_to_80_mph` | `number \| bigint` | Shot attempts at 70 to 80 mph. |
+| `shots_70_to_80_mph_percentile` | `number` | EDGE percentile of shots_70_to_80_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shots_80_to_90_mph` | `number \| bigint` | Shot attempts at 80 to 90 mph. |
+| `shots_80_to_90_mph_percentile` | `number` | EDGE percentile of shots_80_to_90_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shots_90_to_100_mph` | `number \| bigint` | Shot attempts at 90 to 100 mph. |
+| `shots_90_to_100_mph_percentile` | `number` | EDGE percentile of shots_90_to_100_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shots_over_100_mph` | `number \| bigint` | Shot attempts over 100 mph. |
+| `shots_over_100_mph_percentile` | `number` | EDGE percentile of shots_over_100_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `oz_time_pct` | `number` | Share of time with the puck in the offensive zone, 0 to 1. |
+| `oz_time_pct_percentile` | `number` | EDGE percentile of oz_time_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `nz_time_pct` | `number` | Share of time with the puck in the neutral zone, 0 to 1. |
+| `nz_time_pct_percentile` | `number` | EDGE percentile of nz_time_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `dz_time_pct` | `number` | Share of time with the puck in the defensive zone, 0 to 1. |
+| `dz_time_pct_percentile` | `number` | EDGE percentile of dz_time_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1; a lower value gets a higher percentile. |
+| `oz_time_pct_es` | `number` | Share of time with the puck in the offensive zone at even strength, 0 to 1. |
+| `nz_time_pct_es` | `number` | Share of time with the puck in the neutral zone at even strength, 0 to 1. |
+| `dz_time_pct_es` | `number` | Share of time with the puck in the defensive zone at even strength, 0 to 1. |
+| `oz_time_pct_pp` | `number` | Share of time with the puck in the offensive zone on the power play, 0 to 1. |
+| `nz_time_pct_pp` | `number` | Share of time with the puck in the neutral zone on the power play, 0 to 1. |
+| `dz_time_pct_pp` | `number` | Share of time with the puck in the defensive zone on the power play, 0 to 1. |
+| `oz_time_pct_pk` | `number` | Share of time with the puck in the offensive zone on the penalty kill, 0 to 1. |
+| `nz_time_pct_pk` | `number` | Share of time with the puck in the neutral zone on the penalty kill, 0 to 1. |
+| `dz_time_pct_pk` | `number` | Share of time with the puck in the defensive zone on the penalty kill, 0 to 1. |
+| `oz_start_pct` | `number` | Share of the skater's zone starts that were in the offensive zone, 0 to 1. |
+| `oz_start_pct_percentile` | `number` | EDGE percentile of oz_start_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `nz_start_pct` | `number` | Share of the skater's zone starts that were in the neutral zone, 0 to 1. |
+| `nz_start_pct_percentile` | `number` | EDGE percentile of nz_start_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `dz_start_pct` | `number` | Share of the skater's zone starts that were in the defensive zone, 0 to 1. |
+| `dz_start_pct_percentile` | `number` | EDGE percentile of dz_start_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1; a lower value gets a higher percentile. |
+| `sog` | `number \| bigint` | Shots on goal in the season's games of that type. |
+| `sog_percentile` | `number` | EDGE percentile of sog among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `goals` | `number \| bigint` | Goals scored in the season's games of that type. |
+| `goals_percentile` | `number` | EDGE percentile of goals among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shooting_pct` | `number` | Goals per shot on goal, 0 to 1. |
+| `shooting_pct_percentile` | `number` | EDGE percentile of shooting_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `sog_high` | `number \| bigint` | Shots on goal from the high-danger area. |
+| `sog_high_percentile` | `number` | EDGE percentile of sog_high among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `goals_high` | `number \| bigint` | Goals scored from the high-danger area. |
+| `goals_high_percentile` | `number` | EDGE percentile of goals_high among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shooting_pct_high` | `number` | Goals per shot on goal from the high-danger area, 0 to 1. |
+| `shooting_pct_high_percentile` | `number` | EDGE percentile of shooting_pct_high among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `sog_mid` | `number \| bigint` | Shots on goal from mid-range. |
+| `sog_mid_percentile` | `number` | EDGE percentile of sog_mid among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `goals_mid` | `number \| bigint` | Goals scored from mid-range. |
+| `goals_mid_percentile` | `number` | EDGE percentile of goals_mid among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shooting_pct_mid` | `number` | Goals per shot on goal from mid-range, 0 to 1. |
+| `shooting_pct_mid_percentile` | `number` | EDGE percentile of shooting_pct_mid among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `sog_long` | `number \| bigint` | Shots on goal from long range. |
+| `sog_long_percentile` | `number` | EDGE percentile of sog_long among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `goals_long` | `number \| bigint` | Goals scored from long range. |
+| `goals_long_percentile` | `number` | EDGE percentile of goals_long among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+| `shooting_pct_long` | `number` | Goals per shot on goal from long range, 0 to 1. |
+| `shooting_pct_long_percentile` | `number` | EDGE percentile of shooting_pct_long among the season's forwards or defensemen, whichever the skater is, 0 to 1. |
+
+## `loadNhlEdgeGoalieSeason`
+
+Release: [nhl_edge_goalie_season](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_goalie_season) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_goalie_season/nhl_edge_goalie_season_{season}.parquet`
+
+:::caution[Coverage]
+One row per (goalie, game type): save percentage overall, at five on five and by shot distance, with EDGE percentiles among the season's goalies. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. game_type is 2 for the regular season and 3 for the playoffs: filter on it before adding or ranking rows. current_team_abbrev is the club EDGE lists for the player today, not the season's club. For a few goalies EDGE's goals_against is one off the league's official total. The live source is nhl_edge_season with kind='goalie'.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2022) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlEdgeGoalieSeason({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_edge_goalie_season(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlEdgeGoalieSeasonRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season's end year (2024 for 2023-24). |
+| `game_type` | `number \| bigint` | 2 for the regular season, 3 for the playoffs. |
+| `player_id` | `string` | NHL player id of the goalie (Int64). |
+| `player_name` | `string` | Player's first and last name. |
+| `current_team_abbrev` | `string` | The player's current or last club as EDGE lists it today, not the season's club. |
+| `catches` | `string` | Hand the goalie catches with, L or R. |
+| `games_played` | `number \| bigint` | Games played, over every club the player was with that season. |
+| `wins` | `number \| bigint` | Games won by the goalie. |
+| `losses` | `number \| bigint` | Regulation losses by the goalie. |
+| `ot_losses` | `number \| bigint` | Overtime and shootout losses by the goalie. |
+| `goals_against_avg` | `number` | Goals the goalie allowed per 60 minutes. |
+| `goals_against_avg_percentile` | `number` | EDGE percentile of goals_against_avg among the season's goalies, 0 to 1; a lower value gets a higher percentile. |
+| `goal_differential_per_60` | `number` | Goals for minus goals against with the goalie in net, per 60 minutes. |
+| `goal_differential_per_60_percentile` | `number` | EDGE percentile of goal_differential_per_60 among the season's goalies, 0 to 1. |
+| `goal_support_avg` | `number` | Goals the goalie's team scored with the goalie in net, per 60 minutes. |
+| `goal_support_avg_percentile` | `number` | EDGE percentile of goal_support_avg among the season's goalies, 0 to 1. |
+| `point_pct` | `number` | Share of possible standings points won in the goalie's games, 0 to 1. |
+| `point_pct_percentile` | `number` | EDGE percentile of point_pct among the season's goalies, 0 to 1. |
+| `games_above_900` | `number \| bigint` | Starts in which the goalie's save percentage was above .900. |
+| `games_above_900_percentile` | `number` | EDGE percentile of games_above_900 among the season's goalies, 0 to 1. |
+| `games_above_900_pct` | `number` | Share of the goalie's starts with a save percentage above .900, 0 to 1. |
+| `games_above_900_pct_percentile` | `number` | EDGE percentile of games_above_900_pct among the season's goalies, 0 to 1. |
+| `save_pct_5v5` | `number` | Goalie's save percentage at five on five, 0 to 1. |
+| `save_pct_5v5_percentile` | `number` | EDGE percentile of save_pct_5v5 among the season's goalies, 0 to 1. |
+| `save_pct_5v5_close` | `number` | Goalie's save percentage at five on five with the score close, 0 to 1. |
+| `save_pct_5v5_close_percentile` | `number` | EDGE percentile of save_pct_5v5_close among the season's goalies, 0 to 1. |
+| `shots_against_5v5` | `number \| bigint` | Shots on goal the goalie faced at five on five. |
+| `shots_against_5v5_percentile` | `number` | EDGE percentile of shots_against_5v5 among the season's goalies, 0 to 1. |
+| `shots_against_5v5_per_60` | `number` | Shots on goal the goalie faced per 60 minutes at five on five. |
+| `shots_against_5v5_per_60_percentile` | `number` | EDGE percentile of shots_against_5v5_per_60 among the season's goalies, 0 to 1. |
+| `shots_against` | `number \| bigint` | Shots on goal the goalie faced. |
+| `shots_against_percentile` | `number` | EDGE percentile of shots_against among the season's goalies, 0 to 1. |
+| `saves` | `number \| bigint` | Saves by the goalie. |
+| `saves_percentile` | `number` | EDGE percentile of saves among the season's goalies, 0 to 1. |
+| `goals_against` | `number \| bigint` | Goals the goalie allowed. |
+| `goals_against_percentile` | `number` | EDGE percentile of goals_against among the season's goalies, 0 to 1; a lower value gets a higher percentile. |
+| `save_pct` | `number` | Goalie's saves per shot faced, 0 to 1. |
+| `save_pct_percentile` | `number` | EDGE percentile of save_pct among the season's goalies, 0 to 1. |
+| `shots_against_high` | `number \| bigint` | Shots on goal the goalie faced from the high-danger area. |
+| `shots_against_high_percentile` | `number` | EDGE percentile of shots_against_high among the season's goalies, 0 to 1. |
+| `saves_high` | `number \| bigint` | Saves by the goalie on shots from the high-danger area. |
+| `saves_high_percentile` | `number` | EDGE percentile of saves_high among the season's goalies, 0 to 1. |
+| `goals_against_high` | `number \| bigint` | Goals the goalie allowed from the high-danger area. |
+| `goals_against_high_percentile` | `number` | EDGE percentile of goals_against_high among the season's goalies, 0 to 1; a lower value gets a higher percentile. |
+| `save_pct_high` | `number` | Goalie's saves per shot faced from the high-danger area, 0 to 1. |
+| `save_pct_high_percentile` | `number` | EDGE percentile of save_pct_high among the season's goalies, 0 to 1. |
+| `shots_against_mid` | `number \| bigint` | Shots on goal the goalie faced from mid-range. |
+| `shots_against_mid_percentile` | `number` | EDGE percentile of shots_against_mid among the season's goalies, 0 to 1. |
+| `saves_mid` | `number \| bigint` | Saves by the goalie on shots from mid-range. |
+| `saves_mid_percentile` | `number` | EDGE percentile of saves_mid among the season's goalies, 0 to 1. |
+| `goals_against_mid` | `number \| bigint` | Goals the goalie allowed from mid-range. |
+| `goals_against_mid_percentile` | `number` | EDGE percentile of goals_against_mid among the season's goalies, 0 to 1; a lower value gets a higher percentile. |
+| `save_pct_mid` | `number` | Goalie's saves per shot faced from mid-range, 0 to 1. |
+| `save_pct_mid_percentile` | `number` | EDGE percentile of save_pct_mid among the season's goalies, 0 to 1. |
+| `shots_against_long` | `number \| bigint` | Shots on goal the goalie faced from long range. |
+| `shots_against_long_percentile` | `number` | EDGE percentile of shots_against_long among the season's goalies, 0 to 1. |
+| `saves_long` | `number \| bigint` | Saves by the goalie on shots from long range. |
+| `saves_long_percentile` | `number` | EDGE percentile of saves_long among the season's goalies, 0 to 1. |
+| `goals_against_long` | `number \| bigint` | Goals the goalie allowed from long range. |
+| `goals_against_long_percentile` | `number` | EDGE percentile of goals_against_long among the season's goalies, 0 to 1; a lower value gets a higher percentile. |
+| `save_pct_long` | `number` | Goalie's saves per shot faced from long range, 0 to 1. |
+| `save_pct_long_percentile` | `number` | EDGE percentile of save_pct_long among the season's goalies, 0 to 1. |
+
+## `loadNhlEdgeTeamSeason`
+
+Release: [nhl_edge_team_season](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_team_season) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_team_season/nhl_edge_team_season_{season}.parquet`
+
+:::caution[Coverage]
+One row per (team, game type): the team's skating, shot speed, zone time and shots by distance, with EDGE's ranks. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. game_type is 2 for the regular season and 3 for the playoffs: filter on it before adding or ranking rows. The live source is nhl_edge_season with kind='team'.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2022) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlEdgeTeamSeason({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_edge_team_season(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlEdgeTeamSeasonRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season's end year (2024 for 2023-24). |
+| `game_type` | `number \| bigint` | 2 for the regular season, 3 for the playoffs. |
+| `team_id` | `string` | NHL id of the team (Int64). |
+| `team_abbrev` | `string` | Team abbreviation, e.g. "TOR". |
+| `team_name` | `string` | Team nickname, e.g. "Maple Leafs". |
+| `conference` | `string` | Name of the team's conference, e.g. "Eastern". |
+| `division` | `string` | Name of the team's division, e.g. "Atlantic". |
+| `games_played` | `number \| bigint` | Games the team played, of that game type. |
+| `wins` | `number \| bigint` | Games the team won, of that game type. |
+| `losses` | `number \| bigint` | Games the team lost in regulation. |
+| `ot_losses` | `number \| bigint` | Games the team lost in overtime or a shootout. |
+| `points` | `number \| bigint` | Standings points the team earned. |
+| `top_speed` | `number` | Top skating speed in km/h of the team's fastest skater. |
+| `top_speed_rank` | `number \| bigint` | Team's EDGE rank in top_speed, 1 is best. |
+| `speed_bursts_18` | `number \| bigint` | Skating bursts from 18 to 20 mph. |
+| `speed_bursts_18_rank` | `number \| bigint` | Team's EDGE rank in speed_bursts_18, 1 is best. |
+| `speed_bursts_20` | `number \| bigint` | Skating bursts from 20 to 22 mph. |
+| `speed_bursts_20_rank` | `number \| bigint` | Team's EDGE rank in speed_bursts_20, 1 is best. |
+| `speed_bursts_22` | `number \| bigint` | Skating bursts over 22 mph. |
+| `speed_bursts_22_rank` | `number \| bigint` | Team's EDGE rank in speed_bursts_22, 1 is best. |
+| `distance_km` | `number` | Kilometers skated. |
+| `distance_km_rank` | `number \| bigint` | Team's EDGE rank in distance_km, 1 is best. |
+| `distance_km_per_60` | `number` | Kilometers skated per 60 minutes. |
+| `distance_km_per_60_rank` | `number \| bigint` | Team's EDGE rank in distance_km_per_60, 1 is best. |
+| `distance_km_es` | `number` | Kilometers skated at even strength. |
+| `distance_km_per_60_es` | `number` | Kilometers skated per 60 minutes at even strength. |
+| `distance_km_pp` | `number` | Kilometers skated on the power play. |
+| `distance_km_per_60_pp` | `number` | Kilometers skated per 60 minutes on the power play. |
+| `distance_km_pk` | `number` | Kilometers skated on the penalty kill. |
+| `distance_km_per_60_pk` | `number` | Kilometers skated per 60 minutes on the penalty kill. |
+| `distance_km_max_game` | `number` | Most kilometers skated in one game. |
+| `distance_km_max_game_rank` | `number \| bigint` | Team's EDGE rank in distance_km_max_game, 1 is best. |
+| `distance_km_max_period` | `number` | Most kilometers skated in one period. |
+| `distance_km_max_period_rank` | `number \| bigint` | Team's EDGE rank in distance_km_max_period, 1 is best. |
+| `top_shot_speed` | `number` | Hardest shot in km/h. |
+| `top_shot_speed_rank` | `number \| bigint` | Team's EDGE rank in top_shot_speed, 1 is best. |
+| `avg_shot_speed` | `number` | Average shot speed in km/h. |
+| `avg_shot_speed_rank` | `number \| bigint` | Team's EDGE rank in avg_shot_speed, 1 is best. |
+| `shots_70_to_80_mph` | `number \| bigint` | Shot attempts at 70 to 80 mph. |
+| `shots_80_to_90_mph` | `number \| bigint` | Shot attempts at 80 to 90 mph. |
+| `shots_90_to_100_mph` | `number \| bigint` | Shot attempts at 90 to 100 mph. |
+| `shots_90_to_100_mph_rank` | `number \| bigint` | Team's EDGE rank in shots_90_to_100_mph, 1 is best. |
+| `shots_over_100_mph` | `number \| bigint` | Shot attempts over 100 mph. |
+| `shots_over_100_mph_rank` | `number \| bigint` | Team's EDGE rank in shots_over_100_mph, 1 is best. |
+| `oz_time_pct` | `number` | Share of time with the puck in the offensive zone, 0 to 1. |
+| `oz_time_pct_rank` | `number \| bigint` | Team's EDGE rank in oz_time_pct, 1 is best. |
+| `nz_time_pct` | `number` | Share of time with the puck in the neutral zone, 0 to 1. |
+| `nz_time_pct_rank` | `number \| bigint` | Team's EDGE rank in nz_time_pct, 1 is best. |
+| `dz_time_pct` | `number` | Share of time with the puck in the defensive zone, 0 to 1. |
+| `dz_time_pct_rank` | `number \| bigint` | Team's EDGE rank in dz_time_pct, 1 is best (lowest first). |
+| `oz_time_pct_es` | `number` | Share of time with the puck in the offensive zone at even strength, 0 to 1. |
+| `nz_time_pct_es` | `number` | Share of time with the puck in the neutral zone at even strength, 0 to 1. |
+| `dz_time_pct_es` | `number` | Share of time with the puck in the defensive zone at even strength, 0 to 1. |
+| `oz_time_pct_pp` | `number` | Share of time with the puck in the offensive zone on the power play, 0 to 1. |
+| `nz_time_pct_pp` | `number` | Share of time with the puck in the neutral zone on the power play, 0 to 1. |
+| `dz_time_pct_pp` | `number` | Share of time with the puck in the defensive zone on the power play, 0 to 1. |
+| `oz_time_pct_pk` | `number` | Share of time with the puck in the offensive zone on the penalty kill, 0 to 1. |
+| `nz_time_pct_pk` | `number` | Share of time with the puck in the neutral zone on the penalty kill, 0 to 1. |
+| `dz_time_pct_pk` | `number` | Share of time with the puck in the defensive zone on the penalty kill, 0 to 1. |
+| `shot_attempt_differential` | `number` | Team shot attempts for minus against, per game. |
+| `shot_attempt_differential_rank` | `number \| bigint` | Team's EDGE rank in shot_attempt_differential, 1 is best. |
+| `sog_differential` | `number` | Team shots on goal for minus against, per game. |
+| `sog_differential_rank` | `number \| bigint` | Team's EDGE rank in sog_differential, 1 is best. |
+| `sog` | `number \| bigint` | Shots on goal in the season's games of that type. |
+| `sog_rank` | `number \| bigint` | Team's EDGE rank in sog, 1 is best. |
+| `goals` | `number \| bigint` | Goals scored in the season's games of that type. |
+| `goals_rank` | `number \| bigint` | Team's EDGE rank in goals, 1 is best. |
+| `shooting_pct` | `number` | Goals per shot on goal, 0 to 1. |
+| `shooting_pct_rank` | `number \| bigint` | Team's EDGE rank in shooting_pct, 1 is best. |
+| `sog_high` | `number \| bigint` | Shots on goal from the high-danger area. |
+| `sog_high_rank` | `number \| bigint` | Team's EDGE rank in sog_high, 1 is best. |
+| `goals_high` | `number \| bigint` | Goals scored from the high-danger area. |
+| `goals_high_rank` | `number \| bigint` | Team's EDGE rank in goals_high, 1 is best. |
+| `shooting_pct_high` | `number` | Goals per shot on goal from the high-danger area, 0 to 1. |
+| `shooting_pct_high_rank` | `number \| bigint` | Team's EDGE rank in shooting_pct_high, 1 is best. |
+| `sog_mid` | `number \| bigint` | Shots on goal from mid-range. |
+| `sog_mid_rank` | `number \| bigint` | Team's EDGE rank in sog_mid, 1 is best. |
+| `goals_mid` | `number \| bigint` | Goals scored from mid-range. |
+| `goals_mid_rank` | `number \| bigint` | Team's EDGE rank in goals_mid, 1 is best. |
+| `shooting_pct_mid` | `number` | Goals per shot on goal from mid-range, 0 to 1. |
+| `shooting_pct_mid_rank` | `number \| bigint` | Team's EDGE rank in shooting_pct_mid, 1 is best. |
+| `sog_long` | `number \| bigint` | Shots on goal from long range. |
+| `sog_long_rank` | `number \| bigint` | Team's EDGE rank in sog_long, 1 is best. |
+| `goals_long` | `number \| bigint` | Goals scored from long range. |
+| `goals_long_rank` | `number \| bigint` | Team's EDGE rank in goals_long, 1 is best. |
+| `shooting_pct_long` | `number` | Goals per shot on goal from long range, 0 to 1. |
+| `shooting_pct_long_rank` | `number \| bigint` | Team's EDGE rank in shooting_pct_long, 1 is best. |
+
+## `loadNhlEdgeSkatingValue`
+
+Release: [nhl_edge_skating_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_skating_value) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_skating_value/nhl_edge_skating_value_{season}.parquet`
+
+:::caution[Coverage]
+One row per skater of the regular season: nhl_edge_skating_value over load_nhl_edge_skater_season, an equal-weight composite of top speed, distance, bursts of 20 to 22 mph and offensive-zone time. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. Scores are relative to every skater with a game, few or many, so a skater with little ice time scores low on distance: join games_played from load_nhl_edge_skater_season to set a floor.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2022) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlEdgeSkatingValue({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_edge_skating_value(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlEdgeSkatingValueRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | NHL player id of the skater (Int64). |
+| `season` | `number \| bigint` | Season's end year (2024 for 2023-24). |
+| `top_speed` | `number` | Skater's top skating speed from the EDGE data, used as a component of `skating_value`. |
+| `distance_km` | `number` | Distance the skater covered on the ice, in kilometers, used as a component of `skating_value`. |
+| `speed_bursts_20` | `number` | Skating bursts from 20 to 22 mph, used as a component of `skating_value`. |
+| `oz_time_pct` | `number` | Share of time spent in the offensive zone, as a fraction from 0 to 1, used as a component of `skating_value`. |
+| `skating_value` | `number` | Weighted mean z-score of top_speed, distance_km, speed_bursts_20 and oz_time_pct across the season's skaters. |
+| `skating_value_rank` | `number \| bigint` | Rank of skating_value in the season, 1 = highest. |
+
+## `loadNhlCoaches`
+
+Release: [espn_nhl_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_coaches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_coaches/coaches_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NHL head coaches as captured daily: one row per (snapshot day, coach), 32 a day. team_id is null on every row so far, because ESPN's coach record for this league names no team. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the END year like the other NHL loaders, so 2027 is the 2026-27 season and the first one published.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlCoaches({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_coaches(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlCoachesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). Every coach repeats on every snapshot, so filter to one as_of_date for the current list. |
+| `league` | `string` | League code ("nhl" on every row). |
+| `season` | `number \| bigint` | Season of the snapshot (Int64), keyed by its END year (2027 for the 2026-27 season). |
+| `coach_id` | `string` | ESPN coach id (Int64). |
+| `first_name` | `string` | Coach's first name. |
+| `last_name` | `string` | Coach's last name. |
+| `team_id` | `string` | ESPN team id of the team they coach (Int64); null on every row so far, because ESPN's coach record for this league names no team. Use coach_id. |
+| `experience` | `number \| bigint` | Years of head-coaching experience as ESPN lists it (Int64); null on most rows. |
+
+## `loadNhlEventOdds`
+
+Release: [espn_nhl_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_event_odds) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_event_odds/event_odds_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NHL pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, puck line and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the END year, so 2027 is the 2026-27 season and the first one published; the file has no season column.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlEventOdds({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_event_odds(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlEventOddsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day of the snapshot (Date, UTC). A game still to be played repeats on every snapshot, so filter to one as_of_date, or keep the last one per event_id, before counting games. |
+| `league` | `string` | League code ("nhl" on every row). |
+| `event_id` | `string` | ESPN event (game) id (Int64). |
+| `event_date` | `Date` | Scheduled start of the game (UTC). |
+| `status_state` | `string` | State of the game at the snapshot; "pre" (not started) on every row so far. |
+| `provider_id` | `string` | ESPN id of the sportsbook (Int64; 100 = DraftKings). |
+| `provider_name` | `string` | Name of the sportsbook; ESPN writes the same book as both "DraftKings" and "Draft Kings", so group on provider_id. |
+| `details` | `string` | ESPN's short text of the line, naming the favorite (e.g. "FLA -125"). |
+| `spread` | `number` | Current puck line from the home team's side, in goals: negative when the home team is favored. |
+| `over_under` | `number` | Current over/under line for the total goals. |
+| `home_team_id` | `string` | ESPN team id of the home team (Int64). |
+| `away_team_id` | `string` | ESPN team id of the away team (Int64). |
+| `home_favorite` | `boolean` | ESPN's flag that the home team is the favorite. |
+| `away_favorite` | `boolean` | ESPN's flag that the away team is the favorite. |
+| `home_moneyline_open` | `number \| bigint` | American moneyline price on the home team when the book opened the game (Int64). |
+| `home_moneyline_close` | `number \| bigint` | American moneyline price on the home team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. |
+| `away_moneyline_open` | `number \| bigint` | American moneyline price on the away team when the book opened the game (Int64). |
+| `away_moneyline_close` | `number \| bigint` | American moneyline price on the away team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. |
+| `home_spread_open` | `number` | Opening puck line from the home team's side, in goals; negative when the home team was favored. |
+| `home_spread_close` | `number` | Puck line at the snapshot from the home team's side, in goals; negative when the home team is favored. |
+| `home_spread_odds_open` | `number \| bigint` | American price on the home team's side of the opening puck line (Int64). |
+| `home_spread_odds_close` | `number \| bigint` | American price on the home team's side of the puck line at the snapshot (Int64). |
+| `away_spread_odds_open` | `number \| bigint` | American price on the away team's side of the opening puck line (Int64). |
+| `away_spread_odds_close` | `number \| bigint` | American price on the away team's side of the puck line at the snapshot (Int64). |
+| `total_open` | `number` | Opening over/under line for the total goals. |
+| `total_close` | `number` | Over/under line for the total goals at the snapshot. |
+| `over_odds_open` | `number \| bigint` | American price on the over of the opening total (Int64). |
+| `over_odds_close` | `number \| bigint` | American price on the over of the total at the snapshot (Int64). |
+| `under_odds_open` | `number \| bigint` | American price on the under of the opening total (Int64). |
+| `under_odds_close` | `number \| bigint` | American price on the under of the total at the snapshot (Int64). |
+
+## `loadNhlInjuries`
+
+Release: [espn_nhl_injuries](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_injuries) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_injuries/injuries_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NHL injury list as captured daily: one row per (snapshot day, athlete). A player still listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on September 8, 2026 and are only added to: ESPN lists the present, not the past. season is the END year like the other NHL loaders; the 2026 file holds only the September 8 to 14, 2026 snapshots, taken before ESPN moved to the new season, and 2027 starts on September 15.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlInjuries({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_injuries(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlInjuriesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | UTC date the snapshot was taken. ESPN reports current state only, so the file stacks one snapshot per day (a rerun replaces that day's rows). |
+| `league` | `string` | League code ("nhl" on every row). |
+| `season` | `number \| bigint` | Season ESPN's injuries payload reports (Int64), keyed by its END year (2027 for the 2026-27 season). |
+| `team_id` | `string` | ESPN team id (Int64; joins to the ESPN roster and schedule assets). |
+| `team_display_name` | `string` | Team's full display name on ESPN (e.g. Edmonton Oilers). |
+| `injury_id` | `string` | ESPN identifier of the injury record. Several players can share one, so key rows on as_of_date and athlete_id. |
+| `athlete_id` | `string` | ESPN athlete id (Int64), recovered from the player-card link (or the headshot URL) because ESPN omits athlete.id on this endpoint. |
+| `athlete_display_name` | `string` | Athlete's full name on ESPN. |
+| `athlete_short_name` | `string` | Athlete's short name on ESPN (e.g. A. Thompson). |
+| `athlete_position` | `string` | Position abbreviation (e.g. D, LW). |
+| `athlete_position_name` | `string` | Position name (e.g. Left Wing). |
+| `status` | `string` | Injury status as displayed (e.g. Injured Reserve, Day-To-Day). |
+| `injury_date` | `string` | Date and time ESPN gives the injury record, ISO 8601 in UTC (e.g. 2026-09-08T20:42Z); can be long before as_of_date. |
+| `type_id` | `string` | ESPN identifier of the injury status type. |
+| `type_name` | `string` | ESPN constant naming the injury status (e.g. INJURY_STATUS_OUT). |
+| `type_abbreviation` | `string` | Injury status abbreviation (e.g. IR, DD). |
+| `type_description` | `string` | Injury status in words, mostly lower case (e.g. out, day-to-day). |
+| `detail_type` | `string` | Body part or kind of injury from ESPN's details object (e.g. Lower Body, Undisclosed). |
+| `detail_location` | `string` | Body region of the injury; null in every NHL row published so far. |
+| `detail_detail` | `string` | Finer detail of the injury (e.g. Surgery, Fracture); null on most rows. |
+| `detail_side` | `string` | Side of the body injured (Left, Right or Not Specified); null when not given. |
+| `detail_return_date` | `string` | Expected return date as ESPN lists it, a YYYY-MM-DD string. |
+| `detail_fantasy_status` | `string` | Fantasy-game status label (e.g. IR, OUT, IR-LT). |
+| `short_comment` | `string` | Short news note on the injury; often only the status word. |
+| `long_comment` | `string` | Longer news note on the injury; often only the status word. |
+| `source_id` | `string` | ESPN identifier of the injury record's source. |
+| `source_description` | `string` | Where ESPN's injury record came from (e.g. basic/manual). |
+
+## `loadNhlTransactions`
+
+Release: [espn_nhl_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_transactions) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_transactions/transactions_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's NHL transactions feed as captured daily since December 16, 2026: one row per team and day of moves, each kept once (unique transaction_key). ESPN's feed reached back to the start of January 2026 at the first capture, so moves of the season before are in the file too: go by transaction_date. The file is named by the season's END year (2027 is 2026-27).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlTransactions({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_transactions(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlTransactionsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Day the transaction was first captured (Date, UTC), not the day it happened; see transaction_date. |
+| `league` | `string` | League code ("nhl" on every row). |
+| `season` | `number \| bigint` | Season ESPN's transactions feed reported at capture (Int64), keyed by its END year (2027 for the 2026-27 season). It is the same on every row of the file, so moves made before that season began carry it too. |
+| `transaction_date` | `Date` | Day ESPN dates the transaction, stored as midnight Pacific time in UTC (07:00 or 08:00 UTC). |
+| `team_id` | `string` | ESPN team id of the team that made the move (Int64); joins to the ESPN NHL teams and schedule datasets. |
+| `team_abbreviation` | `string` | ESPN abbreviation of the team that made the move. |
+| `team_display_name` | `string` | Team's full display name on ESPN (e.g. Edmonton Oilers). |
+| `description` | `string` | ESPN's text of the team's moves that day; one row can describe several moves and several players. |
+| `transaction_key` | `string` | SHA-1 key of the row, unique in the file: it is how a move already captured is not added twice. |
+
+## `loadNhlUnitRatings`
+
+Release: [nhl_unit_ratings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_unit_ratings) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_unit_ratings/nhl_unit_ratings_{season}.parquet`
+
+:::caution[Coverage]
+One row per forward line or defense pair, team and season with at least 20 minutes together at 5v5: ice time, expected goals for and against, and a rating shrunk toward the team's average. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlUnitRatings({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_unit_ratings(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlUnitRatingsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `unit_type` | `string` | "forward_line" (three forwards) or "defense_pair" (two defensemen). |
+| `team` | `string` | Abbreviation of the team the unit played for. |
+| `unit_ids` | `string` | Player ids of the skaters in the unit, sorted ascending and joined with hyphens in "id-id-id" form; three ids for forward lines, two for defense pairs. |
+| `unit_players` | `string` | Last names of the unit's players in the order of unit_ids, joined with hyphens. |
+| `toi_minutes` | `number` | Minutes the unit was on the ice together at 5v5. |
+| `on_ice_xgf` | `number` | Expected goals for while the unit was on the ice together at 5v5. |
+| `on_ice_xga` | `number` | Expected goals against while the unit was on the ice together at 5v5. |
+| `on_ice_xgf_pct` | `number` | Share of on-ice expected goals in the unit's favor, as a 0-1 fraction: on_ice_xgf / (on_ice_xgf + on_ice_xga). It is 0.5 when both are zero. |
+| `summed_rapm` | `number` | Sum of the unit members' individual 5v5 RAPM ratings in expected goals per 60 minutes (the season's load_nhl_skater_rapm). Players without a rating count as 0. |
+| `unit_value` | `number` | Shrinkage-blended unit rating that weights summed_rapm by toi_minutes / (toi_minutes + K) and the team's mean summed_rapm by the remainder, so units with little ice time are pulled toward the team average. |
+
+## `loadNhlTotalGoalsDistribution`
+
+Release: [nhl_total_goals_distribution](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_total_goals_distribution) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_{season}.parquet`
+
+:::caution[Coverage]
+One row per game and total of goals: the probability that the final score adds up to it, from the pregame expected goals. A game's rows sum to 1. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlTotalGoalsDistribution({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_total_goals_distribution(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlTotalGoalsDistributionRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `game_id` | `string` | NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. |
+| `total_goals` | `number \| bigint` | Total goals in the final score, both teams (0 to 32; an overtime or shootout win adds one). |
+| `prob` | `number` | Probability the final score totals exactly total_goals; a game's rows sum to 1, and their prob-weighted mean of total_goals is exp_total in load_nhl_game_predictions. |
+| `prob_over` | `number` | Probability the total is above total_goals, the over price for a line of total_goals + 0.5. |
+
+## `loadNhlTeamRatings`
+
+Release: [nhl_team_ratings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_team_ratings) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_team_ratings/nhl_team_ratings_{season}.parquet`
+
+:::caution[Coverage]
+One row per team and game date: opponent-adjusted expected goals and goals for and against, from the games played before that day, with ranks. Filter to one as_of_date for a table of the league. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlTeamRatings({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_team_ratings(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlTeamRatingsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `as_of_date` | `Date` | Date the rating is for (Date): it uses only games played before that day. |
+| `team` | `string` | Team abbreviation. |
+| `adj_xgf` | `number` | Opponent-adjusted, shrunk even-strength expected-goals-for rate of the team. It is the primary offensive rating, where higher is better. |
+| `adj_xga` | `number` | Opponent-adjusted, shrunk even-strength expected-goals-against rate of the team. It is the primary defensive rating, where lower is better. |
+| `adj_xg_net` | `number` | Net opponent-adjusted, shrunk even-strength expected-goals rating of the team, combining the for and against xG rates. Higher is better. |
+| `adj_gf` | `number` | Opponent-adjusted, shrunk even-strength rate of actual goals scored. It is computed alongside the xG rating as a realized-goal sanity check. |
+| `adj_ga` | `number` | Opponent-adjusted, shrunk even-strength rate of actual goals allowed. It is computed alongside the xG rating as a realized-goal sanity check, where lower is better. |
+| `games` | `number \| bigint` | Regular-season games of the team behind the rating. |
+| `off_rank` | `number \| bigint` | Ordinal rank of the team's adj_xgf among the rated teams, where 1 is the highest adjusted xG-for rate. Ties get distinct ranks. |
+| `def_rank` | `number \| bigint` | Ordinal rank of the team's adj_xga among the rated teams, where 1 is the lowest adjusted xG-against rate. Ties get distinct ranks. |
+| `net_rank` | `number \| bigint` | Ordinal rank of the team's adj_xg_net among the rated teams, where 1 is the best net xG rating. Ties get distinct ranks. |
+| `net_z` | `number` | Z-score of the team's adj_xg_net relative to the mean and standard deviation across the rated teams. It is 0.0 when that spread is zero or undefined. |
+
+## `loadNhlSpecialTeamsValue`
+
+Release: [nhl_special_teams_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_special_teams_value) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_special_teams_value/nhl_special_teams_value_{season}.parquet`
+
+:::caution[Coverage]
+One row per skater and season with ice time on the power play or penalty kill: minutes and goals above average in each. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlSpecialTeamsValue({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_special_teams_value(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlSpecialTeamsValueRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `player_id` | `string` | NHL player id (Int64), as in the NHL play-by-play and roster datasets. |
+| `pp_toi_minutes` | `number` | Minutes the skater spent on the ice on the power-play side of special-teams stints (any unequal skater count, including a pulled-goalie 6v5 for the trailing team). |
+| `pk_toi_minutes` | `number` | Minutes the skater spent on the ice on the shorthanded (penalty-kill) side of special-teams stints with unequal skater counts. |
+| `pp_value` | `number` | Power-play value in goals: the skater's equal share of the unit's expected goals for minus the league power-play xG rate applied to that share of ice time, so a unit's skaters sum to its value. |
+| `pk_value` | `number` | Penalty-kill value in goals: the league penalty-kill xG-against rate applied to the skater's equal share of shorthanded ice time minus their share of the unit's expected goals against; positive means fewer chances allowed than the league rate. |
+
+## `loadNhlSkaterWar`
+
+Release: [nhl_skater_war](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_skater_war) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_war/nhl_skater_war_{season}.parquet`
+
+:::caution[Coverage]
+One row per skater and season: goals and wins above replacement, split into even-strength offense and defense, power play, penalty kill, penalties and faceoffs. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlSkaterWar({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_skater_war(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlSkaterWarRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `player_id` | `string` | NHL player id (Int64), as in the NHL play-by-play and roster datasets. |
+| `ev_off` | `number` | Goals above replacement from even-strength offense: the 5v5 offensive rating less the replacement rate, times even-strength ice time. Read it together with ev_def, as the split between the two is less certain than their sum. |
+| `ev_def` | `number` | Goals above replacement from even-strength defense: the 5v5 defensive rating less the replacement rate, times even-strength ice time. Read it together with ev_off. |
+| `pp` | `number` | Goals above replacement on the power play. |
+| `pk` | `number` | Goals above replacement on the penalty kill. |
+| `pens` | `number` | Goals above replacement from penalties drawn less penalties taken. |
+| `faceoffs` | `number` | Goals above replacement from faceoffs. |
+| `gar` | `number` | Goals above replacement: ev_off + ev_def + pp + pk + pens + faceoffs. |
+| `war` | `number` | Wins above replacement: gar divided by goals per win, one value for every season (6.596 in the tables published before December 27, 2026). |
+
+## `loadNhlSkaterRapm`
+
+Release: [nhl_skater_rapm](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_skater_rapm) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_rapm/nhl_skater_rapm_{season}.parquet`
+
+:::caution[Coverage]
+One row per skater and season: the regularized adjusted plus-minus in expected goals per 60 minutes at 5v5, offense and defense. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlSkaterRapm({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_skater_rapm(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlSkaterRapmRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `player_id` | `string` | NHL player id (Int64), as in the NHL play-by-play and roster datasets. |
+| `xg_rapm_off` | `number` | The skater's ridge-regression coefficient on their team's 5v5 expected goals per 60 minutes, with teammates and opponents held fixed; higher is better. |
+| `xg_rapm_def` | `number` | The skater's coefficient on the opponent's 5v5 expected goals per 60 minutes, with the sign turned round: positive means fewer expected goals allowed. |
+| `xg_rapm` | `number` | xg_rapm_off + xg_rapm_def, in expected goals per 60 minutes of 5v5. |
+| `toi_minutes` | `number` | The skater's 5v5 minutes in the season. |
+
+## `loadNhlScoreDistribution`
+
+Release: [nhl_score_distribution](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_score_distribution) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_score_distribution/nhl_score_distribution_{season}.parquet`
+
+:::caution[Coverage]
+One row per game and final score: the probability of each of the game's ten most likely scores, from the pregame expected goals. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlScoreDistribution({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_score_distribution(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlScoreDistributionRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `game_id` | `string` | NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. |
+| `rank` | `number \| bigint` | Scoreline's rank within the game, 1 for the most likely final score. |
+| `home_goals` | `number \| bigint` | Home team's goals in this final score (an overtime or shootout win counts as one goal). |
+| `away_goals` | `number \| bigint` | Away team's goals in this final score (an overtime or shootout win counts as one goal). |
+| `prob` | `number` | Probability the game ends with exactly this score. Only the ten most likely scores of a game are published, so a game's rows sum to less than 1. |
+| `prob_beyond_regulation` | `number` | Part of prob from games tied after 60 minutes and settled in overtime or a shootout; zero unless the score is a one-goal margin. |
+
+## `loadNhlPlayerProps`
+
+Release: [nhl_player_props](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_props) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_player_props/nhl_player_props_{season}.parquet`
+
+:::caution[Coverage]
+One row per player, game and statistic: the pregame projection of shots on goal and of points, with its standard deviation. No market line is attached, so line and p_over are null. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlPlayerProps({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_player_props(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlPlayerPropsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `game_id` | `string` | NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. |
+| `player_id` | `string` | NHL player id (Int64), as in the NHL play-by-play and roster datasets. |
+| `team` | `string` | Abbreviation of the player's team in the game. |
+| `opp_team` | `string` | Abbreviation of the opposing team in the game, taken as the other team abbreviation in the same game's skater box scores. Null when no opponent rows are present. |
+| `stat` | `string` | Stat family being projected: "shots" (shots on goal) or "points". |
+| `proj_mean` | `number` | Projected count of the stat for this player-game. It starts from the player's per-game average over strictly prior games, shrunk toward a forward or defense position prior. That rate is multiplied by an opponent matchup factor (the opponent's adj_xga divided by the league average) and a team game-script volume factor. |
+| `proj_sd` | `number` | Standard deviation of the projection, assuming a Poisson distribution, so it equals the square root of proj_mean. |
+| `p_over` | `number` | Probability that the stat goes over the prop line. Always null in this output because no market line is attached. |
+| `line` | `number` | Prop betting line for the stat. Always null in this output because the projections never use a market line. |
+| `game_date` | `Date` | Date of the game (Date). |
+
+## `loadNhlGoalieGsax`
+
+Release: [nhl_goalie_gsax](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_goalie_gsax) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_gsax/nhl_goalie_gsax_{season}.parquet`
+
+:::caution[Coverage]
+One row per goalie and season: unblocked shots faced, expected goals against, goals allowed and goals saved above expected. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlGoalieGsax({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_goalie_gsax(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlGoalieGsaxRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `player_id` | `string` | Goalie's NHL player id (Int64). |
+| `goalie` | `string` | Full name of the goalie the shots were credited to (the defending side's goalie on each shot). |
+| `shots` | `number \| bigint` | Unblocked shots faced, excluding empty-net shots. |
+| `xga` | `number` | Expected goals against, the sum of xg over the shots faced. |
+| `ga` | `number \| bigint` | Goals allowed on those shots. |
+| `gsax` | `number` | Goals saved above expected, xga minus ga. |
+| `gsax_per_60` | `number` | gsax per 60 minutes of the event-span time-on-ice proxy. |
+
+## `loadNhlGamePredictions`
+
+Release: [nhl_game_predictions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_game_predictions) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_predictions/nhl_game_predictions_{season}.parquet`
+
+:::caution[Coverage]
+One row per game: pregame expected goals, win and regulation-tie probabilities from the two teams' ratings on that day. The first games of a season, before a team has a rating, are null. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlGamePredictions({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_game_predictions(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlGamePredictionsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `game_id` | `string` | NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. |
+| `game_date` | `Date` | Date of the game (Date). |
+| `as_of_date` | `Date` | Date the prediction is made for (Date): it uses only games played before that day. |
+| `home_team` | `string` | Home team abbreviation. |
+| `away_team` | `string` | Away team abbreviation. |
+| `neutral_site` | `boolean` | Whether the game counts as neutral-site, where no home-ice edge is applied. False on every row so far, the games played abroad included. |
+| `exp_margin` | `number` | Expected home margin in goals from the two teams' ratings on that day. Null, like every projection column, on the season's first games, when a team has no rating yet. |
+| `home_win_prob` | `number` | Probability the home team wins, overtime and shootout included. |
+| `exp_total` | `number` | Expected total goals in the final score. |
+| `market_edge` | `number` | exp_margin less the closing puck line; null when no closing line is attached. |
+| `home_reg_win_prob` | `number` | Probability the home team leads after 60 minutes. |
+| `reg_tie_prob` | `number` | Probability the game is tied after 60 minutes. |
+| `away_reg_win_prob` | `number` | Probability the away team leads after 60 minutes. |
+| `exp_home_reg_goals` | `number` | Expected home goals in the first 60 minutes. |
+| `exp_away_reg_goals` | `number` | Expected away goals in the first 60 minutes. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import should from 'should';
 import {
+  parse_yahoo_league_odds,
   parse_yahoo_list,
   parse_yahoo_stats,
 } from '../../dist/parsers/yahoo.js';
@@ -114,6 +115,22 @@ describe('parsers/yahoo: parse_yahoo_list (generic, real capture)', () => {
   it('an envelope without `data` (the editorial feed) is [] (sdv-py: a zero-row frame)', () => {
     parse_yahoo_list(scoreboard).should.eql([]);
     parse_yahoo_stats(scoreboard).should.eql([]);
+  });
+});
+
+describe('parsers/yahoo: parse_yahoo_league_odds (real captures)', () => {
+  it('college football: one row per game, though a `conferences` list sits beside them', () => {
+    const raw = fixture('playbook_league_odds_ncaaf.json');
+    parse_yahoo_list(raw).length.should.equal(1); // the generic parser stops at the league
+    const games = raw.data.leagues[0].ncaafGames;
+    const rows = parse_yahoo_league_odds(raw);
+    rows.map((r) => r.game_id).should.eql(games.map((g) => g.gameId));
+    assertTidy(rows);
+  });
+  it('no games: []', () => {
+    for (const bad of [null, {}, { data: null }, { data: { leagues: [null, {}, { nflGames: null }] } }]) {
+      parse_yahoo_league_odds(bad).should.eql([]);
+    }
   });
 });
 

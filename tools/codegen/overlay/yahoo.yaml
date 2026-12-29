@@ -114,8 +114,6 @@ endpoints:
   returns_schema: native/yahoo/playbook_game_odds_poll
 - short: playbook_golf_tournament
   returns_schema: native/yahoo/playbook_golf_tournament
-- short: playbook_league_odds
-  returns_schema: native/yahoo/playbook_league_odds
 - short: playbook_player
   returns_schema: native/yahoo/playbook_player
 - short: playbook_player_social_share

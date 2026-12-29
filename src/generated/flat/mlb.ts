@@ -17,9 +17,12 @@ import type {
   MlbConferenceRow,
   MlbConferencesRow,
   MlbDatacastersRow,
+  MlbDraftRow,
   MlbDraftLatestRow,
   MlbFreeAgentsRow,
   MlbGameChangesRow,
+  MlbGameContentRow,
+  MlbGameContextMetricsRow,
   MlbGamePaceRow,
   MlbGameTimestampsRow,
   MlbHighLowRow,
@@ -29,7 +32,9 @@ import type {
   MlbJobsRow,
   MlbLeaguesRow,
   MlbLinescoreRow,
+  MlbMetaRow,
   MlbOfficialScorersRow,
+  MlbPbpRow,
   MlbPeopleRow,
   MlbPersonRow,
   MlbPersonGameStatsRow,
@@ -786,7 +791,7 @@ const DRAFT_DEF: WrapperDef = {
       "default": 100
     }
   ],
-  "parser": "parse_mlb_list",
+  "parser": "parse_mlb_draft",
   "returnsSchema": "native/mlb/draft"
 };
 
@@ -801,11 +806,11 @@ const DRAFT_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — the `playerId` query parameter.
  * @param params.limit - `number | string` — the `limit` query parameter; default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbDraftRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbDraft({ year: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
  */
-export const mlbDraft: Wrapper<Row[], MlbDraftParams> = (params: WrapperParams = {}) => callFlat(DRAFT_DEF, params);
+export const mlbDraft: Wrapper<MlbDraftRow[], MlbDraftParams> = (params: WrapperParams = {}) => callFlat(DRAFT_DEF, params);
 /** snake_case alias of {@link mlbDraft} (py/R parity). */
 export const mlb_draft = mlbDraft;
 
@@ -1121,7 +1126,7 @@ const GAME_CONTENT_DEF: WrapperDef = {
     }
   ],
   "queryParams": [],
-  "parser": "parse_mlb_list",
+  "parser": "parse_mlb_game_content",
   "returnsSchema": "native/mlb/game_content"
 };
 
@@ -1132,11 +1137,11 @@ const GAME_CONTENT_DEF: WrapperDef = {
  *
  * @param params.game_pk - `number | string` — the `{game_pk}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbGameContentRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbGameContent({ game_pk: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
  */
-export const mlbGameContent: Wrapper<Row[], MlbGameContentParams> = (params: WrapperParams = {}) => callFlat(GAME_CONTENT_DEF, params);
+export const mlbGameContent: Wrapper<MlbGameContentRow[], MlbGameContentParams> = (params: WrapperParams = {}) => callFlat(GAME_CONTENT_DEF, params);
 /** snake_case alias of {@link mlbGameContent} (py/R parity). */
 export const mlb_game_content = mlbGameContent;
 
@@ -1156,9 +1161,13 @@ const GAME_CONTEXT_METRICS_DEF: WrapperDef = {
     {
       "name": "fields",
       "queryKey": "fields"
+    },
+    {
+      "name": "timecode",
+      "queryKey": "timecode"
     }
   ],
-  "parser": "parse_mlb_list",
+  "parser": "parse_mlb_game_context_metrics",
   "returnsSchema": "native/mlb/game_context_metrics"
 };
 
@@ -1169,12 +1178,13 @@ const GAME_CONTEXT_METRICS_DEF: WrapperDef = {
  *
  * @param params.game_pk - `number | string` — the `{game_pk}` path segment.
  * @param params.fields - `number | string` — the `fields` query parameter.
+ * @param params.timecode - `number | string` — Moment to answer for, as `YYYYMMDD_HHMMSS` in UTC; :func:`mlb_game_timestamps` lists a game's own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbGameContextMetricsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbGameContextMetrics({ game_pk: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
  */
-export const mlbGameContextMetrics: Wrapper<Row[], MlbGameContextMetricsParams> = (params: WrapperParams = {}) => callFlat(GAME_CONTEXT_METRICS_DEF, params);
+export const mlbGameContextMetrics: Wrapper<MlbGameContextMetricsRow[], MlbGameContextMetricsParams> = (params: WrapperParams = {}) => callFlat(GAME_CONTEXT_METRICS_DEF, params);
 /** snake_case alias of {@link mlbGameContextMetrics} (py/R parity). */
 export const mlb_game_context_metrics = mlbGameContextMetrics;
 
@@ -1716,7 +1726,7 @@ const META_DEF: WrapperDef = {
     }
   ],
   "queryParams": [],
-  "parser": "parse_mlb_list",
+  "parser": "parse_mlb_meta",
   "returnsSchema": "native/mlb/meta"
 };
 
@@ -1727,11 +1737,11 @@ const META_DEF: WrapperDef = {
  *
  * @param params.meta_type - `number | string` — the `{meta_type}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbMetaRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbMeta({ meta_type: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
  */
-export const mlbMeta: Wrapper<Row[], MlbMetaParams> = (params: WrapperParams = {}) => callFlat(META_DEF, params);
+export const mlbMeta: Wrapper<MlbMetaRow[], MlbMetaParams> = (params: WrapperParams = {}) => callFlat(META_DEF, params);
 /** snake_case alias of {@link mlbMeta} (py/R parity). */
 export const mlb_meta = mlbMeta;
 
@@ -1813,7 +1823,7 @@ const PBP_DEF: WrapperDef = {
       "queryKey": "fields"
     }
   ],
-  "parser": "parse_mlb_list",
+  "parser": "parse_mlb_pbp",
   "returnsSchema": "native/mlb/pbp"
 };
 
@@ -1828,11 +1838,11 @@ const PBP_DEF: WrapperDef = {
  * @param params.hydrate - `number | string` — the `hydrate` query parameter.
  * @param params.fields - `number | string` — the `fields` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbPbpRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbPbp({ game_pk: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
  */
-export const mlbPbp: Wrapper<Row[], MlbPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
+export const mlbPbp: Wrapper<MlbPbpRow[], MlbPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
 /** snake_case alias of {@link mlbPbp} (py/R parity). */
 export const mlb_pbp = mlbPbp;
 
@@ -2310,6 +2320,14 @@ const SCHEDULE_POSTSEASON_DEF: WrapperDef = {
     {
       "name": "hydrate",
       "queryKey": "hydrate"
+    },
+    {
+      "name": "game_types",
+      "queryKey": "gameTypes"
+    },
+    {
+      "name": "series_number",
+      "queryKey": "seriesNumber"
     }
   ],
   "parser": "parse_mlb_schedule",
@@ -2322,8 +2340,10 @@ const SCHEDULE_POSTSEASON_DEF: WrapperDef = {
  * **Endpoint:** `GET https://statsapi.mlb.com/api/v1/schedule/postseason`
  *
  * @param params.season - `number | string` — the `season` query parameter.
- * @param params.sport_id - `number | string` — the `sportId` query parameter; default `1`.
+ * @param params.sport_id - `number | string` — MLB answers with its own postseason whatever the level. For a minor league's, use `mlb_schedule(season=2026, sport_id=11, game_type='F,D,L,W,C')`; default `1`.
  * @param params.hydrate - `number | string` — the `hydrate` query parameter.
+ * @param params.game_types - `number | string` — Rounds to keep, comma-separated: `F` wild card, `D` division series, `L` league championship, `W` World Series.
+ * @param params.series_number - `number | string` — Number of the series within its round.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<MlbSchedulePostseasonRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbSchedulePostseason({});
@@ -3739,6 +3759,10 @@ const TEAMS_STATS_DEF: WrapperDef = {
     {
       "name": "fields",
       "queryKey": "fields"
+    },
+    {
+      "name": "sit_codes",
+      "queryKey": "sitCodes"
     }
   ],
   "parser": "parse_mlb_person_stats",
@@ -3758,6 +3782,7 @@ const TEAMS_STATS_DEF: WrapperDef = {
  * @param params.order - `number | string` — the `order` query parameter.
  * @param params.sort_stat - `number | string` — the `sortStat` query parameter.
  * @param params.fields - `number | string` — the `fields` query parameter.
+ * @param params.sit_codes - `number | string` — Situations to split by, comma-separated (`vl` is against left-handers); needs `stats='statSplits'`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbTeamsStats({});
@@ -3916,7 +3941,16 @@ const UMPIRES_DEF: WrapperDef = {
   "scope": "universal",
   "path": "/api/v1/jobs/umpires",
   "pathParams": [],
-  "queryParams": [],
+  "queryParams": [
+    {
+      "name": "sport_id",
+      "queryKey": "sportId"
+    },
+    {
+      "name": "date",
+      "queryKey": "date"
+    }
+  ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/umpires"
 };
@@ -3926,6 +3960,8 @@ const UMPIRES_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://statsapi.mlb.com/api/v1/jobs/umpires`
  *
+ * @param params.sport_id - `number | string` — Level the umpires work at: 1 is MLB (the default), 11 Triple-A, 12 Double-A, 13 High-A, 14 Single-A, 16 Rookie.
+ * @param params.date - `number | string` — Day of the assignments, as `YYYY-MM-DD`; today by default.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<MlbUmpiresRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbUmpires({});
@@ -3998,6 +4034,10 @@ const VENUES_DEF: WrapperDef = {
     {
       "name": "hydrate",
       "queryKey": "hydrate"
+    },
+    {
+      "name": "venue_ids",
+      "queryKey": "venueIds"
     }
   ],
   "parser": "parse_mlb_list",
@@ -4012,6 +4052,7 @@ const VENUES_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `season` query parameter.
  * @param params.sport_ids - `number | string | ReadonlyArray<number | string>` — the `sportIds` query parameter.
  * @param params.hydrate - `number | string` — the `hydrate` query parameter.
+ * @param params.venue_ids - `number | string | ReadonlyArray<number | string>` — Ids of the ballparks to keep.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<MlbVenuesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbVenues({});
@@ -4037,6 +4078,10 @@ const WIN_PROBABILITY_DEF: WrapperDef = {
     {
       "name": "fields",
       "queryKey": "fields"
+    },
+    {
+      "name": "timecode",
+      "queryKey": "timecode"
     }
   ],
   "parser": "parse_mlb_win_probability",
@@ -4050,6 +4095,7 @@ const WIN_PROBABILITY_DEF: WrapperDef = {
  *
  * @param params.game_pk - `number | string` — the `{game_pk}` path segment.
  * @param params.fields - `number | string` — the `fields` query parameter.
+ * @param params.timecode - `number | string` — Moment to answer for, as `YYYYMMDD_HHMMSS` in UTC; :func:`mlb_game_timestamps` lists a game's own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<MlbWinProbabilityRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbWinProbability({ game_pk: '…' });

@@ -9,6 +9,7 @@ toc_max_heading_level: 2
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 - **Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows** — One row per match for `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` (they gave one row per tournament, matches as JSON text), and the tournament itself for `yahoo_playbook_golf_tournament` (it gave a stat definition). Mirrors sdv-py #1879 and #1881. Raw mode is unchanged. ([changelog](/CHANGELOG#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows))
+- **Yahoo college football odds parsed: one row per game** — `yahoo_playbook_league_odds({ league: 'ncaaf' })` gives one row per game, like the other leagues (it gave one row with every game as JSON text). Raw mode is unchanged. ([changelog](/CHANGELOG#yahoo-college-football-odds-parsed-one-row-per-game))
 - **`yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` are removed** — Yahoo switched the feed off on 2026-11-20, so every call already failed. For a score use `yahoo_scoreboard_game` with the ids from `yahoo_league_game_ids_by_date`; the raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player. ([changelog](/CHANGELOG#yahoo_editorial_boxscore-and-yahoo_editorial_scoreboard-are-removed))
 
 :::
@@ -219,8 +220,8 @@ Flat (non-ESPN) wrappers for the Yahoo Sports stats API. Host: `https://graphite
 | `yahoo_betting_disclaimer` / `yahooBettingDisclaimer` *(was `yahoo_shangrila_betting_disclaimer`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/bettingDisclaimer` | — | `betting_disclaimer_id` → `bettingDisclaimerId` | `parse_yahoo_list` | — |
 | `yahoo_combat_event_fights` / `yahooCombatEventFights` *(was `yahoo_shangrila_combat_event_fights`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/combatEventFights` | — | `event_group_id` → `eventGroupId`, `season`, `league` | `parse_yahoo_list` | — |
 | `yahoo_combat_schedule` / `yahooCombatSchedule` *(was `yahoo_shangrila_combat_schedule`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/combatSchedule` | — | `season`, `league` | `parse_yahoo_list` | — |
-| `yahoo_common_pills` / `yahooCommonPills` *(was `yahoo_shangrila_common_pills`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` | — | `add_team_logos` → `addTeamLogos`, `date`, `team_ids` → `teamIds` | `parse_yahoo_list` | — |
-| `yahoo_consensus_rankings_php` / `yahooConsensusRankingsPhp` *(was `yahoo_shangrila_consensus_rankings_php`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` | — | `sport`, `position`, `filters`, `experts`, `scoring`, `type` | `parse_yahoo_list` | — |
+| `yahoo_common_pills` / `yahooCommonPills` *(was `yahoo_shangrila_common_pills`)* — **deprecated:** Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26). | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` | — | `add_team_logos` → `addTeamLogos`, `date`, `team_ids` → `teamIds` | `parse_yahoo_list` | — |
+| `yahoo_consensus_rankings_php` / `yahooConsensusRankingsPhp` *(was `yahoo_shangrila_consensus_rankings_php`)* — **deprecated:** Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26). | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` | — | `sport`, `position`, `filters`, `experts`, `scoring`, `type` | `parse_yahoo_list` | — |
 | `yahoo_draft` / `yahooDraft` *(was `yahoo_shangrila_draft`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/draft` | — | `league`, `season` | `parse_yahoo_list` | — |
 | `yahoo_draft_prospects` / `yahooDraftProspects` *(was `yahoo_shangrila_draft_prospects`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/draftProspects` | — | `league`, `season`, `image_height` → `imageHeight`, `image_width` → `imageWidth` | `parse_yahoo_list` | — |
 | `yahoo_driver_results` / `yahooDriverResults` *(was `yahoo_shangrila_driver_results`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/driverResults` | — | `player_id` → `playerId`, `season` | `parse_yahoo_list` | — |
@@ -265,7 +266,7 @@ Flat (non-ESPN) wrappers for the Yahoo Sports stats API. Host: `https://graphite
 | `yahoo_playbook_game` / `yahooPlaybookGame` *(was `yahoo_shangrila_playbook_game`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGame` | — | `game_id` → `gameId`, `image_height` → `imageHeight`, `image_width` → `imageWidth` | `parse_yahoo_list` | — |
 | `yahoo_playbook_game_odds_poll` / `yahooPlaybookGameOddsPoll` *(was `yahoo_shangrila_playbook_game_odds_poll`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGameOddsPoll` | — | `game_id` → `gameId`, `event_state` → `eventState` | `parse_yahoo_list` | — |
 | `yahoo_playbook_golf_tournament` / `yahooPlaybookGolfTournament` *(was `yahoo_shangrila_playbook_golf_tournament`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGolfTournament` | — | `game_id` → `gameId`, `season`, `count`, `stat_ids` → `statIds`, `show_hole_results` → `showHoleResults` | `parse_yahoo_stats` | — |
-| `yahoo_playbook_league_odds` / `yahooPlaybookLeagueOdds` *(was `yahoo_shangrila_playbook_league_odds`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookLeagueOdds` | — | `league`, `dates`, `count`, `start_time_filter` → `startTimeFilter`, `range_start_date` → `rangeStartDate`, `range_end_date` → `rangeEndDate` | `parse_yahoo_list` | — |
+| `yahoo_playbook_league_odds` / `yahooPlaybookLeagueOdds` *(was `yahoo_shangrila_playbook_league_odds`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookLeagueOdds` | — | `league`, `dates`, `count`, `start_time_filter` → `startTimeFilter`, `range_start_date` → `rangeStartDate`, `range_end_date` → `rangeEndDate` | `parse_yahoo_league_odds` | — |
 | `yahoo_playbook_player` / `yahooPlaybookPlayer` *(was `yahoo_shangrila_playbook_player`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayer` | — | `player_id` → `playerId`, `season_phases` → `seasonPhases` | `parse_yahoo_list` | — |
 | `yahoo_playbook_player_social_share` / `yahooPlaybookPlayerSocialShare` *(was `yahoo_shangrila_playbook_player_social_share`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayerSocialShare` | — | `player_id` → `playerId` | `parse_yahoo_list` | — |
 | `yahoo_playbook_race` / `yahooPlaybookRace` *(was `yahoo_shangrila_playbook_race`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookRace` | — | `game_id` → `gameId`, `player_image_height` → `playerImageHeight`, `player_image_width` → `playerImageWidth` | `parse_yahoo_list` | — |
@@ -569,7 +570,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
-| `full_name` | character | Yahoo's key for the league, such as `nfl`. |
+| `full_name` | character |  |
 | `name` | character |  |
 | `current_week` | numeric | Week number within the league's current season phase, counting from 1. |
 | `current_game_season_phase` | character | Season phase of the games the league feed is currently serving. |
@@ -703,7 +704,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_display_abbr` | character | Compact league abbreviation used in dense UI alongside the game. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character |  |
-| `league_sport` | character | Sport the league belongs to (e.g., "football"). |
+| `league_sport` | character |  |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `away_team_id` | character |  |
@@ -716,12 +717,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_abbreviation` | character |  |
 | `away_team_location` | character |  |
 | `away_team_gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the away team's games. |
-| `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
+| `away_team_alias` | character |  |
 | `away_team_nickname` | character | Nickname of the away team, such as `Dodgers`. |
 | `away_team_last_games` | character | JSON-encoded list of the away team's most recently completed games. |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
-| `away_team_team_standings` | character | JSON-encoded standings node for the away team, carrying its record, position and streak. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
+| `away_team_team_standings` | character |  |
 | `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
 | `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
 | `home_team_id` | character |  |
@@ -734,12 +735,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_abbreviation` | character |  |
 | `home_team_location` | character |  |
 | `home_team_gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the home team's games. |
-| `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
+| `home_team_alias` | character |  |
 | `home_team_nickname` | character |  |
 | `home_team_last_games` | character | JSON-encoded list of the home team's most recently completed games. |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `home_team_team_standings` | character | JSON-encoded standings node for the home team, carrying its record, position and streak. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `home_team_team_standings` | character |  |
 | `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
 | `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
 | `away_score` | numeric |  |
@@ -877,14 +878,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_active` | character | True when Yahoo lists the away team as an active franchise. |
 | `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
 | `away_team_secondary_color` | character | Secondary brand color of the away team, as a hex RGB string without the leading hash. |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
 | `home_team_active` | character | True when Yahoo lists the home team as an active franchise. |
 | `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
 | `home_team_secondary_color` | character | Secondary brand color of the home team, as a hex RGB string without the leading hash. |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `league_league_logo` | character | JSON-encoded image node for the league's logo. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `league_league_logo` | character |  |
 | `start_time` | character |  |
 | `start_date` | character |  |
 
@@ -900,7 +901,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character |  |
-| `league_sport` | character | Sport the league belongs to (e.g., "football"). |
+| `league_sport` | character |  |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `away_team_id` | character |  |
@@ -911,12 +912,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_display_name` | character | Short name of the away team, such as `Chi Cubs`. |
 | `away_team_abbreviation` | character |  |
 | `away_team_location` | character |  |
-| `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
+| `away_team_alias` | character |  |
 | `away_team_nickname` | character | Nickname of the away team, such as `Dodgers`. |
 | `away_team_last_games` | character | JSON-encoded list of the away team's most recently completed games. |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
-| `away_team_team_standings` | character | JSON-encoded standings node for the away team, carrying its record, position and streak. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
+| `away_team_team_standings` | character |  |
 | `away_team_players` | character | JSON-encoded roster of away-team players attached to the game. |
 | `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
 | `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
@@ -928,12 +929,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_display_name` | character | Short name of the home team, such as `Chi Cubs`. |
 | `home_team_abbreviation` | character |  |
 | `home_team_location` | character |  |
-| `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
+| `home_team_alias` | character |  |
 | `home_team_nickname` | character |  |
 | `home_team_last_games` | character | JSON-encoded list of the home team's most recently completed games. |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `home_team_team_standings` | character | JSON-encoded standings node for the home team, carrying its record, position and streak. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `home_team_team_standings` | character |  |
 | `home_team_players` | character | JSON-encoded roster of home-team players attached to the game. |
 | `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
 | `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
@@ -1024,10 +1025,77 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `ncaaf_games` | list | JSON-encoded list of NCAAF game nodes carrying the pick or odds distribution for the slate. |
-| `conferences` | list | JSON-encoded list of the league's conference nodes, each carrying an id, a name and its member teams. |
+| `game_id` | character |  |
+| `status` | character |  |
+| `status_display_name` | character | Short game or event status as shown on the scoreboard (e.g., "Final", "12:00 pm ET"). |
+| `display_name` | character |  |
+| `start_date` | character |  |
+| `start_time` | character |  |
+| `away_team_id` | character |  |
+| `home_team_id` | character |  |
+| `away_score` | integer |  |
+| `home_score` | integer |  |
+| `game_notes` | character |  |
+| `season` | integer |  |
+| `season_phase` | character | Phase of the season the game falls in (e.g., "season.phase.season"). |
+| `tournament_id` | character |  |
+| `winning_team_id` | character | Composite Yahoo team id of the side that won the game (e.g., "ncaaf.t.29"). |
+| `broadcast_channels` | character | JSON-encoded list of the channels broadcasting the event. |
+| `bets` | character | JSON-encoded list of the betting markets offered on the event (spread, moneyline and total). |
+| `league_name` | character |  |
+| `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
+| `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
+| `league_short_name` | character |  |
+| `league_sport_name` | character | Sport the league plays, such as `Baseball`. |
+| `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
+| `away_team_full_name` | character |  |
+| `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
+| `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
+| `away_team_secondary_color` | character | Secondary brand color of the away team, as a hex RGB string without the leading hash. |
+| `away_team_display_name` | character | Short name of the away team, such as `Chi Cubs`. |
+| `away_team_abbreviation` | character |  |
+| `away_team_location` | character |  |
+| `away_team_team_logo_white_url` | character | Image URL of the away team's white logo, for dark backgrounds. |
+| `away_team_team_logo_url` | character | Image URL of the away team's standard logo. |
+| `away_team_team_standings_team_record_wins` | integer | Wins in the away team's standings record. |
+| `away_team_team_standings_team_record_games_played` | integer | Games the away team has played in the standings' season. |
+| `away_team_team_standings_team_record_ties` | integer | Ties in the away team's standings record; null in a sport without ties. |
+| `away_team_team_standings_team_record_display_name` | character | The away team's record in the standings, such as `93-69`. |
+| `away_team_team_standings_team_record_league_id` | character | Yahoo's number for the league of the away team's standings record, such as 5. |
+| `away_team_team_standings_team_record_team_id` | character | Yahoo team id the away team's standings record belongs to. |
+| `away_team_team_standings_team_record_season` | integer | Season the away team's standings record covers. |
+| `away_team_team_standings_team_record_losses` | integer | Losses in the away team's standings record. |
+| `away_team_team_standings_team_record_played` | integer | Games the away team has played in the standings' season; Yahoo sends the count under this name too. |
+| `away_team_team_standings_team_record_win_pct` | character | Winning percentage of the away team's standings record, such as .574. |
+| `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
+| `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
+| `home_team_full_name` | character |  |
+| `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
+| `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
+| `home_team_secondary_color` | character | Secondary brand color of the home team, as a hex RGB string without the leading hash. |
+| `home_team_display_name` | character | Short name of the home team, such as `Chi Cubs`. |
+| `home_team_abbreviation` | character |  |
+| `home_team_location` | character |  |
+| `home_team_team_logo_white_url` | character | Image URL of the home team's white logo, for dark backgrounds. |
+| `home_team_team_logo_url` | character | Image URL of the home team's standard logo. |
+| `home_team_team_standings_team_record_wins` | integer | Wins in the home team's standings record. |
+| `home_team_team_standings_team_record_games_played` | integer | Games the home team has played in the standings' season. |
+| `home_team_team_standings_team_record_ties` | integer | Ties in the home team's standings record; null in a sport without ties. |
+| `home_team_team_standings_team_record_display_name` | character | The home team's record in the standings, such as `93-69`. |
+| `home_team_team_standings_team_record_league_id` | character | Yahoo's number for the league of the home team's standings record, such as 5. |
+| `home_team_team_standings_team_record_team_id` | character | Yahoo team id the home team's standings record belongs to. |
+| `home_team_team_standings_team_record_season` | integer | Season the home team's standings record covers. |
+| `home_team_team_standings_team_record_losses` | integer | Losses in the home team's standings record. |
+| `home_team_team_standings_team_record_played` | integer | Games the home team has played in the standings' season; Yahoo sends the count under this name too. |
+| `home_team_team_standings_team_record_win_pct` | character | Winning percentage of the home team's standings record, such as .574. |
+| `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
+| `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
+| `game_odds_summary_pregame_odds_display` | character | Pregame line formatted for display (e.g., "MICH -6.5"). |
+| `game_odds_summary_favorite_id` | character | Yahoo composite team id of the pregame betting favorite. |
+| `game_odds_summary_underdog_team_predicted_score` | numeric | Projected final score for the betting underdog implied by the pregame line. |
+| `game_odds_summary_favorite_team_predicted_score` | numeric | Projected final score for the betting favorite implied by the pregame line. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `YahooPlaybookLeagueOddsRow` (exported from the package root).
 
 ### Returns — `yahoo_playbook_player` / `yahooPlaybookPlayer`
 
@@ -1327,9 +1395,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character | Short league code (e.g., "NCAAF"). |
-| `league_sport` | character | Sport the league belongs to (e.g., "football"). |
+| `league_sport` | character |  |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
-| `league_league_logo` | character | JSON-encoded image node for the league's logo. |
+| `league_league_logo` | character |  |
 | `partner_url` | list | Partner or affiliate deep link associated with the scoreboard game. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `away_team_id` | character | Yahoo composite team id of the away team as carried on the game node (e.g., "ncaaf.t.97"). |
@@ -1337,27 +1405,27 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
 | `away_team_display_name` | character | Short display name of the away team as shown on the scoreboard (e.g., "Army"). |
 | `away_team_abbreviation` | character | Uppercase abbreviation of the away team (e.g., "ARMY"). |
-| `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
+| `away_team_alias` | character |  |
 | `away_team_nickname` | character | Nickname of the away team without its school or city (e.g., "Black Knights"). |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
-| `away_team_team_standings` | character | JSON-encoded standings node for the away team, carrying its record, position and streak. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
+| `away_team_team_standings` | character |  |
 | `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
 | `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
-| `away_team_record` | character | JSON-encoded record node for the away team, carrying a win-loss display string (e.g., "1-3") and separate win and loss counts. |
+| `away_team_record` | character |  |
 | `home_team_id` | character | Yahoo composite team id of the home team as carried on the game node (e.g., "ncaaf.t.99"). |
 | `home_team_full_name` | character | Full name of the home team, school or city plus nickname (e.g., "East Carolina Pirates"). |
 | `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
 | `home_team_display_name` | character | Short display name of the home team as shown on the scoreboard (e.g., "East Carolina"). |
 | `home_team_abbreviation` | character | Uppercase abbreviation of the home team (e.g., "ECU"). |
-| `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
+| `home_team_alias` | character |  |
 | `home_team_nickname` | character | Nickname of the home team without its school or city (e.g., "Pirates"). |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `home_team_team_standings` | character | JSON-encoded standings node for the home team, carrying its record, position and streak. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `home_team_team_standings` | character |  |
 | `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
 | `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
-| `home_team_record` | character | JSON-encoded record node for the home team, carrying a win-loss display string (e.g., "3-2") and separate win and loss counts. |
+| `home_team_record` | character |  |
 | `current_period_overtime` | character | Flag indicating that the period in progress is an overtime period. |
 | `current_period_short_display_name` | character | Abbreviated label for the period in progress (e.g., "4th"). |
 | `away_score` | numeric | Points scored by the away team in the game so far, or its final total once the game is over. |
@@ -1370,7 +1438,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `full_status_display_name` | character | Long-form game status label including overtime and date context (e.g., "Final/OT"). |
 | `season` | numeric | Season year the game belongs to (e.g., 2025). |
 | `season_phase` | character | Phase of the season the game falls in (e.g., "season.phase.season"). |
-| `time_left` | character |  |
+| `time_left` | character | Time left in the period in progress; `0:00` or `:00.0` once the game is final. |
 | `tournament_id` | character |  |
 | `display_result` | character | Score line written away score first, then home score (e.g., "6-28"). |
 | `playoff_series` | character | JSON-encoded playoff-series node the game belongs to. |
@@ -1394,9 +1462,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `field_position_display_name` | character | Ball spot rendered the way a scoreboard shows it (e.g., "MICH 35"). |
 | `team_possessing_ball` | character | Yahoo team id of the side currently possessing the ball. |
 | `week` | numeric |  |
-| `passing_leader` | list | JSON-encoded leading passer for the game or team, with the statistics that earned the billing. |
-| `rushing_leader` | list | JSON-encoded leading rusher for the game or team, with the statistics that earned the billing. |
-| `receiving_leader` | list | JSON-encoded leading receiver for the game or team, with the statistics that earned the billing. |
+| `passing_leader` | list |  |
+| `rushing_leader` | list |  |
+| `receiving_leader` | list |  |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
