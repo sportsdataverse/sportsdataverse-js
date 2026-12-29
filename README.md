@@ -69,7 +69,7 @@ and `playwright` (the NFL Pro email / password login).
 | stats.nba.com / stats.wnba.com | `stats.nba.com`, `stats.wnba.com` | `nba_stats` 136 · `wnba_stats` 113 | `sdv.nba`, `sdv.wnba` (G League + Summer League via `league_id`) | none; needs `impit` (hangs on datacenter IPs) |
 | KenPom | `kenpom.com` | `kenpom` 30 | `sdv.mbb` | subscription login; needs `impit` |
 | BartTorvik / T-Rank | `barttorvik.com` | `torvik` 5 · `bart_wbb` 1 | `sdv.torvik` | none |
-| MLS / NWSL stats | `stats-api.mlssoccer.com`, `api-sdp.nwslsoccer.com` | `mls_api` 12 · `nwsl_api` 9 | `sdv.mls`, `sdv.nwsl` | none (site `Referer` sent) |
+| MLS / NWSL stats | `stats-api.mlssoccer.com`, `api-sdp.nwslsoccer.com` | `mls_api` 14 · `nwsl_api` 9 | `sdv.mls`, `sdv.nwsl` | none (site `Referer` sent) |
 | American Soccer Analysis | `app.americansocceranalysis.com` | `asa` 16 | `sdv.asa` | none |
 | The Odds API | `api.the-odds-api.com` | `odds_api` 10 | `sdv.odds` | your `api_key` |
 | 247Sports | `ipa.247sports.com`, `247sports.com` | `sports247` 12 · `sports247_site_pages` 35 (`recruiting` 25, deprecated) | `sdv.sports247` (`sdv.recruiting`) | free guest JWT, minted for you; needs `impit` |

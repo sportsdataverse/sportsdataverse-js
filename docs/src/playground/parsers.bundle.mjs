@@ -28,9 +28,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../sportsdataverse-js/node_modules/papaparse/papaparse.min.js
+// node_modules/papaparse/papaparse.min.js
 var require_papaparse_min = __commonJS({
-  "../sportsdataverse-js/node_modules/papaparse/papaparse.min.js"(exports, module) {
+  "node_modules/papaparse/papaparse.min.js"(exports, module) {
     ((e, t) => {
       "function" == typeof define && define.amd ? define([], t) : "object" == typeof module && "undefined" != typeof exports ? module.exports = t() : e.Papa = t();
     })(exports, function r() {
@@ -41,7 +41,7 @@ var require_papaparse_min = __commonJS({
       }
       function u(e) {
         this._handle = null, this._finished = false, this._completed = false, this._halted = false, this._input = null, this._baseIndex = 0, this._partialLine = "", this._rowCount = 0, this._start = 0, this._nextChunk = null, this.isFirstChunk = true, this._completeResults = { data: [], errors: [], meta: {} }, function(e2) {
-          var t = v(e2);
+          var t = E(e2);
           t.chunkSize = parseInt(t.chunkSize), e2.step || e2.chunk || (t.chunkSize = null);
           this._handle = new i(t), (this._handle.streamer = this)._config = t;
         }.call(this, e), this.parseChunk = function(t, e2) {
@@ -198,12 +198,12 @@ var require_papaparse_min = __commonJS({
             var s3, a3, o3, h3;
             n3 = n3 || [",", "	", "|", ";", w.RECORD_SEP, w.UNIT_SEP];
             for (var u3 = 0; u3 < n3.length; u3++) {
-              for (var d3, l3 = n3[u3], f3 = 0, c3 = 0, p3 = 0, _3 = (o3 = void 0, new E({ comments: r4, delimiter: l3, newline: t3, preview: 10 }).parse(e3)), g3 = 0; g3 < _3.data.length; g3++) i4 && y(_3.data[g3]) ? p3++ : (d3 = _3.data[g3].length, c3 += d3, void 0 === o3 ? o3 = d3 : 0 < d3 && (f3 += Math.abs(d3 - o3), o3 = d3));
+              for (var d3, l3 = n3[u3], f3 = 0, c3 = 0, p3 = 0, _3 = (o3 = void 0, new b({ comments: r4, delimiter: l3, newline: t3, preview: 10 }).parse(e3)), g3 = 0; g3 < _3.data.length; g3++) i4 && y(_3.data[g3]) ? p3++ : (d3 = _3.data[g3].length, c3 += d3, void 0 === o3 ? o3 = d3 : 0 < d3 && (f3 += Math.abs(d3 - o3), o3 = d3));
               0 < _3.data.length && (c3 /= _3.data.length - p3), 1.99 < c3 && (void 0 === a3 || f3 < a3 || f3 === a3 && h3 < c3) && (a3 = f3, s3 = l3, h3 = c3);
             }
             return { successful: !!(m2.delimiter = s3), bestDelimiter: s3 };
-          })(e2, m2.newline, m2.skipEmptyLines, m2.comments, m2.delimitersToGuess)).successful ? m2.delimiter = r3.bestDelimiter : (a2 = true, m2.delimiter = w.DefaultDelimiter), p2.meta.delimiter = m2.delimiter), v(m2));
-          return r3.header = g2(), m2.preview && m2.header && r3.preview++, n2 = e2, s2 = new E(r3), p2 = s2.parse(n2, t2, i3), _2(), f2 ? { meta: { paused: true } } : p2 || { meta: { paused: false } };
+          })(e2, m2.newline, m2.skipEmptyLines, m2.comments, m2.delimitersToGuess)).successful ? m2.delimiter = r3.bestDelimiter : (a2 = true, m2.delimiter = w.DefaultDelimiter), p2.meta.delimiter = m2.delimiter), E(m2));
+          return r3.header = g2(), m2.preview && m2.header && r3.preview++, n2 = e2, s2 = new b(r3), p2 = s2.parse(n2, t2, i3), _2(), f2 ? { meta: { paused: true } } : p2 || { meta: { paused: false } };
         }, this.paused = function() {
           return f2;
         }, this.pause = function() {
@@ -225,72 +225,72 @@ var require_papaparse_min = __commonJS({
       function P(e) {
         return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }
-      function E(C) {
+      function b(C) {
         var S = (C = C || {}).delimiter, O = C.newline, x = C.comments, T = C.step, I = C.preview, A = C.fastMode, D = null, L = false, F = null == C.quoteChar ? '"' : C.quoteChar, z = F;
-        if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
+        if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || "" === S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
         true === x ? x = "#" : ("string" != typeof x || -1 < w.BAD_DELIMITERS.indexOf(x)) && (x = false), "\n" !== O && "\r" !== O && "\r\n" !== O && (O = "\n");
         var M = 0, j = false;
         this.parse = function(i2, t, r2) {
           if ("string" != typeof i2) throw new Error("Input must be a string");
           var n2 = i2.length, e = S.length, s2 = O.length, a2 = x.length, o2 = U(T), h2 = [], u2 = [], d2 = [], l2 = M = 0;
-          if (!i2) return b();
+          if (!i2) return v();
           if (A || false !== A && -1 === i2.indexOf(F)) {
             for (var f2 = i2.split(O), c2 = 0; c2 < f2.length; c2++) {
               if (d2 = f2[c2], M += d2.length, c2 !== f2.length - 1) M += O.length;
-              else if (r2) return b();
+              else if (r2) return v();
               if (!x || d2.substring(0, a2) !== x) {
                 if (o2) {
-                  if (h2 = [], k(d2.split(S)), R(), j) return b();
+                  if (h2 = [], k(d2.split(S)), R(), j) return v();
                 } else k(d2.split(S));
-                if (I && I <= c2) return h2 = h2.slice(0, I), b(true);
+                if (I && I <= c2) return h2 = h2.slice(0, I), v(true);
               }
             }
-            return b();
+            return v();
           }
           for (var p2 = i2.indexOf(S, M), _2 = i2.indexOf(O, M), g2 = new RegExp(P(z) + P(F), "g"), m2 = i2.indexOf(F, M); ; ) if (i2[M] === F) for (m2 = M, M++; ; ) {
-            if (-1 === (m2 = i2.indexOf(F, m2 + 1))) return r2 || u2.push({ type: "Quotes", code: "MissingQuotes", message: "Quoted field unterminated", row: h2.length, index: M }), E2();
-            if (m2 === n2 - 1) return E2(i2.substring(M, m2).replace(g2, F));
+            if (-1 === (m2 = i2.indexOf(F, m2 + 1))) return r2 || u2.push({ type: "Quotes", code: "MissingQuotes", message: "Quoted field unterminated", row: h2.length, index: M }), b2();
+            if (m2 === n2 - 1) return b2(i2.substring(M, m2).replace(g2, F));
             if (F === z && i2[m2 + 1] === z) m2++;
             else if (F === z || 0 === m2 || i2[m2 - 1] !== z) {
               -1 !== p2 && p2 < m2 + 1 && (p2 = i2.indexOf(S, m2 + 1));
               var y = w2(-1 === (_2 = -1 !== _2 && _2 < m2 + 1 ? i2.indexOf(O, m2 + 1) : _2) ? p2 : Math.min(p2, _2));
               if (i2.substr(m2 + 1 + y, e) === S) {
-                d2.push(i2.substring(M, m2).replace(g2, F)), i2[M = m2 + 1 + y + e] !== F && (m2 = i2.indexOf(F, M)), p2 = i2.indexOf(S, M), _2 = i2.indexOf(O, M);
+                d2.push(i2.substring(M, m2).replace(g2, F)), i2[M = m2 + 1 + y + e] !== F && (m2 = i2.indexOf(F, M)), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), -1 !== _2 && _2 < M && (_2 = i2.indexOf(O, M));
                 break;
               }
               y = w2(_2);
               if (i2.substring(m2 + 1 + y, m2 + 1 + y + s2) === O) {
-                if (d2.push(i2.substring(M, m2).replace(g2, F)), v2(m2 + 1 + y + s2), p2 = i2.indexOf(S, M), m2 = i2.indexOf(F, M), o2 && (R(), j)) return b();
-                if (I && h2.length >= I) return b(true);
+                if (d2.push(i2.substring(M, m2).replace(g2, F)), E2(m2 + 1 + y + s2), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), m2 = i2.indexOf(F, M), o2 && (R(), j)) return v();
+                if (I && h2.length >= I) return v(true);
                 break;
               }
               u2.push({ type: "Quotes", code: "InvalidQuotes", message: "Trailing quote on quoted field is malformed", row: h2.length, index: M }), m2++;
             }
           }
           else if (x && 0 === d2.length && i2.substring(M, M + a2) === x) {
-            if (-1 === _2) return b();
-            M = _2 + s2, _2 = i2.indexOf(O, M), p2 = i2.indexOf(S, M);
+            if (-1 === _2) return v();
+            M = _2 + s2, _2 = i2.indexOf(O, M), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M));
           } else if (-1 !== p2 && (p2 < _2 || -1 === _2)) d2.push(i2.substring(M, p2)), M = p2 + e, p2 = i2.indexOf(S, M);
           else {
             if (-1 === _2) break;
-            if (d2.push(i2.substring(M, _2)), v2(_2 + s2), o2 && (R(), j)) return b();
-            if (I && h2.length >= I) return b(true);
+            if (d2.push(i2.substring(M, _2)), E2(_2 + s2), o2 && (R(), j)) return v();
+            if (I && h2.length >= I) return v(true);
           }
-          return E2();
+          return b2();
           function k(e2) {
             h2.push(e2), l2 = M;
           }
           function w2(e2) {
             var t2 = 0;
-            return t2 = -1 !== e2 && (e2 = i2.substring(m2 + 1, e2)) && "" === e2.trim() ? e2.length : t2;
+            return t2 = -1 !== e2 && (e2 = i2.substring(m2 + 1, e2)) && "" === e2.trimStart() ? e2.length : t2;
+          }
+          function b2(e2) {
+            return r2 || (void 0 === e2 && (e2 = i2.substring(M)), d2.push(e2), M = n2, k(d2), o2 && R()), v();
           }
           function E2(e2) {
-            return r2 || (void 0 === e2 && (e2 = i2.substring(M)), d2.push(e2), M = n2, k(d2), o2 && R()), b();
-          }
-          function v2(e2) {
             M = e2, k(d2), d2 = [], _2 = i2.indexOf(O, M);
           }
-          function b(e2) {
+          function v(e2) {
             if (C.header && !t && h2.length && !L) {
               var s3 = h2[0], a3 = /* @__PURE__ */ Object.create(null), o3 = new Set(s3);
               let n3 = false;
@@ -299,7 +299,7 @@ var require_papaparse_min = __commonJS({
                 if (a3[i3 = U(C.transformHeader) ? C.transformHeader(i3, r3) : i3]) {
                   let e3, t2 = a3[i3];
                   for (; e3 = i3 + "_" + t2, t2++, o3.has(e3); ) ;
-                  o3.add(e3), s3[r3] = e3, a3[i3]++, n3 = true, (D = null === D ? {} : D)[e3] = i3;
+                  o3.add(e3), s3[r3] = e3, a3[i3] = t2, n3 = true, (D = null === D ? {} : D)[e3] = i3;
                 } else a3[i3] = 1, s3[r3] = i3;
                 o3.add(i3);
               }
@@ -308,7 +308,7 @@ var require_papaparse_min = __commonJS({
             return { data: h2, errors: u2, meta: { delimiter: S, linebreak: O, aborted: j, truncated: !!e2, cursor: l2 + (t || 0), renamedHeaders: D } };
           }
           function R() {
-            T(b()), h2 = [], u2 = [];
+            T(v()), h2 = [], u2 = [];
           }
         }, this.abort = function() {
           j = true;
@@ -337,10 +337,10 @@ var require_papaparse_min = __commonJS({
       function g() {
         throw new Error("Not implemented.");
       }
-      function v(e) {
+      function E(e) {
         if ("object" != typeof e || null === e) return e;
         var t, i2 = Array.isArray(e) ? [] : {};
-        for (t in e) i2[t] = v(e[t]);
+        for (t in e) i2[t] = E(e[t]);
         return i2;
       }
       function m(e, t) {
@@ -381,7 +381,8 @@ var require_papaparse_min = __commonJS({
         })(), new RegExp(P(a2), "g"));
         "string" == typeof e && (e = JSON.parse(e));
         if (Array.isArray(e)) {
-          if (!e.length || Array.isArray(e[0])) return n2(null, e, i2);
+          if (!e.length) return n2(r2, e, i2);
+          if (Array.isArray(e[0])) return n2(null, e, i2);
           if ("object" == typeof e[0]) return n2(r2 || Object.keys(e[0]), e, i2);
         } else if ("object" == typeof e) return "string" == typeof e.data && (e.data = JSON.parse(e.data)), Array.isArray(e.data) && (e.fields || (e.fields = e.meta && e.meta.fields || r2), e.fields || (e.fields = Array.isArray(e.data[0]) ? e.fields : "object" == typeof e.data[0] ? Object.keys(e.data[0]) : []), Array.isArray(e.data[0]) || "object" == typeof e.data[0] || (e.data = [e.data])), n2(e.fields || [], e.data || [], i2);
         throw new Error("Unable to serialize unrecognized input");
@@ -393,7 +394,7 @@ var require_papaparse_min = __commonJS({
           }
           for (var o3 = 0; o3 < t2.length; o3++) {
             var h3 = (n3 ? e2 : t2[o3]).length, u3 = false, d2 = n3 ? 0 === Object.keys(t2[o3]).length : 0 === t2[o3].length;
-            if (i3 && !n3 && (u3 = "greedy" === i3 ? "" === t2[o3].join("").trim() : 1 === t2[o3].length && 0 === t2[o3][0].length), "greedy" === i3 && n3) {
+            if (i3 && !n3 && (u3 = "greedy" === i3 ? "" === t2[o3].join("").trim() : 1 === t2[o3].length && (null == t2[o3][0] || 0 === t2[o3][0].length)), "greedy" === i3 && n3) {
               for (var l2 = [], f2 = 0; f2 < h3; f2++) {
                 var c2 = s3 ? e2[f2] : f2;
                 l2.push(t2[o3][c2]);
@@ -413,12 +414,12 @@ var require_papaparse_min = __commonJS({
         }
         function k(e2, t2) {
           var i3, r3, n3;
-          return null == e2 ? "" : e2.constructor === Date ? isNaN(e2.getTime()) ? "" : e2.toISOString() : (n3 = false, h2 && "string" == typeof e2 && h2.test(e2) && (e2 = "'" + e2, n3 = true), r3 = (i3 = e2.toString()).replace(u2, o2), (n3 = n3 || true === s2 || "function" == typeof s2 && s2(e2, t2) || Array.isArray(s2) && s2[t2] || ((e3, t3) => {
+          return null == e2 ? "" : e2.constructor === Date ? isNaN(e2.getTime()) ? "" : e2.toISOString() : (n3 = false, i3 = e2.toString(), h2 && "number" != typeof e2 && "bigint" != typeof e2 && "boolean" != typeof e2 && h2.test(i3) && (e2 = i3 = "'" + i3, n3 = true), r3 = i3.replace(u2, o2), (n3 = n3 || true === s2 || "function" == typeof s2 && s2(e2, t2) || Array.isArray(s2) && s2[t2] || ((e3, t3) => {
             for (var i4 = 0; i4 < t3.length; i4++) if (-1 < e3.indexOf(t3[i4])) return true;
             return false;
           })(r3, w.BAD_DELIMITERS) || -1 < r3.indexOf(m2) || -1 < i3.indexOf(a2) || " " === r3.charAt(0) || " " === r3.charAt(r3.length - 1)) ? a2 + r3 + a2 : r3);
         }
-      }, w.RECORD_SEP = String.fromCharCode(30), w.UNIT_SEP = String.fromCharCode(31), w.BYTE_ORDER_MARK = "\uFEFF", w.BAD_DELIMITERS = ["\r", "\n", '"', w.BYTE_ORDER_MARK], w.WORKERS_SUPPORTED = !s && !!n.Worker, w.NODE_STREAM_INPUT = 1, w.LocalChunkSize = 10485760, w.RemoteChunkSize = 5242880, w.DefaultDelimiter = ",", w.Parser = E, w.ParserHandle = i, w.NetworkStreamer = d, w.FileStreamer = l, w.StringStreamer = f, w.ReadableStreamStreamer = c, a && (n.onmessage = function(e) {
+      }, w.RECORD_SEP = String.fromCharCode(30), w.UNIT_SEP = String.fromCharCode(31), w.BYTE_ORDER_MARK = "\uFEFF", w.BAD_DELIMITERS = ["\r", "\n", '"', w.BYTE_ORDER_MARK], w.WORKERS_SUPPORTED = !s && !!n.Worker, w.NODE_STREAM_INPUT = 1, w.LocalChunkSize = 10485760, w.RemoteChunkSize = 5242880, w.DefaultDelimiter = ",", w.Parser = b, w.ParserHandle = i, w.NetworkStreamer = d, w.FileStreamer = l, w.StringStreamer = f, w.ReadableStreamStreamer = c, a && (n.onmessage = function(e) {
         e = e.data;
         void 0 === w.WORKER_ID && e && (w.WORKER_ID = e.workerId);
         "string" == typeof e.input ? n.postMessage({ workerId: w.WORKER_ID, results: w.parse(e.input, e.config), finished: true }) : (n.File && e.input instanceof File || e.input instanceof Object) && (e = w.parse(e.input, e.config)) && n.postMessage({ workerId: w.WORKER_ID, results: e, finished: true });
@@ -6710,7 +6711,7 @@ export {
 papaparse/papaparse.min.js:
   (* @license
   Papa Parse
-  v5.7.0
+  v5.7.2
   https://github.com/mholt/PapaParse
   License: MIT
   *)
