@@ -13,7 +13,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CODEGEN_DIR, decodeText, endpointPathsOf, githubSource, gitBlobSha, loadManifest, selectUpstreamPaths } from "./vendor.mjs";
+import { CODEGEN_DIR, decodeText, endpointPathsOf, githubSource, gitBlobSha, loadManifest, readSources, selectUpstreamPaths, sourceStems } from "./vendor.mjs";
 
 const LOCK = join("vendor", "upstream", "LOCK");
 
@@ -33,12 +33,14 @@ export function readLock(root = CODEGEN_DIR) {
 /**
  * Compare LOCK with the upstream tree. `fetchTree(manifest)` resolves to
  * Map(path -> blob sha) for the pinned ref (rejects on any network error, which
- * propagates: no verdict is not a pass). Two checks:
+ * propagates: no verdict is not a pass). Three checks:
  *   1. every LOCK entry's sha equals the tree's sha for that path;
  *   2. LOCK's path SET equals the one `fetchUpstream` would write, computed by the
  *      shared `selectUpstreamPaths` from the tree and the endpoint YAML copies
  *      (each hashed against the tree first). A path dropped from LOCK, or an extra
  *      one, is an error: dropping a line and editing the vendored copy must not pass.
+ *   3. SOURCES lists exactly the endpoint YAMLs of the tree, so a new sdv-py source
+ *      cannot be kept from the not-ported check.
  * Returns problems ([] = verified).
  */
 export async function verifyLockOnline(root = CODEGEN_DIR, fetchTree = defaultFetchTree) {
@@ -53,6 +55,11 @@ export async function verifyLockOnline(root = CODEGEN_DIR, fetchTree = defaultFe
     if (upstream === undefined) problems.push(`LOCK: ${path} is not in ${repo}@${ref}`);
     else if (upstream !== sha) problems.push(`LOCK: ${path} is pinned to blob ${sha} but upstream has ${upstream} at ${ref}`);
   }
+  // SOURCES (what the not-ported check reads) lists exactly the endpoint YAMLs upstream has.
+  const sources = readSources(root) ?? [];
+  const upstreamSources = sourceStems(tree.keys());
+  for (const s of upstreamSources) if (!sources.includes(s)) problems.push(`SOURCES: ${s} is missing (sdv-py has endpoints/${s}.yaml)`);
+  for (const s of sources) if (!upstreamSources.includes(s)) problems.push(`SOURCES: ${s} is listed but sdv-py has no endpoints/${s}.yaml`);
   // Expected path set. Endpoint texts come from the committed copies, trusted only
   // once their bytes hash to the upstream tree's sha.
   const endpoints = new Map();

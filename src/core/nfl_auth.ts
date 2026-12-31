@@ -265,7 +265,6 @@ export const nflAuth: AuthProvider = {
 };
 
 // 403 from api.nfl.com is a real forbidden, not load — never retried.
-registerFamilyDefaults("nfl_api", {
-  auth: nflAuth,
-  retryStatuses: DEFAULT_RETRY_STATUSES.filter((s) => s !== 403),
-});
+for (const family of ["nfl_api", "nfl_ngs_trends"]) {
+  registerFamilyDefaults(family, { auth: nflAuth, retryStatuses: DEFAULT_RETRY_STATUSES.filter((s) => s !== 403) });
+}

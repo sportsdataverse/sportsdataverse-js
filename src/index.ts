@@ -15,6 +15,7 @@ import { LEAGUES } from './generated/leagues.js';
 import { makeLeagueModule } from './leagues/_make.js';
 import { WRITTEN_FLAT } from './generated/flat/index.js';
 import { WRITTEN_LOADERS } from './generated/loaders/index.js';
+import { PY_NAMESPACES } from './generated/py_families.js';
 import { ESPN_DEPRECATED_ALIASES, FLAT_DEPRECATED_ALIASES } from './generated/aliases.js';
 import { withDeprecatedAliases } from './core/deprecation.js';
 import * as mlbStatcastExtra from './leagues/mlb_statcast_extra.js';
@@ -119,6 +120,8 @@ const FLAT_API_NAMESPACES: Record<string, string> = {
   // src/core/nba_stats_runtime.ts) merge onto the league namespaces.
   nba_stats: 'nba',
   wnba_stats: 'wnba',
+  nbagl_stats: 'nbagl',
+  ...PY_NAMESPACES,
 };
 // Each flat family is composed from WRITTEN source (src/generated/flat/<api>.ts,
 // exposed via the barrel) instead of makeFlatModule(defs) at runtime — both call

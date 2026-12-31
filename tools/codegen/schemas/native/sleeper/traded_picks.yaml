@@ -1,0 +1,18 @@
+columns:
+- description: "Draft round of the traded pick."
+  name: round
+  type: integer
+- description: "Season of the draft the pick belongs to."
+  name: season
+  type: character
+- description: ''
+  name: roster_id
+  type: character
+- description: ''
+  name: owner_id
+  type: character
+- description: ''
+  name: previous_owner_id
+  type: character
+kind: dataframe
+schema: traded_picks

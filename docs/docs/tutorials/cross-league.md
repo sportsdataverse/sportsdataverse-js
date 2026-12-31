@@ -168,15 +168,15 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 | --------- | --------- |
 | sdv.mlb   | 459       |
 | sdv.nba   | 410       |
+| sdv.nfl   | 404       |
 | sdv.nhl   | 393       |
-| sdv.nfl   | 376       |
 | sdv.wnba  | 355       |
 | sdv.cfb   | 300       |
+| sdv.fiba  | 287       |
 | sdv.mbb   | 278       |
 | sdv.wbb   | 244       |
 | sdv.yahoo | 212       |
-| sdv.cbs   | 180       |
-(64 rows, first 10 shown)
+(122 rows, first 10 shown)
 
 ## sdv.nhl functions matching "shot" (11)
 | name                       |

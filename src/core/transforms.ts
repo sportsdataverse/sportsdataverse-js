@@ -193,7 +193,7 @@ export class DefaultSeason extends String {}
  *
  * @param season - The caller's season. Any non-nullish value (including `""`) is returned
  *   as-is; `null` / `undefined` are filled.
- * @param def - The flat wrapper's def; `def.api === "wnba_stats"` fills a WNBA year, any
+ * @param def - The flat wrapper's def; `def.api === "wnba_stats"` fills a WNBA year, `"nbagl_stats"` a G League one, any
  *   other (or no) def fills an NBA `"YYYY-YY"` label.
  * @returns The input, or a {@link DefaultSeason} wrapping `latestSeason("10" | "00")`.
  * @remarks The only transform that fills an unset param instead of passing it through. The
@@ -209,7 +209,7 @@ export class DefaultSeason extends String {}
  */
 export function season_latest_with_data(season: unknown, def?: { api?: string }): unknown {
   if (season !== null && season !== undefined) return season;
-  return new DefaultSeason(latestSeason(def?.api === "wnba_stats" ? "10" : "00"));
+  return new DefaultSeason(latestSeason(def?.api === "wnba_stats" ? "10" : def?.api === "nbagl_stats" ? "20" : "00"));
 }
 
 /**

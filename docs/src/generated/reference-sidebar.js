@@ -26,6 +26,66 @@ module.exports = {
       "collapsed": true,
       "items": [
         {
+          "type": "doc",
+          "id": "reference/aba",
+          "label": "aba"
+        },
+        {
+          "type": "doc",
+          "id": "reference/acb",
+          "label": "acb"
+        },
+        {
+          "type": "doc",
+          "id": "reference/atrium",
+          "label": "atrium"
+        },
+        {
+          "type": "doc",
+          "id": "reference/bleague",
+          "label": "bleague"
+        },
+        {
+          "type": "doc",
+          "id": "reference/bnxt",
+          "label": "bnxt"
+        },
+        {
+          "type": "doc",
+          "id": "reference/cba",
+          "label": "cba"
+        },
+        {
+          "type": "doc",
+          "id": "reference/cebl",
+          "label": "cebl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/cibacopa",
+          "label": "cibacopa"
+        },
+        {
+          "type": "doc",
+          "id": "reference/dbl",
+          "label": "dbl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/easl",
+          "label": "easl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/euroleague",
+          "label": "euroleague"
+        },
+        {
+          "type": "doc",
+          "id": "reference/feb",
+          "label": "feb"
+        },
+        {
           "type": "category",
           "label": "fiba",
           "link": {
@@ -38,6 +98,56 @@ module.exports = {
               "dirName": "fiba/reference"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "reference/genius",
+          "label": "genius"
+        },
+        {
+          "type": "doc",
+          "id": "reference/hunbasket",
+          "label": "hunbasket"
+        },
+        {
+          "type": "doc",
+          "id": "reference/ibba",
+          "label": "ibba"
+        },
+        {
+          "type": "doc",
+          "id": "reference/kbl",
+          "label": "kbl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/kls",
+          "label": "kls"
+        },
+        {
+          "type": "doc",
+          "id": "reference/kzs",
+          "label": "kzs"
+        },
+        {
+          "type": "doc",
+          "id": "reference/laliganacional",
+          "label": "laliganacional"
+        },
+        {
+          "type": "doc",
+          "id": "reference/lba",
+          "label": "lba"
+        },
+        {
+          "type": "doc",
+          "id": "reference/lkl",
+          "label": "lkl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/lnp",
+          "label": "lnp"
         },
         {
           "type": "category",
@@ -209,8 +319,48 @@ module.exports = {
         },
         {
           "type": "doc",
+          "id": "reference/plg",
+          "label": "plg"
+        },
+        {
+          "type": "doc",
+          "id": "reference/plk",
+          "label": "plk"
+        },
+        {
+          "type": "doc",
+          "id": "reference/proa",
+          "label": "proa"
+        },
+        {
+          "type": "doc",
+          "id": "reference/scb",
+          "label": "scb"
+        },
+        {
+          "type": "doc",
+          "id": "reference/tbf",
+          "label": "tbf"
+        },
+        {
+          "type": "doc",
           "id": "reference/torvik",
           "label": "torvik"
+        },
+        {
+          "type": "doc",
+          "id": "reference/tpbl",
+          "label": "tpbl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/unrivaled",
+          "label": "unrivaled"
+        },
+        {
+          "type": "doc",
+          "id": "reference/vtb",
+          "label": "vtb"
         },
         {
           "type": "category",
@@ -225,6 +375,11 @@ module.exports = {
               "dirName": "wbb/reference"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "reference/wjbl",
+          "label": "wjbl"
         },
         {
           "type": "category",
@@ -327,6 +482,11 @@ module.exports = {
       "collapsed": true,
       "items": [
         {
+          "type": "doc",
+          "id": "reference/ausl",
+          "label": "ausl"
+        },
+        {
           "type": "category",
           "label": "college_baseball",
           "link": {
@@ -367,6 +527,11 @@ module.exports = {
               "dirName": "mlb/reference"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "reference/wpbl",
+          "label": "wpbl"
         }
       ]
     },
@@ -378,8 +543,48 @@ module.exports = {
       "items": [
         {
           "type": "doc",
+          "id": "reference/del",
+          "label": "del"
+        },
+        {
+          "type": "doc",
+          "id": "reference/eihl",
+          "label": "eihl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/elh",
+          "label": "elh"
+        },
+        {
+          "type": "doc",
+          "id": "reference/ha",
+          "label": "ha"
+        },
+        {
+          "type": "doc",
           "id": "reference/hockeytech",
           "label": "hockeytech"
+        },
+        {
+          "type": "doc",
+          "id": "reference/icehl",
+          "label": "icehl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/khl",
+          "label": "khl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/liiga",
+          "label": "liiga"
+        },
+        {
+          "type": "doc",
+          "id": "reference/magnus",
+          "label": "magnus"
         },
         {
           "type": "category",
@@ -396,6 +601,11 @@ module.exports = {
           ]
         },
         {
+          "type": "doc",
+          "id": "reference/metal",
+          "label": "metal"
+        },
+        {
           "type": "category",
           "label": "nhl",
           "link": {
@@ -410,6 +620,11 @@ module.exports = {
           ]
         },
         {
+          "type": "doc",
+          "id": "reference/nl",
+          "label": "nl"
+        },
+        {
           "type": "category",
           "label": "pwhl",
           "link": {
@@ -422,6 +637,21 @@ module.exports = {
               "dirName": "pwhl/reference"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "reference/shl",
+          "label": "shl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/sihf",
+          "label": "sihf"
+        },
+        {
+          "type": "doc",
+          "id": "reference/vhl",
+          "label": "vhl"
         },
         {
           "type": "category",
@@ -658,6 +888,19 @@ module.exports = {
     },
     {
       "type": "category",
+      "label": "Aquatics",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        {
+          "type": "doc",
+          "id": "reference/aquatics",
+          "label": "aquatics"
+        }
+      ]
+    },
+    {
+      "type": "category",
       "label": "Australian-football",
       "collapsible": true,
       "collapsed": true,
@@ -675,6 +918,19 @@ module.exports = {
               "dirName": "australian_football/reference"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Boxing",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        {
+          "type": "doc",
+          "id": "reference/boxing",
+          "label": "boxing"
         }
       ]
     },
@@ -773,6 +1029,11 @@ module.exports = {
       "collapsed": true,
       "items": [
         {
+          "type": "doc",
+          "id": "reference/f1",
+          "label": "f1"
+        },
+        {
           "type": "category",
           "label": "racing",
           "link": {
@@ -834,6 +1095,19 @@ module.exports = {
     },
     {
       "type": "category",
+      "label": "Sumo",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        {
+          "type": "doc",
+          "id": "reference/sumo",
+          "label": "sumo"
+        }
+      ]
+    },
+    {
+      "type": "category",
       "label": "Tennis",
       "collapsible": true,
       "collapsed": true,
@@ -851,6 +1125,19 @@ module.exports = {
               "dirName": "tennis/reference"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Ultimate",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        {
+          "type": "doc",
+          "id": "reference/ultimate",
+          "label": "ultimate"
         }
       ]
     },
@@ -933,8 +1220,38 @@ module.exports = {
         },
         {
           "type": "doc",
+          "id": "reference/champion_data",
+          "label": "champion_data"
+        },
+        {
+          "type": "doc",
+          "id": "reference/espn_content",
+          "label": "espn_content"
+        },
+        {
+          "type": "doc",
+          "id": "reference/espn_fantasy",
+          "label": "espn_fantasy"
+        },
+        {
+          "type": "doc",
+          "id": "reference/fleaflicker",
+          "label": "fleaflicker"
+        },
+        {
+          "type": "doc",
           "id": "reference/fox",
           "label": "fox"
+        },
+        {
+          "type": "doc",
+          "id": "reference/mfl",
+          "label": "mfl"
+        },
+        {
+          "type": "doc",
+          "id": "reference/ncaa_gql",
+          "label": "ncaa_gql"
         },
         {
           "type": "doc",
@@ -955,6 +1272,11 @@ module.exports = {
           "type": "doc",
           "id": "reference/sports247",
           "label": "sports247"
+        },
+        {
+          "type": "doc",
+          "id": "reference/thesportsdb",
+          "label": "thesportsdb"
         },
         {
           "type": "doc",

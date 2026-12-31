@@ -20,6 +20,9 @@ minor leagues, The Odds API, Yahoo's scoreboard feed and the deprecated 247Sport
 | `recruiting` | 25 |
 | `yahoo_scores` | 2 |
 | `hockeytech` | 16 |
+| `genius_comps` | 78 |
+| `atrium_comps` | 40 |
+| `fiba_comps` | 136 |
 <!-- /gen:status -->
 
 **Generator step:** the same as a [vendored family](./flat-vendored): `generate.mjs` renders

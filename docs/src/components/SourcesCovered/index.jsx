@@ -129,7 +129,7 @@ export function SourcesLegend() {
       </p>
       <p>
         <b>parity</b> — returns tables verified on a real sportsdataverse-py capture / tables documented
-        (<code>test/fixtures/py/parity_coverage.json</code>); <b>described</b> — share of returns-table
+        (<code>test/fixtures/py/parity_coverage.json</code>, <code>test/fixtures/py/translated/</code>); <b>described</b> — share of returns-table
         columns with a description (<code>docs/src/generated/description_coverage.json</code>). A dash
         means the source has nothing to measure yet.
       </p>

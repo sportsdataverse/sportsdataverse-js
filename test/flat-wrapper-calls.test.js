@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import sdv, { FLAT_WRAPPERS, configure, resetConfig, kenpomClearSessionCache } from '../dist/index.js';
+import { PY_FAMILIES } from '../dist/generated/py_families.js';
 import { WRITTEN_FLAT } from '../dist/generated/flat/index.js';
 import { resolveFlat } from '../dist/core/flat.js';
 import { _timer } from '../dist/core/request.js';
@@ -39,8 +40,12 @@ const ENDPOINTS = fileURLToPath(new URL('../tools/codegen/endpoints/', import.me
 const toCamel = (s) => s.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
 
 // api -> { host, endpoints: Map(short -> YAML endpoint) }, from every flat family YAML
+// Families translated from sdv-py build their own requests (src/generated/py/): test/translated.test.js
+// compares those with the requests Python sends.
+const DEFS = FLAT_WRAPPERS.filter((w) => !(w.api in PY_FAMILIES));
 const SPEC = new Map();
 for (const file of readdirSync(ENDPOINTS)) {
+  if (file.replace('.yaml', '') in PY_FAMILIES) continue;
   if (!file.endsWith('.yaml')) continue;
   const doc = parse(readFileSync(`${ENDPOINTS}${file}`, 'utf8'));
   if (!doc?.api || !Array.isArray(doc.endpoints)) continue;
@@ -64,6 +69,7 @@ const savantNames = (url, key) => SAVANT_QUERY_NAMES[new URL(url).pathname]?.[ke
 const WIRE = {
   nba_stats: nbaStatsWire,
   wnba_stats: nbaStatsWire,
+  nbagl_stats: nbaStatsWire,
   mlb_statcast: (want) => ({
     url: want.url,
     query: Object.fromEntries(Object.entries(stringify(want.query)).flatMap(([k, v]) => savantNames(want.url, k).map((n) => [n, v]))),
@@ -94,10 +100,10 @@ const given = (v) => (v === undefined || v === null || v === '' ? undefined : v)
 const lookup = (params, name) => given(params[name]) ?? given(params[toCamel(name)]);
 
 // sdv-py sends a declared `""` default (nba_stats_runtime.py strips only None); sdv-js drops it (flat.ts `lookup`
-// treats `""` as missing, `cleanQuery` drops `""`). The one divergence, named and counted: 1,580 declared
-// extra_params across 122 endpoints (nba_stats 69 endpoints / 908 params, wnba_stats 53 / 672). Whether
+// treats `""` as missing, `cleanQuery` drops `""`). The one divergence, named and counted: 2,030 declared
+// extra_params across 166 endpoints (nba_stats 69 endpoints / 908 params, wnba_stats 53 / 672, nbagl_stats 44 / 450). Whether
 // stats.nba.com needs the empty keys is not decided here.
-const JS_DROPS_EMPTY_DEFAULTS = { params: 1580, endpoints: 122, endpointsByApi: { nba_stats: 69, wnba_stats: 53 } };
+const JS_DROPS_EMPTY_DEFAULTS = { params: 2030, endpoints: 166, endpointsByApi: { nba_stats: 69, wnba_stats: 53, nbagl_stats: 44 } };
 const dropEmptyDefaults = (query) => {
   const kept = {};
   const dropped = [];
@@ -161,10 +167,10 @@ const POST_REQUEST_ERRORS = { hockeytech: 16, nfl_pro: 16 };
 // Untransformed extra_params are swept with a sentinel in the second call. These are not: HockeyTech's `league`
 // picks the host and key (FAMILY_ARGS), so a sentinel would aim the request at no league.
 const SWEEP_SKIPS = { hockeytech: ['league'] };
-const SWEEP_SKIPPED_TRANSFORMS = 181; // declared extra_params with a `transform`, checked against resolveFlat only
+const SWEEP_SKIPPED_TRANSFORMS = 241; // declared extra_params with a `transform`, checked against resolveFlat only
 
 // stats.nba.com / stats.wnba.com refuse a GameID that is not a game id, so that one is swept with a short id.
-const sentinel = (api, p) => (['nba_stats', 'wnba_stats'].includes(api) && (p.query_key ?? p.name) === 'GameID' ? '22300061' : `x_${p.name}`);
+const sentinel = (api, p) => (['nba_stats', 'wnba_stats', 'nbagl_stats'].includes(api) && (p.query_key ?? p.name) === 'GameID' ? '22300061' : `x_${p.name}`);
 /** `params` plus every untransformed extra_param (except a SWEEP_SKIPS one) set to its sentinel. */
 function sweepParams(def, ep, params) {
   const out = { ...params };
@@ -196,7 +202,7 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
     // a default impit transport registered under a name the stub does not cover must fail, not reach the network
     _impitLoader.load = () => Promise.reject(new Error('network in offline test'));
     const stub = async (req) => (requests.push(req), answer(req));
-    const families = new Set([...FLAT_WRAPPERS.map((w) => w.api), ...SPEC.keys()]);
+    const families = new Set([...DEFS.map((w) => w.api), ...SPEC.keys()]);
     configure({ retries: 0, transport: Object.fromEntries([['default', stub], ...[...families].map((f) => [f, stub])]) });
   });
   after(() => {
@@ -212,20 +218,20 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
   });
 
   it('every flat wrapper has an endpoint in the YAML and a generated export', () => {
-    FLAT_WRAPPERS.length.should.be.above(1000);
-    for (const def of FLAT_WRAPPERS) {
+    DEFS.length.should.be.above(1000);
+    for (const def of DEFS) {
       should.exist(specOf(def), `${def.api}.${def.short}: no endpoint in tools/codegen/endpoints`);
       (typeof WRITTEN_FLAT[def.api]?.[toCamel(def.publicName ?? `${def.api}_${def.short}`)]).should.equal('function', `${def.api}.${def.short}`);
     }
     // and the reverse: every non-ESPN YAML endpoint has a wrapper (named, not just counted)
     const yaml = new Set([...SPEC].filter(([api]) => !api.startsWith('espn_')).flatMap(([api, s]) => [...s.endpoints.keys()].map((short) => `${api}.${short}`)));
-    const wrappers = new Set(FLAT_WRAPPERS.map((w) => `${w.api}.${w.short}`));
+    const wrappers = new Set(DEFS.map((w) => `${w.api}.${w.short}`));
     [...yaml].filter((k) => !wrappers.has(k)).should.eql([], 'YAML endpoints with no wrapper');
     [...wrappers].filter((k) => !yaml.has(k)).should.eql([], 'wrappers with no YAML endpoint');
   });
 
   const byApi = new Map();
-  for (const def of FLAT_WRAPPERS) (byApi.get(def.api) ?? byApi.set(def.api, []).get(def.api)).push(def);
+  for (const def of DEFS) (byApi.get(def.api) ?? byApi.set(def.api, []).get(def.api)).push(def);
   // the sdv namespace each family merges onto (found by function identity, not a copied table)
   const surfaceOf = (fn) => Object.keys(sdv).find((ns) => sdv[ns] && typeof sdv[ns] === 'object' && Object.values(sdv[ns]).includes(fn));
 
@@ -286,7 +292,7 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
       // every swept param reaches the wire under its query_key (stats.nba.com's GameID is zero-padded to 10)
       for (const p of sweepParams(def, ep, params).swept) {
         const key = p.query_key ?? p.name;
-        const padded = (def.api === 'nba_stats' || def.api === 'wnba_stats') && key === 'GameID';
+        const padded = ['nba_stats', 'wnba_stats', 'nbagl_stats'].includes(def.api) && key === 'GameID';
         const expected = padded ? sentinel(def.api, p).padStart(10, '0') : sentinel(def.api, p);
         for (const k of def.api === 'mlb_statcast' ? savantNames(want.url, key) : [key]) {
           if (got[k] !== expected) failures.push(`${tag}: swept param ${p.name} should reach the wire as ${k}=${expected}, got ${got[k]}`);

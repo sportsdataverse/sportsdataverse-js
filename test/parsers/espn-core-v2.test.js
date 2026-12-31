@@ -134,7 +134,7 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
 
   it('every endpoint uses the parser sdv-py gives it', () => {
     const api = (f) => parseYaml(readFileSync(new URL(`../../tools/codegen/vendor/upstream/endpoints/${f}`, import.meta.url), 'utf8'));
-    const files = readdirSync(new URL('../../tools/codegen/vendor/upstream/endpoints/', import.meta.url)).filter((f) => /^espn_.*\.yaml$/.test(f));
+    const files = readdirSync(new URL('../../tools/codegen/vendor/upstream/endpoints/', import.meta.url)).filter((f) => /^espn_(site_v2|core_v2|web_v3|fitt_v3|cdn)\.yaml$/.test(f));
     const all = files.flatMap((f) => api(f).endpoints ?? []).filter((ep) => ep.short);
     all.length.should.equal(148);
     // season_week_powerindex: vendor.yaml maps parse_weekly_powerindex to parse_items

@@ -35,6 +35,7 @@ import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, parseDocument } from "yaml";
+import { REGISTRY_FILE, competitionFamilies } from "./competitions.mjs";
 
 // SDV_VENDOR_ROOT: test hook so a spawned `vendor.mjs` (and vendor-lock-online.mjs, which
 // imports this) works on a temp copy of tools/codegen. Empty counts as unset.
@@ -44,6 +45,9 @@ const REF_FILE = "REF";
 // "<git blob sha>  <path>" per upstream file, taken from the pinned tree at fetch
 // time; the offline check re-hashes every committed copy against it.
 const LOCK_FILE = "LOCK";
+// Every endpoint YAML sdv-py has at the pin, one stem per line, written by the fetch:
+// what `unaccountedSources` compares vendor.yaml with, offline.
+const SOURCES_FILE = "SOURCES";
 const PY_CODEGEN = "tools/codegen/";
 // Upstream subdir for verbatim sdv-py package modules (`py/sportsdataverse/...`).
 const PY_UP = "py/";
@@ -125,6 +129,38 @@ const familyEntries = (manifest) =>
 
 /** Upstream endpoint file (codegen-relative) for a family. */
 const upstreamEndpointPath = (key, cfg) => `endpoints/${cfg.from ?? key}.yaml`;
+
+/** The endpoint YAML stems of an upstream tree (`endpoints/<stem>.yaml`), sorted. */
+export const sourceStems = (paths) =>
+  [...paths].flatMap((p) => /^endpoints\/([^/]+)\.yaml$/.exec(p)?.[1] ?? []).sort();
+
+/** The committed SOURCES list (null when the file is missing). */
+export function readSources(root = CODEGEN_DIR) {
+  const file = join(root, UPSTREAM, SOURCES_FILE);
+  return existsSync(file) ? read(file).split("\n").filter(Boolean) : null;
+}
+
+/**
+ * Every sdv-py source is a family here, copied, or named under `not_ported:` with a
+ * reason; and `not_ported:` names nothing that is ported or gone. Returns problems.
+ */
+export function unaccountedSources(manifest, stems) {
+  const ported = new Set(sourceStems(endpointPathsOf(manifest)));
+  const listed = manifest.not_ported ?? {};
+  const has = new Set(stems);
+  return [
+    ...stems
+      .filter((s) => !ported.has(s) && !Object.hasOwn(listed, s))
+      .map((s) => `NOT PORTED: sdv-py's endpoints/${s}.yaml is not a family in vendor.yaml (port it, or list it under \`not_ported:\` with the reason)`),
+    ...Object.entries(listed).flatMap(([s, reason]) => {
+      const out = [];
+      if (typeof reason !== "string" || !reason.trim()) out.push(`NOT PORTED: vendor.yaml not_ported.${s} gives no reason`);
+      if (ported.has(s)) out.push(`NOT PORTED: ${s} is a family in vendor.yaml and listed under \`not_ported:\` (remove the listing)`);
+      else if (!has.has(s)) out.push(`NOT PORTED: sdv-py has no endpoints/${s}.yaml any more (remove it from \`not_ported:\`)`);
+      return out;
+    }),
+  ];
+}
 
 /** Rewrite a returns-schema ref / schema file path by the family's prefix map. */
 export function rewriteSchema(ref, prefixes = {}) {
@@ -549,6 +585,13 @@ export function deriveAll(root = CODEGEN_DIR, only = null) {
       }
     }
   }
+  // The basketball competition names call the base families above; their registry is a `copy:` file.
+  if (!only && out.has(REGISTRY_FILE)) {
+    const refFile = join(up, REF_FILE);
+    const ref = existsSync(refFile) ? read(refFile).trim() : "(missing)";
+    for (const [api, text] of competitionFamilies(out.get(REGISTRY_FILE), (f) => out.get(`endpoints/${f}.yaml`), ref))
+      out.set(`endpoints/${api}.yaml`, text);
+  }
   const clash = [...jsOwned].filter((p) => out.has(p));
   if (clash.length) {
     throw new Error(`vendored schemas would overwrite JS-owned ones an overlay attaches: ${clash.join(", ")}`);
@@ -657,7 +700,7 @@ function checkUpstreamLock(up) {
         return [path, sha];
       })
   );
-  const present = new Set(listFiles(up).filter((p) => p !== LOCK_FILE && p !== REF_FILE));
+  const present = new Set(listFiles(up).filter((p) => ![LOCK_FILE, REF_FILE, SOURCES_FILE].includes(p)));
   for (const [p, sha] of lock) {
     if (!present.has(p)) problems.push(`UPSTREAM: vendor/upstream/${p} is missing (${REFETCH})`);
     else if (gitBlobSha(readFileSync(join(up, p))) !== sha) {
@@ -683,6 +726,9 @@ export function checkVendor(root = CODEGEN_DIR) {
     );
   }
   problems.push(...checkUpstreamLock(up));
+  const sources = readSources(root);
+  if (sources) problems.push(...unaccountedSources(manifest, sources));
+  else problems.push(`UPSTREAM: vendor/upstream/${SOURCES_FILE} is missing (${REFETCH})`);
   if (problems.length) return problems; // derive only from a verified upstream copy
   const outputs = deriveAll(root);
   const regen = "regenerate with `npm run vendor -- --offline`; change JS behaviour in overlay/ or vendor.yaml, never in a vendored file";
@@ -895,6 +941,7 @@ export async function fetchUpstream(root = CODEGEN_DIR, ref = loadManifest(root)
     writeFileSync(join(up, p), buf);
   }
   writeFileSync(join(up, REF_FILE), `${ref}\n`);
+  writeFileSync(join(up, SOURCES_FILE), `${sourceStems(tree.keys()).join("\n")}\n`);
   const lock = files.map(([p]) => `${tree.get(p)}  ${p}`).sort((a, b) => a.slice(42).localeCompare(b.slice(42)));
   writeFileSync(join(up, LOCK_FILE), `${lock.join("\n")}\n`);
   return { files: files.length, dangling };

@@ -1,3 +1,4 @@
+import { PY_HOSTS } from "../generated/py_families.js";
 import { SdvError } from "./errors.js";
 import { request } from "./request.js";
 import type { EspnFamily } from "./types.js";
@@ -108,6 +109,9 @@ export const FLAT_HOSTS: Record<string, string> = {
   // src/core/nba_stats_runtime.ts).
   nba_stats: "https://stats.nba.com",
   wnba_stats: "https://stats.wnba.com",
+  nbagl_stats: "https://stats.nba.com",
+  // Families translated from sdv-py (src/generated/py/).
+  ...PY_HOSTS,
 };
 
 /**

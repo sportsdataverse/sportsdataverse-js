@@ -4,6 +4,7 @@ mochawesome-report
 coverage/
 coverage-all/
 coverage-generated/
+coverage-translated/
 dist/
 # Local-only TypeDoc HTML (`npm run docs`). The DEPLOYED API reference is
 # generated into the Docusaurus site by docusaurus-plugin-typedoc instead.
@@ -19,3 +20,4 @@ __pycache__/
 examples/node_modules/
 examples/package-lock.json
 examples/out/
+__pycache__/

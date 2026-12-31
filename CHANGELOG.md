@@ -205,6 +205,20 @@ _Mirrors sdv-py's `bool_str`_
 
 - **ESPN, FOX and MLS:** `{ active: "false" }` and the other boolean query params given as text now send `false`; any non-empty text used to send `true`. `"true"`, `"1"`, `"false"` and `"0"` are read in any case. Other text rejects the call before the request; use `true` or `false`.
 
+### Added
+
+#### 96 more API families, and 254 basketball competition names
+
+- **1,656 new functions, 2,737 in all.** Every API family sportsdataverse-py generates from an endpoint file is now here except two: FotMob, which refuses every client at the moment, and the retired PFF Premium API (`pff_api_*` is the current one). Its hand-written readers, such as Basketball-Reference and the stats.ncaa.org functions, are not. Names, arguments and rows are sportsdataverse-py's; `{ parsed: true }` gives tidy rows, or one table per name where an answer holds several (`section` picks one).
+- **International basketball:** EuroLeague and EuroCup, FIBA, Genius Sports LiveStats, Sportradar Atrium, NBL / WNBL / NBL1 (Australia), Liga Endesa and the Spanish federation, Lega Basket and Serie A2 (Italy), BBL, DBBL and ProA (Germany), VTB, ABA League, BNXT, the leagues of Israel, Serbia, Slovenia, Lithuania, Turkey, Poland, Hungary and Denmark, B.LEAGUE and the W League (Japan), KBL (Korea), EASL, TPBL and P. LEAGUE+ (Taiwan), CBA (China), CEBL (Canada), CIBACOPA (Mexico), Liga Nacional and Liga Femenina (Argentina), Unrivaled, and the G League on stats.nba.com (`nbagl_stats_*`).
+- **254 competition names** on three of those platforms: `fiba_wc_schedule`, `fiba_eurobasket_player_box`, `wbbl_pbp`, `bal_schedule`, `lnb_standings` and so on. Each asks for its own competition only, and refuses a game or an edition of another one.
+- **European hockey:** DEL, ICEHL, EIHL, Metal Ligaen, the Czech Extraliga, Liiga, SHL, HockeyAllsvenskan, the National League, Ligue Magnus, KHL and VHL. The SIHF functions are here too and warn: its server has answered 403 to every request since 30 November 2026.
+- **Soccer:** UEFA, FIFA, OpenLigaDB and Football-Data.co.uk. **Football:** Sleeper and NFL.com team trends (`nfl_ngs_trends_*`). **Fantasy:** ESPN Fantasy (public leagues), MyFantasyLeague and Fleaflicker. **Markets:** Kalshi and Polymarket, on `sdv.odds`.
+- **Leagues' own feeds:** PGA TOUR, LPGA and Epson Tour, DP World Tour, Ladies European Tour, World Amateur Golf Ranking, WTA, NASCAR, IndyCar, MotoGP, Formula 1 (Jolpica and OpenF1), UFC, Boxerbook, Open Boxing, Sumo-API, PLL, NLL, World Rugby, NRL, AFL, Squiggle, Champion Data, FIVB, League One Volleyball, Major League Volleyball, the Women's Pro Baseball League, the Athletes Unlimited Softball League, Cricsheet, the Ultimate Frisbee Association, World Aquatics, NCAA.com scoreboards, TheSportsDB and ESPN's content API.
+- **Read the source's terms.** Reference pages with an "Access and credit" line name the credit a source asks for or the limits it sets. Requests to one host are spaced as in sportsdataverse-py, mostly one second apart, so a call that needs several pages takes a few seconds.
+- **How they are checked.** The code is sportsdataverse-py's own, translated to TypeScript (`tools/transpile/`). Of the 1,562 translated functions 1,561 are compared with Python on a recorded answer (some rebuilt around a real one): the requests sent, the body, the table, and the error raised when the answer is broken. The 94 G League stats functions are compared at the parser.
+- `khl_*` calls to khl.ru need the optional package `impit`. sportsdataverse-py's proxy environment variables are not read; use `configure({ transport })`.
+
 ### Changed
 
 #### League defaults and league examples (sdv-py `league_defaults`, `league_example_args`)

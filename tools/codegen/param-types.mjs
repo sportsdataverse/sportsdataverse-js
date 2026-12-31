@@ -35,7 +35,11 @@ export function paramTsType(type = "str", where = "") {
     case "bool":
       return "boolean";
     case "int|List[int]":
+    case "str|List[str]":
+    case "str|list":
       return `${SCALAR} | ReadonlyArray<${SCALAR}>`;
+    case "list":
+      return `ReadonlyArray<${SCALAR}>`;
     default:
       throw new Error(`param types: ${where}: no TypeScript type for YAML param type ${type}`);
   }

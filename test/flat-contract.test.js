@@ -1,5 +1,6 @@
 import should from 'should';
 import sdv, { FLAT_WRAPPERS } from '../dist/index.js';
+import { PY_FAMILIES, PY_NAMESPACES } from '../dist/generated/py_families.js';
 // deep import (not public API) — exercise flat request building w/o network
 import { resolveFlat } from '../dist/core/flat.js';
 import { FLAT_HOSTS } from '../dist/core/client.js';
@@ -37,6 +38,8 @@ const FLAT_API_NAMESPACES = {
   nwsl_api: 'nwsl',
   nba_stats: 'nba',
   wnba_stats: 'wnba',
+  nbagl_stats: 'nbagl',
+  ...PY_NAMESPACES,
 };
 
 // Families whose every wrapper carries `auth: true` (credentials applied in request()).
@@ -154,7 +157,7 @@ describe('flat-API wrapper metadata invariants', () => {
   it('every flat wrapper parser name resolves in the registry', () => {
     // Vendored families carry py parser names mapped through tools/codegen/
     // vendor.yaml; an unmapped py name would silently return raw JSON.
-    for (const w of FLAT_WRAPPERS.filter((x) => x.parser)) {
+    for (const w of FLAT_WRAPPERS.filter((x) => x.parser && !(x.api in PY_FAMILIES))) {
       (typeof parserFor(w.parser)).should.equal(
         'function',
         `${w.api}_${w.short}: parser ${w.parser} is not registered`

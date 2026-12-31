@@ -59,7 +59,7 @@ export function createNbaStatsTransport(opts: { browser?: string; proxyUrl?: str
 }
 
 const RETRY_STATUSES = DEFAULT_RETRY_STATUSES.filter((s) => s !== 403);
-for (const family of ["nba_stats", "wnba_stats"]) {
+for (const family of ["nba_stats", "wnba_stats", "nbagl_stats"]) {
   // 403 here is a real block (wrong fingerprint / IP), not load: never retried.
   registerFamilyDefaults(family, { transport: createNbaStatsTransport(), retryStatuses: RETRY_STATUSES });
 }

@@ -593,6 +593,364 @@ import type {
   NbaStatsVideoeventsassetVideoUrlsRow,
   NbaStatsVideostatusRow,
   NbaStatsZonedefenseteamleadersRow,
+  NbaglStatsAlltimeleadersgridsASTLeadersRow,
+  NbaglStatsAlltimeleadersgridsBLKLeadersRow,
+  NbaglStatsAlltimeleadersgridsDREBLeadersRow,
+  NbaglStatsAlltimeleadersgridsFG3ALeadersRow,
+  NbaglStatsAlltimeleadersgridsFG3MLeadersRow,
+  NbaglStatsAlltimeleadersgridsFG3PCTLeadersRow,
+  NbaglStatsAlltimeleadersgridsFGALeadersRow,
+  NbaglStatsAlltimeleadersgridsFGMLeadersRow,
+  NbaglStatsAlltimeleadersgridsFGPCTLeadersRow,
+  NbaglStatsAlltimeleadersgridsFTALeadersRow,
+  NbaglStatsAlltimeleadersgridsFTMLeadersRow,
+  NbaglStatsAlltimeleadersgridsFTPCTLeadersRow,
+  NbaglStatsAlltimeleadersgridsGPLeadersRow,
+  NbaglStatsAlltimeleadersgridsOREBLeadersRow,
+  NbaglStatsAlltimeleadersgridsPFLeadersRow,
+  NbaglStatsAlltimeleadersgridsPTSLeadersRow,
+  NbaglStatsAlltimeleadersgridsREBLeadersRow,
+  NbaglStatsAlltimeleadersgridsSTLLeadersRow,
+  NbaglStatsAlltimeleadersgridsTOVLeadersRow,
+  NbaglStatsAlltimeleadersgridsTables,
+  NbaglStatsAssistleadersRow,
+  NbaglStatsAssisttrackerRow,
+  NbaglStatsBoxscoreadvancedv2PlayerStatsRow,
+  NbaglStatsBoxscoreadvancedv2Tables,
+  NbaglStatsBoxscoreadvancedv2TeamStatsRow,
+  NbaglStatsBoxscoreadvancedv3PlayerStatsRow,
+  NbaglStatsBoxscoreadvancedv3Tables,
+  NbaglStatsBoxscoreadvancedv3TeamStatsRow,
+  NbaglStatsBoxscorefourfactorsv2SqlPlayersFourFactorsRow,
+  NbaglStatsBoxscorefourfactorsv2SqlTeamsFourFactorsRow,
+  NbaglStatsBoxscorefourfactorsv2Tables,
+  NbaglStatsBoxscorefourfactorsv3PlayerStatsRow,
+  NbaglStatsBoxscorefourfactorsv3Tables,
+  NbaglStatsBoxscorefourfactorsv3TeamStatsRow,
+  NbaglStatsBoxscorehustlev2PlayerStatsRow,
+  NbaglStatsBoxscorehustlev2Tables,
+  NbaglStatsBoxscorehustlev2TeamStatsRow,
+  NbaglStatsBoxscorematchupsv3PlayerStatsRow,
+  NbaglStatsBoxscorematchupsv3Tables,
+  NbaglStatsBoxscorematchupsv3TeamStatsRow,
+  NbaglStatsBoxscoremiscv2SqlPlayersMiscRow,
+  NbaglStatsBoxscoremiscv2SqlTeamsMiscRow,
+  NbaglStatsBoxscoremiscv2Tables,
+  NbaglStatsBoxscoremiscv3PlayerStatsRow,
+  NbaglStatsBoxscoremiscv3Tables,
+  NbaglStatsBoxscoremiscv3TeamStatsRow,
+  NbaglStatsBoxscoreplayertrackv3PlayerStatsRow,
+  NbaglStatsBoxscoreplayertrackv3Tables,
+  NbaglStatsBoxscoreplayertrackv3TeamStatsRow,
+  NbaglStatsBoxscorescoringv2SqlPlayersScoringRow,
+  NbaglStatsBoxscorescoringv2SqlTeamsScoringRow,
+  NbaglStatsBoxscorescoringv2Tables,
+  NbaglStatsBoxscorescoringv3PlayerStatsRow,
+  NbaglStatsBoxscorescoringv3Tables,
+  NbaglStatsBoxscorescoringv3TeamStatsRow,
+  NbaglStatsBoxscoresummaryv2AvailableVideoRow,
+  NbaglStatsBoxscoresummaryv2GameInfoRow,
+  NbaglStatsBoxscoresummaryv2GameSummaryRow,
+  NbaglStatsBoxscoresummaryv2InactivePlayersRow,
+  NbaglStatsBoxscoresummaryv2LastMeetingRow,
+  NbaglStatsBoxscoresummaryv2LineScoreRow,
+  NbaglStatsBoxscoresummaryv2OfficialsRow,
+  NbaglStatsBoxscoresummaryv2OtherStatsRow,
+  NbaglStatsBoxscoresummaryv2SeasonSeriesRow,
+  NbaglStatsBoxscoresummaryv2Tables,
+  NbaglStatsBoxscoresummaryv3OfficialsRow,
+  NbaglStatsBoxscoresummaryv3PlayerStatsRow,
+  NbaglStatsBoxscoresummaryv3Tables,
+  NbaglStatsBoxscoresummaryv3TeamStatsRow,
+  NbaglStatsBoxscoretraditionalv2PlayerStatsRow,
+  NbaglStatsBoxscoretraditionalv2Tables,
+  NbaglStatsBoxscoretraditionalv2TeamStarterBenchStatsRow,
+  NbaglStatsBoxscoretraditionalv2TeamStatsRow,
+  NbaglStatsBoxscoretraditionalv3PlayerStatsRow,
+  NbaglStatsBoxscoretraditionalv3Tables,
+  NbaglStatsBoxscoretraditionalv3TeamStatsRow,
+  NbaglStatsBoxscoreusagev2SqlPlayersUsageRow,
+  NbaglStatsBoxscoreusagev2SqlTeamsUsageRow,
+  NbaglStatsBoxscoreusagev2Tables,
+  NbaglStatsBoxscoreusagev3PlayerStatsRow,
+  NbaglStatsBoxscoreusagev3Tables,
+  NbaglStatsBoxscoreusagev3TeamStatsRow,
+  NbaglStatsCommonallplayersRow,
+  NbaglStatsCommonplayerinfoAvailableSeasonsRow,
+  NbaglStatsCommonplayerinfoCommonPlayerInfoRow,
+  NbaglStatsCommonplayerinfoPlayerHeadlineStatsRow,
+  NbaglStatsCommonplayerinfoTables,
+  NbaglStatsCommonplayoffseriesRow,
+  NbaglStatsCommonteamrosterCoachesRow,
+  NbaglStatsCommonteamrosterCommonTeamRosterRow,
+  NbaglStatsCommonteamrosterTables,
+  NbaglStatsCommonteamyearsRow,
+  NbaglStatsCumestatsteamGLeagueFreeThrowsRow,
+  NbaglStatsCumestatsteamGameByGameStatsRow,
+  NbaglStatsCumestatsteamTables,
+  NbaglStatsCumestatsteamTotalTeamStatsRow,
+  NbaglStatsDraftcombinestatsRow,
+  NbaglStatsFantasywidgetRow,
+  NbaglStatsFranchisehistoryDefunctTeamsRow,
+  NbaglStatsFranchisehistoryFranchiseHistoryRow,
+  NbaglStatsFranchisehistoryTables,
+  NbaglStatsFranchiseleadersRow,
+  NbaglStatsFranchiseleaderswrankRow,
+  NbaglStatsFranchiseplayersRow,
+  NbaglStatsGamerotationAwayTeamRow,
+  NbaglStatsGamerotationHomeTeamRow,
+  NbaglStatsGamerotationTables,
+  NbaglStatsHomepagev2HomePageStat1Row,
+  NbaglStatsHomepagev2HomePageStat2Row,
+  NbaglStatsHomepagev2HomePageStat3Row,
+  NbaglStatsHomepagev2HomePageStat4Row,
+  NbaglStatsHomepagev2HomePageStat5Row,
+  NbaglStatsHomepagev2HomePageStat6Row,
+  NbaglStatsHomepagev2HomePageStat7Row,
+  NbaglStatsHomepagev2HomePageStat8Row,
+  NbaglStatsHomepagev2Tables,
+  NbaglStatsHustlestatsboxscoreHustleStatsAvailableRow,
+  NbaglStatsHustlestatsboxscorePlayerStatsRow,
+  NbaglStatsHustlestatsboxscoreTables,
+  NbaglStatsHustlestatsboxscoreTeamStatsRow,
+  NbaglStatsInfographicfanduelplayerRow,
+  NbaglStatsLeaderstilesAllTimeSeasonHighRow,
+  NbaglStatsLeaderstilesLastSeasonHighRow,
+  NbaglStatsLeaderstilesLeadersTilesRow,
+  NbaglStatsLeaderstilesLowSeasonHighRow,
+  NbaglStatsLeaderstilesTables,
+  NbaglStatsLeaguedashlineupsRow,
+  NbaglStatsLeaguedashplayerbiostatsRow,
+  NbaglStatsLeaguedashplayerclutchRow,
+  NbaglStatsLeaguedashplayershotlocationsRow,
+  NbaglStatsLeaguedashplayerstatsRow,
+  NbaglStatsLeaguedashteamclutchRow,
+  NbaglStatsLeaguedashteamshotlocationsRow,
+  NbaglStatsLeaguedashteamstatsRow,
+  NbaglStatsLeaguegamelogRow,
+  NbaglStatsLeagueleadersRow,
+  NbaglStatsLeaguelineupvizRow,
+  NbaglStatsLeagueplayerondetailsRow,
+  NbaglStatsLeaguestandingsv3Row,
+  NbaglStatsPlaybyplayv2AvailableVideoRow,
+  NbaglStatsPlaybyplayv2PlayByPlayRow,
+  NbaglStatsPlaybyplayv2Tables,
+  NbaglStatsPlaybyplayv3Row,
+  NbaglStatsPlayercareerstatsCareerHighsRow,
+  NbaglStatsPlayercareerstatsCareerTotalsAllStarSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsCollegeSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsPostSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsRegularSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsShowcaseSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonHighsRow,
+  NbaglStatsPlayercareerstatsSeasonRankingsPostSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonRankingsRegularSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsAllStarSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsCollegeSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsPostSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsRegularSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsShowcaseSeasonRow,
+  NbaglStatsPlayercareerstatsTables,
+  NbaglStatsPlayerdashboardbyclutchLast10Sec3Point2PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast10Sec3PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast1Min5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast1MinPlusMinus5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast30Sec3Point2PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast30Sec3PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast3Min5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast3MinPlusMinus5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast5Min5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast5MinPlusMinus5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchTables,
+  NbaglStatsPlayerdashboardbygamesplitsByActualMarginPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsByHalfPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsByPeriodPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsByScoreMarginPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsTables,
+  NbaglStatsPlayerdashboardbygeneralsplitsDaysRestPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsLocationPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsMonthPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsPrePostAllStarPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsStartingPositionRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsTables,
+  NbaglStatsPlayerdashboardbygeneralsplitsWinsLossesPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesGameNumberPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast10PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast15PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast20PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast5PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesTables,
+  NbaglStatsPlayerdashboardbyopponentConferencePlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentDivisionPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentOpponentPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentTables,
+  NbaglStatsPlayerdashboardbyshootingsplitsAssistedByRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsAssitedShotPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShot5FTPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShot8FTPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShotAreaPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShotTypePlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShotTypeSummaryPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsTables,
+  NbaglStatsPlayerdashboardbyteamperformanceOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyteamperformancePointsScoredPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyteamperformancePontsAgainstPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyteamperformanceScoreDifferentialPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyteamperformanceTables,
+  NbaglStatsPlayerdashboardbyyearoveryearByYearPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyyearoveryearOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyyearoveryearTables,
+  NbaglStatsPlayerestimatedmetricsRow,
+  NbaglStatsPlayerfantasyprofileDaysRestModifiedRow,
+  NbaglStatsPlayerfantasyprofileLastNGamesRow,
+  NbaglStatsPlayerfantasyprofileLocationRow,
+  NbaglStatsPlayerfantasyprofileOpponentRow,
+  NbaglStatsPlayerfantasyprofileOverallRow,
+  NbaglStatsPlayerfantasyprofileTables,
+  NbaglStatsPlayerfantasyprofilebargraphLastFiveGamesAvgRow,
+  NbaglStatsPlayerfantasyprofilebargraphSeasonAvgRow,
+  NbaglStatsPlayerfantasyprofilebargraphTables,
+  NbaglStatsPlayergamelogRow,
+  NbaglStatsPlayergamelogsRow,
+  NbaglStatsPlayerindexRow,
+  NbaglStatsPlayerprofilev2CareerHighsRow,
+  NbaglStatsPlayerprofilev2CareerTotalsAllStarSeasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsCollegeSeasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsPostSeasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsPreseasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsRegularSeasonRow,
+  NbaglStatsPlayerprofilev2NextGameRow,
+  NbaglStatsPlayerprofilev2SeasonHighsRow,
+  NbaglStatsPlayerprofilev2SeasonRankingsPostSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonRankingsRegularSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsAllStarSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsCollegeSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsPostSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsPreseasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsRegularSeasonRow,
+  NbaglStatsPlayerprofilev2Tables,
+  NbaglStatsPlayervsplayerOnOffCourtRow,
+  NbaglStatsPlayervsplayerOverallRow,
+  NbaglStatsPlayervsplayerPlayerInfoRow,
+  NbaglStatsPlayervsplayerShotAreaOffCourtRow,
+  NbaglStatsPlayervsplayerShotAreaOnCourtRow,
+  NbaglStatsPlayervsplayerShotAreaOverallRow,
+  NbaglStatsPlayervsplayerShotDistanceOffCourtRow,
+  NbaglStatsPlayervsplayerShotDistanceOnCourtRow,
+  NbaglStatsPlayervsplayerShotDistanceOverallRow,
+  NbaglStatsPlayervsplayerTables,
+  NbaglStatsPlayervsplayerVsPlayerInfoRow,
+  NbaglStatsScheduleleaguev2Row,
+  NbaglStatsScheduleleaguev2intRow,
+  NbaglStatsScoreboardv3Row,
+  NbaglStatsShotchartdetailLeagueAveragesRow,
+  NbaglStatsShotchartdetailShotChartDetailRow,
+  NbaglStatsShotchartdetailTables,
+  NbaglStatsShotchartleaguewideRow,
+  NbaglStatsShotchartlineupdetailShotChartLineupDetailRow,
+  NbaglStatsShotchartlineupdetailShotChartLineupLeagueAverageRow,
+  NbaglStatsShotchartlineupdetailTables,
+  NbaglStatsTeamdashboardbyclutchLast10Sec3Point2TeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast10Sec3PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast1Min5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast1MinPlusMinus5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast30Sec3Point2TeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast30Sec3PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast3Min5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast3MinPlusMinus5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast5Min5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast5MinPlusMinus5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchTables,
+  NbaglStatsTeamdashboardbygamesplitsByActualMarginTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsByHalfTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsByPeriodTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsByScoreMarginTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsTables,
+  NbaglStatsTeamdashboardbygeneralsplitsDaysRestTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsLocationTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsMonthTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsPrePostAllStarTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsTables,
+  NbaglStatsTeamdashboardbygeneralsplitsWinsLossesTeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesGameNumberTeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast10TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast15TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast20TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast5TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesTables,
+  NbaglStatsTeamdashboardbyopponentConferenceTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentDivisionTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentOpponentTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentTables,
+  NbaglStatsTeamdashboardbyshootingsplitsAssistedByRow,
+  NbaglStatsTeamdashboardbyshootingsplitsAssitedShotTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShot5FTTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShot8FTTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShotAreaTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShotTypeTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsTables,
+  NbaglStatsTeamdashboardbyteamperformanceOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyteamperformancePointsScoredTeamDashboardRow,
+  NbaglStatsTeamdashboardbyteamperformancePontsAgainstTeamDashboardRow,
+  NbaglStatsTeamdashboardbyteamperformanceScoreDifferentialTeamDashboardRow,
+  NbaglStatsTeamdashboardbyteamperformanceTables,
+  NbaglStatsTeamdashboardbyyearoveryearByYearTeamDashboardRow,
+  NbaglStatsTeamdashboardbyyearoveryearOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyyearoveryearTables,
+  NbaglStatsTeamdashlineupsLineupsRow,
+  NbaglStatsTeamdashlineupsOverallRow,
+  NbaglStatsTeamdashlineupsTables,
+  NbaglStatsTeamdetailsTables,
+  NbaglStatsTeamdetailsTeamAwardsChampionshipsRow,
+  NbaglStatsTeamdetailsTeamAwardsCommCupRow,
+  NbaglStatsTeamdetailsTeamAwardsConfRow,
+  NbaglStatsTeamdetailsTeamAwardsDivRow,
+  NbaglStatsTeamdetailsTeamBackgroundRow,
+  NbaglStatsTeamdetailsTeamHistoryRow,
+  NbaglStatsTeamdetailsTeamHofRow,
+  NbaglStatsTeamdetailsTeamRetiredRow,
+  NbaglStatsTeamdetailsTeamSocialSitesRow,
+  NbaglStatsTeamestimatedmetricsRow,
+  NbaglStatsTeamgamelogRow,
+  NbaglStatsTeamgamelogsRow,
+  NbaglStatsTeaminfocommonAvailableSeasonsRow,
+  NbaglStatsTeaminfocommonTables,
+  NbaglStatsTeaminfocommonTeamInfoCommonRow,
+  NbaglStatsTeaminfocommonTeamSeasonRanksRow,
+  NbaglStatsTeamplayerdashboardPlayersSeasonTotalsRow,
+  NbaglStatsTeamplayerdashboardTables,
+  NbaglStatsTeamplayerdashboardTeamOverallRow,
+  NbaglStatsTeamplayeronoffdetailsOverallTeamPlayerOnOffDetailsRow,
+  NbaglStatsTeamplayeronoffdetailsPlayersOffCourtTeamPlayerOnOffDetailsRow,
+  NbaglStatsTeamplayeronoffdetailsPlayersOnCourtTeamPlayerOnOffDetailsRow,
+  NbaglStatsTeamplayeronoffdetailsTables,
+  NbaglStatsTeamplayeronoffsummaryOverallTeamPlayerOnOffSummaryRow,
+  NbaglStatsTeamplayeronoffsummaryPlayersOffCourtTeamPlayerOnOffSummaryRow,
+  NbaglStatsTeamplayeronoffsummaryPlayersOnCourtTeamPlayerOnOffSummaryRow,
+  NbaglStatsTeamplayeronoffsummaryTables,
+  NbaglStatsTeamvsplayerOnOffCourtRow,
+  NbaglStatsTeamvsplayerOverallRow,
+  NbaglStatsTeamvsplayerShotAreaOffCourtRow,
+  NbaglStatsTeamvsplayerShotAreaOnCourtRow,
+  NbaglStatsTeamvsplayerShotAreaOverallRow,
+  NbaglStatsTeamvsplayerShotDistanceOffCourtRow,
+  NbaglStatsTeamvsplayerShotDistanceOnCourtRow,
+  NbaglStatsTeamvsplayerShotDistanceOverallRow,
+  NbaglStatsTeamvsplayerTables,
+  NbaglStatsTeamvsplayerVsPlayerOverallRow,
+  NbaglStatsTeamyearbyyearstatsRow,
   NflApiCombineProfilesRow,
   NflApiDraftPicksRow,
   NflApiGameSummariesRow,
@@ -1249,6 +1607,74 @@ import type {
   YahooTennisTournamentsByDateRow,
 } from "./rows/index.js";
 import type {
+  AbaBoxPlayersParams,
+  AbaBoxTeamsParams,
+  AbaCalendarParams,
+  AbaControls,
+  AbaGameParams,
+  AbaPbpParams,
+  AbaPeriodsParams,
+  AbaPlayerGamesParams,
+  AbaPlayerParams,
+  AbaScoreDifferenceParams,
+  AbaScoreFlowParams,
+  AbaShotsParams,
+  AbaStandingsParams,
+  AcbBoxInfoParams,
+  AcbBracketGamesParams,
+  AcbBracketParams,
+  AcbCalendarParams,
+  AcbCareerStintsParams,
+  AcbCareerTrophiesParams,
+  AcbClubDataParams,
+  AcbCompetitionCurrentParams,
+  AcbCompetitionEditionsParams,
+  AcbCompetitionRoundsParams,
+  AcbCompetitionWeeksParams,
+  AcbControls,
+  AcbCurrentRosterParams,
+  AcbLeadStatsParams,
+  AcbLeadTrackerParams,
+  AcbLeagueZonesParams,
+  AcbLineupParams,
+  AcbMatchAdvancedStatsParams,
+  AcbMatchHeaderParams,
+  AcbMatchLeadersParams,
+  AcbMatchlistParams,
+  AcbNextMatchesParams,
+  AcbPbpParams,
+  AcbPeriodScoresParams,
+  AcbPlayerAdvancedStatsParams,
+  AcbPlayerBoxParams,
+  AcbPlayerDataParams,
+  AcbPlayerMatchesParams,
+  AcbPlayerStatsParams,
+  AcbPlayerTotalsParams,
+  AcbQuickfactsParams,
+  AcbRoundMatchesParams,
+  AcbSearchParams,
+  AcbSeasonLeadersParams,
+  AcbSerieParams,
+  AcbShotsParams,
+  AcbStandingsParams,
+  AcbStandingsRoundsParams,
+  AcbTeamBoxParams,
+  AcbTeamComparisonParams,
+  AcbTeamLeadersParams,
+  AcbTeamMatchesParams,
+  AcbTeamRecordsParams,
+  AcbTeamStatsParams,
+  AcbTeamTotalsParams,
+  AcbTeamsParams,
+  AflCompetitionsParams,
+  AflControls,
+  AflLadderParams,
+  AflMatchesParams,
+  AflRoundsParams,
+  AflSeasonsParams,
+  AflSquadParams,
+  AflTeamsParams,
+  AflVenuesParams,
   AsaControls,
   AsaGamesParams,
   AsaGamesXgoalsParams,
@@ -1266,8 +1692,95 @@ import type {
   AsaTeamsParams,
   AsaTeamsXgoalsParams,
   AsaTeamsXpassParams,
+  AtriumBoxScoreParams,
+  AtriumCompetitionPlayerStatsParams,
+  AtriumCompetitionTeamStatsParams,
+  AtriumCompsControls,
+  AtriumControls,
+  AtriumFixtureParams,
+  AtriumFixturePeriodsParams,
+  AtriumFixturesParams,
+  AtriumFixturesRibbonParams,
+  AtriumLeadersParams,
+  AtriumPbpParams,
+  AtriumPlayerGameLogParams,
+  AtriumPlayerParams,
+  AtriumPlayerSeasonsParams,
+  AtriumPlayerStatsParams,
+  AtriumPlayersParams,
+  AtriumSeasonsParams,
+  AtriumShotsParams,
+  AtriumStandingsParams,
+  AtriumStandingsSummaryParams,
+  AtriumTeamBoxScoreParams,
+  AtriumTeamParams,
+  AtriumTeamStatsParams,
+  AtriumTeamsParams,
+  AuslControls,
+  AuslPlayerBattingParams,
+  AuslPlayerFieldingParams,
+  AuslPlayerPitchingParams,
+  AuslScheduleParams,
+  AuslStandingsParams,
+  AuslTeamBattingParams,
+  AuslTeamFieldingParams,
+  AuslTeamPitchingParams,
+  BalCompetitionsParams,
+  BalPbpParams,
+  BalPlayerBoxParams,
+  BalScheduleParams,
+  BalShotsParams,
+  BalTeamBoxParams,
   BartWbbControls,
   BartWbbRatingsParams,
+  BleagueControls,
+  BleagueGameInfoParams,
+  BleagueLeadersParams,
+  BleaguePbpParams,
+  BleaguePeriodScoresParams,
+  BleaguePlayerBoxParams,
+  BleagueScheduleClubsParams,
+  BleagueScheduleDaysParams,
+  BleagueScheduleEventsParams,
+  BleagueScheduleParams,
+  BleagueScoreTrackParams,
+  BleagueShotsParams,
+  BleagueStandingsParams,
+  BleagueTeamBoxParams,
+  BleagueTeamSummaryParams,
+  BoxerbookBoxerSearchParams,
+  BoxerbookControls,
+  BoxerbookRankingsParams,
+  BoxerbookResultsParams,
+  BoxerbookScheduleParams,
+  CbaBestPlayerParams,
+  CbaBestStatsParams,
+  CbaControls,
+  CbaGameInfoParams,
+  CbaGameTeamFourParams,
+  CbaGameTeamShotsParams,
+  CbaMatchTypesParams,
+  CbaPbpParams,
+  CbaPeriodScoresParams,
+  CbaPlayerAdvancedParams,
+  CbaPlayerBaseParams,
+  CbaPlayerBoxParams,
+  CbaPlayerDefensiveParams,
+  CbaPlayerExtrasParams,
+  CbaPlayerOffensiveParams,
+  CbaPlayerShotsParams,
+  CbaReportStatusParams,
+  CbaRostersParams,
+  CbaScheduleDayParams,
+  CbaScheduleMonthParams,
+  CbaSeasonsParams,
+  CbaTeamBasicParams,
+  CbaTeamCountsParams,
+  CbaTeamFourParams,
+  CbaTeamOptionsParams,
+  CbaTeamOverviewParams,
+  CbaTeamShotsParams,
+  CbaTeamsParams,
   CbsBulkParams,
   CbsClientConfigParams,
   CbsCoachRankingsParams,
@@ -1351,6 +1864,102 @@ import type {
   CbsTeamStatsParams,
   CbsVenueMetadataParams,
   CbsVenueParams,
+  CeblControls,
+  CeblGamesParams,
+  CeblNewsParams,
+  CeblPlayerGamelogParams,
+  CeblPlayerLeadersParams,
+  CeblPlayerParams,
+  CeblPlayerSeasonsParams,
+  CeblPlayerStatsParams,
+  CeblRosterParams,
+  CeblSeasonsParams,
+  CeblStandingsParams,
+  CeblTeamStatsParams,
+  CeblTeamsParams,
+  ChampionDataCompetitionsParams,
+  ChampionDataControls,
+  ChampionDataFixtureParams,
+  ChampionDataPlayerStatsParams,
+  ChampionDataScoreFlowParams,
+  CibacopaControls,
+  CibacopaGamesParams,
+  CibacopaPlayersParams,
+  CibacopaStandingsParams,
+  CibacopaTeamsParams,
+  CricsheetControls,
+  CricsheetDatasetsParams,
+  CricsheetDeliveriesParams,
+  CricsheetInningsParams,
+  CricsheetMatchPlayersParams,
+  CricsheetMatchesParams,
+  CricsheetPeopleNamesParams,
+  CricsheetPeopleParams,
+  CricsheetVenueNamesParams,
+  CricsheetVenuesParams,
+  CricsheetWicketsParams,
+  DelEsportsControls,
+  DelFaceoffsParams,
+  DelGameInfoParams,
+  DelGoalieBoxParams,
+  DelPbpParams,
+  DelPlayerBoxParams,
+  DelRosterParams,
+  DelScheduleParams,
+  DelShiftsParams,
+  DelShotsParams,
+  DelStandingsParams,
+  DelTeamPlayerStatsParams,
+  DelTopScorersParams,
+  DpworldControls,
+  DpworldPlayersParams,
+  DpworldRankingsParams,
+  DpworldRecentWinnersParams,
+  DpworldScheduleParams,
+  EaslControls,
+  EaslGameParams,
+  EaslHealthParams,
+  EaslLeadersParams,
+  EaslPbpParams,
+  EaslPlayerBoxParams,
+  EaslPlayerParams,
+  EaslPlayerStatsParams,
+  EaslPlayersParams,
+  EaslScheduleParams,
+  EaslSeasonsParams,
+  EaslStandingsParams,
+  EaslTeamBoxByPeriodParams,
+  EaslTeamBoxParams,
+  EaslTeamLeadersParams,
+  EaslTeamParams,
+  EaslTeamScheduleParams,
+  EaslTeamStatsParams,
+  EaslTeamsParams,
+  EihlEsportsControls,
+  EihlGameInfoParams,
+  EihlGoalieBoxParams,
+  EihlPbpParams,
+  EihlPlayerBoxParams,
+  EihlScheduleParams,
+  EihlShotsParams,
+  EihlStandingsParams,
+  EihlTeamPlayerStatsParams,
+  EihlTopScorersParams,
+  ElhControls,
+  ElhEventsParams,
+  ElhListObjectsParams,
+  ElhPbpGoalsParams,
+  ElhPbpLatestParams,
+  ElhPbpMobileParams,
+  ElhPbpParams,
+  ElhScoreboardParams,
+  ElhShotsParams,
+  EsakeCompetitionsParams,
+  EsakePbpParams,
+  EsakePlayerBoxParams,
+  EsakeScheduleParams,
+  EsakeShotsParams,
+  EsakeTeamBoxParams,
   EspnAthleteAwardsParams,
   EspnAthleteBioParams,
   EspnAthleteCareerStatsParams,
@@ -1387,6 +1996,10 @@ import type {
   EspnCoachRecordParams,
   EspnCoachSeasonParams,
   EspnConferencesParams,
+  EspnContentControls,
+  EspnContentLeagueNewsParams,
+  EspnContentNewsParams,
+  EspnContentStoryParams,
   EspnDraftParams,
   EspnEventBroadcastsParams,
   EspnEventCompetitionParams,
@@ -1416,6 +2029,23 @@ import type {
   EspnEventStatisticsParams,
   EspnEventStatusParams,
   EspnEventsParams,
+  EspnFantasyControls,
+  EspnFantasyDefaultScoringParams,
+  EspnFantasyGamesParams,
+  EspnFantasyLeagueBoxscoresParams,
+  EspnFantasyLeagueDirectoryParams,
+  EspnFantasyLeagueDraftParams,
+  EspnFantasyLeagueMatchupsParams,
+  EspnFantasyLeagueRostersParams,
+  EspnFantasyLeagueScoringParams,
+  EspnFantasyLeagueTeamsParams,
+  EspnFantasyLeagueTransactionsParams,
+  EspnFantasyPlayerNewsParams,
+  EspnFantasyPlayerPoolParams,
+  EspnFantasyPlayersParams,
+  EspnFantasyProScheduleParams,
+  EspnFantasyProTeamsParams,
+  EspnFantasySeasonsParams,
   EspnFpiParams,
   EspnFranchiseParams,
   EspnFranchisesParams,
@@ -1499,6 +2129,259 @@ import type {
   EspnTransactionsParams,
   EspnVenueParams,
   EspnVenuesParams,
+  EuroleagueClubsParams,
+  EuroleagueCompetitionsParams,
+  EuroleagueControls,
+  EuroleagueGameBoxscoreParams,
+  EuroleagueGameHeaderParams,
+  EuroleagueGamePbpParams,
+  EuroleagueGamePointsParams,
+  EuroleagueGameReportParams,
+  EuroleagueGameStatsParams,
+  EuroleagueGamesParams,
+  EuroleaguePeopleParams,
+  EuroleaguePlayerStatsParams,
+  EuroleagueRoundsParams,
+  EuroleagueSeasonsParams,
+  EuroleagueStandingsParams,
+  EuroleagueTeamStatsParams,
+  F1CircuitsParams,
+  F1ConstructorStandingsParams,
+  F1ConstructorsParams,
+  F1Controls,
+  F1DriverParams,
+  F1DriverStandingsParams,
+  F1DriversParams,
+  F1LapsPageParams,
+  F1PitstopsParams,
+  F1QualifyingParams,
+  F1RaceParams,
+  F1ResultsParams,
+  F1ScheduleParams,
+  F1SeasonsParams,
+  F1SprintParams,
+  F1StatusParams,
+  FebControls,
+  FebGameInfoParams,
+  FebLeadersParams,
+  FebOverviewParams,
+  FebPbpParams,
+  FebPeriodScoresParams,
+  FebPlayerBoxParams,
+  FebResultsParams,
+  FebScheduleParams,
+  FebShotsParams,
+  FebStandingsParams,
+  FebTeamStatsParams,
+  FibaAfrobasketEditionsParams,
+  FibaAfrobasketPbpParams,
+  FibaAfrobasketPlayerBoxParams,
+  FibaAfrobasketScheduleParams,
+  FibaAfrobasketShotsParams,
+  FibaAfrobasketStandingsParams,
+  FibaAfrobasketTeamBoxParams,
+  FibaAfrobasketTeamsParams,
+  FibaAmericupEditionsParams,
+  FibaAmericupPbpParams,
+  FibaAmericupPlayerBoxParams,
+  FibaAmericupScheduleParams,
+  FibaAmericupShotsParams,
+  FibaAmericupStandingsParams,
+  FibaAmericupTeamBoxParams,
+  FibaAmericupTeamsParams,
+  FibaAsiacupEditionsParams,
+  FibaAsiacupPbpParams,
+  FibaAsiacupPlayerBoxParams,
+  FibaAsiacupScheduleParams,
+  FibaAsiacupShotsParams,
+  FibaAsiacupStandingsParams,
+  FibaAsiacupTeamBoxParams,
+  FibaAsiacupTeamsParams,
+  FibaBclEditionsParams,
+  FibaBclPbpParams,
+  FibaBclPlayerBoxParams,
+  FibaBclScheduleParams,
+  FibaBclShotsParams,
+  FibaBclStandingsParams,
+  FibaBclTeamBoxParams,
+  FibaBclTeamsParams,
+  FibaBclaEditionsParams,
+  FibaBclaPbpParams,
+  FibaBclaPlayerBoxParams,
+  FibaBclaScheduleParams,
+  FibaBclaShotsParams,
+  FibaBclaStandingsParams,
+  FibaBclaTeamBoxParams,
+  FibaBclaTeamsParams,
+  FibaCompsControls,
+  FibaEcwEditionsParams,
+  FibaEcwPbpParams,
+  FibaEcwPlayerBoxParams,
+  FibaEcwScheduleParams,
+  FibaEcwShotsParams,
+  FibaEcwStandingsParams,
+  FibaEcwTeamBoxParams,
+  FibaEcwTeamsParams,
+  FibaElwEditionsParams,
+  FibaElwPbpParams,
+  FibaElwPlayerBoxParams,
+  FibaElwScheduleParams,
+  FibaElwShotsParams,
+  FibaElwStandingsParams,
+  FibaElwTeamBoxParams,
+  FibaElwTeamsParams,
+  FibaEurobasketEditionsParams,
+  FibaEurobasketPbpParams,
+  FibaEurobasketPlayerBoxParams,
+  FibaEurobasketScheduleParams,
+  FibaEurobasketShotsParams,
+  FibaEurobasketStandingsParams,
+  FibaEurobasketTeamBoxParams,
+  FibaEurobasketTeamsParams,
+  FibaGamepageBoxPlayersParams,
+  FibaGamepageBoxTeamsParams,
+  FibaGamepageControls,
+  FibaGamepageLineupParams,
+  FibaGamepagePbpParams,
+  FibaGamepagePeriodScoresParams,
+  FibaGamepageShotsParams,
+  FibaGdapAwardsParams,
+  FibaGdapCompetitionParams,
+  FibaGdapControls,
+  FibaGdapEditionsParams,
+  FibaGdapFederationGamesParams,
+  FibaGdapFederationRankingParams,
+  FibaGdapFinalStandingsParams,
+  FibaGdapGameOfficialsParams,
+  FibaGdapGameParams,
+  FibaGdapGamePeriodsParams,
+  FibaGdapGamesBetweenParams,
+  FibaGdapGatewayCompetitionIdsParams,
+  FibaGdapGatewayFederationRankingParams,
+  FibaGdapMedalCountParams,
+  FibaGdapNationalTeamsParams,
+  FibaGdapNominationsParams,
+  FibaGdapPlayerGameStatsParams,
+  FibaGdapPlayerInfoParams,
+  FibaGdapPlayerStatsParams,
+  FibaGdapRankingZonesParams,
+  FibaGdapRosterCoachesParams,
+  FibaGdapRosterLatestParams,
+  FibaGdapRosterParams,
+  FibaGdapRoundGamedaysParams,
+  FibaGdapRoundStandingsParams,
+  FibaGdapRoundsParams,
+  FibaGdapScheduleParams,
+  FibaGdapTeamGamesParams,
+  FibaGdapTeamPlayerStatsParams,
+  FibaGdapTeamStaffParams,
+  FibaGdapTeamStatsParams,
+  FibaGdapTeamsParams,
+  FibaIcupEditionsParams,
+  FibaIcupPbpParams,
+  FibaIcupPlayerBoxParams,
+  FibaIcupScheduleParams,
+  FibaIcupShotsParams,
+  FibaIcupStandingsParams,
+  FibaIcupTeamBoxParams,
+  FibaIcupTeamsParams,
+  FibaOlyEditionsParams,
+  FibaOlyPbpParams,
+  FibaOlyPlayerBoxParams,
+  FibaOlyScheduleParams,
+  FibaOlyShotsParams,
+  FibaOlyStandingsParams,
+  FibaOlyTeamBoxParams,
+  FibaOlyTeamsParams,
+  FibaWafrobasketEditionsParams,
+  FibaWafrobasketPbpParams,
+  FibaWafrobasketPlayerBoxParams,
+  FibaWafrobasketScheduleParams,
+  FibaWafrobasketShotsParams,
+  FibaWafrobasketStandingsParams,
+  FibaWafrobasketTeamBoxParams,
+  FibaWafrobasketTeamsParams,
+  FibaWamericupEditionsParams,
+  FibaWamericupPbpParams,
+  FibaWamericupPlayerBoxParams,
+  FibaWamericupScheduleParams,
+  FibaWamericupShotsParams,
+  FibaWamericupStandingsParams,
+  FibaWamericupTeamBoxParams,
+  FibaWamericupTeamsParams,
+  FibaWasiacupEditionsParams,
+  FibaWasiacupPbpParams,
+  FibaWasiacupPlayerBoxParams,
+  FibaWasiacupScheduleParams,
+  FibaWasiacupShotsParams,
+  FibaWasiacupStandingsParams,
+  FibaWasiacupTeamBoxParams,
+  FibaWasiacupTeamsParams,
+  FibaWcEditionsParams,
+  FibaWcPbpParams,
+  FibaWcPlayerBoxParams,
+  FibaWcScheduleParams,
+  FibaWcShotsParams,
+  FibaWcStandingsParams,
+  FibaWcTeamBoxParams,
+  FibaWcTeamsParams,
+  FibaWeurobasketEditionsParams,
+  FibaWeurobasketPbpParams,
+  FibaWeurobasketPlayerBoxParams,
+  FibaWeurobasketScheduleParams,
+  FibaWeurobasketShotsParams,
+  FibaWeurobasketStandingsParams,
+  FibaWeurobasketTeamBoxParams,
+  FibaWeurobasketTeamsParams,
+  FibaWolyEditionsParams,
+  FibaWolyPbpParams,
+  FibaWolyPlayerBoxParams,
+  FibaWolyScheduleParams,
+  FibaWolyShotsParams,
+  FibaWolyStandingsParams,
+  FibaWolyTeamBoxParams,
+  FibaWolyTeamsParams,
+  FibaWwcEditionsParams,
+  FibaWwcPbpParams,
+  FibaWwcPlayerBoxParams,
+  FibaWwcScheduleParams,
+  FibaWwcShotsParams,
+  FibaWwcStandingsParams,
+  FibaWwcTeamBoxParams,
+  FibaWwcTeamsParams,
+  FifaCalendarMatchesParams,
+  FifaCompetitionParams,
+  FifaCompetitionsParams,
+  FifaControls,
+  FifaLiveFootballParams,
+  FifaPlayersSearchParams,
+  FifaSeasonsParams,
+  FifaStadiumsParams,
+  FifaTeamParams,
+  FifaTeamsSearchParams,
+  FivbBeachMatchesParams,
+  FivbBeachTournamentsParams,
+  FivbControls,
+  FivbVolleyballMatchesParams,
+  FivbVolleyballTournamentsParams,
+  FleaflickerBoxscoreParams,
+  FleaflickerCategoryStandingsParams,
+  FleaflickerControls,
+  FleaflickerDraftBoardParams,
+  FleaflickerPlayersParams,
+  FleaflickerRosterParams,
+  FleaflickerRosterPositionsParams,
+  FleaflickerRostersParams,
+  FleaflickerRulesParams,
+  FleaflickerScoreboardParams,
+  FleaflickerStandingsParams,
+  FleaflickerTeamPicksParams,
+  FleaflickerTradesParams,
+  FleaflickerTransactionsParams,
+  FootballDataControls,
+  FootballDataExtraLeagueParams,
+  FootballDataFixturesParams,
+  FootballDataLeagueSeasonParams,
   FoxApiEventDataParams,
   FoxApiEventMatchupParams,
   FoxApiEventOddsParams,
@@ -1538,6 +2421,31 @@ import type {
   FoxFsImagesParams,
   FoxFsLayoutsParams,
   FoxFsVideosParams,
+  GeniusCompetitionGamesParams,
+  GeniusCompetitionsParams,
+  GeniusCompsControls,
+  GeniusControls,
+  GeniusGameParams,
+  GeniusMatchCompetitionParams,
+  GeniusPbpParams,
+  GeniusPlayerBoxParams,
+  GeniusScheduleEmbedParams,
+  GeniusScheduleParams,
+  GeniusShotsParams,
+  GeniusTeamBoxParams,
+  GeniusWidgetGamesParams,
+  HaControls,
+  HaGameParams,
+  HaGamesParams,
+  HaGoalieStatsParams,
+  HaLeadersParams,
+  HaPbpParams,
+  HaPlayersParams,
+  HaScheduleParams,
+  HaSkaterStatsParams,
+  HaStandingsParams,
+  HaTeamStatsParams,
+  HaTeamsParams,
   HockeytechControls,
   HockeytechGameShiftsParams,
   HockeytechGameSummaryParams,
@@ -1555,6 +2463,102 @@ import type {
   HockeytechTeamRosterParams,
   HockeytechTeamsParams,
   HockeytechTransactionsParams,
+  HunbasketBoxPlayersParams,
+  HunbasketBoxTeamsParams,
+  HunbasketControls,
+  HunbasketGameParams,
+  HunbasketPbpParams,
+  HunbasketPeriodsParams,
+  HunbasketPlayerCareerParams,
+  HunbasketPlayerParams,
+  HunbasketRosterParams,
+  HunbasketScheduleParams,
+  HunbasketShotsParams,
+  HunbasketStagesParams,
+  HunbasketStandingsParams,
+  IbbaBoardsExParams,
+  IbbaBoardsParams,
+  IbbaBoxScoreParams,
+  IbbaCoachesParams,
+  IbbaConfigurationParams,
+  IbbaControls,
+  IbbaGamesByTeamParams,
+  IbbaGamesExParams,
+  IbbaGamesParams,
+  IbbaLeadersParams,
+  IbbaPlayerParams,
+  IbbaPlayerStatsParams,
+  IbbaPlayersParams,
+  IbbaSegevControls,
+  IbbaSegevGameInfoParams,
+  IbbaSegevPbpParams,
+  IbbaSegevPeriodScoresParams,
+  IbbaSegevPlayerBoxParams,
+  IbbaSegevRostersParams,
+  IbbaSegevTeamBoxParams,
+  IbbaStatsTypesParams,
+  IbbaTeamParams,
+  IbbaTeamStatsParams,
+  IbbaTeamsParams,
+  IblCompetitionsParams,
+  IblPbpParams,
+  IblPlayerBoxParams,
+  IblScheduleParams,
+  IblShotsParams,
+  IblTeamBoxParams,
+  IcehlEsportsControls,
+  IcehlFaceoffsParams,
+  IcehlGameCenterParams,
+  IcehlGameInfoParams,
+  IcehlGoalieBoxParams,
+  IcehlLeaguePartPlayerStatsParams,
+  IcehlPbpParams,
+  IcehlPlayerBoxParams,
+  IcehlScheduleParams,
+  IcehlShotsParams,
+  IcehlStandingsParams,
+  IcehlTeamPlayerStatsParams,
+  IcehlTopScorersParams,
+  IndycarControls,
+  IndycarDriversParams,
+  IndycarRacePointsParams,
+  IndycarRaceWinnersParams,
+  IndycarSessionResultsParams,
+  IndycarSessionsParams,
+  IndycarStandingsParams,
+  KalshiControls,
+  KalshiEventParams,
+  KalshiEventsParams,
+  KalshiExchangeStatusParams,
+  KalshiMarketParams,
+  KalshiMarketsParams,
+  KalshiOrderbookParams,
+  KalshiSeriesListParams,
+  KalshiSeriesParams,
+  KalshiTradesParams,
+  KblControls,
+  KblCurrentStandingsParams,
+  KblGameLeadersParams,
+  KblGameParams,
+  KblPbpParams,
+  KblPeriodScoresParams,
+  KblPlayerBoxParams,
+  KblPlayerTotalsParams,
+  KblPlayersParams,
+  KblPlayoffGamesParams,
+  KblPlayoffSeedsParams,
+  KblPlayoffSeriesParams,
+  KblRoundMvpsParams,
+  KblRoundsParams,
+  KblScheduleParams,
+  KblScoreTrackParams,
+  KblSeasonLeadersParams,
+  KblSeasonsParams,
+  KblShotsParams,
+  KblStandingsParams,
+  KblTeamBoxParams,
+  KblTeamTracksParams,
+  KblTeamsParams,
   KenpomArchiveRatingsParams,
   KenpomArenasParams,
   KenpomBoxParams,
@@ -1586,6 +2590,289 @@ import type {
   KenpomTeamStatsParams,
   KenpomTrendsParams,
   KenpomWinProbabilityParams,
+  KhlGameHeaderParams,
+  KhlGameInfoParams,
+  KhlGameProtocolParams,
+  KhlPbpParams,
+  KhlPlayerBoxParams,
+  KhlPlayerCareerParams,
+  KhlPlayerProfileParams,
+  KhlPlayerStatsParams,
+  KhlPlayoffBracketParams,
+  KhlRestControls,
+  KhlRosterParams,
+  KhlScheduleParams,
+  KhlShotsParams,
+  KhlStandingsParams,
+  KhlStatFiltersParams,
+  KhlWebcasterControls,
+  KhlWebcasterEventParams,
+  KhlWebcasterEventsParams,
+  KhlWebcasterLeadersParams,
+  KhlWebcasterPlayersLightParams,
+  KhlWebcasterPlayersParams,
+  KhlWebcasterStagesParams,
+  KhlWebcasterTablesParams,
+  KhlWebcasterTeamParams,
+  KhlWebcasterTeamsParams,
+  KlsBoxPlayersParams,
+  KlsBoxTeamsParams,
+  KlsControls,
+  KlsGameParams,
+  KlsPbpParams,
+  KlsPeriodsParams,
+  KlsPlayerGamesParams,
+  KlsPlayerSeasonStatsParams,
+  KlsScheduleParams,
+  KlsStandingsParams,
+  KlsTeamGamesParams,
+  KzsBoxScoreParams,
+  KzsCompetitionParams,
+  KzsCompetitionsParams,
+  KzsControls,
+  KzsMatchParams,
+  KzsMatchesParams,
+  KzsPbpParams,
+  KzsPbpPlayersParams,
+  KzsPeriodScoresParams,
+  KzsPhasesParams,
+  KzsPlayerLeaderboardParams,
+  KzsPlayerParams,
+  KzsPlayerStatsParams,
+  KzsPlayingDaysParams,
+  KzsRosterParams,
+  KzsRoundsParams,
+  KzsScoreChangesParams,
+  KzsSeasonsParams,
+  KzsStandingsParams,
+  KzsTeamBoxScoreParams,
+  KzsTeamGeneralParams,
+  KzsTeamLeaderboardParams,
+  KzsTeamParams,
+  KzsTeamsParams,
+  LaliganacionalBoxPlayersParams,
+  LaliganacionalBoxTeamsParams,
+  LaliganacionalControls,
+  LaliganacionalGameParams,
+  LaliganacionalGroupsParams,
+  LaliganacionalPbpParams,
+  LaliganacionalPeriodsParams,
+  LaliganacionalPhasesParams,
+  LaliganacionalRosterParams,
+  LaliganacionalScheduleParams,
+  LaliganacionalShotsParams,
+  LaliganacionalStandingsParams,
+  LbaBoxScoreParams,
+  LbaCalendarParams,
+  LbaChampionshipsParams,
+  LbaGameLogParams,
+  LbaGameParams,
+  LbaPbpLegendParams,
+  LbaPbpParams,
+  LbaPlayerParams,
+  LbaPlayerStatsParams,
+  LbaPlayersLeaderboardParams,
+  LbaPlayersParams,
+  LbaRosterCoachParams,
+  LbaRosterParams,
+  LbaShotsParams,
+  LbaStandingsParams,
+  LbaTeamBoxScoreParams,
+  LbaTeamPlayersStatsParams,
+  LbaTeamsLeaderboardParams,
+  LbaTeamsParams,
+  LegabasketControls,
+  LetControls,
+  LetHoleScoresParams,
+  LetLeaderboardParams,
+  LetPlayerEventsParams,
+  LetPlayerStandingsParams,
+  LetPlayerStatisticsParams,
+  LetPlayersParams,
+  LetPrizeMoneyParams,
+  LetResultsParams,
+  LetScheduleParams,
+  LetStandingsParams,
+  LetStatisticsParams,
+  LetTablesParams,
+  LetTeeTimesParams,
+  LfbCompetitionsParams,
+  LfbPbpParams,
+  LfbPlayerBoxParams,
+  LfbScheduleParams,
+  LfbShotsParams,
+  LfbTeamBoxParams,
+  LiigaControls,
+  LiigaGameGoalsParams,
+  LiigaGameLineupsParams,
+  LiigaGameParams,
+  LiigaGamePenaltiesParams,
+  LiigaGamePlayersStatsParams,
+  LiigaGameShootoutParams,
+  LiigaGameStatsParams,
+  LiigaGameTeamStatsParams,
+  LiigaGamesParams,
+  LiigaGameweeksParams,
+  LiigaGoalsParams,
+  LiigaPlayerCareerParams,
+  LiigaPlayerGameLogParams,
+  LiigaPlayerParams,
+  LiigaPlayerStatsParams,
+  LiigaPlayersInfoParams,
+  LiigaScheduleParams,
+  LiigaShotmapParams,
+  LiigaStandingsParams,
+  LiigaTeamStatsParams,
+  LiigaTeamsHistoryParams,
+  LiigaTeamsParams,
+  LiigaTournamentParams,
+  LklControls,
+  LklGameInfoParams,
+  LklGamePlayersParams,
+  LklGameScoreParams,
+  LklGameStatsParams,
+  LklLeadChartParams,
+  LklLeadersParams,
+  LklPbpParams,
+  LklPeriodScoresParams,
+  LklPlayerBoxParams,
+  LklResultsParams,
+  LklShotsParams,
+  LklStandingsParams,
+  LklSummaryParams,
+  LklTeamBoxParams,
+  LmbPbpParams,
+  LmbPlayerBoxParams,
+  LmbScheduleParams,
+  LmbSeasonsParams,
+  LmbShotsParams,
+  LmbStandingsParams,
+  LmbTeamBoxParams,
+  LmbTeamsParams,
+  LnbPbpParams,
+  LnbPlayerBoxParams,
+  LnbScheduleParams,
+  LnbSeasonsParams,
+  LnbShotsParams,
+  LnbStandingsParams,
+  LnbTeamBoxParams,
+  LnbTeamsParams,
+  LnbmCompetitionsParams,
+  LnbmPbpParams,
+  LnbmPlayerBoxParams,
+  LnbmScheduleParams,
+  LnbmShotsParams,
+  LnbmTeamBoxParams,
+  LnbpPbpParams,
+  LnbpPlayerBoxParams,
+  LnbpScheduleParams,
+  LnbpSeasonsParams,
+  LnbpShotsParams,
+  LnbpStandingsParams,
+  LnbpTeamBoxParams,
+  LnbpTeamsParams,
+  LnpBoxPlayersParams,
+  LnpBoxTeamsParams,
+  LnpControls,
+  LnpGameParams,
+  LnpPbpParams,
+  LnpPeriodsParams,
+  LnpPlayerParams,
+  LnpPlayerSeasonsParams,
+  LnpRosterParams,
+  LnpScheduleParams,
+  LnpStandingsParams,
+  LovbControls,
+  LovbPlayerMatchStatsParams,
+  LovbPlayerStatsParams,
+  LovbPlayerTotalsParams,
+  LovbRosterParams,
+  LovbScheduleParams,
+  LovbStandingsParams,
+  LovbTeamMatchStatsParams,
+  LovbTeamStatsParams,
+  LpbPbpParams,
+  LpbPlayerBoxParams,
+  LpbScheduleParams,
+  LpbSeasonsParams,
+  LpbShotsParams,
+  LpbStandingsParams,
+  LpbTeamBoxParams,
+  LpbTeamsParams,
+  LpgaControls,
+  LpgaPastWinnersParams,
+  LpgaPlayerParams,
+  LpgaPlayerResultsParams,
+  LpgaPlayerSeasonsParams,
+  LpgaResultsParams,
+  LpgaRoundStatsParams,
+  LpgaScheduleParams,
+  LpgaScorecardParams,
+  LpgaStatTablesParams,
+  LpgaStatTournamentsParams,
+  LpgaStatsParams,
+  LpgaTournamentInfoParams,
+  LubCompetitionsParams,
+  LubPbpParams,
+  LubPlayerBoxParams,
+  LubScheduleParams,
+  LubShotsParams,
+  LubTeamBoxParams,
+  MagnusCompetitionsParams,
+  MagnusControls,
+  MagnusGameParams,
+  MagnusLineupsParams,
+  MagnusPbpParams,
+  MagnusPhasesParams,
+  MagnusRoundGamesParams,
+  MagnusRoundsParams,
+  MagnusScheduleParams,
+  MagnusShootoutParams,
+  MagnusStandingsParams,
+  MagnusTeamsParams,
+  MetalEsportsControls,
+  MetalGameCenterParams,
+  MetalGameInfoParams,
+  MetalGoalieBoxParams,
+  MetalPbpParams,
+  MetalPlayerBoxParams,
+  MetalScheduleParams,
+  MetalStandingsParams,
+  MetalTopScorersParams,
+  MflAavParams,
+  MflAdpParams,
+  MflAllRulesParams,
+  MflControls,
+  MflDraftResultsParams,
+  MflFranchisesParams,
+  MflFreeAgentsParams,
+  MflFutureDraftPicksParams,
+  MflInjuriesParams,
+  MflLeagueParams,
+  MflLiveScoringParams,
+  MflNflByeWeeksParams,
+  MflNflScheduleParams,
+  MflPlayerRanksParams,
+  MflPlayerRosterStatusParams,
+  MflPlayerScoresParams,
+  MflPlayersParams,
+  MflPlayoffBracketParams,
+  MflPlayoffBracketsParams,
+  MflPointsAllowedParams,
+  MflProjectedScoresParams,
+  MflRostersParams,
+  MflRulesParams,
+  MflScheduleParams,
+  MflStandingsParams,
+  MflTopAddsParams,
+  MflTopDropsParams,
+  MflTopOwnsParams,
+  MflTopStartersParams,
+  MflTopTradesParams,
+  MflTradeBaitParams,
+  MflTransactionsParams,
+  MflWeeklyPlayersParams,
+  MflWeeklyResultsParams,
   MlbAllStarBallotParams,
   MlbAllStarFinalVoteParams,
   MlbAllStarWriteInsParams,
@@ -1720,6 +3007,52 @@ import type {
   MlsSportapiMatchParams,
   MlsSportapiMatchesBySportecIdsParams,
   MlsStandingsParams,
+  MlvControls,
+  MlvPlayerMatchStatsParams,
+  MlvPlayerStatsParams,
+  MlvRosterParams,
+  MlvRostersParams,
+  MlvScheduleParams,
+  MlvSeasonsParams,
+  MlvStandingsParams,
+  MlvTeamMatchStatsParams,
+  MlvTeamStatsParams,
+  MlvTeamsParams,
+  MotogpCategoriesParams,
+  MotogpControls,
+  MotogpEventsParams,
+  MotogpGridParams,
+  MotogpLiveTimingParams,
+  MotogpRidersParams,
+  MotogpSeasonsParams,
+  MotogpSessionResultsParams,
+  MotogpSessionsParams,
+  MotogpStandingsParams,
+  MpblCompetitionsParams,
+  MpblPbpParams,
+  MpblPlayerBoxParams,
+  MpblScheduleParams,
+  MpblShotsParams,
+  MpblTeamBoxParams,
+  NascarCautionsParams,
+  NascarControls,
+  NascarDriverPointsParams,
+  NascarDriversParams,
+  NascarLapAveragesParams,
+  NascarLapNotesParams,
+  NascarLapTimesParams,
+  NascarLiveFeedParams,
+  NascarLoopStatsParams,
+  NascarManufacturerPointsParams,
+  NascarOwnerPointsParams,
+  NascarPitStopsParams,
+  NascarRaceListParams,
+  NascarRaceResultsParams,
+  NascarScheduleParams,
+  NascarStageResultsParams,
+  NascarTracksParams,
+  NascarWeekendRunsParams,
+  NationalleagueControls,
   NbaStatsAlltimeleadersgridsParams,
   NbaStatsAssistleadersParams,
   NbaStatsAssisttrackerParams,
@@ -1857,6 +3190,141 @@ import type {
   NbaStatsVideoeventsassetParams,
   NbaStatsVideostatusParams,
   NbaStatsZonedefenseteamleadersParams,
+  NbaglStatsAlltimeleadersgridsParams,
+  NbaglStatsAssistleadersParams,
+  NbaglStatsAssisttrackerParams,
+  NbaglStatsBoxscoreadvancedv2Params,
+  NbaglStatsBoxscoreadvancedv3Params,
+  NbaglStatsBoxscorefourfactorsv2Params,
+  NbaglStatsBoxscorefourfactorsv3Params,
+  NbaglStatsBoxscorehustlev2Params,
+  NbaglStatsBoxscorematchupsv3Params,
+  NbaglStatsBoxscoremiscv2Params,
+  NbaglStatsBoxscoremiscv3Params,
+  NbaglStatsBoxscoreplayertrackv3Params,
+  NbaglStatsBoxscorescoringv2Params,
+  NbaglStatsBoxscorescoringv3Params,
+  NbaglStatsBoxscoresummaryv2Params,
+  NbaglStatsBoxscoresummaryv3Params,
+  NbaglStatsBoxscoretraditionalv2Params,
+  NbaglStatsBoxscoretraditionalv3Params,
+  NbaglStatsBoxscoreusagev2Params,
+  NbaglStatsBoxscoreusagev3Params,
+  NbaglStatsCommonallplayersParams,
+  NbaglStatsCommonplayerinfoParams,
+  NbaglStatsCommonplayoffseriesParams,
+  NbaglStatsCommonteamrosterParams,
+  NbaglStatsCommonteamyearsParams,
+  NbaglStatsControls,
+  NbaglStatsCumestatsteamParams,
+  NbaglStatsDraftcombinestatsParams,
+  NbaglStatsFantasywidgetParams,
+  NbaglStatsFranchisehistoryParams,
+  NbaglStatsFranchiseleadersParams,
+  NbaglStatsFranchiseleaderswrankParams,
+  NbaglStatsFranchiseplayersParams,
+  NbaglStatsGamerotationParams,
+  NbaglStatsHomepagev2Params,
+  NbaglStatsHustlestatsboxscoreParams,
+  NbaglStatsInfographicfanduelplayerParams,
+  NbaglStatsLeaderstilesParams,
+  NbaglStatsLeaguedashlineupsParams,
+  NbaglStatsLeaguedashplayerbiostatsParams,
+  NbaglStatsLeaguedashplayerclutchParams,
+  NbaglStatsLeaguedashplayershotlocationsParams,
+  NbaglStatsLeaguedashplayerstatsParams,
+  NbaglStatsLeaguedashteamclutchParams,
+  NbaglStatsLeaguedashteamshotlocationsParams,
+  NbaglStatsLeaguedashteamstatsParams,
+  NbaglStatsLeaguegamelogParams,
+  NbaglStatsLeagueleadersParams,
+  NbaglStatsLeaguelineupvizParams,
+  NbaglStatsLeagueplayerondetailsParams,
+  NbaglStatsLeaguestandingsv3Params,
+  NbaglStatsPlaybyplayv2Params,
+  NbaglStatsPlaybyplayv3Params,
+  NbaglStatsPlayercareerstatsParams,
+  NbaglStatsPlayerdashboardbyclutchParams,
+  NbaglStatsPlayerdashboardbygamesplitsParams,
+  NbaglStatsPlayerdashboardbygeneralsplitsParams,
+  NbaglStatsPlayerdashboardbylastngamesParams,
+  NbaglStatsPlayerdashboardbyopponentParams,
+  NbaglStatsPlayerdashboardbyshootingsplitsParams,
+  NbaglStatsPlayerdashboardbyteamperformanceParams,
+  NbaglStatsPlayerdashboardbyyearoveryearParams,
+  NbaglStatsPlayerestimatedmetricsParams,
+  NbaglStatsPlayerfantasyprofileParams,
+  NbaglStatsPlayerfantasyprofilebargraphParams,
+  NbaglStatsPlayergamelogParams,
+  NbaglStatsPlayergamelogsParams,
+  NbaglStatsPlayerindexParams,
+  NbaglStatsPlayerprofilev2Params,
+  NbaglStatsPlayervsplayerParams,
+  NbaglStatsScheduleleaguev2Params,
+  NbaglStatsScheduleleaguev2intParams,
+  NbaglStatsScoreboardv3Params,
+  NbaglStatsShotchartdetailParams,
+  NbaglStatsShotchartleaguewideParams,
+  NbaglStatsShotchartlineupdetailParams,
+  NbaglStatsTeamdashboardbyclutchParams,
+  NbaglStatsTeamdashboardbygamesplitsParams,
+  NbaglStatsTeamdashboardbygeneralsplitsParams,
+  NbaglStatsTeamdashboardbylastngamesParams,
+  NbaglStatsTeamdashboardbyopponentParams,
+  NbaglStatsTeamdashboardbyshootingsplitsParams,
+  NbaglStatsTeamdashboardbyteamperformanceParams,
+  NbaglStatsTeamdashboardbyyearoveryearParams,
+  NbaglStatsTeamdashlineupsParams,
+  NbaglStatsTeamdetailsParams,
+  NbaglStatsTeamestimatedmetricsParams,
+  NbaglStatsTeamgamelogParams,
+  NbaglStatsTeamgamelogsParams,
+  NbaglStatsTeaminfocommonParams,
+  NbaglStatsTeamplayerdashboardParams,
+  NbaglStatsTeamplayeronoffdetailsParams,
+  NbaglStatsTeamplayeronoffsummaryParams,
+  NbaglStatsTeamvsplayerParams,
+  NbaglStatsTeamyearbyyearstatsParams,
+  Nbl1PbpParams,
+  Nbl1PlayerBoxParams,
+  Nbl1ScheduleParams,
+  Nbl1SeasonsParams,
+  Nbl1ShotsParams,
+  Nbl1StandingsParams,
+  Nbl1TeamBoxParams,
+  Nbl1TeamsParams,
+  NblRosettaControls,
+  NblRosettaMatchByIdParams,
+  NblRosettaMatchParams,
+  NblRosettaMatchPbpParams,
+  NblRosettaMatchPlayerBoxParams,
+  NblRosettaMatchPlayerPeriodBoxParams,
+  NblRosettaMatchTeamBoxParams,
+  NblRosettaMatchesParams,
+  NblRosettaNextMatchParams,
+  NblRosettaNextMatchTeamParams,
+  NblRosettaNextMatchesParams,
+  NblRosettaOutcomesParams,
+  NblRosettaPlayerGameLogParams,
+  NblRosettaPlayerStatsParams,
+  NblRosettaPlayersParams,
+  NblRosettaSeasonsCurrentParams,
+  NblRosettaSeasonsParams,
+  NblRosettaStandingsParams,
+  NblRosettaStatsLeadersParams,
+  NblRosettaTeamPlayersParams,
+  NblRosettaTeamStatsLeadersParams,
+  NblRosettaTeamStatsParams,
+  NblRosettaTeamsParams,
+  NcaaGqlBoxscoreParams,
+  NcaaGqlChampionshipParams,
+  NcaaGqlControls,
+  NcaaGqlGameParams,
+  NcaaGqlPbpParams,
+  NcaaGqlScheduleDatesParams,
+  NcaaGqlScoreboardParams,
+  NcaaGqlScoringSummaryParams,
+  NcaaGqlTeamStatsParams,
   NflApiControls,
   NflCombineProfilesParams,
   NflDraftPicksParams,
@@ -1866,6 +3334,20 @@ import type {
   NflInjuriesParams,
   NflLivePlayerStatisticsParams,
   NflLiveTeamStatisticsParams,
+  NflNgsTrendsCoachesParams,
+  NflNgsTrendsControls,
+  NflNgsTrendsInsightsParams,
+  NflNgsTrendsLeagueChangesParams,
+  NflNgsTrendsLeagueTendenciesParams,
+  NflNgsTrendsMetricTeamsParams,
+  NflNgsTrendsPlayoffOddsParams,
+  NflNgsTrendsSimilarTeamsParams,
+  NflNgsTrendsTeamGamesParams,
+  NflNgsTrendsTeamMetricHistoryParams,
+  NflNgsTrendsTeamSeasonParams,
+  NflNgsTrendsTeamTendenciesParams,
+  NflNgsTrendsTeamTimelineParams,
+  NflNgsTrendsWeeklyEpaParams,
   NflProControls,
   NflProDefenseNearestSeasonParams,
   NflProDefenseNearestWeekParams,
@@ -2032,6 +3514,42 @@ import type {
   NhlWebPbpParams,
   NhlWebScheduleParams,
   NhlWhereToWatchParams,
+  NlCurrentGamesParams,
+  NlGameOverviewParams,
+  NlLineupsParams,
+  NlPbpParams,
+  NlPlayerBoxParams,
+  NlPlayerSeasonParams,
+  NlPlayerStatsParams,
+  NlPlayoffsParams,
+  NlPlayoutsParams,
+  NlScheduleParams,
+  NlShotsParams,
+  NlStandingsParams,
+  NlTeamInfoParams,
+  NlTeamPlayerStatsParams,
+  NlTeamScheduleParams,
+  NlTeamStatsParams,
+  NlTopScorersParams,
+  NllControls,
+  NllMatchGoalsParams,
+  NllMatchParams,
+  NllMatchPenaltiesParams,
+  NllMatchPlayerStatsParams,
+  NllMatchTeamStatsParams,
+  NllPlayersParams,
+  NllScheduleParams,
+  NllStandingsParams,
+  NllTeamsParams,
+  NrlControls,
+  NrlLadderParams,
+  NrlMatchLineupsParams,
+  NrlMatchPlayerStatsParams,
+  NrlMatchTeamStatsParams,
+  NrlMatchTimelineParams,
+  NrlPlayersParams,
+  NrlScheduleParams,
+  NrlSeasonLeadersParams,
   NwslApiControls,
   NwslCompetitionsParams,
   NwslMatchLineupsParams,
@@ -2042,6 +3560,12 @@ import type {
   NwslStandingsParams,
   NwslTeamStatsParams,
   NwslTeamsParams,
+  NznblCompetitionsParams,
+  NznblPbpParams,
+  NznblPlayerBoxParams,
+  NznblScheduleParams,
+  NznblShotsParams,
+  NznblTeamBoxParams,
   OddsApiControls,
   OddsApiEventMarketsParams,
   OddsApiEventOddsHistoryParams,
@@ -2132,6 +3656,42 @@ import type {
   On3TransfersBestAvailableParams,
   On3TransfersLatestParams,
   On3VideosVideoKeyParams,
+  OpenBoxingBoutsParams,
+  OpenBoxingChampionsParams,
+  OpenBoxingControls,
+  OpenBoxingReignsParams,
+  OpenBoxingScheduledBoutsParams,
+  Openf1CarDataParams,
+  Openf1ChampionshipDriversParams,
+  Openf1ChampionshipTeamsParams,
+  Openf1Controls,
+  Openf1DriversParams,
+  Openf1IntervalsParams,
+  Openf1LapsParams,
+  Openf1LocationParams,
+  Openf1MeetingsParams,
+  Openf1OvertakesParams,
+  Openf1PitStopsParams,
+  Openf1PositionsParams,
+  Openf1RaceControlParams,
+  Openf1SessionResultParams,
+  Openf1SessionsParams,
+  Openf1StartingGridParams,
+  Openf1StintsParams,
+  Openf1TeamRadioParams,
+  Openf1WeatherParams,
+  OpenligadbControls,
+  OpenligadbCurrentGroupParams,
+  OpenligadbGoalgettersParams,
+  OpenligadbGroupMatchesParams,
+  OpenligadbGroupsParams,
+  OpenligadbLastChangeDateParams,
+  OpenligadbLeaguesParams,
+  OpenligadbMatchParams,
+  OpenligadbNextMatchParams,
+  OpenligadbSeasonMatchesParams,
+  OpenligadbTableParams,
+  OpenligadbTeamsParams,
   PffApiControls,
   PffApiFacetDefenseCoverageMatchupParams,
   PffApiFacetDefenseCoverageParams,
@@ -2201,6 +3761,110 @@ import type {
   PffApiTeamStatsParams,
   PffApiTeamSummaryParams,
   PffApiWhoamiParams,
+  PgatourControls,
+  PgatourCourseStatsParams,
+  PgatourFieldParams,
+  PgatourHoleByHoleParams,
+  PgatourHoleDetailsParams,
+  PgatourLeaderboardParams,
+  PgatourLeaderboardStatsParams,
+  PgatourPastChampionsParams,
+  PgatourPastResultsParams,
+  PgatourPlayerDirectoryParams,
+  PgatourPlayerParams,
+  PgatourPlayerResultsParams,
+  PgatourPriorityRankingParams,
+  PgatourScheduleParams,
+  PgatourScheduleYearsParams,
+  PgatourScorecardParams,
+  PgatourScorecardStatsParams,
+  PgatourShotDetailsParams,
+  PgatourStatCatalogParams,
+  PgatourStatDetailsParams,
+  PgatourTeeTimesParams,
+  PgatourTourCupParams,
+  PgatourTourCupsParams,
+  PgatourTournamentsParams,
+  PgatourUniversityPointsParams,
+  PgatourUniversityRankingParams,
+  PgatourUniversityResultsParams,
+  PleagueBoxPlayersParams,
+  PleagueBoxTeamsParams,
+  PleagueControls,
+  PleagueGameParams,
+  PleagueOfficialsParams,
+  PleaguePbpParams,
+  PleaguePeriodsParams,
+  PleaguePlayerParams,
+  PleaguePlayerSeasonsParams,
+  PleaguePreciserControls,
+  PleaguePreciserInjuryParams,
+  PleaguePreciserLeadFlowParams,
+  PleaguePreciserRotationParams,
+  PleaguePreciserScoreLogParams,
+  PleaguePreciserShotsParams,
+  PleaguePreciserSummaryTeamsParams,
+  PleaguePreciserWinProbabilityParams,
+  PleagueScheduleParams,
+  PleagueStandingsParams,
+  PleagueStatPlayerParams,
+  PlkBoxPlayersParams,
+  PlkBoxTeamsParams,
+  PlkControls,
+  PlkGameParams,
+  PlkGamesParams,
+  PlkPbpParams,
+  PlkPlayersParams,
+  PlkShotsParams,
+  PlkStandingsParams,
+  PllCareerLeadersParams,
+  PllControls,
+  PllGameInsightsParams,
+  PllGameParams,
+  PllGlgScheduleParams,
+  PllGlgStandingsParams,
+  PllPlayByPlayParams,
+  PllPlayerAdvancedStatsParams,
+  PllPlayerBoxParams,
+  PllPlayerParams,
+  PllPlayerSeasonStatsParams,
+  PllPlayerSeasonsParams,
+  PllScheduleParams,
+  PllSeasonLeadersParams,
+  PllStandingsParams,
+  PllTeamBoxParams,
+  PllTeamRosterParams,
+  PllTeamSeasonStatsParams,
+  PllTeamStatsParams,
+  PllWllScheduleParams,
+  PolymarketClobBookParams,
+  PolymarketClobMarketsParams,
+  PolymarketClobMidpointParams,
+  PolymarketClobPriceParams,
+  PolymarketControls,
+  PolymarketGammaEventsParams,
+  PolymarketGammaMarketParams,
+  PolymarketGammaMarketsParams,
+  PolymarketGammaTagsParams,
+  PolymarketUsMarketBboParams,
+  PolymarketUsMarketBookParams,
+  PolymarketUsMarketByIdParams,
+  PolymarketUsMarketBySlugParams,
+  PolymarketUsMarketSettlementParams,
+  PolymarketUsMarketsParams,
+  ProaBoxPlayersParams,
+  ProaBoxTeamsParams,
+  ProaControls,
+  ProaGameParams,
+  ProaPbpParams,
+  ProaPeriodsParams,
+  ProaPlayerGamesParams,
+  ProaPlayerParams,
+  ProaRosterParams,
+  ProaScheduleParams,
+  ProaShotsParams,
+  ProaStandingsParams,
+  ProaTeamPlayersParams,
   RecruitingArchivedPlayerRankingsParams,
   RecruitingBiggestMoversParams,
   RecruitingCoachesParams,
@@ -2227,6 +3891,181 @@ import type {
   RecruitingUnrankedRecruitsParams,
   RecruitingUnrankedTransfersParams,
   RecruitingYearParams,
+  SblDamCompetitionsParams,
+  SblDamPbpParams,
+  SblDamPlayerBoxParams,
+  SblDamScheduleParams,
+  SblDamShotsParams,
+  SblDamTeamBoxParams,
+  SblHerrCompetitionsParams,
+  SblHerrPbpParams,
+  SblHerrPlayerBoxParams,
+  SblHerrScheduleParams,
+  SblHerrShotsParams,
+  SblHerrTeamBoxParams,
+  ScbControls,
+  ScbGameActionsParams,
+  ScbGameParams,
+  ScbGamePlayersParams,
+  ScbGameTeamsParams,
+  ScbGamesParams,
+  ScbGamesRecentParams,
+  ScbPlayerStatisticsParams,
+  ScbPlayoffGamesParams,
+  ScbPlayoffSeriesParams,
+  ScbRecordsPerGameParams,
+  ScbRecordsSeasonAveragesParams,
+  ScbRefereesParams,
+  ScbSeasonPlayerParams,
+  ScbSeasonPlayersParams,
+  ScbSeasonTeamsParams,
+  ScbSeasonsParams,
+  ScbStandingsParams,
+  ScbTeamParams,
+  ScbTeamRostersParams,
+  ScbTeamSeasonsParams,
+  ScbTeamStatisticsParams,
+  ScbTransfersParams,
+  ScbTransfersTeamsParams,
+  ShlAthleteCareerParams,
+  ShlAthleteDetailsParams,
+  ShlAthleteGameLogParams,
+  ShlAthleteProfileParams,
+  ShlAthleteSeasonsParams,
+  ShlBoxscoreParams,
+  ShlControls,
+  ShlGameHeaderParams,
+  ShlGameOverviewParams,
+  ShlGameSummaryParams,
+  ShlLastGameDayParams,
+  ShlLayoutInfoParams,
+  ShlNextGameDayParams,
+  ShlPbpParams,
+  ShlPlayerBoxParams,
+  ShlPlayerH2hParams,
+  ShlPostGameTeamStatsParams,
+  ShlRosterParams,
+  ShlScheduleParams,
+  ShlSeasonFilterParams,
+  ShlSitesParams,
+  ShlSsgtProviderParams,
+  ShlStandingsParams,
+  ShlStatsInfoParams,
+  ShlTeamParams,
+  ShlTeamPlayedGamesParams,
+  ShlTeamStatsParams,
+  ShlTeamUpcomingGamesParams,
+  SihfApiWebControls,
+  SihfGameGoalieStatsParams,
+  SihfGameInfoParams,
+  SihfGameLineupsParams,
+  SihfGamePlayerStatsParams,
+  SihfGameTeamStatsParams,
+  SihfGoalieShootoutsParams,
+  SihfGoalieShotsParams,
+  SihfGoalieStatsParams,
+  SihfGoalieWinsParams,
+  SihfPbpParams,
+  SihfPhasesParams,
+  SihfPlayerFaceoffsByZoneParams,
+  SihfPlayerFaceoffsByZonePerGameParams,
+  SihfPlayerFaceoffsParams,
+  SihfPlayerGoalsAssistsParams,
+  SihfPlayerPenaltiesParams,
+  SihfPlayerShootoutsParams,
+  SihfPlayerShotsParams,
+  SihfPlayerStatsParams,
+  SihfPlayerTimeOnIceParams,
+  SihfResultsParams,
+  SihfStandingsParams,
+  SihfTeamAttendanceParams,
+  SihfTeamFaceoffsByZoneParams,
+  SihfTeamFaceoffsByZonePerGameParams,
+  SihfTeamFaceoffsParams,
+  SihfTeamGoalsByPositionParams,
+  SihfTeamGoalsParams,
+  SihfTeamPenaltiesParams,
+  SihfTeamPenaltyKillParams,
+  SihfTeamPowerPlayParams,
+  SihfTeamShootoutsParams,
+  SihfTeamShotsParams,
+  SlbCompetitionsParams,
+  SlbPbpParams,
+  SlbPlayerBoxParams,
+  SlbScheduleParams,
+  SlbShotsParams,
+  SlbTeamBoxParams,
+  SleeperControls,
+  SleeperDraftParams,
+  SleeperDraftPicksParams,
+  SleeperDraftsParams,
+  SleeperLeagueParams,
+  SleeperMatchupsParams,
+  SleeperPlayersParams,
+  SleeperRostersParams,
+  SleeperStateParams,
+  SleeperTradedPicksParams,
+  SleeperTransactionsParams,
+  SleeperTrendingAddsParams,
+  SleeperUserLeaguesParams,
+  SleeperUserParams,
+  SleeperUsersParams,
+  SleeperWinnersBracketParams,
+  SportalityAthleteCareerParams,
+  SportalityAthleteDetailsParams,
+  SportalityAthleteProfileParams,
+  SportalityBoxscoreParams,
+  SportalityControls,
+  SportalityGameHeaderParams,
+  SportalityGameOverviewParams,
+  SportalityGameSummaryParams,
+  SportalityLastGameDayParams,
+  SportalityLayoutInfoParams,
+  SportalityNextGameDayParams,
+  SportalityPbpParams,
+  SportalityPlayerBoxParams,
+  SportalityPlayerH2hParams,
+  SportalityPostGameTeamStatsParams,
+  SportalityRosterParams,
+  SportalityScheduleParams,
+  SportalitySeasonFilterParams,
+  SportalitySitesParams,
+  SportalitySsgtProviderParams,
+  SportalityStandingsParams,
+  SportalityStatsInfoParams,
+  SportalityTeamParams,
+  SportalityTeamPlayedGamesParams,
+  SportalityTeamStatsParams,
+  SportalityTeamUpcomingGamesParams,
+  SportpressClubSeasonsParams,
+  SportpressCompetitionStaffParams,
+  SportpressCompetitionTeamsParams,
+  SportpressControls,
+  SportpressGameBoxParams,
+  SportpressGameFilmParams,
+  SportpressGameFindParams,
+  SportpressGameLeadersParams,
+  SportpressGameOverviewParams,
+  SportpressGamePeriodsParams,
+  SportpressGameSliderParams,
+  SportpressGameTeamBoxParams,
+  SportpressGameTopPerformersParams,
+  SportpressNationalityCodesParams,
+  SportpressPhasesParams,
+  SportpressPlayerCareerParams,
+  SportpressPlayerGamesParams,
+  SportpressPlayerRankingsParams,
+  SportpressRefereesParams,
+  SportpressRosterFindParams,
+  SportpressScheduleParams,
+  SportpressSeasonRosterParams,
+  SportpressStandingsParams,
+  SportpressTeamFindParams,
+  SportpressTeamGamesParams,
+  SportpressTeamPlayerAveragesParams,
+  SportpressTeamRankingsParams,
+  SportpressTeamRosterParams,
+  SportpressUiStringsParams,
   Sports247CoachesParams,
   Sports247CompositeTeamRankingFeedParams,
   Sports247Controls,
@@ -2276,12 +4115,226 @@ import type {
   Sports247TransferPortalPlayerFeedParams,
   Sports247TransferPortalTeamFeedParams,
   Sports247TransfersParams,
+  SquiggleControls,
+  SquiggleGamesParams,
+  SquigglePowerRankingsParams,
+  SquiggleProjectedLadderParams,
+  SquiggleSourcesParams,
+  SquiggleStandingsParams,
+  SquiggleTeamsParams,
+  SquiggleTipsParams,
+  SumoBanzukeParams,
+  SumoBashoParams,
+  SumoControls,
+  SumoHeadToHeadParams,
+  SumoKimariteMatchesParams,
+  SumoKimariteParams,
+  SumoMeasurementsParams,
+  SumoRanksParams,
+  SumoRikishiMatchesParams,
+  SumoRikishiParams,
+  SumoRikishiStatsParams,
+  SumoRikishisParams,
+  SumoShikonasParams,
+  SumoTorikumiParams,
+  TbfControls,
+  TbfDailyMatchesParams,
+  TbfGameHeaderParams,
+  TbfGameLeadersParams,
+  TbfGamePlayersParams,
+  TbfHighlightsParams,
+  TbfLeadersAssistsParams,
+  TbfLeadersBlocksParams,
+  TbfLeadersEfficiencyParams,
+  TbfLeadersMinutesParams,
+  TbfLeadersPointsParams,
+  TbfLeadersReboundsParams,
+  TbfLeadersStealsParams,
+  TbfLeadersThreesParams,
+  TbfLeadersTurnoversParams,
+  TbfLeagueSeasonsParams,
+  TbfLeaguesParams,
+  TbfPbpParams,
+  TbfPeriodScoresParams,
+  TbfPlayerBoxParams,
+  TbfPlayerCareerParams,
+  TbfPlayersParams,
+  TbfScheduleParams,
+  TbfSeasonsParams,
+  TbfShotsParams,
+  TbfStandingsParams,
+  TbfTeamBoxParams,
+  TbfTeamGamesParams,
+  TbfTeamPlayerStatsParams,
+  TbfTeamRosterParams,
+  TbfTeamStaffParams,
+  TbfTeamsParams,
+  TbfWeeksParams,
+  ThesportsdbControls,
+  ThesportsdbEventParams,
+  ThesportsdbLeagueNextEventsParams,
+  ThesportsdbLeagueParams,
+  ThesportsdbLeagueTeamsParams,
+  ThesportsdbLeaguesParams,
+  ThesportsdbPlayerParams,
+  ThesportsdbPlayerSearchParams,
+  ThesportsdbSeasonEventsParams,
+  ThesportsdbSportsParams,
+  ThesportsdbTableParams,
+  ThesportsdbTeamParams,
+  ThesportsdbTeamPlayersParams,
   TorvikControls,
   TorvikGameScheduleParams,
   TorvikGameStatsParams,
   TorvikPlayerStatsParams,
   TorvikRatingsParams,
   TorvikTeamFactorsParams,
+  TpblBoxPlayerPeriodsParams,
+  TpblBoxPlayersParams,
+  TpblBoxTeamPeriodsParams,
+  TpblBoxTeamsParams,
+  TpblControls,
+  TpblDivisionsParams,
+  TpblGameParams,
+  TpblGamesParams,
+  TpblPbpParams,
+  TpblPlayerGamesParams,
+  TpblPlayerShotsParams,
+  TpblRefereesParams,
+  TpblRosterParams,
+  TpblSeasonsParams,
+  TpblStandingsAgainstParams,
+  TpblStandingsParams,
+  TpblTeamShotsParams,
+  TpblTeamsParams,
+  UefaCompetitionsParams,
+  UefaControls,
+  UefaLivescoreParams,
+  UefaMatchesParams,
+  UefaPlayersParams,
+  UefaStandingsParams,
+  UefaTeamStatisticsParams,
+  UefaTeamsParams,
+  UfaControls,
+  UfaGameEventsParams,
+  UfaGamesParams,
+  UfaPlayerGameStatsParams,
+  UfaPlayerStatsParams,
+  UfaPlayersParams,
+  UfaTeamsParams,
+  UfcControls,
+  UfcEventParams,
+  UfcFightStatsParams,
+  UfcFightersParams,
+  UfcScorecardsParams,
+  UnrivaledBoxScoreParams,
+  UnrivaledControls,
+  UnrivaledGameSummaryParams,
+  UnrivaledPlayByPlayParams,
+  UnrivaledPlayerGamesParams,
+  UnrivaledPlayerStatsParams,
+  UnrivaledPlayersParams,
+  UnrivaledScheduleParams,
+  UnrivaledStandingsParams,
+  UnrivaledTeamStatsParams,
+  UrvalsdeildCompetitionsParams,
+  UrvalsdeildPbpParams,
+  UrvalsdeildPlayerBoxParams,
+  UrvalsdeildScheduleParams,
+  UrvalsdeildShotsParams,
+  UrvalsdeildTeamBoxParams,
+  VhlControls,
+  VhlGameInfoParams,
+  VhlGoalieBoxParams,
+  VhlGoalieStatsParams,
+  VhlGoalsParams,
+  VhlPbpParams,
+  VhlPenaltiesParams,
+  VhlPlayerBoxParams,
+  VhlPlayerCareerParams,
+  VhlPlayerParams,
+  VhlRosterParams,
+  VhlScheduleParams,
+  VhlSkaterStatsParams,
+  VhlStandingsParams,
+  VtbInfobasketBestPlayerParametersParams,
+  VtbInfobasketBestPlayersParams,
+  VtbInfobasketBestTeamParametersParams,
+  VtbInfobasketBestTeamsParams,
+  VtbInfobasketBoxScoreParams,
+  VtbInfobasketCalendarParams,
+  VtbInfobasketCoachParams,
+  VtbInfobasketCompIssueParams,
+  VtbInfobasketControls,
+  VtbInfobasketCrossTableParams,
+  VtbInfobasketGamePageParams,
+  VtbInfobasketGameParams,
+  VtbInfobasketGameStaffParams,
+  VtbInfobasketPbpParams,
+  VtbInfobasketPlayerCareerStatsParams,
+  VtbInfobasketPlayerGameLogParams,
+  VtbInfobasketPlayerParams,
+  VtbInfobasketPlayerSeasonStatsParams,
+  VtbInfobasketPlayoffGamesParams,
+  VtbInfobasketPlayoffParams,
+  VtbInfobasketRosterCoachesParams,
+  VtbInfobasketRosterParams,
+  VtbInfobasketSeasonsParams,
+  VtbInfobasketStandingsParams,
+  VtbInfobasketTeamBoxScoreParams,
+  VtbInfobasketTeamCoachStatsParams,
+  VtbInfobasketTeamCompsParams,
+  VtbInfobasketTeamGamesParams,
+  VtbInfobasketTeamParams,
+  VtbInfobasketTeamPlayerStatsParams,
+  VtbInfobasketTeamPreviewParams,
+  VtbInfobasketTeamSeasonStatsParams,
+  VtbInfobasketTeamSeasonsParams,
+  VtbInfobasketTeamStatsCoachesParams,
+  VtbInfobasketTeamStatsParams,
+  VtbInfobasketTeamStatsPlayersParams,
+  VtbLeagueControls,
+  VtbLeagueLeaguesParams,
+  VtbLeagueMatchesParams,
+  VtbLeagueSeasonsParams,
+  WagrControls,
+  WagrCountriesParams,
+  WagrEventParams,
+  WagrEventResultsParams,
+  WagrEventTypesParams,
+  WagrEventsParams,
+  WagrNumberOnesParams,
+  WagrPlayerEventsParams,
+  WagrPlayerParams,
+  WagrPlayerRankingHistoryParams,
+  WagrRankingsParams,
+  WagrTurnedProParams,
+  WbblCompetitionsParams,
+  WbblPbpParams,
+  WbblPlayerBoxParams,
+  WbblScheduleParams,
+  WbblShotsParams,
+  WbblTeamBoxParams,
+  WjblBoxScoreParams,
+  WjblControls,
+  WjblGameInfoParams,
+  WjblGameMonthsParams,
+  WjblGameParams,
+  WjblHeadToHeadParams,
+  WjblLeaguesParams,
+  WjblPbpParams,
+  WjblPeriodScoresParams,
+  WjblPlayerParams,
+  WjblPlayerPeriodLeadersParams,
+  WjblRosterParams,
+  WjblScheduleParams,
+  WjblStaffParams,
+  WjblStandingSeasonsParams,
+  WjblTeamBoxScoreParams,
+  WjblTeamPeriodStatsParams,
+  WjblTeamRankingParams,
+  WjblTeamStandingsParams,
+  WjblTeamsParams,
   WnbaStatsAlltimeleadersgridsParams,
   WnbaStatsAssistleadersParams,
   WnbaStatsAssisttrackerParams,
@@ -2396,6 +4449,66 @@ import type {
   WnbaStatsTeamvsplayerParams,
   WnbaStatsTeamyearbyyearstatsParams,
   WnbaStatsVideostatusParams,
+  WorldAquaticsAthleteMedalsParams,
+  WorldAquaticsAthleteResultsParams,
+  WorldAquaticsAthletesParams,
+  WorldAquaticsCompetitionsParams,
+  WorldAquaticsControls,
+  WorldAquaticsDivesParams,
+  WorldAquaticsEventsParams,
+  WorldAquaticsMedalistsParams,
+  WorldAquaticsMedalsParams,
+  WorldAquaticsOpenWaterRankingsParams,
+  WorldAquaticsResultsParams,
+  WorldAquaticsScheduleParams,
+  WorldAquaticsSplitsParams,
+  WorldAquaticsSwimmingRankingsParams,
+  WorldAquaticsSwimmingRecordsParams,
+  WorldAquaticsWaterPoloMatchesParams,
+  WorldAquaticsWaterPoloRankingsParams,
+  WorldRugbyControls,
+  WorldRugbyEventScheduleParams,
+  WorldRugbyEventSquadParams,
+  WorldRugbyEventStandingsParams,
+  WorldRugbyEventsParams,
+  WorldRugbyMatchLineupsParams,
+  WorldRugbyMatchStatsParams,
+  WorldRugbyMatchTimelineParams,
+  WorldRugbyMatchesParams,
+  WorldRugbyPlayerParams,
+  WorldRugbyRankingsParams,
+  WpblBattingParams,
+  WpblControls,
+  WpblFieldingParams,
+  WpblLeadersParams,
+  WpblLineScoreParams,
+  WpblPitchesParams,
+  WpblPitchingParams,
+  WpblPlayByPlayParams,
+  WpblPlayerParams,
+  WpblPlayerStatsParams,
+  WpblRosterParams,
+  WpblScheduleParams,
+  WpblSeasonsParams,
+  WpblStandingsParams,
+  WpblTeamStatsParams,
+  WpblTeamsParams,
+  WtaControls,
+  WtaHeadToHeadParams,
+  WtaLiveMatchesParams,
+  WtaMatchScoreParams,
+  WtaMatchStatsParams,
+  WtaPlayerMatchesParams,
+  WtaPlayerParams,
+  WtaPlayerRankingHistoryParams,
+  WtaPlayerSeasonParams,
+  WtaPlayersParams,
+  WtaRankingsParams,
+  WtaTournamentDrawParams,
+  WtaTournamentMatchesParams,
+  WtaTournamentParams,
+  WtaTournamentPlayersParams,
+  WtaTournamentsParams,
   YahooAliasParams,
   YahooArticleListCardPlayersParams,
   YahooArticleListCardTeamsParams,
@@ -2518,6 +4631,310 @@ import type * as loaders_venues from "./loaders/venues.js";
 import type * as loaders_wbb from "./loaders/wbb.js";
 import type * as loaders_wnba from "./loaders/wnba.js";
 
+/** The generated wrappers of `sdv.aba` (and their deprecated pre-v4 names). */
+export interface AbaWrappers {
+  /** ABA League — box players. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  aba_box_players: Wrapper<Row[], AbaBoxPlayersParams>;
+  /** ABA League — box teams. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  aba_box_teams: Wrapper<Row[], AbaBoxTeamsParams>;
+  /** ABA League — calendar. `GET https://www.aba-liga.com/calendar/{season}/` */
+  aba_calendar: Wrapper<Row[], AbaCalendarParams>;
+  /** ABA League — game. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  aba_game: Wrapper<Row[], AbaGameParams>;
+  /** ABA League — pbp. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  aba_pbp: Wrapper<Row[], AbaPbpParams>;
+  /** ABA League — periods. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  aba_periods: Wrapper<Row[], AbaPeriodsParams>;
+  /** ABA League — player. `GET https://www.aba-liga.com/player/{player_id}/{season}/` */
+  aba_player: Wrapper<Row[], AbaPlayerParams>;
+  /** ABA League — player games. `GET https://www.aba-liga.com/player/{player_id}/{season}/` */
+  aba_player_games: Wrapper<Row[], AbaPlayerGamesParams>;
+  /** ABA League — score difference. `GET https://www.aba-liga.com/live-match/rezultati-1718/create_scoredifference.php` */
+  aba_score_difference: Wrapper<Row[], AbaScoreDifferenceParams>;
+  /** ABA League — score flow. `GET https://www.aba-liga.com/live-match/rezultati-1718/create_json.php` */
+  aba_score_flow: Wrapper<Row[], AbaScoreFlowParams>;
+  /** ABA League — shots. `GET https://www.aba-liga.com/live-match/rezultati-1718/create_shooting_chart.php` */
+  aba_shots: Wrapper<Row[], AbaShotsParams>;
+  /** ABA League — standings. `GET https://www.aba-liga.com/standings/{season}/` */
+  aba_standings: Wrapper<Row[], AbaStandingsParams>;
+  /** ABA League — box players. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  abaBoxPlayers: Wrapper<Row[], AbaBoxPlayersParams>;
+  /** ABA League — box teams. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  abaBoxTeams: Wrapper<Row[], AbaBoxTeamsParams>;
+  /** ABA League — calendar. `GET https://www.aba-liga.com/calendar/{season}/` */
+  abaCalendar: Wrapper<Row[], AbaCalendarParams>;
+  /** ABA League — game. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  abaGame: Wrapper<Row[], AbaGameParams>;
+  /** ABA League — pbp. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  abaPbp: Wrapper<Row[], AbaPbpParams>;
+  /** ABA League — periods. `GET https://www.aba-liga.com/match/{game_no}/{season}/Overview` */
+  abaPeriods: Wrapper<Row[], AbaPeriodsParams>;
+  /** ABA League — player. `GET https://www.aba-liga.com/player/{player_id}/{season}/` */
+  abaPlayer: Wrapper<Row[], AbaPlayerParams>;
+  /** ABA League — player games. `GET https://www.aba-liga.com/player/{player_id}/{season}/` */
+  abaPlayerGames: Wrapper<Row[], AbaPlayerGamesParams>;
+  /** ABA League — score difference. `GET https://www.aba-liga.com/live-match/rezultati-1718/create_scoredifference.php` */
+  abaScoreDifference: Wrapper<Row[], AbaScoreDifferenceParams>;
+  /** ABA League — score flow. `GET https://www.aba-liga.com/live-match/rezultati-1718/create_json.php` */
+  abaScoreFlow: Wrapper<Row[], AbaScoreFlowParams>;
+  /** ABA League — shots. `GET https://www.aba-liga.com/live-match/rezultati-1718/create_shooting_chart.php` */
+  abaShots: Wrapper<Row[], AbaShotsParams>;
+  /** ABA League — standings. `GET https://www.aba-liga.com/standings/{season}/` */
+  abaStandings: Wrapper<Row[], AbaStandingsParams>;
+}
+
+/** The generated wrappers of `sdv.acb` (and their deprecated pre-v4 names). */
+export interface AcbWrappers {
+  /** ACB (Liga Endesa) — box info. `GET https://api2.acb.com/api/matchdata/Result/boxscores` */
+  acb_box_info: Wrapper<Row[], AcbBoxInfoParams>;
+  /** ACB (Liga Endesa) — bracket. `GET https://api2.acb.com/api/seasondata/Competition/bracket` */
+  acb_bracket: Wrapper<Row[], AcbBracketParams>;
+  /** ACB (Liga Endesa) — bracket games. `GET https://api2.acb.com/api/seasondata/Competition/bracket` */
+  acb_bracket_games: Wrapper<Row[], AcbBracketGamesParams>;
+  /** ACB (Liga Endesa) — calendar. `GET https://api2.acb.com/api/seasondata/Calendar/season-calendar` */
+  acb_calendar: Wrapper<Row[], AcbCalendarParams>;
+  /** ACB (Liga Endesa) — career stints. `GET https://api2.acb.com/api/seasondata/PlayerProfile/career` */
+  acb_career_stints: Wrapper<Row[], AcbCareerStintsParams>;
+  /** ACB (Liga Endesa) — career trophies. `GET https://api2.acb.com/api/seasondata/PlayerProfile/career` */
+  acb_career_trophies: Wrapper<Row[], AcbCareerTrophiesParams>;
+  /** ACB (Liga Endesa) — club data. `GET https://api2.acb.com/api/seasondata/TeamProfile/club-data` */
+  acb_club_data: Wrapper<Row[], AcbClubDataParams>;
+  /** ACB (Liga Endesa) — competition current. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acb_competition_current: Wrapper<Row[], AcbCompetitionCurrentParams>;
+  /** ACB (Liga Endesa) — competition editions. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acb_competition_editions: Wrapper<Row[], AcbCompetitionEditionsParams>;
+  /** ACB (Liga Endesa) — competition rounds. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acb_competition_rounds: Wrapper<Row[], AcbCompetitionRoundsParams>;
+  /** ACB (Liga Endesa) — competition weeks. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acb_competition_weeks: Wrapper<Row[], AcbCompetitionWeeksParams>;
+  /** ACB (Liga Endesa) — current roster. `GET https://api2.acb.com/api/seasondata/TeamProfile/current-roster` */
+  acb_current_roster: Wrapper<Row[], AcbCurrentRosterParams>;
+  /** ACB (Liga Endesa) — lead stats. `GET https://api2.acb.com/api/matchdata/Overview/lead-tracker` */
+  acb_lead_stats: Wrapper<Row[], AcbLeadStatsParams>;
+  /** ACB (Liga Endesa) — lead tracker. `GET https://api2.acb.com/api/matchdata/Overview/lead-tracker` */
+  acb_lead_tracker: Wrapper<Row[], AcbLeadTrackerParams>;
+  /** ACB (Liga Endesa) — league zones. `GET https://api2.acb.com/api/seasondata/ShotChart/league-zones` */
+  acb_league_zones: Wrapper<Row[], AcbLeagueZonesParams>;
+  /** ACB (Liga Endesa) — lineup. `GET https://api2.acb.com/api/matchdata/Overview/lineup` */
+  acb_lineup: Wrapper<Row[], AcbLineupParams>;
+  /** ACB (Liga Endesa) — match advanced stats. `GET https://api2.acb.com/api/matchdata/AdvancedStats/match-advanced-stats` */
+  acb_match_advanced_stats: Wrapper<Row[], AcbMatchAdvancedStatsParams>;
+  /** ACB (Liga Endesa) — match header. `GET https://api2.acb.com/api/matchdata/MatchHeader/match-header` */
+  acb_match_header: Wrapper<Row[], AcbMatchHeaderParams>;
+  /** ACB (Liga Endesa) — match leaders. `GET https://api2.acb.com/api/matchdata/Overview/match-leaders` */
+  acb_match_leaders: Wrapper<Row[], AcbMatchLeadersParams>;
+  /** ACB (Liga Endesa) — matchlist. `GET https://api2.acb.com/api/matchdata/Menu/matchlist` */
+  acb_matchlist: Wrapper<Row[], AcbMatchlistParams>;
+  /** ACB (Liga Endesa) — next matches. `GET https://api2.acb.com/api/seasondata/TeamProfile/next-matches` */
+  acb_next_matches: Wrapper<Row[], AcbNextMatchesParams>;
+  /** ACB (Liga Endesa) — pbp. `GET https://api2.acb.com/api/matchdata/PlayByPlay/play-by-play` */
+  acb_pbp: Wrapper<Row[], AcbPbpParams>;
+  /** ACB (Liga Endesa) — period scores. `GET https://api2.acb.com/api/matchdata/MatchHeader/match-header` */
+  acb_period_scores: Wrapper<Row[], AcbPeriodScoresParams>;
+  /** ACB (Liga Endesa) — player advanced stats. `GET https://api2.acb.com/api/matchdata/AdvancedStats/player-advanced-stats` */
+  acb_player_advanced_stats: Wrapper<Row[], AcbPlayerAdvancedStatsParams>;
+  /** ACB (Liga Endesa) — player box. `GET https://api2.acb.com/api/matchdata/Result/boxscores` */
+  acb_player_box: Wrapper<Row[], AcbPlayerBoxParams>;
+  /** ACB (Liga Endesa) — player data. `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-data` */
+  acb_player_data: Wrapper<Row[], AcbPlayerDataParams>;
+  /** ACB (Liga Endesa) — player matches. `GET https://api2.acb.com/api/seasondata/PlayerProfile/matches` */
+  acb_player_matches: Wrapper<Row[], AcbPlayerMatchesParams>;
+  /** ACB (Liga Endesa) — player stats. `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-stats` */
+  acb_player_stats: Wrapper<Row[], AcbPlayerStatsParams>;
+  /** ACB (Liga Endesa) — player totals. `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-stats` */
+  acb_player_totals: Wrapper<Row[], AcbPlayerTotalsParams>;
+  /** ACB (Liga Endesa) — quickfacts. `GET https://api2.acb.com/api/matchdata/Preview/quickfacts` */
+  acb_quickfacts: Wrapper<Row[], AcbQuickfactsParams>;
+  /** ACB (Liga Endesa) — round matches. `GET https://api2.acb.com/api/seasondata/Competition/matches` */
+  acb_round_matches: Wrapper<Row[], AcbRoundMatchesParams>;
+  /** ACB (Liga Endesa) — search. `GET https://api2.acb.com/api/seasondata/Search/search` */
+  acb_search: Wrapper<Row[], AcbSearchParams>;
+  /** ACB (Liga Endesa) — season leaders. `GET https://api2.acb.com/api/matchdata/Preview/season-leaders` */
+  acb_season_leaders: Wrapper<Row[], AcbSeasonLeadersParams>;
+  /** ACB (Liga Endesa) — serie. `GET https://api2.acb.com/api/matchdata/Overview/serie` */
+  acb_serie: Wrapper<Row[], AcbSerieParams>;
+  /** ACB (Liga Endesa) — shots. `GET https://api2.acb.com/api/matchdata/MatchShots/match-shots` */
+  acb_shots: Wrapper<Row[], AcbShotsParams>;
+  /** ACB (Liga Endesa) — standings. `GET https://api2.acb.com/api/seasondata/Competition/standings` */
+  acb_standings: Wrapper<Row[], AcbStandingsParams>;
+  /** ACB (Liga Endesa) — standings rounds. `GET https://api2.acb.com/api/seasondata/Competition/standings` */
+  acb_standings_rounds: Wrapper<Row[], AcbStandingsRoundsParams>;
+  /** ACB (Liga Endesa) — team box. `GET https://api2.acb.com/api/matchdata/Result/boxscores` */
+  acb_team_box: Wrapper<Row[], AcbTeamBoxParams>;
+  /** ACB (Liga Endesa) — team comparison. `GET https://api2.acb.com/api/matchdata/Overview/match-team-comparison` */
+  acb_team_comparison: Wrapper<Row[], AcbTeamComparisonParams>;
+  /** ACB (Liga Endesa) — team leaders. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-leaders` */
+  acb_team_leaders: Wrapper<Row[], AcbTeamLeadersParams>;
+  /** ACB (Liga Endesa) — team matches. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-matches` */
+  acb_team_matches: Wrapper<Row[], AcbTeamMatchesParams>;
+  /** ACB (Liga Endesa) — team records. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-records` */
+  acb_team_records: Wrapper<Row[], AcbTeamRecordsParams>;
+  /** ACB (Liga Endesa) — team stats. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-stats` */
+  acb_team_stats: Wrapper<Row[], AcbTeamStatsParams>;
+  /** ACB (Liga Endesa) — team totals. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-stats` */
+  acb_team_totals: Wrapper<Row[], AcbTeamTotalsParams>;
+  /** ACB (Liga Endesa) — teams. `GET https://api2.acb.com/api/seasondata/TeamProfile/teams` */
+  acb_teams: Wrapper<Row[], AcbTeamsParams>;
+  /** ACB (Liga Endesa) — box info. `GET https://api2.acb.com/api/matchdata/Result/boxscores` */
+  acbBoxInfo: Wrapper<Row[], AcbBoxInfoParams>;
+  /** ACB (Liga Endesa) — bracket. `GET https://api2.acb.com/api/seasondata/Competition/bracket` */
+  acbBracket: Wrapper<Row[], AcbBracketParams>;
+  /** ACB (Liga Endesa) — bracket games. `GET https://api2.acb.com/api/seasondata/Competition/bracket` */
+  acbBracketGames: Wrapper<Row[], AcbBracketGamesParams>;
+  /** ACB (Liga Endesa) — calendar. `GET https://api2.acb.com/api/seasondata/Calendar/season-calendar` */
+  acbCalendar: Wrapper<Row[], AcbCalendarParams>;
+  /** ACB (Liga Endesa) — career stints. `GET https://api2.acb.com/api/seasondata/PlayerProfile/career` */
+  acbCareerStints: Wrapper<Row[], AcbCareerStintsParams>;
+  /** ACB (Liga Endesa) — career trophies. `GET https://api2.acb.com/api/seasondata/PlayerProfile/career` */
+  acbCareerTrophies: Wrapper<Row[], AcbCareerTrophiesParams>;
+  /** ACB (Liga Endesa) — club data. `GET https://api2.acb.com/api/seasondata/TeamProfile/club-data` */
+  acbClubData: Wrapper<Row[], AcbClubDataParams>;
+  /** ACB (Liga Endesa) — competition current. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acbCompetitionCurrent: Wrapper<Row[], AcbCompetitionCurrentParams>;
+  /** ACB (Liga Endesa) — competition editions. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acbCompetitionEditions: Wrapper<Row[], AcbCompetitionEditionsParams>;
+  /** ACB (Liga Endesa) — competition rounds. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acbCompetitionRounds: Wrapper<Row[], AcbCompetitionRoundsParams>;
+  /** ACB (Liga Endesa) — competition weeks. `GET https://api2.acb.com/api/matchdata/Menu/competition-data` */
+  acbCompetitionWeeks: Wrapper<Row[], AcbCompetitionWeeksParams>;
+  /** ACB (Liga Endesa) — current roster. `GET https://api2.acb.com/api/seasondata/TeamProfile/current-roster` */
+  acbCurrentRoster: Wrapper<Row[], AcbCurrentRosterParams>;
+  /** ACB (Liga Endesa) — lead stats. `GET https://api2.acb.com/api/matchdata/Overview/lead-tracker` */
+  acbLeadStats: Wrapper<Row[], AcbLeadStatsParams>;
+  /** ACB (Liga Endesa) — lead tracker. `GET https://api2.acb.com/api/matchdata/Overview/lead-tracker` */
+  acbLeadTracker: Wrapper<Row[], AcbLeadTrackerParams>;
+  /** ACB (Liga Endesa) — league zones. `GET https://api2.acb.com/api/seasondata/ShotChart/league-zones` */
+  acbLeagueZones: Wrapper<Row[], AcbLeagueZonesParams>;
+  /** ACB (Liga Endesa) — lineup. `GET https://api2.acb.com/api/matchdata/Overview/lineup` */
+  acbLineup: Wrapper<Row[], AcbLineupParams>;
+  /** ACB (Liga Endesa) — match advanced stats. `GET https://api2.acb.com/api/matchdata/AdvancedStats/match-advanced-stats` */
+  acbMatchAdvancedStats: Wrapper<Row[], AcbMatchAdvancedStatsParams>;
+  /** ACB (Liga Endesa) — match header. `GET https://api2.acb.com/api/matchdata/MatchHeader/match-header` */
+  acbMatchHeader: Wrapper<Row[], AcbMatchHeaderParams>;
+  /** ACB (Liga Endesa) — match leaders. `GET https://api2.acb.com/api/matchdata/Overview/match-leaders` */
+  acbMatchLeaders: Wrapper<Row[], AcbMatchLeadersParams>;
+  /** ACB (Liga Endesa) — matchlist. `GET https://api2.acb.com/api/matchdata/Menu/matchlist` */
+  acbMatchlist: Wrapper<Row[], AcbMatchlistParams>;
+  /** ACB (Liga Endesa) — next matches. `GET https://api2.acb.com/api/seasondata/TeamProfile/next-matches` */
+  acbNextMatches: Wrapper<Row[], AcbNextMatchesParams>;
+  /** ACB (Liga Endesa) — pbp. `GET https://api2.acb.com/api/matchdata/PlayByPlay/play-by-play` */
+  acbPbp: Wrapper<Row[], AcbPbpParams>;
+  /** ACB (Liga Endesa) — period scores. `GET https://api2.acb.com/api/matchdata/MatchHeader/match-header` */
+  acbPeriodScores: Wrapper<Row[], AcbPeriodScoresParams>;
+  /** ACB (Liga Endesa) — player advanced stats. `GET https://api2.acb.com/api/matchdata/AdvancedStats/player-advanced-stats` */
+  acbPlayerAdvancedStats: Wrapper<Row[], AcbPlayerAdvancedStatsParams>;
+  /** ACB (Liga Endesa) — player box. `GET https://api2.acb.com/api/matchdata/Result/boxscores` */
+  acbPlayerBox: Wrapper<Row[], AcbPlayerBoxParams>;
+  /** ACB (Liga Endesa) — player data. `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-data` */
+  acbPlayerData: Wrapper<Row[], AcbPlayerDataParams>;
+  /** ACB (Liga Endesa) — player matches. `GET https://api2.acb.com/api/seasondata/PlayerProfile/matches` */
+  acbPlayerMatches: Wrapper<Row[], AcbPlayerMatchesParams>;
+  /** ACB (Liga Endesa) — player stats. `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-stats` */
+  acbPlayerStats: Wrapper<Row[], AcbPlayerStatsParams>;
+  /** ACB (Liga Endesa) — player totals. `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-stats` */
+  acbPlayerTotals: Wrapper<Row[], AcbPlayerTotalsParams>;
+  /** ACB (Liga Endesa) — quickfacts. `GET https://api2.acb.com/api/matchdata/Preview/quickfacts` */
+  acbQuickfacts: Wrapper<Row[], AcbQuickfactsParams>;
+  /** ACB (Liga Endesa) — round matches. `GET https://api2.acb.com/api/seasondata/Competition/matches` */
+  acbRoundMatches: Wrapper<Row[], AcbRoundMatchesParams>;
+  /** ACB (Liga Endesa) — search. `GET https://api2.acb.com/api/seasondata/Search/search` */
+  acbSearch: Wrapper<Row[], AcbSearchParams>;
+  /** ACB (Liga Endesa) — season leaders. `GET https://api2.acb.com/api/matchdata/Preview/season-leaders` */
+  acbSeasonLeaders: Wrapper<Row[], AcbSeasonLeadersParams>;
+  /** ACB (Liga Endesa) — serie. `GET https://api2.acb.com/api/matchdata/Overview/serie` */
+  acbSerie: Wrapper<Row[], AcbSerieParams>;
+  /** ACB (Liga Endesa) — shots. `GET https://api2.acb.com/api/matchdata/MatchShots/match-shots` */
+  acbShots: Wrapper<Row[], AcbShotsParams>;
+  /** ACB (Liga Endesa) — standings. `GET https://api2.acb.com/api/seasondata/Competition/standings` */
+  acbStandings: Wrapper<Row[], AcbStandingsParams>;
+  /** ACB (Liga Endesa) — standings rounds. `GET https://api2.acb.com/api/seasondata/Competition/standings` */
+  acbStandingsRounds: Wrapper<Row[], AcbStandingsRoundsParams>;
+  /** ACB (Liga Endesa) — team box. `GET https://api2.acb.com/api/matchdata/Result/boxscores` */
+  acbTeamBox: Wrapper<Row[], AcbTeamBoxParams>;
+  /** ACB (Liga Endesa) — team comparison. `GET https://api2.acb.com/api/matchdata/Overview/match-team-comparison` */
+  acbTeamComparison: Wrapper<Row[], AcbTeamComparisonParams>;
+  /** ACB (Liga Endesa) — team leaders. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-leaders` */
+  acbTeamLeaders: Wrapper<Row[], AcbTeamLeadersParams>;
+  /** ACB (Liga Endesa) — team matches. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-matches` */
+  acbTeamMatches: Wrapper<Row[], AcbTeamMatchesParams>;
+  /** ACB (Liga Endesa) — team records. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-records` */
+  acbTeamRecords: Wrapper<Row[], AcbTeamRecordsParams>;
+  /** ACB (Liga Endesa) — teams. `GET https://api2.acb.com/api/seasondata/TeamProfile/teams` */
+  acbTeams: Wrapper<Row[], AcbTeamsParams>;
+  /** ACB (Liga Endesa) — team stats. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-stats` */
+  acbTeamStats: Wrapper<Row[], AcbTeamStatsParams>;
+  /** ACB (Liga Endesa) — team totals. `GET https://api2.acb.com/api/seasondata/TeamProfile/team-stats` */
+  acbTeamTotals: Wrapper<Row[], AcbTeamTotalsParams>;
+}
+
+/** The generated wrappers of `sdv.aquatics` (and their deprecated pre-v4 names). */
+export interface AquaticsWrappers {
+  /** World Aquatics site API — athlete medals. `GET https://api.worldaquatics.com/fina/athletes/{athlete_id}/medals` */
+  world_aquatics_athlete_medals: Wrapper<Row[], WorldAquaticsAthleteMedalsParams>;
+  /** World Aquatics site API — athlete results. `GET https://api.worldaquatics.com/fina/athletes/{athlete_id}/results` */
+  world_aquatics_athlete_results: Wrapper<Row[], WorldAquaticsAthleteResultsParams>;
+  /** World Aquatics site API — athletes. `GET https://api.worldaquatics.com/fina/athletes` */
+  world_aquatics_athletes: Wrapper<Row[], WorldAquaticsAthletesParams>;
+  /** World Aquatics site API — competitions. `GET https://api.worldaquatics.com/fina/competitions` */
+  world_aquatics_competitions: Wrapper<Row[], WorldAquaticsCompetitionsParams>;
+  /** World Aquatics site API — dives. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  world_aquatics_dives: Wrapper<Row[], WorldAquaticsDivesParams>;
+  /** World Aquatics site API — events. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/events` */
+  world_aquatics_events: Wrapper<Row[], WorldAquaticsEventsParams>;
+  /** World Aquatics site API — medalists. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/medals` */
+  world_aquatics_medalists: Wrapper<Row[], WorldAquaticsMedalistsParams>;
+  /** World Aquatics site API — medals. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/medals` */
+  world_aquatics_medals: Wrapper<Row[], WorldAquaticsMedalsParams>;
+  /** World Aquatics site API — open water rankings. `GET https://api.worldaquatics.com/fina/rankings/openWaterSwimming` */
+  world_aquatics_open_water_rankings: Wrapper<Row[], WorldAquaticsOpenWaterRankingsParams>;
+  /** World Aquatics site API — results. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  world_aquatics_results: Wrapper<Row[], WorldAquaticsResultsParams>;
+  /** World Aquatics site API — schedule. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/schedule` */
+  world_aquatics_schedule: Wrapper<Row[], WorldAquaticsScheduleParams>;
+  /** World Aquatics site API — splits. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  world_aquatics_splits: Wrapper<Row[], WorldAquaticsSplitsParams>;
+  /** World Aquatics site API — swimming rankings. `GET https://api.worldaquatics.com/fina/rankings/swimming` */
+  world_aquatics_swimming_rankings: Wrapper<Row[], WorldAquaticsSwimmingRankingsParams>;
+  /** World Aquatics site API — swimming records. `GET https://api.worldaquatics.com/fina/records/SW` */
+  world_aquatics_swimming_records: Wrapper<Row[], WorldAquaticsSwimmingRecordsParams>;
+  /** World Aquatics site API — water polo matches. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  world_aquatics_water_polo_matches: Wrapper<Row[], WorldAquaticsWaterPoloMatchesParams>;
+  /** World Aquatics site API — water polo rankings. `GET https://api.worldaquatics.com/fina/rankings/waterPolo` */
+  world_aquatics_water_polo_rankings: Wrapper<Row[], WorldAquaticsWaterPoloRankingsParams>;
+  /** World Aquatics site API — athlete medals. `GET https://api.worldaquatics.com/fina/athletes/{athlete_id}/medals` */
+  worldAquaticsAthleteMedals: Wrapper<Row[], WorldAquaticsAthleteMedalsParams>;
+  /** World Aquatics site API — athlete results. `GET https://api.worldaquatics.com/fina/athletes/{athlete_id}/results` */
+  worldAquaticsAthleteResults: Wrapper<Row[], WorldAquaticsAthleteResultsParams>;
+  /** World Aquatics site API — athletes. `GET https://api.worldaquatics.com/fina/athletes` */
+  worldAquaticsAthletes: Wrapper<Row[], WorldAquaticsAthletesParams>;
+  /** World Aquatics site API — competitions. `GET https://api.worldaquatics.com/fina/competitions` */
+  worldAquaticsCompetitions: Wrapper<Row[], WorldAquaticsCompetitionsParams>;
+  /** World Aquatics site API — dives. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  worldAquaticsDives: Wrapper<Row[], WorldAquaticsDivesParams>;
+  /** World Aquatics site API — events. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/events` */
+  worldAquaticsEvents: Wrapper<Row[], WorldAquaticsEventsParams>;
+  /** World Aquatics site API — medalists. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/medals` */
+  worldAquaticsMedalists: Wrapper<Row[], WorldAquaticsMedalistsParams>;
+  /** World Aquatics site API — medals. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/medals` */
+  worldAquaticsMedals: Wrapper<Row[], WorldAquaticsMedalsParams>;
+  /** World Aquatics site API — open water rankings. `GET https://api.worldaquatics.com/fina/rankings/openWaterSwimming` */
+  worldAquaticsOpenWaterRankings: Wrapper<Row[], WorldAquaticsOpenWaterRankingsParams>;
+  /** World Aquatics site API — results. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  worldAquaticsResults: Wrapper<Row[], WorldAquaticsResultsParams>;
+  /** World Aquatics site API — schedule. `GET https://api.worldaquatics.com/fina/competitions/{competition_id}/schedule` */
+  worldAquaticsSchedule: Wrapper<Row[], WorldAquaticsScheduleParams>;
+  /** World Aquatics site API — splits. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  worldAquaticsSplits: Wrapper<Row[], WorldAquaticsSplitsParams>;
+  /** World Aquatics site API — swimming rankings. `GET https://api.worldaquatics.com/fina/rankings/swimming` */
+  worldAquaticsSwimmingRankings: Wrapper<Row[], WorldAquaticsSwimmingRankingsParams>;
+  /** World Aquatics site API — swimming records. `GET https://api.worldaquatics.com/fina/records/SW` */
+  worldAquaticsSwimmingRecords: Wrapper<Row[], WorldAquaticsSwimmingRecordsParams>;
+  /** World Aquatics site API — water polo matches. `GET https://api.worldaquatics.com/fina/events/{event_id}` */
+  worldAquaticsWaterPoloMatches: Wrapper<Row[], WorldAquaticsWaterPoloMatchesParams>;
+  /** World Aquatics site API — water polo rankings. `GET https://api.worldaquatics.com/fina/rankings/waterPolo` */
+  worldAquaticsWaterPoloRankings: Wrapper<Row[], WorldAquaticsWaterPoloRankingsParams>;
+}
+
 /** The generated wrappers of `sdv.asa` (and their deprecated pre-v4 names). */
 export interface AsaWrappers {
   /** American Soccer Analysis — games. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/games` */
@@ -2586,8 +5003,328 @@ export interface AsaWrappers {
   asaTeamsXpass: Wrapper<AsaTeamsXpassRow[], AsaTeamsXpassParams>;
 }
 
+/** The generated wrappers of `sdv.atrium` (and their deprecated pre-v4 names). */
+export interface AtriumWrappers {
+  /** Sportradar Atrium embed API — box score. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atrium_box_score: Wrapper<Row[], AtriumBoxScoreParams>;
+  /** Sportradar Atrium embed API — competition player stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_competition_persons` */
+  atrium_competition_player_stats: Wrapper<Row[], AtriumCompetitionPlayerStatsParams>;
+  /** Sportradar Atrium embed API — competition team stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_competition_entities` */
+  atrium_competition_team_stats: Wrapper<Row[], AtriumCompetitionTeamStatsParams>;
+  /** Sportradar Atrium embed API — fixture. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atrium_fixture: Wrapper<Row[], AtriumFixtureParams>;
+  /** Sportradar Atrium embed API — fixture periods. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atrium_fixture_periods: Wrapper<Row[], AtriumFixturePeriodsParams>;
+  /** Sportradar Atrium embed API — fixtures. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixtures` */
+  atrium_fixtures: Wrapper<Row[], AtriumFixturesParams>;
+  /** Sportradar Atrium embed API — fixtures ribbon. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixtures_ribbon` */
+  atrium_fixtures_ribbon: Wrapper<Row[], AtriumFixturesRibbonParams>;
+  /** Sportradar Atrium embed API — leaders. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_leaders` */
+  atrium_leaders: Wrapper<Row[], AtriumLeadersParams>;
+  /** Sportradar Atrium embed API — pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atrium_pbp: Wrapper<Row[], AtriumPbpParams>;
+  /** Sportradar Atrium embed API — player. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/person_detail` */
+  atrium_player: Wrapper<Row[], AtriumPlayerParams>;
+  /** Sportradar Atrium embed API — player game log. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/person_detail` */
+  atrium_player_game_log: Wrapper<Row[], AtriumPlayerGameLogParams>;
+  /** Sportradar Atrium embed API — player seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/person_detail` */
+  atrium_player_seasons: Wrapper<Row[], AtriumPlayerSeasonsParams>;
+  /** Sportradar Atrium embed API — player stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_persons` */
+  atrium_player_stats: Wrapper<Row[], AtriumPlayerStatsParams>;
+  /** Sportradar Atrium embed API — players. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/persons` */
+  atrium_players: Wrapper<Row[], AtriumPlayersParams>;
+  /** Sportradar Atrium embed API — seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixtures` */
+  atrium_seasons: Wrapper<Row[], AtriumSeasonsParams>;
+  /** Sportradar Atrium embed API — shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atrium_shots: Wrapper<Row[], AtriumShotsParams>;
+  /** Sportradar Atrium embed API — standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/standings` */
+  atrium_standings: Wrapper<Row[], AtriumStandingsParams>;
+  /** Sportradar Atrium embed API — standings summary. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/standings_fragment` */
+  atrium_standings_summary: Wrapper<Row[], AtriumStandingsSummaryParams>;
+  /** Sportradar Atrium embed API — team. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/entity_detail` */
+  atrium_team: Wrapper<Row[], AtriumTeamParams>;
+  /** Sportradar Atrium embed API — team box score. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atrium_team_box_score: Wrapper<Row[], AtriumTeamBoxScoreParams>;
+  /** Sportradar Atrium embed API — team stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_entities` */
+  atrium_team_stats: Wrapper<Row[], AtriumTeamStatsParams>;
+  /** Sportradar Atrium embed API — teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/entities` */
+  atrium_teams: Wrapper<Row[], AtriumTeamsParams>;
+  /** Sportradar Atrium embed API — box score. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atriumBoxScore: Wrapper<Row[], AtriumBoxScoreParams>;
+  /** Sportradar Atrium embed API — competition player stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_competition_persons` */
+  atriumCompetitionPlayerStats: Wrapper<Row[], AtriumCompetitionPlayerStatsParams>;
+  /** Sportradar Atrium embed API — competition team stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_competition_entities` */
+  atriumCompetitionTeamStats: Wrapper<Row[], AtriumCompetitionTeamStatsParams>;
+  /** Sportradar Atrium embed API — fixture. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atriumFixture: Wrapper<Row[], AtriumFixtureParams>;
+  /** Sportradar Atrium embed API — fixture periods. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atriumFixturePeriods: Wrapper<Row[], AtriumFixturePeriodsParams>;
+  /** Sportradar Atrium embed API — fixtures. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixtures` */
+  atriumFixtures: Wrapper<Row[], AtriumFixturesParams>;
+  /** Sportradar Atrium embed API — fixtures ribbon. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixtures_ribbon` */
+  atriumFixturesRibbon: Wrapper<Row[], AtriumFixturesRibbonParams>;
+  /** Sportradar Atrium embed API — leaders. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_leaders` */
+  atriumLeaders: Wrapper<Row[], AtriumLeadersParams>;
+  /** Sportradar Atrium embed API — pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atriumPbp: Wrapper<Row[], AtriumPbpParams>;
+  /** Sportradar Atrium embed API — player. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/person_detail` */
+  atriumPlayer: Wrapper<Row[], AtriumPlayerParams>;
+  /** Sportradar Atrium embed API — player game log. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/person_detail` */
+  atriumPlayerGameLog: Wrapper<Row[], AtriumPlayerGameLogParams>;
+  /** Sportradar Atrium embed API — players. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/persons` */
+  atriumPlayers: Wrapper<Row[], AtriumPlayersParams>;
+  /** Sportradar Atrium embed API — player seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/person_detail` */
+  atriumPlayerSeasons: Wrapper<Row[], AtriumPlayerSeasonsParams>;
+  /** Sportradar Atrium embed API — player stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_persons` */
+  atriumPlayerStats: Wrapper<Row[], AtriumPlayerStatsParams>;
+  /** Sportradar Atrium embed API — seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixtures` */
+  atriumSeasons: Wrapper<Row[], AtriumSeasonsParams>;
+  /** Sportradar Atrium embed API — shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atriumShots: Wrapper<Row[], AtriumShotsParams>;
+  /** Sportradar Atrium embed API — standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/standings` */
+  atriumStandings: Wrapper<Row[], AtriumStandingsParams>;
+  /** Sportradar Atrium embed API — standings summary. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/standings_fragment` */
+  atriumStandingsSummary: Wrapper<Row[], AtriumStandingsSummaryParams>;
+  /** Sportradar Atrium embed API — team. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/entity_detail` */
+  atriumTeam: Wrapper<Row[], AtriumTeamParams>;
+  /** Sportradar Atrium embed API — team box score. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/fixture_detail` */
+  atriumTeamBoxScore: Wrapper<Row[], AtriumTeamBoxScoreParams>;
+  /** Sportradar Atrium embed API — teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/entities` */
+  atriumTeams: Wrapper<Row[], AtriumTeamsParams>;
+  /** Sportradar Atrium embed API — team stats. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/statistics_entities` */
+  atriumTeamStats: Wrapper<Row[], AtriumTeamStatsParams>;
+  /** Sportradar Atrium embed API — lmb pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmb_pbp: Wrapper<Row[], LmbPbpParams>;
+  /** Sportradar Atrium embed API — lmb player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmb_player_box: Wrapper<Row[], LmbPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lmb schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixtures` */
+  lmb_schedule: Wrapper<Row[], LmbScheduleParams>;
+  /** Sportradar Atrium embed API — lmb seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixtures` */
+  lmb_seasons: Wrapper<Row[], LmbSeasonsParams>;
+  /** Sportradar Atrium embed API — lmb shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmb_shots: Wrapper<Row[], LmbShotsParams>;
+  /** Sportradar Atrium embed API — lmb standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/standings` */
+  lmb_standings: Wrapper<Row[], LmbStandingsParams>;
+  /** Sportradar Atrium embed API — lmb team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmb_team_box: Wrapper<Row[], LmbTeamBoxParams>;
+  /** Sportradar Atrium embed API — lmb teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/entities` */
+  lmb_teams: Wrapper<Row[], LmbTeamsParams>;
+  /** Sportradar Atrium embed API — lmb pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmbPbp: Wrapper<Row[], LmbPbpParams>;
+  /** Sportradar Atrium embed API — lmb player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmbPlayerBox: Wrapper<Row[], LmbPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lmb schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixtures` */
+  lmbSchedule: Wrapper<Row[], LmbScheduleParams>;
+  /** Sportradar Atrium embed API — lmb seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixtures` */
+  lmbSeasons: Wrapper<Row[], LmbSeasonsParams>;
+  /** Sportradar Atrium embed API — lmb shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmbShots: Wrapper<Row[], LmbShotsParams>;
+  /** Sportradar Atrium embed API — lmb standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/standings` */
+  lmbStandings: Wrapper<Row[], LmbStandingsParams>;
+  /** Sportradar Atrium embed API — lmb team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/fixture_detail` */
+  lmbTeamBox: Wrapper<Row[], LmbTeamBoxParams>;
+  /** Sportradar Atrium embed API — lmb teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/13/entities` */
+  lmbTeams: Wrapper<Row[], LmbTeamsParams>;
+  /** Sportradar Atrium embed API — lnb pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnb_pbp: Wrapper<Row[], LnbPbpParams>;
+  /** Sportradar Atrium embed API — lnb player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnb_player_box: Wrapper<Row[], LnbPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lnb schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixtures` */
+  lnb_schedule: Wrapper<Row[], LnbScheduleParams>;
+  /** Sportradar Atrium embed API — lnb seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixtures` */
+  lnb_seasons: Wrapper<Row[], LnbSeasonsParams>;
+  /** Sportradar Atrium embed API — lnb shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnb_shots: Wrapper<Row[], LnbShotsParams>;
+  /** Sportradar Atrium embed API — lnb standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/standings` */
+  lnb_standings: Wrapper<Row[], LnbStandingsParams>;
+  /** Sportradar Atrium embed API — lnb team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnb_team_box: Wrapper<Row[], LnbTeamBoxParams>;
+  /** Sportradar Atrium embed API — lnb teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/entities` */
+  lnb_teams: Wrapper<Row[], LnbTeamsParams>;
+  /** Sportradar Atrium embed API — lnbp pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbp_pbp: Wrapper<Row[], LnbpPbpParams>;
+  /** Sportradar Atrium embed API — lnbp player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbp_player_box: Wrapper<Row[], LnbpPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lnbp schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixtures` */
+  lnbp_schedule: Wrapper<Row[], LnbpScheduleParams>;
+  /** Sportradar Atrium embed API — lnbp seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixtures` */
+  lnbp_seasons: Wrapper<Row[], LnbpSeasonsParams>;
+  /** Sportradar Atrium embed API — lnbp shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbp_shots: Wrapper<Row[], LnbpShotsParams>;
+  /** Sportradar Atrium embed API — lnbp standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/standings` */
+  lnbp_standings: Wrapper<Row[], LnbpStandingsParams>;
+  /** Sportradar Atrium embed API — lnbp team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbp_team_box: Wrapper<Row[], LnbpTeamBoxParams>;
+  /** Sportradar Atrium embed API — lnbp teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/entities` */
+  lnbp_teams: Wrapper<Row[], LnbpTeamsParams>;
+  /** Sportradar Atrium embed API — lnb pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnbPbp: Wrapper<Row[], LnbPbpParams>;
+  /** Sportradar Atrium embed API — lnb player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnbPlayerBox: Wrapper<Row[], LnbPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lnbp pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbpPbp: Wrapper<Row[], LnbpPbpParams>;
+  /** Sportradar Atrium embed API — lnbp player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbpPlayerBox: Wrapper<Row[], LnbpPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lnbp schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixtures` */
+  lnbpSchedule: Wrapper<Row[], LnbpScheduleParams>;
+  /** Sportradar Atrium embed API — lnbp seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixtures` */
+  lnbpSeasons: Wrapper<Row[], LnbpSeasonsParams>;
+  /** Sportradar Atrium embed API — lnbp shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbpShots: Wrapper<Row[], LnbpShotsParams>;
+  /** Sportradar Atrium embed API — lnbp standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/standings` */
+  lnbpStandings: Wrapper<Row[], LnbpStandingsParams>;
+  /** Sportradar Atrium embed API — lnbp team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/fixture_detail` */
+  lnbpTeamBox: Wrapper<Row[], LnbpTeamBoxParams>;
+  /** Sportradar Atrium embed API — lnbp teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/14/entities` */
+  lnbpTeams: Wrapper<Row[], LnbpTeamsParams>;
+  /** Sportradar Atrium embed API — lnb schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixtures` */
+  lnbSchedule: Wrapper<Row[], LnbScheduleParams>;
+  /** Sportradar Atrium embed API — lnb seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixtures` */
+  lnbSeasons: Wrapper<Row[], LnbSeasonsParams>;
+  /** Sportradar Atrium embed API — lnb shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnbShots: Wrapper<Row[], LnbShotsParams>;
+  /** Sportradar Atrium embed API — lnb standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/standings` */
+  lnbStandings: Wrapper<Row[], LnbStandingsParams>;
+  /** Sportradar Atrium embed API — lnb team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail` */
+  lnbTeamBox: Wrapper<Row[], LnbTeamBoxParams>;
+  /** Sportradar Atrium embed API — lnb teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/12/entities` */
+  lnbTeams: Wrapper<Row[], LnbTeamsParams>;
+  /** Sportradar Atrium embed API — lpb pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpb_pbp: Wrapper<Row[], LpbPbpParams>;
+  /** Sportradar Atrium embed API — lpb player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpb_player_box: Wrapper<Row[], LpbPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lpb schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixtures` */
+  lpb_schedule: Wrapper<Row[], LpbScheduleParams>;
+  /** Sportradar Atrium embed API — lpb seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixtures` */
+  lpb_seasons: Wrapper<Row[], LpbSeasonsParams>;
+  /** Sportradar Atrium embed API — lpb shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpb_shots: Wrapper<Row[], LpbShotsParams>;
+  /** Sportradar Atrium embed API — lpb standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/standings` */
+  lpb_standings: Wrapper<Row[], LpbStandingsParams>;
+  /** Sportradar Atrium embed API — lpb team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpb_team_box: Wrapper<Row[], LpbTeamBoxParams>;
+  /** Sportradar Atrium embed API — lpb teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/entities` */
+  lpb_teams: Wrapper<Row[], LpbTeamsParams>;
+  /** Sportradar Atrium embed API — lpb pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpbPbp: Wrapper<Row[], LpbPbpParams>;
+  /** Sportradar Atrium embed API — lpb player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpbPlayerBox: Wrapper<Row[], LpbPlayerBoxParams>;
+  /** Sportradar Atrium embed API — lpb schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixtures` */
+  lpbSchedule: Wrapper<Row[], LpbScheduleParams>;
+  /** Sportradar Atrium embed API — lpb seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixtures` */
+  lpbSeasons: Wrapper<Row[], LpbSeasonsParams>;
+  /** Sportradar Atrium embed API — lpb shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpbShots: Wrapper<Row[], LpbShotsParams>;
+  /** Sportradar Atrium embed API — lpb standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/standings` */
+  lpbStandings: Wrapper<Row[], LpbStandingsParams>;
+  /** Sportradar Atrium embed API — lpb team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/fixture_detail` */
+  lpbTeamBox: Wrapper<Row[], LpbTeamBoxParams>;
+  /** Sportradar Atrium embed API — lpb teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/22/entities` */
+  lpbTeams: Wrapper<Row[], LpbTeamsParams>;
+  /** Sportradar Atrium embed API — nbl1 pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1_pbp: Wrapper<Row[], Nbl1PbpParams>;
+  /** Sportradar Atrium embed API — nbl1 player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1_player_box: Wrapper<Row[], Nbl1PlayerBoxParams>;
+  /** Sportradar Atrium embed API — nbl1 schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixtures` */
+  nbl1_schedule: Wrapper<Row[], Nbl1ScheduleParams>;
+  /** Sportradar Atrium embed API — nbl1 seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixtures` */
+  nbl1_seasons: Wrapper<Row[], Nbl1SeasonsParams>;
+  /** Sportradar Atrium embed API — nbl1 shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1_shots: Wrapper<Row[], Nbl1ShotsParams>;
+  /** Sportradar Atrium embed API — nbl1 standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/standings` */
+  nbl1_standings: Wrapper<Row[], Nbl1StandingsParams>;
+  /** Sportradar Atrium embed API — nbl1 team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1_team_box: Wrapper<Row[], Nbl1TeamBoxParams>;
+  /** Sportradar Atrium embed API — nbl1 teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/entities` */
+  nbl1_teams: Wrapper<Row[], Nbl1TeamsParams>;
+  /** Sportradar Atrium embed API — nbl1 pbp. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1Pbp: Wrapper<Row[], Nbl1PbpParams>;
+  /** Sportradar Atrium embed API — nbl1 player box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1PlayerBox: Wrapper<Row[], Nbl1PlayerBoxParams>;
+  /** Sportradar Atrium embed API — nbl1 schedule. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixtures` */
+  nbl1Schedule: Wrapper<Row[], Nbl1ScheduleParams>;
+  /** Sportradar Atrium embed API — nbl1 seasons. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixtures` */
+  nbl1Seasons: Wrapper<Row[], Nbl1SeasonsParams>;
+  /** Sportradar Atrium embed API — nbl1 shots. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1Shots: Wrapper<Row[], Nbl1ShotsParams>;
+  /** Sportradar Atrium embed API — nbl1 standings. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/standings` */
+  nbl1Standings: Wrapper<Row[], Nbl1StandingsParams>;
+  /** Sportradar Atrium embed API — nbl1 team box. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/fixture_detail` */
+  nbl1TeamBox: Wrapper<Row[], Nbl1TeamBoxParams>;
+  /** Sportradar Atrium embed API — nbl1 teams. `GET https://embed-api.eui.connect.sportradar.com/v1/embed/3/entities` */
+  nbl1Teams: Wrapper<Row[], Nbl1TeamsParams>;
+}
+
+/** The generated wrappers of `sdv.ausl` (and their deprecated pre-v4 names). */
+export interface AuslWrappers {
+  /** AUSL site — player batting. `GET https://theausl.com/{season}/stats` */
+  ausl_player_batting: Wrapper<Row[], AuslPlayerBattingParams>;
+  /** AUSL site — player fielding. `GET https://theausl.com/{season}/stats/fielding` */
+  ausl_player_fielding: Wrapper<Row[], AuslPlayerFieldingParams>;
+  /** AUSL site — player pitching. `GET https://theausl.com/{season}/stats/pitching` */
+  ausl_player_pitching: Wrapper<Row[], AuslPlayerPitchingParams>;
+  /** AUSL site — schedule. `GET https://theausl.com/{season}/schedule` */
+  ausl_schedule: Wrapper<Row[], AuslScheduleParams>;
+  /** AUSL site — standings. `GET https://theausl.com/{season}/standings` */
+  ausl_standings: Wrapper<Row[], AuslStandingsParams>;
+  /** AUSL site — team batting. `GET https://theausl.com/{season}/stats/team/batting` */
+  ausl_team_batting: Wrapper<Row[], AuslTeamBattingParams>;
+  /** AUSL site — team fielding. `GET https://theausl.com/{season}/stats/team/fielding` */
+  ausl_team_fielding: Wrapper<Row[], AuslTeamFieldingParams>;
+  /** AUSL site — team pitching. `GET https://theausl.com/{season}/stats/team/pitching` */
+  ausl_team_pitching: Wrapper<Row[], AuslTeamPitchingParams>;
+  /** AUSL site — player batting. `GET https://theausl.com/{season}/stats` */
+  auslPlayerBatting: Wrapper<Row[], AuslPlayerBattingParams>;
+  /** AUSL site — player fielding. `GET https://theausl.com/{season}/stats/fielding` */
+  auslPlayerFielding: Wrapper<Row[], AuslPlayerFieldingParams>;
+  /** AUSL site — player pitching. `GET https://theausl.com/{season}/stats/pitching` */
+  auslPlayerPitching: Wrapper<Row[], AuslPlayerPitchingParams>;
+  /** AUSL site — schedule. `GET https://theausl.com/{season}/schedule` */
+  auslSchedule: Wrapper<Row[], AuslScheduleParams>;
+  /** AUSL site — standings. `GET https://theausl.com/{season}/standings` */
+  auslStandings: Wrapper<Row[], AuslStandingsParams>;
+  /** AUSL site — team batting. `GET https://theausl.com/{season}/stats/team/batting` */
+  auslTeamBatting: Wrapper<Row[], AuslTeamBattingParams>;
+  /** AUSL site — team fielding. `GET https://theausl.com/{season}/stats/team/fielding` */
+  auslTeamFielding: Wrapper<Row[], AuslTeamFieldingParams>;
+  /** AUSL site — team pitching. `GET https://theausl.com/{season}/stats/team/pitching` */
+  auslTeamPitching: Wrapper<Row[], AuslTeamPitchingParams>;
+}
+
 /** The generated wrappers of `sdv.australian_football` (and their deprecated pre-v4 names). */
 export interface AustralianFootballWrappers {
+  /** AFL API v2 — competitions. `GET https://aflapi.afl.com.au/afl/v2/competitions` */
+  afl_competitions: Wrapper<Row[], AflCompetitionsParams>;
+  /** AFL API v2 — ladder. `GET https://aflapi.afl.com.au/afl/v2/compseasons/{comp_season_id}/ladders` */
+  afl_ladder: Wrapper<Row[], AflLadderParams>;
+  /** AFL API v2 — matches. `GET https://aflapi.afl.com.au/afl/v2/matches` */
+  afl_matches: Wrapper<Row[], AflMatchesParams>;
+  /** AFL API v2 — rounds. `GET https://aflapi.afl.com.au/afl/v2/compseasons/{comp_season_id}/rounds` */
+  afl_rounds: Wrapper<Row[], AflRoundsParams>;
+  /** AFL API v2 — seasons. `GET https://aflapi.afl.com.au/afl/v2/competitions/{competition_id}/compseasons` */
+  afl_seasons: Wrapper<Row[], AflSeasonsParams>;
+  /** AFL API v2 — squad. `GET https://aflapi.afl.com.au/afl/v2/squads` */
+  afl_squad: Wrapper<Row[], AflSquadParams>;
+  /** AFL API v2 — teams. `GET https://aflapi.afl.com.au/afl/v2/teams` */
+  afl_teams: Wrapper<Row[], AflTeamsParams>;
+  /** AFL API v2 — venues. `GET https://aflapi.afl.com.au/afl/v2/venues` */
+  afl_venues: Wrapper<Row[], AflVenuesParams>;
+  /** AFL API v2 — competitions. `GET https://aflapi.afl.com.au/afl/v2/competitions` */
+  aflCompetitions: Wrapper<Row[], AflCompetitionsParams>;
+  /** AFL API v2 — ladder. `GET https://aflapi.afl.com.au/afl/v2/compseasons/{comp_season_id}/ladders` */
+  aflLadder: Wrapper<Row[], AflLadderParams>;
+  /** AFL API v2 — matches. `GET https://aflapi.afl.com.au/afl/v2/matches` */
+  aflMatches: Wrapper<Row[], AflMatchesParams>;
+  /** AFL API v2 — rounds. `GET https://aflapi.afl.com.au/afl/v2/compseasons/{comp_season_id}/rounds` */
+  aflRounds: Wrapper<Row[], AflRoundsParams>;
+  /** AFL API v2 — seasons. `GET https://aflapi.afl.com.au/afl/v2/competitions/{competition_id}/compseasons` */
+  aflSeasons: Wrapper<Row[], AflSeasonsParams>;
+  /** AFL API v2 — squad. `GET https://aflapi.afl.com.au/afl/v2/squads` */
+  aflSquad: Wrapper<Row[], AflSquadParams>;
+  /** AFL API v2 — teams. `GET https://aflapi.afl.com.au/afl/v2/teams` */
+  aflTeams: Wrapper<Row[], AflTeamsParams>;
+  /** AFL API v2 — venues. `GET https://aflapi.afl.com.au/afl/v2/venues` */
+  aflVenues: Wrapper<Row[], AflVenuesParams>;
   /** AUSTRALIAN_FOOTBALL — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}` */
   espn_australian_football_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
   /** AUSTRALIAN_FOOTBALL — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}` */
@@ -2732,6 +5469,246 @@ export interface AustralianFootballWrappers {
   espnAustralianFootballVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** AUSTRALIAN_FOOTBALL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/venues` */
   espnAustralianFootballVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** Squiggle API — games. `GET https://api.squiggle.com.au/` */
+  squiggle_games: Wrapper<Row[], SquiggleGamesParams>;
+  /** Squiggle API — power rankings. `GET https://api.squiggle.com.au/` */
+  squiggle_power_rankings: Wrapper<Row[], SquigglePowerRankingsParams>;
+  /** Squiggle API — projected ladder. `GET https://api.squiggle.com.au/` */
+  squiggle_projected_ladder: Wrapper<Row[], SquiggleProjectedLadderParams>;
+  /** Squiggle API — sources. `GET https://api.squiggle.com.au/` */
+  squiggle_sources: Wrapper<Row[], SquiggleSourcesParams>;
+  /** Squiggle API — standings. `GET https://api.squiggle.com.au/` */
+  squiggle_standings: Wrapper<Row[], SquiggleStandingsParams>;
+  /** Squiggle API — teams. `GET https://api.squiggle.com.au/` */
+  squiggle_teams: Wrapper<Row[], SquiggleTeamsParams>;
+  /** Squiggle API — tips. `GET https://api.squiggle.com.au/` */
+  squiggle_tips: Wrapper<Row[], SquiggleTipsParams>;
+  /** Squiggle API — games. `GET https://api.squiggle.com.au/` */
+  squiggleGames: Wrapper<Row[], SquiggleGamesParams>;
+  /** Squiggle API — power rankings. `GET https://api.squiggle.com.au/` */
+  squigglePowerRankings: Wrapper<Row[], SquigglePowerRankingsParams>;
+  /** Squiggle API — projected ladder. `GET https://api.squiggle.com.au/` */
+  squiggleProjectedLadder: Wrapper<Row[], SquiggleProjectedLadderParams>;
+  /** Squiggle API — sources. `GET https://api.squiggle.com.au/` */
+  squiggleSources: Wrapper<Row[], SquiggleSourcesParams>;
+  /** Squiggle API — standings. `GET https://api.squiggle.com.au/` */
+  squiggleStandings: Wrapper<Row[], SquiggleStandingsParams>;
+  /** Squiggle API — teams. `GET https://api.squiggle.com.au/` */
+  squiggleTeams: Wrapper<Row[], SquiggleTeamsParams>;
+  /** Squiggle API — tips. `GET https://api.squiggle.com.au/` */
+  squiggleTips: Wrapper<Row[], SquiggleTipsParams>;
+}
+
+/** The generated wrappers of `sdv.bleague` (and their deprecated pre-v4 names). */
+export interface BleagueWrappers {
+  /** B.LEAGUE (Japan) — game info. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_game_info: Wrapper<Row[], BleagueGameInfoParams>;
+  /** B.LEAGUE (Japan) — leaders. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_leaders: Wrapper<Row[], BleagueLeadersParams>;
+  /** B.LEAGUE (Japan) — pbp. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_pbp: Wrapper<Row[], BleaguePbpParams>;
+  /** B.LEAGUE (Japan) — period scores. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_period_scores: Wrapper<Row[], BleaguePeriodScoresParams>;
+  /** B.LEAGUE (Japan) — player box. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_player_box: Wrapper<Row[], BleaguePlayerBoxParams>;
+  /** B.LEAGUE (Japan) — schedule. `GET https://www.bleague.jp/schedule/` */
+  bleague_schedule: Wrapper<Row[], BleagueScheduleParams>;
+  /** B.LEAGUE (Japan) — schedule clubs. `GET https://www.bleague.jp/schedule/` */
+  bleague_schedule_clubs: Wrapper<Row[], BleagueScheduleClubsParams>;
+  /** B.LEAGUE (Japan) — schedule days. `GET https://www.bleague.jp/schedule/` */
+  bleague_schedule_days: Wrapper<Row[], BleagueScheduleDaysParams>;
+  /** B.LEAGUE (Japan) — schedule events. `GET https://www.bleague.jp/schedule/` */
+  bleague_schedule_events: Wrapper<Row[], BleagueScheduleEventsParams>;
+  /** B.LEAGUE (Japan) — score track. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_score_track: Wrapper<Row[], BleagueScoreTrackParams>;
+  /** B.LEAGUE (Japan) — shots. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_shots: Wrapper<Row[], BleagueShotsParams>;
+  /** B.LEAGUE (Japan) — standings. `GET https://www.bleague.jp/standings/` */
+  bleague_standings: Wrapper<Row[], BleagueStandingsParams>;
+  /** B.LEAGUE (Japan) — team box. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_team_box: Wrapper<Row[], BleagueTeamBoxParams>;
+  /** B.LEAGUE (Japan) — team summary. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleague_team_summary: Wrapper<Row[], BleagueTeamSummaryParams>;
+  /** B.LEAGUE (Japan) — game info. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleagueGameInfo: Wrapper<Row[], BleagueGameInfoParams>;
+  /** B.LEAGUE (Japan) — leaders. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleagueLeaders: Wrapper<Row[], BleagueLeadersParams>;
+  /** B.LEAGUE (Japan) — pbp. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleaguePbp: Wrapper<Row[], BleaguePbpParams>;
+  /** B.LEAGUE (Japan) — period scores. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleaguePeriodScores: Wrapper<Row[], BleaguePeriodScoresParams>;
+  /** B.LEAGUE (Japan) — player box. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleaguePlayerBox: Wrapper<Row[], BleaguePlayerBoxParams>;
+  /** B.LEAGUE (Japan) — schedule. `GET https://www.bleague.jp/schedule/` */
+  bleagueSchedule: Wrapper<Row[], BleagueScheduleParams>;
+  /** B.LEAGUE (Japan) — schedule clubs. `GET https://www.bleague.jp/schedule/` */
+  bleagueScheduleClubs: Wrapper<Row[], BleagueScheduleClubsParams>;
+  /** B.LEAGUE (Japan) — schedule days. `GET https://www.bleague.jp/schedule/` */
+  bleagueScheduleDays: Wrapper<Row[], BleagueScheduleDaysParams>;
+  /** B.LEAGUE (Japan) — schedule events. `GET https://www.bleague.jp/schedule/` */
+  bleagueScheduleEvents: Wrapper<Row[], BleagueScheduleEventsParams>;
+  /** B.LEAGUE (Japan) — score track. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleagueScoreTrack: Wrapper<Row[], BleagueScoreTrackParams>;
+  /** B.LEAGUE (Japan) — shots. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleagueShots: Wrapper<Row[], BleagueShotsParams>;
+  /** B.LEAGUE (Japan) — standings. `GET https://www.bleague.jp/standings/` */
+  bleagueStandings: Wrapper<Row[], BleagueStandingsParams>;
+  /** B.LEAGUE (Japan) — team box. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleagueTeamBox: Wrapper<Row[], BleagueTeamBoxParams>;
+  /** B.LEAGUE (Japan) — team summary. `GET https://b-league.s3.amazonaws.com/web_json/contexts/{schedule_key}` */
+  bleagueTeamSummary: Wrapper<Row[], BleagueTeamSummaryParams>;
+}
+
+/** The generated wrappers of `sdv.bnxt` (and their deprecated pre-v4 names). */
+export interface BnxtWrappers {
+  /** BNXT League (Sportpress) — club seasons. `GET https://bnxt.sportpress.info/api/v1/competition-team/club/seasons` */
+  sportpress_club_seasons: Wrapper<Row[], SportpressClubSeasonsParams>;
+  /** BNXT League (Sportpress) — competition staff. `GET https://bnxt.sportpress.info/api/v1/competition-team/all` */
+  sportpress_competition_staff: Wrapper<Row[], SportpressCompetitionStaffParams>;
+  /** BNXT League (Sportpress) — competition teams. `GET https://bnxt.sportpress.info/api/v1/competition-team/all` */
+  sportpress_competition_teams: Wrapper<Row[], SportpressCompetitionTeamsParams>;
+  /** BNXT League (Sportpress) — game box. `GET https://bnxt.sportpress.info/api/v1/boxscore/game/{competition_id}/{game_id}` */
+  sportpress_game_box: Wrapper<Row[], SportpressGameBoxParams>;
+  /** BNXT League (Sportpress) — game film. `GET https://bnxt.sportpress.info/api/v1/film/game/{competition_id}/{game_id}` */
+  sportpress_game_film: Wrapper<Row[], SportpressGameFilmParams>;
+  /** BNXT League (Sportpress) — game find. `GET https://bnxt.sportpress.info/api/v1/schedule/find/{game_id}` */
+  sportpress_game_find: Wrapper<Row[], SportpressGameFindParams>;
+  /** BNXT League (Sportpress) — game leaders. `GET https://bnxt.sportpress.info/api/v1/schedule/overview/{game_id}` */
+  sportpress_game_leaders: Wrapper<Row[], SportpressGameLeadersParams>;
+  /** BNXT League (Sportpress) — game overview. `GET https://bnxt.sportpress.info/api/v1/schedule/overview/{game_id}` */
+  sportpress_game_overview: Wrapper<Row[], SportpressGameOverviewParams>;
+  /** BNXT League (Sportpress) — game periods. `GET https://bnxt.sportpress.info/api/v1/schedule/find/{game_id}` */
+  sportpress_game_periods: Wrapper<Row[], SportpressGamePeriodsParams>;
+  /** BNXT League (Sportpress) — game slider. `GET https://bnxt.sportpress.info/api/v1/schedule/game-slider/{competition_id}` */
+  sportpress_game_slider: Wrapper<Row[], SportpressGameSliderParams>;
+  /** BNXT League (Sportpress) — game team box. `GET https://bnxt.sportpress.info/api/v1/boxscore/game/{competition_id}/{game_id}` */
+  sportpress_game_team_box: Wrapper<Row[], SportpressGameTeamBoxParams>;
+  /** BNXT League (Sportpress) — game top performers. `GET https://bnxt.sportpress.info/api/v1/schedule/overview/{game_id}` */
+  sportpress_game_top_performers: Wrapper<Row[], SportpressGameTopPerformersParams>;
+  /** BNXT League (Sportpress) — nationality codes. `GET https://bnxt.sportpress.info/api/v1/roster/season-nationality-codes/{season}` */
+  sportpress_nationality_codes: Wrapper<Row[], SportpressNationalityCodesParams>;
+  /** BNXT League (Sportpress) — phases. `GET https://bnxt.sportpress.info/api/v1/phase/season/{season}` */
+  sportpress_phases: Wrapper<Row[], SportpressPhasesParams>;
+  /** BNXT League (Sportpress) — player career. `GET https://bnxt.sportpress.info/api/v1/player/career-averages/{roster_id}` */
+  sportpress_player_career: Wrapper<Row[], SportpressPlayerCareerParams>;
+  /** BNXT League (Sportpress) — player games. `GET https://bnxt.sportpress.info/api/v1/boxscore/player/season-games/{roster_id}` */
+  sportpress_player_games: Wrapper<Row[], SportpressPlayerGamesParams>;
+  /** BNXT League (Sportpress) — player rankings. `GET https://bnxt.sportpress.info/api/v1/player/average-rankings/{competition_id}` */
+  sportpress_player_rankings: Wrapper<Row[], SportpressPlayerRankingsParams>;
+  /** BNXT League (Sportpress) — referees. `GET https://bnxt.sportpress.info/api/v1/staff/list` */
+  sportpress_referees: Wrapper<Row[], SportpressRefereesParams>;
+  /** BNXT League (Sportpress) — roster find. `GET https://bnxt.sportpress.info/api/v1/roster/find/{roster_id}` */
+  sportpress_roster_find: Wrapper<Row[], SportpressRosterFindParams>;
+  /** BNXT League (Sportpress) — schedule. `GET https://bnxt.sportpress.info/api/v1/schedule/club/{season}` */
+  sportpress_schedule: Wrapper<Row[], SportpressScheduleParams>;
+  /** BNXT League (Sportpress) — season roster. `GET https://bnxt.sportpress.info/api/v1/roster/season-players/{season}` */
+  sportpress_season_roster: Wrapper<Row[], SportpressSeasonRosterParams>;
+  /** BNXT League (Sportpress) — standings. `GET https://bnxt.sportpress.info/api/v1/standings/competition/{competition_id}/phase/{phase_id}` */
+  sportpress_standings: Wrapper<Row[], SportpressStandingsParams>;
+  /** BNXT League (Sportpress) — team find. `GET https://bnxt.sportpress.info/api/v1/competition-team/find/{competition_team_id}` */
+  sportpress_team_find: Wrapper<Row[], SportpressTeamFindParams>;
+  /** BNXT League (Sportpress) — team games. `GET https://bnxt.sportpress.info/api/v1/competition-team/statistics-by-game/total/{competition_team_id}` */
+  sportpress_team_games: Wrapper<Row[], SportpressTeamGamesParams>;
+  /** BNXT League (Sportpress) — team player averages. `GET https://bnxt.sportpress.info/api/v1/competition-team/player-averages/{competition_team_id}` */
+  sportpress_team_player_averages: Wrapper<Row[], SportpressTeamPlayerAveragesParams>;
+  /** BNXT League (Sportpress) — team rankings. `GET https://bnxt.sportpress.info/api/v1/competition-team/average-rankings/{competition_id}` */
+  sportpress_team_rankings: Wrapper<Row[], SportpressTeamRankingsParams>;
+  /** BNXT League (Sportpress) — team roster. `GET https://bnxt.sportpress.info/api/v1/roster/team-players/{competition_team_id}` */
+  sportpress_team_roster: Wrapper<Row[], SportpressTeamRosterParams>;
+  /** BNXT League (Sportpress) — ui strings. `GET https://bnxt.sportpress.info/api/v1/server-config` */
+  sportpress_ui_strings: Wrapper<Row[], SportpressUiStringsParams>;
+  /** BNXT League (Sportpress) — club seasons. `GET https://bnxt.sportpress.info/api/v1/competition-team/club/seasons` */
+  sportpressClubSeasons: Wrapper<Row[], SportpressClubSeasonsParams>;
+  /** BNXT League (Sportpress) — competition staff. `GET https://bnxt.sportpress.info/api/v1/competition-team/all` */
+  sportpressCompetitionStaff: Wrapper<Row[], SportpressCompetitionStaffParams>;
+  /** BNXT League (Sportpress) — competition teams. `GET https://bnxt.sportpress.info/api/v1/competition-team/all` */
+  sportpressCompetitionTeams: Wrapper<Row[], SportpressCompetitionTeamsParams>;
+  /** BNXT League (Sportpress) — game box. `GET https://bnxt.sportpress.info/api/v1/boxscore/game/{competition_id}/{game_id}` */
+  sportpressGameBox: Wrapper<Row[], SportpressGameBoxParams>;
+  /** BNXT League (Sportpress) — game film. `GET https://bnxt.sportpress.info/api/v1/film/game/{competition_id}/{game_id}` */
+  sportpressGameFilm: Wrapper<Row[], SportpressGameFilmParams>;
+  /** BNXT League (Sportpress) — game find. `GET https://bnxt.sportpress.info/api/v1/schedule/find/{game_id}` */
+  sportpressGameFind: Wrapper<Row[], SportpressGameFindParams>;
+  /** BNXT League (Sportpress) — game leaders. `GET https://bnxt.sportpress.info/api/v1/schedule/overview/{game_id}` */
+  sportpressGameLeaders: Wrapper<Row[], SportpressGameLeadersParams>;
+  /** BNXT League (Sportpress) — game overview. `GET https://bnxt.sportpress.info/api/v1/schedule/overview/{game_id}` */
+  sportpressGameOverview: Wrapper<Row[], SportpressGameOverviewParams>;
+  /** BNXT League (Sportpress) — game periods. `GET https://bnxt.sportpress.info/api/v1/schedule/find/{game_id}` */
+  sportpressGamePeriods: Wrapper<Row[], SportpressGamePeriodsParams>;
+  /** BNXT League (Sportpress) — game slider. `GET https://bnxt.sportpress.info/api/v1/schedule/game-slider/{competition_id}` */
+  sportpressGameSlider: Wrapper<Row[], SportpressGameSliderParams>;
+  /** BNXT League (Sportpress) — game team box. `GET https://bnxt.sportpress.info/api/v1/boxscore/game/{competition_id}/{game_id}` */
+  sportpressGameTeamBox: Wrapper<Row[], SportpressGameTeamBoxParams>;
+  /** BNXT League (Sportpress) — game top performers. `GET https://bnxt.sportpress.info/api/v1/schedule/overview/{game_id}` */
+  sportpressGameTopPerformers: Wrapper<Row[], SportpressGameTopPerformersParams>;
+  /** BNXT League (Sportpress) — nationality codes. `GET https://bnxt.sportpress.info/api/v1/roster/season-nationality-codes/{season}` */
+  sportpressNationalityCodes: Wrapper<Row[], SportpressNationalityCodesParams>;
+  /** BNXT League (Sportpress) — phases. `GET https://bnxt.sportpress.info/api/v1/phase/season/{season}` */
+  sportpressPhases: Wrapper<Row[], SportpressPhasesParams>;
+  /** BNXT League (Sportpress) — player career. `GET https://bnxt.sportpress.info/api/v1/player/career-averages/{roster_id}` */
+  sportpressPlayerCareer: Wrapper<Row[], SportpressPlayerCareerParams>;
+  /** BNXT League (Sportpress) — player games. `GET https://bnxt.sportpress.info/api/v1/boxscore/player/season-games/{roster_id}` */
+  sportpressPlayerGames: Wrapper<Row[], SportpressPlayerGamesParams>;
+  /** BNXT League (Sportpress) — player rankings. `GET https://bnxt.sportpress.info/api/v1/player/average-rankings/{competition_id}` */
+  sportpressPlayerRankings: Wrapper<Row[], SportpressPlayerRankingsParams>;
+  /** BNXT League (Sportpress) — referees. `GET https://bnxt.sportpress.info/api/v1/staff/list` */
+  sportpressReferees: Wrapper<Row[], SportpressRefereesParams>;
+  /** BNXT League (Sportpress) — roster find. `GET https://bnxt.sportpress.info/api/v1/roster/find/{roster_id}` */
+  sportpressRosterFind: Wrapper<Row[], SportpressRosterFindParams>;
+  /** BNXT League (Sportpress) — schedule. `GET https://bnxt.sportpress.info/api/v1/schedule/club/{season}` */
+  sportpressSchedule: Wrapper<Row[], SportpressScheduleParams>;
+  /** BNXT League (Sportpress) — season roster. `GET https://bnxt.sportpress.info/api/v1/roster/season-players/{season}` */
+  sportpressSeasonRoster: Wrapper<Row[], SportpressSeasonRosterParams>;
+  /** BNXT League (Sportpress) — standings. `GET https://bnxt.sportpress.info/api/v1/standings/competition/{competition_id}/phase/{phase_id}` */
+  sportpressStandings: Wrapper<Row[], SportpressStandingsParams>;
+  /** BNXT League (Sportpress) — team find. `GET https://bnxt.sportpress.info/api/v1/competition-team/find/{competition_team_id}` */
+  sportpressTeamFind: Wrapper<Row[], SportpressTeamFindParams>;
+  /** BNXT League (Sportpress) — team games. `GET https://bnxt.sportpress.info/api/v1/competition-team/statistics-by-game/total/{competition_team_id}` */
+  sportpressTeamGames: Wrapper<Row[], SportpressTeamGamesParams>;
+  /** BNXT League (Sportpress) — team player averages. `GET https://bnxt.sportpress.info/api/v1/competition-team/player-averages/{competition_team_id}` */
+  sportpressTeamPlayerAverages: Wrapper<Row[], SportpressTeamPlayerAveragesParams>;
+  /** BNXT League (Sportpress) — team rankings. `GET https://bnxt.sportpress.info/api/v1/competition-team/average-rankings/{competition_id}` */
+  sportpressTeamRankings: Wrapper<Row[], SportpressTeamRankingsParams>;
+  /** BNXT League (Sportpress) — team roster. `GET https://bnxt.sportpress.info/api/v1/roster/team-players/{competition_team_id}` */
+  sportpressTeamRoster: Wrapper<Row[], SportpressTeamRosterParams>;
+  /** BNXT League (Sportpress) — ui strings. `GET https://bnxt.sportpress.info/api/v1/server-config` */
+  sportpressUiStrings: Wrapper<Row[], SportpressUiStringsParams>;
+}
+
+/** The generated wrappers of `sdv.boxing` (and their deprecated pre-v4 names). */
+export interface BoxingWrappers {
+  /** Boxerbook API v1 — boxer search. `GET https://boxerbook.com/v1/boxers/search` */
+  boxerbook_boxer_search: Wrapper<Row[], BoxerbookBoxerSearchParams>;
+  /** Boxerbook API v1 — rankings. `GET https://boxerbook.com/v1/rankings/{division}` */
+  boxerbook_rankings: Wrapper<Row[], BoxerbookRankingsParams>;
+  /** Boxerbook API v1 — results. `GET https://boxerbook.com/v1/results` */
+  boxerbook_results: Wrapper<Row[], BoxerbookResultsParams>;
+  /** Boxerbook API v1 — schedule. `GET https://boxerbook.com/v1/schedule` */
+  boxerbook_schedule: Wrapper<Row[], BoxerbookScheduleParams>;
+  /** Boxerbook API v1 — boxer search. `GET https://boxerbook.com/v1/boxers/search` */
+  boxerbookBoxerSearch: Wrapper<Row[], BoxerbookBoxerSearchParams>;
+  /** Boxerbook API v1 — rankings. `GET https://boxerbook.com/v1/rankings/{division}` */
+  boxerbookRankings: Wrapper<Row[], BoxerbookRankingsParams>;
+  /** Boxerbook API v1 — results. `GET https://boxerbook.com/v1/results` */
+  boxerbookResults: Wrapper<Row[], BoxerbookResultsParams>;
+  /** Boxerbook API v1 — schedule. `GET https://boxerbook.com/v1/schedule` */
+  boxerbookSchedule: Wrapper<Row[], BoxerbookScheduleParams>;
+  /** Open Boxing — bouts. `GET https://openboxing.org/api/bouts/all/index.json` */
+  open_boxing_bouts: Wrapper<Row[], OpenBoxingBoutsParams>;
+  /** Open Boxing — champions. `GET https://openboxing.org/api/champions/all/index.json` */
+  open_boxing_champions: Wrapper<Row[], OpenBoxingChampionsParams>;
+  /** Open Boxing — reigns. `GET https://openboxing.org/api/reigns/all/index.json` */
+  open_boxing_reigns: Wrapper<Row[], OpenBoxingReignsParams>;
+  /** Open Boxing — scheduled bouts. `GET https://openboxing.org/api/bouts/scheduled/index.json` */
+  open_boxing_scheduled_bouts: Wrapper<Row[], OpenBoxingScheduledBoutsParams>;
+  /** Open Boxing — bouts. `GET https://openboxing.org/api/bouts/all/index.json` */
+  openBoxingBouts: Wrapper<Row[], OpenBoxingBoutsParams>;
+  /** Open Boxing — champions. `GET https://openboxing.org/api/champions/all/index.json` */
+  openBoxingChampions: Wrapper<Row[], OpenBoxingChampionsParams>;
+  /** Open Boxing — reigns. `GET https://openboxing.org/api/reigns/all/index.json` */
+  openBoxingReigns: Wrapper<Row[], OpenBoxingReignsParams>;
+  /** Open Boxing — scheduled bouts. `GET https://openboxing.org/api/bouts/scheduled/index.json` */
+  openBoxingScheduledBouts: Wrapper<Row[], OpenBoxingScheduledBoutsParams>;
 }
 
 /** The generated wrappers of `sdv.bundesliga` (and their deprecated pre-v4 names). */
@@ -3376,6 +6353,118 @@ export interface BundesligaWrappers {
   espnBundesligaVenue: Wrapper<Row[], EspnVenueParams>;
   /** BUNDESLIGA — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/venues` */
   espnBundesligaVenues: Wrapper<Row[], EspnVenuesParams>;
+}
+
+/** The generated wrappers of `sdv.cba` (and their deprecated pre-v4 names). */
+export interface CbaWrappers {
+  /** CBA data API (China) — best player. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/bestPlayer/{schedule_id}` */
+  cba_best_player: Wrapper<Row[], CbaBestPlayerParams>;
+  /** CBA data API (China) — best stats. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/bestDataQuota/{schedule_id}` */
+  cba_best_stats: Wrapper<Row[], CbaBestStatsParams>;
+  /** CBA data API (China) — game info. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/baseInfo/{schedule_id}` */
+  cba_game_info: Wrapper<Row[], CbaGameInfoParams>;
+  /** CBA data API (China) — game team four. `GET https://data-server.cbaleague.com/api/teams/schedule-four-elements` */
+  cba_game_team_four: Wrapper<Row[], CbaGameTeamFourParams>;
+  /** CBA data API (China) — game team shots. `GET https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list` */
+  cba_game_team_shots: Wrapper<Row[], CbaGameTeamShotsParams>;
+  /** CBA data API (China) — match types. `GET https://data-server.cbaleague.com/api/com-code-tables/getMatchType` */
+  cba_match_types: Wrapper<Row[], CbaMatchTypesParams>;
+  /** CBA data API (China) — pbp. `GET https://data-server.cbaleague.com/api/schedule-eventses/filterPage` */
+  cba_pbp: Wrapper<Row[], CbaPbpParams>;
+  /** CBA data API (China) — period scores. `GET https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo` */
+  cba_period_scores: Wrapper<Row[], CbaPeriodScoresParams>;
+  /** CBA data API (China) — player advanced. `GET https://data-server.cbaleague.com/api/player-match-datas/advance-count` */
+  cba_player_advanced: Wrapper<Row[], CbaPlayerAdvancedParams>;
+  /** CBA data API (China) — player base. `GET https://data-server.cbaleague.com/api/player-base-list` */
+  cba_player_base: Wrapper<Row[], CbaPlayerBaseParams>;
+  /** CBA data API (China) — player box. `GET https://data-server.cbaleague.com/api/player-match-datas/data-count` */
+  cba_player_box: Wrapper<Row[], CbaPlayerBoxParams>;
+  /** CBA data API (China) — player defensive. `GET https://data-server.cbaleague.com/api/player-defensive-list` */
+  cba_player_defensive: Wrapper<Row[], CbaPlayerDefensiveParams>;
+  /** CBA data API (China) — player extras. `GET https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data` */
+  cba_player_extras: Wrapper<Row[], CbaPlayerExtrasParams>;
+  /** CBA data API (China) — player offensive. `GET https://data-server.cbaleague.com/api/player-offensive-list` */
+  cba_player_offensive: Wrapper<Row[], CbaPlayerOffensiveParams>;
+  /** CBA data API (China) — player shots. `GET https://data-server.cbaleague.com/api/player-shoot-list` */
+  cba_player_shots: Wrapper<Row[], CbaPlayerShotsParams>;
+  /** CBA data API (China) — report status. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReportStatues/{schedule_id}` */
+  cba_report_status: Wrapper<Row[], CbaReportStatusParams>;
+  /** CBA data API (China) — rosters. `GET https://data-server.cbaleague.com/api/schedules/getPlayersByScheduleId/{schedule_id}` */
+  cba_rosters: Wrapper<Row[], CbaRostersParams>;
+  /** CBA data API (China) — schedule day. `GET https://data-server.cbaleague.com/api/schedules/day` */
+  cba_schedule_day: Wrapper<Row[], CbaScheduleDayParams>;
+  /** CBA data API (China) — schedule month. `GET https://data-server.cbaleague.com/api/schedules/month` */
+  cba_schedule_month: Wrapper<Row[], CbaScheduleMonthParams>;
+  /** CBA data API (China) — seasons. `GET https://data-server.cbaleague.com/api/com-code-tables/getSeason` */
+  cba_seasons: Wrapper<Row[], CbaSeasonsParams>;
+  /** CBA data API (China) — team basic. `GET https://data-server.cbaleague.com/api/teams/basic-data` */
+  cba_team_basic: Wrapper<Row[], CbaTeamBasicParams>;
+  /** CBA data API (China) — team counts. `GET https://data-server.cbaleague.com/api/team-count/season` */
+  cba_team_counts: Wrapper<Row[], CbaTeamCountsParams>;
+  /** CBA data API (China) — team four. `GET https://data-server.cbaleague.com/api/teams/four-elements` */
+  cba_team_four: Wrapper<Row[], CbaTeamFourParams>;
+  /** CBA data API (China) — team options. `GET https://data-server.cbaleague.com/api/com-code-tables/getTeam` */
+  cba_team_options: Wrapper<Row[], CbaTeamOptionsParams>;
+  /** CBA data API (China) — team overview. `GET https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list` */
+  cba_team_overview: Wrapper<Row[], CbaTeamOverviewParams>;
+  /** CBA data API (China) — team shots. `GET https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list` */
+  cba_team_shots: Wrapper<Row[], CbaTeamShotsParams>;
+  /** CBA data API (China) — teams. `GET https://data-server.cbaleague.com/api/teams/teamList` */
+  cba_teams: Wrapper<Row[], CbaTeamsParams>;
+  /** CBA data API (China) — best player. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/bestPlayer/{schedule_id}` */
+  cbaBestPlayer: Wrapper<Row[], CbaBestPlayerParams>;
+  /** CBA data API (China) — best stats. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/bestDataQuota/{schedule_id}` */
+  cbaBestStats: Wrapper<Row[], CbaBestStatsParams>;
+  /** CBA data API (China) — game info. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/baseInfo/{schedule_id}` */
+  cbaGameInfo: Wrapper<Row[], CbaGameInfoParams>;
+  /** CBA data API (China) — game team four. `GET https://data-server.cbaleague.com/api/teams/schedule-four-elements` */
+  cbaGameTeamFour: Wrapper<Row[], CbaGameTeamFourParams>;
+  /** CBA data API (China) — game team shots. `GET https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list` */
+  cbaGameTeamShots: Wrapper<Row[], CbaGameTeamShotsParams>;
+  /** CBA data API (China) — match types. `GET https://data-server.cbaleague.com/api/com-code-tables/getMatchType` */
+  cbaMatchTypes: Wrapper<Row[], CbaMatchTypesParams>;
+  /** CBA data API (China) — pbp. `GET https://data-server.cbaleague.com/api/schedule-eventses/filterPage` */
+  cbaPbp: Wrapper<Row[], CbaPbpParams>;
+  /** CBA data API (China) — period scores. `GET https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo` */
+  cbaPeriodScores: Wrapper<Row[], CbaPeriodScoresParams>;
+  /** CBA data API (China) — player advanced. `GET https://data-server.cbaleague.com/api/player-match-datas/advance-count` */
+  cbaPlayerAdvanced: Wrapper<Row[], CbaPlayerAdvancedParams>;
+  /** CBA data API (China) — player base. `GET https://data-server.cbaleague.com/api/player-base-list` */
+  cbaPlayerBase: Wrapper<Row[], CbaPlayerBaseParams>;
+  /** CBA data API (China) — player box. `GET https://data-server.cbaleague.com/api/player-match-datas/data-count` */
+  cbaPlayerBox: Wrapper<Row[], CbaPlayerBoxParams>;
+  /** CBA data API (China) — player defensive. `GET https://data-server.cbaleague.com/api/player-defensive-list` */
+  cbaPlayerDefensive: Wrapper<Row[], CbaPlayerDefensiveParams>;
+  /** CBA data API (China) — player extras. `GET https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data` */
+  cbaPlayerExtras: Wrapper<Row[], CbaPlayerExtrasParams>;
+  /** CBA data API (China) — player offensive. `GET https://data-server.cbaleague.com/api/player-offensive-list` */
+  cbaPlayerOffensive: Wrapper<Row[], CbaPlayerOffensiveParams>;
+  /** CBA data API (China) — player shots. `GET https://data-server.cbaleague.com/api/player-shoot-list` */
+  cbaPlayerShots: Wrapper<Row[], CbaPlayerShotsParams>;
+  /** CBA data API (China) — report status. `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReportStatues/{schedule_id}` */
+  cbaReportStatus: Wrapper<Row[], CbaReportStatusParams>;
+  /** CBA data API (China) — rosters. `GET https://data-server.cbaleague.com/api/schedules/getPlayersByScheduleId/{schedule_id}` */
+  cbaRosters: Wrapper<Row[], CbaRostersParams>;
+  /** CBA data API (China) — schedule day. `GET https://data-server.cbaleague.com/api/schedules/day` */
+  cbaScheduleDay: Wrapper<Row[], CbaScheduleDayParams>;
+  /** CBA data API (China) — schedule month. `GET https://data-server.cbaleague.com/api/schedules/month` */
+  cbaScheduleMonth: Wrapper<Row[], CbaScheduleMonthParams>;
+  /** CBA data API (China) — seasons. `GET https://data-server.cbaleague.com/api/com-code-tables/getSeason` */
+  cbaSeasons: Wrapper<Row[], CbaSeasonsParams>;
+  /** CBA data API (China) — team basic. `GET https://data-server.cbaleague.com/api/teams/basic-data` */
+  cbaTeamBasic: Wrapper<Row[], CbaTeamBasicParams>;
+  /** CBA data API (China) — team counts. `GET https://data-server.cbaleague.com/api/team-count/season` */
+  cbaTeamCounts: Wrapper<Row[], CbaTeamCountsParams>;
+  /** CBA data API (China) — team four. `GET https://data-server.cbaleague.com/api/teams/four-elements` */
+  cbaTeamFour: Wrapper<Row[], CbaTeamFourParams>;
+  /** CBA data API (China) — team options. `GET https://data-server.cbaleague.com/api/com-code-tables/getTeam` */
+  cbaTeamOptions: Wrapper<Row[], CbaTeamOptionsParams>;
+  /** CBA data API (China) — team overview. `GET https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list` */
+  cbaTeamOverview: Wrapper<Row[], CbaTeamOverviewParams>;
+  /** CBA data API (China) — teams. `GET https://data-server.cbaleague.com/api/teams/teamList` */
+  cbaTeams: Wrapper<Row[], CbaTeamsParams>;
+  /** CBA data API (China) — team shots. `GET https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list` */
+  cbaTeamShots: Wrapper<Row[], CbaTeamShotsParams>;
 }
 
 /** The generated wrappers of `sdv.cbs` (and their deprecated pre-v4 names). */
@@ -4100,6 +7189,58 @@ export interface CbsWrappers {
   cbsVenueMetadata: Wrapper<Row[], CbsVenueMetadataParams>;
   /** Pre-v4 name of `cbsGameWeather`: forwards to it and warns once per process. @deprecated Renamed `cbsGameWeather` in v4. */
   cbsWeather: Wrapper<Row[], CbsGameWeatherParams>;
+}
+
+/** The generated wrappers of `sdv.cebl` (and their deprecated pre-v4 names). */
+export interface CeblWrappers {
+  /** CEBL stats API — games. `GET https://api.data.cebl.ca/games/{season}/` */
+  cebl_games: Wrapper<Row[], CeblGamesParams>;
+  /** CEBL stats API — news. `GET https://api.data.cebl.ca/news/articles/{language}/` */
+  cebl_news: Wrapper<Row[], CeblNewsParams>;
+  /** CEBL stats API — player. `GET https://api.data.cebl.ca/players/{player_id}/` */
+  cebl_player: Wrapper<Row[], CeblPlayerParams>;
+  /** CEBL stats API — player gamelog. `GET https://api.data.cebl.ca/players/{player_id}/gamelog/` */
+  cebl_player_gamelog: Wrapper<Row[], CeblPlayerGamelogParams>;
+  /** CEBL stats API — player leaders. `GET https://api.data.cebl.ca/players/statistics/leaders/` */
+  cebl_player_leaders: Wrapper<Row[], CeblPlayerLeadersParams>;
+  /** CEBL stats API — player seasons. `GET https://api.data.cebl.ca/players/{player_id}/statistics/` */
+  cebl_player_seasons: Wrapper<Row[], CeblPlayerSeasonsParams>;
+  /** CEBL stats API — player stats. `GET https://api.data.cebl.ca/players/statistics/aggregated/` */
+  cebl_player_stats: Wrapper<Row[], CeblPlayerStatsParams>;
+  /** CEBL stats API — roster. `GET https://api.data.cebl.ca/teams/{team_id}/roster/{season}/` */
+  cebl_roster: Wrapper<Row[], CeblRosterParams>;
+  /** CEBL stats API — seasons. `GET https://api.data.cebl.ca/seasons/` */
+  cebl_seasons: Wrapper<Row[], CeblSeasonsParams>;
+  /** CEBL stats API — standings. `GET https://api.data.cebl.ca/teams/{season}/` */
+  cebl_standings: Wrapper<Row[], CeblStandingsParams>;
+  /** CEBL stats API — team stats. `GET https://api.data.cebl.ca/teams/statistics/aggregated/` */
+  cebl_team_stats: Wrapper<Row[], CeblTeamStatsParams>;
+  /** CEBL stats API — teams. `GET https://api.data.cebl.ca/teams/` */
+  cebl_teams: Wrapper<Row[], CeblTeamsParams>;
+  /** CEBL stats API — games. `GET https://api.data.cebl.ca/games/{season}/` */
+  ceblGames: Wrapper<Row[], CeblGamesParams>;
+  /** CEBL stats API — news. `GET https://api.data.cebl.ca/news/articles/{language}/` */
+  ceblNews: Wrapper<Row[], CeblNewsParams>;
+  /** CEBL stats API — player. `GET https://api.data.cebl.ca/players/{player_id}/` */
+  ceblPlayer: Wrapper<Row[], CeblPlayerParams>;
+  /** CEBL stats API — player gamelog. `GET https://api.data.cebl.ca/players/{player_id}/gamelog/` */
+  ceblPlayerGamelog: Wrapper<Row[], CeblPlayerGamelogParams>;
+  /** CEBL stats API — player leaders. `GET https://api.data.cebl.ca/players/statistics/leaders/` */
+  ceblPlayerLeaders: Wrapper<Row[], CeblPlayerLeadersParams>;
+  /** CEBL stats API — player seasons. `GET https://api.data.cebl.ca/players/{player_id}/statistics/` */
+  ceblPlayerSeasons: Wrapper<Row[], CeblPlayerSeasonsParams>;
+  /** CEBL stats API — player stats. `GET https://api.data.cebl.ca/players/statistics/aggregated/` */
+  ceblPlayerStats: Wrapper<Row[], CeblPlayerStatsParams>;
+  /** CEBL stats API — roster. `GET https://api.data.cebl.ca/teams/{team_id}/roster/{season}/` */
+  ceblRoster: Wrapper<Row[], CeblRosterParams>;
+  /** CEBL stats API — seasons. `GET https://api.data.cebl.ca/seasons/` */
+  ceblSeasons: Wrapper<Row[], CeblSeasonsParams>;
+  /** CEBL stats API — standings. `GET https://api.data.cebl.ca/teams/{season}/` */
+  ceblStandings: Wrapper<Row[], CeblStandingsParams>;
+  /** CEBL stats API — teams. `GET https://api.data.cebl.ca/teams/` */
+  ceblTeams: Wrapper<Row[], CeblTeamsParams>;
+  /** CEBL stats API — team stats. `GET https://api.data.cebl.ca/teams/statistics/aggregated/` */
+  ceblTeamStats: Wrapper<Row[], CeblTeamStatsParams>;
 }
 
 /** The generated wrappers of `sdv.cfb` (and their deprecated pre-v4 names). */
@@ -5462,6 +8603,46 @@ export interface CflWrappers {
   espnCflVenues: Wrapper<Row[], EspnVenuesParams>;
 }
 
+/** The generated wrappers of `sdv.champion_data` (and their deprecated pre-v4 names). */
+export interface ChampionDataWrappers {
+  /** Champion Data match centres — competitions. `GET https://mc.championdata.com/data/competitions.json` */
+  champion_data_competitions: Wrapper<Row[], ChampionDataCompetitionsParams>;
+  /** Champion Data match centres — fixture. `GET https://mc.championdata.com/data/{competition_id}/fixture.json` */
+  champion_data_fixture: Wrapper<Row[], ChampionDataFixtureParams>;
+  /** Champion Data match centres — player stats. `GET https://mc.championdata.com/data/{competition_id}/{match_id}.json` */
+  champion_data_player_stats: Wrapper<Row[], ChampionDataPlayerStatsParams>;
+  /** Champion Data match centres — score flow. `GET https://mc.championdata.com/data/{competition_id}/{match_id}.json` */
+  champion_data_score_flow: Wrapper<Row[], ChampionDataScoreFlowParams>;
+  /** Champion Data match centres — competitions. `GET https://mc.championdata.com/data/competitions.json` */
+  championDataCompetitions: Wrapper<Row[], ChampionDataCompetitionsParams>;
+  /** Champion Data match centres — fixture. `GET https://mc.championdata.com/data/{competition_id}/fixture.json` */
+  championDataFixture: Wrapper<Row[], ChampionDataFixtureParams>;
+  /** Champion Data match centres — player stats. `GET https://mc.championdata.com/data/{competition_id}/{match_id}.json` */
+  championDataPlayerStats: Wrapper<Row[], ChampionDataPlayerStatsParams>;
+  /** Champion Data match centres — score flow. `GET https://mc.championdata.com/data/{competition_id}/{match_id}.json` */
+  championDataScoreFlow: Wrapper<Row[], ChampionDataScoreFlowParams>;
+}
+
+/** The generated wrappers of `sdv.cibacopa` (and their deprecated pre-v4 names). */
+export interface CibacopaWrappers {
+  /** CIBACOPA (Mexico, Pacific coast) — games. `GET https://cibacopa.mx/api/public/games` */
+  cibacopa_games: Wrapper<Row[], CibacopaGamesParams>;
+  /** CIBACOPA (Mexico, Pacific coast) — players. `GET https://cibacopa.mx/api/public/players` */
+  cibacopa_players: Wrapper<Row[], CibacopaPlayersParams>;
+  /** CIBACOPA (Mexico, Pacific coast) — standings. `GET https://cibacopa.mx/api/public/standings` */
+  cibacopa_standings: Wrapper<Row[], CibacopaStandingsParams>;
+  /** CIBACOPA (Mexico, Pacific coast) — teams. `GET https://cibacopa.mx/api/public/teams` */
+  cibacopa_teams: Wrapper<Row[], CibacopaTeamsParams>;
+  /** CIBACOPA (Mexico, Pacific coast) — games. `GET https://cibacopa.mx/api/public/games` */
+  cibacopaGames: Wrapper<Row[], CibacopaGamesParams>;
+  /** CIBACOPA (Mexico, Pacific coast) — players. `GET https://cibacopa.mx/api/public/players` */
+  cibacopaPlayers: Wrapper<Row[], CibacopaPlayersParams>;
+  /** CIBACOPA (Mexico, Pacific coast) — standings. `GET https://cibacopa.mx/api/public/standings` */
+  cibacopaStandings: Wrapper<Row[], CibacopaStandingsParams>;
+  /** CIBACOPA (Mexico, Pacific coast) — teams. `GET https://cibacopa.mx/api/public/teams` */
+  cibacopaTeams: Wrapper<Row[], CibacopaTeamsParams>;
+}
+
 /** The generated wrappers of `sdv.college_baseball` (and their deprecated pre-v4 names). */
 export interface CollegeBaseballWrappers {
   /** Pre-v4 name of `espn_college_baseball_player_awards`: forwards to it and warns once per process. @deprecated Renamed `espn_college_baseball_player_awards` in v4. */
@@ -6820,6 +10001,46 @@ export interface CollegeSoftballWrappers {
 
 /** The generated wrappers of `sdv.cricket` (and their deprecated pre-v4 names). */
 export interface CricketWrappers {
+  /** Cricsheet — datasets. `GET https://cricsheet.org/downloads/` */
+  cricsheet_datasets: Wrapper<Row[], CricsheetDatasetsParams>;
+  /** Cricsheet — deliveries. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheet_deliveries: Wrapper<Row[], CricsheetDeliveriesParams>;
+  /** Cricsheet — innings. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheet_innings: Wrapper<Row[], CricsheetInningsParams>;
+  /** Cricsheet — match players. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheet_match_players: Wrapper<Row[], CricsheetMatchPlayersParams>;
+  /** Cricsheet — matches. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheet_matches: Wrapper<Row[], CricsheetMatchesParams>;
+  /** Cricsheet — people. `GET https://cricsheet.org/register/people.csv` */
+  cricsheet_people: Wrapper<Row[], CricsheetPeopleParams>;
+  /** Cricsheet — people names. `GET https://cricsheet.org/register/names.csv` */
+  cricsheet_people_names: Wrapper<Row[], CricsheetPeopleNamesParams>;
+  /** Cricsheet — venue names. `GET https://cricsheet.org/register/venue_names.csv` */
+  cricsheet_venue_names: Wrapper<Row[], CricsheetVenueNamesParams>;
+  /** Cricsheet — venues. `GET https://cricsheet.org/register/venues.csv` */
+  cricsheet_venues: Wrapper<Row[], CricsheetVenuesParams>;
+  /** Cricsheet — wickets. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheet_wickets: Wrapper<Row[], CricsheetWicketsParams>;
+  /** Cricsheet — datasets. `GET https://cricsheet.org/downloads/` */
+  cricsheetDatasets: Wrapper<Row[], CricsheetDatasetsParams>;
+  /** Cricsheet — deliveries. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheetDeliveries: Wrapper<Row[], CricsheetDeliveriesParams>;
+  /** Cricsheet — innings. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheetInnings: Wrapper<Row[], CricsheetInningsParams>;
+  /** Cricsheet — matches. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheetMatches: Wrapper<Row[], CricsheetMatchesParams>;
+  /** Cricsheet — match players. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheetMatchPlayers: Wrapper<Row[], CricsheetMatchPlayersParams>;
+  /** Cricsheet — people. `GET https://cricsheet.org/register/people.csv` */
+  cricsheetPeople: Wrapper<Row[], CricsheetPeopleParams>;
+  /** Cricsheet — people names. `GET https://cricsheet.org/register/names.csv` */
+  cricsheetPeopleNames: Wrapper<Row[], CricsheetPeopleNamesParams>;
+  /** Cricsheet — venue names. `GET https://cricsheet.org/register/venue_names.csv` */
+  cricsheetVenueNames: Wrapper<Row[], CricsheetVenueNamesParams>;
+  /** Cricsheet — venues. `GET https://cricsheet.org/register/venues.csv` */
+  cricsheetVenues: Wrapper<Row[], CricsheetVenuesParams>;
+  /** Cricsheet — wickets. `GET https://cricsheet.org/downloads/{dataset}_json.zip` */
+  cricsheetWickets: Wrapper<Row[], CricsheetWicketsParams>;
   /** Pre-v4 name of `espn_cricket_player_awards`: forwards to it and warns once per process. @deprecated Renamed `espn_cricket_player_awards` in v4. */
   espn_cricket_athlete_awards: Wrapper<Row[], EspnAthleteAwardsParams & LeagueParam>;
   /** Pre-v4 name of `espn_cricket_player_bio`: forwards to it and warns once per process. @deprecated Renamed `espn_cricket_player_bio` in v4. */
@@ -7460,6 +10681,314 @@ export interface CricketWrappers {
   espnCricketVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** CRICKET — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+}
+
+/** The generated wrappers of `sdv.dbl` (and their deprecated pre-v4 names). */
+export interface DblWrappers {
+  /** Basketligaen (Denmark, Sportality) — athlete career. `GET https://www.basketligaen.dk/api/statistics-v2/athlete/playerProfile_gameLog` */
+  sportality_athlete_career: Wrapper<Row[], SportalityAthleteCareerParams>;
+  /** Basketligaen (Denmark, Sportality) — athlete details. `GET https://www.basketligaen.dk/api/sports-v2/athlete-details/{athlete_uuid}` */
+  sportality_athlete_details: Wrapper<Row[], SportalityAthleteDetailsParams>;
+  /** Basketligaen (Denmark, Sportality) — athlete profile. `GET https://www.basketligaen.dk/api/statistics-v2/athlete/profile-page` */
+  sportality_athlete_profile: Wrapper<Row[], SportalityAthleteProfileParams>;
+  /** Basketligaen (Denmark, Sportality) — boxscore. `GET https://www.basketligaen.dk/api/gameday/boxscore/{game_uuid}` */
+  sportality_boxscore: Wrapper<Row[], SportalityBoxscoreParams>;
+  /** Basketligaen (Denmark, Sportality) — game header. `GET https://www.basketligaen.dk/api/sports-v2/game-info/{game_uuid}` */
+  sportality_game_header: Wrapper<Row[], SportalityGameHeaderParams>;
+  /** Basketligaen (Denmark, Sportality) — game overview. `GET https://www.basketligaen.dk/api/gameday/game-overview/{game_uuid}` */
+  sportality_game_overview: Wrapper<Row[], SportalityGameOverviewParams>;
+  /** Basketligaen (Denmark, Sportality) — game summary. `GET https://www.basketligaen.dk/api/gameday/game-info/{game_uuid}` */
+  sportality_game_summary: Wrapper<Row[], SportalityGameSummaryParams>;
+  /** Basketligaen (Denmark, Sportality) — last game day. `GET https://www.basketligaen.dk/api/sports-v2/last-game-day` */
+  sportality_last_game_day: Wrapper<Row[], SportalityLastGameDayParams>;
+  /** Basketligaen (Denmark, Sportality) — layout info. `GET https://www.basketligaen.dk/api/statistics-v2/layout-info` */
+  sportality_layout_info: Wrapper<Row[], SportalityLayoutInfoParams>;
+  /** Basketligaen (Denmark, Sportality) — next game day. `GET https://www.basketligaen.dk/api/sports-v2/next-game-day` */
+  sportality_next_game_day: Wrapper<Row[], SportalityNextGameDayParams>;
+  /** Basketligaen (Denmark, Sportality) — pbp. `GET https://www.basketligaen.dk/api/gameday/play-by-play/{game_uuid}` */
+  sportality_pbp: Wrapper<Row[], SportalityPbpParams>;
+  /** Basketligaen (Denmark, Sportality) — player box. `GET https://www.basketligaen.dk/api/gameday/player-stats/{game_uuid}` */
+  sportality_player_box: Wrapper<Row[], SportalityPlayerBoxParams>;
+  /** Basketligaen (Denmark, Sportality) — player h2h. `GET https://www.basketligaen.dk/api/statistics-v2/player-h2h-v2/{ssgt_uuid}/{home_team_uuid}/{away_team_uuid}` */
+  sportality_player_h2h: Wrapper<Row[], SportalityPlayerH2hParams>;
+  /** Basketligaen (Denmark, Sportality) — post game team stats. `GET https://www.basketligaen.dk/api/gameday/post-game-data/team-stats/{game_uuid}` */
+  sportality_post_game_team_stats: Wrapper<Row[], SportalityPostGameTeamStatsParams>;
+  /** Basketligaen (Denmark, Sportality) — roster. `GET https://www.basketligaen.dk/api/sports-v2/athletes/by-team-uuid/{team_uuid}` */
+  sportality_roster: Wrapper<Row[], SportalityRosterParams>;
+  /** Basketligaen (Denmark, Sportality) — schedule. `GET https://www.basketligaen.dk/api/sports-v2/game-schedule` */
+  sportality_schedule: Wrapper<Row[], SportalityScheduleParams>;
+  /** Basketligaen (Denmark, Sportality) — season filter. `GET https://www.basketligaen.dk/api/sports-v2/season-series-game-types-filter` */
+  sportality_season_filter: Wrapper<Row[], SportalitySeasonFilterParams>;
+  /** Basketligaen (Denmark, Sportality) — sites. `GET https://www.basketligaen.dk/api/sports-v2/all-sites/{ssgt_uuid}` */
+  sportality_sites: Wrapper<Row[], SportalitySitesParams>;
+  /** Basketligaen (Denmark, Sportality) — ssgt provider. `GET https://www.basketligaen.dk/api/sports-v2/ssgt/{ssgt_uuid}/provider` */
+  sportality_ssgt_provider: Wrapper<Row[], SportalitySsgtProviderParams>;
+  /** Basketligaen (Denmark, Sportality) — standings. `GET https://www.basketligaen.dk/api/gameday/team-standings/{ssgt_uuid}` */
+  sportality_standings: Wrapper<Row[], SportalityStandingsParams>;
+  /** Basketligaen (Denmark, Sportality) — stats info. `GET https://www.basketligaen.dk/api/statistics-v2/stats-info/{module}` */
+  sportality_stats_info: Wrapper<Row[], SportalityStatsInfoParams>;
+  /** Basketligaen (Denmark, Sportality) — team. `GET https://www.basketligaen.dk/api/sports-v2/teams/{team_uuid}` */
+  sportality_team: Wrapper<Row[], SportalityTeamParams>;
+  /** Basketligaen (Denmark, Sportality) — team played games. `GET https://www.basketligaen.dk/api/sports-v2/played-games/{team_uuid}` */
+  sportality_team_played_games: Wrapper<Row[], SportalityTeamPlayedGamesParams>;
+  /** Basketligaen (Denmark, Sportality) — team stats. `GET https://www.basketligaen.dk/api/gameday/team-stats/{game_uuid}` */
+  sportality_team_stats: Wrapper<Row[], SportalityTeamStatsParams>;
+  /** Basketligaen (Denmark, Sportality) — team upcoming games. `GET https://www.basketligaen.dk/api/sports-v2/upcoming-games/{team_uuid}` */
+  sportality_team_upcoming_games: Wrapper<Row[], SportalityTeamUpcomingGamesParams>;
+  /** Basketligaen (Denmark, Sportality) — athlete career. `GET https://www.basketligaen.dk/api/statistics-v2/athlete/playerProfile_gameLog` */
+  sportalityAthleteCareer: Wrapper<Row[], SportalityAthleteCareerParams>;
+  /** Basketligaen (Denmark, Sportality) — athlete details. `GET https://www.basketligaen.dk/api/sports-v2/athlete-details/{athlete_uuid}` */
+  sportalityAthleteDetails: Wrapper<Row[], SportalityAthleteDetailsParams>;
+  /** Basketligaen (Denmark, Sportality) — athlete profile. `GET https://www.basketligaen.dk/api/statistics-v2/athlete/profile-page` */
+  sportalityAthleteProfile: Wrapper<Row[], SportalityAthleteProfileParams>;
+  /** Basketligaen (Denmark, Sportality) — boxscore. `GET https://www.basketligaen.dk/api/gameday/boxscore/{game_uuid}` */
+  sportalityBoxscore: Wrapper<Row[], SportalityBoxscoreParams>;
+  /** Basketligaen (Denmark, Sportality) — game header. `GET https://www.basketligaen.dk/api/sports-v2/game-info/{game_uuid}` */
+  sportalityGameHeader: Wrapper<Row[], SportalityGameHeaderParams>;
+  /** Basketligaen (Denmark, Sportality) — game overview. `GET https://www.basketligaen.dk/api/gameday/game-overview/{game_uuid}` */
+  sportalityGameOverview: Wrapper<Row[], SportalityGameOverviewParams>;
+  /** Basketligaen (Denmark, Sportality) — game summary. `GET https://www.basketligaen.dk/api/gameday/game-info/{game_uuid}` */
+  sportalityGameSummary: Wrapper<Row[], SportalityGameSummaryParams>;
+  /** Basketligaen (Denmark, Sportality) — last game day. `GET https://www.basketligaen.dk/api/sports-v2/last-game-day` */
+  sportalityLastGameDay: Wrapper<Row[], SportalityLastGameDayParams>;
+  /** Basketligaen (Denmark, Sportality) — layout info. `GET https://www.basketligaen.dk/api/statistics-v2/layout-info` */
+  sportalityLayoutInfo: Wrapper<Row[], SportalityLayoutInfoParams>;
+  /** Basketligaen (Denmark, Sportality) — next game day. `GET https://www.basketligaen.dk/api/sports-v2/next-game-day` */
+  sportalityNextGameDay: Wrapper<Row[], SportalityNextGameDayParams>;
+  /** Basketligaen (Denmark, Sportality) — pbp. `GET https://www.basketligaen.dk/api/gameday/play-by-play/{game_uuid}` */
+  sportalityPbp: Wrapper<Row[], SportalityPbpParams>;
+  /** Basketligaen (Denmark, Sportality) — player box. `GET https://www.basketligaen.dk/api/gameday/player-stats/{game_uuid}` */
+  sportalityPlayerBox: Wrapper<Row[], SportalityPlayerBoxParams>;
+  /** Basketligaen (Denmark, Sportality) — player h2h. `GET https://www.basketligaen.dk/api/statistics-v2/player-h2h-v2/{ssgt_uuid}/{home_team_uuid}/{away_team_uuid}` */
+  sportalityPlayerH2h: Wrapper<Row[], SportalityPlayerH2hParams>;
+  /** Basketligaen (Denmark, Sportality) — post game team stats. `GET https://www.basketligaen.dk/api/gameday/post-game-data/team-stats/{game_uuid}` */
+  sportalityPostGameTeamStats: Wrapper<Row[], SportalityPostGameTeamStatsParams>;
+  /** Basketligaen (Denmark, Sportality) — roster. `GET https://www.basketligaen.dk/api/sports-v2/athletes/by-team-uuid/{team_uuid}` */
+  sportalityRoster: Wrapper<Row[], SportalityRosterParams>;
+  /** Basketligaen (Denmark, Sportality) — schedule. `GET https://www.basketligaen.dk/api/sports-v2/game-schedule` */
+  sportalitySchedule: Wrapper<Row[], SportalityScheduleParams>;
+  /** Basketligaen (Denmark, Sportality) — season filter. `GET https://www.basketligaen.dk/api/sports-v2/season-series-game-types-filter` */
+  sportalitySeasonFilter: Wrapper<Row[], SportalitySeasonFilterParams>;
+  /** Basketligaen (Denmark, Sportality) — sites. `GET https://www.basketligaen.dk/api/sports-v2/all-sites/{ssgt_uuid}` */
+  sportalitySites: Wrapper<Row[], SportalitySitesParams>;
+  /** Basketligaen (Denmark, Sportality) — ssgt provider. `GET https://www.basketligaen.dk/api/sports-v2/ssgt/{ssgt_uuid}/provider` */
+  sportalitySsgtProvider: Wrapper<Row[], SportalitySsgtProviderParams>;
+  /** Basketligaen (Denmark, Sportality) — standings. `GET https://www.basketligaen.dk/api/gameday/team-standings/{ssgt_uuid}` */
+  sportalityStandings: Wrapper<Row[], SportalityStandingsParams>;
+  /** Basketligaen (Denmark, Sportality) — stats info. `GET https://www.basketligaen.dk/api/statistics-v2/stats-info/{module}` */
+  sportalityStatsInfo: Wrapper<Row[], SportalityStatsInfoParams>;
+  /** Basketligaen (Denmark, Sportality) — team. `GET https://www.basketligaen.dk/api/sports-v2/teams/{team_uuid}` */
+  sportalityTeam: Wrapper<Row[], SportalityTeamParams>;
+  /** Basketligaen (Denmark, Sportality) — team played games. `GET https://www.basketligaen.dk/api/sports-v2/played-games/{team_uuid}` */
+  sportalityTeamPlayedGames: Wrapper<Row[], SportalityTeamPlayedGamesParams>;
+  /** Basketligaen (Denmark, Sportality) — team stats. `GET https://www.basketligaen.dk/api/gameday/team-stats/{game_uuid}` */
+  sportalityTeamStats: Wrapper<Row[], SportalityTeamStatsParams>;
+  /** Basketligaen (Denmark, Sportality) — team upcoming games. `GET https://www.basketligaen.dk/api/sports-v2/upcoming-games/{team_uuid}` */
+  sportalityTeamUpcomingGames: Wrapper<Row[], SportalityTeamUpcomingGamesParams>;
+}
+
+/** The generated wrappers of `sdv.del` (and their deprecated pre-v4 names). */
+export interface DelWrappers {
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — faceoffs. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/faceoffs.json` */
+  del_faceoffs: Wrapper<Row[], DelFaceoffsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/game-header.json` */
+  del_game_info: Wrapper<Row[], DelGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  del_goalie_box: Wrapper<Row[], DelGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  del_pbp: Wrapper<Row[], DelPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  del_player_box: Wrapper<Row[], DelPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — roster. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/roster.json` */
+  del_roster: Wrapper<Row[], DelRosterParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  del_schedule: Wrapper<Row[], DelScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shifts. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/shiftsSC.json` */
+  del_shifts: Wrapper<Row[], DelShiftsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shots. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/visualization/shots/{match_id}.json` */
+  del_shots: Wrapper<Row[], DelShotsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/tables/{season}/{league_id}.json` */
+  del_standings: Wrapper<Row[], DelStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — team player stats. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-team-stats/{season}/{league_id}/{team_id}.json` */
+  del_team_player_stats: Wrapper<Row[], DelTeamPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  del_top_scorers: Wrapper<Row[], DelTopScorersParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — faceoffs. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/faceoffs.json` */
+  delFaceoffs: Wrapper<Row[], DelFaceoffsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/game-header.json` */
+  delGameInfo: Wrapper<Row[], DelGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  delGoalieBox: Wrapper<Row[], DelGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  delPbp: Wrapper<Row[], DelPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  delPlayerBox: Wrapper<Row[], DelPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — roster. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/roster.json` */
+  delRoster: Wrapper<Row[], DelRosterParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  delSchedule: Wrapper<Row[], DelScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shifts. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/matches/{match_id}/shiftsSC.json` */
+  delShifts: Wrapper<Row[], DelShiftsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shots. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/visualization/shots/{match_id}.json` */
+  delShots: Wrapper<Row[], DelShotsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/tables/{season}/{league_id}.json` */
+  delStandings: Wrapper<Row[], DelStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — team player stats. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-team-stats/{season}/{league_id}/{team_id}.json` */
+  delTeamPlayerStats: Wrapper<Row[], DelTeamPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  delTopScorers: Wrapper<Row[], DelTopScorersParams>;
+}
+
+/** The generated wrappers of `sdv.easl` (and their deprecated pre-v4 names). */
+export interface EaslWrappers {
+  /** EASL (third-party sync server over Sportradar DataCore) — game. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}` */
+  easl_game: Wrapper<Row[], EaslGameParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — health. `GET https://easl.joshricha.com/api/v1/health` */
+  easl_health: Wrapper<Row[], EaslHealthParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — leaders. `GET https://easl.joshricha.com/api/v1/leaders` */
+  easl_leaders: Wrapper<Row[], EaslLeadersParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — pbp. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/playbyplay` */
+  easl_pbp: Wrapper<Row[], EaslPbpParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — player. `GET https://easl.joshricha.com/api/v1/players/{player_id}` */
+  easl_player: Wrapper<Row[], EaslPlayerParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — player box. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/boxscore` */
+  easl_player_box: Wrapper<Row[], EaslPlayerBoxParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — player stats. `GET https://easl.joshricha.com/api/v1/players/{player_id}/stats` */
+  easl_player_stats: Wrapper<Row[], EaslPlayerStatsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — players. `GET https://easl.joshricha.com/api/v1/players` */
+  easl_players: Wrapper<Row[], EaslPlayersParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — schedule. `GET https://easl.joshricha.com/api/v1/matches` */
+  easl_schedule: Wrapper<Row[], EaslScheduleParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — seasons. `GET https://easl.joshricha.com/api/v1/metadata/seasons` */
+  easl_seasons: Wrapper<Row[], EaslSeasonsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — standings. `GET https://easl.joshricha.com/api/v1/standings` */
+  easl_standings: Wrapper<Row[], EaslStandingsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team. `GET https://easl.joshricha.com/api/v1/teams/{team_id}` */
+  easl_team: Wrapper<Row[], EaslTeamParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team box. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/teamstats` */
+  easl_team_box: Wrapper<Row[], EaslTeamBoxParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team box by period. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/teamstats/by/period` */
+  easl_team_box_by_period: Wrapper<Row[], EaslTeamBoxByPeriodParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team leaders. `GET https://easl.joshricha.com/api/v1/teams/{team_id}/leaders` */
+  easl_team_leaders: Wrapper<Row[], EaslTeamLeadersParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team schedule. `GET https://easl.joshricha.com/api/v1/teams/{team_id}/matches` */
+  easl_team_schedule: Wrapper<Row[], EaslTeamScheduleParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team stats. `GET https://easl.joshricha.com/api/v1/teams/{team_id}/stats` */
+  easl_team_stats: Wrapper<Row[], EaslTeamStatsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — teams. `GET https://easl.joshricha.com/api/v1/teams` */
+  easl_teams: Wrapper<Row[], EaslTeamsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — game. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}` */
+  easlGame: Wrapper<Row[], EaslGameParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — health. `GET https://easl.joshricha.com/api/v1/health` */
+  easlHealth: Wrapper<Row[], EaslHealthParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — leaders. `GET https://easl.joshricha.com/api/v1/leaders` */
+  easlLeaders: Wrapper<Row[], EaslLeadersParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — pbp. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/playbyplay` */
+  easlPbp: Wrapper<Row[], EaslPbpParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — player. `GET https://easl.joshricha.com/api/v1/players/{player_id}` */
+  easlPlayer: Wrapper<Row[], EaslPlayerParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — player box. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/boxscore` */
+  easlPlayerBox: Wrapper<Row[], EaslPlayerBoxParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — players. `GET https://easl.joshricha.com/api/v1/players` */
+  easlPlayers: Wrapper<Row[], EaslPlayersParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — player stats. `GET https://easl.joshricha.com/api/v1/players/{player_id}/stats` */
+  easlPlayerStats: Wrapper<Row[], EaslPlayerStatsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — schedule. `GET https://easl.joshricha.com/api/v1/matches` */
+  easlSchedule: Wrapper<Row[], EaslScheduleParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — seasons. `GET https://easl.joshricha.com/api/v1/metadata/seasons` */
+  easlSeasons: Wrapper<Row[], EaslSeasonsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — standings. `GET https://easl.joshricha.com/api/v1/standings` */
+  easlStandings: Wrapper<Row[], EaslStandingsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team. `GET https://easl.joshricha.com/api/v1/teams/{team_id}` */
+  easlTeam: Wrapper<Row[], EaslTeamParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team box. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/teamstats` */
+  easlTeamBox: Wrapper<Row[], EaslTeamBoxParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team box by period. `GET https://easl.joshricha.com/api/v1/matches/{fixture_id}/teamstats/by/period` */
+  easlTeamBoxByPeriod: Wrapper<Row[], EaslTeamBoxByPeriodParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team leaders. `GET https://easl.joshricha.com/api/v1/teams/{team_id}/leaders` */
+  easlTeamLeaders: Wrapper<Row[], EaslTeamLeadersParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — teams. `GET https://easl.joshricha.com/api/v1/teams` */
+  easlTeams: Wrapper<Row[], EaslTeamsParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team schedule. `GET https://easl.joshricha.com/api/v1/teams/{team_id}/matches` */
+  easlTeamSchedule: Wrapper<Row[], EaslTeamScheduleParams>;
+  /** EASL (third-party sync server over Sportradar DataCore) — team stats. `GET https://easl.joshricha.com/api/v1/teams/{team_id}/stats` */
+  easlTeamStats: Wrapper<Row[], EaslTeamStatsParams>;
+}
+
+/** The generated wrappers of `sdv.eihl` (and their deprecated pre-v4 names). */
+export interface EihlWrappers {
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/game-info.json` */
+  eihl_game_info: Wrapper<Row[], EihlGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  eihl_goalie_box: Wrapper<Row[], EihlGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  eihl_pbp: Wrapper<Row[], EihlPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  eihl_player_box: Wrapper<Row[], EihlPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  eihl_schedule: Wrapper<Row[], EihlScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shots. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/visualization/shots/{match_id}.json` */
+  eihl_shots: Wrapper<Row[], EihlShotsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/table/{season}/{league_id}.json` */
+  eihl_standings: Wrapper<Row[], EihlStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — team player stats. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/league-team-stats/{season}/{league_id}/{team_id}.json` */
+  eihl_team_player_stats: Wrapper<Row[], EihlTeamPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  eihl_top_scorers: Wrapper<Row[], EihlTopScorersParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/game-info.json` */
+  eihlGameInfo: Wrapper<Row[], EihlGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  eihlGoalieBox: Wrapper<Row[], EihlGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  eihlPbp: Wrapper<Row[], EihlPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  eihlPlayerBox: Wrapper<Row[], EihlPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  eihlSchedule: Wrapper<Row[], EihlScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shots. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/visualization/shots/{match_id}.json` */
+  eihlShots: Wrapper<Row[], EihlShotsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/table/{season}/{league_id}.json` */
+  eihlStandings: Wrapper<Row[], EihlStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — team player stats. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/league-team-stats/{season}/{league_id}/{team_id}.json` */
+  eihlTeamPlayerStats: Wrapper<Row[], EihlTeamPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  eihlTopScorers: Wrapper<Row[], EihlTopScorersParams>;
+}
+
+/** The generated wrappers of `sdv.elh` (and their deprecated pre-v4 names). */
+export interface ElhWrappers {
+  /** hokej.cz (Czech Extraliga) — events. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/visualization/events/{match_id}.json` */
+  elh_events: Wrapper<Row[], ElhEventsParams>;
+  /** hokej.cz (Czech Extraliga) — list objects. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/` */
+  elh_list_objects: Wrapper<Row[], ElhListObjectsParams>;
+  /** hokej.cz (Czech Extraliga) — pbp. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/full/{match_id}.json` */
+  elh_pbp: Wrapper<Row[], ElhPbpParams>;
+  /** hokej.cz (Czech Extraliga) — pbp goals. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/full/{match_id}.json` */
+  elh_pbp_goals: Wrapper<Row[], ElhPbpGoalsParams>;
+  /** hokej.cz (Czech Extraliga) — pbp latest. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/short/{match_id}.json` */
+  elh_pbp_latest: Wrapper<Row[], ElhPbpLatestParams>;
+  /** hokej.cz (Czech Extraliga) — pbp mobile. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/mobile/{match_id}.json` */
+  elh_pbp_mobile: Wrapper<Row[], ElhPbpMobileParams>;
+  /** hokej.cz (Czech Extraliga) — scoreboard. `GET https://json.esports.cz/hokejcz/scoreboard/{date}.json` */
+  elh_scoreboard: Wrapper<Row[], ElhScoreboardParams>;
+  /** hokej.cz (Czech Extraliga) — shots. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/visualization/shots/{match_id}.json` */
+  elh_shots: Wrapper<Row[], ElhShotsParams>;
+  /** hokej.cz (Czech Extraliga) — events. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/visualization/events/{match_id}.json` */
+  elhEvents: Wrapper<Row[], ElhEventsParams>;
+  /** hokej.cz (Czech Extraliga) — list objects. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/` */
+  elhListObjects: Wrapper<Row[], ElhListObjectsParams>;
+  /** hokej.cz (Czech Extraliga) — pbp. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/full/{match_id}.json` */
+  elhPbp: Wrapper<Row[], ElhPbpParams>;
+  /** hokej.cz (Czech Extraliga) — pbp goals. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/full/{match_id}.json` */
+  elhPbpGoals: Wrapper<Row[], ElhPbpGoalsParams>;
+  /** hokej.cz (Czech Extraliga) — pbp latest. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/short/{match_id}.json` */
+  elhPbpLatest: Wrapper<Row[], ElhPbpLatestParams>;
+  /** hokej.cz (Czech Extraliga) — pbp mobile. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/match/{season}/mobile/{match_id}.json` */
+  elhPbpMobile: Wrapper<Row[], ElhPbpMobileParams>;
+  /** hokej.cz (Czech Extraliga) — scoreboard. `GET https://json.esports.cz/hokejcz/scoreboard/{date}.json` */
+  elhScoreboard: Wrapper<Row[], ElhScoreboardParams>;
+  /** hokej.cz (Czech Extraliga) — shots. `GET https://s3-eu-west-1.amazonaws.com/hokej.cz/visualization/shots/{match_id}.json` */
+  elhShots: Wrapper<Row[], ElhShotsParams>;
 }
 
 /** The generated wrappers of `sdv.epl` (and their deprecated pre-v4 names). */
@@ -8110,6 +11639,338 @@ export interface EplWrappers {
   espnEplVenues: Wrapper<Row[], EspnVenuesParams>;
 }
 
+/** The generated wrappers of `sdv.espn_content` (and their deprecated pre-v4 names). */
+export interface EspnContentWrappers {
+  /** ESPN content API — league news. `GET https://content.core.api.espn.com/v1/sports/{sport_slug}/{league_slug}/news` */
+  espn_content_league_news: Wrapper<Row[], EspnContentLeagueNewsParams>;
+  /** ESPN content API — news. `GET https://content.core.api.espn.com/v1/sports/news` */
+  espn_content_news: Wrapper<Row[], EspnContentNewsParams>;
+  /** ESPN content API — story. `GET https://content.core.api.espn.com/v1/sports/news/{id}` */
+  espn_content_story: Wrapper<Row[], EspnContentStoryParams>;
+  /** ESPN content API — league news. `GET https://content.core.api.espn.com/v1/sports/{sport_slug}/{league_slug}/news` */
+  espnContentLeagueNews: Wrapper<Row[], EspnContentLeagueNewsParams>;
+  /** ESPN content API — news. `GET https://content.core.api.espn.com/v1/sports/news` */
+  espnContentNews: Wrapper<Row[], EspnContentNewsParams>;
+  /** ESPN content API — story. `GET https://content.core.api.espn.com/v1/sports/news/{id}` */
+  espnContentStory: Wrapper<Row[], EspnContentStoryParams>;
+}
+
+/** The generated wrappers of `sdv.espn_fantasy` (and their deprecated pre-v4 names). */
+export interface EspnFantasyWrappers {
+  /** ESPN Fantasy (public leagues) — default scoring. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leaguedefaults/{league_default_id}` */
+  espn_fantasy_default_scoring: Wrapper<Row[], EspnFantasyDefaultScoringParams>;
+  /** ESPN Fantasy (public leagues) — games. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games` */
+  espn_fantasy_games: Wrapper<Row[], EspnFantasyGamesParams>;
+  /** ESPN Fantasy (public leagues) — league boxscores. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_league_boxscores: Wrapper<Row[], EspnFantasyLeagueBoxscoresParams>;
+  /** ESPN Fantasy (public leagues) — league directory. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/leaguedirectory/{league_sub_type}` */
+  espn_fantasy_league_directory: Wrapper<Row[], EspnFantasyLeagueDirectoryParams>;
+  /** ESPN Fantasy (public leagues) — league draft. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_league_draft: Wrapper<Row[], EspnFantasyLeagueDraftParams>;
+  /** ESPN Fantasy (public leagues) — league matchups. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_league_matchups: Wrapper<Row[], EspnFantasyLeagueMatchupsParams>;
+  /** ESPN Fantasy (public leagues) — league rosters. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_league_rosters: Wrapper<Row[], EspnFantasyLeagueRostersParams>;
+  /** ESPN Fantasy (public leagues) — league scoring. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_league_scoring: Wrapper<Row[], EspnFantasyLeagueScoringParams>;
+  /** ESPN Fantasy (public leagues) — league teams. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_league_teams: Wrapper<Row[], EspnFantasyLeagueTeamsParams>;
+  /** ESPN Fantasy (public leagues) — league transactions. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_league_transactions: Wrapper<Row[], EspnFantasyLeagueTransactionsParams>;
+  /** ESPN Fantasy (public leagues) — player news. `GET https://site.api.espn.com/apis/fantasy/v3/games/{game}/news/players` */
+  espn_fantasy_player_news: Wrapper<Row[], EspnFantasyPlayerNewsParams>;
+  /** ESPN Fantasy (public leagues) — player pool. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espn_fantasy_player_pool: Wrapper<Row[], EspnFantasyPlayerPoolParams>;
+  /** ESPN Fantasy (public leagues) — players. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/players` */
+  espn_fantasy_players: Wrapper<Row[], EspnFantasyPlayersParams>;
+  /** ESPN Fantasy (public leagues) — pro schedule. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}` */
+  espn_fantasy_pro_schedule: Wrapper<Row[], EspnFantasyProScheduleParams>;
+  /** ESPN Fantasy (public leagues) — pro teams. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}` */
+  espn_fantasy_pro_teams: Wrapper<Row[], EspnFantasyProTeamsParams>;
+  /** ESPN Fantasy (public leagues) — seasons. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons` */
+  espn_fantasy_seasons: Wrapper<Row[], EspnFantasySeasonsParams>;
+  /** ESPN Fantasy (public leagues) — default scoring. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leaguedefaults/{league_default_id}` */
+  espnFantasyDefaultScoring: Wrapper<Row[], EspnFantasyDefaultScoringParams>;
+  /** ESPN Fantasy (public leagues) — games. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games` */
+  espnFantasyGames: Wrapper<Row[], EspnFantasyGamesParams>;
+  /** ESPN Fantasy (public leagues) — league boxscores. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyLeagueBoxscores: Wrapper<Row[], EspnFantasyLeagueBoxscoresParams>;
+  /** ESPN Fantasy (public leagues) — league directory. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/leaguedirectory/{league_sub_type}` */
+  espnFantasyLeagueDirectory: Wrapper<Row[], EspnFantasyLeagueDirectoryParams>;
+  /** ESPN Fantasy (public leagues) — league draft. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyLeagueDraft: Wrapper<Row[], EspnFantasyLeagueDraftParams>;
+  /** ESPN Fantasy (public leagues) — league matchups. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyLeagueMatchups: Wrapper<Row[], EspnFantasyLeagueMatchupsParams>;
+  /** ESPN Fantasy (public leagues) — league rosters. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyLeagueRosters: Wrapper<Row[], EspnFantasyLeagueRostersParams>;
+  /** ESPN Fantasy (public leagues) — league scoring. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyLeagueScoring: Wrapper<Row[], EspnFantasyLeagueScoringParams>;
+  /** ESPN Fantasy (public leagues) — league teams. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyLeagueTeams: Wrapper<Row[], EspnFantasyLeagueTeamsParams>;
+  /** ESPN Fantasy (public leagues) — league transactions. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyLeagueTransactions: Wrapper<Row[], EspnFantasyLeagueTransactionsParams>;
+  /** ESPN Fantasy (public leagues) — player news. `GET https://site.api.espn.com/apis/fantasy/v3/games/{game}/news/players` */
+  espnFantasyPlayerNews: Wrapper<Row[], EspnFantasyPlayerNewsParams>;
+  /** ESPN Fantasy (public leagues) — player pool. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/segments/0/leagues/{league_id}` */
+  espnFantasyPlayerPool: Wrapper<Row[], EspnFantasyPlayerPoolParams>;
+  /** ESPN Fantasy (public leagues) — players. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}/players` */
+  espnFantasyPlayers: Wrapper<Row[], EspnFantasyPlayersParams>;
+  /** ESPN Fantasy (public leagues) — pro schedule. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}` */
+  espnFantasyProSchedule: Wrapper<Row[], EspnFantasyProScheduleParams>;
+  /** ESPN Fantasy (public leagues) — pro teams. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons/{season}` */
+  espnFantasyProTeams: Wrapper<Row[], EspnFantasyProTeamsParams>;
+  /** ESPN Fantasy (public leagues) — seasons. `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games/{game}/seasons` */
+  espnFantasySeasons: Wrapper<Row[], EspnFantasySeasonsParams>;
+}
+
+/** The generated wrappers of `sdv.euroleague` (and their deprecated pre-v4 names). */
+export interface EuroleagueWrappers {
+  /** EuroLeague Competition Engine — clubs. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/clubs` */
+  euroleague_clubs: Wrapper<Row[], EuroleagueClubsParams>;
+  /** EuroLeague Competition Engine — competitions. `GET https://api-live.euroleague.net/v2/competitions` */
+  euroleague_competitions: Wrapper<Row[], EuroleagueCompetitionsParams>;
+  /** EuroLeague Competition Engine — game boxscore. `GET https://live.euroleague.net/api/Boxscore` */
+  euroleague_game_boxscore: Wrapper<Row[], EuroleagueGameBoxscoreParams>;
+  /** EuroLeague Competition Engine — game header. `GET https://live.euroleague.net/api/Header` */
+  euroleague_game_header: Wrapper<Row[], EuroleagueGameHeaderParams>;
+  /** EuroLeague Competition Engine — game pbp. `GET https://live.euroleague.net/api/PlayByPlay` */
+  euroleague_game_pbp: Wrapper<Row[], EuroleagueGamePbpParams>;
+  /** EuroLeague Competition Engine — game points. `GET https://live.euroleague.net/api/Points` */
+  euroleague_game_points: Wrapper<Row[], EuroleagueGamePointsParams>;
+  /** EuroLeague Competition Engine — game report. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/seasons/{season_code}/games/{game_code}/report` */
+  euroleague_game_report: Wrapper<Row[], EuroleagueGameReportParams>;
+  /** EuroLeague Competition Engine — game stats. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/games/{game_code}/stats` */
+  euroleague_game_stats: Wrapper<Row[], EuroleagueGameStatsParams>;
+  /** EuroLeague Competition Engine — games. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/games` */
+  euroleague_games: Wrapper<Row[], EuroleagueGamesParams>;
+  /** EuroLeague Competition Engine — people. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/people` */
+  euroleague_people: Wrapper<Row[], EuroleaguePeopleParams>;
+  /** EuroLeague Competition Engine — player stats. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/statistics/players/{mode}` */
+  euroleague_player_stats: Wrapper<Row[], EuroleaguePlayerStatsParams>;
+  /** EuroLeague Competition Engine — rounds. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/rounds` */
+  euroleague_rounds: Wrapper<Row[], EuroleagueRoundsParams>;
+  /** EuroLeague Competition Engine — seasons. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons` */
+  euroleague_seasons: Wrapper<Row[], EuroleagueSeasonsParams>;
+  /** EuroLeague Competition Engine — standings. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/seasons/{season_code}/rounds/{round}/{kind}` */
+  euroleague_standings: Wrapper<Row[], EuroleagueStandingsParams>;
+  /** EuroLeague Competition Engine — team stats. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/statistics/teams/{mode}` */
+  euroleague_team_stats: Wrapper<Row[], EuroleagueTeamStatsParams>;
+  /** EuroLeague Competition Engine — clubs. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/clubs` */
+  euroleagueClubs: Wrapper<Row[], EuroleagueClubsParams>;
+  /** EuroLeague Competition Engine — competitions. `GET https://api-live.euroleague.net/v2/competitions` */
+  euroleagueCompetitions: Wrapper<Row[], EuroleagueCompetitionsParams>;
+  /** EuroLeague Competition Engine — game boxscore. `GET https://live.euroleague.net/api/Boxscore` */
+  euroleagueGameBoxscore: Wrapper<Row[], EuroleagueGameBoxscoreParams>;
+  /** EuroLeague Competition Engine — game header. `GET https://live.euroleague.net/api/Header` */
+  euroleagueGameHeader: Wrapper<Row[], EuroleagueGameHeaderParams>;
+  /** EuroLeague Competition Engine — game pbp. `GET https://live.euroleague.net/api/PlayByPlay` */
+  euroleagueGamePbp: Wrapper<Row[], EuroleagueGamePbpParams>;
+  /** EuroLeague Competition Engine — game points. `GET https://live.euroleague.net/api/Points` */
+  euroleagueGamePoints: Wrapper<Row[], EuroleagueGamePointsParams>;
+  /** EuroLeague Competition Engine — game report. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/seasons/{season_code}/games/{game_code}/report` */
+  euroleagueGameReport: Wrapper<Row[], EuroleagueGameReportParams>;
+  /** EuroLeague Competition Engine — games. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/games` */
+  euroleagueGames: Wrapper<Row[], EuroleagueGamesParams>;
+  /** EuroLeague Competition Engine — game stats. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/games/{game_code}/stats` */
+  euroleagueGameStats: Wrapper<Row[], EuroleagueGameStatsParams>;
+  /** EuroLeague Competition Engine — people. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/people` */
+  euroleaguePeople: Wrapper<Row[], EuroleaguePeopleParams>;
+  /** EuroLeague Competition Engine — player stats. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/statistics/players/{mode}` */
+  euroleaguePlayerStats: Wrapper<Row[], EuroleaguePlayerStatsParams>;
+  /** EuroLeague Competition Engine — rounds. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons/{season_code}/rounds` */
+  euroleagueRounds: Wrapper<Row[], EuroleagueRoundsParams>;
+  /** EuroLeague Competition Engine — seasons. `GET https://api-live.euroleague.net/v2/competitions/{competition_code}/seasons` */
+  euroleagueSeasons: Wrapper<Row[], EuroleagueSeasonsParams>;
+  /** EuroLeague Competition Engine — standings. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/seasons/{season_code}/rounds/{round}/{kind}` */
+  euroleagueStandings: Wrapper<Row[], EuroleagueStandingsParams>;
+  /** EuroLeague Competition Engine — team stats. `GET https://api-live.euroleague.net/v3/competitions/{competition_code}/statistics/teams/{mode}` */
+  euroleagueTeamStats: Wrapper<Row[], EuroleagueTeamStatsParams>;
+}
+
+/** The generated wrappers of `sdv.f1` (and their deprecated pre-v4 names). */
+export interface F1Wrappers {
+  /** Jolpica F1 API (Ergast-compatible) — circuits. `GET https://api.jolpi.ca/ergast/f1/circuits.json` */
+  f1_circuits: Wrapper<Row[], F1CircuitsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — constructor standings. `GET https://api.jolpi.ca/ergast/f1/{season}/constructorStandings.json` */
+  f1_constructor_standings: Wrapper<Row[], F1ConstructorStandingsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — constructors. `GET https://api.jolpi.ca/ergast/f1/{season}/constructors.json` */
+  f1_constructors: Wrapper<Row[], F1ConstructorsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — driver. `GET https://api.jolpi.ca/ergast/f1/drivers/{driver_id}.json` */
+  f1_driver: Wrapper<Row[], F1DriverParams>;
+  /** Jolpica F1 API (Ergast-compatible) — driver standings. `GET https://api.jolpi.ca/ergast/f1/{season}/driverStandings.json` */
+  f1_driver_standings: Wrapper<Row[], F1DriverStandingsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — drivers. `GET https://api.jolpi.ca/ergast/f1/{season}/drivers.json` */
+  f1_drivers: Wrapper<Row[], F1DriversParams>;
+  /** Jolpica F1 API (Ergast-compatible) — laps page. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/laps.json` */
+  f1_laps_page: Wrapper<Row[], F1LapsPageParams>;
+  /** Jolpica F1 API (Ergast-compatible) — pitstops. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/pitstops.json` */
+  f1_pitstops: Wrapper<Row[], F1PitstopsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — qualifying. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/qualifying.json` */
+  f1_qualifying: Wrapper<Row[], F1QualifyingParams>;
+  /** Jolpica F1 API (Ergast-compatible) — race. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}.json` */
+  f1_race: Wrapper<Row[], F1RaceParams>;
+  /** Jolpica F1 API (Ergast-compatible) — results. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/results.json` */
+  f1_results: Wrapper<Row[], F1ResultsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — schedule. `GET https://api.jolpi.ca/ergast/f1/{season}.json` */
+  f1_schedule: Wrapper<Row[], F1ScheduleParams>;
+  /** Jolpica F1 API (Ergast-compatible) — seasons. `GET https://api.jolpi.ca/ergast/f1/seasons.json` */
+  f1_seasons: Wrapper<Row[], F1SeasonsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — sprint. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/sprint.json` */
+  f1_sprint: Wrapper<Row[], F1SprintParams>;
+  /** Jolpica F1 API (Ergast-compatible) — status. `GET https://api.jolpi.ca/ergast/f1/status.json` */
+  f1_status: Wrapper<Row[], F1StatusParams>;
+  /** Jolpica F1 API (Ergast-compatible) — circuits. `GET https://api.jolpi.ca/ergast/f1/circuits.json` */
+  f1Circuits: Wrapper<Row[], F1CircuitsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — constructors. `GET https://api.jolpi.ca/ergast/f1/{season}/constructors.json` */
+  f1Constructors: Wrapper<Row[], F1ConstructorsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — constructor standings. `GET https://api.jolpi.ca/ergast/f1/{season}/constructorStandings.json` */
+  f1ConstructorStandings: Wrapper<Row[], F1ConstructorStandingsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — driver. `GET https://api.jolpi.ca/ergast/f1/drivers/{driver_id}.json` */
+  f1Driver: Wrapper<Row[], F1DriverParams>;
+  /** Jolpica F1 API (Ergast-compatible) — drivers. `GET https://api.jolpi.ca/ergast/f1/{season}/drivers.json` */
+  f1Drivers: Wrapper<Row[], F1DriversParams>;
+  /** Jolpica F1 API (Ergast-compatible) — driver standings. `GET https://api.jolpi.ca/ergast/f1/{season}/driverStandings.json` */
+  f1DriverStandings: Wrapper<Row[], F1DriverStandingsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — laps page. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/laps.json` */
+  f1LapsPage: Wrapper<Row[], F1LapsPageParams>;
+  /** Jolpica F1 API (Ergast-compatible) — pitstops. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/pitstops.json` */
+  f1Pitstops: Wrapper<Row[], F1PitstopsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — qualifying. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/qualifying.json` */
+  f1Qualifying: Wrapper<Row[], F1QualifyingParams>;
+  /** Jolpica F1 API (Ergast-compatible) — race. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}.json` */
+  f1Race: Wrapper<Row[], F1RaceParams>;
+  /** Jolpica F1 API (Ergast-compatible) — results. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/results.json` */
+  f1Results: Wrapper<Row[], F1ResultsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — schedule. `GET https://api.jolpi.ca/ergast/f1/{season}.json` */
+  f1Schedule: Wrapper<Row[], F1ScheduleParams>;
+  /** Jolpica F1 API (Ergast-compatible) — seasons. `GET https://api.jolpi.ca/ergast/f1/seasons.json` */
+  f1Seasons: Wrapper<Row[], F1SeasonsParams>;
+  /** Jolpica F1 API (Ergast-compatible) — sprint. `GET https://api.jolpi.ca/ergast/f1/{season}/{round}/sprint.json` */
+  f1Sprint: Wrapper<Row[], F1SprintParams>;
+  /** Jolpica F1 API (Ergast-compatible) — status. `GET https://api.jolpi.ca/ergast/f1/status.json` */
+  f1Status: Wrapper<Row[], F1StatusParams>;
+  /** OpenF1 API — car data. `GET https://api.openf1.org/v1/car_data` */
+  openf1_car_data: Wrapper<Row[], Openf1CarDataParams>;
+  /** OpenF1 API — championship drivers. `GET https://api.openf1.org/v1/championship_drivers` */
+  openf1_championship_drivers: Wrapper<Row[], Openf1ChampionshipDriversParams>;
+  /** OpenF1 API — championship teams. `GET https://api.openf1.org/v1/championship_teams` */
+  openf1_championship_teams: Wrapper<Row[], Openf1ChampionshipTeamsParams>;
+  /** OpenF1 API — drivers. `GET https://api.openf1.org/v1/drivers` */
+  openf1_drivers: Wrapper<Row[], Openf1DriversParams>;
+  /** OpenF1 API — intervals. `GET https://api.openf1.org/v1/intervals` */
+  openf1_intervals: Wrapper<Row[], Openf1IntervalsParams>;
+  /** OpenF1 API — laps. `GET https://api.openf1.org/v1/laps` */
+  openf1_laps: Wrapper<Row[], Openf1LapsParams>;
+  /** OpenF1 API — location. `GET https://api.openf1.org/v1/location` */
+  openf1_location: Wrapper<Row[], Openf1LocationParams>;
+  /** OpenF1 API — meetings. `GET https://api.openf1.org/v1/meetings` */
+  openf1_meetings: Wrapper<Row[], Openf1MeetingsParams>;
+  /** OpenF1 API — overtakes. `GET https://api.openf1.org/v1/overtakes` */
+  openf1_overtakes: Wrapper<Row[], Openf1OvertakesParams>;
+  /** OpenF1 API — pit stops. `GET https://api.openf1.org/v1/pit` */
+  openf1_pit_stops: Wrapper<Row[], Openf1PitStopsParams>;
+  /** OpenF1 API — positions. `GET https://api.openf1.org/v1/position` */
+  openf1_positions: Wrapper<Row[], Openf1PositionsParams>;
+  /** OpenF1 API — race control. `GET https://api.openf1.org/v1/race_control` */
+  openf1_race_control: Wrapper<Row[], Openf1RaceControlParams>;
+  /** OpenF1 API — session result. `GET https://api.openf1.org/v1/session_result` */
+  openf1_session_result: Wrapper<Row[], Openf1SessionResultParams>;
+  /** OpenF1 API — sessions. `GET https://api.openf1.org/v1/sessions` */
+  openf1_sessions: Wrapper<Row[], Openf1SessionsParams>;
+  /** OpenF1 API — starting grid. `GET https://api.openf1.org/v1/starting_grid` */
+  openf1_starting_grid: Wrapper<Row[], Openf1StartingGridParams>;
+  /** OpenF1 API — stints. `GET https://api.openf1.org/v1/stints` */
+  openf1_stints: Wrapper<Row[], Openf1StintsParams>;
+  /** OpenF1 API — team radio. `GET https://api.openf1.org/v1/team_radio` */
+  openf1_team_radio: Wrapper<Row[], Openf1TeamRadioParams>;
+  /** OpenF1 API — weather. `GET https://api.openf1.org/v1/weather` */
+  openf1_weather: Wrapper<Row[], Openf1WeatherParams>;
+  /** OpenF1 API — car data. `GET https://api.openf1.org/v1/car_data` */
+  openf1CarData: Wrapper<Row[], Openf1CarDataParams>;
+  /** OpenF1 API — championship drivers. `GET https://api.openf1.org/v1/championship_drivers` */
+  openf1ChampionshipDrivers: Wrapper<Row[], Openf1ChampionshipDriversParams>;
+  /** OpenF1 API — championship teams. `GET https://api.openf1.org/v1/championship_teams` */
+  openf1ChampionshipTeams: Wrapper<Row[], Openf1ChampionshipTeamsParams>;
+  /** OpenF1 API — drivers. `GET https://api.openf1.org/v1/drivers` */
+  openf1Drivers: Wrapper<Row[], Openf1DriversParams>;
+  /** OpenF1 API — intervals. `GET https://api.openf1.org/v1/intervals` */
+  openf1Intervals: Wrapper<Row[], Openf1IntervalsParams>;
+  /** OpenF1 API — laps. `GET https://api.openf1.org/v1/laps` */
+  openf1Laps: Wrapper<Row[], Openf1LapsParams>;
+  /** OpenF1 API — location. `GET https://api.openf1.org/v1/location` */
+  openf1Location: Wrapper<Row[], Openf1LocationParams>;
+  /** OpenF1 API — meetings. `GET https://api.openf1.org/v1/meetings` */
+  openf1Meetings: Wrapper<Row[], Openf1MeetingsParams>;
+  /** OpenF1 API — overtakes. `GET https://api.openf1.org/v1/overtakes` */
+  openf1Overtakes: Wrapper<Row[], Openf1OvertakesParams>;
+  /** OpenF1 API — pit stops. `GET https://api.openf1.org/v1/pit` */
+  openf1PitStops: Wrapper<Row[], Openf1PitStopsParams>;
+  /** OpenF1 API — positions. `GET https://api.openf1.org/v1/position` */
+  openf1Positions: Wrapper<Row[], Openf1PositionsParams>;
+  /** OpenF1 API — race control. `GET https://api.openf1.org/v1/race_control` */
+  openf1RaceControl: Wrapper<Row[], Openf1RaceControlParams>;
+  /** OpenF1 API — session result. `GET https://api.openf1.org/v1/session_result` */
+  openf1SessionResult: Wrapper<Row[], Openf1SessionResultParams>;
+  /** OpenF1 API — sessions. `GET https://api.openf1.org/v1/sessions` */
+  openf1Sessions: Wrapper<Row[], Openf1SessionsParams>;
+  /** OpenF1 API — starting grid. `GET https://api.openf1.org/v1/starting_grid` */
+  openf1StartingGrid: Wrapper<Row[], Openf1StartingGridParams>;
+  /** OpenF1 API — stints. `GET https://api.openf1.org/v1/stints` */
+  openf1Stints: Wrapper<Row[], Openf1StintsParams>;
+  /** OpenF1 API — team radio. `GET https://api.openf1.org/v1/team_radio` */
+  openf1TeamRadio: Wrapper<Row[], Openf1TeamRadioParams>;
+  /** OpenF1 API — weather. `GET https://api.openf1.org/v1/weather` */
+  openf1Weather: Wrapper<Row[], Openf1WeatherParams>;
+}
+
+/** The generated wrappers of `sdv.feb` (and their deprecated pre-v4 names). */
+export interface FebWrappers {
+  /** Spanish FEB LiveStats + baloncestoenvivo — game info. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/TeamStats/{game_id}` */
+  feb_game_info: Wrapper<Row[], FebGameInfoParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — leaders. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/Ranking/{game_id}` */
+  feb_leaders: Wrapper<Row[], FebLeadersParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — overview. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/overview` */
+  feb_overview: Wrapper<Row[], FebOverviewParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — pbp. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/KeyFacts/{game_id}` */
+  feb_pbp: Wrapper<Row[], FebPbpParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — period scores. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/TeamStats/{game_id}` */
+  feb_period_scores: Wrapper<Row[], FebPeriodScoresParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — player box. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/BoxScore/{game_id}` */
+  feb_player_box: Wrapper<Row[], FebPlayerBoxParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — results. `GET https://baloncestoenvivo.feb.es/resultados.aspx` */
+  feb_results: Wrapper<Row[], FebResultsParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — schedule. `GET https://baloncestoenvivo.feb.es/calendario.aspx` */
+  feb_schedule: Wrapper<Row[], FebScheduleParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — shots. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/ShotChart/{game_id}` */
+  feb_shots: Wrapper<Row[], FebShotsParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — standings. `GET https://baloncestoenvivo.feb.es/resultados.aspx` */
+  feb_standings: Wrapper<Row[], FebStandingsParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — team stats. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/TeamStats/{game_id}` */
+  feb_team_stats: Wrapper<Row[], FebTeamStatsParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — game info. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/TeamStats/{game_id}` */
+  febGameInfo: Wrapper<Row[], FebGameInfoParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — leaders. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/Ranking/{game_id}` */
+  febLeaders: Wrapper<Row[], FebLeadersParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — overview. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/overview` */
+  febOverview: Wrapper<Row[], FebOverviewParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — pbp. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/KeyFacts/{game_id}` */
+  febPbp: Wrapper<Row[], FebPbpParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — period scores. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/TeamStats/{game_id}` */
+  febPeriodScores: Wrapper<Row[], FebPeriodScoresParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — player box. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/BoxScore/{game_id}` */
+  febPlayerBox: Wrapper<Row[], FebPlayerBoxParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — results. `GET https://baloncestoenvivo.feb.es/resultados.aspx` */
+  febResults: Wrapper<Row[], FebResultsParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — schedule. `GET https://baloncestoenvivo.feb.es/calendario.aspx` */
+  febSchedule: Wrapper<Row[], FebScheduleParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — shots. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/ShotChart/{game_id}` */
+  febShots: Wrapper<Row[], FebShotsParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — standings. `GET https://baloncestoenvivo.feb.es/resultados.aspx` */
+  febStandings: Wrapper<Row[], FebStandingsParams>;
+  /** Spanish FEB LiveStats + baloncestoenvivo — team stats. `GET https://intrafeb.feb.es/LiveStats.API/api/v1/TeamStats/{game_id}` */
+  febTeamStats: Wrapper<Row[], FebTeamStatsParams>;
+}
+
 /** The generated wrappers of `sdv.fiba` (and their deprecated pre-v4 names). */
 export interface FibaWrappers {
   /** FIBA — award (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/awards/{award_id}` */
@@ -8568,6 +12429,698 @@ export interface FibaWrappers {
   espnFibaVenue: Wrapper<Row[], EspnVenueParams>;
   /** FIBA — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/venues` */
   espnFibaVenues: Wrapper<Row[], EspnVenuesParams>;
+  /** FIBA digital API and game pages — fiba afrobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_afrobasket_editions: Wrapper<Row[], FibaAfrobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba afrobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_afrobasket_pbp: Wrapper<Row[], FibaAfrobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba afrobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_afrobasket_player_box: Wrapper<Row[], FibaAfrobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba afrobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_afrobasket_schedule: Wrapper<Row[], FibaAfrobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba afrobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_afrobasket_shots: Wrapper<Row[], FibaAfrobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba afrobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_afrobasket_standings: Wrapper<Row[], FibaAfrobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba afrobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_afrobasket_team_box: Wrapper<Row[], FibaAfrobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba afrobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_afrobasket_teams: Wrapper<Row[], FibaAfrobasketTeamsParams>;
+  /** FIBA digital API and game pages — fiba americup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_americup_editions: Wrapper<Row[], FibaAmericupEditionsParams>;
+  /** FIBA digital API and game pages — fiba americup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_americup_pbp: Wrapper<Row[], FibaAmericupPbpParams>;
+  /** FIBA digital API and game pages — fiba americup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_americup_player_box: Wrapper<Row[], FibaAmericupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba americup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_americup_schedule: Wrapper<Row[], FibaAmericupScheduleParams>;
+  /** FIBA digital API and game pages — fiba americup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_americup_shots: Wrapper<Row[], FibaAmericupShotsParams>;
+  /** FIBA digital API and game pages — fiba americup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_americup_standings: Wrapper<Row[], FibaAmericupStandingsParams>;
+  /** FIBA digital API and game pages — fiba americup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_americup_team_box: Wrapper<Row[], FibaAmericupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba americup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_americup_teams: Wrapper<Row[], FibaAmericupTeamsParams>;
+  /** FIBA digital API and game pages — fiba asiacup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_asiacup_editions: Wrapper<Row[], FibaAsiacupEditionsParams>;
+  /** FIBA digital API and game pages — fiba asiacup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_asiacup_pbp: Wrapper<Row[], FibaAsiacupPbpParams>;
+  /** FIBA digital API and game pages — fiba asiacup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_asiacup_player_box: Wrapper<Row[], FibaAsiacupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba asiacup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_asiacup_schedule: Wrapper<Row[], FibaAsiacupScheduleParams>;
+  /** FIBA digital API and game pages — fiba asiacup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_asiacup_shots: Wrapper<Row[], FibaAsiacupShotsParams>;
+  /** FIBA digital API and game pages — fiba asiacup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_asiacup_standings: Wrapper<Row[], FibaAsiacupStandingsParams>;
+  /** FIBA digital API and game pages — fiba asiacup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_asiacup_team_box: Wrapper<Row[], FibaAsiacupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba asiacup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_asiacup_teams: Wrapper<Row[], FibaAsiacupTeamsParams>;
+  /** FIBA digital API and game pages — fiba bcl editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_bcl_editions: Wrapper<Row[], FibaBclEditionsParams>;
+  /** FIBA digital API and game pages — fiba bcl pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcl_pbp: Wrapper<Row[], FibaBclPbpParams>;
+  /** FIBA digital API and game pages — fiba bcl player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcl_player_box: Wrapper<Row[], FibaBclPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba bcl schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_bcl_schedule: Wrapper<Row[], FibaBclScheduleParams>;
+  /** FIBA digital API and game pages — fiba bcl shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcl_shots: Wrapper<Row[], FibaBclShotsParams>;
+  /** FIBA digital API and game pages — fiba bcl standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_bcl_standings: Wrapper<Row[], FibaBclStandingsParams>;
+  /** FIBA digital API and game pages — fiba bcl team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcl_team_box: Wrapper<Row[], FibaBclTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba bcl teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_bcl_teams: Wrapper<Row[], FibaBclTeamsParams>;
+  /** FIBA digital API and game pages — fiba bcla editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_bcla_editions: Wrapper<Row[], FibaBclaEditionsParams>;
+  /** FIBA digital API and game pages — fiba bcla pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcla_pbp: Wrapper<Row[], FibaBclaPbpParams>;
+  /** FIBA digital API and game pages — fiba bcla player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcla_player_box: Wrapper<Row[], FibaBclaPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba bcla schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_bcla_schedule: Wrapper<Row[], FibaBclaScheduleParams>;
+  /** FIBA digital API and game pages — fiba bcla shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcla_shots: Wrapper<Row[], FibaBclaShotsParams>;
+  /** FIBA digital API and game pages — fiba bcla standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_bcla_standings: Wrapper<Row[], FibaBclaStandingsParams>;
+  /** FIBA digital API and game pages — fiba bcla team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_bcla_team_box: Wrapper<Row[], FibaBclaTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba bcla teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_bcla_teams: Wrapper<Row[], FibaBclaTeamsParams>;
+  /** FIBA digital API and game pages — fiba ecw editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_ecw_editions: Wrapper<Row[], FibaEcwEditionsParams>;
+  /** FIBA digital API and game pages — fiba ecw pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_ecw_pbp: Wrapper<Row[], FibaEcwPbpParams>;
+  /** FIBA digital API and game pages — fiba ecw player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_ecw_player_box: Wrapper<Row[], FibaEcwPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba ecw schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_ecw_schedule: Wrapper<Row[], FibaEcwScheduleParams>;
+  /** FIBA digital API and game pages — fiba ecw shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_ecw_shots: Wrapper<Row[], FibaEcwShotsParams>;
+  /** FIBA digital API and game pages — fiba ecw standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_ecw_standings: Wrapper<Row[], FibaEcwStandingsParams>;
+  /** FIBA digital API and game pages — fiba ecw team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_ecw_team_box: Wrapper<Row[], FibaEcwTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba ecw teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_ecw_teams: Wrapper<Row[], FibaEcwTeamsParams>;
+  /** FIBA digital API and game pages — fiba elw editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_elw_editions: Wrapper<Row[], FibaElwEditionsParams>;
+  /** FIBA digital API and game pages — fiba elw pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_elw_pbp: Wrapper<Row[], FibaElwPbpParams>;
+  /** FIBA digital API and game pages — fiba elw player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_elw_player_box: Wrapper<Row[], FibaElwPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba elw schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_elw_schedule: Wrapper<Row[], FibaElwScheduleParams>;
+  /** FIBA digital API and game pages — fiba elw shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_elw_shots: Wrapper<Row[], FibaElwShotsParams>;
+  /** FIBA digital API and game pages — fiba elw standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_elw_standings: Wrapper<Row[], FibaElwStandingsParams>;
+  /** FIBA digital API and game pages — fiba elw team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_elw_team_box: Wrapper<Row[], FibaElwTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba elw teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_elw_teams: Wrapper<Row[], FibaElwTeamsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_eurobasket_editions: Wrapper<Row[], FibaEurobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_eurobasket_pbp: Wrapper<Row[], FibaEurobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba eurobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_eurobasket_player_box: Wrapper<Row[], FibaEurobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba eurobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_eurobasket_schedule: Wrapper<Row[], FibaEurobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba eurobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_eurobasket_shots: Wrapper<Row[], FibaEurobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_eurobasket_standings: Wrapper<Row[], FibaEurobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_eurobasket_team_box: Wrapper<Row[], FibaEurobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba eurobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_eurobasket_teams: Wrapper<Row[], FibaEurobasketTeamsParams>;
+  /** FIBA digital API and game pages — box players. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_gamepage_box_players: Wrapper<Row[], FibaGamepageBoxPlayersParams>;
+  /** FIBA digital API and game pages — box teams. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_gamepage_box_teams: Wrapper<Row[], FibaGamepageBoxTeamsParams>;
+  /** FIBA digital API and game pages — lineup. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_gamepage_lineup: Wrapper<Row[], FibaGamepageLineupParams>;
+  /** FIBA digital API and game pages — pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_gamepage_pbp: Wrapper<Row[], FibaGamepagePbpParams>;
+  /** FIBA digital API and game pages — period scores. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_gamepage_period_scores: Wrapper<Row[], FibaGamepagePeriodScoresParams>;
+  /** FIBA digital API and game pages — shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_gamepage_shots: Wrapper<Row[], FibaGamepageShotsParams>;
+  /** FIBA digital API and game pages — awards. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionawardsbyid` */
+  fiba_gdap_awards: Wrapper<Row[], FibaGdapAwardsParams>;
+  /** FIBA digital API and game pages — competition. `GET https://digital-api.fiba.basketball/hapi/getGdapCompetitionById` */
+  fiba_gdap_competition: Wrapper<Row[], FibaGdapCompetitionParams>;
+  /** FIBA digital API and game pages — editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_gdap_editions: Wrapper<Row[], FibaGdapEditionsParams>;
+  /** FIBA digital API and game pages — federation games. `GET https://digital-api.fiba.basketball/hapi/getgdapfederationgamesbyfederationid` */
+  fiba_gdap_federation_games: Wrapper<Row[], FibaGdapFederationGamesParams>;
+  /** FIBA digital API and game pages — federation ranking. `GET https://digital-api.fiba.basketball/hapi/getgdapfederationsranking` */
+  fiba_gdap_federation_ranking: Wrapper<Row[], FibaGdapFederationRankingParams>;
+  /** FIBA digital API and game pages — final standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_gdap_final_standings: Wrapper<Row[], FibaGdapFinalStandingsParams>;
+  /** FIBA digital API and game pages — game. `GET https://digital-api.fiba.basketball/hapi/getgdapgamebyid` */
+  fiba_gdap_game: Wrapper<Row[], FibaGdapGameParams>;
+  /** FIBA digital API and game pages — game officials. `GET https://digital-api.fiba.basketball/hapi/getgdapgamebyid` */
+  fiba_gdap_game_officials: Wrapper<Row[], FibaGdapGameOfficialsParams>;
+  /** FIBA digital API and game pages — game periods. `GET https://digital-api.fiba.basketball/hapi/getgdapgamebyid` */
+  fiba_gdap_game_periods: Wrapper<Row[], FibaGdapGamePeriodsParams>;
+  /** FIBA digital API and game pages — games between. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbetweentwodates` */
+  fiba_gdap_games_between: Wrapper<Row[], FibaGdapGamesBetweenParams>;
+  /** FIBA digital API and game pages — gateway competition ids. `GET https://digital-api.fiba.basketball/hapi/getcustomgateway` */
+  fiba_gdap_gateway_competition_ids: Wrapper<Row[], FibaGdapGatewayCompetitionIdsParams>;
+  /** FIBA digital API and game pages — gateway federation ranking. `GET https://digital-api.fiba.basketball/hapi/getcustomgateway` */
+  fiba_gdap_gateway_federation_ranking: Wrapper<Row[], FibaGdapGatewayFederationRankingParams>;
+  /** FIBA digital API and game pages — medal count. `GET https://digital-api.fiba.basketball/hapi/getgdapmedalcount` */
+  fiba_gdap_medal_count: Wrapper<Row[], FibaGdapMedalCountParams>;
+  /** FIBA digital API and game pages — national teams. `GET https://digital-api.fiba.basketball/hapi/getgdapnationalteams` */
+  fiba_gdap_national_teams: Wrapper<Row[], FibaGdapNationalTeamsParams>;
+  /** FIBA digital API and game pages — nominations. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionnominationsbyid` */
+  fiba_gdap_nominations: Wrapper<Row[], FibaGdapNominationsParams>;
+  /** FIBA digital API and game pages — player game stats. `GET https://digital-api.fiba.basketball/hapi/getgdapplayergamestatisticsbyplayerid` */
+  fiba_gdap_player_game_stats: Wrapper<Row[], FibaGdapPlayerGameStatsParams>;
+  /** FIBA digital API and game pages — player info. `GET https://digital-api.fiba.basketball/hapi/getgdapplayerinfobycompetitionid` */
+  fiba_gdap_player_info: Wrapper<Row[], FibaGdapPlayerInfoParams>;
+  /** FIBA digital API and game pages — player stats. `GET https://digital-api.fiba.basketball/hapi/getgdapplayercompetitionstatisticsbyplayerid` */
+  fiba_gdap_player_stats: Wrapper<Row[], FibaGdapPlayerStatsParams>;
+  /** FIBA digital API and game pages — ranking zones. `GET https://digital-api.fiba.basketball/hapi/getgdaprankingzones` */
+  fiba_gdap_ranking_zones: Wrapper<Row[], FibaGdapRankingZonesParams>;
+  /** FIBA digital API and game pages — roster. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamrosterbyteamid` */
+  fiba_gdap_roster: Wrapper<Row[], FibaGdapRosterParams>;
+  /** FIBA digital API and game pages — roster coaches. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamrosterbyteamid` */
+  fiba_gdap_roster_coaches: Wrapper<Row[], FibaGdapRosterCoachesParams>;
+  /** FIBA digital API and game pages — roster latest. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamlatestrosterbyteamid` */
+  fiba_gdap_roster_latest: Wrapper<Row[], FibaGdapRosterLatestParams>;
+  /** FIBA digital API and game pages — round gamedays. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionroundgamedaysbyid` */
+  fiba_gdap_round_gamedays: Wrapper<Row[], FibaGdapRoundGamedaysParams>;
+  /** FIBA digital API and game pages — round standings. `GET https://digital-api.fiba.basketball/hapi/getgdaproundsbycompetitionid` */
+  fiba_gdap_round_standings: Wrapper<Row[], FibaGdapRoundStandingsParams>;
+  /** FIBA digital API and game pages — rounds. `GET https://digital-api.fiba.basketball/hapi/getgdaproundsbycompetitionid` */
+  fiba_gdap_rounds: Wrapper<Row[], FibaGdapRoundsParams>;
+  /** FIBA digital API and game pages — schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_gdap_schedule: Wrapper<Row[], FibaGdapScheduleParams>;
+  /** FIBA digital API and game pages — team games. `GET https://digital-api.fiba.basketball/hapi/getgdapgameswithleaderdetailsbyteamid` */
+  fiba_gdap_team_games: Wrapper<Row[], FibaGdapTeamGamesParams>;
+  /** FIBA digital API and game pages — team player stats. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamstatisticsbyteamid` */
+  fiba_gdap_team_player_stats: Wrapper<Row[], FibaGdapTeamPlayerStatsParams>;
+  /** FIBA digital API and game pages — team staff. `GET https://digital-api.fiba.basketball/hapi/getgdapteamstaffbycompetitionid` */
+  fiba_gdap_team_staff: Wrapper<Row[], FibaGdapTeamStaffParams>;
+  /** FIBA digital API and game pages — team stats. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamstatisticsbyteamid` */
+  fiba_gdap_team_stats: Wrapper<Row[], FibaGdapTeamStatsParams>;
+  /** FIBA digital API and game pages — teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_gdap_teams: Wrapper<Row[], FibaGdapTeamsParams>;
+  /** FIBA digital API and game pages — fiba icup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_icup_editions: Wrapper<Row[], FibaIcupEditionsParams>;
+  /** FIBA digital API and game pages — fiba icup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_icup_pbp: Wrapper<Row[], FibaIcupPbpParams>;
+  /** FIBA digital API and game pages — fiba icup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_icup_player_box: Wrapper<Row[], FibaIcupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba icup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_icup_schedule: Wrapper<Row[], FibaIcupScheduleParams>;
+  /** FIBA digital API and game pages — fiba icup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_icup_shots: Wrapper<Row[], FibaIcupShotsParams>;
+  /** FIBA digital API and game pages — fiba icup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_icup_standings: Wrapper<Row[], FibaIcupStandingsParams>;
+  /** FIBA digital API and game pages — fiba icup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_icup_team_box: Wrapper<Row[], FibaIcupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba icup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_icup_teams: Wrapper<Row[], FibaIcupTeamsParams>;
+  /** FIBA digital API and game pages — fiba oly editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_oly_editions: Wrapper<Row[], FibaOlyEditionsParams>;
+  /** FIBA digital API and game pages — fiba oly pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_oly_pbp: Wrapper<Row[], FibaOlyPbpParams>;
+  /** FIBA digital API and game pages — fiba oly player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_oly_player_box: Wrapper<Row[], FibaOlyPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba oly schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_oly_schedule: Wrapper<Row[], FibaOlyScheduleParams>;
+  /** FIBA digital API and game pages — fiba oly shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_oly_shots: Wrapper<Row[], FibaOlyShotsParams>;
+  /** FIBA digital API and game pages — fiba oly standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_oly_standings: Wrapper<Row[], FibaOlyStandingsParams>;
+  /** FIBA digital API and game pages — fiba oly team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_oly_team_box: Wrapper<Row[], FibaOlyTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba oly teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_oly_teams: Wrapper<Row[], FibaOlyTeamsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_wafrobasket_editions: Wrapper<Row[], FibaWafrobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wafrobasket_pbp: Wrapper<Row[], FibaWafrobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wafrobasket_player_box: Wrapper<Row[], FibaWafrobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_wafrobasket_schedule: Wrapper<Row[], FibaWafrobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wafrobasket_shots: Wrapper<Row[], FibaWafrobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_wafrobasket_standings: Wrapper<Row[], FibaWafrobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wafrobasket_team_box: Wrapper<Row[], FibaWafrobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_wafrobasket_teams: Wrapper<Row[], FibaWafrobasketTeamsParams>;
+  /** FIBA digital API and game pages — fiba wamericup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_wamericup_editions: Wrapper<Row[], FibaWamericupEditionsParams>;
+  /** FIBA digital API and game pages — fiba wamericup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wamericup_pbp: Wrapper<Row[], FibaWamericupPbpParams>;
+  /** FIBA digital API and game pages — fiba wamericup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wamericup_player_box: Wrapper<Row[], FibaWamericupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wamericup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_wamericup_schedule: Wrapper<Row[], FibaWamericupScheduleParams>;
+  /** FIBA digital API and game pages — fiba wamericup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wamericup_shots: Wrapper<Row[], FibaWamericupShotsParams>;
+  /** FIBA digital API and game pages — fiba wamericup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_wamericup_standings: Wrapper<Row[], FibaWamericupStandingsParams>;
+  /** FIBA digital API and game pages — fiba wamericup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wamericup_team_box: Wrapper<Row[], FibaWamericupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wamericup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_wamericup_teams: Wrapper<Row[], FibaWamericupTeamsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_wasiacup_editions: Wrapper<Row[], FibaWasiacupEditionsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wasiacup_pbp: Wrapper<Row[], FibaWasiacupPbpParams>;
+  /** FIBA digital API and game pages — fiba wasiacup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wasiacup_player_box: Wrapper<Row[], FibaWasiacupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wasiacup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_wasiacup_schedule: Wrapper<Row[], FibaWasiacupScheduleParams>;
+  /** FIBA digital API and game pages — fiba wasiacup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wasiacup_shots: Wrapper<Row[], FibaWasiacupShotsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_wasiacup_standings: Wrapper<Row[], FibaWasiacupStandingsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wasiacup_team_box: Wrapper<Row[], FibaWasiacupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wasiacup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_wasiacup_teams: Wrapper<Row[], FibaWasiacupTeamsParams>;
+  /** FIBA digital API and game pages — fiba wc editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_wc_editions: Wrapper<Row[], FibaWcEditionsParams>;
+  /** FIBA digital API and game pages — fiba wc pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wc_pbp: Wrapper<Row[], FibaWcPbpParams>;
+  /** FIBA digital API and game pages — fiba wc player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wc_player_box: Wrapper<Row[], FibaWcPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wc schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_wc_schedule: Wrapper<Row[], FibaWcScheduleParams>;
+  /** FIBA digital API and game pages — fiba wc shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wc_shots: Wrapper<Row[], FibaWcShotsParams>;
+  /** FIBA digital API and game pages — fiba wc standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_wc_standings: Wrapper<Row[], FibaWcStandingsParams>;
+  /** FIBA digital API and game pages — fiba wc team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wc_team_box: Wrapper<Row[], FibaWcTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wc teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_wc_teams: Wrapper<Row[], FibaWcTeamsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_weurobasket_editions: Wrapper<Row[], FibaWeurobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_weurobasket_pbp: Wrapper<Row[], FibaWeurobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba weurobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_weurobasket_player_box: Wrapper<Row[], FibaWeurobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba weurobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_weurobasket_schedule: Wrapper<Row[], FibaWeurobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba weurobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_weurobasket_shots: Wrapper<Row[], FibaWeurobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_weurobasket_standings: Wrapper<Row[], FibaWeurobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_weurobasket_team_box: Wrapper<Row[], FibaWeurobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba weurobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_weurobasket_teams: Wrapper<Row[], FibaWeurobasketTeamsParams>;
+  /** FIBA digital API and game pages — fiba woly editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_woly_editions: Wrapper<Row[], FibaWolyEditionsParams>;
+  /** FIBA digital API and game pages — fiba woly pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_woly_pbp: Wrapper<Row[], FibaWolyPbpParams>;
+  /** FIBA digital API and game pages — fiba woly player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_woly_player_box: Wrapper<Row[], FibaWolyPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba woly schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_woly_schedule: Wrapper<Row[], FibaWolyScheduleParams>;
+  /** FIBA digital API and game pages — fiba woly shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_woly_shots: Wrapper<Row[], FibaWolyShotsParams>;
+  /** FIBA digital API and game pages — fiba woly standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_woly_standings: Wrapper<Row[], FibaWolyStandingsParams>;
+  /** FIBA digital API and game pages — fiba woly team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_woly_team_box: Wrapper<Row[], FibaWolyTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba woly teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_woly_teams: Wrapper<Row[], FibaWolyTeamsParams>;
+  /** FIBA digital API and game pages — fiba wwc editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fiba_wwc_editions: Wrapper<Row[], FibaWwcEditionsParams>;
+  /** FIBA digital API and game pages — fiba wwc pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wwc_pbp: Wrapper<Row[], FibaWwcPbpParams>;
+  /** FIBA digital API and game pages — fiba wwc player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wwc_player_box: Wrapper<Row[], FibaWwcPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wwc schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fiba_wwc_schedule: Wrapper<Row[], FibaWwcScheduleParams>;
+  /** FIBA digital API and game pages — fiba wwc shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wwc_shots: Wrapper<Row[], FibaWwcShotsParams>;
+  /** FIBA digital API and game pages — fiba wwc standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fiba_wwc_standings: Wrapper<Row[], FibaWwcStandingsParams>;
+  /** FIBA digital API and game pages — fiba wwc team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fiba_wwc_team_box: Wrapper<Row[], FibaWwcTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wwc teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fiba_wwc_teams: Wrapper<Row[], FibaWwcTeamsParams>;
+  /** FIBA digital API and game pages — fiba afrobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaAfrobasketEditions: Wrapper<Row[], FibaAfrobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba afrobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAfrobasketPbp: Wrapper<Row[], FibaAfrobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba afrobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAfrobasketPlayerBox: Wrapper<Row[], FibaAfrobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba afrobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaAfrobasketSchedule: Wrapper<Row[], FibaAfrobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba afrobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAfrobasketShots: Wrapper<Row[], FibaAfrobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba afrobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaAfrobasketStandings: Wrapper<Row[], FibaAfrobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba afrobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAfrobasketTeamBox: Wrapper<Row[], FibaAfrobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba afrobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaAfrobasketTeams: Wrapper<Row[], FibaAfrobasketTeamsParams>;
+  /** FIBA digital API and game pages — fiba americup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaAmericupEditions: Wrapper<Row[], FibaAmericupEditionsParams>;
+  /** FIBA digital API and game pages — fiba americup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAmericupPbp: Wrapper<Row[], FibaAmericupPbpParams>;
+  /** FIBA digital API and game pages — fiba americup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAmericupPlayerBox: Wrapper<Row[], FibaAmericupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba americup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaAmericupSchedule: Wrapper<Row[], FibaAmericupScheduleParams>;
+  /** FIBA digital API and game pages — fiba americup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAmericupShots: Wrapper<Row[], FibaAmericupShotsParams>;
+  /** FIBA digital API and game pages — fiba americup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaAmericupStandings: Wrapper<Row[], FibaAmericupStandingsParams>;
+  /** FIBA digital API and game pages — fiba americup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAmericupTeamBox: Wrapper<Row[], FibaAmericupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba americup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaAmericupTeams: Wrapper<Row[], FibaAmericupTeamsParams>;
+  /** FIBA digital API and game pages — fiba asiacup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaAsiacupEditions: Wrapper<Row[], FibaAsiacupEditionsParams>;
+  /** FIBA digital API and game pages — fiba asiacup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAsiacupPbp: Wrapper<Row[], FibaAsiacupPbpParams>;
+  /** FIBA digital API and game pages — fiba asiacup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAsiacupPlayerBox: Wrapper<Row[], FibaAsiacupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba asiacup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaAsiacupSchedule: Wrapper<Row[], FibaAsiacupScheduleParams>;
+  /** FIBA digital API and game pages — fiba asiacup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAsiacupShots: Wrapper<Row[], FibaAsiacupShotsParams>;
+  /** FIBA digital API and game pages — fiba asiacup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaAsiacupStandings: Wrapper<Row[], FibaAsiacupStandingsParams>;
+  /** FIBA digital API and game pages — fiba asiacup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaAsiacupTeamBox: Wrapper<Row[], FibaAsiacupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba asiacup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaAsiacupTeams: Wrapper<Row[], FibaAsiacupTeamsParams>;
+  /** FIBA digital API and game pages — fiba bcla editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaBclaEditions: Wrapper<Row[], FibaBclaEditionsParams>;
+  /** FIBA digital API and game pages — fiba bcla pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclaPbp: Wrapper<Row[], FibaBclaPbpParams>;
+  /** FIBA digital API and game pages — fiba bcla player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclaPlayerBox: Wrapper<Row[], FibaBclaPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba bcla schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaBclaSchedule: Wrapper<Row[], FibaBclaScheduleParams>;
+  /** FIBA digital API and game pages — fiba bcla shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclaShots: Wrapper<Row[], FibaBclaShotsParams>;
+  /** FIBA digital API and game pages — fiba bcla standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaBclaStandings: Wrapper<Row[], FibaBclaStandingsParams>;
+  /** FIBA digital API and game pages — fiba bcla team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclaTeamBox: Wrapper<Row[], FibaBclaTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba bcla teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaBclaTeams: Wrapper<Row[], FibaBclaTeamsParams>;
+  /** FIBA digital API and game pages — fiba bcl editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaBclEditions: Wrapper<Row[], FibaBclEditionsParams>;
+  /** FIBA digital API and game pages — fiba bcl pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclPbp: Wrapper<Row[], FibaBclPbpParams>;
+  /** FIBA digital API and game pages — fiba bcl player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclPlayerBox: Wrapper<Row[], FibaBclPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba bcl schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaBclSchedule: Wrapper<Row[], FibaBclScheduleParams>;
+  /** FIBA digital API and game pages — fiba bcl shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclShots: Wrapper<Row[], FibaBclShotsParams>;
+  /** FIBA digital API and game pages — fiba bcl standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaBclStandings: Wrapper<Row[], FibaBclStandingsParams>;
+  /** FIBA digital API and game pages — fiba bcl team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaBclTeamBox: Wrapper<Row[], FibaBclTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba bcl teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaBclTeams: Wrapper<Row[], FibaBclTeamsParams>;
+  /** FIBA digital API and game pages — fiba ecw editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaEcwEditions: Wrapper<Row[], FibaEcwEditionsParams>;
+  /** FIBA digital API and game pages — fiba ecw pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEcwPbp: Wrapper<Row[], FibaEcwPbpParams>;
+  /** FIBA digital API and game pages — fiba ecw player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEcwPlayerBox: Wrapper<Row[], FibaEcwPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba ecw schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaEcwSchedule: Wrapper<Row[], FibaEcwScheduleParams>;
+  /** FIBA digital API and game pages — fiba ecw shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEcwShots: Wrapper<Row[], FibaEcwShotsParams>;
+  /** FIBA digital API and game pages — fiba ecw standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaEcwStandings: Wrapper<Row[], FibaEcwStandingsParams>;
+  /** FIBA digital API and game pages — fiba ecw team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEcwTeamBox: Wrapper<Row[], FibaEcwTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba ecw teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaEcwTeams: Wrapper<Row[], FibaEcwTeamsParams>;
+  /** FIBA digital API and game pages — fiba elw editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaElwEditions: Wrapper<Row[], FibaElwEditionsParams>;
+  /** FIBA digital API and game pages — fiba elw pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaElwPbp: Wrapper<Row[], FibaElwPbpParams>;
+  /** FIBA digital API and game pages — fiba elw player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaElwPlayerBox: Wrapper<Row[], FibaElwPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba elw schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaElwSchedule: Wrapper<Row[], FibaElwScheduleParams>;
+  /** FIBA digital API and game pages — fiba elw shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaElwShots: Wrapper<Row[], FibaElwShotsParams>;
+  /** FIBA digital API and game pages — fiba elw standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaElwStandings: Wrapper<Row[], FibaElwStandingsParams>;
+  /** FIBA digital API and game pages — fiba elw team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaElwTeamBox: Wrapper<Row[], FibaElwTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba elw teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaElwTeams: Wrapper<Row[], FibaElwTeamsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaEurobasketEditions: Wrapper<Row[], FibaEurobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEurobasketPbp: Wrapper<Row[], FibaEurobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba eurobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEurobasketPlayerBox: Wrapper<Row[], FibaEurobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba eurobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaEurobasketSchedule: Wrapper<Row[], FibaEurobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba eurobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEurobasketShots: Wrapper<Row[], FibaEurobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaEurobasketStandings: Wrapper<Row[], FibaEurobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba eurobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaEurobasketTeamBox: Wrapper<Row[], FibaEurobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba eurobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaEurobasketTeams: Wrapper<Row[], FibaEurobasketTeamsParams>;
+  /** FIBA digital API and game pages — box players. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaGamepageBoxPlayers: Wrapper<Row[], FibaGamepageBoxPlayersParams>;
+  /** FIBA digital API and game pages — box teams. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaGamepageBoxTeams: Wrapper<Row[], FibaGamepageBoxTeamsParams>;
+  /** FIBA digital API and game pages — lineup. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaGamepageLineup: Wrapper<Row[], FibaGamepageLineupParams>;
+  /** FIBA digital API and game pages — pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaGamepagePbp: Wrapper<Row[], FibaGamepagePbpParams>;
+  /** FIBA digital API and game pages — period scores. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaGamepagePeriodScores: Wrapper<Row[], FibaGamepagePeriodScoresParams>;
+  /** FIBA digital API and game pages — shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaGamepageShots: Wrapper<Row[], FibaGamepageShotsParams>;
+  /** FIBA digital API and game pages — awards. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionawardsbyid` */
+  fibaGdapAwards: Wrapper<Row[], FibaGdapAwardsParams>;
+  /** FIBA digital API and game pages — competition. `GET https://digital-api.fiba.basketball/hapi/getGdapCompetitionById` */
+  fibaGdapCompetition: Wrapper<Row[], FibaGdapCompetitionParams>;
+  /** FIBA digital API and game pages — editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaGdapEditions: Wrapper<Row[], FibaGdapEditionsParams>;
+  /** FIBA digital API and game pages — federation games. `GET https://digital-api.fiba.basketball/hapi/getgdapfederationgamesbyfederationid` */
+  fibaGdapFederationGames: Wrapper<Row[], FibaGdapFederationGamesParams>;
+  /** FIBA digital API and game pages — federation ranking. `GET https://digital-api.fiba.basketball/hapi/getgdapfederationsranking` */
+  fibaGdapFederationRanking: Wrapper<Row[], FibaGdapFederationRankingParams>;
+  /** FIBA digital API and game pages — final standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaGdapFinalStandings: Wrapper<Row[], FibaGdapFinalStandingsParams>;
+  /** FIBA digital API and game pages — game. `GET https://digital-api.fiba.basketball/hapi/getgdapgamebyid` */
+  fibaGdapGame: Wrapper<Row[], FibaGdapGameParams>;
+  /** FIBA digital API and game pages — game officials. `GET https://digital-api.fiba.basketball/hapi/getgdapgamebyid` */
+  fibaGdapGameOfficials: Wrapper<Row[], FibaGdapGameOfficialsParams>;
+  /** FIBA digital API and game pages — game periods. `GET https://digital-api.fiba.basketball/hapi/getgdapgamebyid` */
+  fibaGdapGamePeriods: Wrapper<Row[], FibaGdapGamePeriodsParams>;
+  /** FIBA digital API and game pages — games between. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbetweentwodates` */
+  fibaGdapGamesBetween: Wrapper<Row[], FibaGdapGamesBetweenParams>;
+  /** FIBA digital API and game pages — gateway competition ids. `GET https://digital-api.fiba.basketball/hapi/getcustomgateway` */
+  fibaGdapGatewayCompetitionIds: Wrapper<Row[], FibaGdapGatewayCompetitionIdsParams>;
+  /** FIBA digital API and game pages — gateway federation ranking. `GET https://digital-api.fiba.basketball/hapi/getcustomgateway` */
+  fibaGdapGatewayFederationRanking: Wrapper<Row[], FibaGdapGatewayFederationRankingParams>;
+  /** FIBA digital API and game pages — medal count. `GET https://digital-api.fiba.basketball/hapi/getgdapmedalcount` */
+  fibaGdapMedalCount: Wrapper<Row[], FibaGdapMedalCountParams>;
+  /** FIBA digital API and game pages — national teams. `GET https://digital-api.fiba.basketball/hapi/getgdapnationalteams` */
+  fibaGdapNationalTeams: Wrapper<Row[], FibaGdapNationalTeamsParams>;
+  /** FIBA digital API and game pages — nominations. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionnominationsbyid` */
+  fibaGdapNominations: Wrapper<Row[], FibaGdapNominationsParams>;
+  /** FIBA digital API and game pages — player game stats. `GET https://digital-api.fiba.basketball/hapi/getgdapplayergamestatisticsbyplayerid` */
+  fibaGdapPlayerGameStats: Wrapper<Row[], FibaGdapPlayerGameStatsParams>;
+  /** FIBA digital API and game pages — player info. `GET https://digital-api.fiba.basketball/hapi/getgdapplayerinfobycompetitionid` */
+  fibaGdapPlayerInfo: Wrapper<Row[], FibaGdapPlayerInfoParams>;
+  /** FIBA digital API and game pages — player stats. `GET https://digital-api.fiba.basketball/hapi/getgdapplayercompetitionstatisticsbyplayerid` */
+  fibaGdapPlayerStats: Wrapper<Row[], FibaGdapPlayerStatsParams>;
+  /** FIBA digital API and game pages — ranking zones. `GET https://digital-api.fiba.basketball/hapi/getgdaprankingzones` */
+  fibaGdapRankingZones: Wrapper<Row[], FibaGdapRankingZonesParams>;
+  /** FIBA digital API and game pages — roster. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamrosterbyteamid` */
+  fibaGdapRoster: Wrapper<Row[], FibaGdapRosterParams>;
+  /** FIBA digital API and game pages — roster coaches. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamrosterbyteamid` */
+  fibaGdapRosterCoaches: Wrapper<Row[], FibaGdapRosterCoachesParams>;
+  /** FIBA digital API and game pages — roster latest. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamlatestrosterbyteamid` */
+  fibaGdapRosterLatest: Wrapper<Row[], FibaGdapRosterLatestParams>;
+  /** FIBA digital API and game pages — round gamedays. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionroundgamedaysbyid` */
+  fibaGdapRoundGamedays: Wrapper<Row[], FibaGdapRoundGamedaysParams>;
+  /** FIBA digital API and game pages — rounds. `GET https://digital-api.fiba.basketball/hapi/getgdaproundsbycompetitionid` */
+  fibaGdapRounds: Wrapper<Row[], FibaGdapRoundsParams>;
+  /** FIBA digital API and game pages — round standings. `GET https://digital-api.fiba.basketball/hapi/getgdaproundsbycompetitionid` */
+  fibaGdapRoundStandings: Wrapper<Row[], FibaGdapRoundStandingsParams>;
+  /** FIBA digital API and game pages — schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaGdapSchedule: Wrapper<Row[], FibaGdapScheduleParams>;
+  /** FIBA digital API and game pages — team games. `GET https://digital-api.fiba.basketball/hapi/getgdapgameswithleaderdetailsbyteamid` */
+  fibaGdapTeamGames: Wrapper<Row[], FibaGdapTeamGamesParams>;
+  /** FIBA digital API and game pages — team player stats. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamstatisticsbyteamid` */
+  fibaGdapTeamPlayerStats: Wrapper<Row[], FibaGdapTeamPlayerStatsParams>;
+  /** FIBA digital API and game pages — teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaGdapTeams: Wrapper<Row[], FibaGdapTeamsParams>;
+  /** FIBA digital API and game pages — team staff. `GET https://digital-api.fiba.basketball/hapi/getgdapteamstaffbycompetitionid` */
+  fibaGdapTeamStaff: Wrapper<Row[], FibaGdapTeamStaffParams>;
+  /** FIBA digital API and game pages — team stats. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamstatisticsbyteamid` */
+  fibaGdapTeamStats: Wrapper<Row[], FibaGdapTeamStatsParams>;
+  /** FIBA digital API and game pages — fiba icup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaIcupEditions: Wrapper<Row[], FibaIcupEditionsParams>;
+  /** FIBA digital API and game pages — fiba icup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaIcupPbp: Wrapper<Row[], FibaIcupPbpParams>;
+  /** FIBA digital API and game pages — fiba icup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaIcupPlayerBox: Wrapper<Row[], FibaIcupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba icup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaIcupSchedule: Wrapper<Row[], FibaIcupScheduleParams>;
+  /** FIBA digital API and game pages — fiba icup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaIcupShots: Wrapper<Row[], FibaIcupShotsParams>;
+  /** FIBA digital API and game pages — fiba icup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaIcupStandings: Wrapper<Row[], FibaIcupStandingsParams>;
+  /** FIBA digital API and game pages — fiba icup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaIcupTeamBox: Wrapper<Row[], FibaIcupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba icup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaIcupTeams: Wrapper<Row[], FibaIcupTeamsParams>;
+  /** FIBA digital API and game pages — fiba oly editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaOlyEditions: Wrapper<Row[], FibaOlyEditionsParams>;
+  /** FIBA digital API and game pages — fiba oly pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaOlyPbp: Wrapper<Row[], FibaOlyPbpParams>;
+  /** FIBA digital API and game pages — fiba oly player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaOlyPlayerBox: Wrapper<Row[], FibaOlyPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba oly schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaOlySchedule: Wrapper<Row[], FibaOlyScheduleParams>;
+  /** FIBA digital API and game pages — fiba oly shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaOlyShots: Wrapper<Row[], FibaOlyShotsParams>;
+  /** FIBA digital API and game pages — fiba oly standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaOlyStandings: Wrapper<Row[], FibaOlyStandingsParams>;
+  /** FIBA digital API and game pages — fiba oly team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaOlyTeamBox: Wrapper<Row[], FibaOlyTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba oly teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaOlyTeams: Wrapper<Row[], FibaOlyTeamsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaWafrobasketEditions: Wrapper<Row[], FibaWafrobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWafrobasketPbp: Wrapper<Row[], FibaWafrobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWafrobasketPlayerBox: Wrapper<Row[], FibaWafrobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaWafrobasketSchedule: Wrapper<Row[], FibaWafrobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWafrobasketShots: Wrapper<Row[], FibaWafrobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaWafrobasketStandings: Wrapper<Row[], FibaWafrobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWafrobasketTeamBox: Wrapper<Row[], FibaWafrobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wafrobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaWafrobasketTeams: Wrapper<Row[], FibaWafrobasketTeamsParams>;
+  /** FIBA digital API and game pages — fiba wamericup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaWamericupEditions: Wrapper<Row[], FibaWamericupEditionsParams>;
+  /** FIBA digital API and game pages — fiba wamericup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWamericupPbp: Wrapper<Row[], FibaWamericupPbpParams>;
+  /** FIBA digital API and game pages — fiba wamericup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWamericupPlayerBox: Wrapper<Row[], FibaWamericupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wamericup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaWamericupSchedule: Wrapper<Row[], FibaWamericupScheduleParams>;
+  /** FIBA digital API and game pages — fiba wamericup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWamericupShots: Wrapper<Row[], FibaWamericupShotsParams>;
+  /** FIBA digital API and game pages — fiba wamericup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaWamericupStandings: Wrapper<Row[], FibaWamericupStandingsParams>;
+  /** FIBA digital API and game pages — fiba wamericup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWamericupTeamBox: Wrapper<Row[], FibaWamericupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wamericup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaWamericupTeams: Wrapper<Row[], FibaWamericupTeamsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaWasiacupEditions: Wrapper<Row[], FibaWasiacupEditionsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWasiacupPbp: Wrapper<Row[], FibaWasiacupPbpParams>;
+  /** FIBA digital API and game pages — fiba wasiacup player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWasiacupPlayerBox: Wrapper<Row[], FibaWasiacupPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wasiacup schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaWasiacupSchedule: Wrapper<Row[], FibaWasiacupScheduleParams>;
+  /** FIBA digital API and game pages — fiba wasiacup shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWasiacupShots: Wrapper<Row[], FibaWasiacupShotsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaWasiacupStandings: Wrapper<Row[], FibaWasiacupStandingsParams>;
+  /** FIBA digital API and game pages — fiba wasiacup team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWasiacupTeamBox: Wrapper<Row[], FibaWasiacupTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wasiacup teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaWasiacupTeams: Wrapper<Row[], FibaWasiacupTeamsParams>;
+  /** FIBA digital API and game pages — fiba wc editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaWcEditions: Wrapper<Row[], FibaWcEditionsParams>;
+  /** FIBA digital API and game pages — fiba wc pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWcPbp: Wrapper<Row[], FibaWcPbpParams>;
+  /** FIBA digital API and game pages — fiba wc player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWcPlayerBox: Wrapper<Row[], FibaWcPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wc schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaWcSchedule: Wrapper<Row[], FibaWcScheduleParams>;
+  /** FIBA digital API and game pages — fiba wc shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWcShots: Wrapper<Row[], FibaWcShotsParams>;
+  /** FIBA digital API and game pages — fiba wc standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaWcStandings: Wrapper<Row[], FibaWcStandingsParams>;
+  /** FIBA digital API and game pages — fiba wc team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWcTeamBox: Wrapper<Row[], FibaWcTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wc teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaWcTeams: Wrapper<Row[], FibaWcTeamsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaWeurobasketEditions: Wrapper<Row[], FibaWeurobasketEditionsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWeurobasketPbp: Wrapper<Row[], FibaWeurobasketPbpParams>;
+  /** FIBA digital API and game pages — fiba weurobasket player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWeurobasketPlayerBox: Wrapper<Row[], FibaWeurobasketPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba weurobasket schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaWeurobasketSchedule: Wrapper<Row[], FibaWeurobasketScheduleParams>;
+  /** FIBA digital API and game pages — fiba weurobasket shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWeurobasketShots: Wrapper<Row[], FibaWeurobasketShotsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaWeurobasketStandings: Wrapper<Row[], FibaWeurobasketStandingsParams>;
+  /** FIBA digital API and game pages — fiba weurobasket team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWeurobasketTeamBox: Wrapper<Row[], FibaWeurobasketTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba weurobasket teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaWeurobasketTeams: Wrapper<Row[], FibaWeurobasketTeamsParams>;
+  /** FIBA digital API and game pages — fiba woly editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaWolyEditions: Wrapper<Row[], FibaWolyEditionsParams>;
+  /** FIBA digital API and game pages — fiba woly pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWolyPbp: Wrapper<Row[], FibaWolyPbpParams>;
+  /** FIBA digital API and game pages — fiba woly player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWolyPlayerBox: Wrapper<Row[], FibaWolyPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba woly schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaWolySchedule: Wrapper<Row[], FibaWolyScheduleParams>;
+  /** FIBA digital API and game pages — fiba woly shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWolyShots: Wrapper<Row[], FibaWolyShotsParams>;
+  /** FIBA digital API and game pages — fiba woly standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaWolyStandings: Wrapper<Row[], FibaWolyStandingsParams>;
+  /** FIBA digital API and game pages — fiba woly team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWolyTeamBox: Wrapper<Row[], FibaWolyTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba woly teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaWolyTeams: Wrapper<Row[], FibaWolyTeamsParams>;
+  /** FIBA digital API and game pages — fiba wwc editions. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionsbyseasonsandcompetitionmarketingname` */
+  fibaWwcEditions: Wrapper<Row[], FibaWwcEditionsParams>;
+  /** FIBA digital API and game pages — fiba wwc pbp. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWwcPbp: Wrapper<Row[], FibaWwcPbpParams>;
+  /** FIBA digital API and game pages — fiba wwc player box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWwcPlayerBox: Wrapper<Row[], FibaWwcPlayerBoxParams>;
+  /** FIBA digital API and game pages — fiba wwc schedule. `GET https://digital-api.fiba.basketball/hapi/getgdapgamesbycompetitionid` */
+  fibaWwcSchedule: Wrapper<Row[], FibaWwcScheduleParams>;
+  /** FIBA digital API and game pages — fiba wwc shots. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWwcShots: Wrapper<Row[], FibaWwcShotsParams>;
+  /** FIBA digital API and game pages — fiba wwc standings. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionfinalstandingbycompetitionid` */
+  fibaWwcStandings: Wrapper<Row[], FibaWwcStandingsParams>;
+  /** FIBA digital API and game pages — fiba wwc team box. `GET https://www.fiba.basketball/en/games/{game_id}` */
+  fibaWwcTeamBox: Wrapper<Row[], FibaWwcTeamBoxParams>;
+  /** FIBA digital API and game pages — fiba wwc teams. `GET https://digital-api.fiba.basketball/hapi/getgdapcompetitionteamsbycompetitionid` */
+  fibaWwcTeams: Wrapper<Row[], FibaWwcTeamsParams>;
 }
 
 /** The generated wrappers of `sdv.field_hockey` (and their deprecated pre-v4 names). */
@@ -8688,6 +13241,62 @@ export interface FieldHockeyWrappers {
   espnFieldHockeyTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
   /** FIELD_HOCKEY — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/teams` */
   espnFieldHockeyTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+}
+
+/** The generated wrappers of `sdv.fleaflicker` (and their deprecated pre-v4 names). */
+export interface FleaflickerWrappers {
+  /** Fleaflicker API — boxscore. `GET https://www.fleaflicker.com/api/FetchLeagueBoxscore` */
+  fleaflicker_boxscore: Wrapper<Row[], FleaflickerBoxscoreParams>;
+  /** Fleaflicker API — category standings. `GET https://www.fleaflicker.com/api/FetchLeagueStandings` */
+  fleaflicker_category_standings: Wrapper<Row[], FleaflickerCategoryStandingsParams>;
+  /** Fleaflicker API — draft board. `GET https://www.fleaflicker.com/api/FetchLeagueDraftBoard` */
+  fleaflicker_draft_board: Wrapper<Row[], FleaflickerDraftBoardParams>;
+  /** Fleaflicker API — players. `GET https://www.fleaflicker.com/api/FetchPlayerListing` */
+  fleaflicker_players: Wrapper<Row[], FleaflickerPlayersParams>;
+  /** Fleaflicker API — roster. `GET https://www.fleaflicker.com/api/FetchRoster` */
+  fleaflicker_roster: Wrapper<Row[], FleaflickerRosterParams>;
+  /** Fleaflicker API — roster positions. `GET https://www.fleaflicker.com/api/FetchLeagueRules` */
+  fleaflicker_roster_positions: Wrapper<Row[], FleaflickerRosterPositionsParams>;
+  /** Fleaflicker API — rosters. `GET https://www.fleaflicker.com/api/FetchLeagueRosters` */
+  fleaflicker_rosters: Wrapper<Row[], FleaflickerRostersParams>;
+  /** Fleaflicker API — rules. `GET https://www.fleaflicker.com/api/FetchLeagueRules` */
+  fleaflicker_rules: Wrapper<Row[], FleaflickerRulesParams>;
+  /** Fleaflicker API — scoreboard. `GET https://www.fleaflicker.com/api/FetchLeagueScoreboard` */
+  fleaflicker_scoreboard: Wrapper<Row[], FleaflickerScoreboardParams>;
+  /** Fleaflicker API — standings. `GET https://www.fleaflicker.com/api/FetchLeagueStandings` */
+  fleaflicker_standings: Wrapper<Row[], FleaflickerStandingsParams>;
+  /** Fleaflicker API — team picks. `GET https://www.fleaflicker.com/api/FetchTeamPicks` */
+  fleaflicker_team_picks: Wrapper<Row[], FleaflickerTeamPicksParams>;
+  /** Fleaflicker API — trades. `GET https://www.fleaflicker.com/api/FetchTrades` */
+  fleaflicker_trades: Wrapper<Row[], FleaflickerTradesParams>;
+  /** Fleaflicker API — transactions. `GET https://www.fleaflicker.com/api/FetchLeagueTransactions` */
+  fleaflicker_transactions: Wrapper<Row[], FleaflickerTransactionsParams>;
+  /** Fleaflicker API — boxscore. `GET https://www.fleaflicker.com/api/FetchLeagueBoxscore` */
+  fleaflickerBoxscore: Wrapper<Row[], FleaflickerBoxscoreParams>;
+  /** Fleaflicker API — category standings. `GET https://www.fleaflicker.com/api/FetchLeagueStandings` */
+  fleaflickerCategoryStandings: Wrapper<Row[], FleaflickerCategoryStandingsParams>;
+  /** Fleaflicker API — draft board. `GET https://www.fleaflicker.com/api/FetchLeagueDraftBoard` */
+  fleaflickerDraftBoard: Wrapper<Row[], FleaflickerDraftBoardParams>;
+  /** Fleaflicker API — players. `GET https://www.fleaflicker.com/api/FetchPlayerListing` */
+  fleaflickerPlayers: Wrapper<Row[], FleaflickerPlayersParams>;
+  /** Fleaflicker API — roster. `GET https://www.fleaflicker.com/api/FetchRoster` */
+  fleaflickerRoster: Wrapper<Row[], FleaflickerRosterParams>;
+  /** Fleaflicker API — roster positions. `GET https://www.fleaflicker.com/api/FetchLeagueRules` */
+  fleaflickerRosterPositions: Wrapper<Row[], FleaflickerRosterPositionsParams>;
+  /** Fleaflicker API — rosters. `GET https://www.fleaflicker.com/api/FetchLeagueRosters` */
+  fleaflickerRosters: Wrapper<Row[], FleaflickerRostersParams>;
+  /** Fleaflicker API — rules. `GET https://www.fleaflicker.com/api/FetchLeagueRules` */
+  fleaflickerRules: Wrapper<Row[], FleaflickerRulesParams>;
+  /** Fleaflicker API — scoreboard. `GET https://www.fleaflicker.com/api/FetchLeagueScoreboard` */
+  fleaflickerScoreboard: Wrapper<Row[], FleaflickerScoreboardParams>;
+  /** Fleaflicker API — standings. `GET https://www.fleaflicker.com/api/FetchLeagueStandings` */
+  fleaflickerStandings: Wrapper<Row[], FleaflickerStandingsParams>;
+  /** Fleaflicker API — team picks. `GET https://www.fleaflicker.com/api/FetchTeamPicks` */
+  fleaflickerTeamPicks: Wrapper<Row[], FleaflickerTeamPicksParams>;
+  /** Fleaflicker API — trades. `GET https://www.fleaflicker.com/api/FetchTrades` */
+  fleaflickerTrades: Wrapper<Row[], FleaflickerTradesParams>;
+  /** Fleaflicker API — transactions. `GET https://www.fleaflicker.com/api/FetchLeagueTransactions` */
+  fleaflickerTransactions: Wrapper<Row[], FleaflickerTransactionsParams>;
 }
 
 /** The generated wrappers of `sdv.fox` (and their deprecated pre-v4 names). */
@@ -9130,8 +13739,384 @@ export interface FoxWrappers {
   foxTrendingVideos: Wrapper<Row[], FoxApiTrendingVideosParams>;
 }
 
+/** The generated wrappers of `sdv.genius` (and their deprecated pre-v4 names). */
+export interface GeniusWrappers {
+  /** Genius Sports LiveStats — bal competitions. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` */
+  bal_competitions: Wrapper<Row[], BalCompetitionsParams>;
+  /** Genius Sports LiveStats — bal pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  bal_pbp: Wrapper<Row[], BalPbpParams>;
+  /** Genius Sports LiveStats — bal player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  bal_player_box: Wrapper<Row[], BalPlayerBoxParams>;
+  /** Genius Sports LiveStats — bal schedule. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` */
+  bal_schedule: Wrapper<Row[], BalScheduleParams>;
+  /** Genius Sports LiveStats — bal shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  bal_shots: Wrapper<Row[], BalShotsParams>;
+  /** Genius Sports LiveStats — bal team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  bal_team_box: Wrapper<Row[], BalTeamBoxParams>;
+  /** Genius Sports LiveStats — bal competitions. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` */
+  balCompetitions: Wrapper<Row[], BalCompetitionsParams>;
+  /** Genius Sports LiveStats — bal pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  balPbp: Wrapper<Row[], BalPbpParams>;
+  /** Genius Sports LiveStats — bal player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  balPlayerBox: Wrapper<Row[], BalPlayerBoxParams>;
+  /** Genius Sports LiveStats — bal schedule. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` */
+  balSchedule: Wrapper<Row[], BalScheduleParams>;
+  /** Genius Sports LiveStats — bal shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  balShots: Wrapper<Row[], BalShotsParams>;
+  /** Genius Sports LiveStats — bal team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  balTeamBox: Wrapper<Row[], BalTeamBoxParams>;
+  /** Genius Sports LiveStats — esake competitions. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` */
+  esake_competitions: Wrapper<Row[], EsakeCompetitionsParams>;
+  /** Genius Sports LiveStats — esake pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esake_pbp: Wrapper<Row[], EsakePbpParams>;
+  /** Genius Sports LiveStats — esake player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esake_player_box: Wrapper<Row[], EsakePlayerBoxParams>;
+  /** Genius Sports LiveStats — esake schedule. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` */
+  esake_schedule: Wrapper<Row[], EsakeScheduleParams>;
+  /** Genius Sports LiveStats — esake shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esake_shots: Wrapper<Row[], EsakeShotsParams>;
+  /** Genius Sports LiveStats — esake team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esake_team_box: Wrapper<Row[], EsakeTeamBoxParams>;
+  /** Genius Sports LiveStats — esake competitions. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` */
+  esakeCompetitions: Wrapper<Row[], EsakeCompetitionsParams>;
+  /** Genius Sports LiveStats — esake pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esakePbp: Wrapper<Row[], EsakePbpParams>;
+  /** Genius Sports LiveStats — esake player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esakePlayerBox: Wrapper<Row[], EsakePlayerBoxParams>;
+  /** Genius Sports LiveStats — esake schedule. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` */
+  esakeSchedule: Wrapper<Row[], EsakeScheduleParams>;
+  /** Genius Sports LiveStats — esake shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esakeShots: Wrapper<Row[], EsakeShotsParams>;
+  /** Genius Sports LiveStats — esake team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  esakeTeamBox: Wrapper<Row[], EsakeTeamBoxParams>;
+  /** Genius Sports LiveStats — competition games. `GET https://fibalivestats.dcd.shared.geniussports.com/data/competition/{comp_id}.json` */
+  genius_competition_games: Wrapper<Row[], GeniusCompetitionGamesParams>;
+  /** Genius Sports LiveStats — competitions. `GET https://hosted.dcd.shared.geniussports.com/{org}/en/schedule` */
+  genius_competitions: Wrapper<Row[], GeniusCompetitionsParams>;
+  /** Genius Sports LiveStats — game. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  genius_game: Wrapper<Row[], GeniusGameParams>;
+  /** Genius Sports LiveStats — match competition. `GET https://fibalivestats.dcd.shared.geniussports.com/u/{org}/{match_id}/` */
+  genius_match_competition: Wrapper<Row[], GeniusMatchCompetitionParams>;
+  /** Genius Sports LiveStats — pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  genius_pbp: Wrapper<Row[], GeniusPbpParams>;
+  /** Genius Sports LiveStats — player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  genius_player_box: Wrapper<Row[], GeniusPlayerBoxParams>;
+  /** Genius Sports LiveStats — schedule. `GET https://hosted.dcd.shared.geniussports.com/{org}/en/competition/{comp_id}/schedule` */
+  genius_schedule: Wrapper<Row[], GeniusScheduleParams>;
+  /** Genius Sports LiveStats — schedule embed. `GET https://hosted.dcd.shared.geniussports.com/embednf/{org}/en/competition/{comp_id}/schedule` */
+  genius_schedule_embed: Wrapper<Row[], GeniusScheduleEmbedParams>;
+  /** Genius Sports LiveStats — shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  genius_shots: Wrapper<Row[], GeniusShotsParams>;
+  /** Genius Sports LiveStats — team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  genius_team_box: Wrapper<Row[], GeniusTeamBoxParams>;
+  /** Genius Sports LiveStats — widget games. `GET https://widget.wh.geniussports.com/widget/?{widget_key}` */
+  genius_widget_games: Wrapper<Row[], GeniusWidgetGamesParams>;
+  /** Genius Sports LiveStats — competition games. `GET https://fibalivestats.dcd.shared.geniussports.com/data/competition/{comp_id}.json` */
+  geniusCompetitionGames: Wrapper<Row[], GeniusCompetitionGamesParams>;
+  /** Genius Sports LiveStats — competitions. `GET https://hosted.dcd.shared.geniussports.com/{org}/en/schedule` */
+  geniusCompetitions: Wrapper<Row[], GeniusCompetitionsParams>;
+  /** Genius Sports LiveStats — game. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  geniusGame: Wrapper<Row[], GeniusGameParams>;
+  /** Genius Sports LiveStats — match competition. `GET https://fibalivestats.dcd.shared.geniussports.com/u/{org}/{match_id}/` */
+  geniusMatchCompetition: Wrapper<Row[], GeniusMatchCompetitionParams>;
+  /** Genius Sports LiveStats — pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  geniusPbp: Wrapper<Row[], GeniusPbpParams>;
+  /** Genius Sports LiveStats — player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  geniusPlayerBox: Wrapper<Row[], GeniusPlayerBoxParams>;
+  /** Genius Sports LiveStats — schedule. `GET https://hosted.dcd.shared.geniussports.com/{org}/en/competition/{comp_id}/schedule` */
+  geniusSchedule: Wrapper<Row[], GeniusScheduleParams>;
+  /** Genius Sports LiveStats — schedule embed. `GET https://hosted.dcd.shared.geniussports.com/embednf/{org}/en/competition/{comp_id}/schedule` */
+  geniusScheduleEmbed: Wrapper<Row[], GeniusScheduleEmbedParams>;
+  /** Genius Sports LiveStats — shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  geniusShots: Wrapper<Row[], GeniusShotsParams>;
+  /** Genius Sports LiveStats — team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  geniusTeamBox: Wrapper<Row[], GeniusTeamBoxParams>;
+  /** Genius Sports LiveStats — widget games. `GET https://widget.wh.geniussports.com/widget/?{widget_key}` */
+  geniusWidgetGames: Wrapper<Row[], GeniusWidgetGamesParams>;
+  /** Genius Sports LiveStats — ibl competitions. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` */
+  ibl_competitions: Wrapper<Row[], IblCompetitionsParams>;
+  /** Genius Sports LiveStats — ibl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  ibl_pbp: Wrapper<Row[], IblPbpParams>;
+  /** Genius Sports LiveStats — ibl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  ibl_player_box: Wrapper<Row[], IblPlayerBoxParams>;
+  /** Genius Sports LiveStats — ibl schedule. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` */
+  ibl_schedule: Wrapper<Row[], IblScheduleParams>;
+  /** Genius Sports LiveStats — ibl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  ibl_shots: Wrapper<Row[], IblShotsParams>;
+  /** Genius Sports LiveStats — ibl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  ibl_team_box: Wrapper<Row[], IblTeamBoxParams>;
+  /** Genius Sports LiveStats — ibl competitions. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` */
+  iblCompetitions: Wrapper<Row[], IblCompetitionsParams>;
+  /** Genius Sports LiveStats — ibl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  iblPbp: Wrapper<Row[], IblPbpParams>;
+  /** Genius Sports LiveStats — ibl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  iblPlayerBox: Wrapper<Row[], IblPlayerBoxParams>;
+  /** Genius Sports LiveStats — ibl schedule. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` */
+  iblSchedule: Wrapper<Row[], IblScheduleParams>;
+  /** Genius Sports LiveStats — ibl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  iblShots: Wrapper<Row[], IblShotsParams>;
+  /** Genius Sports LiveStats — ibl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  iblTeamBox: Wrapper<Row[], IblTeamBoxParams>;
+  /** Genius Sports LiveStats — lfb competitions. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` */
+  lfb_competitions: Wrapper<Row[], LfbCompetitionsParams>;
+  /** Genius Sports LiveStats — lfb pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfb_pbp: Wrapper<Row[], LfbPbpParams>;
+  /** Genius Sports LiveStats — lfb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfb_player_box: Wrapper<Row[], LfbPlayerBoxParams>;
+  /** Genius Sports LiveStats — lfb schedule. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` */
+  lfb_schedule: Wrapper<Row[], LfbScheduleParams>;
+  /** Genius Sports LiveStats — lfb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfb_shots: Wrapper<Row[], LfbShotsParams>;
+  /** Genius Sports LiveStats — lfb team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfb_team_box: Wrapper<Row[], LfbTeamBoxParams>;
+  /** Genius Sports LiveStats — lfb competitions. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` */
+  lfbCompetitions: Wrapper<Row[], LfbCompetitionsParams>;
+  /** Genius Sports LiveStats — lfb pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfbPbp: Wrapper<Row[], LfbPbpParams>;
+  /** Genius Sports LiveStats — lfb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfbPlayerBox: Wrapper<Row[], LfbPlayerBoxParams>;
+  /** Genius Sports LiveStats — lfb schedule. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` */
+  lfbSchedule: Wrapper<Row[], LfbScheduleParams>;
+  /** Genius Sports LiveStats — lfb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfbShots: Wrapper<Row[], LfbShotsParams>;
+  /** Genius Sports LiveStats — lfb team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lfbTeamBox: Wrapper<Row[], LfbTeamBoxParams>;
+  /** Genius Sports LiveStats — lnbm competitions. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` */
+  lnbm_competitions: Wrapper<Row[], LnbmCompetitionsParams>;
+  /** Genius Sports LiveStats — lnbm pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbm_pbp: Wrapper<Row[], LnbmPbpParams>;
+  /** Genius Sports LiveStats — lnbm player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbm_player_box: Wrapper<Row[], LnbmPlayerBoxParams>;
+  /** Genius Sports LiveStats — lnbm schedule. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` */
+  lnbm_schedule: Wrapper<Row[], LnbmScheduleParams>;
+  /** Genius Sports LiveStats — lnbm shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbm_shots: Wrapper<Row[], LnbmShotsParams>;
+  /** Genius Sports LiveStats — lnbm team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbm_team_box: Wrapper<Row[], LnbmTeamBoxParams>;
+  /** Genius Sports LiveStats — lnbm competitions. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` */
+  lnbmCompetitions: Wrapper<Row[], LnbmCompetitionsParams>;
+  /** Genius Sports LiveStats — lnbm pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbmPbp: Wrapper<Row[], LnbmPbpParams>;
+  /** Genius Sports LiveStats — lnbm player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbmPlayerBox: Wrapper<Row[], LnbmPlayerBoxParams>;
+  /** Genius Sports LiveStats — lnbm schedule. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` */
+  lnbmSchedule: Wrapper<Row[], LnbmScheduleParams>;
+  /** Genius Sports LiveStats — lnbm shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbmShots: Wrapper<Row[], LnbmShotsParams>;
+  /** Genius Sports LiveStats — lnbm team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lnbmTeamBox: Wrapper<Row[], LnbmTeamBoxParams>;
+  /** Genius Sports LiveStats — lub competitions. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` */
+  lub_competitions: Wrapper<Row[], LubCompetitionsParams>;
+  /** Genius Sports LiveStats — lub pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lub_pbp: Wrapper<Row[], LubPbpParams>;
+  /** Genius Sports LiveStats — lub player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lub_player_box: Wrapper<Row[], LubPlayerBoxParams>;
+  /** Genius Sports LiveStats — lub schedule. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` */
+  lub_schedule: Wrapper<Row[], LubScheduleParams>;
+  /** Genius Sports LiveStats — lub shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lub_shots: Wrapper<Row[], LubShotsParams>;
+  /** Genius Sports LiveStats — lub team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lub_team_box: Wrapper<Row[], LubTeamBoxParams>;
+  /** Genius Sports LiveStats — lub competitions. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` */
+  lubCompetitions: Wrapper<Row[], LubCompetitionsParams>;
+  /** Genius Sports LiveStats — lub pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lubPbp: Wrapper<Row[], LubPbpParams>;
+  /** Genius Sports LiveStats — lub player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lubPlayerBox: Wrapper<Row[], LubPlayerBoxParams>;
+  /** Genius Sports LiveStats — lub schedule. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` */
+  lubSchedule: Wrapper<Row[], LubScheduleParams>;
+  /** Genius Sports LiveStats — lub shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lubShots: Wrapper<Row[], LubShotsParams>;
+  /** Genius Sports LiveStats — lub team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  lubTeamBox: Wrapper<Row[], LubTeamBoxParams>;
+  /** Genius Sports LiveStats — mpbl competitions. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` */
+  mpbl_competitions: Wrapper<Row[], MpblCompetitionsParams>;
+  /** Genius Sports LiveStats — mpbl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpbl_pbp: Wrapper<Row[], MpblPbpParams>;
+  /** Genius Sports LiveStats — mpbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpbl_player_box: Wrapper<Row[], MpblPlayerBoxParams>;
+  /** Genius Sports LiveStats — mpbl schedule. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` */
+  mpbl_schedule: Wrapper<Row[], MpblScheduleParams>;
+  /** Genius Sports LiveStats — mpbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpbl_shots: Wrapper<Row[], MpblShotsParams>;
+  /** Genius Sports LiveStats — mpbl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpbl_team_box: Wrapper<Row[], MpblTeamBoxParams>;
+  /** Genius Sports LiveStats — mpbl competitions. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` */
+  mpblCompetitions: Wrapper<Row[], MpblCompetitionsParams>;
+  /** Genius Sports LiveStats — mpbl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpblPbp: Wrapper<Row[], MpblPbpParams>;
+  /** Genius Sports LiveStats — mpbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpblPlayerBox: Wrapper<Row[], MpblPlayerBoxParams>;
+  /** Genius Sports LiveStats — mpbl schedule. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` */
+  mpblSchedule: Wrapper<Row[], MpblScheduleParams>;
+  /** Genius Sports LiveStats — mpbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpblShots: Wrapper<Row[], MpblShotsParams>;
+  /** Genius Sports LiveStats — mpbl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  mpblTeamBox: Wrapper<Row[], MpblTeamBoxParams>;
+  /** Genius Sports LiveStats — nznbl competitions. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` */
+  nznbl_competitions: Wrapper<Row[], NznblCompetitionsParams>;
+  /** Genius Sports LiveStats — nznbl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznbl_pbp: Wrapper<Row[], NznblPbpParams>;
+  /** Genius Sports LiveStats — nznbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznbl_player_box: Wrapper<Row[], NznblPlayerBoxParams>;
+  /** Genius Sports LiveStats — nznbl schedule. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` */
+  nznbl_schedule: Wrapper<Row[], NznblScheduleParams>;
+  /** Genius Sports LiveStats — nznbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznbl_shots: Wrapper<Row[], NznblShotsParams>;
+  /** Genius Sports LiveStats — nznbl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznbl_team_box: Wrapper<Row[], NznblTeamBoxParams>;
+  /** Genius Sports LiveStats — nznbl competitions. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` */
+  nznblCompetitions: Wrapper<Row[], NznblCompetitionsParams>;
+  /** Genius Sports LiveStats — nznbl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznblPbp: Wrapper<Row[], NznblPbpParams>;
+  /** Genius Sports LiveStats — nznbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznblPlayerBox: Wrapper<Row[], NznblPlayerBoxParams>;
+  /** Genius Sports LiveStats — nznbl schedule. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` */
+  nznblSchedule: Wrapper<Row[], NznblScheduleParams>;
+  /** Genius Sports LiveStats — nznbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznblShots: Wrapper<Row[], NznblShotsParams>;
+  /** Genius Sports LiveStats — nznbl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  nznblTeamBox: Wrapper<Row[], NznblTeamBoxParams>;
+  /** Genius Sports LiveStats — sbl dam competitions. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sbl_dam_competitions: Wrapper<Row[], SblDamCompetitionsParams>;
+  /** Genius Sports LiveStats — sbl dam pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_dam_pbp: Wrapper<Row[], SblDamPbpParams>;
+  /** Genius Sports LiveStats — sbl dam player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_dam_player_box: Wrapper<Row[], SblDamPlayerBoxParams>;
+  /** Genius Sports LiveStats — sbl dam schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sbl_dam_schedule: Wrapper<Row[], SblDamScheduleParams>;
+  /** Genius Sports LiveStats — sbl dam shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_dam_shots: Wrapper<Row[], SblDamShotsParams>;
+  /** Genius Sports LiveStats — sbl dam team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_dam_team_box: Wrapper<Row[], SblDamTeamBoxParams>;
+  /** Genius Sports LiveStats — sbl herr competitions. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sbl_herr_competitions: Wrapper<Row[], SblHerrCompetitionsParams>;
+  /** Genius Sports LiveStats — sbl herr pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_herr_pbp: Wrapper<Row[], SblHerrPbpParams>;
+  /** Genius Sports LiveStats — sbl herr player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_herr_player_box: Wrapper<Row[], SblHerrPlayerBoxParams>;
+  /** Genius Sports LiveStats — sbl herr schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sbl_herr_schedule: Wrapper<Row[], SblHerrScheduleParams>;
+  /** Genius Sports LiveStats — sbl herr shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_herr_shots: Wrapper<Row[], SblHerrShotsParams>;
+  /** Genius Sports LiveStats — sbl herr team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sbl_herr_team_box: Wrapper<Row[], SblHerrTeamBoxParams>;
+  /** Genius Sports LiveStats — sbl dam competitions. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sblDamCompetitions: Wrapper<Row[], SblDamCompetitionsParams>;
+  /** Genius Sports LiveStats — sbl dam pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblDamPbp: Wrapper<Row[], SblDamPbpParams>;
+  /** Genius Sports LiveStats — sbl dam player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblDamPlayerBox: Wrapper<Row[], SblDamPlayerBoxParams>;
+  /** Genius Sports LiveStats — sbl dam schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sblDamSchedule: Wrapper<Row[], SblDamScheduleParams>;
+  /** Genius Sports LiveStats — sbl dam shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblDamShots: Wrapper<Row[], SblDamShotsParams>;
+  /** Genius Sports LiveStats — sbl dam team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblDamTeamBox: Wrapper<Row[], SblDamTeamBoxParams>;
+  /** Genius Sports LiveStats — sbl herr competitions. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sblHerrCompetitions: Wrapper<Row[], SblHerrCompetitionsParams>;
+  /** Genius Sports LiveStats — sbl herr pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblHerrPbp: Wrapper<Row[], SblHerrPbpParams>;
+  /** Genius Sports LiveStats — sbl herr player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblHerrPlayerBox: Wrapper<Row[], SblHerrPlayerBoxParams>;
+  /** Genius Sports LiveStats — sbl herr schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
+  sblHerrSchedule: Wrapper<Row[], SblHerrScheduleParams>;
+  /** Genius Sports LiveStats — sbl herr shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblHerrShots: Wrapper<Row[], SblHerrShotsParams>;
+  /** Genius Sports LiveStats — sbl herr team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  sblHerrTeamBox: Wrapper<Row[], SblHerrTeamBoxParams>;
+  /** Genius Sports LiveStats — slb competitions. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` */
+  slb_competitions: Wrapper<Row[], SlbCompetitionsParams>;
+  /** Genius Sports LiveStats — slb pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slb_pbp: Wrapper<Row[], SlbPbpParams>;
+  /** Genius Sports LiveStats — slb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slb_player_box: Wrapper<Row[], SlbPlayerBoxParams>;
+  /** Genius Sports LiveStats — slb schedule. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` */
+  slb_schedule: Wrapper<Row[], SlbScheduleParams>;
+  /** Genius Sports LiveStats — slb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slb_shots: Wrapper<Row[], SlbShotsParams>;
+  /** Genius Sports LiveStats — slb team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slb_team_box: Wrapper<Row[], SlbTeamBoxParams>;
+  /** Genius Sports LiveStats — slb competitions. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` */
+  slbCompetitions: Wrapper<Row[], SlbCompetitionsParams>;
+  /** Genius Sports LiveStats — slb pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slbPbp: Wrapper<Row[], SlbPbpParams>;
+  /** Genius Sports LiveStats — slb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slbPlayerBox: Wrapper<Row[], SlbPlayerBoxParams>;
+  /** Genius Sports LiveStats — slb schedule. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` */
+  slbSchedule: Wrapper<Row[], SlbScheduleParams>;
+  /** Genius Sports LiveStats — slb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slbShots: Wrapper<Row[], SlbShotsParams>;
+  /** Genius Sports LiveStats — slb team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  slbTeamBox: Wrapper<Row[], SlbTeamBoxParams>;
+  /** Genius Sports LiveStats — urvalsdeild competitions. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` */
+  urvalsdeild_competitions: Wrapper<Row[], UrvalsdeildCompetitionsParams>;
+  /** Genius Sports LiveStats — urvalsdeild pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeild_pbp: Wrapper<Row[], UrvalsdeildPbpParams>;
+  /** Genius Sports LiveStats — urvalsdeild player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeild_player_box: Wrapper<Row[], UrvalsdeildPlayerBoxParams>;
+  /** Genius Sports LiveStats — urvalsdeild schedule. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` */
+  urvalsdeild_schedule: Wrapper<Row[], UrvalsdeildScheduleParams>;
+  /** Genius Sports LiveStats — urvalsdeild shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeild_shots: Wrapper<Row[], UrvalsdeildShotsParams>;
+  /** Genius Sports LiveStats — urvalsdeild team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeild_team_box: Wrapper<Row[], UrvalsdeildTeamBoxParams>;
+  /** Genius Sports LiveStats — urvalsdeild competitions. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` */
+  urvalsdeildCompetitions: Wrapper<Row[], UrvalsdeildCompetitionsParams>;
+  /** Genius Sports LiveStats — urvalsdeild pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeildPbp: Wrapper<Row[], UrvalsdeildPbpParams>;
+  /** Genius Sports LiveStats — urvalsdeild player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeildPlayerBox: Wrapper<Row[], UrvalsdeildPlayerBoxParams>;
+  /** Genius Sports LiveStats — urvalsdeild schedule. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` */
+  urvalsdeildSchedule: Wrapper<Row[], UrvalsdeildScheduleParams>;
+  /** Genius Sports LiveStats — urvalsdeild shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeildShots: Wrapper<Row[], UrvalsdeildShotsParams>;
+  /** Genius Sports LiveStats — urvalsdeild team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  urvalsdeildTeamBox: Wrapper<Row[], UrvalsdeildTeamBoxParams>;
+  /** Genius Sports LiveStats — wbbl competitions. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` */
+  wbbl_competitions: Wrapper<Row[], WbblCompetitionsParams>;
+  /** Genius Sports LiveStats — wbbl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbbl_pbp: Wrapper<Row[], WbblPbpParams>;
+  /** Genius Sports LiveStats — wbbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbbl_player_box: Wrapper<Row[], WbblPlayerBoxParams>;
+  /** Genius Sports LiveStats — wbbl schedule. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` */
+  wbbl_schedule: Wrapper<Row[], WbblScheduleParams>;
+  /** Genius Sports LiveStats — wbbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbbl_shots: Wrapper<Row[], WbblShotsParams>;
+  /** Genius Sports LiveStats — wbbl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbbl_team_box: Wrapper<Row[], WbblTeamBoxParams>;
+  /** Genius Sports LiveStats — wbbl competitions. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` */
+  wbblCompetitions: Wrapper<Row[], WbblCompetitionsParams>;
+  /** Genius Sports LiveStats — wbbl pbp. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbblPbp: Wrapper<Row[], WbblPbpParams>;
+  /** Genius Sports LiveStats — wbbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbblPlayerBox: Wrapper<Row[], WbblPlayerBoxParams>;
+  /** Genius Sports LiveStats — wbbl schedule. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` */
+  wbblSchedule: Wrapper<Row[], WbblScheduleParams>;
+  /** Genius Sports LiveStats — wbbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbblShots: Wrapper<Row[], WbblShotsParams>;
+  /** Genius Sports LiveStats — wbbl team box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
+  wbblTeamBox: Wrapper<Row[], WbblTeamBoxParams>;
+}
+
 /** The generated wrappers of `sdv.golf` (and their deprecated pre-v4 names). */
 export interface GolfWrappers {
+  /** DP World Tour page data — players. `GET https://www.europeantour.com/{tour}/players` */
+  dpworld_players: Wrapper<Row[], DpworldPlayersParams>;
+  /** DP World Tour page data — rankings. `GET https://www.europeantour.com/{tour}/rankings` */
+  dpworld_rankings: Wrapper<Row[], DpworldRankingsParams>;
+  /** DP World Tour page data — recent winners. `GET https://www.europeantour.com/{tour}/players` */
+  dpworld_recent_winners: Wrapper<Row[], DpworldRecentWinnersParams>;
+  /** DP World Tour page data — schedule. `GET https://www.europeantour.com/{tour}/schedule` */
+  dpworld_schedule: Wrapper<Row[], DpworldScheduleParams>;
+  /** DP World Tour page data — players. `GET https://www.europeantour.com/{tour}/players` */
+  dpworldPlayers: Wrapper<Row[], DpworldPlayersParams>;
+  /** DP World Tour page data — rankings. `GET https://www.europeantour.com/{tour}/rankings` */
+  dpworldRankings: Wrapper<Row[], DpworldRankingsParams>;
+  /** DP World Tour page data — recent winners. `GET https://www.europeantour.com/{tour}/players` */
+  dpworldRecentWinners: Wrapper<Row[], DpworldRecentWinnersParams>;
+  /** DP World Tour page data — schedule. `GET https://www.europeantour.com/{tour}/schedule` */
+  dpworldSchedule: Wrapper<Row[], DpworldScheduleParams>;
   /** GOLF — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/groups` */
   espn_golf_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
   /** GOLF — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}` */
@@ -9316,6 +14301,302 @@ export interface GolfWrappers {
   espnGolfVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** GOLF — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/venues` */
   espnGolfVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** Ladies European Tour — hole scores. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-scores-latest.json` */
+  let_hole_scores: Wrapper<Row[], LetHoleScoresParams>;
+  /** Ladies European Tour — leaderboard. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-scores-latest.json` */
+  let_leaderboard: Wrapper<Row[], LetLeaderboardParams>;
+  /** Ladies European Tour — player events. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-players-{player_id}` */
+  let_player_events: Wrapper<Row[], LetPlayerEventsParams>;
+  /** Ladies European Tour — player standings. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-players-{player_id}` */
+  let_player_standings: Wrapper<Row[], LetPlayerStandingsParams>;
+  /** Ladies European Tour — player statistics. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-players-{player_id}` */
+  let_player_statistics: Wrapper<Row[], LetPlayerStatisticsParams>;
+  /** Ladies European Tour — players. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/tmticx` */
+  let_players: Wrapper<Row[], LetPlayersParams>;
+  /** Ladies European Tour — prize money. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-tmticx.json` */
+  let_prize_money: Wrapper<Row[], LetPrizeMoneyParams>;
+  /** Ladies European Tour — results. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-result-result-PF.json` */
+  let_results: Wrapper<Row[], LetResultsParams>;
+  /** Ladies European Tour — schedule. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/tmticx` */
+  let_schedule: Wrapper<Row[], LetScheduleParams>;
+  /** Ladies European Tour — standings. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-ooms-oom-{table_id}.json` */
+  let_standings: Wrapper<Row[], LetStandingsParams>;
+  /** Ladies European Tour — statistics. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-stats-stats-{statistic_id}.json` */
+  let_statistics: Wrapper<Row[], LetStatisticsParams>;
+  /** Ladies European Tour — tables. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/tmticx` */
+  let_tables: Wrapper<Row[], LetTablesParams>;
+  /** Ladies European Tour — tee times. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-draw-R{round}-draw.json` */
+  let_tee_times: Wrapper<Row[], LetTeeTimesParams>;
+  /** Ladies European Tour — hole scores. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-scores-latest.json` */
+  letHoleScores: Wrapper<Row[], LetHoleScoresParams>;
+  /** Ladies European Tour — leaderboard. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-scores-latest.json` */
+  letLeaderboard: Wrapper<Row[], LetLeaderboardParams>;
+  /** Ladies European Tour — player events. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-players-{player_id}` */
+  letPlayerEvents: Wrapper<Row[], LetPlayerEventsParams>;
+  /** Ladies European Tour — players. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/tmticx` */
+  letPlayers: Wrapper<Row[], LetPlayersParams>;
+  /** Ladies European Tour — player standings. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-players-{player_id}` */
+  letPlayerStandings: Wrapper<Row[], LetPlayerStandingsParams>;
+  /** Ladies European Tour — player statistics. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-players-{player_id}` */
+  letPlayerStatistics: Wrapper<Row[], LetPlayerStatisticsParams>;
+  /** Ladies European Tour — prize money. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-tmticx.json` */
+  letPrizeMoney: Wrapper<Row[], LetPrizeMoneyParams>;
+  /** Ladies European Tour — results. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-result-result-PF.json` */
+  letResults: Wrapper<Row[], LetResultsParams>;
+  /** Ladies European Tour — schedule. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/tmticx` */
+  letSchedule: Wrapper<Row[], LetScheduleParams>;
+  /** Ladies European Tour — standings. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-ooms-oom-{table_id}.json` */
+  letStandings: Wrapper<Row[], LetStandingsParams>;
+  /** Ladies European Tour — statistics. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-stats-stats-{statistic_id}.json` */
+  letStatistics: Wrapper<Row[], LetStatisticsParams>;
+  /** Ladies European Tour — tables. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/tmticx` */
+  letTables: Wrapper<Row[], LetTablesParams>;
+  /** Ladies European Tour — tee times. `GET https://api.euro.ocs-software.com/let/cache/let/{season}/{season}-{event_id}-draw-R{round}-draw.json` */
+  letTeeTimes: Wrapper<Row[], LetTeeTimesParams>;
+  /** LPGA and Epson Tour site data — past winners. `GET https://www.lpga.com/-/statistics/tournamentpastwinnerscarousel` */
+  lpga_past_winners: Wrapper<Row[], LpgaPastWinnersParams>;
+  /** LPGA and Epson Tour site data — player. `GET https://www.lpga.com/-/page/json` */
+  lpga_player: Wrapper<Row[], LpgaPlayerParams>;
+  /** LPGA and Epson Tour site data — player results. `GET https://www.lpga.com/-/statistics/playertournamentresults` */
+  lpga_player_results: Wrapper<Row[], LpgaPlayerResultsParams>;
+  /** LPGA and Epson Tour site data — player seasons. `GET https://www.lpga.com/-/statistics/playertournamentyears` */
+  lpga_player_seasons: Wrapper<Row[], LpgaPlayerSeasonsParams>;
+  /** LPGA and Epson Tour site data — results. `GET https://www.lpga.com/-/tournaments/results` */
+  lpga_results: Wrapper<Row[], LpgaResultsParams>;
+  /** LPGA and Epson Tour site data — round stats. `GET https://www.lpga.com/-/tournaments/scorecard` */
+  lpga_round_stats: Wrapper<Row[], LpgaRoundStatsParams>;
+  /** LPGA and Epson Tour site data — schedule. `GET https://www.lpga.com/-/tournaments/list` */
+  lpga_schedule: Wrapper<Row[], LpgaScheduleParams>;
+  /** LPGA and Epson Tour site data — scorecard. `GET https://www.lpga.com/-/tournaments/scorecard` */
+  lpga_scorecard: Wrapper<Row[], LpgaScorecardParams>;
+  /** LPGA and Epson Tour site data — stat tables. `GET https://www.lpga.com/-/page/json` */
+  lpga_stat_tables: Wrapper<Row[], LpgaStatTablesParams>;
+  /** LPGA and Epson Tour site data — stat tournaments. `GET https://www.lpga.com/-/statistics/tournamentSelect` */
+  lpga_stat_tournaments: Wrapper<Row[], LpgaStatTournamentsParams>;
+  /** LPGA and Epson Tour site data — stats. `GET https://www.lpga.com/-/statistics/statstable` */
+  lpga_stats: Wrapper<Row[], LpgaStatsParams>;
+  /** LPGA and Epson Tour site data — tournament info. `GET https://www.lpga.com/-/tournaments/infoline` */
+  lpga_tournament_info: Wrapper<Row[], LpgaTournamentInfoParams>;
+  /** LPGA and Epson Tour site data — past winners. `GET https://www.lpga.com/-/statistics/tournamentpastwinnerscarousel` */
+  lpgaPastWinners: Wrapper<Row[], LpgaPastWinnersParams>;
+  /** LPGA and Epson Tour site data — player. `GET https://www.lpga.com/-/page/json` */
+  lpgaPlayer: Wrapper<Row[], LpgaPlayerParams>;
+  /** LPGA and Epson Tour site data — player results. `GET https://www.lpga.com/-/statistics/playertournamentresults` */
+  lpgaPlayerResults: Wrapper<Row[], LpgaPlayerResultsParams>;
+  /** LPGA and Epson Tour site data — player seasons. `GET https://www.lpga.com/-/statistics/playertournamentyears` */
+  lpgaPlayerSeasons: Wrapper<Row[], LpgaPlayerSeasonsParams>;
+  /** LPGA and Epson Tour site data — results. `GET https://www.lpga.com/-/tournaments/results` */
+  lpgaResults: Wrapper<Row[], LpgaResultsParams>;
+  /** LPGA and Epson Tour site data — round stats. `GET https://www.lpga.com/-/tournaments/scorecard` */
+  lpgaRoundStats: Wrapper<Row[], LpgaRoundStatsParams>;
+  /** LPGA and Epson Tour site data — schedule. `GET https://www.lpga.com/-/tournaments/list` */
+  lpgaSchedule: Wrapper<Row[], LpgaScheduleParams>;
+  /** LPGA and Epson Tour site data — scorecard. `GET https://www.lpga.com/-/tournaments/scorecard` */
+  lpgaScorecard: Wrapper<Row[], LpgaScorecardParams>;
+  /** LPGA and Epson Tour site data — stats. `GET https://www.lpga.com/-/statistics/statstable` */
+  lpgaStats: Wrapper<Row[], LpgaStatsParams>;
+  /** LPGA and Epson Tour site data — stat tables. `GET https://www.lpga.com/-/page/json` */
+  lpgaStatTables: Wrapper<Row[], LpgaStatTablesParams>;
+  /** LPGA and Epson Tour site data — stat tournaments. `GET https://www.lpga.com/-/statistics/tournamentSelect` */
+  lpgaStatTournaments: Wrapper<Row[], LpgaStatTournamentsParams>;
+  /** LPGA and Epson Tour site data — tournament info. `GET https://www.lpga.com/-/tournaments/infoline` */
+  lpgaTournamentInfo: Wrapper<Row[], LpgaTournamentInfoParams>;
+  /** PGA TOUR GraphQL API — course stats. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_course_stats: Wrapper<Row[], PgatourCourseStatsParams>;
+  /** PGA TOUR GraphQL API — field. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_field: Wrapper<Row[], PgatourFieldParams>;
+  /** PGA TOUR GraphQL API — hole by hole. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_hole_by_hole: Wrapper<Row[], PgatourHoleByHoleParams>;
+  /** PGA TOUR GraphQL API — hole details. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_hole_details: Wrapper<Row[], PgatourHoleDetailsParams>;
+  /** PGA TOUR GraphQL API — leaderboard. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_leaderboard: Wrapper<Row[], PgatourLeaderboardParams>;
+  /** PGA TOUR GraphQL API — leaderboard stats. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_leaderboard_stats: Wrapper<Row[], PgatourLeaderboardStatsParams>;
+  /** PGA TOUR GraphQL API — past champions. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_past_champions: Wrapper<Row[], PgatourPastChampionsParams>;
+  /** PGA TOUR GraphQL API — past results. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_past_results: Wrapper<Row[], PgatourPastResultsParams>;
+  /** PGA TOUR GraphQL API — player. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_player: Wrapper<Row[], PgatourPlayerParams>;
+  /** PGA TOUR GraphQL API — player directory. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_player_directory: Wrapper<Row[], PgatourPlayerDirectoryParams>;
+  /** PGA TOUR GraphQL API — player results. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_player_results: Wrapper<Row[], PgatourPlayerResultsParams>;
+  /** PGA TOUR GraphQL API — priority ranking. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_priority_ranking: Wrapper<Row[], PgatourPriorityRankingParams>;
+  /** PGA TOUR GraphQL API — schedule. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_schedule: Wrapper<Row[], PgatourScheduleParams>;
+  /** PGA TOUR GraphQL API — schedule years. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_schedule_years: Wrapper<Row[], PgatourScheduleYearsParams>;
+  /** PGA TOUR GraphQL API — scorecard. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_scorecard: Wrapper<Row[], PgatourScorecardParams>;
+  /** PGA TOUR GraphQL API — scorecard stats. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_scorecard_stats: Wrapper<Row[], PgatourScorecardStatsParams>;
+  /** PGA TOUR GraphQL API — shot details. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_shot_details: Wrapper<Row[], PgatourShotDetailsParams>;
+  /** PGA TOUR GraphQL API — stat catalog. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_stat_catalog: Wrapper<Row[], PgatourStatCatalogParams>;
+  /** PGA TOUR GraphQL API — stat details. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_stat_details: Wrapper<Row[], PgatourStatDetailsParams>;
+  /** PGA TOUR GraphQL API — tee times. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_tee_times: Wrapper<Row[], PgatourTeeTimesParams>;
+  /** PGA TOUR GraphQL API — tour cup. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_tour_cup: Wrapper<Row[], PgatourTourCupParams>;
+  /** PGA TOUR GraphQL API — tour cups. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_tour_cups: Wrapper<Row[], PgatourTourCupsParams>;
+  /** PGA TOUR GraphQL API — tournaments. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_tournaments: Wrapper<Row[], PgatourTournamentsParams>;
+  /** PGA TOUR GraphQL API — university points. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_university_points: Wrapper<Row[], PgatourUniversityPointsParams>;
+  /** PGA TOUR GraphQL API — university ranking. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_university_ranking: Wrapper<Row[], PgatourUniversityRankingParams>;
+  /** PGA TOUR GraphQL API — university results. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatour_university_results: Wrapper<Row[], PgatourUniversityResultsParams>;
+  /** PGA TOUR GraphQL API — course stats. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourCourseStats: Wrapper<Row[], PgatourCourseStatsParams>;
+  /** PGA TOUR GraphQL API — field. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourField: Wrapper<Row[], PgatourFieldParams>;
+  /** PGA TOUR GraphQL API — hole by hole. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourHoleByHole: Wrapper<Row[], PgatourHoleByHoleParams>;
+  /** PGA TOUR GraphQL API — hole details. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourHoleDetails: Wrapper<Row[], PgatourHoleDetailsParams>;
+  /** PGA TOUR GraphQL API — leaderboard. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourLeaderboard: Wrapper<Row[], PgatourLeaderboardParams>;
+  /** PGA TOUR GraphQL API — leaderboard stats. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourLeaderboardStats: Wrapper<Row[], PgatourLeaderboardStatsParams>;
+  /** PGA TOUR GraphQL API — past champions. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourPastChampions: Wrapper<Row[], PgatourPastChampionsParams>;
+  /** PGA TOUR GraphQL API — past results. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourPastResults: Wrapper<Row[], PgatourPastResultsParams>;
+  /** PGA TOUR GraphQL API — player. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourPlayer: Wrapper<Row[], PgatourPlayerParams>;
+  /** PGA TOUR GraphQL API — player directory. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourPlayerDirectory: Wrapper<Row[], PgatourPlayerDirectoryParams>;
+  /** PGA TOUR GraphQL API — player results. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourPlayerResults: Wrapper<Row[], PgatourPlayerResultsParams>;
+  /** PGA TOUR GraphQL API — priority ranking. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourPriorityRanking: Wrapper<Row[], PgatourPriorityRankingParams>;
+  /** PGA TOUR GraphQL API — schedule. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourSchedule: Wrapper<Row[], PgatourScheduleParams>;
+  /** PGA TOUR GraphQL API — schedule years. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourScheduleYears: Wrapper<Row[], PgatourScheduleYearsParams>;
+  /** PGA TOUR GraphQL API — scorecard. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourScorecard: Wrapper<Row[], PgatourScorecardParams>;
+  /** PGA TOUR GraphQL API — scorecard stats. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourScorecardStats: Wrapper<Row[], PgatourScorecardStatsParams>;
+  /** PGA TOUR GraphQL API — shot details. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourShotDetails: Wrapper<Row[], PgatourShotDetailsParams>;
+  /** PGA TOUR GraphQL API — stat catalog. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourStatCatalog: Wrapper<Row[], PgatourStatCatalogParams>;
+  /** PGA TOUR GraphQL API — stat details. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourStatDetails: Wrapper<Row[], PgatourStatDetailsParams>;
+  /** PGA TOUR GraphQL API — tee times. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourTeeTimes: Wrapper<Row[], PgatourTeeTimesParams>;
+  /** PGA TOUR GraphQL API — tour cup. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourTourCup: Wrapper<Row[], PgatourTourCupParams>;
+  /** PGA TOUR GraphQL API — tour cups. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourTourCups: Wrapper<Row[], PgatourTourCupsParams>;
+  /** PGA TOUR GraphQL API — tournaments. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourTournaments: Wrapper<Row[], PgatourTournamentsParams>;
+  /** PGA TOUR GraphQL API — university points. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourUniversityPoints: Wrapper<Row[], PgatourUniversityPointsParams>;
+  /** PGA TOUR GraphQL API — university ranking. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourUniversityRanking: Wrapper<Row[], PgatourUniversityRankingParams>;
+  /** PGA TOUR GraphQL API — university results. `GET https://orchestrator.pgatour.com/graphql` */
+  pgatourUniversityResults: Wrapper<Row[], PgatourUniversityResultsParams>;
+  /** World Amateur Golf Ranking — countries. `GET https://worldgolfranking2021api.wagr.com/api/wagr/getCountries` */
+  wagr_countries: Wrapper<Row[], WagrCountriesParams>;
+  /** World Amateur Golf Ranking — event. `GET https://www.wagr.com/events/{event_id}` */
+  wagr_event: Wrapper<Row[], WagrEventParams>;
+  /** World Amateur Golf Ranking — event results. `GET https://www.wagr.com/events/{event_id}` */
+  wagr_event_results: Wrapper<Row[], WagrEventResultsParams>;
+  /** World Amateur Golf Ranking — event types. `GET https://worldgolfranking2021api.wagr.com/api/wagr/getEventTypes` */
+  wagr_event_types: Wrapper<Row[], WagrEventTypesParams>;
+  /** World Amateur Golf Ranking — events. `GET https://worldgolfranking2021api.wagr.com/api/wagr/events/getEvents` */
+  wagr_events: Wrapper<Row[], WagrEventsParams>;
+  /** World Amateur Golf Ranking — number ones. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playernumberones/getPlayerNumberOnes` */
+  wagr_number_ones: Wrapper<Row[], WagrNumberOnesParams>;
+  /** World Amateur Golf Ranking — player. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playerprofile/getPlayerById` */
+  wagr_player: Wrapper<Row[], WagrPlayerParams>;
+  /** World Amateur Golf Ranking — player events. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playerprofile/getPlayerEvents` */
+  wagr_player_events: Wrapper<Row[], WagrPlayerEventsParams>;
+  /** World Amateur Golf Ranking — player ranking history. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playerprofile/getPlayerRankingGraphData` */
+  wagr_player_ranking_history: Wrapper<Row[], WagrPlayerRankingHistoryParams>;
+  /** World Amateur Golf Ranking — rankings. `GET https://worldgolfranking2021api.wagr.com/api/wagr/rankings/getRankings` */
+  wagr_rankings: Wrapper<Row[], WagrRankingsParams>;
+  /** World Amateur Golf Ranking — turned pro. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playersturnedpro/getPlayersTurnedPro` */
+  wagr_turned_pro: Wrapper<Row[], WagrTurnedProParams>;
+  /** World Amateur Golf Ranking — countries. `GET https://worldgolfranking2021api.wagr.com/api/wagr/getCountries` */
+  wagrCountries: Wrapper<Row[], WagrCountriesParams>;
+  /** World Amateur Golf Ranking — event. `GET https://www.wagr.com/events/{event_id}` */
+  wagrEvent: Wrapper<Row[], WagrEventParams>;
+  /** World Amateur Golf Ranking — event results. `GET https://www.wagr.com/events/{event_id}` */
+  wagrEventResults: Wrapper<Row[], WagrEventResultsParams>;
+  /** World Amateur Golf Ranking — events. `GET https://worldgolfranking2021api.wagr.com/api/wagr/events/getEvents` */
+  wagrEvents: Wrapper<Row[], WagrEventsParams>;
+  /** World Amateur Golf Ranking — event types. `GET https://worldgolfranking2021api.wagr.com/api/wagr/getEventTypes` */
+  wagrEventTypes: Wrapper<Row[], WagrEventTypesParams>;
+  /** World Amateur Golf Ranking — number ones. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playernumberones/getPlayerNumberOnes` */
+  wagrNumberOnes: Wrapper<Row[], WagrNumberOnesParams>;
+  /** World Amateur Golf Ranking — player. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playerprofile/getPlayerById` */
+  wagrPlayer: Wrapper<Row[], WagrPlayerParams>;
+  /** World Amateur Golf Ranking — player events. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playerprofile/getPlayerEvents` */
+  wagrPlayerEvents: Wrapper<Row[], WagrPlayerEventsParams>;
+  /** World Amateur Golf Ranking — player ranking history. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playerprofile/getPlayerRankingGraphData` */
+  wagrPlayerRankingHistory: Wrapper<Row[], WagrPlayerRankingHistoryParams>;
+  /** World Amateur Golf Ranking — rankings. `GET https://worldgolfranking2021api.wagr.com/api/wagr/rankings/getRankings` */
+  wagrRankings: Wrapper<Row[], WagrRankingsParams>;
+  /** World Amateur Golf Ranking — turned pro. `GET https://worldgolfranking2021api.wagr.com/api/wagr/playersturnedpro/getPlayersTurnedPro` */
+  wagrTurnedPro: Wrapper<Row[], WagrTurnedProParams>;
+}
+
+/** The generated wrappers of `sdv.ha` (and their deprecated pre-v4 names). */
+export interface HaWrappers {
+  /** HockeyAllsvenskan site API — game. `GET https://hockeyallsvenskan.se/api/game` */
+  ha_game: Wrapper<Row[], HaGameParams>;
+  /** HockeyAllsvenskan site API — games. `GET https://hockeyallsvenskan.se/api/all-time-games-stats` */
+  ha_games: Wrapper<Row[], HaGamesParams>;
+  /** HockeyAllsvenskan site API — goalie stats. `GET https://hockeyallsvenskan.se/api/all-time-goalkeepers-stats` */
+  ha_goalie_stats: Wrapper<Row[], HaGoalieStatsParams>;
+  /** HockeyAllsvenskan site API — leaders. `GET https://hockeyallsvenskan.se/api/player-leaderboard` */
+  ha_leaders: Wrapper<Row[], HaLeadersParams>;
+  /** HockeyAllsvenskan site API — pbp. `GET https://hockeyallsvenskan.se/api/play-by-play` */
+  ha_pbp: Wrapper<Row[], HaPbpParams>;
+  /** HockeyAllsvenskan site API — players. `GET https://hockeyallsvenskan.se/api/all-players` */
+  ha_players: Wrapper<Row[], HaPlayersParams>;
+  /** HockeyAllsvenskan site API — schedule. `GET https://hockeyallsvenskan.se/pages/matcher` */
+  ha_schedule: Wrapper<Row[], HaScheduleParams>;
+  /** HockeyAllsvenskan site API — skater stats. `GET https://hockeyallsvenskan.se/api/all-time-skaters-stats` */
+  ha_skater_stats: Wrapper<Row[], HaSkaterStatsParams>;
+  /** HockeyAllsvenskan site API — standings. `GET https://hockeyallsvenskan.se/api/league-standings-all-time` */
+  ha_standings: Wrapper<Row[], HaStandingsParams>;
+  /** HockeyAllsvenskan site API — team stats. `GET https://hockeyallsvenskan.se/api/all-time-teams-stats` */
+  ha_team_stats: Wrapper<Row[], HaTeamStatsParams>;
+  /** HockeyAllsvenskan site API — teams. `GET https://hockeyallsvenskan.se/api/all-time-goalkeepers-stats` */
+  ha_teams: Wrapper<Row[], HaTeamsParams>;
+  /** HockeyAllsvenskan site API — game. `GET https://hockeyallsvenskan.se/api/game` */
+  haGame: Wrapper<Row[], HaGameParams>;
+  /** HockeyAllsvenskan site API — games. `GET https://hockeyallsvenskan.se/api/all-time-games-stats` */
+  haGames: Wrapper<Row[], HaGamesParams>;
+  /** HockeyAllsvenskan site API — goalie stats. `GET https://hockeyallsvenskan.se/api/all-time-goalkeepers-stats` */
+  haGoalieStats: Wrapper<Row[], HaGoalieStatsParams>;
+  /** HockeyAllsvenskan site API — leaders. `GET https://hockeyallsvenskan.se/api/player-leaderboard` */
+  haLeaders: Wrapper<Row[], HaLeadersParams>;
+  /** HockeyAllsvenskan site API — pbp. `GET https://hockeyallsvenskan.se/api/play-by-play` */
+  haPbp: Wrapper<Row[], HaPbpParams>;
+  /** HockeyAllsvenskan site API — players. `GET https://hockeyallsvenskan.se/api/all-players` */
+  haPlayers: Wrapper<Row[], HaPlayersParams>;
+  /** HockeyAllsvenskan site API — schedule. `GET https://hockeyallsvenskan.se/pages/matcher` */
+  haSchedule: Wrapper<Row[], HaScheduleParams>;
+  /** HockeyAllsvenskan site API — skater stats. `GET https://hockeyallsvenskan.se/api/all-time-skaters-stats` */
+  haSkaterStats: Wrapper<Row[], HaSkaterStatsParams>;
+  /** HockeyAllsvenskan site API — standings. `GET https://hockeyallsvenskan.se/api/league-standings-all-time` */
+  haStandings: Wrapper<Row[], HaStandingsParams>;
+  /** HockeyAllsvenskan site API — teams. `GET https://hockeyallsvenskan.se/api/all-time-goalkeepers-stats` */
+  haTeams: Wrapper<Row[], HaTeamsParams>;
+  /** HockeyAllsvenskan site API — team stats. `GET https://hockeyallsvenskan.se/api/all-time-teams-stats` */
+  haTeamStats: Wrapper<Row[], HaTeamStatsParams>;
 }
 
 /** The generated wrappers of `sdv.hockeytech` (and their deprecated pre-v4 names). */
@@ -9384,6 +14665,530 @@ export interface HockeytechWrappers {
   hockeytechTeams: Wrapper<Row[], HockeytechTeamsParams>;
   /** HockeyTech / LeagueStat — transactions. `GET https://lscluster.hockeytech.com/feed/index.php` */
   hockeytechTransactions: Wrapper<Row[], HockeytechTransactionsParams>;
+}
+
+/** The generated wrappers of `sdv.hunbasket` (and their deprecated pre-v4 names). */
+export interface HunbasketWrappers {
+  /** Hunbasket — box players. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasket_box_players: Wrapper<Row[], HunbasketBoxPlayersParams>;
+  /** Hunbasket — box teams. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasket_box_teams: Wrapper<Row[], HunbasketBoxTeamsParams>;
+  /** Hunbasket — game. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasket_game: Wrapper<Row[], HunbasketGameParams>;
+  /** Hunbasket — pbp. `GET https://hunbasket.hu/merkozes-esemenylista/{season}/{game_code}` */
+  hunbasket_pbp: Wrapper<Row[], HunbasketPbpParams>;
+  /** Hunbasket — periods. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasket_periods: Wrapper<Row[], HunbasketPeriodsParams>;
+  /** Hunbasket — player. `GET https://hunbasket.hu/jatekos/{season}/{player_id}` */
+  hunbasket_player: Wrapper<Row[], HunbasketPlayerParams>;
+  /** Hunbasket — player career. `GET https://hunbasket.hu/jatekos/{season}/{player_id}` */
+  hunbasket_player_career: Wrapper<Row[], HunbasketPlayerCareerParams>;
+  /** Hunbasket — roster. `GET https://hunbasket.hu/csapat/{season}/{team_id}` */
+  hunbasket_roster: Wrapper<Row[], HunbasketRosterParams>;
+  /** Hunbasket — schedule. `GET https://hunbasket.hu/menetrend-teljes/{season}` */
+  hunbasket_schedule: Wrapper<Row[], HunbasketScheduleParams>;
+  /** Hunbasket — shots. `GET https://hunbasket.hu/dobasterkep/{season}/{game_code}` */
+  hunbasket_shots: Wrapper<Row[], HunbasketShotsParams>;
+  /** Hunbasket — stages. `GET https://hunbasket.hu/menetrend/{season}` */
+  hunbasket_stages: Wrapper<Row[], HunbasketStagesParams>;
+  /** Hunbasket — standings. `GET https://hunbasket.hu/tabella/{season}` */
+  hunbasket_standings: Wrapper<Row[], HunbasketStandingsParams>;
+  /** Hunbasket — box players. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasketBoxPlayers: Wrapper<Row[], HunbasketBoxPlayersParams>;
+  /** Hunbasket — box teams. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasketBoxTeams: Wrapper<Row[], HunbasketBoxTeamsParams>;
+  /** Hunbasket — game. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasketGame: Wrapper<Row[], HunbasketGameParams>;
+  /** Hunbasket — pbp. `GET https://hunbasket.hu/merkozes-esemenylista/{season}/{game_code}` */
+  hunbasketPbp: Wrapper<Row[], HunbasketPbpParams>;
+  /** Hunbasket — periods. `GET https://hunbasket.hu/merkozes/{season}/{game_code}` */
+  hunbasketPeriods: Wrapper<Row[], HunbasketPeriodsParams>;
+  /** Hunbasket — player. `GET https://hunbasket.hu/jatekos/{season}/{player_id}` */
+  hunbasketPlayer: Wrapper<Row[], HunbasketPlayerParams>;
+  /** Hunbasket — player career. `GET https://hunbasket.hu/jatekos/{season}/{player_id}` */
+  hunbasketPlayerCareer: Wrapper<Row[], HunbasketPlayerCareerParams>;
+  /** Hunbasket — roster. `GET https://hunbasket.hu/csapat/{season}/{team_id}` */
+  hunbasketRoster: Wrapper<Row[], HunbasketRosterParams>;
+  /** Hunbasket — schedule. `GET https://hunbasket.hu/menetrend-teljes/{season}` */
+  hunbasketSchedule: Wrapper<Row[], HunbasketScheduleParams>;
+  /** Hunbasket — shots. `GET https://hunbasket.hu/dobasterkep/{season}/{game_code}` */
+  hunbasketShots: Wrapper<Row[], HunbasketShotsParams>;
+  /** Hunbasket — stages. `GET https://hunbasket.hu/menetrend/{season}` */
+  hunbasketStages: Wrapper<Row[], HunbasketStagesParams>;
+  /** Hunbasket — standings. `GET https://hunbasket.hu/tabella/{season}` */
+  hunbasketStandings: Wrapper<Row[], HunbasketStandingsParams>;
+}
+
+/** The generated wrappers of `sdv.ibba` (and their deprecated pre-v4 names). */
+export interface IbbaWrappers {
+  /** IBBA (Israeli Premier League) and Segev Stats — boards. `GET https://basket.co.il/ws/ws.asmx/Boards` */
+  ibba_boards: Wrapper<Row[], IbbaBoardsParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — boards ex. `GET https://basket.co.il/ws/ws.asmx/BoardsEx` */
+  ibba_boards_ex: Wrapper<Row[], IbbaBoardsExParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — box score. `GET https://basket.co.il/ws/ws.asmx/Boxscore` */
+  ibba_box_score: Wrapper<Row[], IbbaBoxScoreParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — coaches. `GET https://basket.co.il/ws/ws.asmx/Coaches` */
+  ibba_coaches: Wrapper<Row[], IbbaCoachesParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — configuration. `GET https://basket.co.il/ws/ws.asmx/Configuration` */
+  ibba_configuration: Wrapper<Row[], IbbaConfigurationParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — games. `GET https://basket.co.il/ws/ws.asmx/Games` */
+  ibba_games: Wrapper<Row[], IbbaGamesParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — games by team. `GET https://basket.co.il/ws/ws.asmx/GamesByTeam` */
+  ibba_games_by_team: Wrapper<Row[], IbbaGamesByTeamParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — games ex. `GET https://basket.co.il/ws/ws.asmx/GamesEx` */
+  ibba_games_ex: Wrapper<Row[], IbbaGamesExParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — leaders. `GET https://basket.co.il/ws/ws.asmx/LeaderByType` */
+  ibba_leaders: Wrapper<Row[], IbbaLeadersParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — player. `GET https://basket.co.il/ws/ws.asmx/PlayerById` */
+  ibba_player: Wrapper<Row[], IbbaPlayerParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — player stats. `GET https://basket.co.il/ws/ws.asmx/PlayerStatsById` */
+  ibba_player_stats: Wrapper<Row[], IbbaPlayerStatsParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — players. `GET https://basket.co.il/ws/ws.asmx/Players` */
+  ibba_players: Wrapper<Row[], IbbaPlayersParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — game info. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibba_segev_game_info: Wrapper<Row[], IbbaSegevGameInfoParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — pbp. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibba_segev_pbp: Wrapper<Row[], IbbaSegevPbpParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — period scores. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibba_segev_period_scores: Wrapper<Row[], IbbaSegevPeriodScoresParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — player box. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibba_segev_player_box: Wrapper<Row[], IbbaSegevPlayerBoxParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — rosters. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibba_segev_rosters: Wrapper<Row[], IbbaSegevRostersParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — team box. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibba_segev_team_box: Wrapper<Row[], IbbaSegevTeamBoxParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — stats types. `GET https://basket.co.il/ws/ws.asmx/StatsTypes` */
+  ibba_stats_types: Wrapper<Row[], IbbaStatsTypesParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — team. `GET https://basket.co.il/ws/ws.asmx/TeamById` */
+  ibba_team: Wrapper<Row[], IbbaTeamParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — team stats. `GET https://basket.co.il/ws/ws.asmx/TeamStatsById` */
+  ibba_team_stats: Wrapper<Row[], IbbaTeamStatsParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — teams. `GET https://basket.co.il/ws/ws.asmx/Teams` */
+  ibba_teams: Wrapper<Row[], IbbaTeamsParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — boards. `GET https://basket.co.il/ws/ws.asmx/Boards` */
+  ibbaBoards: Wrapper<Row[], IbbaBoardsParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — boards ex. `GET https://basket.co.il/ws/ws.asmx/BoardsEx` */
+  ibbaBoardsEx: Wrapper<Row[], IbbaBoardsExParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — box score. `GET https://basket.co.il/ws/ws.asmx/Boxscore` */
+  ibbaBoxScore: Wrapper<Row[], IbbaBoxScoreParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — coaches. `GET https://basket.co.il/ws/ws.asmx/Coaches` */
+  ibbaCoaches: Wrapper<Row[], IbbaCoachesParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — configuration. `GET https://basket.co.il/ws/ws.asmx/Configuration` */
+  ibbaConfiguration: Wrapper<Row[], IbbaConfigurationParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — games. `GET https://basket.co.il/ws/ws.asmx/Games` */
+  ibbaGames: Wrapper<Row[], IbbaGamesParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — games by team. `GET https://basket.co.il/ws/ws.asmx/GamesByTeam` */
+  ibbaGamesByTeam: Wrapper<Row[], IbbaGamesByTeamParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — games ex. `GET https://basket.co.il/ws/ws.asmx/GamesEx` */
+  ibbaGamesEx: Wrapper<Row[], IbbaGamesExParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — leaders. `GET https://basket.co.il/ws/ws.asmx/LeaderByType` */
+  ibbaLeaders: Wrapper<Row[], IbbaLeadersParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — player. `GET https://basket.co.il/ws/ws.asmx/PlayerById` */
+  ibbaPlayer: Wrapper<Row[], IbbaPlayerParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — players. `GET https://basket.co.il/ws/ws.asmx/Players` */
+  ibbaPlayers: Wrapper<Row[], IbbaPlayersParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — player stats. `GET https://basket.co.il/ws/ws.asmx/PlayerStatsById` */
+  ibbaPlayerStats: Wrapper<Row[], IbbaPlayerStatsParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — game info. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibbaSegevGameInfo: Wrapper<Row[], IbbaSegevGameInfoParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — pbp. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibbaSegevPbp: Wrapper<Row[], IbbaSegevPbpParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — period scores. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibbaSegevPeriodScores: Wrapper<Row[], IbbaSegevPeriodScoresParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — player box. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibbaSegevPlayerBox: Wrapper<Row[], IbbaSegevPlayerBoxParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — rosters. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibbaSegevRosters: Wrapper<Row[], IbbaSegevRostersParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — team box. `GET https://stats.segevstats.com/realtimestat_heb/api/` */
+  ibbaSegevTeamBox: Wrapper<Row[], IbbaSegevTeamBoxParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — stats types. `GET https://basket.co.il/ws/ws.asmx/StatsTypes` */
+  ibbaStatsTypes: Wrapper<Row[], IbbaStatsTypesParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — team. `GET https://basket.co.il/ws/ws.asmx/TeamById` */
+  ibbaTeam: Wrapper<Row[], IbbaTeamParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — teams. `GET https://basket.co.il/ws/ws.asmx/Teams` */
+  ibbaTeams: Wrapper<Row[], IbbaTeamsParams>;
+  /** IBBA (Israeli Premier League) and Segev Stats — team stats. `GET https://basket.co.il/ws/ws.asmx/TeamStatsById` */
+  ibbaTeamStats: Wrapper<Row[], IbbaTeamStatsParams>;
+}
+
+/** The generated wrappers of `sdv.icehl` (and their deprecated pre-v4 names). */
+export interface IcehlWrappers {
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — faceoffs. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/faceoffs.json` */
+  icehl_faceoffs: Wrapper<Row[], IcehlFaceoffsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game center. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/widget/esports/match/{match_id}.json` */
+  icehl_game_center: Wrapper<Row[], IcehlGameCenterParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/game-header.json` */
+  icehl_game_info: Wrapper<Row[], IcehlGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  icehl_goalie_box: Wrapper<Row[], IcehlGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — league part player stats. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-part-players-stats/{league_part_id}.json` */
+  icehl_league_part_player_stats: Wrapper<Row[], IcehlLeaguePartPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  icehl_pbp: Wrapper<Row[], IcehlPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  icehl_player_box: Wrapper<Row[], IcehlPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  icehl_schedule: Wrapper<Row[], IcehlScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shots. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/visualization/shots/{match_id}.json` */
+  icehl_shots: Wrapper<Row[], IcehlShotsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/tables/{season}/{league_id}.json` */
+  icehl_standings: Wrapper<Row[], IcehlStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — team player stats. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-team-stats/{season}/{league_id}/{team_id}.json` */
+  icehl_team_player_stats: Wrapper<Row[], IcehlTeamPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  icehl_top_scorers: Wrapper<Row[], IcehlTopScorersParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — faceoffs. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/faceoffs.json` */
+  icehlFaceoffs: Wrapper<Row[], IcehlFaceoffsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game center. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/widget/esports/match/{match_id}.json` */
+  icehlGameCenter: Wrapper<Row[], IcehlGameCenterParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/game-header.json` */
+  icehlGameInfo: Wrapper<Row[], IcehlGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  icehlGoalieBox: Wrapper<Row[], IcehlGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — league part player stats. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-part-players-stats/{league_part_id}.json` */
+  icehlLeaguePartPlayerStats: Wrapper<Row[], IcehlLeaguePartPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  icehlPbp: Wrapper<Row[], IcehlPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  icehlPlayerBox: Wrapper<Row[], IcehlPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  icehlSchedule: Wrapper<Row[], IcehlScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — shots. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/visualization/shots/{match_id}.json` */
+  icehlShots: Wrapper<Row[], IcehlShotsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/tables/{season}/{league_id}.json` */
+  icehlStandings: Wrapper<Row[], IcehlStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — team player stats. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-team-stats/{season}/{league_id}/{team_id}.json` */
+  icehlTeamPlayerStats: Wrapper<Row[], IcehlTeamPlayerStatsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  icehlTopScorers: Wrapper<Row[], IcehlTopScorersParams>;
+}
+
+/** The generated wrappers of `sdv.kbl` (and their deprecated pre-v4 names). */
+export interface KblWrappers {
+  /** KBL (Korea) — current standings. `GET https://api.kbl.or.kr/league/rank/team` */
+  kbl_current_standings: Wrapper<Row[], KblCurrentStandingsParams>;
+  /** KBL (Korea) — game. `GET https://api.kbl.or.kr/match/{gmkey}` */
+  kbl_game: Wrapper<Row[], KblGameParams>;
+  /** KBL (Korea) — game leaders. `GET https://api.kbl.or.kr/match/{gmkey}/match-chart` */
+  kbl_game_leaders: Wrapper<Row[], KblGameLeadersParams>;
+  /** KBL (Korea) — pbp. `GET https://api.kbl.or.kr/match/{gmkey}/text-cast` */
+  kbl_pbp: Wrapper<Row[], KblPbpParams>;
+  /** KBL (Korea) — period scores. `GET https://api.kbl.or.kr/match/{gmkey}` */
+  kbl_period_scores: Wrapper<Row[], KblPeriodScoresParams>;
+  /** KBL (Korea) — player box. `GET https://api.kbl.or.kr/match/{gmkey}/player-stat` */
+  kbl_player_box: Wrapper<Row[], KblPlayerBoxParams>;
+  /** KBL (Korea) — player totals. `GET https://api.kbl.or.kr/leagues/{season}/stats/players` */
+  kbl_player_totals: Wrapper<Row[], KblPlayerTotalsParams>;
+  /** KBL (Korea) — players. `GET https://api.kbl.or.kr/players` */
+  kbl_players: Wrapper<Row[], KblPlayersParams>;
+  /** KBL (Korea) — playoff games. `GET https://api.kbl.or.kr/league/playoff/{season}` */
+  kbl_playoff_games: Wrapper<Row[], KblPlayoffGamesParams>;
+  /** KBL (Korea) — playoff seeds. `GET https://api.kbl.or.kr/league/playoff/{season}` */
+  kbl_playoff_seeds: Wrapper<Row[], KblPlayoffSeedsParams>;
+  /** KBL (Korea) — playoff series. `GET https://api.kbl.or.kr/league/playoff/{season}` */
+  kbl_playoff_series: Wrapper<Row[], KblPlayoffSeriesParams>;
+  /** KBL (Korea) — round mvps. `GET https://api.kbl.or.kr/league/round-mvp/{season}` */
+  kbl_round_mvps: Wrapper<Row[], KblRoundMvpsParams>;
+  /** KBL (Korea) — rounds. `GET https://api.kbl.or.kr/league/rank/{season}/team-tracks` */
+  kbl_rounds: Wrapper<Row[], KblRoundsParams>;
+  /** KBL (Korea) — schedule. `GET https://api.kbl.or.kr/match/list` */
+  kbl_schedule: Wrapper<Row[], KblScheduleParams>;
+  /** KBL (Korea) — score track. `GET https://api.kbl.or.kr/match/{gmkey}/match-chart` */
+  kbl_score_track: Wrapper<Row[], KblScoreTrackParams>;
+  /** KBL (Korea) — season leaders. `GET https://api.kbl.or.kr/league/season-leader` */
+  kbl_season_leaders: Wrapper<Row[], KblSeasonLeadersParams>;
+  /** KBL (Korea) — seasons. `GET https://api.kbl.or.kr/season/list` */
+  kbl_seasons: Wrapper<Row[], KblSeasonsParams>;
+  /** KBL (Korea) — shots. `GET https://api.kbl.or.kr/match/{gmkey}/match-chart` */
+  kbl_shots: Wrapper<Row[], KblShotsParams>;
+  /** KBL (Korea) — standings. `GET https://api.kbl.or.kr/league/rank/{season}` */
+  kbl_standings: Wrapper<Row[], KblStandingsParams>;
+  /** KBL (Korea) — team box. `GET https://api.kbl.or.kr/match/{gmkey}/team-record` */
+  kbl_team_box: Wrapper<Row[], KblTeamBoxParams>;
+  /** KBL (Korea) — team tracks. `GET https://api.kbl.or.kr/league/rank/{season}/team-tracks` */
+  kbl_team_tracks: Wrapper<Row[], KblTeamTracksParams>;
+  /** KBL (Korea) — teams. `GET https://api.kbl.or.kr/common/teamList` */
+  kbl_teams: Wrapper<Row[], KblTeamsParams>;
+  /** KBL (Korea) — current standings. `GET https://api.kbl.or.kr/league/rank/team` */
+  kblCurrentStandings: Wrapper<Row[], KblCurrentStandingsParams>;
+  /** KBL (Korea) — game. `GET https://api.kbl.or.kr/match/{gmkey}` */
+  kblGame: Wrapper<Row[], KblGameParams>;
+  /** KBL (Korea) — game leaders. `GET https://api.kbl.or.kr/match/{gmkey}/match-chart` */
+  kblGameLeaders: Wrapper<Row[], KblGameLeadersParams>;
+  /** KBL (Korea) — pbp. `GET https://api.kbl.or.kr/match/{gmkey}/text-cast` */
+  kblPbp: Wrapper<Row[], KblPbpParams>;
+  /** KBL (Korea) — period scores. `GET https://api.kbl.or.kr/match/{gmkey}` */
+  kblPeriodScores: Wrapper<Row[], KblPeriodScoresParams>;
+  /** KBL (Korea) — player box. `GET https://api.kbl.or.kr/match/{gmkey}/player-stat` */
+  kblPlayerBox: Wrapper<Row[], KblPlayerBoxParams>;
+  /** KBL (Korea) — players. `GET https://api.kbl.or.kr/players` */
+  kblPlayers: Wrapper<Row[], KblPlayersParams>;
+  /** KBL (Korea) — player totals. `GET https://api.kbl.or.kr/leagues/{season}/stats/players` */
+  kblPlayerTotals: Wrapper<Row[], KblPlayerTotalsParams>;
+  /** KBL (Korea) — playoff games. `GET https://api.kbl.or.kr/league/playoff/{season}` */
+  kblPlayoffGames: Wrapper<Row[], KblPlayoffGamesParams>;
+  /** KBL (Korea) — playoff seeds. `GET https://api.kbl.or.kr/league/playoff/{season}` */
+  kblPlayoffSeeds: Wrapper<Row[], KblPlayoffSeedsParams>;
+  /** KBL (Korea) — playoff series. `GET https://api.kbl.or.kr/league/playoff/{season}` */
+  kblPlayoffSeries: Wrapper<Row[], KblPlayoffSeriesParams>;
+  /** KBL (Korea) — round mvps. `GET https://api.kbl.or.kr/league/round-mvp/{season}` */
+  kblRoundMvps: Wrapper<Row[], KblRoundMvpsParams>;
+  /** KBL (Korea) — rounds. `GET https://api.kbl.or.kr/league/rank/{season}/team-tracks` */
+  kblRounds: Wrapper<Row[], KblRoundsParams>;
+  /** KBL (Korea) — schedule. `GET https://api.kbl.or.kr/match/list` */
+  kblSchedule: Wrapper<Row[], KblScheduleParams>;
+  /** KBL (Korea) — score track. `GET https://api.kbl.or.kr/match/{gmkey}/match-chart` */
+  kblScoreTrack: Wrapper<Row[], KblScoreTrackParams>;
+  /** KBL (Korea) — season leaders. `GET https://api.kbl.or.kr/league/season-leader` */
+  kblSeasonLeaders: Wrapper<Row[], KblSeasonLeadersParams>;
+  /** KBL (Korea) — seasons. `GET https://api.kbl.or.kr/season/list` */
+  kblSeasons: Wrapper<Row[], KblSeasonsParams>;
+  /** KBL (Korea) — shots. `GET https://api.kbl.or.kr/match/{gmkey}/match-chart` */
+  kblShots: Wrapper<Row[], KblShotsParams>;
+  /** KBL (Korea) — standings. `GET https://api.kbl.or.kr/league/rank/{season}` */
+  kblStandings: Wrapper<Row[], KblStandingsParams>;
+  /** KBL (Korea) — team box. `GET https://api.kbl.or.kr/match/{gmkey}/team-record` */
+  kblTeamBox: Wrapper<Row[], KblTeamBoxParams>;
+  /** KBL (Korea) — teams. `GET https://api.kbl.or.kr/common/teamList` */
+  kblTeams: Wrapper<Row[], KblTeamsParams>;
+  /** KBL (Korea) — team tracks. `GET https://api.kbl.or.kr/league/rank/{season}/team-tracks` */
+  kblTeamTracks: Wrapper<Row[], KblTeamTracksParams>;
+}
+
+/** The generated wrappers of `sdv.khl` (and their deprecated pre-v4 names). */
+export interface KhlWrappers {
+  /** KHL (site REST + webcaster API) — game header. `GET https://www.khl.ru/rest/game/header/` */
+  khl_game_header: Wrapper<Row[], KhlGameHeaderParams>;
+  /** KHL (site REST + webcaster API) — game info. `GET https://www.khl.ru/rest/game/text/` */
+  khl_game_info: Wrapper<Row[], KhlGameInfoParams>;
+  /** KHL (site REST + webcaster API) — game protocol. `GET https://www.khl.ru/rest/game/protocol/` */
+  khl_game_protocol: Wrapper<Row[], KhlGameProtocolParams>;
+  /** KHL (site REST + webcaster API) — pbp. `GET https://www.khl.ru/rest/game/text/` */
+  khl_pbp: Wrapper<Row[], KhlPbpParams>;
+  /** KHL (site REST + webcaster API) — player box. `GET https://www.khl.ru/rest/game/text/` */
+  khl_player_box: Wrapper<Row[], KhlPlayerBoxParams>;
+  /** KHL (site REST + webcaster API) — player career. `GET https://www.khl.ru/rest/players/stats/` */
+  khl_player_career: Wrapper<Row[], KhlPlayerCareerParams>;
+  /** KHL (site REST + webcaster API) — player profile. `GET https://www.khl.ru/rest/players/profile/` */
+  khl_player_profile: Wrapper<Row[], KhlPlayerProfileParams>;
+  /** KHL (site REST + webcaster API) — player stats. `GET https://www.khl.ru/rest/stat/players/` */
+  khl_player_stats: Wrapper<Row[], KhlPlayerStatsParams>;
+  /** KHL (site REST + webcaster API) — playoff bracket. `GET https://www.khl.ru/rest/standings/playoff/` */
+  khl_playoff_bracket: Wrapper<Row[], KhlPlayoffBracketParams>;
+  /** KHL (site REST + webcaster API) — roster. `GET https://www.khl.ru/rest/clubs/team/` */
+  khl_roster: Wrapper<Row[], KhlRosterParams>;
+  /** KHL (site REST + webcaster API) — schedule. `GET https://www.khl.ru/rest/calendar/list/` */
+  khl_schedule: Wrapper<Row[], KhlScheduleParams>;
+  /** KHL (site REST + webcaster API) — shots. `GET https://www.khl.ru/rest/game/text/` */
+  khl_shots: Wrapper<Row[], KhlShotsParams>;
+  /** KHL (site REST + webcaster API) — standings. `GET https://www.khl.ru/rest/standings/regular/` */
+  khl_standings: Wrapper<Row[], KhlStandingsParams>;
+  /** KHL (site REST + webcaster API) — stat filters. `GET https://www.khl.ru/rest/filters/statplayers/` */
+  khl_stat_filters: Wrapper<Row[], KhlStatFiltersParams>;
+  /** KHL (site REST + webcaster API) — event. `GET https://khl.api.webcaster.pro/api/khl_mobile/event_v2.json` */
+  khl_webcaster_event: Wrapper<Row[], KhlWebcasterEventParams>;
+  /** KHL (site REST + webcaster API) — events. `GET https://khl.api.webcaster.pro/api/khl_mobile/events_v2.json` */
+  khl_webcaster_events: Wrapper<Row[], KhlWebcasterEventsParams>;
+  /** KHL (site REST + webcaster API) — leaders. `GET https://khl.api.webcaster.pro/api/khl_mobile/leaders_v2.json` */
+  khl_webcaster_leaders: Wrapper<Row[], KhlWebcasterLeadersParams>;
+  /** KHL (site REST + webcaster API) — players. `GET https://khl.api.webcaster.pro/api/khl_mobile/players_v2.json` */
+  khl_webcaster_players: Wrapper<Row[], KhlWebcasterPlayersParams>;
+  /** KHL (site REST + webcaster API) — players light. `GET https://khl.api.webcaster.pro/api/khl_mobile/players_v2_light.json` */
+  khl_webcaster_players_light: Wrapper<Row[], KhlWebcasterPlayersLightParams>;
+  /** KHL (site REST + webcaster API) — stages. `GET https://khl.api.webcaster.pro/api/khl_mobile/data.json` */
+  khl_webcaster_stages: Wrapper<Row[], KhlWebcasterStagesParams>;
+  /** KHL (site REST + webcaster API) — tables. `GET https://khl.api.webcaster.pro/api/khl_mobile/tables_v2.json` */
+  khl_webcaster_tables: Wrapper<Row[], KhlWebcasterTablesParams>;
+  /** KHL (site REST + webcaster API) — team. `GET https://khl.api.webcaster.pro/api/khl_mobile/team_v2.json` */
+  khl_webcaster_team: Wrapper<Row[], KhlWebcasterTeamParams>;
+  /** KHL (site REST + webcaster API) — teams. `GET https://khl.api.webcaster.pro/api/khl_mobile/teams_v2.json` */
+  khl_webcaster_teams: Wrapper<Row[], KhlWebcasterTeamsParams>;
+  /** KHL (site REST + webcaster API) — game header. `GET https://www.khl.ru/rest/game/header/` */
+  khlGameHeader: Wrapper<Row[], KhlGameHeaderParams>;
+  /** KHL (site REST + webcaster API) — game info. `GET https://www.khl.ru/rest/game/text/` */
+  khlGameInfo: Wrapper<Row[], KhlGameInfoParams>;
+  /** KHL (site REST + webcaster API) — game protocol. `GET https://www.khl.ru/rest/game/protocol/` */
+  khlGameProtocol: Wrapper<Row[], KhlGameProtocolParams>;
+  /** KHL (site REST + webcaster API) — pbp. `GET https://www.khl.ru/rest/game/text/` */
+  khlPbp: Wrapper<Row[], KhlPbpParams>;
+  /** KHL (site REST + webcaster API) — player box. `GET https://www.khl.ru/rest/game/text/` */
+  khlPlayerBox: Wrapper<Row[], KhlPlayerBoxParams>;
+  /** KHL (site REST + webcaster API) — player career. `GET https://www.khl.ru/rest/players/stats/` */
+  khlPlayerCareer: Wrapper<Row[], KhlPlayerCareerParams>;
+  /** KHL (site REST + webcaster API) — player profile. `GET https://www.khl.ru/rest/players/profile/` */
+  khlPlayerProfile: Wrapper<Row[], KhlPlayerProfileParams>;
+  /** KHL (site REST + webcaster API) — player stats. `GET https://www.khl.ru/rest/stat/players/` */
+  khlPlayerStats: Wrapper<Row[], KhlPlayerStatsParams>;
+  /** KHL (site REST + webcaster API) — playoff bracket. `GET https://www.khl.ru/rest/standings/playoff/` */
+  khlPlayoffBracket: Wrapper<Row[], KhlPlayoffBracketParams>;
+  /** KHL (site REST + webcaster API) — roster. `GET https://www.khl.ru/rest/clubs/team/` */
+  khlRoster: Wrapper<Row[], KhlRosterParams>;
+  /** KHL (site REST + webcaster API) — schedule. `GET https://www.khl.ru/rest/calendar/list/` */
+  khlSchedule: Wrapper<Row[], KhlScheduleParams>;
+  /** KHL (site REST + webcaster API) — shots. `GET https://www.khl.ru/rest/game/text/` */
+  khlShots: Wrapper<Row[], KhlShotsParams>;
+  /** KHL (site REST + webcaster API) — standings. `GET https://www.khl.ru/rest/standings/regular/` */
+  khlStandings: Wrapper<Row[], KhlStandingsParams>;
+  /** KHL (site REST + webcaster API) — stat filters. `GET https://www.khl.ru/rest/filters/statplayers/` */
+  khlStatFilters: Wrapper<Row[], KhlStatFiltersParams>;
+  /** KHL (site REST + webcaster API) — event. `GET https://khl.api.webcaster.pro/api/khl_mobile/event_v2.json` */
+  khlWebcasterEvent: Wrapper<Row[], KhlWebcasterEventParams>;
+  /** KHL (site REST + webcaster API) — events. `GET https://khl.api.webcaster.pro/api/khl_mobile/events_v2.json` */
+  khlWebcasterEvents: Wrapper<Row[], KhlWebcasterEventsParams>;
+  /** KHL (site REST + webcaster API) — leaders. `GET https://khl.api.webcaster.pro/api/khl_mobile/leaders_v2.json` */
+  khlWebcasterLeaders: Wrapper<Row[], KhlWebcasterLeadersParams>;
+  /** KHL (site REST + webcaster API) — players. `GET https://khl.api.webcaster.pro/api/khl_mobile/players_v2.json` */
+  khlWebcasterPlayers: Wrapper<Row[], KhlWebcasterPlayersParams>;
+  /** KHL (site REST + webcaster API) — players light. `GET https://khl.api.webcaster.pro/api/khl_mobile/players_v2_light.json` */
+  khlWebcasterPlayersLight: Wrapper<Row[], KhlWebcasterPlayersLightParams>;
+  /** KHL (site REST + webcaster API) — stages. `GET https://khl.api.webcaster.pro/api/khl_mobile/data.json` */
+  khlWebcasterStages: Wrapper<Row[], KhlWebcasterStagesParams>;
+  /** KHL (site REST + webcaster API) — tables. `GET https://khl.api.webcaster.pro/api/khl_mobile/tables_v2.json` */
+  khlWebcasterTables: Wrapper<Row[], KhlWebcasterTablesParams>;
+  /** KHL (site REST + webcaster API) — team. `GET https://khl.api.webcaster.pro/api/khl_mobile/team_v2.json` */
+  khlWebcasterTeam: Wrapper<Row[], KhlWebcasterTeamParams>;
+  /** KHL (site REST + webcaster API) — teams. `GET https://khl.api.webcaster.pro/api/khl_mobile/teams_v2.json` */
+  khlWebcasterTeams: Wrapper<Row[], KhlWebcasterTeamsParams>;
+}
+
+/** The generated wrappers of `sdv.kls` (and their deprecated pre-v4 names). */
+export interface KlsWrappers {
+  /** Košarkaška liga Srbije (Serbia) — box players. `GET https://kss-live.com/{game_id}/box.php` */
+  kls_box_players: Wrapper<Row[], KlsBoxPlayersParams>;
+  /** Košarkaška liga Srbije (Serbia) — box teams. `GET https://kss-live.com/{game_id}/box.php` */
+  kls_box_teams: Wrapper<Row[], KlsBoxTeamsParams>;
+  /** Košarkaška liga Srbije (Serbia) — game. `GET https://kss-live.com/{game_id}/box.php` */
+  kls_game: Wrapper<Row[], KlsGameParams>;
+  /** Košarkaška liga Srbije (Serbia) — pbp. `GET https://kss-live.com/{game_id}/play_by_play.php` */
+  kls_pbp: Wrapper<Row[], KlsPbpParams>;
+  /** Košarkaška liga Srbije (Serbia) — periods. `GET https://kss-live.com/{game_id}/box.php` */
+  kls_periods: Wrapper<Row[], KlsPeriodsParams>;
+  /** Košarkaška liga Srbije (Serbia) — player games. `GET https://kss-live.com/{season}/{phase}/{player_id}/igrac_stat.php` */
+  kls_player_games: Wrapper<Row[], KlsPlayerGamesParams>;
+  /** Košarkaška liga Srbije (Serbia) — player season stats. `GET https://kss-live.com/{season}/{phase}/{team_id}/tim_podaci.php` */
+  kls_player_season_stats: Wrapper<Row[], KlsPlayerSeasonStatsParams>;
+  /** Košarkaška liga Srbije (Serbia) — schedule. `GET https://kss-live.com/{season}/rezultati.php` */
+  kls_schedule: Wrapper<Row[], KlsScheduleParams>;
+  /** Košarkaška liga Srbije (Serbia) — standings. `GET https://kss-live.com/{season}/tabela.php` */
+  kls_standings: Wrapper<Row[], KlsStandingsParams>;
+  /** Košarkaška liga Srbije (Serbia) — team games. `GET https://kss-live.com/{season}/{phase}/{team_id}/tim_podaci.php` */
+  kls_team_games: Wrapper<Row[], KlsTeamGamesParams>;
+  /** Košarkaška liga Srbije (Serbia) — box players. `GET https://kss-live.com/{game_id}/box.php` */
+  klsBoxPlayers: Wrapper<Row[], KlsBoxPlayersParams>;
+  /** Košarkaška liga Srbije (Serbia) — box teams. `GET https://kss-live.com/{game_id}/box.php` */
+  klsBoxTeams: Wrapper<Row[], KlsBoxTeamsParams>;
+  /** Košarkaška liga Srbije (Serbia) — game. `GET https://kss-live.com/{game_id}/box.php` */
+  klsGame: Wrapper<Row[], KlsGameParams>;
+  /** Košarkaška liga Srbije (Serbia) — pbp. `GET https://kss-live.com/{game_id}/play_by_play.php` */
+  klsPbp: Wrapper<Row[], KlsPbpParams>;
+  /** Košarkaška liga Srbije (Serbia) — periods. `GET https://kss-live.com/{game_id}/box.php` */
+  klsPeriods: Wrapper<Row[], KlsPeriodsParams>;
+  /** Košarkaška liga Srbije (Serbia) — player games. `GET https://kss-live.com/{season}/{phase}/{player_id}/igrac_stat.php` */
+  klsPlayerGames: Wrapper<Row[], KlsPlayerGamesParams>;
+  /** Košarkaška liga Srbije (Serbia) — player season stats. `GET https://kss-live.com/{season}/{phase}/{team_id}/tim_podaci.php` */
+  klsPlayerSeasonStats: Wrapper<Row[], KlsPlayerSeasonStatsParams>;
+  /** Košarkaška liga Srbije (Serbia) — schedule. `GET https://kss-live.com/{season}/rezultati.php` */
+  klsSchedule: Wrapper<Row[], KlsScheduleParams>;
+  /** Košarkaška liga Srbije (Serbia) — standings. `GET https://kss-live.com/{season}/tabela.php` */
+  klsStandings: Wrapper<Row[], KlsStandingsParams>;
+  /** Košarkaška liga Srbije (Serbia) — team games. `GET https://kss-live.com/{season}/{phase}/{team_id}/tim_podaci.php` */
+  klsTeamGames: Wrapper<Row[], KlsTeamGamesParams>;
+}
+
+/** The generated wrappers of `sdv.kzs` (and their deprecated pre-v4 names). */
+export interface KzsWrappers {
+  /** KZS (Basketball Federation of Slovenia) — box score. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/stats` */
+  kzs_box_score: Wrapper<Row[], KzsBoxScoreParams>;
+  /** KZS (Basketball Federation of Slovenia) — competition. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}` */
+  kzs_competition: Wrapper<Row[], KzsCompetitionParams>;
+  /** KZS (Basketball Federation of Slovenia) — competitions. `GET https://api.kzs.si/api/v1/public/competitions/` */
+  kzs_competitions: Wrapper<Row[], KzsCompetitionsParams>;
+  /** KZS (Basketball Federation of Slovenia) — match. `GET https://api.kzs.si/api/v1/public/matches/{match_id}` */
+  kzs_match: Wrapper<Row[], KzsMatchParams>;
+  /** KZS (Basketball Federation of Slovenia) — matches. `GET https://api.kzs.si/api/v1/public/matches/` */
+  kzs_matches: Wrapper<Row[], KzsMatchesParams>;
+  /** KZS (Basketball Federation of Slovenia) — pbp. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/playByPlay` */
+  kzs_pbp: Wrapper<Row[], KzsPbpParams>;
+  /** KZS (Basketball Federation of Slovenia) — pbp players. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/playByPlay` */
+  kzs_pbp_players: Wrapper<Row[], KzsPbpPlayersParams>;
+  /** KZS (Basketball Federation of Slovenia) — period scores. `GET https://api.kzs.si/api/v1/public/matches/{match_id}` */
+  kzs_period_scores: Wrapper<Row[], KzsPeriodScoresParams>;
+  /** KZS (Basketball Federation of Slovenia) — phases. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}` */
+  kzs_phases: Wrapper<Row[], KzsPhasesParams>;
+  /** KZS (Basketball Federation of Slovenia) — player. `GET https://api.kzs.si/api/v1/public/players/{player_id}` */
+  kzs_player: Wrapper<Row[], KzsPlayerParams>;
+  /** KZS (Basketball Federation of Slovenia) — player leaderboard. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}/playerStats` */
+  kzs_player_leaderboard: Wrapper<Row[], KzsPlayerLeaderboardParams>;
+  /** KZS (Basketball Federation of Slovenia) — player stats. `GET https://api.kzs.si/api/v1/public/players/{player_id}/stats` */
+  kzs_player_stats: Wrapper<Row[], KzsPlayerStatsParams>;
+  /** KZS (Basketball Federation of Slovenia) — playing days. `GET https://api.kzs.si/api/v1/public/matches/{competition_id}/playingDays` */
+  kzs_playing_days: Wrapper<Row[], KzsPlayingDaysParams>;
+  /** KZS (Basketball Federation of Slovenia) — roster. `GET https://api.kzs.si/api/v1/public/teamPlayers/` */
+  kzs_roster: Wrapper<Row[], KzsRosterParams>;
+  /** KZS (Basketball Federation of Slovenia) — rounds. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}/rounds` */
+  kzs_rounds: Wrapper<Row[], KzsRoundsParams>;
+  /** KZS (Basketball Federation of Slovenia) — score changes. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/stats` */
+  kzs_score_changes: Wrapper<Row[], KzsScoreChangesParams>;
+  /** KZS (Basketball Federation of Slovenia) — seasons. `GET https://api.kzs.si/api/v1/public/seasons/` */
+  kzs_seasons: Wrapper<Row[], KzsSeasonsParams>;
+  /** KZS (Basketball Federation of Slovenia) — standings. `GET https://api.kzs.si/api/v1/public/matches/standings` */
+  kzs_standings: Wrapper<Row[], KzsStandingsParams>;
+  /** KZS (Basketball Federation of Slovenia) — team. `GET https://api.kzs.si/api/v1/public/teams/{team_id}` */
+  kzs_team: Wrapper<Row[], KzsTeamParams>;
+  /** KZS (Basketball Federation of Slovenia) — team box score. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/stats` */
+  kzs_team_box_score: Wrapper<Row[], KzsTeamBoxScoreParams>;
+  /** KZS (Basketball Federation of Slovenia) — team general. `GET https://api.kzs.si/api/v1/public/teams/{team_id}/general` */
+  kzs_team_general: Wrapper<Row[], KzsTeamGeneralParams>;
+  /** KZS (Basketball Federation of Slovenia) — team leaderboard. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}/teamStats` */
+  kzs_team_leaderboard: Wrapper<Row[], KzsTeamLeaderboardParams>;
+  /** KZS (Basketball Federation of Slovenia) — teams. `GET https://api.kzs.si/api/v1/public/teams/` */
+  kzs_teams: Wrapper<Row[], KzsTeamsParams>;
+  /** KZS (Basketball Federation of Slovenia) — box score. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/stats` */
+  kzsBoxScore: Wrapper<Row[], KzsBoxScoreParams>;
+  /** KZS (Basketball Federation of Slovenia) — competition. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}` */
+  kzsCompetition: Wrapper<Row[], KzsCompetitionParams>;
+  /** KZS (Basketball Federation of Slovenia) — competitions. `GET https://api.kzs.si/api/v1/public/competitions/` */
+  kzsCompetitions: Wrapper<Row[], KzsCompetitionsParams>;
+  /** KZS (Basketball Federation of Slovenia) — match. `GET https://api.kzs.si/api/v1/public/matches/{match_id}` */
+  kzsMatch: Wrapper<Row[], KzsMatchParams>;
+  /** KZS (Basketball Federation of Slovenia) — matches. `GET https://api.kzs.si/api/v1/public/matches/` */
+  kzsMatches: Wrapper<Row[], KzsMatchesParams>;
+  /** KZS (Basketball Federation of Slovenia) — pbp. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/playByPlay` */
+  kzsPbp: Wrapper<Row[], KzsPbpParams>;
+  /** KZS (Basketball Federation of Slovenia) — pbp players. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/playByPlay` */
+  kzsPbpPlayers: Wrapper<Row[], KzsPbpPlayersParams>;
+  /** KZS (Basketball Federation of Slovenia) — period scores. `GET https://api.kzs.si/api/v1/public/matches/{match_id}` */
+  kzsPeriodScores: Wrapper<Row[], KzsPeriodScoresParams>;
+  /** KZS (Basketball Federation of Slovenia) — phases. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}` */
+  kzsPhases: Wrapper<Row[], KzsPhasesParams>;
+  /** KZS (Basketball Federation of Slovenia) — player. `GET https://api.kzs.si/api/v1/public/players/{player_id}` */
+  kzsPlayer: Wrapper<Row[], KzsPlayerParams>;
+  /** KZS (Basketball Federation of Slovenia) — player leaderboard. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}/playerStats` */
+  kzsPlayerLeaderboard: Wrapper<Row[], KzsPlayerLeaderboardParams>;
+  /** KZS (Basketball Federation of Slovenia) — player stats. `GET https://api.kzs.si/api/v1/public/players/{player_id}/stats` */
+  kzsPlayerStats: Wrapper<Row[], KzsPlayerStatsParams>;
+  /** KZS (Basketball Federation of Slovenia) — playing days. `GET https://api.kzs.si/api/v1/public/matches/{competition_id}/playingDays` */
+  kzsPlayingDays: Wrapper<Row[], KzsPlayingDaysParams>;
+  /** KZS (Basketball Federation of Slovenia) — roster. `GET https://api.kzs.si/api/v1/public/teamPlayers/` */
+  kzsRoster: Wrapper<Row[], KzsRosterParams>;
+  /** KZS (Basketball Federation of Slovenia) — rounds. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}/rounds` */
+  kzsRounds: Wrapper<Row[], KzsRoundsParams>;
+  /** KZS (Basketball Federation of Slovenia) — score changes. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/stats` */
+  kzsScoreChanges: Wrapper<Row[], KzsScoreChangesParams>;
+  /** KZS (Basketball Federation of Slovenia) — seasons. `GET https://api.kzs.si/api/v1/public/seasons/` */
+  kzsSeasons: Wrapper<Row[], KzsSeasonsParams>;
+  /** KZS (Basketball Federation of Slovenia) — standings. `GET https://api.kzs.si/api/v1/public/matches/standings` */
+  kzsStandings: Wrapper<Row[], KzsStandingsParams>;
+  /** KZS (Basketball Federation of Slovenia) — team. `GET https://api.kzs.si/api/v1/public/teams/{team_id}` */
+  kzsTeam: Wrapper<Row[], KzsTeamParams>;
+  /** KZS (Basketball Federation of Slovenia) — team box score. `GET https://api.kzs.si/api/v1/public/matches/{match_id}/stats` */
+  kzsTeamBoxScore: Wrapper<Row[], KzsTeamBoxScoreParams>;
+  /** KZS (Basketball Federation of Slovenia) — team general. `GET https://api.kzs.si/api/v1/public/teams/{team_id}/general` */
+  kzsTeamGeneral: Wrapper<Row[], KzsTeamGeneralParams>;
+  /** KZS (Basketball Federation of Slovenia) — team leaderboard. `GET https://api.kzs.si/api/v1/public/competitions/{competition_id}/teamStats` */
+  kzsTeamLeaderboard: Wrapper<Row[], KzsTeamLeaderboardParams>;
+  /** KZS (Basketball Federation of Slovenia) — teams. `GET https://api.kzs.si/api/v1/public/teams/` */
+  kzsTeams: Wrapper<Row[], KzsTeamsParams>;
 }
 
 /** The generated wrappers of `sdv.lacrosse` (and their deprecated pre-v4 names). */
@@ -9528,6 +15333,118 @@ export interface LacrosseWrappers {
   espnLacrosseTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
   /** LACROSSE — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/teams` */
   espnLacrosseTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** National Lacrosse League stats feed — match. `GET https://nllstatsapp.aordev.com/` */
+  nll_match: Wrapper<Row[], NllMatchParams>;
+  /** National Lacrosse League stats feed — match goals. `GET https://nllstatsapp.aordev.com/` */
+  nll_match_goals: Wrapper<Row[], NllMatchGoalsParams>;
+  /** National Lacrosse League stats feed — match penalties. `GET https://nllstatsapp.aordev.com/` */
+  nll_match_penalties: Wrapper<Row[], NllMatchPenaltiesParams>;
+  /** National Lacrosse League stats feed — match player stats. `GET https://nllstatsapp.aordev.com/` */
+  nll_match_player_stats: Wrapper<Row[], NllMatchPlayerStatsParams>;
+  /** National Lacrosse League stats feed — match team stats. `GET https://nllstatsapp.aordev.com/` */
+  nll_match_team_stats: Wrapper<Row[], NllMatchTeamStatsParams>;
+  /** National Lacrosse League stats feed — players. `GET https://nllstatsapp.aordev.com/` */
+  nll_players: Wrapper<Row[], NllPlayersParams>;
+  /** National Lacrosse League stats feed — schedule. `GET https://nllstatsapp.aordev.com/` */
+  nll_schedule: Wrapper<Row[], NllScheduleParams>;
+  /** National Lacrosse League stats feed — standings. `GET https://nllstatsapp.aordev.com/` */
+  nll_standings: Wrapper<Row[], NllStandingsParams>;
+  /** National Lacrosse League stats feed — teams. `GET https://nllstatsapp.aordev.com/` */
+  nll_teams: Wrapper<Row[], NllTeamsParams>;
+  /** National Lacrosse League stats feed — match. `GET https://nllstatsapp.aordev.com/` */
+  nllMatch: Wrapper<Row[], NllMatchParams>;
+  /** National Lacrosse League stats feed — match goals. `GET https://nllstatsapp.aordev.com/` */
+  nllMatchGoals: Wrapper<Row[], NllMatchGoalsParams>;
+  /** National Lacrosse League stats feed — match penalties. `GET https://nllstatsapp.aordev.com/` */
+  nllMatchPenalties: Wrapper<Row[], NllMatchPenaltiesParams>;
+  /** National Lacrosse League stats feed — match player stats. `GET https://nllstatsapp.aordev.com/` */
+  nllMatchPlayerStats: Wrapper<Row[], NllMatchPlayerStatsParams>;
+  /** National Lacrosse League stats feed — match team stats. `GET https://nllstatsapp.aordev.com/` */
+  nllMatchTeamStats: Wrapper<Row[], NllMatchTeamStatsParams>;
+  /** National Lacrosse League stats feed — players. `GET https://nllstatsapp.aordev.com/` */
+  nllPlayers: Wrapper<Row[], NllPlayersParams>;
+  /** National Lacrosse League stats feed — schedule. `GET https://nllstatsapp.aordev.com/` */
+  nllSchedule: Wrapper<Row[], NllScheduleParams>;
+  /** National Lacrosse League stats feed — standings. `GET https://nllstatsapp.aordev.com/` */
+  nllStandings: Wrapper<Row[], NllStandingsParams>;
+  /** National Lacrosse League stats feed — teams. `GET https://nllstatsapp.aordev.com/` */
+  nllTeams: Wrapper<Row[], NllTeamsParams>;
+  /** Premier Lacrosse League stats API — career leaders. `GET https://stats.premierlacrosseleague.com/api/v4/players/stats/career-leaders` */
+  pll_career_leaders: Wrapper<Row[], PllCareerLeadersParams>;
+  /** Premier Lacrosse League stats API — game. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}` */
+  pll_game: Wrapper<Row[], PllGameParams>;
+  /** Premier Lacrosse League stats API — game insights. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/insights` */
+  pll_game_insights: Wrapper<Row[], PllGameInsightsParams>;
+  /** Premier Lacrosse League stats API — glg schedule. `GET https://stats.premierlacrosseleague.com/api/glg/{glg_league}/games` */
+  pll_glg_schedule: Wrapper<Row[], PllGlgScheduleParams>;
+  /** Premier Lacrosse League stats API — glg standings. `GET https://stats.premierlacrosseleague.com/api/glg/{glg_league}/standings` */
+  pll_glg_standings: Wrapper<Row[], PllGlgStandingsParams>;
+  /** Premier Lacrosse League stats API — play by play. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/playlogs` */
+  pll_play_by_play: Wrapper<Row[], PllPlayByPlayParams>;
+  /** Premier Lacrosse League stats API — player. `GET https://stats.premierlacrosseleague.com/api/v4/players/{player_slug}` */
+  pll_player: Wrapper<Row[], PllPlayerParams>;
+  /** Premier Lacrosse League stats API — player advanced stats. `GET https://stats.premierlacrosseleague.com/api/v4/players/stats/advanced` */
+  pll_player_advanced_stats: Wrapper<Row[], PllPlayerAdvancedStatsParams>;
+  /** Premier Lacrosse League stats API — player box. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/players/stats` */
+  pll_player_box: Wrapper<Row[], PllPlayerBoxParams>;
+  /** Premier Lacrosse League stats API — player season stats. `GET https://stats.premierlacrosseleague.com/api/v4/players/season-stats` */
+  pll_player_season_stats: Wrapper<Row[], PllPlayerSeasonStatsParams>;
+  /** Premier Lacrosse League stats API — player seasons. `GET https://stats.premierlacrosseleague.com/api/v4/players/{player_slug}/stats/seasons` */
+  pll_player_seasons: Wrapper<Row[], PllPlayerSeasonsParams>;
+  /** Premier Lacrosse League stats API — schedule. `GET https://stats.premierlacrosseleague.com/api/v4/events` */
+  pll_schedule: Wrapper<Row[], PllScheduleParams>;
+  /** Premier Lacrosse League stats API — season leaders. `GET https://stats.premierlacrosseleague.com/api/v4/players/stats/season-leaders` */
+  pll_season_leaders: Wrapper<Row[], PllSeasonLeadersParams>;
+  /** Premier Lacrosse League stats API — standings. `GET https://stats.premierlacrosseleague.com/api/v4/standings` */
+  pll_standings: Wrapper<Row[], PllStandingsParams>;
+  /** Premier Lacrosse League stats API — team box. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/teams/stats` */
+  pll_team_box: Wrapper<Row[], PllTeamBoxParams>;
+  /** Premier Lacrosse League stats API — team roster. `GET https://stats.premierlacrosseleague.com/api/v4/teams/{team_slug}/roster` */
+  pll_team_roster: Wrapper<Row[], PllTeamRosterParams>;
+  /** Premier Lacrosse League stats API — team season stats. `GET https://stats.premierlacrosseleague.com/api/v4/teams/season-stats` */
+  pll_team_season_stats: Wrapper<Row[], PllTeamSeasonStatsParams>;
+  /** Premier Lacrosse League stats API — team stats. `GET https://stats.premierlacrosseleague.com/api/v4/teams/{team_slug}/stats` */
+  pll_team_stats: Wrapper<Row[], PllTeamStatsParams>;
+  /** Premier Lacrosse League stats API — wll schedule. `GET https://stats.premierlacrosseleague.com/api/wll/v1/events` */
+  pll_wll_schedule: Wrapper<Row[], PllWllScheduleParams>;
+  /** Premier Lacrosse League stats API — career leaders. `GET https://stats.premierlacrosseleague.com/api/v4/players/stats/career-leaders` */
+  pllCareerLeaders: Wrapper<Row[], PllCareerLeadersParams>;
+  /** Premier Lacrosse League stats API — game. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}` */
+  pllGame: Wrapper<Row[], PllGameParams>;
+  /** Premier Lacrosse League stats API — game insights. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/insights` */
+  pllGameInsights: Wrapper<Row[], PllGameInsightsParams>;
+  /** Premier Lacrosse League stats API — glg schedule. `GET https://stats.premierlacrosseleague.com/api/glg/{glg_league}/games` */
+  pllGlgSchedule: Wrapper<Row[], PllGlgScheduleParams>;
+  /** Premier Lacrosse League stats API — glg standings. `GET https://stats.premierlacrosseleague.com/api/glg/{glg_league}/standings` */
+  pllGlgStandings: Wrapper<Row[], PllGlgStandingsParams>;
+  /** Premier Lacrosse League stats API — play by play. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/playlogs` */
+  pllPlayByPlay: Wrapper<Row[], PllPlayByPlayParams>;
+  /** Premier Lacrosse League stats API — player. `GET https://stats.premierlacrosseleague.com/api/v4/players/{player_slug}` */
+  pllPlayer: Wrapper<Row[], PllPlayerParams>;
+  /** Premier Lacrosse League stats API — player advanced stats. `GET https://stats.premierlacrosseleague.com/api/v4/players/stats/advanced` */
+  pllPlayerAdvancedStats: Wrapper<Row[], PllPlayerAdvancedStatsParams>;
+  /** Premier Lacrosse League stats API — player box. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/players/stats` */
+  pllPlayerBox: Wrapper<Row[], PllPlayerBoxParams>;
+  /** Premier Lacrosse League stats API — player seasons. `GET https://stats.premierlacrosseleague.com/api/v4/players/{player_slug}/stats/seasons` */
+  pllPlayerSeasons: Wrapper<Row[], PllPlayerSeasonsParams>;
+  /** Premier Lacrosse League stats API — player season stats. `GET https://stats.premierlacrosseleague.com/api/v4/players/season-stats` */
+  pllPlayerSeasonStats: Wrapper<Row[], PllPlayerSeasonStatsParams>;
+  /** Premier Lacrosse League stats API — schedule. `GET https://stats.premierlacrosseleague.com/api/v4/events` */
+  pllSchedule: Wrapper<Row[], PllScheduleParams>;
+  /** Premier Lacrosse League stats API — season leaders. `GET https://stats.premierlacrosseleague.com/api/v4/players/stats/season-leaders` */
+  pllSeasonLeaders: Wrapper<Row[], PllSeasonLeadersParams>;
+  /** Premier Lacrosse League stats API — standings. `GET https://stats.premierlacrosseleague.com/api/v4/standings` */
+  pllStandings: Wrapper<Row[], PllStandingsParams>;
+  /** Premier Lacrosse League stats API — team box. `GET https://stats.premierlacrosseleague.com/api/v4/events/{event_slug}/teams/stats` */
+  pllTeamBox: Wrapper<Row[], PllTeamBoxParams>;
+  /** Premier Lacrosse League stats API — team roster. `GET https://stats.premierlacrosseleague.com/api/v4/teams/{team_slug}/roster` */
+  pllTeamRoster: Wrapper<Row[], PllTeamRosterParams>;
+  /** Premier Lacrosse League stats API — team season stats. `GET https://stats.premierlacrosseleague.com/api/v4/teams/season-stats` */
+  pllTeamSeasonStats: Wrapper<Row[], PllTeamSeasonStatsParams>;
+  /** Premier Lacrosse League stats API — team stats. `GET https://stats.premierlacrosseleague.com/api/v4/teams/{team_slug}/stats` */
+  pllTeamStats: Wrapper<Row[], PllTeamStatsParams>;
+  /** Premier Lacrosse League stats API — wll schedule. `GET https://stats.premierlacrosseleague.com/api/wll/v1/events` */
+  pllWllSchedule: Wrapper<Row[], PllWllScheduleParams>;
 }
 
 /** The generated wrappers of `sdv.laliga` (and their deprecated pre-v4 names). */
@@ -10172,6 +16089,134 @@ export interface LaligaWrappers {
   espnLaligaVenue: Wrapper<Row[], EspnVenueParams>;
   /** LALIGA — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/venues` */
   espnLaligaVenues: Wrapper<Row[], EspnVenuesParams>;
+}
+
+/** The generated wrappers of `sdv.laliganacional` (and their deprecated pre-v4 names). */
+export interface LaliganacionalWrappers {
+  /** Liga Nacional and Liga Femenina (Argentina) — box players. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacional_box_players: Wrapper<Row[], LaliganacionalBoxPlayersParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — box teams. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacional_box_teams: Wrapper<Row[], LaliganacionalBoxTeamsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — game. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacional_game: Wrapper<Row[], LaliganacionalGameParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — groups. `GET https://www.laliganacional.com.ar/api/clasificacion/{phase_id}/grupos` */
+  laliganacional_groups: Wrapper<Row[], LaliganacionalGroupsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — pbp. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacional_pbp: Wrapper<Row[], LaliganacionalPbpParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — periods. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacional_periods: Wrapper<Row[], LaliganacionalPeriodsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — phases. `GET https://www.laliganacional.com.ar/{league}` */
+  laliganacional_phases: Wrapper<Row[], LaliganacionalPhasesParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — roster. `GET https://www.laliganacional.com.ar/{league}/equipo/{club_id}/{team_id}/roster` */
+  laliganacional_roster: Wrapper<Row[], LaliganacionalRosterParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — schedule. `GET https://www.laliganacional.com.ar/api/fixture/{league}` */
+  laliganacional_schedule: Wrapper<Row[], LaliganacionalScheduleParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — shots. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacional_shots: Wrapper<Row[], LaliganacionalShotsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — standings. `GET https://www.laliganacional.com.ar/{league}/clasificacion/{phase_id}/{group_id}` */
+  laliganacional_standings: Wrapper<Row[], LaliganacionalStandingsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — box players. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacionalBoxPlayers: Wrapper<Row[], LaliganacionalBoxPlayersParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — box teams. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacionalBoxTeams: Wrapper<Row[], LaliganacionalBoxTeamsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — game. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacionalGame: Wrapper<Row[], LaliganacionalGameParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — groups. `GET https://www.laliganacional.com.ar/api/clasificacion/{phase_id}/grupos` */
+  laliganacionalGroups: Wrapper<Row[], LaliganacionalGroupsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — pbp. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacionalPbp: Wrapper<Row[], LaliganacionalPbpParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — periods. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacionalPeriods: Wrapper<Row[], LaliganacionalPeriodsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — phases. `GET https://www.laliganacional.com.ar/{league}` */
+  laliganacionalPhases: Wrapper<Row[], LaliganacionalPhasesParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — roster. `GET https://www.laliganacional.com.ar/{league}/equipo/{club_id}/{team_id}/roster` */
+  laliganacionalRoster: Wrapper<Row[], LaliganacionalRosterParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — schedule. `GET https://www.laliganacional.com.ar/api/fixture/{league}` */
+  laliganacionalSchedule: Wrapper<Row[], LaliganacionalScheduleParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — shots. `GET https://www.laliganacional.com.ar/{league}/partido/{game_token}` */
+  laliganacionalShots: Wrapper<Row[], LaliganacionalShotsParams>;
+  /** Liga Nacional and Liga Femenina (Argentina) — standings. `GET https://www.laliganacional.com.ar/{league}/clasificacion/{phase_id}/{group_id}` */
+  laliganacionalStandings: Wrapper<Row[], LaliganacionalStandingsParams>;
+}
+
+/** The generated wrappers of `sdv.lba` (and their deprecated pre-v4 names). */
+export interface LbaWrappers {
+  /** Lega Basket Serie A — box score. `GET https://www.legabasket.it/api/championships/get-championships-matches-scores-by-id` */
+  lba_box_score: Wrapper<Row[], LbaBoxScoreParams>;
+  /** Lega Basket Serie A — calendar. `GET https://www.legabasket.it/api/championships/get-championships-calendar-by-id` */
+  lba_calendar: Wrapper<Row[], LbaCalendarParams>;
+  /** Lega Basket Serie A — championships. `GET https://www.legabasket.it/api/championships/get-championships` */
+  lba_championships: Wrapper<Row[], LbaChampionshipsParams>;
+  /** Lega Basket Serie A — game. `GET https://www.legabasket.it/api/championships/get-championships-matches-by-id` */
+  lba_game: Wrapper<Row[], LbaGameParams>;
+  /** Lega Basket Serie A — game log. `GET https://www.legabasket.it/api/players/get-player-matches` */
+  lba_game_log: Wrapper<Row[], LbaGameLogParams>;
+  /** Lega Basket Serie A — pbp. `GET https://www.legabasket.it/api/championships/get-championships-matches-play-by-play` */
+  lba_pbp: Wrapper<Row[], LbaPbpParams>;
+  /** Lega Basket Serie A — pbp legend. `GET https://www.legabasket.it/api/championships/get-championships-matches-play-by-play` */
+  lba_pbp_legend: Wrapper<Row[], LbaPbpLegendParams>;
+  /** Lega Basket Serie A — player. `GET https://www.legabasket.it/api/players/get-player-by-id` */
+  lba_player: Wrapper<Row[], LbaPlayerParams>;
+  /** Lega Basket Serie A — player stats. `GET https://www.legabasket.it/api/players/get-player-stats` */
+  lba_player_stats: Wrapper<Row[], LbaPlayerStatsParams>;
+  /** Lega Basket Serie A — players. `GET https://www.legabasket.it/api/players/get-players` */
+  lba_players: Wrapper<Row[], LbaPlayersParams>;
+  /** Lega Basket Serie A — players leaderboard. `GET https://www.legabasket.it/api/statistics/get-players-statistics` */
+  lba_players_leaderboard: Wrapper<Row[], LbaPlayersLeaderboardParams>;
+  /** Lega Basket Serie A — roster. `GET https://www.legabasket.it/api/teams/get-team-roster` */
+  lba_roster: Wrapper<Row[], LbaRosterParams>;
+  /** Lega Basket Serie A — roster coach. `GET https://www.legabasket.it/api/teams/get-team-roster` */
+  lba_roster_coach: Wrapper<Row[], LbaRosterCoachParams>;
+  /** Lega Basket Serie A — shots. `GET https://www.legabasket.it/api/matches/get-championship-matches-shots-by-id` */
+  lba_shots: Wrapper<Row[], LbaShotsParams>;
+  /** Lega Basket Serie A — standings. `GET https://www.legabasket.it/api/championships/get-championship-ranking` */
+  lba_standings: Wrapper<Row[], LbaStandingsParams>;
+  /** Lega Basket Serie A — team box score. `GET https://www.legabasket.it/api/championships/get-championships-matches-scores-by-id` */
+  lba_team_box_score: Wrapper<Row[], LbaTeamBoxScoreParams>;
+  /** Lega Basket Serie A — team players stats. `GET https://www.legabasket.it/api/teams/get-team-players-stats` */
+  lba_team_players_stats: Wrapper<Row[], LbaTeamPlayersStatsParams>;
+  /** Lega Basket Serie A — teams. `GET https://www.legabasket.it/api/teams/get-teams` */
+  lba_teams: Wrapper<Row[], LbaTeamsParams>;
+  /** Lega Basket Serie A — teams leaderboard. `GET https://www.legabasket.it/api/statistics/get-teams-statistics-by-type` */
+  lba_teams_leaderboard: Wrapper<Row[], LbaTeamsLeaderboardParams>;
+  /** Lega Basket Serie A — box score. `GET https://www.legabasket.it/api/championships/get-championships-matches-scores-by-id` */
+  lbaBoxScore: Wrapper<Row[], LbaBoxScoreParams>;
+  /** Lega Basket Serie A — calendar. `GET https://www.legabasket.it/api/championships/get-championships-calendar-by-id` */
+  lbaCalendar: Wrapper<Row[], LbaCalendarParams>;
+  /** Lega Basket Serie A — championships. `GET https://www.legabasket.it/api/championships/get-championships` */
+  lbaChampionships: Wrapper<Row[], LbaChampionshipsParams>;
+  /** Lega Basket Serie A — game. `GET https://www.legabasket.it/api/championships/get-championships-matches-by-id` */
+  lbaGame: Wrapper<Row[], LbaGameParams>;
+  /** Lega Basket Serie A — game log. `GET https://www.legabasket.it/api/players/get-player-matches` */
+  lbaGameLog: Wrapper<Row[], LbaGameLogParams>;
+  /** Lega Basket Serie A — pbp. `GET https://www.legabasket.it/api/championships/get-championships-matches-play-by-play` */
+  lbaPbp: Wrapper<Row[], LbaPbpParams>;
+  /** Lega Basket Serie A — pbp legend. `GET https://www.legabasket.it/api/championships/get-championships-matches-play-by-play` */
+  lbaPbpLegend: Wrapper<Row[], LbaPbpLegendParams>;
+  /** Lega Basket Serie A — player. `GET https://www.legabasket.it/api/players/get-player-by-id` */
+  lbaPlayer: Wrapper<Row[], LbaPlayerParams>;
+  /** Lega Basket Serie A — players. `GET https://www.legabasket.it/api/players/get-players` */
+  lbaPlayers: Wrapper<Row[], LbaPlayersParams>;
+  /** Lega Basket Serie A — players leaderboard. `GET https://www.legabasket.it/api/statistics/get-players-statistics` */
+  lbaPlayersLeaderboard: Wrapper<Row[], LbaPlayersLeaderboardParams>;
+  /** Lega Basket Serie A — player stats. `GET https://www.legabasket.it/api/players/get-player-stats` */
+  lbaPlayerStats: Wrapper<Row[], LbaPlayerStatsParams>;
+  /** Lega Basket Serie A — roster. `GET https://www.legabasket.it/api/teams/get-team-roster` */
+  lbaRoster: Wrapper<Row[], LbaRosterParams>;
+  /** Lega Basket Serie A — roster coach. `GET https://www.legabasket.it/api/teams/get-team-roster` */
+  lbaRosterCoach: Wrapper<Row[], LbaRosterCoachParams>;
+  /** Lega Basket Serie A — shots. `GET https://www.legabasket.it/api/matches/get-championship-matches-shots-by-id` */
+  lbaShots: Wrapper<Row[], LbaShotsParams>;
+  /** Lega Basket Serie A — standings. `GET https://www.legabasket.it/api/championships/get-championship-ranking` */
+  lbaStandings: Wrapper<Row[], LbaStandingsParams>;
+  /** Lega Basket Serie A — team box score. `GET https://www.legabasket.it/api/championships/get-championships-matches-scores-by-id` */
+  lbaTeamBoxScore: Wrapper<Row[], LbaTeamBoxScoreParams>;
+  /** Lega Basket Serie A — team players stats. `GET https://www.legabasket.it/api/teams/get-team-players-stats` */
+  lbaTeamPlayersStats: Wrapper<Row[], LbaTeamPlayersStatsParams>;
+  /** Lega Basket Serie A — teams. `GET https://www.legabasket.it/api/teams/get-teams` */
+  lbaTeams: Wrapper<Row[], LbaTeamsParams>;
+  /** Lega Basket Serie A — teams leaderboard. `GET https://www.legabasket.it/api/statistics/get-teams-statistics-by-type` */
+  lbaTeamsLeaderboard: Wrapper<Row[], LbaTeamsLeaderboardParams>;
 }
 
 /** The generated wrappers of `sdv.ligamx` (and their deprecated pre-v4 names). */
@@ -11452,6 +17497,254 @@ export interface Ligue1Wrappers {
   espnLigue1Venue: Wrapper<Row[], EspnVenueParams>;
   /** LIGUE1 — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/venues` */
   espnLigue1Venues: Wrapper<Row[], EspnVenuesParams>;
+}
+
+/** The generated wrappers of `sdv.liiga` (and their deprecated pre-v4 names). */
+export interface LiigaWrappers {
+  /** Liiga API — game. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liiga_game: Wrapper<Row[], LiigaGameParams>;
+  /** Liiga API — game goals. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liiga_game_goals: Wrapper<Row[], LiigaGameGoalsParams>;
+  /** Liiga API — game lineups. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liiga_game_lineups: Wrapper<Row[], LiigaGameLineupsParams>;
+  /** Liiga API — game penalties. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liiga_game_penalties: Wrapper<Row[], LiigaGamePenaltiesParams>;
+  /** Liiga API — game players stats. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liiga_game_players_stats: Wrapper<Row[], LiigaGamePlayersStatsParams>;
+  /** Liiga API — game shootout. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liiga_game_shootout: Wrapper<Row[], LiigaGameShootoutParams>;
+  /** Liiga API — game stats. `GET https://liiga.fi/api/v2/games/stats/{season}/{game_id}` */
+  liiga_game_stats: Wrapper<Row[], LiigaGameStatsParams>;
+  /** Liiga API — game team stats. `GET https://liiga.fi/api/v2/games/stats/{season}/{game_id}` */
+  liiga_game_team_stats: Wrapper<Row[], LiigaGameTeamStatsParams>;
+  /** Liiga API — games. `GET https://liiga.fi/api/v2/games` */
+  liiga_games: Wrapper<Row[], LiigaGamesParams>;
+  /** Liiga API — gameweeks. `GET https://liiga.fi/api/v2/gameweeks` */
+  liiga_gameweeks: Wrapper<Row[], LiigaGameweeksParams>;
+  /** Liiga API — goals. `GET https://liiga.fi/api/v2/games` */
+  liiga_goals: Wrapper<Row[], LiigaGoalsParams>;
+  /** Liiga API — player. `GET https://liiga.fi/api/v2/players/info/{player_id}` */
+  liiga_player: Wrapper<Row[], LiigaPlayerParams>;
+  /** Liiga API — player career. `GET https://liiga.fi/api/v2/players/info/{player_id}` */
+  liiga_player_career: Wrapper<Row[], LiigaPlayerCareerParams>;
+  /** Liiga API — player game log. `GET https://liiga.fi/api/v2/players/info/{player_id}/games/{season}` */
+  liiga_player_game_log: Wrapper<Row[], LiigaPlayerGameLogParams>;
+  /** Liiga API — player stats. `GET https://liiga.fi/api/v2/players/stats/summed/{season_from}/{season_to}/{tournament}/true` */
+  liiga_player_stats: Wrapper<Row[], LiigaPlayerStatsParams>;
+  /** Liiga API — players info. `GET https://liiga.fi/api/v2/players/info` */
+  liiga_players_info: Wrapper<Row[], LiigaPlayersInfoParams>;
+  /** Liiga API — schedule. `GET https://liiga.fi/api/v2/schedule` */
+  liiga_schedule: Wrapper<Row[], LiigaScheduleParams>;
+  /** Liiga API — shotmap. `GET https://liiga.fi/api/v2/shotmap/{season}/{game_id}` */
+  liiga_shotmap: Wrapper<Row[], LiigaShotmapParams>;
+  /** Liiga API — standings. `GET https://liiga.fi/api/v2/standings/` */
+  liiga_standings: Wrapper<Row[], LiigaStandingsParams>;
+  /** Liiga API — team stats. `GET https://liiga.fi/api/v2/teams/stats` */
+  liiga_team_stats: Wrapper<Row[], LiigaTeamStatsParams>;
+  /** Liiga API — teams. `GET https://liiga.fi/api/v2/teams/info` */
+  liiga_teams: Wrapper<Row[], LiigaTeamsParams>;
+  /** Liiga API — teams history. `GET https://liiga.fi/api/v2/teams/info` */
+  liiga_teams_history: Wrapper<Row[], LiigaTeamsHistoryParams>;
+  /** Liiga API — tournament. `GET https://liiga.fi/api/v2/tournament` */
+  liiga_tournament: Wrapper<Row[], LiigaTournamentParams>;
+  /** Liiga API — game. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liigaGame: Wrapper<Row[], LiigaGameParams>;
+  /** Liiga API — game goals. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liigaGameGoals: Wrapper<Row[], LiigaGameGoalsParams>;
+  /** Liiga API — game lineups. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liigaGameLineups: Wrapper<Row[], LiigaGameLineupsParams>;
+  /** Liiga API — game penalties. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liigaGamePenalties: Wrapper<Row[], LiigaGamePenaltiesParams>;
+  /** Liiga API — game players stats. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liigaGamePlayersStats: Wrapper<Row[], LiigaGamePlayersStatsParams>;
+  /** Liiga API — games. `GET https://liiga.fi/api/v2/games` */
+  liigaGames: Wrapper<Row[], LiigaGamesParams>;
+  /** Liiga API — game shootout. `GET https://liiga.fi/api/v2/games/{season}/{game_id}` */
+  liigaGameShootout: Wrapper<Row[], LiigaGameShootoutParams>;
+  /** Liiga API — game stats. `GET https://liiga.fi/api/v2/games/stats/{season}/{game_id}` */
+  liigaGameStats: Wrapper<Row[], LiigaGameStatsParams>;
+  /** Liiga API — game team stats. `GET https://liiga.fi/api/v2/games/stats/{season}/{game_id}` */
+  liigaGameTeamStats: Wrapper<Row[], LiigaGameTeamStatsParams>;
+  /** Liiga API — gameweeks. `GET https://liiga.fi/api/v2/gameweeks` */
+  liigaGameweeks: Wrapper<Row[], LiigaGameweeksParams>;
+  /** Liiga API — goals. `GET https://liiga.fi/api/v2/games` */
+  liigaGoals: Wrapper<Row[], LiigaGoalsParams>;
+  /** Liiga API — player. `GET https://liiga.fi/api/v2/players/info/{player_id}` */
+  liigaPlayer: Wrapper<Row[], LiigaPlayerParams>;
+  /** Liiga API — player career. `GET https://liiga.fi/api/v2/players/info/{player_id}` */
+  liigaPlayerCareer: Wrapper<Row[], LiigaPlayerCareerParams>;
+  /** Liiga API — player game log. `GET https://liiga.fi/api/v2/players/info/{player_id}/games/{season}` */
+  liigaPlayerGameLog: Wrapper<Row[], LiigaPlayerGameLogParams>;
+  /** Liiga API — players info. `GET https://liiga.fi/api/v2/players/info` */
+  liigaPlayersInfo: Wrapper<Row[], LiigaPlayersInfoParams>;
+  /** Liiga API — player stats. `GET https://liiga.fi/api/v2/players/stats/summed/{season_from}/{season_to}/{tournament}/true` */
+  liigaPlayerStats: Wrapper<Row[], LiigaPlayerStatsParams>;
+  /** Liiga API — schedule. `GET https://liiga.fi/api/v2/schedule` */
+  liigaSchedule: Wrapper<Row[], LiigaScheduleParams>;
+  /** Liiga API — shotmap. `GET https://liiga.fi/api/v2/shotmap/{season}/{game_id}` */
+  liigaShotmap: Wrapper<Row[], LiigaShotmapParams>;
+  /** Liiga API — standings. `GET https://liiga.fi/api/v2/standings/` */
+  liigaStandings: Wrapper<Row[], LiigaStandingsParams>;
+  /** Liiga API — teams. `GET https://liiga.fi/api/v2/teams/info` */
+  liigaTeams: Wrapper<Row[], LiigaTeamsParams>;
+  /** Liiga API — teams history. `GET https://liiga.fi/api/v2/teams/info` */
+  liigaTeamsHistory: Wrapper<Row[], LiigaTeamsHistoryParams>;
+  /** Liiga API — team stats. `GET https://liiga.fi/api/v2/teams/stats` */
+  liigaTeamStats: Wrapper<Row[], LiigaTeamStatsParams>;
+  /** Liiga API — tournament. `GET https://liiga.fi/api/v2/tournament` */
+  liigaTournament: Wrapper<Row[], LiigaTournamentParams>;
+}
+
+/** The generated wrappers of `sdv.lkl` (and their deprecated pre-v4 names). */
+export interface LklWrappers {
+  /** LKL (Lithuania) — game info. `GET https://lkl.lt/rungtynes/{game_id}` */
+  lkl_game_info: Wrapper<Row[], LklGameInfoParams>;
+  /** LKL (Lithuania) — game players. `GET https://lkl.lt/rungtynes/{game_id}` */
+  lkl_game_players: Wrapper<Row[], LklGamePlayersParams>;
+  /** LKL (Lithuania) — game score. `GET https://lkl.lt/api/livestream/game-score/{game_id}` */
+  lkl_game_score: Wrapper<Row[], LklGameScoreParams>;
+  /** LKL (Lithuania) — game stats. `GET https://lkl.lt/api/livestream/game-stats/{game_id}` */
+  lkl_game_stats: Wrapper<Row[], LklGameStatsParams>;
+  /** LKL (Lithuania) — lead chart. `GET https://lkl.lt/api/livestream/game-stats/{game_id}` */
+  lkl_lead_chart: Wrapper<Row[], LklLeadChartParams>;
+  /** LKL (Lithuania) — leaders. `GET https://lkl.lt/api/livestream/leaders/{game_id}` */
+  lkl_leaders: Wrapper<Row[], LklLeadersParams>;
+  /** LKL (Lithuania) — pbp. `GET https://lkl.lt/api/livestream/play-by-play/{game_id}` */
+  lkl_pbp: Wrapper<Row[], LklPbpParams>;
+  /** LKL (Lithuania) — period scores. `GET https://lkl.lt/api/livestream/boxscore/{game_id}` */
+  lkl_period_scores: Wrapper<Row[], LklPeriodScoresParams>;
+  /** LKL (Lithuania) — player box. `GET https://lkl.lt/api/livestream/boxscore/{game_id}` */
+  lkl_player_box: Wrapper<Row[], LklPlayerBoxParams>;
+  /** LKL (Lithuania) — results. `GET https://lkl.lt/loadResults` */
+  lkl_results: Wrapper<Row[], LklResultsParams>;
+  /** LKL (Lithuania) — shots. `GET https://lkl.lt/api/livestream/shot-chart/{game_id}` */
+  lkl_shots: Wrapper<Row[], LklShotsParams>;
+  /** LKL (Lithuania) — standings. `GET https://lkl.lt/loadStandings/{season}` */
+  lkl_standings: Wrapper<Row[], LklStandingsParams>;
+  /** LKL (Lithuania) — summary. `GET https://lkl.lt/api/livestream/summary/{game_id}` */
+  lkl_summary: Wrapper<Row[], LklSummaryParams>;
+  /** LKL (Lithuania) — team box. `GET https://lkl.lt/api/livestream/boxscore/{game_id}` */
+  lkl_team_box: Wrapper<Row[], LklTeamBoxParams>;
+  /** LKL (Lithuania) — game info. `GET https://lkl.lt/rungtynes/{game_id}` */
+  lklGameInfo: Wrapper<Row[], LklGameInfoParams>;
+  /** LKL (Lithuania) — game players. `GET https://lkl.lt/rungtynes/{game_id}` */
+  lklGamePlayers: Wrapper<Row[], LklGamePlayersParams>;
+  /** LKL (Lithuania) — game score. `GET https://lkl.lt/api/livestream/game-score/{game_id}` */
+  lklGameScore: Wrapper<Row[], LklGameScoreParams>;
+  /** LKL (Lithuania) — game stats. `GET https://lkl.lt/api/livestream/game-stats/{game_id}` */
+  lklGameStats: Wrapper<Row[], LklGameStatsParams>;
+  /** LKL (Lithuania) — lead chart. `GET https://lkl.lt/api/livestream/game-stats/{game_id}` */
+  lklLeadChart: Wrapper<Row[], LklLeadChartParams>;
+  /** LKL (Lithuania) — leaders. `GET https://lkl.lt/api/livestream/leaders/{game_id}` */
+  lklLeaders: Wrapper<Row[], LklLeadersParams>;
+  /** LKL (Lithuania) — pbp. `GET https://lkl.lt/api/livestream/play-by-play/{game_id}` */
+  lklPbp: Wrapper<Row[], LklPbpParams>;
+  /** LKL (Lithuania) — period scores. `GET https://lkl.lt/api/livestream/boxscore/{game_id}` */
+  lklPeriodScores: Wrapper<Row[], LklPeriodScoresParams>;
+  /** LKL (Lithuania) — player box. `GET https://lkl.lt/api/livestream/boxscore/{game_id}` */
+  lklPlayerBox: Wrapper<Row[], LklPlayerBoxParams>;
+  /** LKL (Lithuania) — results. `GET https://lkl.lt/loadResults` */
+  lklResults: Wrapper<Row[], LklResultsParams>;
+  /** LKL (Lithuania) — shots. `GET https://lkl.lt/api/livestream/shot-chart/{game_id}` */
+  lklShots: Wrapper<Row[], LklShotsParams>;
+  /** LKL (Lithuania) — standings. `GET https://lkl.lt/loadStandings/{season}` */
+  lklStandings: Wrapper<Row[], LklStandingsParams>;
+  /** LKL (Lithuania) — summary. `GET https://lkl.lt/api/livestream/summary/{game_id}` */
+  lklSummary: Wrapper<Row[], LklSummaryParams>;
+  /** LKL (Lithuania) — team box. `GET https://lkl.lt/api/livestream/boxscore/{game_id}` */
+  lklTeamBox: Wrapper<Row[], LklTeamBoxParams>;
+}
+
+/** The generated wrappers of `sdv.lnp` (and their deprecated pre-v4 names). */
+export interface LnpWrappers {
+  /** LNP (Italy, Serie A2) — box players. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnp_box_players: Wrapper<Row[], LnpBoxPlayersParams>;
+  /** LNP (Italy, Serie A2) — box teams. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnp_box_teams: Wrapper<Row[], LnpBoxTeamsParams>;
+  /** LNP (Italy, Serie A2) — game. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnp_game: Wrapper<Row[], LnpGameParams>;
+  /** LNP (Italy, Serie A2) — pbp. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}/play-by-play` */
+  lnp_pbp: Wrapper<Row[], LnpPbpParams>;
+  /** LNP (Italy, Serie A2) — periods. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnp_periods: Wrapper<Row[], LnpPeriodsParams>;
+  /** LNP (Italy, Serie A2) — player. `GET https://www.legapallacanestro.com/giocatore/wp/{player_id}` */
+  lnp_player: Wrapper<Row[], LnpPlayerParams>;
+  /** LNP (Italy, Serie A2) — player seasons. `GET https://www.legapallacanestro.com/giocatore/wp/{player_id}` */
+  lnp_player_seasons: Wrapper<Row[], LnpPlayerSeasonsParams>;
+  /** LNP (Italy, Serie A2) — roster. `GET https://www.legapallacanestro.com/squadra/wp/{team_id}` */
+  lnp_roster: Wrapper<Row[], LnpRosterParams>;
+  /** LNP (Italy, Serie A2) — schedule. `GET https://www.legapallacanestro.com/serie/1/archivio-storico/{season}` */
+  lnp_schedule: Wrapper<Row[], LnpScheduleParams>;
+  /** LNP (Italy, Serie A2) — standings. `GET https://www.legapallacanestro.com/serie/1/archivio-storico/classifiche/{season}/{competition}` */
+  lnp_standings: Wrapper<Row[], LnpStandingsParams>;
+  /** LNP (Italy, Serie A2) — box players. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnpBoxPlayers: Wrapper<Row[], LnpBoxPlayersParams>;
+  /** LNP (Italy, Serie A2) — box teams. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnpBoxTeams: Wrapper<Row[], LnpBoxTeamsParams>;
+  /** LNP (Italy, Serie A2) — game. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnpGame: Wrapper<Row[], LnpGameParams>;
+  /** LNP (Italy, Serie A2) — pbp. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}/play-by-play` */
+  lnpPbp: Wrapper<Row[], LnpPbpParams>;
+  /** LNP (Italy, Serie A2) — periods. `GET https://www.legapallacanestro.com/wp/match/{game_id}/{competition}/{season}` */
+  lnpPeriods: Wrapper<Row[], LnpPeriodsParams>;
+  /** LNP (Italy, Serie A2) — player. `GET https://www.legapallacanestro.com/giocatore/wp/{player_id}` */
+  lnpPlayer: Wrapper<Row[], LnpPlayerParams>;
+  /** LNP (Italy, Serie A2) — player seasons. `GET https://www.legapallacanestro.com/giocatore/wp/{player_id}` */
+  lnpPlayerSeasons: Wrapper<Row[], LnpPlayerSeasonsParams>;
+  /** LNP (Italy, Serie A2) — roster. `GET https://www.legapallacanestro.com/squadra/wp/{team_id}` */
+  lnpRoster: Wrapper<Row[], LnpRosterParams>;
+  /** LNP (Italy, Serie A2) — schedule. `GET https://www.legapallacanestro.com/serie/1/archivio-storico/{season}` */
+  lnpSchedule: Wrapper<Row[], LnpScheduleParams>;
+  /** LNP (Italy, Serie A2) — standings. `GET https://www.legapallacanestro.com/serie/1/archivio-storico/classifiche/{season}/{competition}` */
+  lnpStandings: Wrapper<Row[], LnpStandingsParams>;
+}
+
+/** The generated wrappers of `sdv.magnus` (and their deprecated pre-v4 names). */
+export interface MagnusWrappers {
+  /** Ligue Magnus — competitions. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnus_competitions: Wrapper<Row[], MagnusCompetitionsParams>;
+  /** Ligue Magnus — game. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnus_game: Wrapper<Row[], MagnusGameParams>;
+  /** Ligue Magnus — lineups. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnus_lineups: Wrapper<Row[], MagnusLineupsParams>;
+  /** Ligue Magnus — pbp. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnus_pbp: Wrapper<Row[], MagnusPbpParams>;
+  /** Ligue Magnus — phases. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnus_phases: Wrapper<Row[], MagnusPhasesParams>;
+  /** Ligue Magnus — round games. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnus_round_games: Wrapper<Row[], MagnusRoundGamesParams>;
+  /** Ligue Magnus — rounds. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnus_rounds: Wrapper<Row[], MagnusRoundsParams>;
+  /** Ligue Magnus — schedule. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnus_schedule: Wrapper<Row[], MagnusScheduleParams>;
+  /** Ligue Magnus — shootout. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnus_shootout: Wrapper<Row[], MagnusShootoutParams>;
+  /** Ligue Magnus — standings. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnus_standings: Wrapper<Row[], MagnusStandingsParams>;
+  /** Ligue Magnus — teams. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnus_teams: Wrapper<Row[], MagnusTeamsParams>;
+  /** Ligue Magnus — competitions. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnusCompetitions: Wrapper<Row[], MagnusCompetitionsParams>;
+  /** Ligue Magnus — game. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnusGame: Wrapper<Row[], MagnusGameParams>;
+  /** Ligue Magnus — lineups. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnusLineups: Wrapper<Row[], MagnusLineupsParams>;
+  /** Ligue Magnus — pbp. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnusPbp: Wrapper<Row[], MagnusPbpParams>;
+  /** Ligue Magnus — phases. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnusPhases: Wrapper<Row[], MagnusPhasesParams>;
+  /** Ligue Magnus — round games. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnusRoundGames: Wrapper<Row[], MagnusRoundGamesParams>;
+  /** Ligue Magnus — rounds. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnusRounds: Wrapper<Row[], MagnusRoundsParams>;
+  /** Ligue Magnus — schedule. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnusSchedule: Wrapper<Row[], MagnusScheduleParams>;
+  /** Ligue Magnus — shootout. `GET https://liguemagnus.com/rencontre/{game_id}/` */
+  magnusShootout: Wrapper<Row[], MagnusShootoutParams>;
+  /** Ligue Magnus — standings. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnusStandings: Wrapper<Row[], MagnusStandingsParams>;
+  /** Ligue Magnus — teams. `GET https://liguemagnus.com/wp-admin/admin-ajax.php` */
+  magnusTeams: Wrapper<Row[], MagnusTeamsParams>;
 }
 
 /** The generated wrappers of `sdv.mbb` (and their deprecated pre-v4 names). */
@@ -12936,6 +19229,178 @@ export interface MchWrappers {
   espnMchVenue: Wrapper<Row[], EspnVenueParams>;
   /** MCH — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/venues` */
   espnMchVenues: Wrapper<Row[], EspnVenuesParams>;
+}
+
+/** The generated wrappers of `sdv.metal` (and their deprecated pre-v4 names). */
+export interface MetalWrappers {
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game center. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/widget/esports/match/{match_id}.json` */
+  metal_game_center: Wrapper<Row[], MetalGameCenterParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/game-header.json` */
+  metal_game_info: Wrapper<Row[], MetalGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  metal_goalie_box: Wrapper<Row[], MetalGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  metal_pbp: Wrapper<Row[], MetalPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  metal_player_box: Wrapper<Row[], MetalPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  metal_schedule: Wrapper<Row[], MetalScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/table/{season}/{league_id}.json` */
+  metal_standings: Wrapper<Row[], MetalStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  metal_top_scorers: Wrapper<Row[], MetalTopScorersParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game center. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/widget/esports/match/{match_id}.json` */
+  metalGameCenter: Wrapper<Row[], MetalGameCenterParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — game info. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/game-header.json` */
+  metalGameInfo: Wrapper<Row[], MetalGameInfoParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — goalie box. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/top-goalies.json` */
+  metalGoalieBox: Wrapper<Row[], MetalGoalieBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — pbp. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/period-events.json` */
+  metalPbp: Wrapper<Row[], MetalPbpParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — player box. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/matches/{match_id}/team-stats/{team_id}.json` */
+  metalPlayerBox: Wrapper<Row[], MetalPlayerBoxParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — schedule. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/league-matches/{season}/{league_id}.json` */
+  metalSchedule: Wrapper<Row[], MetalScheduleParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — standings. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/table/{season}/{league_id}.json` */
+  metalStandings: Wrapper<Row[], MetalStandingsParams>;
+  /** eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen) — top scorers. `GET https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz/league-top-scorers/{season}/{league_id}.json` */
+  metalTopScorers: Wrapper<Row[], MetalTopScorersParams>;
+}
+
+/** The generated wrappers of `sdv.mfl` (and their deprecated pre-v4 names). */
+export interface MflWrappers {
+  /** MyFantasyLeague API — aav. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_aav: Wrapper<Row[], MflAavParams>;
+  /** MyFantasyLeague API — adp. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_adp: Wrapper<Row[], MflAdpParams>;
+  /** MyFantasyLeague API — all rules. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_all_rules: Wrapper<Row[], MflAllRulesParams>;
+  /** MyFantasyLeague API — draft results. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_draft_results: Wrapper<Row[], MflDraftResultsParams>;
+  /** MyFantasyLeague API — franchises. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_franchises: Wrapper<Row[], MflFranchisesParams>;
+  /** MyFantasyLeague API — free agents. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_free_agents: Wrapper<Row[], MflFreeAgentsParams>;
+  /** MyFantasyLeague API — future draft picks. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_future_draft_picks: Wrapper<Row[], MflFutureDraftPicksParams>;
+  /** MyFantasyLeague API — injuries. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_injuries: Wrapper<Row[], MflInjuriesParams>;
+  /** MyFantasyLeague API — league. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_league: Wrapper<Row[], MflLeagueParams>;
+  /** MyFantasyLeague API — live scoring. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_live_scoring: Wrapper<Row[], MflLiveScoringParams>;
+  /** MyFantasyLeague API — nfl bye weeks. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_nfl_bye_weeks: Wrapper<Row[], MflNflByeWeeksParams>;
+  /** MyFantasyLeague API — nfl schedule. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_nfl_schedule: Wrapper<Row[], MflNflScheduleParams>;
+  /** MyFantasyLeague API — player ranks. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_player_ranks: Wrapper<Row[], MflPlayerRanksParams>;
+  /** MyFantasyLeague API — player roster status. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_player_roster_status: Wrapper<Row[], MflPlayerRosterStatusParams>;
+  /** MyFantasyLeague API — player scores. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_player_scores: Wrapper<Row[], MflPlayerScoresParams>;
+  /** MyFantasyLeague API — players. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_players: Wrapper<Row[], MflPlayersParams>;
+  /** MyFantasyLeague API — playoff bracket. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_playoff_bracket: Wrapper<Row[], MflPlayoffBracketParams>;
+  /** MyFantasyLeague API — playoff brackets. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_playoff_brackets: Wrapper<Row[], MflPlayoffBracketsParams>;
+  /** MyFantasyLeague API — points allowed. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_points_allowed: Wrapper<Row[], MflPointsAllowedParams>;
+  /** MyFantasyLeague API — projected scores. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_projected_scores: Wrapper<Row[], MflProjectedScoresParams>;
+  /** MyFantasyLeague API — rosters. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_rosters: Wrapper<Row[], MflRostersParams>;
+  /** MyFantasyLeague API — rules. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_rules: Wrapper<Row[], MflRulesParams>;
+  /** MyFantasyLeague API — schedule. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_schedule: Wrapper<Row[], MflScheduleParams>;
+  /** MyFantasyLeague API — standings. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_standings: Wrapper<Row[], MflStandingsParams>;
+  /** MyFantasyLeague API — top adds. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_top_adds: Wrapper<Row[], MflTopAddsParams>;
+  /** MyFantasyLeague API — top drops. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_top_drops: Wrapper<Row[], MflTopDropsParams>;
+  /** MyFantasyLeague API — top owns. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_top_owns: Wrapper<Row[], MflTopOwnsParams>;
+  /** MyFantasyLeague API — top starters. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_top_starters: Wrapper<Row[], MflTopStartersParams>;
+  /** MyFantasyLeague API — top trades. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_top_trades: Wrapper<Row[], MflTopTradesParams>;
+  /** MyFantasyLeague API — trade bait. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_trade_bait: Wrapper<Row[], MflTradeBaitParams>;
+  /** MyFantasyLeague API — transactions. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_transactions: Wrapper<Row[], MflTransactionsParams>;
+  /** MyFantasyLeague API — weekly players. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_weekly_players: Wrapper<Row[], MflWeeklyPlayersParams>;
+  /** MyFantasyLeague API — weekly results. `GET https://api.myfantasyleague.com/{season}/export` */
+  mfl_weekly_results: Wrapper<Row[], MflWeeklyResultsParams>;
+  /** MyFantasyLeague API — aav. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflAav: Wrapper<Row[], MflAavParams>;
+  /** MyFantasyLeague API — adp. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflAdp: Wrapper<Row[], MflAdpParams>;
+  /** MyFantasyLeague API — all rules. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflAllRules: Wrapper<Row[], MflAllRulesParams>;
+  /** MyFantasyLeague API — draft results. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflDraftResults: Wrapper<Row[], MflDraftResultsParams>;
+  /** MyFantasyLeague API — franchises. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflFranchises: Wrapper<Row[], MflFranchisesParams>;
+  /** MyFantasyLeague API — free agents. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflFreeAgents: Wrapper<Row[], MflFreeAgentsParams>;
+  /** MyFantasyLeague API — future draft picks. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflFutureDraftPicks: Wrapper<Row[], MflFutureDraftPicksParams>;
+  /** MyFantasyLeague API — injuries. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflInjuries: Wrapper<Row[], MflInjuriesParams>;
+  /** MyFantasyLeague API — league. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflLeague: Wrapper<Row[], MflLeagueParams>;
+  /** MyFantasyLeague API — live scoring. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflLiveScoring: Wrapper<Row[], MflLiveScoringParams>;
+  /** MyFantasyLeague API — nfl bye weeks. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflNflByeWeeks: Wrapper<Row[], MflNflByeWeeksParams>;
+  /** MyFantasyLeague API — nfl schedule. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflNflSchedule: Wrapper<Row[], MflNflScheduleParams>;
+  /** MyFantasyLeague API — player ranks. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflPlayerRanks: Wrapper<Row[], MflPlayerRanksParams>;
+  /** MyFantasyLeague API — player roster status. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflPlayerRosterStatus: Wrapper<Row[], MflPlayerRosterStatusParams>;
+  /** MyFantasyLeague API — players. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflPlayers: Wrapper<Row[], MflPlayersParams>;
+  /** MyFantasyLeague API — player scores. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflPlayerScores: Wrapper<Row[], MflPlayerScoresParams>;
+  /** MyFantasyLeague API — playoff bracket. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflPlayoffBracket: Wrapper<Row[], MflPlayoffBracketParams>;
+  /** MyFantasyLeague API — playoff brackets. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflPlayoffBrackets: Wrapper<Row[], MflPlayoffBracketsParams>;
+  /** MyFantasyLeague API — points allowed. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflPointsAllowed: Wrapper<Row[], MflPointsAllowedParams>;
+  /** MyFantasyLeague API — projected scores. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflProjectedScores: Wrapper<Row[], MflProjectedScoresParams>;
+  /** MyFantasyLeague API — rosters. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflRosters: Wrapper<Row[], MflRostersParams>;
+  /** MyFantasyLeague API — rules. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflRules: Wrapper<Row[], MflRulesParams>;
+  /** MyFantasyLeague API — schedule. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflSchedule: Wrapper<Row[], MflScheduleParams>;
+  /** MyFantasyLeague API — standings. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflStandings: Wrapper<Row[], MflStandingsParams>;
+  /** MyFantasyLeague API — top adds. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflTopAdds: Wrapper<Row[], MflTopAddsParams>;
+  /** MyFantasyLeague API — top drops. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflTopDrops: Wrapper<Row[], MflTopDropsParams>;
+  /** MyFantasyLeague API — top owns. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflTopOwns: Wrapper<Row[], MflTopOwnsParams>;
+  /** MyFantasyLeague API — top starters. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflTopStarters: Wrapper<Row[], MflTopStartersParams>;
+  /** MyFantasyLeague API — top trades. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflTopTrades: Wrapper<Row[], MflTopTradesParams>;
+  /** MyFantasyLeague API — trade bait. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflTradeBait: Wrapper<Row[], MflTradeBaitParams>;
+  /** MyFantasyLeague API — transactions. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflTransactions: Wrapper<Row[], MflTransactionsParams>;
+  /** MyFantasyLeague API — weekly players. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflWeeklyPlayers: Wrapper<Row[], MflWeeklyPlayersParams>;
+  /** MyFantasyLeague API — weekly results. `GET https://api.myfantasyleague.com/{season}/export` */
+  mflWeeklyResults: Wrapper<Row[], MflWeeklyResultsParams>;
 }
 
 /** The generated wrappers of `sdv.mlb` (and their deprecated pre-v4 names). */
@@ -15208,6 +21673,22 @@ export interface MmaWrappers {
   espnMmaSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
   /** MMA — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/venues/{venue_id}` */
   espnMmaVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** UFC event statistics files — event. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_id}.json` */
+  ufc_event: Wrapper<Row[], UfcEventParams>;
+  /** UFC event statistics files — fight stats. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/fight/live/{fight_id}.json` */
+  ufc_fight_stats: Wrapper<Row[], UfcFightStatsParams>;
+  /** UFC event statistics files — fighters. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_id}.json` */
+  ufc_fighters: Wrapper<Row[], UfcFightersParams>;
+  /** UFC event statistics files — scorecards. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_id}.json` */
+  ufc_scorecards: Wrapper<Row[], UfcScorecardsParams>;
+  /** UFC event statistics files — event. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_id}.json` */
+  ufcEvent: Wrapper<Row[], UfcEventParams>;
+  /** UFC event statistics files — fighters. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_id}.json` */
+  ufcFighters: Wrapper<Row[], UfcFightersParams>;
+  /** UFC event statistics files — fight stats. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/fight/live/{fight_id}.json` */
+  ufcFightStats: Wrapper<Row[], UfcFightStatsParams>;
+  /** UFC event statistics files — scorecards. `GET https://d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_id}.json` */
+  ufcScorecards: Wrapper<Row[], UfcScorecardsParams>;
 }
 
 /** The generated wrappers of `sdv.nba` (and their deprecated pre-v4 names). */
@@ -16876,6 +23357,382 @@ export interface NbaglWrappers {
   espnNbaglVenue: Wrapper<Row[], EspnVenueParams>;
   /** NBAGL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/venues` */
   espnNbaglVenues: Wrapper<Row[], EspnVenuesParams>;
+  /** NBA G League Stats API (stats.nba.com) — alltimeleadersgrids. `GET https://stats.nba.com/stats/alltimeleadersgrids` */
+  nbagl_stats_alltimeleadersgrids: SectionedWrapper<NbaglStatsAlltimeleadersgridsTables | Row[], NbaglStatsAlltimeleadersgridsTables, NbaglStatsAlltimeleadersgridsParams>;
+  /** NBA G League Stats API (stats.nba.com) — assistleaders. `GET https://stats.nba.com/stats/assistleaders` */
+  nbagl_stats_assistleaders: SectionedWrapper<NbaglStatsAssistleadersRow[] | ParsedTables, {}, NbaglStatsAssistleadersParams>;
+  /** NBA G League Stats API (stats.nba.com) — assisttracker. `GET https://stats.nba.com/stats/assisttracker` */
+  nbagl_stats_assisttracker: SectionedWrapper<NbaglStatsAssisttrackerRow[] | ParsedTables, {}, NbaglStatsAssisttrackerParams>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreadvancedv2. `GET https://stats.nba.com/stats/boxscoreadvancedv2` */
+  nbagl_stats_boxscoreadvancedv2: SectionedWrapper<NbaglStatsBoxscoreadvancedv2Tables | Row[], NbaglStatsBoxscoreadvancedv2Tables, NbaglStatsBoxscoreadvancedv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreadvancedv3. `GET https://stats.nba.com/stats/boxscoreadvancedv3` */
+  nbagl_stats_boxscoreadvancedv3: SectionedWrapper<NbaglStatsBoxscoreadvancedv3Tables | Row[], NbaglStatsBoxscoreadvancedv3Tables, NbaglStatsBoxscoreadvancedv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorefourfactorsv2. `GET https://stats.nba.com/stats/boxscorefourfactorsv2` */
+  nbagl_stats_boxscorefourfactorsv2: SectionedWrapper<NbaglStatsBoxscorefourfactorsv2Tables | Row[], NbaglStatsBoxscorefourfactorsv2Tables, NbaglStatsBoxscorefourfactorsv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorefourfactorsv3. `GET https://stats.nba.com/stats/boxscorefourfactorsv3` */
+  nbagl_stats_boxscorefourfactorsv3: SectionedWrapper<NbaglStatsBoxscorefourfactorsv3Tables | Row[], NbaglStatsBoxscorefourfactorsv3Tables, NbaglStatsBoxscorefourfactorsv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorehustlev2. `GET https://stats.nba.com/stats/boxscorehustlev2` */
+  nbagl_stats_boxscorehustlev2: SectionedWrapper<NbaglStatsBoxscorehustlev2Tables | Row[], NbaglStatsBoxscorehustlev2Tables, NbaglStatsBoxscorehustlev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorematchupsv3. `GET https://stats.nba.com/stats/boxscorematchupsv3` */
+  nbagl_stats_boxscorematchupsv3: SectionedWrapper<NbaglStatsBoxscorematchupsv3Tables | Row[], NbaglStatsBoxscorematchupsv3Tables, NbaglStatsBoxscorematchupsv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoremiscv2. `GET https://stats.nba.com/stats/boxscoremiscv2` */
+  nbagl_stats_boxscoremiscv2: SectionedWrapper<NbaglStatsBoxscoremiscv2Tables | Row[], NbaglStatsBoxscoremiscv2Tables, NbaglStatsBoxscoremiscv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoremiscv3. `GET https://stats.nba.com/stats/boxscoremiscv3` */
+  nbagl_stats_boxscoremiscv3: SectionedWrapper<NbaglStatsBoxscoremiscv3Tables | Row[], NbaglStatsBoxscoremiscv3Tables, NbaglStatsBoxscoremiscv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreplayertrackv3. `GET https://stats.nba.com/stats/boxscoreplayertrackv3` */
+  nbagl_stats_boxscoreplayertrackv3: SectionedWrapper<NbaglStatsBoxscoreplayertrackv3Tables | Row[], NbaglStatsBoxscoreplayertrackv3Tables, NbaglStatsBoxscoreplayertrackv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorescoringv2. `GET https://stats.nba.com/stats/boxscorescoringv2` */
+  nbagl_stats_boxscorescoringv2: SectionedWrapper<NbaglStatsBoxscorescoringv2Tables | Row[], NbaglStatsBoxscorescoringv2Tables, NbaglStatsBoxscorescoringv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorescoringv3. `GET https://stats.nba.com/stats/boxscorescoringv3` */
+  nbagl_stats_boxscorescoringv3: SectionedWrapper<NbaglStatsBoxscorescoringv3Tables | Row[], NbaglStatsBoxscorescoringv3Tables, NbaglStatsBoxscorescoringv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoresummaryv2. `GET https://stats.nba.com/stats/boxscoresummaryv2` */
+  nbagl_stats_boxscoresummaryv2: SectionedWrapper<NbaglStatsBoxscoresummaryv2Tables | Row[], NbaglStatsBoxscoresummaryv2Tables, NbaglStatsBoxscoresummaryv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoresummaryv3. `GET https://stats.nba.com/stats/boxscoresummaryv3` */
+  nbagl_stats_boxscoresummaryv3: SectionedWrapper<NbaglStatsBoxscoresummaryv3Tables | Row[], NbaglStatsBoxscoresummaryv3Tables, NbaglStatsBoxscoresummaryv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoretraditionalv2. `GET https://stats.nba.com/stats/boxscoretraditionalv2` */
+  nbagl_stats_boxscoretraditionalv2: SectionedWrapper<NbaglStatsBoxscoretraditionalv2Tables | Row[], NbaglStatsBoxscoretraditionalv2Tables, NbaglStatsBoxscoretraditionalv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoretraditionalv3. `GET https://stats.nba.com/stats/boxscoretraditionalv3` */
+  nbagl_stats_boxscoretraditionalv3: SectionedWrapper<NbaglStatsBoxscoretraditionalv3Tables | Row[], NbaglStatsBoxscoretraditionalv3Tables, NbaglStatsBoxscoretraditionalv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreusagev2. `GET https://stats.nba.com/stats/boxscoreusagev2` */
+  nbagl_stats_boxscoreusagev2: SectionedWrapper<NbaglStatsBoxscoreusagev2Tables | Row[], NbaglStatsBoxscoreusagev2Tables, NbaglStatsBoxscoreusagev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreusagev3. `GET https://stats.nba.com/stats/boxscoreusagev3` */
+  nbagl_stats_boxscoreusagev3: SectionedWrapper<NbaglStatsBoxscoreusagev3Tables | Row[], NbaglStatsBoxscoreusagev3Tables, NbaglStatsBoxscoreusagev3Params>;
+  /** NBA G League Stats API (stats.nba.com) — commonallplayers. `GET https://stats.nba.com/stats/commonallplayers` */
+  nbagl_stats_commonallplayers: SectionedWrapper<NbaglStatsCommonallplayersRow[] | ParsedTables, {}, NbaglStatsCommonallplayersParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonplayerinfo. `GET https://stats.nba.com/stats/commonplayerinfo` */
+  nbagl_stats_commonplayerinfo: SectionedWrapper<NbaglStatsCommonplayerinfoTables | Row[], NbaglStatsCommonplayerinfoTables, NbaglStatsCommonplayerinfoParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonplayoffseries. `GET https://stats.nba.com/stats/commonplayoffseries` */
+  nbagl_stats_commonplayoffseries: SectionedWrapper<NbaglStatsCommonplayoffseriesRow[] | ParsedTables, {}, NbaglStatsCommonplayoffseriesParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonteamroster. `GET https://stats.nba.com/stats/commonteamroster` */
+  nbagl_stats_commonteamroster: SectionedWrapper<NbaglStatsCommonteamrosterTables | Row[], NbaglStatsCommonteamrosterTables, NbaglStatsCommonteamrosterParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonteamyears. `GET https://stats.nba.com/stats/commonteamyears` */
+  nbagl_stats_commonteamyears: SectionedWrapper<NbaglStatsCommonteamyearsRow[] | ParsedTables, {}, NbaglStatsCommonteamyearsParams>;
+  /** NBA G League Stats API (stats.nba.com) — cumestatsteam. `GET https://stats.nba.com/stats/cumestatsteam` */
+  nbagl_stats_cumestatsteam: SectionedWrapper<NbaglStatsCumestatsteamTables | Row[], NbaglStatsCumestatsteamTables, NbaglStatsCumestatsteamParams>;
+  /** NBA G League Stats API (stats.nba.com) — draftcombinestats. `GET https://stats.nba.com/stats/draftcombinestats` */
+  nbagl_stats_draftcombinestats: SectionedWrapper<NbaglStatsDraftcombinestatsRow[] | ParsedTables, {}, NbaglStatsDraftcombinestatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — fantasywidget. `GET https://stats.nba.com/stats/fantasywidget` */
+  nbagl_stats_fantasywidget: SectionedWrapper<NbaglStatsFantasywidgetRow[] | ParsedTables, {}, NbaglStatsFantasywidgetParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchisehistory. `GET https://stats.nba.com/stats/franchisehistory` */
+  nbagl_stats_franchisehistory: SectionedWrapper<NbaglStatsFranchisehistoryTables | Row[], NbaglStatsFranchisehistoryTables, NbaglStatsFranchisehistoryParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchiseleaders. `GET https://stats.nba.com/stats/franchiseleaders` */
+  nbagl_stats_franchiseleaders: SectionedWrapper<NbaglStatsFranchiseleadersRow[] | ParsedTables, {}, NbaglStatsFranchiseleadersParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchiseleaderswrank. `GET https://stats.nba.com/stats/franchiseleaderswrank` */
+  nbagl_stats_franchiseleaderswrank: SectionedWrapper<NbaglStatsFranchiseleaderswrankRow[] | ParsedTables, {}, NbaglStatsFranchiseleaderswrankParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchiseplayers. `GET https://stats.nba.com/stats/franchiseplayers` */
+  nbagl_stats_franchiseplayers: SectionedWrapper<NbaglStatsFranchiseplayersRow[] | ParsedTables, {}, NbaglStatsFranchiseplayersParams>;
+  /** NBA G League Stats API (stats.nba.com) — gamerotation. `GET https://stats.nba.com/stats/gamerotation` */
+  nbagl_stats_gamerotation: SectionedWrapper<NbaglStatsGamerotationTables | Row[], NbaglStatsGamerotationTables, NbaglStatsGamerotationParams>;
+  /** NBA G League Stats API (stats.nba.com) — homepagev2. `GET https://stats.nba.com/stats/homepagev2` */
+  nbagl_stats_homepagev2: SectionedWrapper<NbaglStatsHomepagev2Tables | Row[], NbaglStatsHomepagev2Tables, NbaglStatsHomepagev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — hustlestatsboxscore. `GET https://stats.nba.com/stats/hustlestatsboxscore` */
+  nbagl_stats_hustlestatsboxscore: SectionedWrapper<NbaglStatsHustlestatsboxscoreTables | Row[], NbaglStatsHustlestatsboxscoreTables, NbaglStatsHustlestatsboxscoreParams>;
+  /** NBA G League Stats API (stats.nba.com) — infographicfanduelplayer. `GET https://stats.nba.com/stats/infographicfanduelplayer` */
+  nbagl_stats_infographicfanduelplayer: SectionedWrapper<NbaglStatsInfographicfanduelplayerRow[] | ParsedTables, {}, NbaglStatsInfographicfanduelplayerParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaderstiles. `GET https://stats.nba.com/stats/leaderstiles` */
+  nbagl_stats_leaderstiles: SectionedWrapper<NbaglStatsLeaderstilesTables | Row[], NbaglStatsLeaderstilesTables, NbaglStatsLeaderstilesParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashlineups. `GET https://stats.nba.com/stats/leaguedashlineups` */
+  nbagl_stats_leaguedashlineups: SectionedWrapper<NbaglStatsLeaguedashlineupsRow[] | ParsedTables, {}, NbaglStatsLeaguedashlineupsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayerbiostats. `GET https://stats.nba.com/stats/leaguedashplayerbiostats` */
+  nbagl_stats_leaguedashplayerbiostats: SectionedWrapper<NbaglStatsLeaguedashplayerbiostatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerbiostatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayerclutch. `GET https://stats.nba.com/stats/leaguedashplayerclutch` */
+  nbagl_stats_leaguedashplayerclutch: SectionedWrapper<NbaglStatsLeaguedashplayerclutchRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayershotlocations. `GET https://stats.nba.com/stats/leaguedashplayershotlocations` */
+  nbagl_stats_leaguedashplayershotlocations: SectionedWrapper<NbaglStatsLeaguedashplayershotlocationsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayershotlocationsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayerstats. `GET https://stats.nba.com/stats/leaguedashplayerstats` */
+  nbagl_stats_leaguedashplayerstats: SectionedWrapper<NbaglStatsLeaguedashplayerstatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerstatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashteamclutch. `GET https://stats.nba.com/stats/leaguedashteamclutch` */
+  nbagl_stats_leaguedashteamclutch: SectionedWrapper<NbaglStatsLeaguedashteamclutchRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashteamshotlocations. `GET https://stats.nba.com/stats/leaguedashteamshotlocations` */
+  nbagl_stats_leaguedashteamshotlocations: SectionedWrapper<NbaglStatsLeaguedashteamshotlocationsRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamshotlocationsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashteamstats. `GET https://stats.nba.com/stats/leaguedashteamstats` */
+  nbagl_stats_leaguedashteamstats: SectionedWrapper<NbaglStatsLeaguedashteamstatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamstatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguegamelog. `GET https://stats.nba.com/stats/leaguegamelog` */
+  nbagl_stats_leaguegamelog: SectionedWrapper<NbaglStatsLeaguegamelogRow[] | ParsedTables, {}, NbaglStatsLeaguegamelogParams>;
+  /** NBA G League Stats API (stats.nba.com) — leagueleaders. `GET https://stats.nba.com/stats/leagueleaders` */
+  nbagl_stats_leagueleaders: SectionedWrapper<NbaglStatsLeagueleadersRow[] | ParsedTables, {}, NbaglStatsLeagueleadersParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguelineupviz. `GET https://stats.nba.com/stats/leaguelineupviz` */
+  nbagl_stats_leaguelineupviz: SectionedWrapper<NbaglStatsLeaguelineupvizRow[] | ParsedTables, {}, NbaglStatsLeaguelineupvizParams>;
+  /** NBA G League Stats API (stats.nba.com) — leagueplayerondetails. `GET https://stats.nba.com/stats/leagueplayerondetails` */
+  nbagl_stats_leagueplayerondetails: SectionedWrapper<NbaglStatsLeagueplayerondetailsRow[] | ParsedTables, {}, NbaglStatsLeagueplayerondetailsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguestandingsv3. `GET https://stats.nba.com/stats/leaguestandingsv3` */
+  nbagl_stats_leaguestandingsv3: SectionedWrapper<NbaglStatsLeaguestandingsv3Row[] | ParsedTables, {}, NbaglStatsLeaguestandingsv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — playbyplayv2. `GET https://stats.nba.com/stats/playbyplayv2` */
+  nbagl_stats_playbyplayv2: SectionedWrapper<NbaglStatsPlaybyplayv2Tables | Row[], NbaglStatsPlaybyplayv2Tables, NbaglStatsPlaybyplayv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — playbyplayv3. `GET https://stats.nba.com/stats/playbyplayv3` */
+  nbagl_stats_playbyplayv3: SectionedWrapper<NbaglStatsPlaybyplayv3Row[] | ParsedTables, {}, NbaglStatsPlaybyplayv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — playercareerstats. `GET https://stats.nba.com/stats/playercareerstats` */
+  nbagl_stats_playercareerstats: SectionedWrapper<NbaglStatsPlayercareerstatsTables | Row[], NbaglStatsPlayercareerstatsTables, NbaglStatsPlayercareerstatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyclutch. `GET https://stats.nba.com/stats/playerdashboardbyclutch` */
+  nbagl_stats_playerdashboardbyclutch: SectionedWrapper<NbaglStatsPlayerdashboardbyclutchTables | Row[], NbaglStatsPlayerdashboardbyclutchTables, NbaglStatsPlayerdashboardbyclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbygamesplits. `GET https://stats.nba.com/stats/playerdashboardbygamesplits` */
+  nbagl_stats_playerdashboardbygamesplits: SectionedWrapper<NbaglStatsPlayerdashboardbygamesplitsTables | Row[], NbaglStatsPlayerdashboardbygamesplitsTables, NbaglStatsPlayerdashboardbygamesplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbygeneralsplits. `GET https://stats.nba.com/stats/playerdashboardbygeneralsplits` */
+  nbagl_stats_playerdashboardbygeneralsplits: SectionedWrapper<NbaglStatsPlayerdashboardbygeneralsplitsTables | Row[], NbaglStatsPlayerdashboardbygeneralsplitsTables, NbaglStatsPlayerdashboardbygeneralsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbylastngames. `GET https://stats.nba.com/stats/playerdashboardbylastngames` */
+  nbagl_stats_playerdashboardbylastngames: SectionedWrapper<NbaglStatsPlayerdashboardbylastngamesTables | Row[], NbaglStatsPlayerdashboardbylastngamesTables, NbaglStatsPlayerdashboardbylastngamesParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyopponent. `GET https://stats.nba.com/stats/playerdashboardbyopponent` */
+  nbagl_stats_playerdashboardbyopponent: SectionedWrapper<NbaglStatsPlayerdashboardbyopponentTables | Row[], NbaglStatsPlayerdashboardbyopponentTables, NbaglStatsPlayerdashboardbyopponentParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyshootingsplits. `GET https://stats.nba.com/stats/playerdashboardbyshootingsplits` */
+  nbagl_stats_playerdashboardbyshootingsplits: SectionedWrapper<NbaglStatsPlayerdashboardbyshootingsplitsTables | Row[], NbaglStatsPlayerdashboardbyshootingsplitsTables, NbaglStatsPlayerdashboardbyshootingsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyteamperformance. `GET https://stats.nba.com/stats/playerdashboardbyteamperformance` */
+  nbagl_stats_playerdashboardbyteamperformance: SectionedWrapper<NbaglStatsPlayerdashboardbyteamperformanceTables | Row[], NbaglStatsPlayerdashboardbyteamperformanceTables, NbaglStatsPlayerdashboardbyteamperformanceParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyyearoveryear. `GET https://stats.nba.com/stats/playerdashboardbyyearoveryear` */
+  nbagl_stats_playerdashboardbyyearoveryear: SectionedWrapper<NbaglStatsPlayerdashboardbyyearoveryearTables | Row[], NbaglStatsPlayerdashboardbyyearoveryearTables, NbaglStatsPlayerdashboardbyyearoveryearParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerestimatedmetrics. `GET https://stats.nba.com/stats/playerestimatedmetrics` */
+  nbagl_stats_playerestimatedmetrics: SectionedWrapper<NbaglStatsPlayerestimatedmetricsRow[] | ParsedTables, {}, NbaglStatsPlayerestimatedmetricsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerfantasyprofile. `GET https://stats.nba.com/stats/playerfantasyprofile` */
+  nbagl_stats_playerfantasyprofile: SectionedWrapper<NbaglStatsPlayerfantasyprofileTables | Row[], NbaglStatsPlayerfantasyprofileTables, NbaglStatsPlayerfantasyprofileParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerfantasyprofilebargraph. `GET https://stats.nba.com/stats/playerfantasyprofilebargraph` */
+  nbagl_stats_playerfantasyprofilebargraph: SectionedWrapper<NbaglStatsPlayerfantasyprofilebargraphTables | Row[], NbaglStatsPlayerfantasyprofilebargraphTables, NbaglStatsPlayerfantasyprofilebargraphParams>;
+  /** NBA G League Stats API (stats.nba.com) — playergamelog. `GET https://stats.nba.com/stats/playergamelog` */
+  nbagl_stats_playergamelog: SectionedWrapper<NbaglStatsPlayergamelogRow[] | ParsedTables, {}, NbaglStatsPlayergamelogParams>;
+  /** NBA G League Stats API (stats.nba.com) — playergamelogs. `GET https://stats.nba.com/stats/playergamelogs` */
+  nbagl_stats_playergamelogs: SectionedWrapper<NbaglStatsPlayergamelogsRow[] | ParsedTables, {}, NbaglStatsPlayergamelogsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerindex. `GET https://stats.nba.com/stats/playerindex` */
+  nbagl_stats_playerindex: SectionedWrapper<NbaglStatsPlayerindexRow[] | ParsedTables, {}, NbaglStatsPlayerindexParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerprofilev2. `GET https://stats.nba.com/stats/playerprofilev2` */
+  nbagl_stats_playerprofilev2: SectionedWrapper<NbaglStatsPlayerprofilev2Tables | Row[], NbaglStatsPlayerprofilev2Tables, NbaglStatsPlayerprofilev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — playervsplayer. `GET https://stats.nba.com/stats/playervsplayer` */
+  nbagl_stats_playervsplayer: SectionedWrapper<NbaglStatsPlayervsplayerTables | Row[], NbaglStatsPlayervsplayerTables, NbaglStatsPlayervsplayerParams>;
+  /** NBA G League Stats API (stats.nba.com) — scheduleleaguev2. `GET https://stats.nba.com/stats/scheduleleaguev2` */
+  nbagl_stats_scheduleleaguev2: SectionedWrapper<NbaglStatsScheduleleaguev2Row[] | ParsedTables, {}, NbaglStatsScheduleleaguev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — scheduleleaguev2int. `GET https://stats.nba.com/stats/scheduleleaguev2int` */
+  nbagl_stats_scheduleleaguev2int: SectionedWrapper<NbaglStatsScheduleleaguev2intRow[] | ParsedTables, {}, NbaglStatsScheduleleaguev2intParams>;
+  /** NBA G League Stats API (stats.nba.com) — scoreboardv3. `GET https://stats.nba.com/stats/scoreboardv3` */
+  nbagl_stats_scoreboardv3: SectionedWrapper<NbaglStatsScoreboardv3Row[] | ParsedTables, {}, NbaglStatsScoreboardv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — shotchartdetail. `GET https://stats.nba.com/stats/shotchartdetail` */
+  nbagl_stats_shotchartdetail: SectionedWrapper<NbaglStatsShotchartdetailTables | Row[], NbaglStatsShotchartdetailTables, NbaglStatsShotchartdetailParams>;
+  /** NBA G League Stats API (stats.nba.com) — shotchartleaguewide. `GET https://stats.nba.com/stats/shotchartleaguewide` */
+  nbagl_stats_shotchartleaguewide: SectionedWrapper<NbaglStatsShotchartleaguewideRow[] | ParsedTables, {}, NbaglStatsShotchartleaguewideParams>;
+  /** NBA G League Stats API (stats.nba.com) — shotchartlineupdetail. `GET https://stats.nba.com/stats/shotchartlineupdetail` */
+  nbagl_stats_shotchartlineupdetail: SectionedWrapper<NbaglStatsShotchartlineupdetailTables | Row[], NbaglStatsShotchartlineupdetailTables, NbaglStatsShotchartlineupdetailParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyclutch. `GET https://stats.nba.com/stats/teamdashboardbyclutch` */
+  nbagl_stats_teamdashboardbyclutch: SectionedWrapper<NbaglStatsTeamdashboardbyclutchTables | Row[], NbaglStatsTeamdashboardbyclutchTables, NbaglStatsTeamdashboardbyclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbygamesplits. `GET https://stats.nba.com/stats/teamdashboardbygamesplits` */
+  nbagl_stats_teamdashboardbygamesplits: SectionedWrapper<NbaglStatsTeamdashboardbygamesplitsTables | Row[], NbaglStatsTeamdashboardbygamesplitsTables, NbaglStatsTeamdashboardbygamesplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbygeneralsplits. `GET https://stats.nba.com/stats/teamdashboardbygeneralsplits` */
+  nbagl_stats_teamdashboardbygeneralsplits: SectionedWrapper<NbaglStatsTeamdashboardbygeneralsplitsTables | Row[], NbaglStatsTeamdashboardbygeneralsplitsTables, NbaglStatsTeamdashboardbygeneralsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbylastngames. `GET https://stats.nba.com/stats/teamdashboardbylastngames` */
+  nbagl_stats_teamdashboardbylastngames: SectionedWrapper<NbaglStatsTeamdashboardbylastngamesTables | Row[], NbaglStatsTeamdashboardbylastngamesTables, NbaglStatsTeamdashboardbylastngamesParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyopponent. `GET https://stats.nba.com/stats/teamdashboardbyopponent` */
+  nbagl_stats_teamdashboardbyopponent: SectionedWrapper<NbaglStatsTeamdashboardbyopponentTables | Row[], NbaglStatsTeamdashboardbyopponentTables, NbaglStatsTeamdashboardbyopponentParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyshootingsplits. `GET https://stats.nba.com/stats/teamdashboardbyshootingsplits` */
+  nbagl_stats_teamdashboardbyshootingsplits: SectionedWrapper<NbaglStatsTeamdashboardbyshootingsplitsTables | Row[], NbaglStatsTeamdashboardbyshootingsplitsTables, NbaglStatsTeamdashboardbyshootingsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyteamperformance. `GET https://stats.nba.com/stats/teamdashboardbyteamperformance` */
+  nbagl_stats_teamdashboardbyteamperformance: SectionedWrapper<NbaglStatsTeamdashboardbyteamperformanceTables | Row[], NbaglStatsTeamdashboardbyteamperformanceTables, NbaglStatsTeamdashboardbyteamperformanceParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyyearoveryear. `GET https://stats.nba.com/stats/teamdashboardbyyearoveryear` */
+  nbagl_stats_teamdashboardbyyearoveryear: SectionedWrapper<NbaglStatsTeamdashboardbyyearoveryearTables | Row[], NbaglStatsTeamdashboardbyyearoveryearTables, NbaglStatsTeamdashboardbyyearoveryearParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashlineups. `GET https://stats.nba.com/stats/teamdashlineups` */
+  nbagl_stats_teamdashlineups: SectionedWrapper<NbaglStatsTeamdashlineupsTables | Row[], NbaglStatsTeamdashlineupsTables, NbaglStatsTeamdashlineupsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdetails. `GET https://stats.nba.com/stats/teamdetails` */
+  nbagl_stats_teamdetails: SectionedWrapper<NbaglStatsTeamdetailsTables | Row[], NbaglStatsTeamdetailsTables, NbaglStatsTeamdetailsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamestimatedmetrics. `GET https://stats.nba.com/stats/teamestimatedmetrics` */
+  nbagl_stats_teamestimatedmetrics: SectionedWrapper<NbaglStatsTeamestimatedmetricsRow[] | ParsedTables, {}, NbaglStatsTeamestimatedmetricsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamgamelog. `GET https://stats.nba.com/stats/teamgamelog` */
+  nbagl_stats_teamgamelog: SectionedWrapper<NbaglStatsTeamgamelogRow[] | ParsedTables, {}, NbaglStatsTeamgamelogParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamgamelogs. `GET https://stats.nba.com/stats/teamgamelogs` */
+  nbagl_stats_teamgamelogs: SectionedWrapper<NbaglStatsTeamgamelogsRow[] | ParsedTables, {}, NbaglStatsTeamgamelogsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teaminfocommon. `GET https://stats.nba.com/stats/teaminfocommon` */
+  nbagl_stats_teaminfocommon: SectionedWrapper<NbaglStatsTeaminfocommonTables | Row[], NbaglStatsTeaminfocommonTables, NbaglStatsTeaminfocommonParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamplayerdashboard. `GET https://stats.nba.com/stats/teamplayerdashboard` */
+  nbagl_stats_teamplayerdashboard: SectionedWrapper<NbaglStatsTeamplayerdashboardTables | Row[], NbaglStatsTeamplayerdashboardTables, NbaglStatsTeamplayerdashboardParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamplayeronoffdetails. `GET https://stats.nba.com/stats/teamplayeronoffdetails` */
+  nbagl_stats_teamplayeronoffdetails: SectionedWrapper<NbaglStatsTeamplayeronoffdetailsTables | Row[], NbaglStatsTeamplayeronoffdetailsTables, NbaglStatsTeamplayeronoffdetailsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamplayeronoffsummary. `GET https://stats.nba.com/stats/teamplayeronoffsummary` */
+  nbagl_stats_teamplayeronoffsummary: SectionedWrapper<NbaglStatsTeamplayeronoffsummaryTables | Row[], NbaglStatsTeamplayeronoffsummaryTables, NbaglStatsTeamplayeronoffsummaryParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamvsplayer. `GET https://stats.nba.com/stats/teamvsplayer` */
+  nbagl_stats_teamvsplayer: SectionedWrapper<NbaglStatsTeamvsplayerTables | Row[], NbaglStatsTeamvsplayerTables, NbaglStatsTeamvsplayerParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamyearbyyearstats. `GET https://stats.nba.com/stats/teamyearbyyearstats` */
+  nbagl_stats_teamyearbyyearstats: SectionedWrapper<NbaglStatsTeamyearbyyearstatsRow[] | ParsedTables, {}, NbaglStatsTeamyearbyyearstatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — alltimeleadersgrids. `GET https://stats.nba.com/stats/alltimeleadersgrids` */
+  nbaglStatsAlltimeleadersgrids: SectionedWrapper<NbaglStatsAlltimeleadersgridsTables | Row[], NbaglStatsAlltimeleadersgridsTables, NbaglStatsAlltimeleadersgridsParams>;
+  /** NBA G League Stats API (stats.nba.com) — assistleaders. `GET https://stats.nba.com/stats/assistleaders` */
+  nbaglStatsAssistleaders: SectionedWrapper<NbaglStatsAssistleadersRow[] | ParsedTables, {}, NbaglStatsAssistleadersParams>;
+  /** NBA G League Stats API (stats.nba.com) — assisttracker. `GET https://stats.nba.com/stats/assisttracker` */
+  nbaglStatsAssisttracker: SectionedWrapper<NbaglStatsAssisttrackerRow[] | ParsedTables, {}, NbaglStatsAssisttrackerParams>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreadvancedv2. `GET https://stats.nba.com/stats/boxscoreadvancedv2` */
+  nbaglStatsBoxscoreadvancedv2: SectionedWrapper<NbaglStatsBoxscoreadvancedv2Tables | Row[], NbaglStatsBoxscoreadvancedv2Tables, NbaglStatsBoxscoreadvancedv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreadvancedv3. `GET https://stats.nba.com/stats/boxscoreadvancedv3` */
+  nbaglStatsBoxscoreadvancedv3: SectionedWrapper<NbaglStatsBoxscoreadvancedv3Tables | Row[], NbaglStatsBoxscoreadvancedv3Tables, NbaglStatsBoxscoreadvancedv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorefourfactorsv2. `GET https://stats.nba.com/stats/boxscorefourfactorsv2` */
+  nbaglStatsBoxscorefourfactorsv2: SectionedWrapper<NbaglStatsBoxscorefourfactorsv2Tables | Row[], NbaglStatsBoxscorefourfactorsv2Tables, NbaglStatsBoxscorefourfactorsv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorefourfactorsv3. `GET https://stats.nba.com/stats/boxscorefourfactorsv3` */
+  nbaglStatsBoxscorefourfactorsv3: SectionedWrapper<NbaglStatsBoxscorefourfactorsv3Tables | Row[], NbaglStatsBoxscorefourfactorsv3Tables, NbaglStatsBoxscorefourfactorsv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorehustlev2. `GET https://stats.nba.com/stats/boxscorehustlev2` */
+  nbaglStatsBoxscorehustlev2: SectionedWrapper<NbaglStatsBoxscorehustlev2Tables | Row[], NbaglStatsBoxscorehustlev2Tables, NbaglStatsBoxscorehustlev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorematchupsv3. `GET https://stats.nba.com/stats/boxscorematchupsv3` */
+  nbaglStatsBoxscorematchupsv3: SectionedWrapper<NbaglStatsBoxscorematchupsv3Tables | Row[], NbaglStatsBoxscorematchupsv3Tables, NbaglStatsBoxscorematchupsv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoremiscv2. `GET https://stats.nba.com/stats/boxscoremiscv2` */
+  nbaglStatsBoxscoremiscv2: SectionedWrapper<NbaglStatsBoxscoremiscv2Tables | Row[], NbaglStatsBoxscoremiscv2Tables, NbaglStatsBoxscoremiscv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoremiscv3. `GET https://stats.nba.com/stats/boxscoremiscv3` */
+  nbaglStatsBoxscoremiscv3: SectionedWrapper<NbaglStatsBoxscoremiscv3Tables | Row[], NbaglStatsBoxscoremiscv3Tables, NbaglStatsBoxscoremiscv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreplayertrackv3. `GET https://stats.nba.com/stats/boxscoreplayertrackv3` */
+  nbaglStatsBoxscoreplayertrackv3: SectionedWrapper<NbaglStatsBoxscoreplayertrackv3Tables | Row[], NbaglStatsBoxscoreplayertrackv3Tables, NbaglStatsBoxscoreplayertrackv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorescoringv2. `GET https://stats.nba.com/stats/boxscorescoringv2` */
+  nbaglStatsBoxscorescoringv2: SectionedWrapper<NbaglStatsBoxscorescoringv2Tables | Row[], NbaglStatsBoxscorescoringv2Tables, NbaglStatsBoxscorescoringv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscorescoringv3. `GET https://stats.nba.com/stats/boxscorescoringv3` */
+  nbaglStatsBoxscorescoringv3: SectionedWrapper<NbaglStatsBoxscorescoringv3Tables | Row[], NbaglStatsBoxscorescoringv3Tables, NbaglStatsBoxscorescoringv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoresummaryv2. `GET https://stats.nba.com/stats/boxscoresummaryv2` */
+  nbaglStatsBoxscoresummaryv2: SectionedWrapper<NbaglStatsBoxscoresummaryv2Tables | Row[], NbaglStatsBoxscoresummaryv2Tables, NbaglStatsBoxscoresummaryv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoresummaryv3. `GET https://stats.nba.com/stats/boxscoresummaryv3` */
+  nbaglStatsBoxscoresummaryv3: SectionedWrapper<NbaglStatsBoxscoresummaryv3Tables | Row[], NbaglStatsBoxscoresummaryv3Tables, NbaglStatsBoxscoresummaryv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoretraditionalv2. `GET https://stats.nba.com/stats/boxscoretraditionalv2` */
+  nbaglStatsBoxscoretraditionalv2: SectionedWrapper<NbaglStatsBoxscoretraditionalv2Tables | Row[], NbaglStatsBoxscoretraditionalv2Tables, NbaglStatsBoxscoretraditionalv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoretraditionalv3. `GET https://stats.nba.com/stats/boxscoretraditionalv3` */
+  nbaglStatsBoxscoretraditionalv3: SectionedWrapper<NbaglStatsBoxscoretraditionalv3Tables | Row[], NbaglStatsBoxscoretraditionalv3Tables, NbaglStatsBoxscoretraditionalv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreusagev2. `GET https://stats.nba.com/stats/boxscoreusagev2` */
+  nbaglStatsBoxscoreusagev2: SectionedWrapper<NbaglStatsBoxscoreusagev2Tables | Row[], NbaglStatsBoxscoreusagev2Tables, NbaglStatsBoxscoreusagev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — boxscoreusagev3. `GET https://stats.nba.com/stats/boxscoreusagev3` */
+  nbaglStatsBoxscoreusagev3: SectionedWrapper<NbaglStatsBoxscoreusagev3Tables | Row[], NbaglStatsBoxscoreusagev3Tables, NbaglStatsBoxscoreusagev3Params>;
+  /** NBA G League Stats API (stats.nba.com) — commonallplayers. `GET https://stats.nba.com/stats/commonallplayers` */
+  nbaglStatsCommonallplayers: SectionedWrapper<NbaglStatsCommonallplayersRow[] | ParsedTables, {}, NbaglStatsCommonallplayersParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonplayerinfo. `GET https://stats.nba.com/stats/commonplayerinfo` */
+  nbaglStatsCommonplayerinfo: SectionedWrapper<NbaglStatsCommonplayerinfoTables | Row[], NbaglStatsCommonplayerinfoTables, NbaglStatsCommonplayerinfoParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonplayoffseries. `GET https://stats.nba.com/stats/commonplayoffseries` */
+  nbaglStatsCommonplayoffseries: SectionedWrapper<NbaglStatsCommonplayoffseriesRow[] | ParsedTables, {}, NbaglStatsCommonplayoffseriesParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonteamroster. `GET https://stats.nba.com/stats/commonteamroster` */
+  nbaglStatsCommonteamroster: SectionedWrapper<NbaglStatsCommonteamrosterTables | Row[], NbaglStatsCommonteamrosterTables, NbaglStatsCommonteamrosterParams>;
+  /** NBA G League Stats API (stats.nba.com) — commonteamyears. `GET https://stats.nba.com/stats/commonteamyears` */
+  nbaglStatsCommonteamyears: SectionedWrapper<NbaglStatsCommonteamyearsRow[] | ParsedTables, {}, NbaglStatsCommonteamyearsParams>;
+  /** NBA G League Stats API (stats.nba.com) — cumestatsteam. `GET https://stats.nba.com/stats/cumestatsteam` */
+  nbaglStatsCumestatsteam: SectionedWrapper<NbaglStatsCumestatsteamTables | Row[], NbaglStatsCumestatsteamTables, NbaglStatsCumestatsteamParams>;
+  /** NBA G League Stats API (stats.nba.com) — draftcombinestats. `GET https://stats.nba.com/stats/draftcombinestats` */
+  nbaglStatsDraftcombinestats: SectionedWrapper<NbaglStatsDraftcombinestatsRow[] | ParsedTables, {}, NbaglStatsDraftcombinestatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — fantasywidget. `GET https://stats.nba.com/stats/fantasywidget` */
+  nbaglStatsFantasywidget: SectionedWrapper<NbaglStatsFantasywidgetRow[] | ParsedTables, {}, NbaglStatsFantasywidgetParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchisehistory. `GET https://stats.nba.com/stats/franchisehistory` */
+  nbaglStatsFranchisehistory: SectionedWrapper<NbaglStatsFranchisehistoryTables | Row[], NbaglStatsFranchisehistoryTables, NbaglStatsFranchisehistoryParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchiseleaders. `GET https://stats.nba.com/stats/franchiseleaders` */
+  nbaglStatsFranchiseleaders: SectionedWrapper<NbaglStatsFranchiseleadersRow[] | ParsedTables, {}, NbaglStatsFranchiseleadersParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchiseleaderswrank. `GET https://stats.nba.com/stats/franchiseleaderswrank` */
+  nbaglStatsFranchiseleaderswrank: SectionedWrapper<NbaglStatsFranchiseleaderswrankRow[] | ParsedTables, {}, NbaglStatsFranchiseleaderswrankParams>;
+  /** NBA G League Stats API (stats.nba.com) — franchiseplayers. `GET https://stats.nba.com/stats/franchiseplayers` */
+  nbaglStatsFranchiseplayers: SectionedWrapper<NbaglStatsFranchiseplayersRow[] | ParsedTables, {}, NbaglStatsFranchiseplayersParams>;
+  /** NBA G League Stats API (stats.nba.com) — gamerotation. `GET https://stats.nba.com/stats/gamerotation` */
+  nbaglStatsGamerotation: SectionedWrapper<NbaglStatsGamerotationTables | Row[], NbaglStatsGamerotationTables, NbaglStatsGamerotationParams>;
+  /** NBA G League Stats API (stats.nba.com) — homepagev2. `GET https://stats.nba.com/stats/homepagev2` */
+  nbaglStatsHomepagev2: SectionedWrapper<NbaglStatsHomepagev2Tables | Row[], NbaglStatsHomepagev2Tables, NbaglStatsHomepagev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — hustlestatsboxscore. `GET https://stats.nba.com/stats/hustlestatsboxscore` */
+  nbaglStatsHustlestatsboxscore: SectionedWrapper<NbaglStatsHustlestatsboxscoreTables | Row[], NbaglStatsHustlestatsboxscoreTables, NbaglStatsHustlestatsboxscoreParams>;
+  /** NBA G League Stats API (stats.nba.com) — infographicfanduelplayer. `GET https://stats.nba.com/stats/infographicfanduelplayer` */
+  nbaglStatsInfographicfanduelplayer: SectionedWrapper<NbaglStatsInfographicfanduelplayerRow[] | ParsedTables, {}, NbaglStatsInfographicfanduelplayerParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaderstiles. `GET https://stats.nba.com/stats/leaderstiles` */
+  nbaglStatsLeaderstiles: SectionedWrapper<NbaglStatsLeaderstilesTables | Row[], NbaglStatsLeaderstilesTables, NbaglStatsLeaderstilesParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashlineups. `GET https://stats.nba.com/stats/leaguedashlineups` */
+  nbaglStatsLeaguedashlineups: SectionedWrapper<NbaglStatsLeaguedashlineupsRow[] | ParsedTables, {}, NbaglStatsLeaguedashlineupsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayerbiostats. `GET https://stats.nba.com/stats/leaguedashplayerbiostats` */
+  nbaglStatsLeaguedashplayerbiostats: SectionedWrapper<NbaglStatsLeaguedashplayerbiostatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerbiostatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayerclutch. `GET https://stats.nba.com/stats/leaguedashplayerclutch` */
+  nbaglStatsLeaguedashplayerclutch: SectionedWrapper<NbaglStatsLeaguedashplayerclutchRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayershotlocations. `GET https://stats.nba.com/stats/leaguedashplayershotlocations` */
+  nbaglStatsLeaguedashplayershotlocations: SectionedWrapper<NbaglStatsLeaguedashplayershotlocationsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayershotlocationsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashplayerstats. `GET https://stats.nba.com/stats/leaguedashplayerstats` */
+  nbaglStatsLeaguedashplayerstats: SectionedWrapper<NbaglStatsLeaguedashplayerstatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerstatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashteamclutch. `GET https://stats.nba.com/stats/leaguedashteamclutch` */
+  nbaglStatsLeaguedashteamclutch: SectionedWrapper<NbaglStatsLeaguedashteamclutchRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashteamshotlocations. `GET https://stats.nba.com/stats/leaguedashteamshotlocations` */
+  nbaglStatsLeaguedashteamshotlocations: SectionedWrapper<NbaglStatsLeaguedashteamshotlocationsRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamshotlocationsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguedashteamstats. `GET https://stats.nba.com/stats/leaguedashteamstats` */
+  nbaglStatsLeaguedashteamstats: SectionedWrapper<NbaglStatsLeaguedashteamstatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamstatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguegamelog. `GET https://stats.nba.com/stats/leaguegamelog` */
+  nbaglStatsLeaguegamelog: SectionedWrapper<NbaglStatsLeaguegamelogRow[] | ParsedTables, {}, NbaglStatsLeaguegamelogParams>;
+  /** NBA G League Stats API (stats.nba.com) — leagueleaders. `GET https://stats.nba.com/stats/leagueleaders` */
+  nbaglStatsLeagueleaders: SectionedWrapper<NbaglStatsLeagueleadersRow[] | ParsedTables, {}, NbaglStatsLeagueleadersParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguelineupviz. `GET https://stats.nba.com/stats/leaguelineupviz` */
+  nbaglStatsLeaguelineupviz: SectionedWrapper<NbaglStatsLeaguelineupvizRow[] | ParsedTables, {}, NbaglStatsLeaguelineupvizParams>;
+  /** NBA G League Stats API (stats.nba.com) — leagueplayerondetails. `GET https://stats.nba.com/stats/leagueplayerondetails` */
+  nbaglStatsLeagueplayerondetails: SectionedWrapper<NbaglStatsLeagueplayerondetailsRow[] | ParsedTables, {}, NbaglStatsLeagueplayerondetailsParams>;
+  /** NBA G League Stats API (stats.nba.com) — leaguestandingsv3. `GET https://stats.nba.com/stats/leaguestandingsv3` */
+  nbaglStatsLeaguestandingsv3: SectionedWrapper<NbaglStatsLeaguestandingsv3Row[] | ParsedTables, {}, NbaglStatsLeaguestandingsv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — playbyplayv2. `GET https://stats.nba.com/stats/playbyplayv2` */
+  nbaglStatsPlaybyplayv2: SectionedWrapper<NbaglStatsPlaybyplayv2Tables | Row[], NbaglStatsPlaybyplayv2Tables, NbaglStatsPlaybyplayv2Params>;
+  /** NBA G League Stats API (stats.nba.com) — playbyplayv3. `GET https://stats.nba.com/stats/playbyplayv3` */
+  nbaglStatsPlaybyplayv3: SectionedWrapper<NbaglStatsPlaybyplayv3Row[] | ParsedTables, {}, NbaglStatsPlaybyplayv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — playercareerstats. `GET https://stats.nba.com/stats/playercareerstats` */
+  nbaglStatsPlayercareerstats: SectionedWrapper<NbaglStatsPlayercareerstatsTables | Row[], NbaglStatsPlayercareerstatsTables, NbaglStatsPlayercareerstatsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyclutch. `GET https://stats.nba.com/stats/playerdashboardbyclutch` */
+  nbaglStatsPlayerdashboardbyclutch: SectionedWrapper<NbaglStatsPlayerdashboardbyclutchTables | Row[], NbaglStatsPlayerdashboardbyclutchTables, NbaglStatsPlayerdashboardbyclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbygamesplits. `GET https://stats.nba.com/stats/playerdashboardbygamesplits` */
+  nbaglStatsPlayerdashboardbygamesplits: SectionedWrapper<NbaglStatsPlayerdashboardbygamesplitsTables | Row[], NbaglStatsPlayerdashboardbygamesplitsTables, NbaglStatsPlayerdashboardbygamesplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbygeneralsplits. `GET https://stats.nba.com/stats/playerdashboardbygeneralsplits` */
+  nbaglStatsPlayerdashboardbygeneralsplits: SectionedWrapper<NbaglStatsPlayerdashboardbygeneralsplitsTables | Row[], NbaglStatsPlayerdashboardbygeneralsplitsTables, NbaglStatsPlayerdashboardbygeneralsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbylastngames. `GET https://stats.nba.com/stats/playerdashboardbylastngames` */
+  nbaglStatsPlayerdashboardbylastngames: SectionedWrapper<NbaglStatsPlayerdashboardbylastngamesTables | Row[], NbaglStatsPlayerdashboardbylastngamesTables, NbaglStatsPlayerdashboardbylastngamesParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyopponent. `GET https://stats.nba.com/stats/playerdashboardbyopponent` */
+  nbaglStatsPlayerdashboardbyopponent: SectionedWrapper<NbaglStatsPlayerdashboardbyopponentTables | Row[], NbaglStatsPlayerdashboardbyopponentTables, NbaglStatsPlayerdashboardbyopponentParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyshootingsplits. `GET https://stats.nba.com/stats/playerdashboardbyshootingsplits` */
+  nbaglStatsPlayerdashboardbyshootingsplits: SectionedWrapper<NbaglStatsPlayerdashboardbyshootingsplitsTables | Row[], NbaglStatsPlayerdashboardbyshootingsplitsTables, NbaglStatsPlayerdashboardbyshootingsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyteamperformance. `GET https://stats.nba.com/stats/playerdashboardbyteamperformance` */
+  nbaglStatsPlayerdashboardbyteamperformance: SectionedWrapper<NbaglStatsPlayerdashboardbyteamperformanceTables | Row[], NbaglStatsPlayerdashboardbyteamperformanceTables, NbaglStatsPlayerdashboardbyteamperformanceParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerdashboardbyyearoveryear. `GET https://stats.nba.com/stats/playerdashboardbyyearoveryear` */
+  nbaglStatsPlayerdashboardbyyearoveryear: SectionedWrapper<NbaglStatsPlayerdashboardbyyearoveryearTables | Row[], NbaglStatsPlayerdashboardbyyearoveryearTables, NbaglStatsPlayerdashboardbyyearoveryearParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerestimatedmetrics. `GET https://stats.nba.com/stats/playerestimatedmetrics` */
+  nbaglStatsPlayerestimatedmetrics: SectionedWrapper<NbaglStatsPlayerestimatedmetricsRow[] | ParsedTables, {}, NbaglStatsPlayerestimatedmetricsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerfantasyprofile. `GET https://stats.nba.com/stats/playerfantasyprofile` */
+  nbaglStatsPlayerfantasyprofile: SectionedWrapper<NbaglStatsPlayerfantasyprofileTables | Row[], NbaglStatsPlayerfantasyprofileTables, NbaglStatsPlayerfantasyprofileParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerfantasyprofilebargraph. `GET https://stats.nba.com/stats/playerfantasyprofilebargraph` */
+  nbaglStatsPlayerfantasyprofilebargraph: SectionedWrapper<NbaglStatsPlayerfantasyprofilebargraphTables | Row[], NbaglStatsPlayerfantasyprofilebargraphTables, NbaglStatsPlayerfantasyprofilebargraphParams>;
+  /** NBA G League Stats API (stats.nba.com) — playergamelog. `GET https://stats.nba.com/stats/playergamelog` */
+  nbaglStatsPlayergamelog: SectionedWrapper<NbaglStatsPlayergamelogRow[] | ParsedTables, {}, NbaglStatsPlayergamelogParams>;
+  /** NBA G League Stats API (stats.nba.com) — playergamelogs. `GET https://stats.nba.com/stats/playergamelogs` */
+  nbaglStatsPlayergamelogs: SectionedWrapper<NbaglStatsPlayergamelogsRow[] | ParsedTables, {}, NbaglStatsPlayergamelogsParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerindex. `GET https://stats.nba.com/stats/playerindex` */
+  nbaglStatsPlayerindex: SectionedWrapper<NbaglStatsPlayerindexRow[] | ParsedTables, {}, NbaglStatsPlayerindexParams>;
+  /** NBA G League Stats API (stats.nba.com) — playerprofilev2. `GET https://stats.nba.com/stats/playerprofilev2` */
+  nbaglStatsPlayerprofilev2: SectionedWrapper<NbaglStatsPlayerprofilev2Tables | Row[], NbaglStatsPlayerprofilev2Tables, NbaglStatsPlayerprofilev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — playervsplayer. `GET https://stats.nba.com/stats/playervsplayer` */
+  nbaglStatsPlayervsplayer: SectionedWrapper<NbaglStatsPlayervsplayerTables | Row[], NbaglStatsPlayervsplayerTables, NbaglStatsPlayervsplayerParams>;
+  /** NBA G League Stats API (stats.nba.com) — scheduleleaguev2. `GET https://stats.nba.com/stats/scheduleleaguev2` */
+  nbaglStatsScheduleleaguev2: SectionedWrapper<NbaglStatsScheduleleaguev2Row[] | ParsedTables, {}, NbaglStatsScheduleleaguev2Params>;
+  /** NBA G League Stats API (stats.nba.com) — scheduleleaguev2int. `GET https://stats.nba.com/stats/scheduleleaguev2int` */
+  nbaglStatsScheduleleaguev2int: SectionedWrapper<NbaglStatsScheduleleaguev2intRow[] | ParsedTables, {}, NbaglStatsScheduleleaguev2intParams>;
+  /** NBA G League Stats API (stats.nba.com) — scoreboardv3. `GET https://stats.nba.com/stats/scoreboardv3` */
+  nbaglStatsScoreboardv3: SectionedWrapper<NbaglStatsScoreboardv3Row[] | ParsedTables, {}, NbaglStatsScoreboardv3Params>;
+  /** NBA G League Stats API (stats.nba.com) — shotchartdetail. `GET https://stats.nba.com/stats/shotchartdetail` */
+  nbaglStatsShotchartdetail: SectionedWrapper<NbaglStatsShotchartdetailTables | Row[], NbaglStatsShotchartdetailTables, NbaglStatsShotchartdetailParams>;
+  /** NBA G League Stats API (stats.nba.com) — shotchartleaguewide. `GET https://stats.nba.com/stats/shotchartleaguewide` */
+  nbaglStatsShotchartleaguewide: SectionedWrapper<NbaglStatsShotchartleaguewideRow[] | ParsedTables, {}, NbaglStatsShotchartleaguewideParams>;
+  /** NBA G League Stats API (stats.nba.com) — shotchartlineupdetail. `GET https://stats.nba.com/stats/shotchartlineupdetail` */
+  nbaglStatsShotchartlineupdetail: SectionedWrapper<NbaglStatsShotchartlineupdetailTables | Row[], NbaglStatsShotchartlineupdetailTables, NbaglStatsShotchartlineupdetailParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyclutch. `GET https://stats.nba.com/stats/teamdashboardbyclutch` */
+  nbaglStatsTeamdashboardbyclutch: SectionedWrapper<NbaglStatsTeamdashboardbyclutchTables | Row[], NbaglStatsTeamdashboardbyclutchTables, NbaglStatsTeamdashboardbyclutchParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbygamesplits. `GET https://stats.nba.com/stats/teamdashboardbygamesplits` */
+  nbaglStatsTeamdashboardbygamesplits: SectionedWrapper<NbaglStatsTeamdashboardbygamesplitsTables | Row[], NbaglStatsTeamdashboardbygamesplitsTables, NbaglStatsTeamdashboardbygamesplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbygeneralsplits. `GET https://stats.nba.com/stats/teamdashboardbygeneralsplits` */
+  nbaglStatsTeamdashboardbygeneralsplits: SectionedWrapper<NbaglStatsTeamdashboardbygeneralsplitsTables | Row[], NbaglStatsTeamdashboardbygeneralsplitsTables, NbaglStatsTeamdashboardbygeneralsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbylastngames. `GET https://stats.nba.com/stats/teamdashboardbylastngames` */
+  nbaglStatsTeamdashboardbylastngames: SectionedWrapper<NbaglStatsTeamdashboardbylastngamesTables | Row[], NbaglStatsTeamdashboardbylastngamesTables, NbaglStatsTeamdashboardbylastngamesParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyopponent. `GET https://stats.nba.com/stats/teamdashboardbyopponent` */
+  nbaglStatsTeamdashboardbyopponent: SectionedWrapper<NbaglStatsTeamdashboardbyopponentTables | Row[], NbaglStatsTeamdashboardbyopponentTables, NbaglStatsTeamdashboardbyopponentParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyshootingsplits. `GET https://stats.nba.com/stats/teamdashboardbyshootingsplits` */
+  nbaglStatsTeamdashboardbyshootingsplits: SectionedWrapper<NbaglStatsTeamdashboardbyshootingsplitsTables | Row[], NbaglStatsTeamdashboardbyshootingsplitsTables, NbaglStatsTeamdashboardbyshootingsplitsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyteamperformance. `GET https://stats.nba.com/stats/teamdashboardbyteamperformance` */
+  nbaglStatsTeamdashboardbyteamperformance: SectionedWrapper<NbaglStatsTeamdashboardbyteamperformanceTables | Row[], NbaglStatsTeamdashboardbyteamperformanceTables, NbaglStatsTeamdashboardbyteamperformanceParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashboardbyyearoveryear. `GET https://stats.nba.com/stats/teamdashboardbyyearoveryear` */
+  nbaglStatsTeamdashboardbyyearoveryear: SectionedWrapper<NbaglStatsTeamdashboardbyyearoveryearTables | Row[], NbaglStatsTeamdashboardbyyearoveryearTables, NbaglStatsTeamdashboardbyyearoveryearParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdashlineups. `GET https://stats.nba.com/stats/teamdashlineups` */
+  nbaglStatsTeamdashlineups: SectionedWrapper<NbaglStatsTeamdashlineupsTables | Row[], NbaglStatsTeamdashlineupsTables, NbaglStatsTeamdashlineupsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamdetails. `GET https://stats.nba.com/stats/teamdetails` */
+  nbaglStatsTeamdetails: SectionedWrapper<NbaglStatsTeamdetailsTables | Row[], NbaglStatsTeamdetailsTables, NbaglStatsTeamdetailsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamestimatedmetrics. `GET https://stats.nba.com/stats/teamestimatedmetrics` */
+  nbaglStatsTeamestimatedmetrics: SectionedWrapper<NbaglStatsTeamestimatedmetricsRow[] | ParsedTables, {}, NbaglStatsTeamestimatedmetricsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamgamelog. `GET https://stats.nba.com/stats/teamgamelog` */
+  nbaglStatsTeamgamelog: SectionedWrapper<NbaglStatsTeamgamelogRow[] | ParsedTables, {}, NbaglStatsTeamgamelogParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamgamelogs. `GET https://stats.nba.com/stats/teamgamelogs` */
+  nbaglStatsTeamgamelogs: SectionedWrapper<NbaglStatsTeamgamelogsRow[] | ParsedTables, {}, NbaglStatsTeamgamelogsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teaminfocommon. `GET https://stats.nba.com/stats/teaminfocommon` */
+  nbaglStatsTeaminfocommon: SectionedWrapper<NbaglStatsTeaminfocommonTables | Row[], NbaglStatsTeaminfocommonTables, NbaglStatsTeaminfocommonParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamplayerdashboard. `GET https://stats.nba.com/stats/teamplayerdashboard` */
+  nbaglStatsTeamplayerdashboard: SectionedWrapper<NbaglStatsTeamplayerdashboardTables | Row[], NbaglStatsTeamplayerdashboardTables, NbaglStatsTeamplayerdashboardParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamplayeronoffdetails. `GET https://stats.nba.com/stats/teamplayeronoffdetails` */
+  nbaglStatsTeamplayeronoffdetails: SectionedWrapper<NbaglStatsTeamplayeronoffdetailsTables | Row[], NbaglStatsTeamplayeronoffdetailsTables, NbaglStatsTeamplayeronoffdetailsParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamplayeronoffsummary. `GET https://stats.nba.com/stats/teamplayeronoffsummary` */
+  nbaglStatsTeamplayeronoffsummary: SectionedWrapper<NbaglStatsTeamplayeronoffsummaryTables | Row[], NbaglStatsTeamplayeronoffsummaryTables, NbaglStatsTeamplayeronoffsummaryParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamvsplayer. `GET https://stats.nba.com/stats/teamvsplayer` */
+  nbaglStatsTeamvsplayer: SectionedWrapper<NbaglStatsTeamvsplayerTables | Row[], NbaglStatsTeamvsplayerTables, NbaglStatsTeamvsplayerParams>;
+  /** NBA G League Stats API (stats.nba.com) — teamyearbyyearstats. `GET https://stats.nba.com/stats/teamyearbyyearstats` */
+  nbaglStatsTeamyearbyyearstats: SectionedWrapper<NbaglStatsTeamyearbyyearstatsRow[] | ParsedTables, {}, NbaglStatsTeamyearbyyearstatsParams>;
 }
 
 /** The generated wrappers of `sdv.nbasl_ca` (and their deprecated pre-v4 names). */
@@ -20096,6 +26953,130 @@ export interface NblWrappers {
   espnNblVenue: Wrapper<Row[], EspnVenueParams>;
   /** NBL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/venues` */
   espnNblVenues: Wrapper<Row[], EspnVenuesParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nbl_rosetta_match: Wrapper<Row[], NblRosettaMatchParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match by id. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}` */
+  nbl_rosetta_match_by_id: Wrapper<Row[], NblRosettaMatchByIdParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match pbp. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nbl_rosetta_match_pbp: Wrapper<Row[], NblRosettaMatchPbpParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match player box. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nbl_rosetta_match_player_box: Wrapper<Row[], NblRosettaMatchPlayerBoxParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match player period box. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nbl_rosetta_match_player_period_box: Wrapper<Row[], NblRosettaMatchPlayerPeriodBoxParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match team box. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nbl_rosetta_match_team_box: Wrapper<Row[], NblRosettaMatchTeamBoxParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — matches. `GET https://prod.rosetta.nbl.com.au/get/{org}/matches/in/season/{season}/{season_type}` */
+  nbl_rosetta_matches: Wrapper<Row[], NblRosettaMatchesParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — next match. `GET https://prod.rosetta.nbl.com.au/get/next/match/for/{org}/{season}` */
+  nbl_rosetta_next_match: Wrapper<Row[], NblRosettaNextMatchParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — next match team. `GET https://prod.rosetta.nbl.com.au/get/next/match/for/team/{team_code}/{org}/{season}` */
+  nbl_rosetta_next_match_team: Wrapper<Row[], NblRosettaNextMatchTeamParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — next matches. `GET https://prod.rosetta.nbl.com.au/get/next/matches/for/teams/in/{org}/{season}` */
+  nbl_rosetta_next_matches: Wrapper<Row[], NblRosettaNextMatchesParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — outcomes. `GET https://prod.rosetta.nbl.com.au/get/match/outcomes/for/{org}/teams/in/season/{season}/{season_type}` */
+  nbl_rosetta_outcomes: Wrapper<Row[], NblRosettaOutcomesParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — player game log. `GET https://prod.rosetta.nbl.com.au/get/{org}/player_boxscores/for/{player_id}/in/season/{season}/regular` */
+  nbl_rosetta_player_game_log: Wrapper<Row[], NblRosettaPlayerGameLogParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — player stats. `GET https://prod.rosetta.nbl.com.au/get/{org}/statistics/for/player/{player_id}` */
+  nbl_rosetta_player_stats: Wrapper<Row[], NblRosettaPlayerStatsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — players. `GET https://prod.rosetta.nbl.com.au/get/{org}/players/in/season/{season}` */
+  nbl_rosetta_players: Wrapper<Row[], NblRosettaPlayersParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — seasons. `GET https://prod.rosetta.nbl.com.au/get/{org}/seasons` */
+  nbl_rosetta_seasons: Wrapper<Row[], NblRosettaSeasonsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — seasons current. `GET https://prod.rosetta.nbl.com.au/get/{org}/seasons/current` */
+  nbl_rosetta_seasons_current: Wrapper<Row[], NblRosettaSeasonsCurrentParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — standings. `GET https://prod.rosetta.nbl.com.au/get/{org}/standings/{season}/regular` */
+  nbl_rosetta_standings: Wrapper<Row[], NblRosettaStandingsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — stats leaders. `GET https://prod.rosetta.nbl.com.au/get/{org}/stats/leaders/for/season/id/{season_id}` */
+  nbl_rosetta_stats_leaders: Wrapper<Row[], NblRosettaStatsLeadersParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — team players. `GET https://prod.rosetta.nbl.com.au/get/{org}/players/for/team/{team_id}/in/season/{season}` */
+  nbl_rosetta_team_players: Wrapper<Row[], NblRosettaTeamPlayersParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — team stats. `GET https://prod.rosetta.nbl.com.au/get/{org}/team/stats/for/season/{season}/regular` */
+  nbl_rosetta_team_stats: Wrapper<Row[], NblRosettaTeamStatsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — team stats leaders. `GET https://prod.rosetta.nbl.com.au/get/{org}/stats/leaders/for/season/id/{season_id}/team/{team_code}` */
+  nbl_rosetta_team_stats_leaders: Wrapper<Row[], NblRosettaTeamStatsLeadersParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — teams. `GET https://prod.rosetta.nbl.com.au/get/{org}/teams` */
+  nbl_rosetta_teams: Wrapper<Row[], NblRosettaTeamsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nblRosettaMatch: Wrapper<Row[], NblRosettaMatchParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match by id. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}` */
+  nblRosettaMatchById: Wrapper<Row[], NblRosettaMatchByIdParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — matches. `GET https://prod.rosetta.nbl.com.au/get/{org}/matches/in/season/{season}/{season_type}` */
+  nblRosettaMatches: Wrapper<Row[], NblRosettaMatchesParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match pbp. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nblRosettaMatchPbp: Wrapper<Row[], NblRosettaMatchPbpParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match player box. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nblRosettaMatchPlayerBox: Wrapper<Row[], NblRosettaMatchPlayerBoxParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match player period box. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nblRosettaMatchPlayerPeriodBox: Wrapper<Row[], NblRosettaMatchPlayerPeriodBoxParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — match team box. `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all` */
+  nblRosettaMatchTeamBox: Wrapper<Row[], NblRosettaMatchTeamBoxParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — next match. `GET https://prod.rosetta.nbl.com.au/get/next/match/for/{org}/{season}` */
+  nblRosettaNextMatch: Wrapper<Row[], NblRosettaNextMatchParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — next matches. `GET https://prod.rosetta.nbl.com.au/get/next/matches/for/teams/in/{org}/{season}` */
+  nblRosettaNextMatches: Wrapper<Row[], NblRosettaNextMatchesParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — next match team. `GET https://prod.rosetta.nbl.com.au/get/next/match/for/team/{team_code}/{org}/{season}` */
+  nblRosettaNextMatchTeam: Wrapper<Row[], NblRosettaNextMatchTeamParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — outcomes. `GET https://prod.rosetta.nbl.com.au/get/match/outcomes/for/{org}/teams/in/season/{season}/{season_type}` */
+  nblRosettaOutcomes: Wrapper<Row[], NblRosettaOutcomesParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — player game log. `GET https://prod.rosetta.nbl.com.au/get/{org}/player_boxscores/for/{player_id}/in/season/{season}/regular` */
+  nblRosettaPlayerGameLog: Wrapper<Row[], NblRosettaPlayerGameLogParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — players. `GET https://prod.rosetta.nbl.com.au/get/{org}/players/in/season/{season}` */
+  nblRosettaPlayers: Wrapper<Row[], NblRosettaPlayersParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — player stats. `GET https://prod.rosetta.nbl.com.au/get/{org}/statistics/for/player/{player_id}` */
+  nblRosettaPlayerStats: Wrapper<Row[], NblRosettaPlayerStatsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — seasons. `GET https://prod.rosetta.nbl.com.au/get/{org}/seasons` */
+  nblRosettaSeasons: Wrapper<Row[], NblRosettaSeasonsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — seasons current. `GET https://prod.rosetta.nbl.com.au/get/{org}/seasons/current` */
+  nblRosettaSeasonsCurrent: Wrapper<Row[], NblRosettaSeasonsCurrentParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — standings. `GET https://prod.rosetta.nbl.com.au/get/{org}/standings/{season}/regular` */
+  nblRosettaStandings: Wrapper<Row[], NblRosettaStandingsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — stats leaders. `GET https://prod.rosetta.nbl.com.au/get/{org}/stats/leaders/for/season/id/{season_id}` */
+  nblRosettaStatsLeaders: Wrapper<Row[], NblRosettaStatsLeadersParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — team players. `GET https://prod.rosetta.nbl.com.au/get/{org}/players/for/team/{team_id}/in/season/{season}` */
+  nblRosettaTeamPlayers: Wrapper<Row[], NblRosettaTeamPlayersParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — teams. `GET https://prod.rosetta.nbl.com.au/get/{org}/teams` */
+  nblRosettaTeams: Wrapper<Row[], NblRosettaTeamsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — team stats. `GET https://prod.rosetta.nbl.com.au/get/{org}/team/stats/for/season/{season}/regular` */
+  nblRosettaTeamStats: Wrapper<Row[], NblRosettaTeamStatsParams>;
+  /** NBL Rosetta proxy (NBL, WNBL, NBL1) — team stats leaders. `GET https://prod.rosetta.nbl.com.au/get/{org}/stats/leaders/for/season/id/{season_id}/team/{team_code}` */
+  nblRosettaTeamStatsLeaders: Wrapper<Row[], NblRosettaTeamStatsLeadersParams>;
+}
+
+/** The generated wrappers of `sdv.ncaa_gql` (and their deprecated pre-v4 names). */
+export interface NcaaGqlWrappers {
+  /** NCAA.com scoreboard GraphQL — boxscore. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_boxscore: Wrapper<Row[], NcaaGqlBoxscoreParams>;
+  /** NCAA.com scoreboard GraphQL — championship. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_championship: Wrapper<Row[], NcaaGqlChampionshipParams>;
+  /** NCAA.com scoreboard GraphQL — game. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_game: Wrapper<Row[], NcaaGqlGameParams>;
+  /** NCAA.com scoreboard GraphQL — pbp. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_pbp: Wrapper<Row[], NcaaGqlPbpParams>;
+  /** NCAA.com scoreboard GraphQL — schedule dates. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_schedule_dates: Wrapper<Row[], NcaaGqlScheduleDatesParams>;
+  /** NCAA.com scoreboard GraphQL — scoreboard. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_scoreboard: Wrapper<Row[], NcaaGqlScoreboardParams>;
+  /** NCAA.com scoreboard GraphQL — scoring summary. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_scoring_summary: Wrapper<Row[], NcaaGqlScoringSummaryParams>;
+  /** NCAA.com scoreboard GraphQL — team stats. `GET https://sdataprod.ncaa.com/` */
+  ncaa_gql_team_stats: Wrapper<Row[], NcaaGqlTeamStatsParams>;
+  /** NCAA.com scoreboard GraphQL — boxscore. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlBoxscore: Wrapper<Row[], NcaaGqlBoxscoreParams>;
+  /** NCAA.com scoreboard GraphQL — championship. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlChampionship: Wrapper<Row[], NcaaGqlChampionshipParams>;
+  /** NCAA.com scoreboard GraphQL — game. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlGame: Wrapper<Row[], NcaaGqlGameParams>;
+  /** NCAA.com scoreboard GraphQL — pbp. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlPbp: Wrapper<Row[], NcaaGqlPbpParams>;
+  /** NCAA.com scoreboard GraphQL — schedule dates. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlScheduleDates: Wrapper<Row[], NcaaGqlScheduleDatesParams>;
+  /** NCAA.com scoreboard GraphQL — scoreboard. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlScoreboard: Wrapper<Row[], NcaaGqlScoreboardParams>;
+  /** NCAA.com scoreboard GraphQL — scoring summary. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlScoringSummary: Wrapper<Row[], NcaaGqlScoringSummaryParams>;
+  /** NCAA.com scoreboard GraphQL — team stats. `GET https://sdataprod.ncaa.com/` */
+  ncaaGqlTeamStats: Wrapper<Row[], NcaaGqlTeamStatsParams>;
 }
 
 /** The generated wrappers of `sdv.nfl` (and their deprecated pre-v4 names). */
@@ -20814,6 +27795,32 @@ export interface NflWrappers {
   nfl_live_player_statistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** NFL.com Shield API — live team statistics. `GET https://api.nfl.com/football/v2/stats/live/team-statistics/{game_id}` */
   nfl_live_team_statistics: Wrapper<Row[], NflLiveTeamStatisticsParams>;
+  /** NFL.com team trends — coaches. `GET https://api.nfl.com/ngs-trends/trends/coaches` */
+  nfl_ngs_trends_coaches: Wrapper<Row[], NflNgsTrendsCoachesParams>;
+  /** NFL.com team trends — insights. `GET https://api.nfl.com/ngs-trends/trends/insights` */
+  nfl_ngs_trends_insights: Wrapper<Row[], NflNgsTrendsInsightsParams>;
+  /** NFL.com team trends — league changes. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  nfl_ngs_trends_league_changes: Wrapper<Row[], NflNgsTrendsLeagueChangesParams>;
+  /** NFL.com team trends — league tendencies. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  nfl_ngs_trends_league_tendencies: Wrapper<Row[], NflNgsTrendsLeagueTendenciesParams>;
+  /** NFL.com team trends — metric teams. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/season` */
+  nfl_ngs_trends_metric_teams: Wrapper<Row[], NflNgsTrendsMetricTeamsParams>;
+  /** NFL.com team trends — playoff odds. `GET https://api.nfl.com/ngs-trends/trends/playoff/season` */
+  nfl_ngs_trends_playoff_odds: Wrapper<Row[], NflNgsTrendsPlayoffOddsParams>;
+  /** NFL.com team trends — similar teams. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  nfl_ngs_trends_similar_teams: Wrapper<Row[], NflNgsTrendsSimilarTeamsParams>;
+  /** NFL.com team trends — team games. `GET https://api.nfl.com/ngs-trends/trends/team/summary/week` */
+  nfl_ngs_trends_team_games: Wrapper<Row[], NflNgsTrendsTeamGamesParams>;
+  /** NFL.com team trends — team metric history. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/history` */
+  nfl_ngs_trends_team_metric_history: Wrapper<Row[], NflNgsTrendsTeamMetricHistoryParams>;
+  /** NFL.com team trends — team season. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  nfl_ngs_trends_team_season: Wrapper<Row[], NflNgsTrendsTeamSeasonParams>;
+  /** NFL.com team trends — team tendencies. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  nfl_ngs_trends_team_tendencies: Wrapper<Row[], NflNgsTrendsTeamTendenciesParams>;
+  /** NFL.com team trends — team timeline. `GET https://api.nfl.com/ngs-trends/trends/team/timeline/history` */
+  nfl_ngs_trends_team_timeline: Wrapper<Row[], NflNgsTrendsTeamTimelineParams>;
+  /** NFL.com team trends — weekly epa. `GET https://api.nfl.com/ngs-trends/trends/teams/performance/week` */
+  nfl_ngs_trends_weekly_epa: Wrapper<Row[], NflNgsTrendsWeeklyEpaParams>;
   /** NFL Pro (Next Gen Stats) — defense nearest season. `GET https://pro.nfl.com/api/secured/stats/defense/nearest/season` */
   nfl_pro_defense_nearest_season: Wrapper<Row[], NflProDefenseNearestSeasonParams>;
   /** NFL Pro (Next Gen Stats) — defense nearest week. `GET https://pro.nfl.com/api/secured/stats/defense/nearest/week` */
@@ -20906,6 +27913,32 @@ export interface NflWrappers {
   nflLivePlayerStatistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** NFL.com Shield API — live team statistics. `GET https://api.nfl.com/football/v2/stats/live/team-statistics/{game_id}` */
   nflLiveTeamStatistics: Wrapper<Row[], NflLiveTeamStatisticsParams>;
+  /** NFL.com team trends — coaches. `GET https://api.nfl.com/ngs-trends/trends/coaches` */
+  nflNgsTrendsCoaches: Wrapper<Row[], NflNgsTrendsCoachesParams>;
+  /** NFL.com team trends — insights. `GET https://api.nfl.com/ngs-trends/trends/insights` */
+  nflNgsTrendsInsights: Wrapper<Row[], NflNgsTrendsInsightsParams>;
+  /** NFL.com team trends — league changes. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  nflNgsTrendsLeagueChanges: Wrapper<Row[], NflNgsTrendsLeagueChangesParams>;
+  /** NFL.com team trends — league tendencies. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  nflNgsTrendsLeagueTendencies: Wrapper<Row[], NflNgsTrendsLeagueTendenciesParams>;
+  /** NFL.com team trends — metric teams. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/season` */
+  nflNgsTrendsMetricTeams: Wrapper<Row[], NflNgsTrendsMetricTeamsParams>;
+  /** NFL.com team trends — playoff odds. `GET https://api.nfl.com/ngs-trends/trends/playoff/season` */
+  nflNgsTrendsPlayoffOdds: Wrapper<Row[], NflNgsTrendsPlayoffOddsParams>;
+  /** NFL.com team trends — similar teams. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  nflNgsTrendsSimilarTeams: Wrapper<Row[], NflNgsTrendsSimilarTeamsParams>;
+  /** NFL.com team trends — team games. `GET https://api.nfl.com/ngs-trends/trends/team/summary/week` */
+  nflNgsTrendsTeamGames: Wrapper<Row[], NflNgsTrendsTeamGamesParams>;
+  /** NFL.com team trends — team metric history. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/history` */
+  nflNgsTrendsTeamMetricHistory: Wrapper<Row[], NflNgsTrendsTeamMetricHistoryParams>;
+  /** NFL.com team trends — team season. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  nflNgsTrendsTeamSeason: Wrapper<Row[], NflNgsTrendsTeamSeasonParams>;
+  /** NFL.com team trends — team tendencies. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  nflNgsTrendsTeamTendencies: Wrapper<Row[], NflNgsTrendsTeamTendenciesParams>;
+  /** NFL.com team trends — team timeline. `GET https://api.nfl.com/ngs-trends/trends/team/timeline/history` */
+  nflNgsTrendsTeamTimeline: Wrapper<Row[], NflNgsTrendsTeamTimelineParams>;
+  /** NFL.com team trends — weekly epa. `GET https://api.nfl.com/ngs-trends/trends/teams/performance/week` */
+  nflNgsTrendsWeeklyEpa: Wrapper<Row[], NflNgsTrendsWeeklyEpaParams>;
   /** NFL Pro (Next Gen Stats) — defense nearest season. `GET https://pro.nfl.com/api/secured/stats/defense/nearest/season` */
   nflProDefenseNearestSeason: Wrapper<Row[], NflProDefenseNearestSeasonParams>;
   /** NFL Pro (Next Gen Stats) — defense nearest week. `GET https://pro.nfl.com/api/secured/stats/defense/nearest/week` */
@@ -21224,6 +28257,66 @@ export interface NflWrappers {
   pffApiTeamSummary: SectionedWrapper<PffApiTeamSummaryRow[], {}, PffApiTeamSummaryParams>;
   /** PFF Developer API — whoami. `GET https://api.pff.com/v1/auth/whoami` */
   pffApiWhoami: Wrapper<unknown, PffApiWhoamiParams>;
+  /** Sleeper fantasy API — draft. `GET https://api.sleeper.app/v1/draft/{draft_id}` */
+  sleeper_draft: Wrapper<Row[], SleeperDraftParams>;
+  /** Sleeper fantasy API — draft picks. `GET https://api.sleeper.app/v1/draft/{draft_id}/picks` */
+  sleeper_draft_picks: Wrapper<Row[], SleeperDraftPicksParams>;
+  /** Sleeper fantasy API — drafts. `GET https://api.sleeper.app/v1/league/{league_id}/drafts` */
+  sleeper_drafts: Wrapper<Row[], SleeperDraftsParams>;
+  /** Sleeper fantasy API — league. `GET https://api.sleeper.app/v1/league/{league_id}` */
+  sleeper_league: Wrapper<Row[], SleeperLeagueParams>;
+  /** Sleeper fantasy API — matchups. `GET https://api.sleeper.app/v1/league/{league_id}/matchups/{week}` */
+  sleeper_matchups: Wrapper<Row[], SleeperMatchupsParams>;
+  /** Sleeper fantasy API — players. `GET https://api.sleeper.app/v1/players/nfl` */
+  sleeper_players: Wrapper<Row[], SleeperPlayersParams>;
+  /** Sleeper fantasy API — rosters. `GET https://api.sleeper.app/v1/league/{league_id}/rosters` */
+  sleeper_rosters: Wrapper<Row[], SleeperRostersParams>;
+  /** Sleeper fantasy API — state. `GET https://api.sleeper.app/v1/state/nfl` */
+  sleeper_state: Wrapper<Row[], SleeperStateParams>;
+  /** Sleeper fantasy API — traded picks. `GET https://api.sleeper.app/v1/league/{league_id}/traded_picks` */
+  sleeper_traded_picks: Wrapper<Row[], SleeperTradedPicksParams>;
+  /** Sleeper fantasy API — transactions. `GET https://api.sleeper.app/v1/league/{league_id}/transactions/{week}` */
+  sleeper_transactions: Wrapper<Row[], SleeperTransactionsParams>;
+  /** Sleeper fantasy API — trending adds. `GET https://api.sleeper.app/v1/players/nfl/trending/add` */
+  sleeper_trending_adds: Wrapper<Row[], SleeperTrendingAddsParams>;
+  /** Sleeper fantasy API — user. `GET https://api.sleeper.app/v1/user/{username}` */
+  sleeper_user: Wrapper<Row[], SleeperUserParams>;
+  /** Sleeper fantasy API — user leagues. `GET https://api.sleeper.app/v1/user/{user_id}/leagues/nfl/{season}` */
+  sleeper_user_leagues: Wrapper<Row[], SleeperUserLeaguesParams>;
+  /** Sleeper fantasy API — users. `GET https://api.sleeper.app/v1/league/{league_id}/users` */
+  sleeper_users: Wrapper<Row[], SleeperUsersParams>;
+  /** Sleeper fantasy API — winners bracket. `GET https://api.sleeper.app/v1/league/{league_id}/winners_bracket` */
+  sleeper_winners_bracket: Wrapper<Row[], SleeperWinnersBracketParams>;
+  /** Sleeper fantasy API — draft. `GET https://api.sleeper.app/v1/draft/{draft_id}` */
+  sleeperDraft: Wrapper<Row[], SleeperDraftParams>;
+  /** Sleeper fantasy API — draft picks. `GET https://api.sleeper.app/v1/draft/{draft_id}/picks` */
+  sleeperDraftPicks: Wrapper<Row[], SleeperDraftPicksParams>;
+  /** Sleeper fantasy API — drafts. `GET https://api.sleeper.app/v1/league/{league_id}/drafts` */
+  sleeperDrafts: Wrapper<Row[], SleeperDraftsParams>;
+  /** Sleeper fantasy API — league. `GET https://api.sleeper.app/v1/league/{league_id}` */
+  sleeperLeague: Wrapper<Row[], SleeperLeagueParams>;
+  /** Sleeper fantasy API — matchups. `GET https://api.sleeper.app/v1/league/{league_id}/matchups/{week}` */
+  sleeperMatchups: Wrapper<Row[], SleeperMatchupsParams>;
+  /** Sleeper fantasy API — players. `GET https://api.sleeper.app/v1/players/nfl` */
+  sleeperPlayers: Wrapper<Row[], SleeperPlayersParams>;
+  /** Sleeper fantasy API — rosters. `GET https://api.sleeper.app/v1/league/{league_id}/rosters` */
+  sleeperRosters: Wrapper<Row[], SleeperRostersParams>;
+  /** Sleeper fantasy API — state. `GET https://api.sleeper.app/v1/state/nfl` */
+  sleeperState: Wrapper<Row[], SleeperStateParams>;
+  /** Sleeper fantasy API — traded picks. `GET https://api.sleeper.app/v1/league/{league_id}/traded_picks` */
+  sleeperTradedPicks: Wrapper<Row[], SleeperTradedPicksParams>;
+  /** Sleeper fantasy API — transactions. `GET https://api.sleeper.app/v1/league/{league_id}/transactions/{week}` */
+  sleeperTransactions: Wrapper<Row[], SleeperTransactionsParams>;
+  /** Sleeper fantasy API — trending adds. `GET https://api.sleeper.app/v1/players/nfl/trending/add` */
+  sleeperTrendingAdds: Wrapper<Row[], SleeperTrendingAddsParams>;
+  /** Sleeper fantasy API — user. `GET https://api.sleeper.app/v1/user/{username}` */
+  sleeperUser: Wrapper<Row[], SleeperUserParams>;
+  /** Sleeper fantasy API — user leagues. `GET https://api.sleeper.app/v1/user/{user_id}/leagues/nfl/{season}` */
+  sleeperUserLeagues: Wrapper<Row[], SleeperUserLeaguesParams>;
+  /** Sleeper fantasy API — users. `GET https://api.sleeper.app/v1/league/{league_id}/users` */
+  sleeperUsers: Wrapper<Row[], SleeperUsersParams>;
+  /** Sleeper fantasy API — winners bracket. `GET https://api.sleeper.app/v1/league/{league_id}/winners_bracket` */
+  sleeperWinnersBracket: Wrapper<Row[], SleeperWinnersBracketParams>;
 }
 
 /** The generated wrappers of `sdv.nhl` (and their deprecated pre-v4 names). */
@@ -22534,6 +29627,78 @@ export interface NhlWrappers {
   nhlWhereToWatch: Wrapper<Row[], NhlWhereToWatchParams>;
 }
 
+/** The generated wrappers of `sdv.nl` (and their deprecated pre-v4 names). */
+export interface NlWrappers {
+  /** National League app API — current games. `GET https://www.nationalleague.ch/api/games/current` */
+  nl_current_games: Wrapper<Row[], NlCurrentGamesParams>;
+  /** National League app API — game overview. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nl_game_overview: Wrapper<Row[], NlGameOverviewParams>;
+  /** National League app API — lineups. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nl_lineups: Wrapper<Row[], NlLineupsParams>;
+  /** National League app API — pbp. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nl_pbp: Wrapper<Row[], NlPbpParams>;
+  /** National League app API — player box. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nl_player_box: Wrapper<Row[], NlPlayerBoxParams>;
+  /** National League app API — player season. `GET https://www.nationalleague.ch/api/player/{player_id}` */
+  nl_player_season: Wrapper<Row[], NlPlayerSeasonParams>;
+  /** National League app API — player stats. `GET https://www.nationalleague.ch/api/player` */
+  nl_player_stats: Wrapper<Row[], NlPlayerStatsParams>;
+  /** National League app API — playoffs. `GET https://www.nationalleague.ch/api/games/playoffs` */
+  nl_playoffs: Wrapper<Row[], NlPlayoffsParams>;
+  /** National League app API — playouts. `GET https://www.nationalleague.ch/api/games/playouts` */
+  nl_playouts: Wrapper<Row[], NlPlayoutsParams>;
+  /** National League app API — schedule. `GET https://www.nationalleague.ch/api/games` */
+  nl_schedule: Wrapper<Row[], NlScheduleParams>;
+  /** National League app API — shots. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nl_shots: Wrapper<Row[], NlShotsParams>;
+  /** National League app API — standings. `GET https://www.nationalleague.ch/api/teams` */
+  nl_standings: Wrapper<Row[], NlStandingsParams>;
+  /** National League app API — team info. `GET https://www.nationalleague.ch/api/teams/{team_id}/info` */
+  nl_team_info: Wrapper<Row[], NlTeamInfoParams>;
+  /** National League app API — team player stats. `GET https://www.nationalleague.ch/api/player/team/{team_id}` */
+  nl_team_player_stats: Wrapper<Row[], NlTeamPlayerStatsParams>;
+  /** National League app API — team schedule. `GET https://www.nationalleague.ch/api/games/team/{team_id}` */
+  nl_team_schedule: Wrapper<Row[], NlTeamScheduleParams>;
+  /** National League app API — team stats. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nl_team_stats: Wrapper<Row[], NlTeamStatsParams>;
+  /** National League app API — top scorers. `GET https://www.nationalleague.ch/api/player/topscorer` */
+  nl_top_scorers: Wrapper<Row[], NlTopScorersParams>;
+  /** National League app API — current games. `GET https://www.nationalleague.ch/api/games/current` */
+  nlCurrentGames: Wrapper<Row[], NlCurrentGamesParams>;
+  /** National League app API — game overview. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nlGameOverview: Wrapper<Row[], NlGameOverviewParams>;
+  /** National League app API — lineups. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nlLineups: Wrapper<Row[], NlLineupsParams>;
+  /** National League app API — pbp. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nlPbp: Wrapper<Row[], NlPbpParams>;
+  /** National League app API — player box. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nlPlayerBox: Wrapper<Row[], NlPlayerBoxParams>;
+  /** National League app API — player season. `GET https://www.nationalleague.ch/api/player/{player_id}` */
+  nlPlayerSeason: Wrapper<Row[], NlPlayerSeasonParams>;
+  /** National League app API — player stats. `GET https://www.nationalleague.ch/api/player` */
+  nlPlayerStats: Wrapper<Row[], NlPlayerStatsParams>;
+  /** National League app API — playoffs. `GET https://www.nationalleague.ch/api/games/playoffs` */
+  nlPlayoffs: Wrapper<Row[], NlPlayoffsParams>;
+  /** National League app API — playouts. `GET https://www.nationalleague.ch/api/games/playouts` */
+  nlPlayouts: Wrapper<Row[], NlPlayoutsParams>;
+  /** National League app API — schedule. `GET https://www.nationalleague.ch/api/games` */
+  nlSchedule: Wrapper<Row[], NlScheduleParams>;
+  /** National League app API — shots. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nlShots: Wrapper<Row[], NlShotsParams>;
+  /** National League app API — standings. `GET https://www.nationalleague.ch/api/teams` */
+  nlStandings: Wrapper<Row[], NlStandingsParams>;
+  /** National League app API — team info. `GET https://www.nationalleague.ch/api/teams/{team_id}/info` */
+  nlTeamInfo: Wrapper<Row[], NlTeamInfoParams>;
+  /** National League app API — team player stats. `GET https://www.nationalleague.ch/api/player/team/{team_id}` */
+  nlTeamPlayerStats: Wrapper<Row[], NlTeamPlayerStatsParams>;
+  /** National League app API — team schedule. `GET https://www.nationalleague.ch/api/games/team/{team_id}` */
+  nlTeamSchedule: Wrapper<Row[], NlTeamScheduleParams>;
+  /** National League app API — team stats. `GET https://www.nationalleague.ch/api/games/{game_id}` */
+  nlTeamStats: Wrapper<Row[], NlTeamStatsParams>;
+  /** National League app API — top scorers. `GET https://www.nationalleague.ch/api/player/topscorer` */
+  nlTopScorers: Wrapper<Row[], NlTopScorersParams>;
+}
+
 /** The generated wrappers of `sdv.nwsl` (and their deprecated pre-v4 names). */
 export interface NwslWrappers {
   /** Pre-v4 name of `espn_nwsl_player_awards`: forwards to it and warns once per process. @deprecated Renamed `espn_nwsl_player_awards` in v4. */
@@ -23208,6 +30373,42 @@ export interface NwslWrappers {
 
 /** The generated wrappers of `sdv.odds` (and their deprecated pre-v4 names). */
 export interface OddsWrappers {
+  /** Kalshi — event. `GET https://api.elections.kalshi.com/trade-api/v2/events/{event_ticker}` */
+  kalshi_event: Wrapper<Row[], KalshiEventParams>;
+  /** Kalshi — events. `GET https://api.elections.kalshi.com/trade-api/v2/events` */
+  kalshi_events: Wrapper<Row[], KalshiEventsParams>;
+  /** Kalshi — exchange status. `GET https://api.elections.kalshi.com/trade-api/v2/exchange/status` */
+  kalshi_exchange_status: Wrapper<Row[], KalshiExchangeStatusParams>;
+  /** Kalshi — market. `GET https://api.elections.kalshi.com/trade-api/v2/markets/{ticker}` */
+  kalshi_market: Wrapper<Row[], KalshiMarketParams>;
+  /** Kalshi — markets. `GET https://api.elections.kalshi.com/trade-api/v2/markets` */
+  kalshi_markets: Wrapper<Row[], KalshiMarketsParams>;
+  /** Kalshi — orderbook. `GET https://api.elections.kalshi.com/trade-api/v2/markets/{ticker}/orderbook` */
+  kalshi_orderbook: Wrapper<Row[], KalshiOrderbookParams>;
+  /** Kalshi — series. `GET https://api.elections.kalshi.com/trade-api/v2/series/{series_ticker}` */
+  kalshi_series: Wrapper<Row[], KalshiSeriesParams>;
+  /** Kalshi — series list. `GET https://api.elections.kalshi.com/trade-api/v2/series` */
+  kalshi_series_list: Wrapper<Row[], KalshiSeriesListParams>;
+  /** Kalshi — trades. `GET https://api.elections.kalshi.com/trade-api/v2/markets/trades` */
+  kalshi_trades: Wrapper<Row[], KalshiTradesParams>;
+  /** Kalshi — event. `GET https://api.elections.kalshi.com/trade-api/v2/events/{event_ticker}` */
+  kalshiEvent: Wrapper<Row[], KalshiEventParams>;
+  /** Kalshi — events. `GET https://api.elections.kalshi.com/trade-api/v2/events` */
+  kalshiEvents: Wrapper<Row[], KalshiEventsParams>;
+  /** Kalshi — exchange status. `GET https://api.elections.kalshi.com/trade-api/v2/exchange/status` */
+  kalshiExchangeStatus: Wrapper<Row[], KalshiExchangeStatusParams>;
+  /** Kalshi — market. `GET https://api.elections.kalshi.com/trade-api/v2/markets/{ticker}` */
+  kalshiMarket: Wrapper<Row[], KalshiMarketParams>;
+  /** Kalshi — markets. `GET https://api.elections.kalshi.com/trade-api/v2/markets` */
+  kalshiMarkets: Wrapper<Row[], KalshiMarketsParams>;
+  /** Kalshi — orderbook. `GET https://api.elections.kalshi.com/trade-api/v2/markets/{ticker}/orderbook` */
+  kalshiOrderbook: Wrapper<Row[], KalshiOrderbookParams>;
+  /** Kalshi — series. `GET https://api.elections.kalshi.com/trade-api/v2/series/{series_ticker}` */
+  kalshiSeries: Wrapper<Row[], KalshiSeriesParams>;
+  /** Kalshi — series list. `GET https://api.elections.kalshi.com/trade-api/v2/series` */
+  kalshiSeriesList: Wrapper<Row[], KalshiSeriesListParams>;
+  /** Kalshi — trades. `GET https://api.elections.kalshi.com/trade-api/v2/markets/trades` */
+  kalshiTrades: Wrapper<Row[], KalshiTradesParams>;
   /** The Odds API — event markets. `GET https://api.the-odds-api.com/v4/sports/{sport_key}/events/{event_id}/markets` */
   odds_api_event_markets: Wrapper<Row[], OddsApiEventMarketsParams>;
   /** The Odds API — event odds. `GET https://api.the-odds-api.com/v4/sports/{sport_key}/events/{event_id}/odds` */
@@ -23248,6 +30449,62 @@ export interface OddsWrappers {
   oddsApiSportsParticipants: Wrapper<Row[], OddsApiSportsParticipantsParams>;
   /** The Odds API — sports scores. `GET https://api.the-odds-api.com/v4/sports/{sport_key}/scores` */
   oddsApiSportsScores: Wrapper<Row[], OddsApiSportsScoresParams>;
+  /** Polymarket — clob book. `GET https://clob.polymarket.com/book` */
+  polymarket_clob_book: Wrapper<Row[], PolymarketClobBookParams>;
+  /** Polymarket — clob markets. `GET https://clob.polymarket.com/markets` */
+  polymarket_clob_markets: Wrapper<Row[], PolymarketClobMarketsParams>;
+  /** Polymarket — clob midpoint. `GET https://clob.polymarket.com/midpoint` */
+  polymarket_clob_midpoint: Wrapper<Row[], PolymarketClobMidpointParams>;
+  /** Polymarket — clob price. `GET https://clob.polymarket.com/price` */
+  polymarket_clob_price: Wrapper<Row[], PolymarketClobPriceParams>;
+  /** Polymarket — gamma events. `GET https://gamma-api.polymarket.com/events` */
+  polymarket_gamma_events: Wrapper<Row[], PolymarketGammaEventsParams>;
+  /** Polymarket — gamma market. `GET https://gamma-api.polymarket.com/markets/{id}` */
+  polymarket_gamma_market: Wrapper<Row[], PolymarketGammaMarketParams>;
+  /** Polymarket — gamma markets. `GET https://gamma-api.polymarket.com/markets` */
+  polymarket_gamma_markets: Wrapper<Row[], PolymarketGammaMarketsParams>;
+  /** Polymarket — gamma tags. `GET https://gamma-api.polymarket.com/tags` */
+  polymarket_gamma_tags: Wrapper<Row[], PolymarketGammaTagsParams>;
+  /** Polymarket — us market bbo. `GET https://gateway.polymarket.us/v1/markets/{slug}/bbo` */
+  polymarket_us_market_bbo: Wrapper<Row[], PolymarketUsMarketBboParams>;
+  /** Polymarket — us market book. `GET https://gateway.polymarket.us/v1/markets/{slug}/book` */
+  polymarket_us_market_book: Wrapper<Row[], PolymarketUsMarketBookParams>;
+  /** Polymarket — us market by id. `GET https://gateway.polymarket.us/v1/market/id/{id}` */
+  polymarket_us_market_by_id: Wrapper<Row[], PolymarketUsMarketByIdParams>;
+  /** Polymarket — us market by slug. `GET https://gateway.polymarket.us/v1/market/slug/{slug}` */
+  polymarket_us_market_by_slug: Wrapper<Row[], PolymarketUsMarketBySlugParams>;
+  /** Polymarket — us market settlement. `GET https://gateway.polymarket.us/v1/markets/{slug}/settlement` */
+  polymarket_us_market_settlement: Wrapper<Row[], PolymarketUsMarketSettlementParams>;
+  /** Polymarket — us markets. `GET https://gateway.polymarket.us/v1/markets` */
+  polymarket_us_markets: Wrapper<Row[], PolymarketUsMarketsParams>;
+  /** Polymarket — clob book. `GET https://clob.polymarket.com/book` */
+  polymarketClobBook: Wrapper<Row[], PolymarketClobBookParams>;
+  /** Polymarket — clob markets. `GET https://clob.polymarket.com/markets` */
+  polymarketClobMarkets: Wrapper<Row[], PolymarketClobMarketsParams>;
+  /** Polymarket — clob midpoint. `GET https://clob.polymarket.com/midpoint` */
+  polymarketClobMidpoint: Wrapper<Row[], PolymarketClobMidpointParams>;
+  /** Polymarket — clob price. `GET https://clob.polymarket.com/price` */
+  polymarketClobPrice: Wrapper<Row[], PolymarketClobPriceParams>;
+  /** Polymarket — gamma events. `GET https://gamma-api.polymarket.com/events` */
+  polymarketGammaEvents: Wrapper<Row[], PolymarketGammaEventsParams>;
+  /** Polymarket — gamma market. `GET https://gamma-api.polymarket.com/markets/{id}` */
+  polymarketGammaMarket: Wrapper<Row[], PolymarketGammaMarketParams>;
+  /** Polymarket — gamma markets. `GET https://gamma-api.polymarket.com/markets` */
+  polymarketGammaMarkets: Wrapper<Row[], PolymarketGammaMarketsParams>;
+  /** Polymarket — gamma tags. `GET https://gamma-api.polymarket.com/tags` */
+  polymarketGammaTags: Wrapper<Row[], PolymarketGammaTagsParams>;
+  /** Polymarket — us market bbo. `GET https://gateway.polymarket.us/v1/markets/{slug}/bbo` */
+  polymarketUsMarketBbo: Wrapper<Row[], PolymarketUsMarketBboParams>;
+  /** Polymarket — us market book. `GET https://gateway.polymarket.us/v1/markets/{slug}/book` */
+  polymarketUsMarketBook: Wrapper<Row[], PolymarketUsMarketBookParams>;
+  /** Polymarket — us market by id. `GET https://gateway.polymarket.us/v1/market/id/{id}` */
+  polymarketUsMarketById: Wrapper<Row[], PolymarketUsMarketByIdParams>;
+  /** Polymarket — us market by slug. `GET https://gateway.polymarket.us/v1/market/slug/{slug}` */
+  polymarketUsMarketBySlug: Wrapper<Row[], PolymarketUsMarketBySlugParams>;
+  /** Polymarket — us markets. `GET https://gateway.polymarket.us/v1/markets` */
+  polymarketUsMarkets: Wrapper<Row[], PolymarketUsMarketsParams>;
+  /** Polymarket — us market settlement. `GET https://gateway.polymarket.us/v1/markets/{slug}/settlement` */
+  polymarketUsMarketSettlement: Wrapper<Row[], PolymarketUsMarketSettlementParams>;
 }
 
 /** The generated wrappers of `sdv.olympics_mbk` (and their deprecated pre-v4 names). */
@@ -24486,6 +31743,170 @@ export interface On3Wrappers {
   on3VideosVideoKey: Wrapper<Row[], On3VideosVideoKeyParams>;
 }
 
+/** The generated wrappers of `sdv.plg` (and their deprecated pre-v4 names). */
+export interface PlgWrappers {
+  /** P. LEAGUE+ (Taiwan) and Preciser — box players. `GET https://pleagueofficial.com/api/boxscore.preciser.php` */
+  pleague_box_players: Wrapper<Row[], PleagueBoxPlayersParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — box teams. `GET https://pleagueofficial.com/api/boxscore.preciser.php` */
+  pleague_box_teams: Wrapper<Row[], PleagueBoxTeamsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — game. `GET https://pleagueofficial.com/game/{gid}` */
+  pleague_game: Wrapper<Row[], PleagueGameParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — officials. `GET https://pleagueofficial.com/game/{gid}` */
+  pleague_officials: Wrapper<Row[], PleagueOfficialsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — pbp. `GET https://pleagueofficial.com/api/playbyplay.php` */
+  pleague_pbp: Wrapper<Row[], PleaguePbpParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — periods. `GET https://pleagueofficial.com/game/{gid}` */
+  pleague_periods: Wrapper<Row[], PleaguePeriodsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — player. `GET https://pleagueofficial.com/player/{player_page_id}` */
+  pleague_player: Wrapper<Row[], PleaguePlayerParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — player seasons. `GET https://pleagueofficial.com/player/{player_page_id}` */
+  pleague_player_seasons: Wrapper<Row[], PleaguePlayerSeasonsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — injury. `GET https://api.preciser.io/game/injury/list/o/plg/gameId/{uuid}` */
+  pleague_preciser_injury: Wrapper<Row[], PleaguePreciserInjuryParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — lead flow. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleague_preciser_lead_flow: Wrapper<Row[], PleaguePreciserLeadFlowParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — rotation. `GET https://api.preciser.io/game/rotation/chart/o/plg/gameId/{uuid}` */
+  pleague_preciser_rotation: Wrapper<Row[], PleaguePreciserRotationParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — score log. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleague_preciser_score_log: Wrapper<Row[], PleaguePreciserScoreLogParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — shots. `GET https://api.preciser.io/v1/chart-data/id/{uuid}` */
+  pleague_preciser_shots: Wrapper<Row[], PleaguePreciserShotsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — summary teams. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleague_preciser_summary_teams: Wrapper<Row[], PleaguePreciserSummaryTeamsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — win probability. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleague_preciser_win_probability: Wrapper<Row[], PleaguePreciserWinProbabilityParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — schedule. `GET https://pleagueofficial.com/schedule/{season}` */
+  pleague_schedule: Wrapper<Row[], PleagueScheduleParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — standings. `GET https://pleagueofficial.com/standings/{season}` */
+  pleague_standings: Wrapper<Row[], PleagueStandingsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — stat player. `GET https://pleagueofficial.com/stat-player/{season}/{stage_sn}` */
+  pleague_stat_player: Wrapper<Row[], PleagueStatPlayerParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — box players. `GET https://pleagueofficial.com/api/boxscore.preciser.php` */
+  pleagueBoxPlayers: Wrapper<Row[], PleagueBoxPlayersParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — box teams. `GET https://pleagueofficial.com/api/boxscore.preciser.php` */
+  pleagueBoxTeams: Wrapper<Row[], PleagueBoxTeamsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — game. `GET https://pleagueofficial.com/game/{gid}` */
+  pleagueGame: Wrapper<Row[], PleagueGameParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — officials. `GET https://pleagueofficial.com/game/{gid}` */
+  pleagueOfficials: Wrapper<Row[], PleagueOfficialsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — pbp. `GET https://pleagueofficial.com/api/playbyplay.php` */
+  pleaguePbp: Wrapper<Row[], PleaguePbpParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — periods. `GET https://pleagueofficial.com/game/{gid}` */
+  pleaguePeriods: Wrapper<Row[], PleaguePeriodsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — player. `GET https://pleagueofficial.com/player/{player_page_id}` */
+  pleaguePlayer: Wrapper<Row[], PleaguePlayerParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — player seasons. `GET https://pleagueofficial.com/player/{player_page_id}` */
+  pleaguePlayerSeasons: Wrapper<Row[], PleaguePlayerSeasonsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — injury. `GET https://api.preciser.io/game/injury/list/o/plg/gameId/{uuid}` */
+  pleaguePreciserInjury: Wrapper<Row[], PleaguePreciserInjuryParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — lead flow. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleaguePreciserLeadFlow: Wrapper<Row[], PleaguePreciserLeadFlowParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — rotation. `GET https://api.preciser.io/game/rotation/chart/o/plg/gameId/{uuid}` */
+  pleaguePreciserRotation: Wrapper<Row[], PleaguePreciserRotationParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — score log. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleaguePreciserScoreLog: Wrapper<Row[], PleaguePreciserScoreLogParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — shots. `GET https://api.preciser.io/v1/chart-data/id/{uuid}` */
+  pleaguePreciserShots: Wrapper<Row[], PleaguePreciserShotsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — summary teams. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleaguePreciserSummaryTeams: Wrapper<Row[], PleaguePreciserSummaryTeamsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — win probability. `GET https://api.preciser.io/post/game/summary/o/plg/gameId/{uuid}` */
+  pleaguePreciserWinProbability: Wrapper<Row[], PleaguePreciserWinProbabilityParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — schedule. `GET https://pleagueofficial.com/schedule/{season}` */
+  pleagueSchedule: Wrapper<Row[], PleagueScheduleParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — standings. `GET https://pleagueofficial.com/standings/{season}` */
+  pleagueStandings: Wrapper<Row[], PleagueStandingsParams>;
+  /** P. LEAGUE+ (Taiwan) and Preciser — stat player. `GET https://pleagueofficial.com/stat-player/{season}/{stage_sn}` */
+  pleagueStatPlayer: Wrapper<Row[], PleagueStatPlayerParams>;
+}
+
+/** The generated wrappers of `sdv.plk` (and their deprecated pre-v4 names). */
+export interface PlkWrappers {
+  /** PLK (Polish Basketball League) — box players. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plk_box_players: Wrapper<Row[], PlkBoxPlayersParams>;
+  /** PLK (Polish Basketball League) — box teams. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plk_box_teams: Wrapper<Row[], PlkBoxTeamsParams>;
+  /** PLK (Polish Basketball League) — game. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plk_game: Wrapper<Row[], PlkGameParams>;
+  /** PLK (Polish Basketball League) — games. `GET https://plk.pl/archiwum/{season}/terminarz` */
+  plk_games: Wrapper<Row[], PlkGamesParams>;
+  /** PLK (Polish Basketball League) — pbp. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plk_pbp: Wrapper<Row[], PlkPbpParams>;
+  /** PLK (Polish Basketball League) — players. `GET https://plk.pl/archiwum/{season}/zawodnicy` */
+  plk_players: Wrapper<Row[], PlkPlayersParams>;
+  /** PLK (Polish Basketball League) — shots. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plk_shots: Wrapper<Row[], PlkShotsParams>;
+  /** PLK (Polish Basketball League) — standings. `GET https://plk.pl/archiwum/{season}/tabele` */
+  plk_standings: Wrapper<Row[], PlkStandingsParams>;
+  /** PLK (Polish Basketball League) — box players. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plkBoxPlayers: Wrapper<Row[], PlkBoxPlayersParams>;
+  /** PLK (Polish Basketball League) — box teams. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plkBoxTeams: Wrapper<Row[], PlkBoxTeamsParams>;
+  /** PLK (Polish Basketball League) — game. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plkGame: Wrapper<Row[], PlkGameParams>;
+  /** PLK (Polish Basketball League) — games. `GET https://plk.pl/archiwum/{season}/terminarz` */
+  plkGames: Wrapper<Row[], PlkGamesParams>;
+  /** PLK (Polish Basketball League) — pbp. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plkPbp: Wrapper<Row[], PlkPbpParams>;
+  /** PLK (Polish Basketball League) — players. `GET https://plk.pl/archiwum/{season}/zawodnicy` */
+  plkPlayers: Wrapper<Row[], PlkPlayersParams>;
+  /** PLK (Polish Basketball League) — shots. `GET https://plk.pl/api/webpage/game/{game_id}` */
+  plkShots: Wrapper<Row[], PlkShotsParams>;
+  /** PLK (Polish Basketball League) — standings. `GET https://plk.pl/archiwum/{season}/tabele` */
+  plkStandings: Wrapper<Row[], PlkStandingsParams>;
+}
+
+/** The generated wrappers of `sdv.proa` (and their deprecated pre-v4 names). */
+export interface ProaWrappers {
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — box players. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proa_box_players: Wrapper<Row[], ProaBoxPlayersParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — box teams. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proa_box_teams: Wrapper<Row[], ProaBoxTeamsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — game. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proa_game: Wrapper<Row[], ProaGameParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — pbp. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proa_pbp: Wrapper<Row[], ProaPbpParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — periods. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proa_periods: Wrapper<Row[], ProaPeriodsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — player. `GET https://www.2basketballbundesliga.de/teams/kader/spieler/{player_id}/` */
+  proa_player: Wrapper<Row[], ProaPlayerParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — player games. `GET https://www.2basketballbundesliga.de/teams/kader/spieler/{player_id}/` */
+  proa_player_games: Wrapper<Row[], ProaPlayerGamesParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — roster. `GET https://www.2basketballbundesliga.de/teams/kader/{team_id}/` */
+  proa_roster: Wrapper<Row[], ProaRosterParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — schedule. `GET https://www.2basketballbundesliga.de/spielplan/` */
+  proa_schedule: Wrapper<Row[], ProaScheduleParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — shots. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proa_shots: Wrapper<Row[], ProaShotsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — standings. `GET https://www.2basketballbundesliga.de/tabelle-proa/` */
+  proa_standings: Wrapper<Row[], ProaStandingsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — team players. `GET https://www.2basketballbundesliga.de/teams/kader/{team_id}/` */
+  proa_team_players: Wrapper<Row[], ProaTeamPlayersParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — box players. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proaBoxPlayers: Wrapper<Row[], ProaBoxPlayersParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — box teams. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proaBoxTeams: Wrapper<Row[], ProaBoxTeamsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — game. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proaGame: Wrapper<Row[], ProaGameParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — pbp. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proaPbp: Wrapper<Row[], ProaPbpParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — periods. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proaPeriods: Wrapper<Row[], ProaPeriodsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — player. `GET https://www.2basketballbundesliga.de/teams/kader/spieler/{player_id}/` */
+  proaPlayer: Wrapper<Row[], ProaPlayerParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — player games. `GET https://www.2basketballbundesliga.de/teams/kader/spieler/{player_id}/` */
+  proaPlayerGames: Wrapper<Row[], ProaPlayerGamesParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — roster. `GET https://www.2basketballbundesliga.de/teams/kader/{team_id}/` */
+  proaRoster: Wrapper<Row[], ProaRosterParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — schedule. `GET https://www.2basketballbundesliga.de/spielplan/` */
+  proaSchedule: Wrapper<Row[], ProaScheduleParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — shots. `GET https://live.2basketballbundesliga.de/init/{game_id}` */
+  proaShots: Wrapper<Row[], ProaShotsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — standings. `GET https://www.2basketballbundesliga.de/tabelle-proa/` */
+  proaStandings: Wrapper<Row[], ProaStandingsParams>;
+  /** BARMER 2. Basketball Bundesliga ProA (Germany) — team players. `GET https://www.2basketballbundesliga.de/teams/kader/{team_id}/` */
+  proaTeamPlayers: Wrapper<Row[], ProaTeamPlayersParams>;
+}
+
 /** The generated wrappers of `sdv.pwhl` (and their deprecated pre-v4 names). */
 export interface PwhlWrappers {
   /** PWHL — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/pwhl/scoreboard` */
@@ -24648,6 +32069,134 @@ export interface RacingWrappers {
   espnRacingVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** RACING — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/venues` */
   espnRacingVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** IndyCar results — drivers. `GET https://www.indycar.com/api/results/DriversByYear` */
+  indycar_drivers: Wrapper<Row[], IndycarDriversParams>;
+  /** IndyCar results — race points. `GET https://www.indycar.com/api/results/YearPointSummary` */
+  indycar_race_points: Wrapper<Row[], IndycarRacePointsParams>;
+  /** IndyCar results — race winners. `GET https://www.indycar.com/api/results/AllTimeWinnersByYearSeries` */
+  indycar_race_winners: Wrapper<Row[], IndycarRaceWinnersParams>;
+  /** IndyCar results — session results. `GET https://www.indycar.com/api/results/EventsSessionDetails` */
+  indycar_session_results: Wrapper<Row[], IndycarSessionResultsParams>;
+  /** IndyCar results — sessions. `GET https://www.indycar.com/api/results/SeasonDropDown` */
+  indycar_sessions: Wrapper<Row[], IndycarSessionsParams>;
+  /** IndyCar results — standings. `GET https://www.indycar.com/api/results/YearPointSummary` */
+  indycar_standings: Wrapper<Row[], IndycarStandingsParams>;
+  /** IndyCar results — drivers. `GET https://www.indycar.com/api/results/DriversByYear` */
+  indycarDrivers: Wrapper<Row[], IndycarDriversParams>;
+  /** IndyCar results — race points. `GET https://www.indycar.com/api/results/YearPointSummary` */
+  indycarRacePoints: Wrapper<Row[], IndycarRacePointsParams>;
+  /** IndyCar results — race winners. `GET https://www.indycar.com/api/results/AllTimeWinnersByYearSeries` */
+  indycarRaceWinners: Wrapper<Row[], IndycarRaceWinnersParams>;
+  /** IndyCar results — session results. `GET https://www.indycar.com/api/results/EventsSessionDetails` */
+  indycarSessionResults: Wrapper<Row[], IndycarSessionResultsParams>;
+  /** IndyCar results — sessions. `GET https://www.indycar.com/api/results/SeasonDropDown` */
+  indycarSessions: Wrapper<Row[], IndycarSessionsParams>;
+  /** IndyCar results — standings. `GET https://www.indycar.com/api/results/YearPointSummary` */
+  indycarStandings: Wrapper<Row[], IndycarStandingsParams>;
+  /** MotoGP results API — categories. `GET https://api.motogp.pulselive.com/motogp/v1/results/categories` */
+  motogp_categories: Wrapper<Row[], MotogpCategoriesParams>;
+  /** MotoGP results API — events. `GET https://api.motogp.pulselive.com/motogp/v1/results/events` */
+  motogp_events: Wrapper<Row[], MotogpEventsParams>;
+  /** MotoGP results API — grid. `GET https://api.motogp.pulselive.com/motogp/v1/results/event/{event_id}/category/{category_id}/grid` */
+  motogp_grid: Wrapper<Row[], MotogpGridParams>;
+  /** MotoGP results API — live timing. `GET https://api.motogp.pulselive.com/motogp/v1/timing-gateway/livetiming-lite` */
+  motogp_live_timing: Wrapper<Row[], MotogpLiveTimingParams>;
+  /** MotoGP results API — riders. `GET https://api.motogp.pulselive.com/motogp/v1/riders` */
+  motogp_riders: Wrapper<Row[], MotogpRidersParams>;
+  /** MotoGP results API — seasons. `GET https://api.motogp.pulselive.com/motogp/v1/results/seasons` */
+  motogp_seasons: Wrapper<Row[], MotogpSeasonsParams>;
+  /** MotoGP results API — session results. `GET https://api.motogp.pulselive.com/motogp/v1/results/session/{session_id}/classification` */
+  motogp_session_results: Wrapper<Row[], MotogpSessionResultsParams>;
+  /** MotoGP results API — sessions. `GET https://api.motogp.pulselive.com/motogp/v1/results/sessions` */
+  motogp_sessions: Wrapper<Row[], MotogpSessionsParams>;
+  /** MotoGP results API — standings. `GET https://api.motogp.pulselive.com/motogp/v2/results/world-standings` */
+  motogp_standings: Wrapper<Row[], MotogpStandingsParams>;
+  /** MotoGP results API — categories. `GET https://api.motogp.pulselive.com/motogp/v1/results/categories` */
+  motogpCategories: Wrapper<Row[], MotogpCategoriesParams>;
+  /** MotoGP results API — events. `GET https://api.motogp.pulselive.com/motogp/v1/results/events` */
+  motogpEvents: Wrapper<Row[], MotogpEventsParams>;
+  /** MotoGP results API — grid. `GET https://api.motogp.pulselive.com/motogp/v1/results/event/{event_id}/category/{category_id}/grid` */
+  motogpGrid: Wrapper<Row[], MotogpGridParams>;
+  /** MotoGP results API — live timing. `GET https://api.motogp.pulselive.com/motogp/v1/timing-gateway/livetiming-lite` */
+  motogpLiveTiming: Wrapper<Row[], MotogpLiveTimingParams>;
+  /** MotoGP results API — riders. `GET https://api.motogp.pulselive.com/motogp/v1/riders` */
+  motogpRiders: Wrapper<Row[], MotogpRidersParams>;
+  /** MotoGP results API — seasons. `GET https://api.motogp.pulselive.com/motogp/v1/results/seasons` */
+  motogpSeasons: Wrapper<Row[], MotogpSeasonsParams>;
+  /** MotoGP results API — session results. `GET https://api.motogp.pulselive.com/motogp/v1/results/session/{session_id}/classification` */
+  motogpSessionResults: Wrapper<Row[], MotogpSessionResultsParams>;
+  /** MotoGP results API — sessions. `GET https://api.motogp.pulselive.com/motogp/v1/results/sessions` */
+  motogpSessions: Wrapper<Row[], MotogpSessionsParams>;
+  /** MotoGP results API — standings. `GET https://api.motogp.pulselive.com/motogp/v2/results/world-standings` */
+  motogpStandings: Wrapper<Row[], MotogpStandingsParams>;
+  /** NASCAR results files — cautions. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascar_cautions: Wrapper<Row[], NascarCautionsParams>;
+  /** NASCAR results files — driver points. `GET https://cf.nascar.com/cacher/{season}/{series_id}/final/{series_id}-drivers-points.json` */
+  nascar_driver_points: Wrapper<Row[], NascarDriverPointsParams>;
+  /** NASCAR results files — drivers. `GET https://cf.nascar.com/cacher/drivers.json` */
+  nascar_drivers: Wrapper<Row[], NascarDriversParams>;
+  /** NASCAR results files — lap averages. `GET https://cf.nascar.com/cacher/live/series_{series_id}/{race_id}/lap-averages.json` */
+  nascar_lap_averages: Wrapper<Row[], NascarLapAveragesParams>;
+  /** NASCAR results files — lap notes. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/lap-notes.json` */
+  nascar_lap_notes: Wrapper<Row[], NascarLapNotesParams>;
+  /** NASCAR results files — lap times. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/lap-times.json` */
+  nascar_lap_times: Wrapper<Row[], NascarLapTimesParams>;
+  /** NASCAR results files — live feed. `GET https://cf.nascar.com/cacher/live/series_{series_id}/{race_id}/live-feed.json` */
+  nascar_live_feed: Wrapper<Row[], NascarLiveFeedParams>;
+  /** NASCAR results files — loop stats. `GET https://cf.nascar.com/loopstats/prod/{season}/{series_id}/{race_id}.json` */
+  nascar_loop_stats: Wrapper<Row[], NascarLoopStatsParams>;
+  /** NASCAR results files — manufacturer points. `GET https://cf.nascar.com/cacher/{season}/{series_id}/final/{series_id}-manufacturer-points.json` */
+  nascar_manufacturer_points: Wrapper<Row[], NascarManufacturerPointsParams>;
+  /** NASCAR results files — owner points. `GET https://cf.nascar.com/cacher/{season}/{series_id}/final/{series_id}-owners-points.json` */
+  nascar_owner_points: Wrapper<Row[], NascarOwnerPointsParams>;
+  /** NASCAR results files — pit stops. `GET https://cf.nascar.com/cacher/live/series_{series_id}/{race_id}/live-pit-data.json` */
+  nascar_pit_stops: Wrapper<Row[], NascarPitStopsParams>;
+  /** NASCAR results files — race list. `GET https://cf.nascar.com/cacher/{season}/race_list_basic.json` */
+  nascar_race_list: Wrapper<Row[], NascarRaceListParams>;
+  /** NASCAR results files — race results. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascar_race_results: Wrapper<Row[], NascarRaceResultsParams>;
+  /** NASCAR results files — schedule. `GET https://cf.nascar.com/cacher/{season}/{series_id}/schedule-combined-feed.json` */
+  nascar_schedule: Wrapper<Row[], NascarScheduleParams>;
+  /** NASCAR results files — stage results. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascar_stage_results: Wrapper<Row[], NascarStageResultsParams>;
+  /** NASCAR results files — tracks. `GET https://cf.nascar.com/cacher/tracks.json` */
+  nascar_tracks: Wrapper<Row[], NascarTracksParams>;
+  /** NASCAR results files — weekend runs. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascar_weekend_runs: Wrapper<Row[], NascarWeekendRunsParams>;
+  /** NASCAR results files — cautions. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascarCautions: Wrapper<Row[], NascarCautionsParams>;
+  /** NASCAR results files — driver points. `GET https://cf.nascar.com/cacher/{season}/{series_id}/final/{series_id}-drivers-points.json` */
+  nascarDriverPoints: Wrapper<Row[], NascarDriverPointsParams>;
+  /** NASCAR results files — drivers. `GET https://cf.nascar.com/cacher/drivers.json` */
+  nascarDrivers: Wrapper<Row[], NascarDriversParams>;
+  /** NASCAR results files — lap averages. `GET https://cf.nascar.com/cacher/live/series_{series_id}/{race_id}/lap-averages.json` */
+  nascarLapAverages: Wrapper<Row[], NascarLapAveragesParams>;
+  /** NASCAR results files — lap notes. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/lap-notes.json` */
+  nascarLapNotes: Wrapper<Row[], NascarLapNotesParams>;
+  /** NASCAR results files — lap times. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/lap-times.json` */
+  nascarLapTimes: Wrapper<Row[], NascarLapTimesParams>;
+  /** NASCAR results files — live feed. `GET https://cf.nascar.com/cacher/live/series_{series_id}/{race_id}/live-feed.json` */
+  nascarLiveFeed: Wrapper<Row[], NascarLiveFeedParams>;
+  /** NASCAR results files — loop stats. `GET https://cf.nascar.com/loopstats/prod/{season}/{series_id}/{race_id}.json` */
+  nascarLoopStats: Wrapper<Row[], NascarLoopStatsParams>;
+  /** NASCAR results files — manufacturer points. `GET https://cf.nascar.com/cacher/{season}/{series_id}/final/{series_id}-manufacturer-points.json` */
+  nascarManufacturerPoints: Wrapper<Row[], NascarManufacturerPointsParams>;
+  /** NASCAR results files — owner points. `GET https://cf.nascar.com/cacher/{season}/{series_id}/final/{series_id}-owners-points.json` */
+  nascarOwnerPoints: Wrapper<Row[], NascarOwnerPointsParams>;
+  /** NASCAR results files — pit stops. `GET https://cf.nascar.com/cacher/live/series_{series_id}/{race_id}/live-pit-data.json` */
+  nascarPitStops: Wrapper<Row[], NascarPitStopsParams>;
+  /** NASCAR results files — race list. `GET https://cf.nascar.com/cacher/{season}/race_list_basic.json` */
+  nascarRaceList: Wrapper<Row[], NascarRaceListParams>;
+  /** NASCAR results files — race results. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascarRaceResults: Wrapper<Row[], NascarRaceResultsParams>;
+  /** NASCAR results files — schedule. `GET https://cf.nascar.com/cacher/{season}/{series_id}/schedule-combined-feed.json` */
+  nascarSchedule: Wrapper<Row[], NascarScheduleParams>;
+  /** NASCAR results files — stage results. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascarStageResults: Wrapper<Row[], NascarStageResultsParams>;
+  /** NASCAR results files — tracks. `GET https://cf.nascar.com/cacher/tracks.json` */
+  nascarTracks: Wrapper<Row[], NascarTracksParams>;
+  /** NASCAR results files — weekend runs. `GET https://cf.nascar.com/cacher/{season}/{series_id}/{race_id}/weekend-feed.json` */
+  nascarWeekendRuns: Wrapper<Row[], NascarWeekendRunsParams>;
 }
 
 /** The generated wrappers of `sdv.recruiting` (and their deprecated pre-v4 names). */
@@ -25008,6 +32557,46 @@ export interface RugbyWrappers {
   espnRugbyVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** RUGBY — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/venues` */
   espnRugbyVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** World Rugby API v3 — event schedule. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event/{event_id}/schedule` */
+  world_rugby_event_schedule: Wrapper<Row[], WorldRugbyEventScheduleParams>;
+  /** World Rugby API v3 — event squad. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event/{event_id}/squad/{team_id}` */
+  world_rugby_event_squad: Wrapper<Row[], WorldRugbyEventSquadParams>;
+  /** World Rugby API v3 — event standings. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event/{event_id}/standings` */
+  world_rugby_event_standings: Wrapper<Row[], WorldRugbyEventStandingsParams>;
+  /** World Rugby API v3 — events. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event` */
+  world_rugby_events: Wrapper<Row[], WorldRugbyEventsParams>;
+  /** World Rugby API v3 — match lineups. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match/{match_id}/summary` */
+  world_rugby_match_lineups: Wrapper<Row[], WorldRugbyMatchLineupsParams>;
+  /** World Rugby API v3 — match stats. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match/{match_id}/stats` */
+  world_rugby_match_stats: Wrapper<Row[], WorldRugbyMatchStatsParams>;
+  /** World Rugby API v3 — match timeline. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match/{match_id}/timeline` */
+  world_rugby_match_timeline: Wrapper<Row[], WorldRugbyMatchTimelineParams>;
+  /** World Rugby API v3 — matches. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match` */
+  world_rugby_matches: Wrapper<Row[], WorldRugbyMatchesParams>;
+  /** World Rugby API v3 — player. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/player/{player_id}` */
+  world_rugby_player: Wrapper<Row[], WorldRugbyPlayerParams>;
+  /** World Rugby API v3 — rankings. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/rankings/{sport}` */
+  world_rugby_rankings: Wrapper<Row[], WorldRugbyRankingsParams>;
+  /** World Rugby API v3 — events. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event` */
+  worldRugbyEvents: Wrapper<Row[], WorldRugbyEventsParams>;
+  /** World Rugby API v3 — event schedule. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event/{event_id}/schedule` */
+  worldRugbyEventSchedule: Wrapper<Row[], WorldRugbyEventScheduleParams>;
+  /** World Rugby API v3 — event squad. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event/{event_id}/squad/{team_id}` */
+  worldRugbyEventSquad: Wrapper<Row[], WorldRugbyEventSquadParams>;
+  /** World Rugby API v3 — event standings. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/event/{event_id}/standings` */
+  worldRugbyEventStandings: Wrapper<Row[], WorldRugbyEventStandingsParams>;
+  /** World Rugby API v3 — matches. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match` */
+  worldRugbyMatches: Wrapper<Row[], WorldRugbyMatchesParams>;
+  /** World Rugby API v3 — match lineups. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match/{match_id}/summary` */
+  worldRugbyMatchLineups: Wrapper<Row[], WorldRugbyMatchLineupsParams>;
+  /** World Rugby API v3 — match stats. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match/{match_id}/stats` */
+  worldRugbyMatchStats: Wrapper<Row[], WorldRugbyMatchStatsParams>;
+  /** World Rugby API v3 — match timeline. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/match/{match_id}/timeline` */
+  worldRugbyMatchTimeline: Wrapper<Row[], WorldRugbyMatchTimelineParams>;
+  /** World Rugby API v3 — player. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/player/{player_id}` */
+  worldRugbyPlayer: Wrapper<Row[], WorldRugbyPlayerParams>;
+  /** World Rugby API v3 — rankings. `GET https://api.wr-rims-prod.pulselive.com/rugby/v3/rankings/{sport}` */
+  worldRugbyRankings: Wrapper<Row[], WorldRugbyRankingsParams>;
 }
 
 /** The generated wrappers of `sdv.rugby_league` (and their deprecated pre-v4 names). */
@@ -25184,6 +32773,134 @@ export interface RugbyLeagueWrappers {
   espnRugbyLeagueVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** RUGBY_LEAGUE — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/venues` */
   espnRugbyLeagueVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** NRL.com page data — ladder. `GET https://www.nrl.com/ladder/data` */
+  nrl_ladder: Wrapper<Row[], NrlLadderParams>;
+  /** NRL.com page data — match lineups. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrl_match_lineups: Wrapper<Row[], NrlMatchLineupsParams>;
+  /** NRL.com page data — match player stats. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrl_match_player_stats: Wrapper<Row[], NrlMatchPlayerStatsParams>;
+  /** NRL.com page data — match team stats. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrl_match_team_stats: Wrapper<Row[], NrlMatchTeamStatsParams>;
+  /** NRL.com page data — match timeline. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrl_match_timeline: Wrapper<Row[], NrlMatchTimelineParams>;
+  /** NRL.com page data — players. `GET https://www.nrl.com/players/data` */
+  nrl_players: Wrapper<Row[], NrlPlayersParams>;
+  /** NRL.com page data — schedule. `GET https://www.nrl.com/draw/data` */
+  nrl_schedule: Wrapper<Row[], NrlScheduleParams>;
+  /** NRL.com page data — season leaders. `GET https://www.nrl.com/stats/data` */
+  nrl_season_leaders: Wrapper<Row[], NrlSeasonLeadersParams>;
+  /** NRL.com page data — ladder. `GET https://www.nrl.com/ladder/data` */
+  nrlLadder: Wrapper<Row[], NrlLadderParams>;
+  /** NRL.com page data — match lineups. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrlMatchLineups: Wrapper<Row[], NrlMatchLineupsParams>;
+  /** NRL.com page data — match player stats. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrlMatchPlayerStats: Wrapper<Row[], NrlMatchPlayerStatsParams>;
+  /** NRL.com page data — match team stats. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrlMatchTeamStats: Wrapper<Row[], NrlMatchTeamStatsParams>;
+  /** NRL.com page data — match timeline. `GET https://www.nrl.com/draw/{match_path}/data` */
+  nrlMatchTimeline: Wrapper<Row[], NrlMatchTimelineParams>;
+  /** NRL.com page data — players. `GET https://www.nrl.com/players/data` */
+  nrlPlayers: Wrapper<Row[], NrlPlayersParams>;
+  /** NRL.com page data — schedule. `GET https://www.nrl.com/draw/data` */
+  nrlSchedule: Wrapper<Row[], NrlScheduleParams>;
+  /** NRL.com page data — season leaders. `GET https://www.nrl.com/stats/data` */
+  nrlSeasonLeaders: Wrapper<Row[], NrlSeasonLeadersParams>;
+}
+
+/** The generated wrappers of `sdv.scb` (and their deprecated pre-v4 names). */
+export interface ScbWrappers {
+  /** SCB basketball API (BBL, DBBL) — game. `GET https://api.basketball-bundesliga.de/games/{game_id}` */
+  scb_game: Wrapper<Row[], ScbGameParams>;
+  /** SCB basketball API (BBL, DBBL) — game actions. `GET https://api.basketball-bundesliga.de/games/{game_id}/stats` */
+  scb_game_actions: Wrapper<Row[], ScbGameActionsParams>;
+  /** SCB basketball API (BBL, DBBL) — game players. `GET https://api.basketball-bundesliga.de/games/{game_id}/stats` */
+  scb_game_players: Wrapper<Row[], ScbGamePlayersParams>;
+  /** SCB basketball API (BBL, DBBL) — game teams. `GET https://api.basketball-bundesliga.de/games/{game_id}/stats` */
+  scb_game_teams: Wrapper<Row[], ScbGameTeamsParams>;
+  /** SCB basketball API (BBL, DBBL) — games. `GET https://api.basketball-bundesliga.de/games` */
+  scb_games: Wrapper<Row[], ScbGamesParams>;
+  /** SCB basketball API (BBL, DBBL) — games recent. `GET https://api.basketball-bundesliga.de/games/recent` */
+  scb_games_recent: Wrapper<Row[], ScbGamesRecentParams>;
+  /** SCB basketball API (BBL, DBBL) — player statistics. `GET https://api.basketball-bundesliga.de/seasons/{season}/player-statistics` */
+  scb_player_statistics: Wrapper<Row[], ScbPlayerStatisticsParams>;
+  /** SCB basketball API (BBL, DBBL) — playoff games. `GET https://api.basketball-bundesliga.de/seasons/{season}/playoff-tree` */
+  scb_playoff_games: Wrapper<Row[], ScbPlayoffGamesParams>;
+  /** SCB basketball API (BBL, DBBL) — playoff series. `GET https://api.basketball-bundesliga.de/seasons/{season}/playoff-tree` */
+  scb_playoff_series: Wrapper<Row[], ScbPlayoffSeriesParams>;
+  /** SCB basketball API (BBL, DBBL) — records per game. `GET https://api.basketball-bundesliga.de/records/per-game/{season}` */
+  scb_records_per_game: Wrapper<Row[], ScbRecordsPerGameParams>;
+  /** SCB basketball API (BBL, DBBL) — records season averages. `GET https://api.basketball-bundesliga.de/records/season-averages` */
+  scb_records_season_averages: Wrapper<Row[], ScbRecordsSeasonAveragesParams>;
+  /** SCB basketball API (BBL, DBBL) — referees. `GET https://api.basketball-bundesliga.de/referees` */
+  scb_referees: Wrapper<Row[], ScbRefereesParams>;
+  /** SCB basketball API (BBL, DBBL) — season player. `GET https://api.basketball-bundesliga.de/season-players/{season_player_id}` */
+  scb_season_player: Wrapper<Row[], ScbSeasonPlayerParams>;
+  /** SCB basketball API (BBL, DBBL) — season players. `GET https://api.basketball-bundesliga.de/seasons/{season}` */
+  scb_season_players: Wrapper<Row[], ScbSeasonPlayersParams>;
+  /** SCB basketball API (BBL, DBBL) — season teams. `GET https://api.basketball-bundesliga.de/seasons/{season}` */
+  scb_season_teams: Wrapper<Row[], ScbSeasonTeamsParams>;
+  /** SCB basketball API (BBL, DBBL) — seasons. `GET https://api.basketball-bundesliga.de/seasons` */
+  scb_seasons: Wrapper<Row[], ScbSeasonsParams>;
+  /** SCB basketball API (BBL, DBBL) — standings. `GET https://api.basketball-bundesliga.de/standings` */
+  scb_standings: Wrapper<Row[], ScbStandingsParams>;
+  /** SCB basketball API (BBL, DBBL) — team. `GET https://api.basketball-bundesliga.de/teams/{team_id}` */
+  scb_team: Wrapper<Row[], ScbTeamParams>;
+  /** SCB basketball API (BBL, DBBL) — team rosters. `GET https://api.basketball-bundesliga.de/transfers/teams` */
+  scb_team_rosters: Wrapper<Row[], ScbTeamRostersParams>;
+  /** SCB basketball API (BBL, DBBL) — team seasons. `GET https://api.basketball-bundesliga.de/teams/{team_id}` */
+  scb_team_seasons: Wrapper<Row[], ScbTeamSeasonsParams>;
+  /** SCB basketball API (BBL, DBBL) — team statistics. `GET https://api.basketball-bundesliga.de/seasons/{season}/team-statistics` */
+  scb_team_statistics: Wrapper<Row[], ScbTeamStatisticsParams>;
+  /** SCB basketball API (BBL, DBBL) — transfers. `GET https://api.basketball-bundesliga.de/transfers` */
+  scb_transfers: Wrapper<Row[], ScbTransfersParams>;
+  /** SCB basketball API (BBL, DBBL) — transfers teams. `GET https://api.basketball-bundesliga.de/transfers/teams` */
+  scb_transfers_teams: Wrapper<Row[], ScbTransfersTeamsParams>;
+  /** SCB basketball API (BBL, DBBL) — game. `GET https://api.basketball-bundesliga.de/games/{game_id}` */
+  scbGame: Wrapper<Row[], ScbGameParams>;
+  /** SCB basketball API (BBL, DBBL) — game actions. `GET https://api.basketball-bundesliga.de/games/{game_id}/stats` */
+  scbGameActions: Wrapper<Row[], ScbGameActionsParams>;
+  /** SCB basketball API (BBL, DBBL) — game players. `GET https://api.basketball-bundesliga.de/games/{game_id}/stats` */
+  scbGamePlayers: Wrapper<Row[], ScbGamePlayersParams>;
+  /** SCB basketball API (BBL, DBBL) — games. `GET https://api.basketball-bundesliga.de/games` */
+  scbGames: Wrapper<Row[], ScbGamesParams>;
+  /** SCB basketball API (BBL, DBBL) — games recent. `GET https://api.basketball-bundesliga.de/games/recent` */
+  scbGamesRecent: Wrapper<Row[], ScbGamesRecentParams>;
+  /** SCB basketball API (BBL, DBBL) — game teams. `GET https://api.basketball-bundesliga.de/games/{game_id}/stats` */
+  scbGameTeams: Wrapper<Row[], ScbGameTeamsParams>;
+  /** SCB basketball API (BBL, DBBL) — player statistics. `GET https://api.basketball-bundesliga.de/seasons/{season}/player-statistics` */
+  scbPlayerStatistics: Wrapper<Row[], ScbPlayerStatisticsParams>;
+  /** SCB basketball API (BBL, DBBL) — playoff games. `GET https://api.basketball-bundesliga.de/seasons/{season}/playoff-tree` */
+  scbPlayoffGames: Wrapper<Row[], ScbPlayoffGamesParams>;
+  /** SCB basketball API (BBL, DBBL) — playoff series. `GET https://api.basketball-bundesliga.de/seasons/{season}/playoff-tree` */
+  scbPlayoffSeries: Wrapper<Row[], ScbPlayoffSeriesParams>;
+  /** SCB basketball API (BBL, DBBL) — records per game. `GET https://api.basketball-bundesliga.de/records/per-game/{season}` */
+  scbRecordsPerGame: Wrapper<Row[], ScbRecordsPerGameParams>;
+  /** SCB basketball API (BBL, DBBL) — records season averages. `GET https://api.basketball-bundesliga.de/records/season-averages` */
+  scbRecordsSeasonAverages: Wrapper<Row[], ScbRecordsSeasonAveragesParams>;
+  /** SCB basketball API (BBL, DBBL) — referees. `GET https://api.basketball-bundesliga.de/referees` */
+  scbReferees: Wrapper<Row[], ScbRefereesParams>;
+  /** SCB basketball API (BBL, DBBL) — season player. `GET https://api.basketball-bundesliga.de/season-players/{season_player_id}` */
+  scbSeasonPlayer: Wrapper<Row[], ScbSeasonPlayerParams>;
+  /** SCB basketball API (BBL, DBBL) — season players. `GET https://api.basketball-bundesliga.de/seasons/{season}` */
+  scbSeasonPlayers: Wrapper<Row[], ScbSeasonPlayersParams>;
+  /** SCB basketball API (BBL, DBBL) — seasons. `GET https://api.basketball-bundesliga.de/seasons` */
+  scbSeasons: Wrapper<Row[], ScbSeasonsParams>;
+  /** SCB basketball API (BBL, DBBL) — season teams. `GET https://api.basketball-bundesliga.de/seasons/{season}` */
+  scbSeasonTeams: Wrapper<Row[], ScbSeasonTeamsParams>;
+  /** SCB basketball API (BBL, DBBL) — standings. `GET https://api.basketball-bundesliga.de/standings` */
+  scbStandings: Wrapper<Row[], ScbStandingsParams>;
+  /** SCB basketball API (BBL, DBBL) — team. `GET https://api.basketball-bundesliga.de/teams/{team_id}` */
+  scbTeam: Wrapper<Row[], ScbTeamParams>;
+  /** SCB basketball API (BBL, DBBL) — team rosters. `GET https://api.basketball-bundesliga.de/transfers/teams` */
+  scbTeamRosters: Wrapper<Row[], ScbTeamRostersParams>;
+  /** SCB basketball API (BBL, DBBL) — team seasons. `GET https://api.basketball-bundesliga.de/teams/{team_id}` */
+  scbTeamSeasons: Wrapper<Row[], ScbTeamSeasonsParams>;
+  /** SCB basketball API (BBL, DBBL) — team statistics. `GET https://api.basketball-bundesliga.de/seasons/{season}/team-statistics` */
+  scbTeamStatistics: Wrapper<Row[], ScbTeamStatisticsParams>;
+  /** SCB basketball API (BBL, DBBL) — transfers. `GET https://api.basketball-bundesliga.de/transfers` */
+  scbTransfers: Wrapper<Row[], ScbTransfersParams>;
+  /** SCB basketball API (BBL, DBBL) — transfers teams. `GET https://api.basketball-bundesliga.de/transfers/teams` */
+  scbTransfersTeams: Wrapper<Row[], ScbTransfersTeamsParams>;
 }
 
 /** The generated wrappers of `sdv.seriea` (and their deprecated pre-v4 names). */
@@ -25830,6 +33547,254 @@ export interface SerieaWrappers {
   espnSerieaVenues: Wrapper<Row[], EspnVenuesParams>;
 }
 
+/** The generated wrappers of `sdv.shl` (and their deprecated pre-v4 names). */
+export interface ShlWrappers {
+  /** SHL site API — athlete career. `GET https://www.shl.se/api/statistics-v2/athlete/playerProfile_gameLog` */
+  shl_athlete_career: Wrapper<Row[], ShlAthleteCareerParams>;
+  /** SHL site API — athlete details. `GET https://www.shl.se/api/sports-v2/athlete-details/{athlete_uuid}` */
+  shl_athlete_details: Wrapper<Row[], ShlAthleteDetailsParams>;
+  /** SHL site API — athlete game log. `GET https://www.shl.se/api/statistics-v2/athlete/playerProfile_seasonGameLog` */
+  shl_athlete_game_log: Wrapper<Row[], ShlAthleteGameLogParams>;
+  /** SHL site API — athlete profile. `GET https://www.shl.se/api/statistics-v2/athlete/profile-page` */
+  shl_athlete_profile: Wrapper<Row[], ShlAthleteProfileParams>;
+  /** SHL site API — athlete seasons. `GET https://www.shl.se/api/statistics-v2/athlete/seasonList` */
+  shl_athlete_seasons: Wrapper<Row[], ShlAthleteSeasonsParams>;
+  /** SHL site API — boxscore. `GET https://www.shl.se/api/gameday/boxscore/{game_uuid}` */
+  shl_boxscore: Wrapper<Row[], ShlBoxscoreParams>;
+  /** SHL site API — game header. `GET https://www.shl.se/api/sports-v2/game-info/{game_uuid}` */
+  shl_game_header: Wrapper<Row[], ShlGameHeaderParams>;
+  /** SHL site API — game overview. `GET https://www.shl.se/api/gameday/game-overview/{game_uuid}` */
+  shl_game_overview: Wrapper<Row[], ShlGameOverviewParams>;
+  /** SHL site API — game summary. `GET https://www.shl.se/api/gameday/game-info/{game_uuid}` */
+  shl_game_summary: Wrapper<Row[], ShlGameSummaryParams>;
+  /** SHL site API — last game day. `GET https://www.shl.se/api/sports-v2/last-game-day` */
+  shl_last_game_day: Wrapper<Row[], ShlLastGameDayParams>;
+  /** SHL site API — layout info. `GET https://www.shl.se/api/statistics-v2/layout-info` */
+  shl_layout_info: Wrapper<Row[], ShlLayoutInfoParams>;
+  /** SHL site API — next game day. `GET https://www.shl.se/api/sports-v2/next-game-day` */
+  shl_next_game_day: Wrapper<Row[], ShlNextGameDayParams>;
+  /** SHL site API — pbp. `GET https://www.shl.se/api/gameday/play-by-play/{game_uuid}` */
+  shl_pbp: Wrapper<Row[], ShlPbpParams>;
+  /** SHL site API — player box. `GET https://www.shl.se/api/gameday/player-stats/{game_uuid}` */
+  shl_player_box: Wrapper<Row[], ShlPlayerBoxParams>;
+  /** SHL site API — player h2h. `GET https://www.shl.se/api/statistics-v2/player-h2h-v2/{ssgt_uuid}/{home_team_uuid}/{away_team_uuid}` */
+  shl_player_h2h: Wrapper<Row[], ShlPlayerH2hParams>;
+  /** SHL site API — post game team stats. `GET https://www.shl.se/api/gameday/post-game-data/team-stats/{game_uuid}` */
+  shl_post_game_team_stats: Wrapper<Row[], ShlPostGameTeamStatsParams>;
+  /** SHL site API — roster. `GET https://www.shl.se/api/sports-v2/athletes/by-team-uuid/{team_uuid}` */
+  shl_roster: Wrapper<Row[], ShlRosterParams>;
+  /** SHL site API — schedule. `GET https://www.shl.se/api/sports-v2/game-schedule` */
+  shl_schedule: Wrapper<Row[], ShlScheduleParams>;
+  /** SHL site API — season filter. `GET https://www.shl.se/api/sports-v2/season-series-game-types-filter` */
+  shl_season_filter: Wrapper<Row[], ShlSeasonFilterParams>;
+  /** SHL site API — sites. `GET https://www.shl.se/api/sports-v2/all-sites/{ssgt_uuid}` */
+  shl_sites: Wrapper<Row[], ShlSitesParams>;
+  /** SHL site API — ssgt provider. `GET https://www.shl.se/api/sports-v2/ssgt/{ssgt_uuid}/provider` */
+  shl_ssgt_provider: Wrapper<Row[], ShlSsgtProviderParams>;
+  /** SHL site API — standings. `GET https://www.shl.se/api/gameday/team-standings/{ssgt_uuid}` */
+  shl_standings: Wrapper<Row[], ShlStandingsParams>;
+  /** SHL site API — stats info. `GET https://www.shl.se/api/statistics-v2/stats-info/{module}` */
+  shl_stats_info: Wrapper<Row[], ShlStatsInfoParams>;
+  /** SHL site API — team. `GET https://www.shl.se/api/sports-v2/teams/{team_uuid}` */
+  shl_team: Wrapper<Row[], ShlTeamParams>;
+  /** SHL site API — team played games. `GET https://www.shl.se/api/sports-v2/played-games/{team_uuid}` */
+  shl_team_played_games: Wrapper<Row[], ShlTeamPlayedGamesParams>;
+  /** SHL site API — team stats. `GET https://www.shl.se/api/gameday/team-stats/{game_uuid}` */
+  shl_team_stats: Wrapper<Row[], ShlTeamStatsParams>;
+  /** SHL site API — team upcoming games. `GET https://www.shl.se/api/sports-v2/upcoming-games/{team_uuid}` */
+  shl_team_upcoming_games: Wrapper<Row[], ShlTeamUpcomingGamesParams>;
+  /** SHL site API — athlete career. `GET https://www.shl.se/api/statistics-v2/athlete/playerProfile_gameLog` */
+  shlAthleteCareer: Wrapper<Row[], ShlAthleteCareerParams>;
+  /** SHL site API — athlete details. `GET https://www.shl.se/api/sports-v2/athlete-details/{athlete_uuid}` */
+  shlAthleteDetails: Wrapper<Row[], ShlAthleteDetailsParams>;
+  /** SHL site API — athlete game log. `GET https://www.shl.se/api/statistics-v2/athlete/playerProfile_seasonGameLog` */
+  shlAthleteGameLog: Wrapper<Row[], ShlAthleteGameLogParams>;
+  /** SHL site API — athlete profile. `GET https://www.shl.se/api/statistics-v2/athlete/profile-page` */
+  shlAthleteProfile: Wrapper<Row[], ShlAthleteProfileParams>;
+  /** SHL site API — athlete seasons. `GET https://www.shl.se/api/statistics-v2/athlete/seasonList` */
+  shlAthleteSeasons: Wrapper<Row[], ShlAthleteSeasonsParams>;
+  /** SHL site API — boxscore. `GET https://www.shl.se/api/gameday/boxscore/{game_uuid}` */
+  shlBoxscore: Wrapper<Row[], ShlBoxscoreParams>;
+  /** SHL site API — game header. `GET https://www.shl.se/api/sports-v2/game-info/{game_uuid}` */
+  shlGameHeader: Wrapper<Row[], ShlGameHeaderParams>;
+  /** SHL site API — game overview. `GET https://www.shl.se/api/gameday/game-overview/{game_uuid}` */
+  shlGameOverview: Wrapper<Row[], ShlGameOverviewParams>;
+  /** SHL site API — game summary. `GET https://www.shl.se/api/gameday/game-info/{game_uuid}` */
+  shlGameSummary: Wrapper<Row[], ShlGameSummaryParams>;
+  /** SHL site API — last game day. `GET https://www.shl.se/api/sports-v2/last-game-day` */
+  shlLastGameDay: Wrapper<Row[], ShlLastGameDayParams>;
+  /** SHL site API — layout info. `GET https://www.shl.se/api/statistics-v2/layout-info` */
+  shlLayoutInfo: Wrapper<Row[], ShlLayoutInfoParams>;
+  /** SHL site API — next game day. `GET https://www.shl.se/api/sports-v2/next-game-day` */
+  shlNextGameDay: Wrapper<Row[], ShlNextGameDayParams>;
+  /** SHL site API — pbp. `GET https://www.shl.se/api/gameday/play-by-play/{game_uuid}` */
+  shlPbp: Wrapper<Row[], ShlPbpParams>;
+  /** SHL site API — player box. `GET https://www.shl.se/api/gameday/player-stats/{game_uuid}` */
+  shlPlayerBox: Wrapper<Row[], ShlPlayerBoxParams>;
+  /** SHL site API — player h2h. `GET https://www.shl.se/api/statistics-v2/player-h2h-v2/{ssgt_uuid}/{home_team_uuid}/{away_team_uuid}` */
+  shlPlayerH2h: Wrapper<Row[], ShlPlayerH2hParams>;
+  /** SHL site API — post game team stats. `GET https://www.shl.se/api/gameday/post-game-data/team-stats/{game_uuid}` */
+  shlPostGameTeamStats: Wrapper<Row[], ShlPostGameTeamStatsParams>;
+  /** SHL site API — roster. `GET https://www.shl.se/api/sports-v2/athletes/by-team-uuid/{team_uuid}` */
+  shlRoster: Wrapper<Row[], ShlRosterParams>;
+  /** SHL site API — schedule. `GET https://www.shl.se/api/sports-v2/game-schedule` */
+  shlSchedule: Wrapper<Row[], ShlScheduleParams>;
+  /** SHL site API — season filter. `GET https://www.shl.se/api/sports-v2/season-series-game-types-filter` */
+  shlSeasonFilter: Wrapper<Row[], ShlSeasonFilterParams>;
+  /** SHL site API — sites. `GET https://www.shl.se/api/sports-v2/all-sites/{ssgt_uuid}` */
+  shlSites: Wrapper<Row[], ShlSitesParams>;
+  /** SHL site API — ssgt provider. `GET https://www.shl.se/api/sports-v2/ssgt/{ssgt_uuid}/provider` */
+  shlSsgtProvider: Wrapper<Row[], ShlSsgtProviderParams>;
+  /** SHL site API — standings. `GET https://www.shl.se/api/gameday/team-standings/{ssgt_uuid}` */
+  shlStandings: Wrapper<Row[], ShlStandingsParams>;
+  /** SHL site API — stats info. `GET https://www.shl.se/api/statistics-v2/stats-info/{module}` */
+  shlStatsInfo: Wrapper<Row[], ShlStatsInfoParams>;
+  /** SHL site API — team. `GET https://www.shl.se/api/sports-v2/teams/{team_uuid}` */
+  shlTeam: Wrapper<Row[], ShlTeamParams>;
+  /** SHL site API — team played games. `GET https://www.shl.se/api/sports-v2/played-games/{team_uuid}` */
+  shlTeamPlayedGames: Wrapper<Row[], ShlTeamPlayedGamesParams>;
+  /** SHL site API — team stats. `GET https://www.shl.se/api/gameday/team-stats/{game_uuid}` */
+  shlTeamStats: Wrapper<Row[], ShlTeamStatsParams>;
+  /** SHL site API — team upcoming games. `GET https://www.shl.se/api/sports-v2/upcoming-games/{team_uuid}` */
+  shlTeamUpcomingGames: Wrapper<Row[], ShlTeamUpcomingGamesParams>;
+}
+
+/** The generated wrappers of `sdv.sihf` (and their deprecated pre-v4 names). */
+export interface SihfWrappers {
+  /** SIHF statistics API — game goalie stats. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_game_goalie_stats: Wrapper<Row[], SihfGameGoalieStatsParams>;
+  /** SIHF statistics API — game info. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_game_info: Wrapper<Row[], SihfGameInfoParams>;
+  /** SIHF statistics API — game lineups. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_game_lineups: Wrapper<Row[], SihfGameLineupsParams>;
+  /** SIHF statistics API — game player stats. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_game_player_stats: Wrapper<Row[], SihfGamePlayerStatsParams>;
+  /** SIHF statistics API — game team stats. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_game_team_stats: Wrapper<Row[], SihfGameTeamStatsParams>;
+  /** SIHF statistics API — goalie shootouts. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_goalie_shootouts: Wrapper<Row[], SihfGoalieShootoutsParams>;
+  /** SIHF statistics API — goalie shots. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_goalie_shots: Wrapper<Row[], SihfGoalieShotsParams>;
+  /** SIHF statistics API — goalie stats. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_goalie_stats: Wrapper<Row[], SihfGoalieStatsParams>;
+  /** SIHF statistics API — goalie wins. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_goalie_wins: Wrapper<Row[], SihfGoalieWinsParams>;
+  /** SIHF statistics API — pbp. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_pbp: Wrapper<Row[], SihfPbpParams>;
+  /** SIHF statistics API — phases. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_phases: Wrapper<Row[], SihfPhasesParams>;
+  /** SIHF statistics API — player faceoffs. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_faceoffs: Wrapper<Row[], SihfPlayerFaceoffsParams>;
+  /** SIHF statistics API — player faceoffs by zone. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_faceoffs_by_zone: Wrapper<Row[], SihfPlayerFaceoffsByZoneParams>;
+  /** SIHF statistics API — player faceoffs by zone per game. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_faceoffs_by_zone_per_game: Wrapper<Row[], SihfPlayerFaceoffsByZonePerGameParams>;
+  /** SIHF statistics API — player goals assists. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_goals_assists: Wrapper<Row[], SihfPlayerGoalsAssistsParams>;
+  /** SIHF statistics API — player penalties. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_penalties: Wrapper<Row[], SihfPlayerPenaltiesParams>;
+  /** SIHF statistics API — player shootouts. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_shootouts: Wrapper<Row[], SihfPlayerShootoutsParams>;
+  /** SIHF statistics API — player shots. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_shots: Wrapper<Row[], SihfPlayerShotsParams>;
+  /** SIHF statistics API — player stats. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_stats: Wrapper<Row[], SihfPlayerStatsParams>;
+  /** SIHF statistics API — player time on ice. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_player_time_on_ice: Wrapper<Row[], SihfPlayerTimeOnIceParams>;
+  /** SIHF statistics API — results. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_results: Wrapper<Row[], SihfResultsParams>;
+  /** SIHF statistics API — standings. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_standings: Wrapper<Row[], SihfStandingsParams>;
+  /** SIHF statistics API — team attendance. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_attendance: Wrapper<Row[], SihfTeamAttendanceParams>;
+  /** SIHF statistics API — team faceoffs. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_faceoffs: Wrapper<Row[], SihfTeamFaceoffsParams>;
+  /** SIHF statistics API — team faceoffs by zone. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_faceoffs_by_zone: Wrapper<Row[], SihfTeamFaceoffsByZoneParams>;
+  /** SIHF statistics API — team faceoffs by zone per game. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_faceoffs_by_zone_per_game: Wrapper<Row[], SihfTeamFaceoffsByZonePerGameParams>;
+  /** SIHF statistics API — team goals. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_goals: Wrapper<Row[], SihfTeamGoalsParams>;
+  /** SIHF statistics API — team goals by position. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_goals_by_position: Wrapper<Row[], SihfTeamGoalsByPositionParams>;
+  /** SIHF statistics API — team penalties. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_penalties: Wrapper<Row[], SihfTeamPenaltiesParams>;
+  /** SIHF statistics API — team penalty kill. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_penalty_kill: Wrapper<Row[], SihfTeamPenaltyKillParams>;
+  /** SIHF statistics API — team power play. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_power_play: Wrapper<Row[], SihfTeamPowerPlayParams>;
+  /** SIHF statistics API — team shootouts. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_shootouts: Wrapper<Row[], SihfTeamShootoutsParams>;
+  /** SIHF statistics API — team shots. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihf_team_shots: Wrapper<Row[], SihfTeamShotsParams>;
+  /** SIHF statistics API — game goalie stats. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGameGoalieStats: Wrapper<Row[], SihfGameGoalieStatsParams>;
+  /** SIHF statistics API — game info. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGameInfo: Wrapper<Row[], SihfGameInfoParams>;
+  /** SIHF statistics API — game lineups. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGameLineups: Wrapper<Row[], SihfGameLineupsParams>;
+  /** SIHF statistics API — game player stats. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGamePlayerStats: Wrapper<Row[], SihfGamePlayerStatsParams>;
+  /** SIHF statistics API — game team stats. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGameTeamStats: Wrapper<Row[], SihfGameTeamStatsParams>;
+  /** SIHF statistics API — goalie shootouts. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGoalieShootouts: Wrapper<Row[], SihfGoalieShootoutsParams>;
+  /** SIHF statistics API — goalie shots. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGoalieShots: Wrapper<Row[], SihfGoalieShotsParams>;
+  /** SIHF statistics API — goalie stats. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGoalieStats: Wrapper<Row[], SihfGoalieStatsParams>;
+  /** SIHF statistics API — goalie wins. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfGoalieWins: Wrapper<Row[], SihfGoalieWinsParams>;
+  /** SIHF statistics API — pbp. `GET https://data.sihf.ch/statistic/api/cms/gameoverview` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPbp: Wrapper<Row[], SihfPbpParams>;
+  /** SIHF statistics API — phases. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPhases: Wrapper<Row[], SihfPhasesParams>;
+  /** SIHF statistics API — player faceoffs. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerFaceoffs: Wrapper<Row[], SihfPlayerFaceoffsParams>;
+  /** SIHF statistics API — player faceoffs by zone. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerFaceoffsByZone: Wrapper<Row[], SihfPlayerFaceoffsByZoneParams>;
+  /** SIHF statistics API — player faceoffs by zone per game. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerFaceoffsByZonePerGame: Wrapper<Row[], SihfPlayerFaceoffsByZonePerGameParams>;
+  /** SIHF statistics API — player goals assists. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerGoalsAssists: Wrapper<Row[], SihfPlayerGoalsAssistsParams>;
+  /** SIHF statistics API — player penalties. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerPenalties: Wrapper<Row[], SihfPlayerPenaltiesParams>;
+  /** SIHF statistics API — player shootouts. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerShootouts: Wrapper<Row[], SihfPlayerShootoutsParams>;
+  /** SIHF statistics API — player shots. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerShots: Wrapper<Row[], SihfPlayerShotsParams>;
+  /** SIHF statistics API — player stats. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerStats: Wrapper<Row[], SihfPlayerStatsParams>;
+  /** SIHF statistics API — player time on ice. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfPlayerTimeOnIce: Wrapper<Row[], SihfPlayerTimeOnIceParams>;
+  /** SIHF statistics API — results. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfResults: Wrapper<Row[], SihfResultsParams>;
+  /** SIHF statistics API — standings. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfStandings: Wrapper<Row[], SihfStandingsParams>;
+  /** SIHF statistics API — team attendance. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamAttendance: Wrapper<Row[], SihfTeamAttendanceParams>;
+  /** SIHF statistics API — team faceoffs. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamFaceoffs: Wrapper<Row[], SihfTeamFaceoffsParams>;
+  /** SIHF statistics API — team faceoffs by zone. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamFaceoffsByZone: Wrapper<Row[], SihfTeamFaceoffsByZoneParams>;
+  /** SIHF statistics API — team faceoffs by zone per game. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamFaceoffsByZonePerGame: Wrapper<Row[], SihfTeamFaceoffsByZonePerGameParams>;
+  /** SIHF statistics API — team goals. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamGoals: Wrapper<Row[], SihfTeamGoalsParams>;
+  /** SIHF statistics API — team goals by position. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamGoalsByPosition: Wrapper<Row[], SihfTeamGoalsByPositionParams>;
+  /** SIHF statistics API — team penalties. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamPenalties: Wrapper<Row[], SihfTeamPenaltiesParams>;
+  /** SIHF statistics API — team penalty kill. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamPenaltyKill: Wrapper<Row[], SihfTeamPenaltyKillParams>;
+  /** SIHF statistics API — team power play. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamPowerPlay: Wrapper<Row[], SihfTeamPowerPlayParams>;
+  /** SIHF statistics API — team shootouts. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamShootouts: Wrapper<Row[], SihfTeamShootoutsParams>;
+  /** SIHF statistics API — team shots. `GET https://data.sihf.ch/statistic/api/cms/table` @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement. */
+  sihfTeamShots: Wrapper<Row[], SihfTeamShotsParams>;
+}
+
 /** The generated wrappers of `sdv.soccer` (and their deprecated pre-v4 names). */
 export interface SoccerWrappers {
   /** Pre-v4 name of `espn_soccer_player_awards`: forwards to it and warns once per process. @deprecated Renamed `espn_soccer_player_awards` in v4. */
@@ -26472,6 +34437,126 @@ export interface SoccerWrappers {
   espnSoccerVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** SOCCER — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/venues` */
   espnSoccerVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** FIFA — calendar matches. `GET https://api.fifa.com/api/v3/calendar/matches` */
+  fifa_calendar_matches: Wrapper<Row[], FifaCalendarMatchesParams>;
+  /** FIFA — competition. `GET https://api.fifa.com/api/v3/competitions/{id_competition}` */
+  fifa_competition: Wrapper<Row[], FifaCompetitionParams>;
+  /** FIFA — competitions. `GET https://api.fifa.com/api/v3/competitions` */
+  fifa_competitions: Wrapper<Row[], FifaCompetitionsParams>;
+  /** FIFA — live football. `GET https://api.fifa.com/api/v3/live/football` */
+  fifa_live_football: Wrapper<Row[], FifaLiveFootballParams>;
+  /** FIFA — players search. `GET https://api.fifa.com/api/v3/players/search` */
+  fifa_players_search: Wrapper<Row[], FifaPlayersSearchParams>;
+  /** FIFA — seasons. `GET https://api.fifa.com/api/v3/seasons` */
+  fifa_seasons: Wrapper<Row[], FifaSeasonsParams>;
+  /** FIFA — stadiums. `GET https://api.fifa.com/api/v3/stadiums` */
+  fifa_stadiums: Wrapper<Row[], FifaStadiumsParams>;
+  /** FIFA — team. `GET https://api.fifa.com/api/v3/teams/{id_team}` */
+  fifa_team: Wrapper<Row[], FifaTeamParams>;
+  /** FIFA — teams search. `GET https://api.fifa.com/api/v3/teams/search` */
+  fifa_teams_search: Wrapper<Row[], FifaTeamsSearchParams>;
+  /** FIFA — calendar matches. `GET https://api.fifa.com/api/v3/calendar/matches` */
+  fifaCalendarMatches: Wrapper<Row[], FifaCalendarMatchesParams>;
+  /** FIFA — competition. `GET https://api.fifa.com/api/v3/competitions/{id_competition}` */
+  fifaCompetition: Wrapper<Row[], FifaCompetitionParams>;
+  /** FIFA — competitions. `GET https://api.fifa.com/api/v3/competitions` */
+  fifaCompetitions: Wrapper<Row[], FifaCompetitionsParams>;
+  /** FIFA — live football. `GET https://api.fifa.com/api/v3/live/football` */
+  fifaLiveFootball: Wrapper<Row[], FifaLiveFootballParams>;
+  /** FIFA — players search. `GET https://api.fifa.com/api/v3/players/search` */
+  fifaPlayersSearch: Wrapper<Row[], FifaPlayersSearchParams>;
+  /** FIFA — seasons. `GET https://api.fifa.com/api/v3/seasons` */
+  fifaSeasons: Wrapper<Row[], FifaSeasonsParams>;
+  /** FIFA — stadiums. `GET https://api.fifa.com/api/v3/stadiums` */
+  fifaStadiums: Wrapper<Row[], FifaStadiumsParams>;
+  /** FIFA — team. `GET https://api.fifa.com/api/v3/teams/{id_team}` */
+  fifaTeam: Wrapper<Row[], FifaTeamParams>;
+  /** FIFA — teams search. `GET https://api.fifa.com/api/v3/teams/search` */
+  fifaTeamsSearch: Wrapper<Row[], FifaTeamsSearchParams>;
+  /** Football-Data.co.uk — extra league. `GET https://www.football-data.co.uk/new/{country}.csv` */
+  football_data_extra_league: Wrapper<Row[], FootballDataExtraLeagueParams>;
+  /** Football-Data.co.uk — fixtures. `GET https://www.football-data.co.uk/fixtures.csv` */
+  football_data_fixtures: Wrapper<Row[], FootballDataFixturesParams>;
+  /** Football-Data.co.uk — league season. `GET https://www.football-data.co.uk/mmz4281/{season}/{div}.csv` */
+  football_data_league_season: Wrapper<Row[], FootballDataLeagueSeasonParams>;
+  /** Football-Data.co.uk — extra league. `GET https://www.football-data.co.uk/new/{country}.csv` */
+  footballDataExtraLeague: Wrapper<Row[], FootballDataExtraLeagueParams>;
+  /** Football-Data.co.uk — fixtures. `GET https://www.football-data.co.uk/fixtures.csv` */
+  footballDataFixtures: Wrapper<Row[], FootballDataFixturesParams>;
+  /** Football-Data.co.uk — league season. `GET https://www.football-data.co.uk/mmz4281/{season}/{div}.csv` */
+  footballDataLeagueSeason: Wrapper<Row[], FootballDataLeagueSeasonParams>;
+  /** OpenLigaDB — current group. `GET https://api.openligadb.de/getcurrentgroup/{league_slug}` */
+  openligadb_current_group: Wrapper<Row[], OpenligadbCurrentGroupParams>;
+  /** OpenLigaDB — goalgetters. `GET https://api.openligadb.de/getgoalgetters/{league_slug}/{season}` */
+  openligadb_goalgetters: Wrapper<Row[], OpenligadbGoalgettersParams>;
+  /** OpenLigaDB — group matches. `GET https://api.openligadb.de/getmatchdata/{league_slug}/{season}/{group}` */
+  openligadb_group_matches: Wrapper<Row[], OpenligadbGroupMatchesParams>;
+  /** OpenLigaDB — groups. `GET https://api.openligadb.de/getavailablegroups/{league_slug}/{season}` */
+  openligadb_groups: Wrapper<Row[], OpenligadbGroupsParams>;
+  /** OpenLigaDB — last change date. `GET https://api.openligadb.de/getlastchangedate/{league_slug}/{season}/{group}` */
+  openligadb_last_change_date: Wrapper<Row[], OpenligadbLastChangeDateParams>;
+  /** OpenLigaDB — leagues. `GET https://api.openligadb.de/getavailableleagues` */
+  openligadb_leagues: Wrapper<Row[], OpenligadbLeaguesParams>;
+  /** OpenLigaDB — match. `GET https://api.openligadb.de/getmatchdata/{match_id}` */
+  openligadb_match: Wrapper<Row[], OpenligadbMatchParams>;
+  /** OpenLigaDB — next match. `GET https://api.openligadb.de/getnextmatchbyleagueteam/{league_id}/{team_id}` */
+  openligadb_next_match: Wrapper<Row[], OpenligadbNextMatchParams>;
+  /** OpenLigaDB — season matches. `GET https://api.openligadb.de/getmatchdata/{league_slug}/{season}` */
+  openligadb_season_matches: Wrapper<Row[], OpenligadbSeasonMatchesParams>;
+  /** OpenLigaDB — table. `GET https://api.openligadb.de/getbltable/{league_slug}/{season}` */
+  openligadb_table: Wrapper<Row[], OpenligadbTableParams>;
+  /** OpenLigaDB — teams. `GET https://api.openligadb.de/getavailableteams/{league_slug}/{season}` */
+  openligadb_teams: Wrapper<Row[], OpenligadbTeamsParams>;
+  /** OpenLigaDB — current group. `GET https://api.openligadb.de/getcurrentgroup/{league_slug}` */
+  openligadbCurrentGroup: Wrapper<Row[], OpenligadbCurrentGroupParams>;
+  /** OpenLigaDB — goalgetters. `GET https://api.openligadb.de/getgoalgetters/{league_slug}/{season}` */
+  openligadbGoalgetters: Wrapper<Row[], OpenligadbGoalgettersParams>;
+  /** OpenLigaDB — group matches. `GET https://api.openligadb.de/getmatchdata/{league_slug}/{season}/{group}` */
+  openligadbGroupMatches: Wrapper<Row[], OpenligadbGroupMatchesParams>;
+  /** OpenLigaDB — groups. `GET https://api.openligadb.de/getavailablegroups/{league_slug}/{season}` */
+  openligadbGroups: Wrapper<Row[], OpenligadbGroupsParams>;
+  /** OpenLigaDB — last change date. `GET https://api.openligadb.de/getlastchangedate/{league_slug}/{season}/{group}` */
+  openligadbLastChangeDate: Wrapper<Row[], OpenligadbLastChangeDateParams>;
+  /** OpenLigaDB — leagues. `GET https://api.openligadb.de/getavailableleagues` */
+  openligadbLeagues: Wrapper<Row[], OpenligadbLeaguesParams>;
+  /** OpenLigaDB — match. `GET https://api.openligadb.de/getmatchdata/{match_id}` */
+  openligadbMatch: Wrapper<Row[], OpenligadbMatchParams>;
+  /** OpenLigaDB — next match. `GET https://api.openligadb.de/getnextmatchbyleagueteam/{league_id}/{team_id}` */
+  openligadbNextMatch: Wrapper<Row[], OpenligadbNextMatchParams>;
+  /** OpenLigaDB — season matches. `GET https://api.openligadb.de/getmatchdata/{league_slug}/{season}` */
+  openligadbSeasonMatches: Wrapper<Row[], OpenligadbSeasonMatchesParams>;
+  /** OpenLigaDB — table. `GET https://api.openligadb.de/getbltable/{league_slug}/{season}` */
+  openligadbTable: Wrapper<Row[], OpenligadbTableParams>;
+  /** OpenLigaDB — teams. `GET https://api.openligadb.de/getavailableteams/{league_slug}/{season}` */
+  openligadbTeams: Wrapper<Row[], OpenligadbTeamsParams>;
+  /** UEFA — competitions. `GET https://comp.uefa.com/v2/competitions` */
+  uefa_competitions: Wrapper<Row[], UefaCompetitionsParams>;
+  /** UEFA — livescore. `GET https://match.uefa.com/v5/livescore` */
+  uefa_livescore: Wrapper<Row[], UefaLivescoreParams>;
+  /** UEFA — matches. `GET https://match.uefa.com/v5/matches` */
+  uefa_matches: Wrapper<Row[], UefaMatchesParams>;
+  /** UEFA — players. `GET https://comp.uefa.com/v2/players` */
+  uefa_players: Wrapper<Row[], UefaPlayersParams>;
+  /** UEFA — standings. `GET https://standings.uefa.com/v1/standings` */
+  uefa_standings: Wrapper<Row[], UefaStandingsParams>;
+  /** UEFA — team statistics. `GET https://matchstats.uefa.com/v1/team-statistics/{match_id}` */
+  uefa_team_statistics: Wrapper<Row[], UefaTeamStatisticsParams>;
+  /** UEFA — teams. `GET https://comp.uefa.com/v2/teams` */
+  uefa_teams: Wrapper<Row[], UefaTeamsParams>;
+  /** UEFA — competitions. `GET https://comp.uefa.com/v2/competitions` */
+  uefaCompetitions: Wrapper<Row[], UefaCompetitionsParams>;
+  /** UEFA — livescore. `GET https://match.uefa.com/v5/livescore` */
+  uefaLivescore: Wrapper<Row[], UefaLivescoreParams>;
+  /** UEFA — matches. `GET https://match.uefa.com/v5/matches` */
+  uefaMatches: Wrapper<Row[], UefaMatchesParams>;
+  /** UEFA — players. `GET https://comp.uefa.com/v2/players` */
+  uefaPlayers: Wrapper<Row[], UefaPlayersParams>;
+  /** UEFA — standings. `GET https://standings.uefa.com/v1/standings` */
+  uefaStandings: Wrapper<Row[], UefaStandingsParams>;
+  /** UEFA — teams. `GET https://comp.uefa.com/v2/teams` */
+  uefaTeams: Wrapper<Row[], UefaTeamsParams>;
+  /** UEFA — team statistics. `GET https://matchstats.uefa.com/v1/team-statistics/{match_id}` */
+  uefaTeamStatistics: Wrapper<Row[], UefaTeamStatisticsParams>;
 }
 
 /** The generated wrappers of `sdv.sports247` (and their deprecated pre-v4 names). */
@@ -26666,6 +34751,194 @@ export interface Sports247Wrappers {
   sports247Transfers: Wrapper<Sports247Sports247TransfersRow[], Sports247TransfersParams>;
 }
 
+/** The generated wrappers of `sdv.sumo` (and their deprecated pre-v4 names). */
+export interface SumoWrappers {
+  /** Sumo-API — banzuke. `GET https://www.sumo-api.com/api/basho/{basho_id}/banzuke/{division}` */
+  sumo_banzuke: Wrapper<Row[], SumoBanzukeParams>;
+  /** Sumo-API — basho. `GET https://www.sumo-api.com/api/basho/{basho_id}` */
+  sumo_basho: Wrapper<Row[], SumoBashoParams>;
+  /** Sumo-API — head to head. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}/matches/{opponent_id}` */
+  sumo_head_to_head: Wrapper<Row[], SumoHeadToHeadParams>;
+  /** Sumo-API — kimarite. `GET https://www.sumo-api.com/api/kimarite` */
+  sumo_kimarite: Wrapper<Row[], SumoKimariteParams>;
+  /** Sumo-API — kimarite matches. `GET https://www.sumo-api.com/api/kimarite/{kimarite}` */
+  sumo_kimarite_matches: Wrapper<Row[], SumoKimariteMatchesParams>;
+  /** Sumo-API — measurements. `GET https://www.sumo-api.com/api/measurements` */
+  sumo_measurements: Wrapper<Row[], SumoMeasurementsParams>;
+  /** Sumo-API — ranks. `GET https://www.sumo-api.com/api/ranks` */
+  sumo_ranks: Wrapper<Row[], SumoRanksParams>;
+  /** Sumo-API — rikishi. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}` */
+  sumo_rikishi: Wrapper<Row[], SumoRikishiParams>;
+  /** Sumo-API — rikishi matches. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}/matches` */
+  sumo_rikishi_matches: Wrapper<Row[], SumoRikishiMatchesParams>;
+  /** Sumo-API — rikishi stats. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}/stats` */
+  sumo_rikishi_stats: Wrapper<Row[], SumoRikishiStatsParams>;
+  /** Sumo-API — rikishis. `GET https://www.sumo-api.com/api/rikishis` */
+  sumo_rikishis: Wrapper<Row[], SumoRikishisParams>;
+  /** Sumo-API — shikonas. `GET https://www.sumo-api.com/api/shikonas` */
+  sumo_shikonas: Wrapper<Row[], SumoShikonasParams>;
+  /** Sumo-API — torikumi. `GET https://www.sumo-api.com/api/basho/{basho_id}/torikumi/{division}/{day}` */
+  sumo_torikumi: Wrapper<Row[], SumoTorikumiParams>;
+  /** Sumo-API — banzuke. `GET https://www.sumo-api.com/api/basho/{basho_id}/banzuke/{division}` */
+  sumoBanzuke: Wrapper<Row[], SumoBanzukeParams>;
+  /** Sumo-API — basho. `GET https://www.sumo-api.com/api/basho/{basho_id}` */
+  sumoBasho: Wrapper<Row[], SumoBashoParams>;
+  /** Sumo-API — head to head. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}/matches/{opponent_id}` */
+  sumoHeadToHead: Wrapper<Row[], SumoHeadToHeadParams>;
+  /** Sumo-API — kimarite. `GET https://www.sumo-api.com/api/kimarite` */
+  sumoKimarite: Wrapper<Row[], SumoKimariteParams>;
+  /** Sumo-API — kimarite matches. `GET https://www.sumo-api.com/api/kimarite/{kimarite}` */
+  sumoKimariteMatches: Wrapper<Row[], SumoKimariteMatchesParams>;
+  /** Sumo-API — measurements. `GET https://www.sumo-api.com/api/measurements` */
+  sumoMeasurements: Wrapper<Row[], SumoMeasurementsParams>;
+  /** Sumo-API — ranks. `GET https://www.sumo-api.com/api/ranks` */
+  sumoRanks: Wrapper<Row[], SumoRanksParams>;
+  /** Sumo-API — rikishi. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}` */
+  sumoRikishi: Wrapper<Row[], SumoRikishiParams>;
+  /** Sumo-API — rikishi matches. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}/matches` */
+  sumoRikishiMatches: Wrapper<Row[], SumoRikishiMatchesParams>;
+  /** Sumo-API — rikishis. `GET https://www.sumo-api.com/api/rikishis` */
+  sumoRikishis: Wrapper<Row[], SumoRikishisParams>;
+  /** Sumo-API — rikishi stats. `GET https://www.sumo-api.com/api/rikishi/{rikishi_id}/stats` */
+  sumoRikishiStats: Wrapper<Row[], SumoRikishiStatsParams>;
+  /** Sumo-API — shikonas. `GET https://www.sumo-api.com/api/shikonas` */
+  sumoShikonas: Wrapper<Row[], SumoShikonasParams>;
+  /** Sumo-API — torikumi. `GET https://www.sumo-api.com/api/basho/{basho_id}/torikumi/{division}/{day}` */
+  sumoTorikumi: Wrapper<Row[], SumoTorikumiParams>;
+}
+
+/** The generated wrappers of `sdv.tbf` (and their deprecated pre-v4 names). */
+export interface TbfWrappers {
+  /** TBF app API (BSL, TBL, KBSL) — daily matches. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/get-daily-matches` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_daily_matches: Wrapper<Row[], TbfDailyMatchesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — game header. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_game_header: Wrapper<Row[], TbfGameHeaderParams>;
+  /** TBF app API (BSL, TBL, KBSL) — game leaders. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-leader` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_game_leaders: Wrapper<Row[], TbfGameLeadersParams>;
+  /** TBF app API (BSL, TBL, KBSL) — game players. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_game_players: Wrapper<Row[], TbfGamePlayersParams>;
+  /** TBF app API (BSL, TBL, KBSL) — highlights. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-ozet` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_highlights: Wrapper<Row[], TbfHighlightsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders assists. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-asist-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_assists: Wrapper<Row[], TbfLeadersAssistsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders blocks. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-blok-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_blocks: Wrapper<Row[], TbfLeadersBlocksParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders efficiency. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-mvp-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_efficiency: Wrapper<Row[], TbfLeadersEfficiencyParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders minutes. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-duration-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_minutes: Wrapper<Row[], TbfLeadersMinutesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders points. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-point-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_points: Wrapper<Row[], TbfLeadersPointsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders rebounds. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-ribound-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_rebounds: Wrapper<Row[], TbfLeadersReboundsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders steals. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-calma-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_steals: Wrapper<Row[], TbfLeadersStealsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders threes. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-3Point-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_threes: Wrapper<Row[], TbfLeadersThreesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders turnovers. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-kaybi-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leaders_turnovers: Wrapper<Row[], TbfLeadersTurnoversParams>;
+  /** TBF app API (BSL, TBL, KBSL) — league seasons. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_league_seasons: Wrapper<Row[], TbfLeagueSeasonsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leagues. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-for-filter` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_leagues: Wrapper<Row[], TbfLeaguesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — pbp. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/game-flow` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_pbp: Wrapper<Row[], TbfPbpParams>;
+  /** TBF app API (BSL, TBL, KBSL) — period scores. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-ozet` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_period_scores: Wrapper<Row[], TbfPeriodScoresParams>;
+  /** TBF app API (BSL, TBL, KBSL) — player box. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-istatistik` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_player_box: Wrapper<Row[], TbfPlayerBoxParams>;
+  /** TBF app API (BSL, TBL, KBSL) — player career. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-player-detail-profile-and-career-info/{player_id}` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_player_career: Wrapper<Row[], TbfPlayerCareerParams>;
+  /** TBF app API (BSL, TBL, KBSL) — players. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-player-list` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_players: Wrapper<Row[], TbfPlayersParams>;
+  /** TBF app API (BSL, TBL, KBSL) — schedule. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/get-all-matches-for-filter` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_schedule: Wrapper<Row[], TbfScheduleParams>;
+  /** TBF app API (BSL, TBL, KBSL) — seasons. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Season/get-seasons` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_seasons: Wrapper<Row[], TbfSeasonsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — shots. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/shot-chart` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_shots: Wrapper<Row[], TbfShotsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — standings. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-standings-table` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_standings: Wrapper<Row[], TbfStandingsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team box. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-istatistik` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_team_box: Wrapper<Row[], TbfTeamBoxParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team games. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-matches-by-season-and-league` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_team_games: Wrapper<Row[], TbfTeamGamesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team player stats. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-statistic` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_team_player_stats: Wrapper<Row[], TbfTeamPlayerStatsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team roster. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-active-player-list-by-season-and-league` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_team_roster: Wrapper<Row[], TbfTeamRosterParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team staff. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-team-staff-by-season-and-league` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_team_staff: Wrapper<Row[], TbfTeamStaffParams>;
+  /** TBF app API (BSL, TBL, KBSL) — teams. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-teams-by-leauge` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_teams: Wrapper<Row[], TbfTeamsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — weeks. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-league-weeks` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbf_weeks: Wrapper<Row[], TbfWeeksParams>;
+  /** TBF app API (BSL, TBL, KBSL) — daily matches. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/get-daily-matches` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfDailyMatches: Wrapper<Row[], TbfDailyMatchesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — game header. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfGameHeader: Wrapper<Row[], TbfGameHeaderParams>;
+  /** TBF app API (BSL, TBL, KBSL) — game leaders. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-leader` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfGameLeaders: Wrapper<Row[], TbfGameLeadersParams>;
+  /** TBF app API (BSL, TBL, KBSL) — game players. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfGamePlayers: Wrapper<Row[], TbfGamePlayersParams>;
+  /** TBF app API (BSL, TBL, KBSL) — highlights. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-ozet` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfHighlights: Wrapper<Row[], TbfHighlightsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders assists. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-asist-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersAssists: Wrapper<Row[], TbfLeadersAssistsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders blocks. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-blok-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersBlocks: Wrapper<Row[], TbfLeadersBlocksParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders efficiency. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-mvp-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersEfficiency: Wrapper<Row[], TbfLeadersEfficiencyParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders minutes. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-duration-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersMinutes: Wrapper<Row[], TbfLeadersMinutesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders points. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-point-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersPoints: Wrapper<Row[], TbfLeadersPointsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders rebounds. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-ribound-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersRebounds: Wrapper<Row[], TbfLeadersReboundsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders steals. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-calma-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersSteals: Wrapper<Row[], TbfLeadersStealsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders threes. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-3Point-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersThrees: Wrapper<Row[], TbfLeadersThreesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leaders turnovers. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-kaybi-leaders` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeadersTurnovers: Wrapper<Row[], TbfLeadersTurnoversParams>;
+  /** TBF app API (BSL, TBL, KBSL) — leagues. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-for-filter` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeagues: Wrapper<Row[], TbfLeaguesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — league seasons. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfLeagueSeasons: Wrapper<Row[], TbfLeagueSeasonsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — pbp. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/game-flow` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfPbp: Wrapper<Row[], TbfPbpParams>;
+  /** TBF app API (BSL, TBL, KBSL) — period scores. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-ozet` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfPeriodScores: Wrapper<Row[], TbfPeriodScoresParams>;
+  /** TBF app API (BSL, TBL, KBSL) — player box. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-istatistik` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfPlayerBox: Wrapper<Row[], TbfPlayerBoxParams>;
+  /** TBF app API (BSL, TBL, KBSL) — player career. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-player-detail-profile-and-career-info/{player_id}` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfPlayerCareer: Wrapper<Row[], TbfPlayerCareerParams>;
+  /** TBF app API (BSL, TBL, KBSL) — players. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-player-list` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfPlayers: Wrapper<Row[], TbfPlayersParams>;
+  /** TBF app API (BSL, TBL, KBSL) — schedule. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/get-all-matches-for-filter` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfSchedule: Wrapper<Row[], TbfScheduleParams>;
+  /** TBF app API (BSL, TBL, KBSL) — seasons. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Season/get-seasons` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfSeasons: Wrapper<Row[], TbfSeasonsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — shots. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/shot-chart` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfShots: Wrapper<Row[], TbfShotsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — standings. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-standings-table` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfStandings: Wrapper<Row[], TbfStandingsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team box. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-istatistik` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfTeamBox: Wrapper<Row[], TbfTeamBoxParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team games. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-matches-by-season-and-league` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfTeamGames: Wrapper<Row[], TbfTeamGamesParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team player stats. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-statistic` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfTeamPlayerStats: Wrapper<Row[], TbfTeamPlayerStatsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team roster. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-active-player-list-by-season-and-league` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfTeamRoster: Wrapper<Row[], TbfTeamRosterParams>;
+  /** TBF app API (BSL, TBL, KBSL) — teams. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-teams-by-leauge` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfTeams: Wrapper<Row[], TbfTeamsParams>;
+  /** TBF app API (BSL, TBL, KBSL) — team staff. `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-team-staff-by-season-and-league` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfTeamStaff: Wrapper<Row[], TbfTeamStaffParams>;
+  /** TBF app API (BSL, TBL, KBSL) — weeks. `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-league-weeks` @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API. */
+  tbfWeeks: Wrapper<Row[], TbfWeeksParams>;
+}
+
 /** The generated wrappers of `sdv.tennis` (and their deprecated pre-v4 names). */
 export interface TennisWrappers {
   /** TENNIS — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}` */
@@ -26804,6 +35077,118 @@ export interface TennisWrappers {
   espnTennisTournamentSeasons: Wrapper<Row[], EspnTournamentSeasonsParams & LeagueParam>;
   /** TENNIS — tourschedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/tourschedule` */
   espnTennisTourschedule: Wrapper<Row[], EspnTourscheduleParams & LeagueParam>;
+  /** WTA API — head to head. `GET https://api.wtatennis.com/tennis/players/{player_id}/headtohead/{opponent_id}` */
+  wta_head_to_head: Wrapper<Row[], WtaHeadToHeadParams>;
+  /** WTA API — live matches. `GET https://api.wtatennis.com/tennis/matches/global` */
+  wta_live_matches: Wrapper<Row[], WtaLiveMatchesParams>;
+  /** WTA API — match score. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/matches/{match_id}/score` */
+  wta_match_score: Wrapper<Row[], WtaMatchScoreParams>;
+  /** WTA API — match stats. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/matches/{match_id}/stats` */
+  wta_match_stats: Wrapper<Row[], WtaMatchStatsParams>;
+  /** WTA API — player. `GET https://api.wtatennis.com/tennis/players/{player_id}` */
+  wta_player: Wrapper<Row[], WtaPlayerParams>;
+  /** WTA API — player matches. `GET https://api.wtatennis.com/tennis/players/{player_id}/matches` */
+  wta_player_matches: Wrapper<Row[], WtaPlayerMatchesParams>;
+  /** WTA API — player ranking history. `GET https://api.wtatennis.com/tennis/players/{player_id}/ranking` */
+  wta_player_ranking_history: Wrapper<Row[], WtaPlayerRankingHistoryParams>;
+  /** WTA API — player season. `GET https://api.wtatennis.com/tennis/players/{player_id}/year/{year}` */
+  wta_player_season: Wrapper<Row[], WtaPlayerSeasonParams>;
+  /** WTA API — players. `GET https://api.wtatennis.com/tennis/players` */
+  wta_players: Wrapper<Row[], WtaPlayersParams>;
+  /** WTA API — rankings. `GET https://api.wtatennis.com/tennis/players/ranked` */
+  wta_rankings: Wrapper<Row[], WtaRankingsParams>;
+  /** WTA API — tournament. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}` */
+  wta_tournament: Wrapper<Row[], WtaTournamentParams>;
+  /** WTA API — tournament draw. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/draw` */
+  wta_tournament_draw: Wrapper<Row[], WtaTournamentDrawParams>;
+  /** WTA API — tournament matches. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/matches` */
+  wta_tournament_matches: Wrapper<Row[], WtaTournamentMatchesParams>;
+  /** WTA API — tournament players. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/players` */
+  wta_tournament_players: Wrapper<Row[], WtaTournamentPlayersParams>;
+  /** WTA API — tournaments. `GET https://api.wtatennis.com/tennis/tournaments/` */
+  wta_tournaments: Wrapper<Row[], WtaTournamentsParams>;
+  /** WTA API — head to head. `GET https://api.wtatennis.com/tennis/players/{player_id}/headtohead/{opponent_id}` */
+  wtaHeadToHead: Wrapper<Row[], WtaHeadToHeadParams>;
+  /** WTA API — live matches. `GET https://api.wtatennis.com/tennis/matches/global` */
+  wtaLiveMatches: Wrapper<Row[], WtaLiveMatchesParams>;
+  /** WTA API — match score. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/matches/{match_id}/score` */
+  wtaMatchScore: Wrapper<Row[], WtaMatchScoreParams>;
+  /** WTA API — match stats. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/matches/{match_id}/stats` */
+  wtaMatchStats: Wrapper<Row[], WtaMatchStatsParams>;
+  /** WTA API — player. `GET https://api.wtatennis.com/tennis/players/{player_id}` */
+  wtaPlayer: Wrapper<Row[], WtaPlayerParams>;
+  /** WTA API — player matches. `GET https://api.wtatennis.com/tennis/players/{player_id}/matches` */
+  wtaPlayerMatches: Wrapper<Row[], WtaPlayerMatchesParams>;
+  /** WTA API — player ranking history. `GET https://api.wtatennis.com/tennis/players/{player_id}/ranking` */
+  wtaPlayerRankingHistory: Wrapper<Row[], WtaPlayerRankingHistoryParams>;
+  /** WTA API — players. `GET https://api.wtatennis.com/tennis/players` */
+  wtaPlayers: Wrapper<Row[], WtaPlayersParams>;
+  /** WTA API — player season. `GET https://api.wtatennis.com/tennis/players/{player_id}/year/{year}` */
+  wtaPlayerSeason: Wrapper<Row[], WtaPlayerSeasonParams>;
+  /** WTA API — rankings. `GET https://api.wtatennis.com/tennis/players/ranked` */
+  wtaRankings: Wrapper<Row[], WtaRankingsParams>;
+  /** WTA API — tournament. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}` */
+  wtaTournament: Wrapper<Row[], WtaTournamentParams>;
+  /** WTA API — tournament draw. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/draw` */
+  wtaTournamentDraw: Wrapper<Row[], WtaTournamentDrawParams>;
+  /** WTA API — tournament matches. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/matches` */
+  wtaTournamentMatches: Wrapper<Row[], WtaTournamentMatchesParams>;
+  /** WTA API — tournament players. `GET https://api.wtatennis.com/tennis/tournaments/{tournament_id}/{year}/players` */
+  wtaTournamentPlayers: Wrapper<Row[], WtaTournamentPlayersParams>;
+  /** WTA API — tournaments. `GET https://api.wtatennis.com/tennis/tournaments/` */
+  wtaTournaments: Wrapper<Row[], WtaTournamentsParams>;
+}
+
+/** The generated wrappers of `sdv.thesportsdb` (and their deprecated pre-v4 names). */
+export interface ThesportsdbWrappers {
+  /** TheSportsDB — event. `GET https://www.thesportsdb.com/api/v1/json/123/lookupevent.php` */
+  thesportsdb_event: Wrapper<Row[], ThesportsdbEventParams>;
+  /** TheSportsDB — league. `GET https://www.thesportsdb.com/api/v1/json/123/lookupleague.php` */
+  thesportsdb_league: Wrapper<Row[], ThesportsdbLeagueParams>;
+  /** TheSportsDB — league next events. `GET https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php` */
+  thesportsdb_league_next_events: Wrapper<Row[], ThesportsdbLeagueNextEventsParams>;
+  /** TheSportsDB — league teams. `GET https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php` */
+  thesportsdb_league_teams: Wrapper<Row[], ThesportsdbLeagueTeamsParams>;
+  /** TheSportsDB — leagues. `GET https://www.thesportsdb.com/api/v1/json/123/all_leagues.php` */
+  thesportsdb_leagues: Wrapper<Row[], ThesportsdbLeaguesParams>;
+  /** TheSportsDB — player. `GET https://www.thesportsdb.com/api/v1/json/123/lookupplayer.php` */
+  thesportsdb_player: Wrapper<Row[], ThesportsdbPlayerParams>;
+  /** TheSportsDB — player search. `GET https://www.thesportsdb.com/api/v1/json/123/searchplayers.php` */
+  thesportsdb_player_search: Wrapper<Row[], ThesportsdbPlayerSearchParams>;
+  /** TheSportsDB — season events. `GET https://www.thesportsdb.com/api/v1/json/123/eventsseason.php` */
+  thesportsdb_season_events: Wrapper<Row[], ThesportsdbSeasonEventsParams>;
+  /** TheSportsDB — sports. `GET https://www.thesportsdb.com/api/v1/json/123/all_sports.php` */
+  thesportsdb_sports: Wrapper<Row[], ThesportsdbSportsParams>;
+  /** TheSportsDB — table. `GET https://www.thesportsdb.com/api/v1/json/123/lookuptable.php` */
+  thesportsdb_table: Wrapper<Row[], ThesportsdbTableParams>;
+  /** TheSportsDB — team. `GET https://www.thesportsdb.com/api/v1/json/123/lookupteam.php` */
+  thesportsdb_team: Wrapper<Row[], ThesportsdbTeamParams>;
+  /** TheSportsDB — team players. `GET https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php` */
+  thesportsdb_team_players: Wrapper<Row[], ThesportsdbTeamPlayersParams>;
+  /** TheSportsDB — event. `GET https://www.thesportsdb.com/api/v1/json/123/lookupevent.php` */
+  thesportsdbEvent: Wrapper<Row[], ThesportsdbEventParams>;
+  /** TheSportsDB — league. `GET https://www.thesportsdb.com/api/v1/json/123/lookupleague.php` */
+  thesportsdbLeague: Wrapper<Row[], ThesportsdbLeagueParams>;
+  /** TheSportsDB — league next events. `GET https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php` */
+  thesportsdbLeagueNextEvents: Wrapper<Row[], ThesportsdbLeagueNextEventsParams>;
+  /** TheSportsDB — leagues. `GET https://www.thesportsdb.com/api/v1/json/123/all_leagues.php` */
+  thesportsdbLeagues: Wrapper<Row[], ThesportsdbLeaguesParams>;
+  /** TheSportsDB — league teams. `GET https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php` */
+  thesportsdbLeagueTeams: Wrapper<Row[], ThesportsdbLeagueTeamsParams>;
+  /** TheSportsDB — player. `GET https://www.thesportsdb.com/api/v1/json/123/lookupplayer.php` */
+  thesportsdbPlayer: Wrapper<Row[], ThesportsdbPlayerParams>;
+  /** TheSportsDB — player search. `GET https://www.thesportsdb.com/api/v1/json/123/searchplayers.php` */
+  thesportsdbPlayerSearch: Wrapper<Row[], ThesportsdbPlayerSearchParams>;
+  /** TheSportsDB — season events. `GET https://www.thesportsdb.com/api/v1/json/123/eventsseason.php` */
+  thesportsdbSeasonEvents: Wrapper<Row[], ThesportsdbSeasonEventsParams>;
+  /** TheSportsDB — sports. `GET https://www.thesportsdb.com/api/v1/json/123/all_sports.php` */
+  thesportsdbSports: Wrapper<Row[], ThesportsdbSportsParams>;
+  /** TheSportsDB — table. `GET https://www.thesportsdb.com/api/v1/json/123/lookuptable.php` */
+  thesportsdbTable: Wrapper<Row[], ThesportsdbTableParams>;
+  /** TheSportsDB — team. `GET https://www.thesportsdb.com/api/v1/json/123/lookupteam.php` */
+  thesportsdbTeam: Wrapper<Row[], ThesportsdbTeamParams>;
+  /** TheSportsDB — team players. `GET https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php` */
+  thesportsdbTeamPlayers: Wrapper<Row[], ThesportsdbTeamPlayersParams>;
 }
 
 /** The generated wrappers of `sdv.torvik` (and their deprecated pre-v4 names). */
@@ -26832,6 +35217,78 @@ export interface TorvikWrappers {
   torvikRatings: Wrapper<Row[], TorvikRatingsParams>;
   /** BartTorvik (T-Rank) — team factors. `GET https://barttorvik.com/{year}_fffinal.csv` */
   torvikTeamFactors: Wrapper<Row[], TorvikTeamFactorsParams>;
+}
+
+/** The generated wrappers of `sdv.tpbl` (and their deprecated pre-v4 names). */
+export interface TpblWrappers {
+  /** TPBL (Taiwan) — box player periods. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpbl_box_player_periods: Wrapper<Row[], TpblBoxPlayerPeriodsParams>;
+  /** TPBL (Taiwan) — box players. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpbl_box_players: Wrapper<Row[], TpblBoxPlayersParams>;
+  /** TPBL (Taiwan) — box team periods. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpbl_box_team_periods: Wrapper<Row[], TpblBoxTeamPeriodsParams>;
+  /** TPBL (Taiwan) — box teams. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpbl_box_teams: Wrapper<Row[], TpblBoxTeamsParams>;
+  /** TPBL (Taiwan) — divisions. `GET https://api.tpbl.basketball/api/events/{season}/divisions` */
+  tpbl_divisions: Wrapper<Row[], TpblDivisionsParams>;
+  /** TPBL (Taiwan) — game. `GET https://api.tpbl.basketball/api/games/{game_id}` */
+  tpbl_game: Wrapper<Row[], TpblGameParams>;
+  /** TPBL (Taiwan) — games. `GET https://api.tpbl.basketball/api/seasons/{season}/games` */
+  tpbl_games: Wrapper<Row[], TpblGamesParams>;
+  /** TPBL (Taiwan) — pbp. `GET https://api.tpbl.basketball/api/games/{game_id}/broadcasts` */
+  tpbl_pbp: Wrapper<Row[], TpblPbpParams>;
+  /** TPBL (Taiwan) — player games. `GET https://api.tpbl.basketball/api/players/{player_id}/games/stats` */
+  tpbl_player_games: Wrapper<Row[], TpblPlayerGamesParams>;
+  /** TPBL (Taiwan) — player shots. `GET https://api.tpbl.basketball/api/divisions/{division_id}/players/{player_id}/shooting-spots` */
+  tpbl_player_shots: Wrapper<Row[], TpblPlayerShotsParams>;
+  /** TPBL (Taiwan) — referees. `GET https://api.tpbl.basketball/api/games/{game_id}` */
+  tpbl_referees: Wrapper<Row[], TpblRefereesParams>;
+  /** TPBL (Taiwan) — roster. `GET https://api.tpbl.basketball/api/divisions/{division_id}/teams/{team_id}/players` */
+  tpbl_roster: Wrapper<Row[], TpblRosterParams>;
+  /** TPBL (Taiwan) — seasons. `GET https://api.tpbl.basketball/api/seasons` */
+  tpbl_seasons: Wrapper<Row[], TpblSeasonsParams>;
+  /** TPBL (Taiwan) — standings. `GET https://api.tpbl.basketball/api/divisions/{division_id}/games/standings` */
+  tpbl_standings: Wrapper<Row[], TpblStandingsParams>;
+  /** TPBL (Taiwan) — standings against. `GET https://api.tpbl.basketball/api/divisions/{division_id}/games/standings` */
+  tpbl_standings_against: Wrapper<Row[], TpblStandingsAgainstParams>;
+  /** TPBL (Taiwan) — team shots. `GET https://api.tpbl.basketball/api/divisions/{division_id}/teams/{team_id}/shooting-spots` */
+  tpbl_team_shots: Wrapper<Row[], TpblTeamShotsParams>;
+  /** TPBL (Taiwan) — teams. `GET https://api.tpbl.basketball/api/events/{season}/teams` */
+  tpbl_teams: Wrapper<Row[], TpblTeamsParams>;
+  /** TPBL (Taiwan) — box player periods. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpblBoxPlayerPeriods: Wrapper<Row[], TpblBoxPlayerPeriodsParams>;
+  /** TPBL (Taiwan) — box players. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpblBoxPlayers: Wrapper<Row[], TpblBoxPlayersParams>;
+  /** TPBL (Taiwan) — box team periods. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpblBoxTeamPeriods: Wrapper<Row[], TpblBoxTeamPeriodsParams>;
+  /** TPBL (Taiwan) — box teams. `GET https://api.tpbl.basketball/api/games/{game_id}/stats` */
+  tpblBoxTeams: Wrapper<Row[], TpblBoxTeamsParams>;
+  /** TPBL (Taiwan) — divisions. `GET https://api.tpbl.basketball/api/events/{season}/divisions` */
+  tpblDivisions: Wrapper<Row[], TpblDivisionsParams>;
+  /** TPBL (Taiwan) — game. `GET https://api.tpbl.basketball/api/games/{game_id}` */
+  tpblGame: Wrapper<Row[], TpblGameParams>;
+  /** TPBL (Taiwan) — games. `GET https://api.tpbl.basketball/api/seasons/{season}/games` */
+  tpblGames: Wrapper<Row[], TpblGamesParams>;
+  /** TPBL (Taiwan) — pbp. `GET https://api.tpbl.basketball/api/games/{game_id}/broadcasts` */
+  tpblPbp: Wrapper<Row[], TpblPbpParams>;
+  /** TPBL (Taiwan) — player games. `GET https://api.tpbl.basketball/api/players/{player_id}/games/stats` */
+  tpblPlayerGames: Wrapper<Row[], TpblPlayerGamesParams>;
+  /** TPBL (Taiwan) — player shots. `GET https://api.tpbl.basketball/api/divisions/{division_id}/players/{player_id}/shooting-spots` */
+  tpblPlayerShots: Wrapper<Row[], TpblPlayerShotsParams>;
+  /** TPBL (Taiwan) — referees. `GET https://api.tpbl.basketball/api/games/{game_id}` */
+  tpblReferees: Wrapper<Row[], TpblRefereesParams>;
+  /** TPBL (Taiwan) — roster. `GET https://api.tpbl.basketball/api/divisions/{division_id}/teams/{team_id}/players` */
+  tpblRoster: Wrapper<Row[], TpblRosterParams>;
+  /** TPBL (Taiwan) — seasons. `GET https://api.tpbl.basketball/api/seasons` */
+  tpblSeasons: Wrapper<Row[], TpblSeasonsParams>;
+  /** TPBL (Taiwan) — standings. `GET https://api.tpbl.basketball/api/divisions/{division_id}/games/standings` */
+  tpblStandings: Wrapper<Row[], TpblStandingsParams>;
+  /** TPBL (Taiwan) — standings against. `GET https://api.tpbl.basketball/api/divisions/{division_id}/games/standings` */
+  tpblStandingsAgainst: Wrapper<Row[], TpblStandingsAgainstParams>;
+  /** TPBL (Taiwan) — teams. `GET https://api.tpbl.basketball/api/events/{season}/teams` */
+  tpblTeams: Wrapper<Row[], TpblTeamsParams>;
+  /** TPBL (Taiwan) — team shots. `GET https://api.tpbl.basketball/api/divisions/{division_id}/teams/{team_id}/shooting-spots` */
+  tpblTeamShots: Wrapper<Row[], TpblTeamShotsParams>;
 }
 
 /** The generated wrappers of `sdv.ucl` (and their deprecated pre-v4 names). */
@@ -28758,8 +37215,132 @@ export interface UflWrappers {
   espnUflVenues: Wrapper<Row[], EspnVenuesParams>;
 }
 
+/** The generated wrappers of `sdv.ultimate` (and their deprecated pre-v4 names). */
+export interface UltimateWrappers {
+  /** UFA stats API — game events. `GET https://www.backend.ufastats.com/api/v1/gameEvents` */
+  ufa_game_events: Wrapper<Row[], UfaGameEventsParams>;
+  /** UFA stats API — games. `GET https://www.backend.ufastats.com/api/v1/games` */
+  ufa_games: Wrapper<Row[], UfaGamesParams>;
+  /** UFA stats API — player game stats. `GET https://www.backend.ufastats.com/api/v1/playerGameStats` */
+  ufa_player_game_stats: Wrapper<Row[], UfaPlayerGameStatsParams>;
+  /** UFA stats API — player stats. `GET https://www.backend.ufastats.com/api/v1/playerStats` */
+  ufa_player_stats: Wrapper<Row[], UfaPlayerStatsParams>;
+  /** UFA stats API — players. `GET https://www.backend.ufastats.com/api/v1/players` */
+  ufa_players: Wrapper<Row[], UfaPlayersParams>;
+  /** UFA stats API — teams. `GET https://www.backend.ufastats.com/api/v1/teams` */
+  ufa_teams: Wrapper<Row[], UfaTeamsParams>;
+  /** UFA stats API — game events. `GET https://www.backend.ufastats.com/api/v1/gameEvents` */
+  ufaGameEvents: Wrapper<Row[], UfaGameEventsParams>;
+  /** UFA stats API — games. `GET https://www.backend.ufastats.com/api/v1/games` */
+  ufaGames: Wrapper<Row[], UfaGamesParams>;
+  /** UFA stats API — player game stats. `GET https://www.backend.ufastats.com/api/v1/playerGameStats` */
+  ufaPlayerGameStats: Wrapper<Row[], UfaPlayerGameStatsParams>;
+  /** UFA stats API — players. `GET https://www.backend.ufastats.com/api/v1/players` */
+  ufaPlayers: Wrapper<Row[], UfaPlayersParams>;
+  /** UFA stats API — player stats. `GET https://www.backend.ufastats.com/api/v1/playerStats` */
+  ufaPlayerStats: Wrapper<Row[], UfaPlayerStatsParams>;
+  /** UFA stats API — teams. `GET https://www.backend.ufastats.com/api/v1/teams` */
+  ufaTeams: Wrapper<Row[], UfaTeamsParams>;
+}
+
+/** The generated wrappers of `sdv.unrivaled` (and their deprecated pre-v4 names). */
+export interface UnrivaledWrappers {
+  /** Unrivaled page data — box score. `GET https://www.unrivaled.basketball/game/{game_id}/box-score` */
+  unrivaled_box_score: Wrapper<Row[], UnrivaledBoxScoreParams>;
+  /** Unrivaled page data — game summary. `GET https://www.unrivaled.basketball/game/{game_id}` */
+  unrivaled_game_summary: Wrapper<Row[], UnrivaledGameSummaryParams>;
+  /** Unrivaled page data — play by play. `GET https://www.unrivaled.basketball/game/{game_id}/play-by-play` */
+  unrivaled_play_by_play: Wrapper<Row[], UnrivaledPlayByPlayParams>;
+  /** Unrivaled page data — player games. `GET https://www.unrivaled.basketball/player/{player}` */
+  unrivaled_player_games: Wrapper<Row[], UnrivaledPlayerGamesParams>;
+  /** Unrivaled page data — player stats. `GET https://www.unrivaled.basketball/stats/player` */
+  unrivaled_player_stats: Wrapper<Row[], UnrivaledPlayerStatsParams>;
+  /** Unrivaled page data — players. `GET https://www.unrivaled.basketball/players` */
+  unrivaled_players: Wrapper<Row[], UnrivaledPlayersParams>;
+  /** Unrivaled page data — schedule. `GET https://www.unrivaled.basketball/schedule` */
+  unrivaled_schedule: Wrapper<Row[], UnrivaledScheduleParams>;
+  /** Unrivaled page data — standings. `GET https://www.unrivaled.basketball/standings` */
+  unrivaled_standings: Wrapper<Row[], UnrivaledStandingsParams>;
+  /** Unrivaled page data — team stats. `GET https://www.unrivaled.basketball/stats/team` */
+  unrivaled_team_stats: Wrapper<Row[], UnrivaledTeamStatsParams>;
+  /** Unrivaled page data — box score. `GET https://www.unrivaled.basketball/game/{game_id}/box-score` */
+  unrivaledBoxScore: Wrapper<Row[], UnrivaledBoxScoreParams>;
+  /** Unrivaled page data — game summary. `GET https://www.unrivaled.basketball/game/{game_id}` */
+  unrivaledGameSummary: Wrapper<Row[], UnrivaledGameSummaryParams>;
+  /** Unrivaled page data — play by play. `GET https://www.unrivaled.basketball/game/{game_id}/play-by-play` */
+  unrivaledPlayByPlay: Wrapper<Row[], UnrivaledPlayByPlayParams>;
+  /** Unrivaled page data — player games. `GET https://www.unrivaled.basketball/player/{player}` */
+  unrivaledPlayerGames: Wrapper<Row[], UnrivaledPlayerGamesParams>;
+  /** Unrivaled page data — players. `GET https://www.unrivaled.basketball/players` */
+  unrivaledPlayers: Wrapper<Row[], UnrivaledPlayersParams>;
+  /** Unrivaled page data — player stats. `GET https://www.unrivaled.basketball/stats/player` */
+  unrivaledPlayerStats: Wrapper<Row[], UnrivaledPlayerStatsParams>;
+  /** Unrivaled page data — schedule. `GET https://www.unrivaled.basketball/schedule` */
+  unrivaledSchedule: Wrapper<Row[], UnrivaledScheduleParams>;
+  /** Unrivaled page data — standings. `GET https://www.unrivaled.basketball/standings` */
+  unrivaledStandings: Wrapper<Row[], UnrivaledStandingsParams>;
+  /** Unrivaled page data — team stats. `GET https://www.unrivaled.basketball/stats/team` */
+  unrivaledTeamStats: Wrapper<Row[], UnrivaledTeamStatsParams>;
+}
+
 /** The generated wrappers of `sdv.venues` (and their deprecated pre-v4 names). */
 export interface VenuesWrappers {
+}
+
+/** The generated wrappers of `sdv.vhl` (and their deprecated pre-v4 names). */
+export interface VhlWrappers {
+  /** VHL — game info. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhl_game_info: Wrapper<Row[], VhlGameInfoParams>;
+  /** VHL — goalie box. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhl_goalie_box: Wrapper<Row[], VhlGoalieBoxParams>;
+  /** VHL — goalie stats. `GET https://www.vhlru.ru/en/stats/players/{season}/` */
+  vhl_goalie_stats: Wrapper<Row[], VhlGoalieStatsParams>;
+  /** VHL — goals. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhl_goals: Wrapper<Row[], VhlGoalsParams>;
+  /** VHL — pbp. `GET https://online.vhlru.ru/online/{game_id}.html` */
+  vhl_pbp: Wrapper<Row[], VhlPbpParams>;
+  /** VHL — penalties. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhl_penalties: Wrapper<Row[], VhlPenaltiesParams>;
+  /** VHL — player. `GET https://www.vhlru.ru/en/players/{player_id}/` */
+  vhl_player: Wrapper<Row[], VhlPlayerParams>;
+  /** VHL — player box. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhl_player_box: Wrapper<Row[], VhlPlayerBoxParams>;
+  /** VHL — player career. `GET https://www.vhlru.ru/en/players/{player_id}/` */
+  vhl_player_career: Wrapper<Row[], VhlPlayerCareerParams>;
+  /** VHL — roster. `GET https://www.vhlru.ru/en/teams/{team_page_id}/` */
+  vhl_roster: Wrapper<Row[], VhlRosterParams>;
+  /** VHL — schedule. `GET https://www.vhlru.ru/en/calendar/{season}/0/` */
+  vhl_schedule: Wrapper<Row[], VhlScheduleParams>;
+  /** VHL — skater stats. `GET https://www.vhlru.ru/en/stats/players/{season}/` */
+  vhl_skater_stats: Wrapper<Row[], VhlSkaterStatsParams>;
+  /** VHL — standings. `GET https://www.vhlru.ru/en/standings/league/{season}/` */
+  vhl_standings: Wrapper<Row[], VhlStandingsParams>;
+  /** VHL — game info. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhlGameInfo: Wrapper<Row[], VhlGameInfoParams>;
+  /** VHL — goalie box. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhlGoalieBox: Wrapper<Row[], VhlGoalieBoxParams>;
+  /** VHL — goalie stats. `GET https://www.vhlru.ru/en/stats/players/{season}/` */
+  vhlGoalieStats: Wrapper<Row[], VhlGoalieStatsParams>;
+  /** VHL — goals. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhlGoals: Wrapper<Row[], VhlGoalsParams>;
+  /** VHL — pbp. `GET https://online.vhlru.ru/online/{game_id}.html` */
+  vhlPbp: Wrapper<Row[], VhlPbpParams>;
+  /** VHL — penalties. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhlPenalties: Wrapper<Row[], VhlPenaltiesParams>;
+  /** VHL — player. `GET https://www.vhlru.ru/en/players/{player_id}/` */
+  vhlPlayer: Wrapper<Row[], VhlPlayerParams>;
+  /** VHL — player box. `GET https://www.vhlru.ru/en/report/{season}/` */
+  vhlPlayerBox: Wrapper<Row[], VhlPlayerBoxParams>;
+  /** VHL — player career. `GET https://www.vhlru.ru/en/players/{player_id}/` */
+  vhlPlayerCareer: Wrapper<Row[], VhlPlayerCareerParams>;
+  /** VHL — roster. `GET https://www.vhlru.ru/en/teams/{team_page_id}/` */
+  vhlRoster: Wrapper<Row[], VhlRosterParams>;
+  /** VHL — schedule. `GET https://www.vhlru.ru/en/calendar/{season}/0/` */
+  vhlSchedule: Wrapper<Row[], VhlScheduleParams>;
+  /** VHL — skater stats. `GET https://www.vhlru.ru/en/stats/players/{season}/` */
+  vhlSkaterStats: Wrapper<Row[], VhlSkaterStatsParams>;
+  /** VHL — standings. `GET https://www.vhlru.ru/en/standings/league/{season}/` */
+  vhlStandings: Wrapper<Row[], VhlStandingsParams>;
 }
 
 /** The generated wrappers of `sdv.volleyball` (and their deprecated pre-v4 names). */
@@ -28948,6 +37529,250 @@ export interface VolleyballWrappers {
   espnVolleyballVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
   /** VOLLEYBALL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/venues` */
   espnVolleyballVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** FIVB VIS web service — beach matches. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivb_beach_matches: Wrapper<Row[], FivbBeachMatchesParams>;
+  /** FIVB VIS web service — beach tournaments. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivb_beach_tournaments: Wrapper<Row[], FivbBeachTournamentsParams>;
+  /** FIVB VIS web service — volleyball matches. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivb_volleyball_matches: Wrapper<Row[], FivbVolleyballMatchesParams>;
+  /** FIVB VIS web service — volleyball tournaments. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivb_volleyball_tournaments: Wrapper<Row[], FivbVolleyballTournamentsParams>;
+  /** FIVB VIS web service — beach matches. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivbBeachMatches: Wrapper<Row[], FivbBeachMatchesParams>;
+  /** FIVB VIS web service — beach tournaments. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivbBeachTournaments: Wrapper<Row[], FivbBeachTournamentsParams>;
+  /** FIVB VIS web service — volleyball matches. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivbVolleyballMatches: Wrapper<Row[], FivbVolleyballMatchesParams>;
+  /** FIVB VIS web service — volleyball tournaments. `GET https://www.fivb.org/vis2009/XmlRequest.asmx` */
+  fivbVolleyballTournaments: Wrapper<Row[], FivbVolleyballTournamentsParams>;
+  /** League One Volleyball site — player match stats. `GET https://www.lovb.com/{season}/schedule/{match}` */
+  lovb_player_match_stats: Wrapper<Row[], LovbPlayerMatchStatsParams>;
+  /** League One Volleyball site — player stats. `GET https://www.lovb.com/{season}/league-statistics` */
+  lovb_player_stats: Wrapper<Row[], LovbPlayerStatsParams>;
+  /** League One Volleyball site — player totals. `GET https://www.lovb.com/{season}/league-statistics` */
+  lovb_player_totals: Wrapper<Row[], LovbPlayerTotalsParams>;
+  /** League One Volleyball site — roster. `GET https://www.lovb.com/teams/{team}/roster` */
+  lovb_roster: Wrapper<Row[], LovbRosterParams>;
+  /** League One Volleyball site — schedule. `GET https://www.lovb.com/{season}/schedule` */
+  lovb_schedule: Wrapper<Row[], LovbScheduleParams>;
+  /** League One Volleyball site — standings. `GET https://www.lovb.com/{season}/standings` */
+  lovb_standings: Wrapper<Row[], LovbStandingsParams>;
+  /** League One Volleyball site — team match stats. `GET https://www.lovb.com/{season}/schedule/{match}` */
+  lovb_team_match_stats: Wrapper<Row[], LovbTeamMatchStatsParams>;
+  /** League One Volleyball site — team stats. `GET https://www.lovb.com/{season}/league-statistics` */
+  lovb_team_stats: Wrapper<Row[], LovbTeamStatsParams>;
+  /** League One Volleyball site — player match stats. `GET https://www.lovb.com/{season}/schedule/{match}` */
+  lovbPlayerMatchStats: Wrapper<Row[], LovbPlayerMatchStatsParams>;
+  /** League One Volleyball site — player stats. `GET https://www.lovb.com/{season}/league-statistics` */
+  lovbPlayerStats: Wrapper<Row[], LovbPlayerStatsParams>;
+  /** League One Volleyball site — player totals. `GET https://www.lovb.com/{season}/league-statistics` */
+  lovbPlayerTotals: Wrapper<Row[], LovbPlayerTotalsParams>;
+  /** League One Volleyball site — roster. `GET https://www.lovb.com/teams/{team}/roster` */
+  lovbRoster: Wrapper<Row[], LovbRosterParams>;
+  /** League One Volleyball site — schedule. `GET https://www.lovb.com/{season}/schedule` */
+  lovbSchedule: Wrapper<Row[], LovbScheduleParams>;
+  /** League One Volleyball site — standings. `GET https://www.lovb.com/{season}/standings` */
+  lovbStandings: Wrapper<Row[], LovbStandingsParams>;
+  /** League One Volleyball site — team match stats. `GET https://www.lovb.com/{season}/schedule/{match}` */
+  lovbTeamMatchStats: Wrapper<Row[], LovbTeamMatchStatsParams>;
+  /** League One Volleyball site — team stats. `GET https://www.lovb.com/{season}/league-statistics` */
+  lovbTeamStats: Wrapper<Row[], LovbTeamStatsParams>;
+  /** Major League Volleyball site API — player match stats. `GET https://mlvb.com/api/volley-station/match-stats-sheet` */
+  mlv_player_match_stats: Wrapper<Row[], MlvPlayerMatchStatsParams>;
+  /** Major League Volleyball site API — player stats. `GET https://mlvb.com/api/volley-station/player-stats` */
+  mlv_player_stats: Wrapper<Row[], MlvPlayerStatsParams>;
+  /** Major League Volleyball site API — roster. `GET https://mlvb.com/api/rosters/{roster_id}/player-rosters` */
+  mlv_roster: Wrapper<Row[], MlvRosterParams>;
+  /** Major League Volleyball site API — rosters. `GET https://mlvb.com/api/rosters` */
+  mlv_rosters: Wrapper<Row[], MlvRostersParams>;
+  /** Major League Volleyball site API — schedule. `GET https://mlvb.com/api/schedule-events` */
+  mlv_schedule: Wrapper<Row[], MlvScheduleParams>;
+  /** Major League Volleyball site API — seasons. `GET https://mlvb.com/api/schedules` */
+  mlv_seasons: Wrapper<Row[], MlvSeasonsParams>;
+  /** Major League Volleyball site API — standings. `GET https://mlvb.com/api/standings` */
+  mlv_standings: Wrapper<Row[], MlvStandingsParams>;
+  /** Major League Volleyball site API — team match stats. `GET https://mlvb.com/api/volley-station/team-stats/by/match` */
+  mlv_team_match_stats: Wrapper<Row[], MlvTeamMatchStatsParams>;
+  /** Major League Volleyball site API — team stats. `GET https://mlvb.com/api/volley-station/team-stats` */
+  mlv_team_stats: Wrapper<Row[], MlvTeamStatsParams>;
+  /** Major League Volleyball site API — teams. `GET https://mlvb.com/api/teams` */
+  mlv_teams: Wrapper<Row[], MlvTeamsParams>;
+  /** Major League Volleyball site API — player match stats. `GET https://mlvb.com/api/volley-station/match-stats-sheet` */
+  mlvPlayerMatchStats: Wrapper<Row[], MlvPlayerMatchStatsParams>;
+  /** Major League Volleyball site API — player stats. `GET https://mlvb.com/api/volley-station/player-stats` */
+  mlvPlayerStats: Wrapper<Row[], MlvPlayerStatsParams>;
+  /** Major League Volleyball site API — roster. `GET https://mlvb.com/api/rosters/{roster_id}/player-rosters` */
+  mlvRoster: Wrapper<Row[], MlvRosterParams>;
+  /** Major League Volleyball site API — rosters. `GET https://mlvb.com/api/rosters` */
+  mlvRosters: Wrapper<Row[], MlvRostersParams>;
+  /** Major League Volleyball site API — schedule. `GET https://mlvb.com/api/schedule-events` */
+  mlvSchedule: Wrapper<Row[], MlvScheduleParams>;
+  /** Major League Volleyball site API — seasons. `GET https://mlvb.com/api/schedules` */
+  mlvSeasons: Wrapper<Row[], MlvSeasonsParams>;
+  /** Major League Volleyball site API — standings. `GET https://mlvb.com/api/standings` */
+  mlvStandings: Wrapper<Row[], MlvStandingsParams>;
+  /** Major League Volleyball site API — team match stats. `GET https://mlvb.com/api/volley-station/team-stats/by/match` */
+  mlvTeamMatchStats: Wrapper<Row[], MlvTeamMatchStatsParams>;
+  /** Major League Volleyball site API — teams. `GET https://mlvb.com/api/teams` */
+  mlvTeams: Wrapper<Row[], MlvTeamsParams>;
+  /** Major League Volleyball site API — team stats. `GET https://mlvb.com/api/volley-station/team-stats` */
+  mlvTeamStats: Wrapper<Row[], MlvTeamStatsParams>;
+}
+
+/** The generated wrappers of `sdv.vtb` (and their deprecated pre-v4 names). */
+export interface VtbWrappers {
+  /** VTB United League — best player parameters. `GET https://org.infobasket.su/Widget/GetBestPlayerParameters/` */
+  vtb_infobasket_best_player_parameters: Wrapper<Row[], VtbInfobasketBestPlayerParametersParams>;
+  /** VTB United League — best players. `GET https://org.infobasket.su/Comp/GetBestPlayers/{season}` */
+  vtb_infobasket_best_players: Wrapper<Row[], VtbInfobasketBestPlayersParams>;
+  /** VTB United League — best team parameters. `GET https://org.infobasket.su/Widget/GetBestTeamParameters/` */
+  vtb_infobasket_best_team_parameters: Wrapper<Row[], VtbInfobasketBestTeamParametersParams>;
+  /** VTB United League — best teams. `GET https://org.infobasket.su/Comp/GetBestTeams/{season}` */
+  vtb_infobasket_best_teams: Wrapper<Row[], VtbInfobasketBestTeamsParams>;
+  /** VTB United League — box score. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtb_infobasket_box_score: Wrapper<Row[], VtbInfobasketBoxScoreParams>;
+  /** VTB United League — calendar. `GET https://org.infobasket.su/Comp/GetCalendar/` */
+  vtb_infobasket_calendar: Wrapper<Row[], VtbInfobasketCalendarParams>;
+  /** VTB United League — coach. `GET https://org.infobasket.su/Widget/CoachPage/{person_id}` */
+  vtb_infobasket_coach: Wrapper<Row[], VtbInfobasketCoachParams>;
+  /** VTB United League — comp issue. `GET https://org.infobasket.su/Widget/CompIssue/{season}` */
+  vtb_infobasket_comp_issue: Wrapper<Row[], VtbInfobasketCompIssueParams>;
+  /** VTB United League — cross table. `GET https://org.infobasket.su/Widget/CrossTable/{comp_id}` */
+  vtb_infobasket_cross_table: Wrapper<Row[], VtbInfobasketCrossTableParams>;
+  /** VTB United League — game. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtb_infobasket_game: Wrapper<Row[], VtbInfobasketGameParams>;
+  /** VTB United League — game page. `GET https://org.infobasket.su/Widget/GamePage/{game_id}` */
+  vtb_infobasket_game_page: Wrapper<Row[], VtbInfobasketGamePageParams>;
+  /** VTB United League — game staff. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtb_infobasket_game_staff: Wrapper<Row[], VtbInfobasketGameStaffParams>;
+  /** VTB United League — pbp. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtb_infobasket_pbp: Wrapper<Row[], VtbInfobasketPbpParams>;
+  /** VTB United League — player. `GET https://org.infobasket.su/Widget/PlayerPage/{person_id}` */
+  vtb_infobasket_player: Wrapper<Row[], VtbInfobasketPlayerParams>;
+  /** VTB United League — player career stats. `GET https://org.infobasket.su/Widget/PlayerSeasonStats/{person_id}` */
+  vtb_infobasket_player_career_stats: Wrapper<Row[], VtbInfobasketPlayerCareerStatsParams>;
+  /** VTB United League — player game log. `GET https://org.infobasket.su/Widget/PlayerStats/{person_id}` */
+  vtb_infobasket_player_game_log: Wrapper<Row[], VtbInfobasketPlayerGameLogParams>;
+  /** VTB United League — player season stats. `GET https://org.infobasket.su/Widget/PlayerSeasonStats/{person_id}` */
+  vtb_infobasket_player_season_stats: Wrapper<Row[], VtbInfobasketPlayerSeasonStatsParams>;
+  /** VTB United League — playoff. `GET https://org.infobasket.su/Widget/PlayOff/{comp_id}` */
+  vtb_infobasket_playoff: Wrapper<Row[], VtbInfobasketPlayoffParams>;
+  /** VTB United League — playoff games. `GET https://org.infobasket.su/Widget/PlayOff/{comp_id}` */
+  vtb_infobasket_playoff_games: Wrapper<Row[], VtbInfobasketPlayoffGamesParams>;
+  /** VTB United League — roster. `GET https://org.infobasket.su/Widget/TeamRoster/{team_id}` */
+  vtb_infobasket_roster: Wrapper<Row[], VtbInfobasketRosterParams>;
+  /** VTB United League — roster coaches. `GET https://org.infobasket.su/Widget/TeamRoster/{team_id}` */
+  vtb_infobasket_roster_coaches: Wrapper<Row[], VtbInfobasketRosterCoachesParams>;
+  /** VTB United League — seasons. `GET https://org.infobasket.su/Comp/GetSeasonsForTag` */
+  vtb_infobasket_seasons: Wrapper<Row[], VtbInfobasketSeasonsParams>;
+  /** VTB United League — standings. `GET https://org.infobasket.su/Widget/CompTeamResults/{comp_id}` */
+  vtb_infobasket_standings: Wrapper<Row[], VtbInfobasketStandingsParams>;
+  /** VTB United League — team. `GET https://org.infobasket.su/Widget/TeamPage/{team_id}` */
+  vtb_infobasket_team: Wrapper<Row[], VtbInfobasketTeamParams>;
+  /** VTB United League — team box score. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtb_infobasket_team_box_score: Wrapper<Row[], VtbInfobasketTeamBoxScoreParams>;
+  /** VTB United League — team coach stats. `GET https://org.infobasket.su/Widget/TeamStats/{team_id}` */
+  vtb_infobasket_team_coach_stats: Wrapper<Row[], VtbInfobasketTeamCoachStatsParams>;
+  /** VTB United League — team comps. `GET https://org.infobasket.su/Widget/GetTeamComps/{team_id}` */
+  vtb_infobasket_team_comps: Wrapper<Row[], VtbInfobasketTeamCompsParams>;
+  /** VTB United League — team games. `GET https://org.infobasket.su/Widget/TeamGames/{team_id}` */
+  vtb_infobasket_team_games: Wrapper<Row[], VtbInfobasketTeamGamesParams>;
+  /** VTB United League — team player stats. `GET https://org.infobasket.su/Widget/TeamStats/{team_id}` */
+  vtb_infobasket_team_player_stats: Wrapper<Row[], VtbInfobasketTeamPlayerStatsParams>;
+  /** VTB United League — team preview. `GET https://org.infobasket.su/Comp/GetTeamStatsForPreview/{game_id}` */
+  vtb_infobasket_team_preview: Wrapper<Row[], VtbInfobasketTeamPreviewParams>;
+  /** VTB United League — team season stats. `GET https://org.infobasket.su/Widget/TeamStats/{team_id}` */
+  vtb_infobasket_team_season_stats: Wrapper<Row[], VtbInfobasketTeamSeasonStatsParams>;
+  /** VTB United League — team seasons. `GET https://org.infobasket.su/Widget/GetTeamSeasons/{team_id}` */
+  vtb_infobasket_team_seasons: Wrapper<Row[], VtbInfobasketTeamSeasonsParams>;
+  /** VTB United League — team stats. `GET https://org.infobasket.su/Comp/GetTeamStats/{season}` */
+  vtb_infobasket_team_stats: Wrapper<Row[], VtbInfobasketTeamStatsParams>;
+  /** VTB United League — team stats coaches. `GET https://org.infobasket.su/Comp/GetTeamStats/{season}` */
+  vtb_infobasket_team_stats_coaches: Wrapper<Row[], VtbInfobasketTeamStatsCoachesParams>;
+  /** VTB United League — team stats players. `GET https://org.infobasket.su/Comp/GetTeamStats/{season}` */
+  vtb_infobasket_team_stats_players: Wrapper<Row[], VtbInfobasketTeamStatsPlayersParams>;
+  /** VTB United League — leagues. `GET https://api.vtb-league.com/v2/leagues` */
+  vtb_league_leagues: Wrapper<Row[], VtbLeagueLeaguesParams>;
+  /** VTB United League — matches. `GET https://api.vtb-league.com/v2/leagues/{league_slug}/seasons/{season}/matches` */
+  vtb_league_matches: Wrapper<Row[], VtbLeagueMatchesParams>;
+  /** VTB United League — seasons. `GET https://api.vtb-league.com/v2/leagues/{league_slug}/seasons` */
+  vtb_league_seasons: Wrapper<Row[], VtbLeagueSeasonsParams>;
+  /** VTB United League — best player parameters. `GET https://org.infobasket.su/Widget/GetBestPlayerParameters/` */
+  vtbInfobasketBestPlayerParameters: Wrapper<Row[], VtbInfobasketBestPlayerParametersParams>;
+  /** VTB United League — best players. `GET https://org.infobasket.su/Comp/GetBestPlayers/{season}` */
+  vtbInfobasketBestPlayers: Wrapper<Row[], VtbInfobasketBestPlayersParams>;
+  /** VTB United League — best team parameters. `GET https://org.infobasket.su/Widget/GetBestTeamParameters/` */
+  vtbInfobasketBestTeamParameters: Wrapper<Row[], VtbInfobasketBestTeamParametersParams>;
+  /** VTB United League — best teams. `GET https://org.infobasket.su/Comp/GetBestTeams/{season}` */
+  vtbInfobasketBestTeams: Wrapper<Row[], VtbInfobasketBestTeamsParams>;
+  /** VTB United League — box score. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtbInfobasketBoxScore: Wrapper<Row[], VtbInfobasketBoxScoreParams>;
+  /** VTB United League — calendar. `GET https://org.infobasket.su/Comp/GetCalendar/` */
+  vtbInfobasketCalendar: Wrapper<Row[], VtbInfobasketCalendarParams>;
+  /** VTB United League — coach. `GET https://org.infobasket.su/Widget/CoachPage/{person_id}` */
+  vtbInfobasketCoach: Wrapper<Row[], VtbInfobasketCoachParams>;
+  /** VTB United League — comp issue. `GET https://org.infobasket.su/Widget/CompIssue/{season}` */
+  vtbInfobasketCompIssue: Wrapper<Row[], VtbInfobasketCompIssueParams>;
+  /** VTB United League — cross table. `GET https://org.infobasket.su/Widget/CrossTable/{comp_id}` */
+  vtbInfobasketCrossTable: Wrapper<Row[], VtbInfobasketCrossTableParams>;
+  /** VTB United League — game. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtbInfobasketGame: Wrapper<Row[], VtbInfobasketGameParams>;
+  /** VTB United League — game page. `GET https://org.infobasket.su/Widget/GamePage/{game_id}` */
+  vtbInfobasketGamePage: Wrapper<Row[], VtbInfobasketGamePageParams>;
+  /** VTB United League — game staff. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtbInfobasketGameStaff: Wrapper<Row[], VtbInfobasketGameStaffParams>;
+  /** VTB United League — pbp. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtbInfobasketPbp: Wrapper<Row[], VtbInfobasketPbpParams>;
+  /** VTB United League — player. `GET https://org.infobasket.su/Widget/PlayerPage/{person_id}` */
+  vtbInfobasketPlayer: Wrapper<Row[], VtbInfobasketPlayerParams>;
+  /** VTB United League — player career stats. `GET https://org.infobasket.su/Widget/PlayerSeasonStats/{person_id}` */
+  vtbInfobasketPlayerCareerStats: Wrapper<Row[], VtbInfobasketPlayerCareerStatsParams>;
+  /** VTB United League — player game log. `GET https://org.infobasket.su/Widget/PlayerStats/{person_id}` */
+  vtbInfobasketPlayerGameLog: Wrapper<Row[], VtbInfobasketPlayerGameLogParams>;
+  /** VTB United League — player season stats. `GET https://org.infobasket.su/Widget/PlayerSeasonStats/{person_id}` */
+  vtbInfobasketPlayerSeasonStats: Wrapper<Row[], VtbInfobasketPlayerSeasonStatsParams>;
+  /** VTB United League — playoff. `GET https://org.infobasket.su/Widget/PlayOff/{comp_id}` */
+  vtbInfobasketPlayoff: Wrapper<Row[], VtbInfobasketPlayoffParams>;
+  /** VTB United League — playoff games. `GET https://org.infobasket.su/Widget/PlayOff/{comp_id}` */
+  vtbInfobasketPlayoffGames: Wrapper<Row[], VtbInfobasketPlayoffGamesParams>;
+  /** VTB United League — roster. `GET https://org.infobasket.su/Widget/TeamRoster/{team_id}` */
+  vtbInfobasketRoster: Wrapper<Row[], VtbInfobasketRosterParams>;
+  /** VTB United League — roster coaches. `GET https://org.infobasket.su/Widget/TeamRoster/{team_id}` */
+  vtbInfobasketRosterCoaches: Wrapper<Row[], VtbInfobasketRosterCoachesParams>;
+  /** VTB United League — seasons. `GET https://org.infobasket.su/Comp/GetSeasonsForTag` */
+  vtbInfobasketSeasons: Wrapper<Row[], VtbInfobasketSeasonsParams>;
+  /** VTB United League — standings. `GET https://org.infobasket.su/Widget/CompTeamResults/{comp_id}` */
+  vtbInfobasketStandings: Wrapper<Row[], VtbInfobasketStandingsParams>;
+  /** VTB United League — team. `GET https://org.infobasket.su/Widget/TeamPage/{team_id}` */
+  vtbInfobasketTeam: Wrapper<Row[], VtbInfobasketTeamParams>;
+  /** VTB United League — team box score. `GET https://org.infobasket.su/Widget/GetOnline/{game_id}` */
+  vtbInfobasketTeamBoxScore: Wrapper<Row[], VtbInfobasketTeamBoxScoreParams>;
+  /** VTB United League — team coach stats. `GET https://org.infobasket.su/Widget/TeamStats/{team_id}` */
+  vtbInfobasketTeamCoachStats: Wrapper<Row[], VtbInfobasketTeamCoachStatsParams>;
+  /** VTB United League — team comps. `GET https://org.infobasket.su/Widget/GetTeamComps/{team_id}` */
+  vtbInfobasketTeamComps: Wrapper<Row[], VtbInfobasketTeamCompsParams>;
+  /** VTB United League — team games. `GET https://org.infobasket.su/Widget/TeamGames/{team_id}` */
+  vtbInfobasketTeamGames: Wrapper<Row[], VtbInfobasketTeamGamesParams>;
+  /** VTB United League — team player stats. `GET https://org.infobasket.su/Widget/TeamStats/{team_id}` */
+  vtbInfobasketTeamPlayerStats: Wrapper<Row[], VtbInfobasketTeamPlayerStatsParams>;
+  /** VTB United League — team preview. `GET https://org.infobasket.su/Comp/GetTeamStatsForPreview/{game_id}` */
+  vtbInfobasketTeamPreview: Wrapper<Row[], VtbInfobasketTeamPreviewParams>;
+  /** VTB United League — team seasons. `GET https://org.infobasket.su/Widget/GetTeamSeasons/{team_id}` */
+  vtbInfobasketTeamSeasons: Wrapper<Row[], VtbInfobasketTeamSeasonsParams>;
+  /** VTB United League — team season stats. `GET https://org.infobasket.su/Widget/TeamStats/{team_id}` */
+  vtbInfobasketTeamSeasonStats: Wrapper<Row[], VtbInfobasketTeamSeasonStatsParams>;
+  /** VTB United League — team stats. `GET https://org.infobasket.su/Comp/GetTeamStats/{season}` */
+  vtbInfobasketTeamStats: Wrapper<Row[], VtbInfobasketTeamStatsParams>;
+  /** VTB United League — team stats coaches. `GET https://org.infobasket.su/Comp/GetTeamStats/{season}` */
+  vtbInfobasketTeamStatsCoaches: Wrapper<Row[], VtbInfobasketTeamStatsCoachesParams>;
+  /** VTB United League — team stats players. `GET https://org.infobasket.su/Comp/GetTeamStats/{season}` */
+  vtbInfobasketTeamStatsPlayers: Wrapper<Row[], VtbInfobasketTeamStatsPlayersParams>;
+  /** VTB United League — leagues. `GET https://api.vtb-league.com/v2/leagues` */
+  vtbLeagueLeagues: Wrapper<Row[], VtbLeagueLeaguesParams>;
+  /** VTB United League — matches. `GET https://api.vtb-league.com/v2/leagues/{league_slug}/seasons/{season}/matches` */
+  vtbLeagueMatches: Wrapper<Row[], VtbLeagueMatchesParams>;
+  /** VTB United League — seasons. `GET https://api.vtb-league.com/v2/leagues/{league_slug}/seasons` */
+  vtbLeagueSeasons: Wrapper<Row[], VtbLeagueSeasonsParams>;
 }
 
 /** The generated wrappers of `sdv.water_polo` (and their deprecated pre-v4 names). */
@@ -31050,6 +39875,86 @@ export interface WchWrappers {
   espnWchVenues: Wrapper<Row[], EspnVenuesParams>;
 }
 
+/** The generated wrappers of `sdv.wjbl` (and their deprecated pre-v4 names). */
+export interface WjblWrappers {
+  /** W League (Japan) — box score. `GET https://api.wjbl.01core.app/api/boxscore` */
+  wjbl_box_score: Wrapper<Row[], WjblBoxScoreParams>;
+  /** W League (Japan) — game. `GET https://api.wjbl.01core.app/api/play-schedule/detail` */
+  wjbl_game: Wrapper<Row[], WjblGameParams>;
+  /** W League (Japan) — game info. `GET https://api.wjbl.01core.app/api/play-schedule` */
+  wjbl_game_info: Wrapper<Row[], WjblGameInfoParams>;
+  /** W League (Japan) — game months. `GET https://api.wjbl.01core.app/api/play-schedule-months` */
+  wjbl_game_months: Wrapper<Row[], WjblGameMonthsParams>;
+  /** W League (Japan) — head to head. `GET https://api.wjbl.01core.app/api/team-standings` */
+  wjbl_head_to_head: Wrapper<Row[], WjblHeadToHeadParams>;
+  /** W League (Japan) — leagues. `GET https://api.wjbl.01core.app/api/leagues` */
+  wjbl_leagues: Wrapper<Row[], WjblLeaguesParams>;
+  /** W League (Japan) — pbp. `GET https://api.wjbl.01core.app/api/pbp/play-by-play` */
+  wjbl_pbp: Wrapper<Row[], WjblPbpParams>;
+  /** W League (Japan) — period scores. `GET https://api.wjbl.01core.app/api/play-schedule/detail` */
+  wjbl_period_scores: Wrapper<Row[], WjblPeriodScoresParams>;
+  /** W League (Japan) — player. `GET https://api.wjbl.01core.app/api/player` */
+  wjbl_player: Wrapper<Row[], WjblPlayerParams>;
+  /** W League (Japan) — player period leaders. `GET https://api.wjbl.01core.app/api/pbp/player-stats` */
+  wjbl_player_period_leaders: Wrapper<Row[], WjblPlayerPeriodLeadersParams>;
+  /** W League (Japan) — roster. `GET https://api.wjbl.01core.app/api/team/roster` */
+  wjbl_roster: Wrapper<Row[], WjblRosterParams>;
+  /** W League (Japan) — schedule. `GET https://api.wjbl.01core.app/api/play-schedules` */
+  wjbl_schedule: Wrapper<Row[], WjblScheduleParams>;
+  /** W League (Japan) — staff. `GET https://api.wjbl.01core.app/api/team/roster` */
+  wjbl_staff: Wrapper<Row[], WjblStaffParams>;
+  /** W League (Japan) — standing seasons. `GET https://api.wjbl.01core.app/api/seasons/standings` */
+  wjbl_standing_seasons: Wrapper<Row[], WjblStandingSeasonsParams>;
+  /** W League (Japan) — team box score. `GET https://api.wjbl.01core.app/api/boxscore` */
+  wjbl_team_box_score: Wrapper<Row[], WjblTeamBoxScoreParams>;
+  /** W League (Japan) — team period stats. `GET https://api.wjbl.01core.app/api/pbp/team-stats` */
+  wjbl_team_period_stats: Wrapper<Row[], WjblTeamPeriodStatsParams>;
+  /** W League (Japan) — team ranking. `GET https://api.wjbl.01core.app/api/team-ranking` */
+  wjbl_team_ranking: Wrapper<Row[], WjblTeamRankingParams>;
+  /** W League (Japan) — team standings. `GET https://api.wjbl.01core.app/api/team-standings` */
+  wjbl_team_standings: Wrapper<Row[], WjblTeamStandingsParams>;
+  /** W League (Japan) — teams. `GET https://api.wjbl.01core.app/api/teams/base` */
+  wjbl_teams: Wrapper<Row[], WjblTeamsParams>;
+  /** W League (Japan) — box score. `GET https://api.wjbl.01core.app/api/boxscore` */
+  wjblBoxScore: Wrapper<Row[], WjblBoxScoreParams>;
+  /** W League (Japan) — game. `GET https://api.wjbl.01core.app/api/play-schedule/detail` */
+  wjblGame: Wrapper<Row[], WjblGameParams>;
+  /** W League (Japan) — game info. `GET https://api.wjbl.01core.app/api/play-schedule` */
+  wjblGameInfo: Wrapper<Row[], WjblGameInfoParams>;
+  /** W League (Japan) — game months. `GET https://api.wjbl.01core.app/api/play-schedule-months` */
+  wjblGameMonths: Wrapper<Row[], WjblGameMonthsParams>;
+  /** W League (Japan) — head to head. `GET https://api.wjbl.01core.app/api/team-standings` */
+  wjblHeadToHead: Wrapper<Row[], WjblHeadToHeadParams>;
+  /** W League (Japan) — leagues. `GET https://api.wjbl.01core.app/api/leagues` */
+  wjblLeagues: Wrapper<Row[], WjblLeaguesParams>;
+  /** W League (Japan) — pbp. `GET https://api.wjbl.01core.app/api/pbp/play-by-play` */
+  wjblPbp: Wrapper<Row[], WjblPbpParams>;
+  /** W League (Japan) — period scores. `GET https://api.wjbl.01core.app/api/play-schedule/detail` */
+  wjblPeriodScores: Wrapper<Row[], WjblPeriodScoresParams>;
+  /** W League (Japan) — player. `GET https://api.wjbl.01core.app/api/player` */
+  wjblPlayer: Wrapper<Row[], WjblPlayerParams>;
+  /** W League (Japan) — player period leaders. `GET https://api.wjbl.01core.app/api/pbp/player-stats` */
+  wjblPlayerPeriodLeaders: Wrapper<Row[], WjblPlayerPeriodLeadersParams>;
+  /** W League (Japan) — roster. `GET https://api.wjbl.01core.app/api/team/roster` */
+  wjblRoster: Wrapper<Row[], WjblRosterParams>;
+  /** W League (Japan) — schedule. `GET https://api.wjbl.01core.app/api/play-schedules` */
+  wjblSchedule: Wrapper<Row[], WjblScheduleParams>;
+  /** W League (Japan) — staff. `GET https://api.wjbl.01core.app/api/team/roster` */
+  wjblStaff: Wrapper<Row[], WjblStaffParams>;
+  /** W League (Japan) — standing seasons. `GET https://api.wjbl.01core.app/api/seasons/standings` */
+  wjblStandingSeasons: Wrapper<Row[], WjblStandingSeasonsParams>;
+  /** W League (Japan) — team box score. `GET https://api.wjbl.01core.app/api/boxscore` */
+  wjblTeamBoxScore: Wrapper<Row[], WjblTeamBoxScoreParams>;
+  /** W League (Japan) — team period stats. `GET https://api.wjbl.01core.app/api/pbp/team-stats` */
+  wjblTeamPeriodStats: Wrapper<Row[], WjblTeamPeriodStatsParams>;
+  /** W League (Japan) — team ranking. `GET https://api.wjbl.01core.app/api/team-ranking` */
+  wjblTeamRanking: Wrapper<Row[], WjblTeamRankingParams>;
+  /** W League (Japan) — teams. `GET https://api.wjbl.01core.app/api/teams/base` */
+  wjblTeams: Wrapper<Row[], WjblTeamsParams>;
+  /** W League (Japan) — team standings. `GET https://api.wjbl.01core.app/api/team-standings` */
+  wjblTeamStandings: Wrapper<Row[], WjblTeamStandingsParams>;
+}
+
 /** The generated wrappers of `sdv.wnba` (and their deprecated pre-v4 names). */
 export interface WnbaWrappers {
   /** Pre-v4 name of `espn_wnba_player_awards`: forwards to it and warns once per process. @deprecated Renamed `espn_wnba_player_awards` in v4. */
@@ -32176,6 +41081,70 @@ export interface WnbaWrappers {
   wnbaStatsTeamyearbyyearstats: SectionedWrapper<WnbaStatsTeamyearbyyearstatsRow[] | ParsedTables, {}, WnbaStatsTeamyearbyyearstatsParams>;
   /** WNBA Stats API (stats.wnba.com) — videostatus. `GET https://stats.wnba.com/stats/videostatus` */
   wnbaStatsVideostatus: SectionedWrapper<WnbaStatsVideostatusRow[] | ParsedTables, {}, WnbaStatsVideostatusParams>;
+}
+
+/** The generated wrappers of `sdv.wpbl` (and their deprecated pre-v4 names). */
+export interface WpblWrappers {
+  /** Women's Pro Baseball League stats feed — batting. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpbl_batting: Wrapper<Row[], WpblBattingParams>;
+  /** Women's Pro Baseball League stats feed — fielding. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpbl_fielding: Wrapper<Row[], WpblFieldingParams>;
+  /** Women's Pro Baseball League stats feed — leaders. `GET https://stats.womensprobaseballleague.com/v1/seasons/{season_id}/leaders` */
+  wpbl_leaders: Wrapper<Row[], WpblLeadersParams>;
+  /** Women's Pro Baseball League stats feed — line score. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpbl_line_score: Wrapper<Row[], WpblLineScoreParams>;
+  /** Women's Pro Baseball League stats feed — pitches. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpbl_pitches: Wrapper<Row[], WpblPitchesParams>;
+  /** Women's Pro Baseball League stats feed — pitching. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpbl_pitching: Wrapper<Row[], WpblPitchingParams>;
+  /** Women's Pro Baseball League stats feed — play by play. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpbl_play_by_play: Wrapper<Row[], WpblPlayByPlayParams>;
+  /** Women's Pro Baseball League stats feed — player. `GET https://stats.womensprobaseballleague.com/v1/players/{player_id}` */
+  wpbl_player: Wrapper<Row[], WpblPlayerParams>;
+  /** Women's Pro Baseball League stats feed — player stats. `GET https://stats.womensprobaseballleague.com/v1/players/{player_id}/stats` */
+  wpbl_player_stats: Wrapper<Row[], WpblPlayerStatsParams>;
+  /** Women's Pro Baseball League stats feed — roster. `GET https://stats.womensprobaseballleague.com/v1/teams/{team_id}/players` */
+  wpbl_roster: Wrapper<Row[], WpblRosterParams>;
+  /** Women's Pro Baseball League stats feed — schedule. `GET https://stats.womensprobaseballleague.com/v1/games` */
+  wpbl_schedule: Wrapper<Row[], WpblScheduleParams>;
+  /** Women's Pro Baseball League stats feed — seasons. `GET https://stats.womensprobaseballleague.com/v1/seasons` */
+  wpbl_seasons: Wrapper<Row[], WpblSeasonsParams>;
+  /** Women's Pro Baseball League stats feed — standings. `GET https://stats.womensprobaseballleague.com/v1/seasons/{season_id}/standings` */
+  wpbl_standings: Wrapper<Row[], WpblStandingsParams>;
+  /** Women's Pro Baseball League stats feed — team stats. `GET https://stats.womensprobaseballleague.com/v1/teams/{team_id}/stats` */
+  wpbl_team_stats: Wrapper<Row[], WpblTeamStatsParams>;
+  /** Women's Pro Baseball League stats feed — teams. `GET https://stats.womensprobaseballleague.com/v1/teams` */
+  wpbl_teams: Wrapper<Row[], WpblTeamsParams>;
+  /** Women's Pro Baseball League stats feed — batting. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpblBatting: Wrapper<Row[], WpblBattingParams>;
+  /** Women's Pro Baseball League stats feed — fielding. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpblFielding: Wrapper<Row[], WpblFieldingParams>;
+  /** Women's Pro Baseball League stats feed — leaders. `GET https://stats.womensprobaseballleague.com/v1/seasons/{season_id}/leaders` */
+  wpblLeaders: Wrapper<Row[], WpblLeadersParams>;
+  /** Women's Pro Baseball League stats feed — line score. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpblLineScore: Wrapper<Row[], WpblLineScoreParams>;
+  /** Women's Pro Baseball League stats feed — pitches. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpblPitches: Wrapper<Row[], WpblPitchesParams>;
+  /** Women's Pro Baseball League stats feed — pitching. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpblPitching: Wrapper<Row[], WpblPitchingParams>;
+  /** Women's Pro Baseball League stats feed — play by play. `GET https://stats.womensprobaseballleague.com/v1/games/{game_id}/boxscore` */
+  wpblPlayByPlay: Wrapper<Row[], WpblPlayByPlayParams>;
+  /** Women's Pro Baseball League stats feed — player. `GET https://stats.womensprobaseballleague.com/v1/players/{player_id}` */
+  wpblPlayer: Wrapper<Row[], WpblPlayerParams>;
+  /** Women's Pro Baseball League stats feed — player stats. `GET https://stats.womensprobaseballleague.com/v1/players/{player_id}/stats` */
+  wpblPlayerStats: Wrapper<Row[], WpblPlayerStatsParams>;
+  /** Women's Pro Baseball League stats feed — roster. `GET https://stats.womensprobaseballleague.com/v1/teams/{team_id}/players` */
+  wpblRoster: Wrapper<Row[], WpblRosterParams>;
+  /** Women's Pro Baseball League stats feed — schedule. `GET https://stats.womensprobaseballleague.com/v1/games` */
+  wpblSchedule: Wrapper<Row[], WpblScheduleParams>;
+  /** Women's Pro Baseball League stats feed — seasons. `GET https://stats.womensprobaseballleague.com/v1/seasons` */
+  wpblSeasons: Wrapper<Row[], WpblSeasonsParams>;
+  /** Women's Pro Baseball League stats feed — standings. `GET https://stats.womensprobaseballleague.com/v1/seasons/{season_id}/standings` */
+  wpblStandings: Wrapper<Row[], WpblStandingsParams>;
+  /** Women's Pro Baseball League stats feed — teams. `GET https://stats.womensprobaseballleague.com/v1/teams` */
+  wpblTeams: Wrapper<Row[], WpblTeamsParams>;
+  /** Women's Pro Baseball League stats feed — team stats. `GET https://stats.womensprobaseballleague.com/v1/teams/{team_id}/stats` */
+  wpblTeamStats: Wrapper<Row[], WpblTeamStatsParams>;
 }
 
 /** The generated wrappers of `sdv.wwc` (and their deprecated pre-v4 names). */
@@ -34312,48 +43281,128 @@ export interface YahooWrappers {
 
 /** Every namespace's generated members, keyed by namespace (wrappers + release loaders). */
 export interface GeneratedNamespaces {
+  /** `sdv.aba`. */
+  aba: AbaWrappers;
+  /** `sdv.acb`. */
+  acb: AcbWrappers;
+  /** `sdv.aquatics`. */
+  aquatics: AquaticsWrappers;
   /** `sdv.asa`. */
   asa: AsaWrappers;
+  /** `sdv.atrium`. */
+  atrium: AtriumWrappers;
+  /** `sdv.ausl`. */
+  ausl: AuslWrappers;
   /** `sdv.australian_football`. */
   australian_football: AustralianFootballWrappers;
+  /** `sdv.bleague`. */
+  bleague: BleagueWrappers;
+  /** `sdv.bnxt`. */
+  bnxt: BnxtWrappers;
+  /** `sdv.boxing`. */
+  boxing: BoxingWrappers;
   /** `sdv.bundesliga`. */
   bundesliga: BundesligaWrappers;
+  /** `sdv.cba`. */
+  cba: CbaWrappers;
   /** `sdv.cbs`. */
   cbs: CbsWrappers;
+  /** `sdv.cebl`. */
+  cebl: CeblWrappers;
   /** `sdv.cfb`. */
   cfb: CfbWrappers & typeof loaders_cfb;
   /** `sdv.cfl`. */
   cfl: CflWrappers;
+  /** `sdv.champion_data`. */
+  champion_data: ChampionDataWrappers;
+  /** `sdv.cibacopa`. */
+  cibacopa: CibacopaWrappers;
   /** `sdv.college_baseball`. */
   college_baseball: CollegeBaseballWrappers;
   /** `sdv.college_softball`. */
   college_softball: CollegeSoftballWrappers;
   /** `sdv.cricket`. */
   cricket: CricketWrappers;
+  /** `sdv.dbl`. */
+  dbl: DblWrappers;
+  /** `sdv.del`. */
+  del: DelWrappers;
+  /** `sdv.easl`. */
+  easl: EaslWrappers;
+  /** `sdv.eihl`. */
+  eihl: EihlWrappers;
+  /** `sdv.elh`. */
+  elh: ElhWrappers;
   /** `sdv.epl`. */
   epl: EplWrappers;
+  /** `sdv.espn_content`. */
+  espn_content: EspnContentWrappers;
+  /** `sdv.espn_fantasy`. */
+  espn_fantasy: EspnFantasyWrappers;
+  /** `sdv.euroleague`. */
+  euroleague: EuroleagueWrappers;
+  /** `sdv.f1`. */
+  f1: F1Wrappers;
+  /** `sdv.feb`. */
+  feb: FebWrappers;
   /** `sdv.fiba`. */
   fiba: FibaWrappers;
   /** `sdv.field_hockey`. */
   field_hockey: FieldHockeyWrappers;
+  /** `sdv.fleaflicker`. */
+  fleaflicker: FleaflickerWrappers;
   /** `sdv.fox`. */
   fox: FoxWrappers;
+  /** `sdv.genius`. */
+  genius: GeniusWrappers;
   /** `sdv.golf`. */
   golf: GolfWrappers;
+  /** `sdv.ha`. */
+  ha: HaWrappers;
   /** `sdv.hockeytech`. */
   hockeytech: HockeytechWrappers;
+  /** `sdv.hunbasket`. */
+  hunbasket: HunbasketWrappers;
+  /** `sdv.ibba`. */
+  ibba: IbbaWrappers;
+  /** `sdv.icehl`. */
+  icehl: IcehlWrappers;
+  /** `sdv.kbl`. */
+  kbl: KblWrappers;
+  /** `sdv.khl`. */
+  khl: KhlWrappers;
+  /** `sdv.kls`. */
+  kls: KlsWrappers;
+  /** `sdv.kzs`. */
+  kzs: KzsWrappers;
   /** `sdv.lacrosse`. */
   lacrosse: LacrosseWrappers;
   /** `sdv.laliga`. */
   laliga: LaligaWrappers;
+  /** `sdv.laliganacional`. */
+  laliganacional: LaliganacionalWrappers;
+  /** `sdv.lba`. */
+  lba: LbaWrappers;
   /** `sdv.ligamx`. */
   ligamx: LigamxWrappers;
   /** `sdv.ligue1`. */
   ligue1: Ligue1Wrappers;
+  /** `sdv.liiga`. */
+  liiga: LiigaWrappers;
+  /** `sdv.lkl`. */
+  lkl: LklWrappers;
+  /** `sdv.lnp`. */
+  lnp: LnpWrappers;
+  /** `sdv.magnus`. */
+  magnus: MagnusWrappers;
   /** `sdv.mbb`. */
   mbb: MbbWrappers & typeof loaders_mbb;
   /** `sdv.mch`. */
   mch: MchWrappers;
+  /** `sdv.metal`. */
+  metal: MetalWrappers;
+  /** `sdv.mfl`. */
+  mfl: MflWrappers;
   /** `sdv.mlb`. */
   mlb: MlbWrappers & typeof loaders_mlb;
   /** `sdv.mls`. */
@@ -34378,10 +43427,14 @@ export interface GeneratedNamespaces {
   nbasl_ut: NbaslUtWrappers;
   /** `sdv.nbl`. */
   nbl: NblWrappers;
+  /** `sdv.ncaa_gql`. */
+  ncaa_gql: NcaaGqlWrappers;
   /** `sdv.nfl`. */
   nfl: NflWrappers & typeof loaders_nfl;
   /** `sdv.nhl`. */
   nhl: NhlWrappers & typeof loaders_nhl;
+  /** `sdv.nl`. */
+  nl: NlWrappers;
   /** `sdv.nwsl`. */
   nwsl: NwslWrappers;
   /** `sdv.odds`. */
@@ -34392,6 +43445,12 @@ export interface GeneratedNamespaces {
   olympics_wbk: OlympicsWbkWrappers;
   /** `sdv.on3`. */
   on3: On3Wrappers;
+  /** `sdv.plg`. */
+  plg: PlgWrappers;
+  /** `sdv.plk`. */
+  plk: PlkWrappers;
+  /** `sdv.proa`. */
+  proa: ProaWrappers;
   /** `sdv.pwhl`. */
   pwhl: PwhlWrappers & typeof loaders_pwhl;
   /** `sdv.racing`. */
@@ -34402,26 +43461,48 @@ export interface GeneratedNamespaces {
   rugby: RugbyWrappers;
   /** `sdv.rugby_league`. */
   rugby_league: RugbyLeagueWrappers;
+  /** `sdv.scb`. */
+  scb: ScbWrappers;
   /** `sdv.seriea`. */
   seriea: SerieaWrappers;
+  /** `sdv.shl`. */
+  shl: ShlWrappers;
+  /** `sdv.sihf`. */
+  sihf: SihfWrappers;
   /** `sdv.soccer`. */
   soccer: SoccerWrappers & typeof loaders_soccer;
   /** `sdv.sports247`. */
   sports247: Sports247Wrappers;
+  /** `sdv.sumo`. */
+  sumo: SumoWrappers;
+  /** `sdv.tbf`. */
+  tbf: TbfWrappers;
   /** `sdv.tennis`. */
   tennis: TennisWrappers;
+  /** `sdv.thesportsdb`. */
+  thesportsdb: ThesportsdbWrappers;
   /** `sdv.torvik`. */
   torvik: TorvikWrappers;
+  /** `sdv.tpbl`. */
+  tpbl: TpblWrappers;
   /** `sdv.ucl`. */
   ucl: UclWrappers;
   /** `sdv.uel`. */
   uel: UelWrappers;
   /** `sdv.ufl`. */
   ufl: UflWrappers;
+  /** `sdv.ultimate`. */
+  ultimate: UltimateWrappers;
+  /** `sdv.unrivaled`. */
+  unrivaled: UnrivaledWrappers;
   /** `sdv.venues`. */
   venues: VenuesWrappers & typeof loaders_venues;
+  /** `sdv.vhl`. */
+  vhl: VhlWrappers;
   /** `sdv.volleyball`. */
   volleyball: VolleyballWrappers;
+  /** `sdv.vtb`. */
+  vtb: VtbWrappers;
   /** `sdv.water_polo`. */
   water_polo: WaterPoloWrappers;
   /** `sdv.wbb`. */
@@ -34430,8 +43511,12 @@ export interface GeneratedNamespaces {
   wc: WcWrappers;
   /** `sdv.wch`. */
   wch: WchWrappers;
+  /** `sdv.wjbl`. */
+  wjbl: WjblWrappers;
   /** `sdv.wnba`. */
   wnba: WnbaWrappers & typeof loaders_wnba;
+  /** `sdv.wpbl`. */
+  wpbl: WpblWrappers;
   /** `sdv.wwc`. */
   wwc: WwcWrappers;
   /** `sdv.xfl`. */

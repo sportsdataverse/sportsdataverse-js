@@ -1,0 +1,3 @@
+# Functions of the translated families with no recorded answer: name -> why. A function that is neither recorded nor
+# listed here fails test/translated.test.js, and so does a line here for a function that has a record.
+sportality_season_filter: the saved answer was cut to 3 seasons and the function refuses fewer than 20.

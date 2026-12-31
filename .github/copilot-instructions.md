@@ -1,8 +1,8 @@
 # GitHub Copilot instructions — `sportsdataverse` (Node.js)
 
 A TypeScript, ESM-only Node.js client (Node ≥ 20.18.1; developing needs ^20.19 / ≥ 22.12
-for mocha 12 + c8 12) for sports data: 148 ESPN endpoints on 52 leagues, 1081 flat-API
-wrappers across 27 families (14 league families, 13 provider families), 618
+for mocha 12 + c8 12) for sports data: 148 ESPN endpoints on 52 leagues, 2737 flat-API
+wrappers across 126 families (45 league families, 81 provider families), 618
 release-dataset loaders, one parser layer, one error vocabulary. Public names are
 sportsdataverse-py's. `CLAUDE.md` is the deep-dive; this file is the short version.
 
@@ -23,6 +23,9 @@ sportsdataverse-py's. `CLAUDE.md` is the deep-dive; this file is the short versi
   column-description files. `npm run vendor -- --ref <sha>` copies them verbatim into
   `tools/codegen/vendor/upstream/` (hash `LOCK`) and derives `endpoints/` + `schemas/`.
   Change them in **sdv-py first**; JS-side patches go in `tools/codegen/overlay/<family>.yaml`.
+- **Translated families:** 98 families (95 vendored, three `*_comps`) run sdv-py's own request code and parsers,
+  translated by `tools/transpile/py2ts.py` into `src/generated/py/` on the runtime in `src/py/`.
+  Fix sdv-py, the translator or `src/py/`, then `npm run transpile`; never the output.
 - **JS-owned YAML:** `hockeytech`, `odds_api`, `yahoo_scores`, `recruiting`,
   `espn_parser_map.yaml`, `utilities.yaml`, `breaking.yaml`, `vendor.yaml` — edit here.
 - **Hand-written TypeScript (`src/`):** parsers, analytics, odds math, cricket WP,

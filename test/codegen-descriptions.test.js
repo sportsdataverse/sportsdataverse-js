@@ -61,7 +61,7 @@ describe('codegen: column descriptions', () => {
   // Sport-specific phrases that must never describe a column of another sport's family
   // (every one shipped before the cross-sport `_merged` fallback was removed).
   const DENY = [
-    { phrase: 'Inning', except: ['mlb', 'college_baseball', 'college_softball', 'reference/asa'] },
+    { phrase: 'Inning', except: ['mlb', 'college_baseball', 'college_softball', 'reference/asa', 'reference/ausl', 'reference/wpbl', 'cricket'] },
     { phrase: 'SP+', except: ['cfb'] },
     { phrase: 'Binary flag', except: ['cfb', 'nfl/reference/loaders'] },
     // nflfastR play-level vocabulary on the NFL aggregate families (nfl_api / nfl_pro / pff_api)

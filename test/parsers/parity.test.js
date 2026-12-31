@@ -315,7 +315,7 @@ for (const [family, fixtures] of Object.entries(manifest)) {
 // py's `parse(raw, result_set=k)` is `parse(raw)[k]` (both read one `frames` dict), so
 // every result set of every capture, picked by name, must equal py's frame of that
 // name. An unknown name is py's zero-row frame (it never raises): `[]` here.
-describe('parser parity: nba_stats / wnba_stats `section` = sdv-py result_set (real captures)', () => {
+describe('parser parity: nba_stats / wnba_stats / nbagl_stats `section` = sdv-py result_set (real captures)', () => {
   const parser = 'parse_nba_stats_result_sets';
   const fn = parserFor(parser);
   // A one-set payload's name: as it ships, or the name sdv-py gives the set it derives.
@@ -334,7 +334,9 @@ describe('parser parity: nba_stats / wnba_stats `section` = sdv-py result_set (r
   it('is a multi-table parser whose names come from the payload', () => {
     MULTI_TABLE_SECTIONS[parser].should.containEql({ default: null, sections: null, resultSet: true });
   });
-  for (const family of ['nba_stats', 'wnba_stats']) {
+  // [result sets in several-set captures, one-set captures] each family's captures must exceed.
+  const FLOORS = { nba_stats: [250, 40], wnba_stats: [250, 40], nbagl_stats: [150, 36] };
+  for (const [family, [multiFloor, oneFloor]] of Object.entries(FLOORS)) {
     const oracle = readOracle(family);
     const captures = Object.keys(manifest[family]).map((path) => [path, body(join(FIX, path)), oracle[path].out]);
     it(`${family}: every result set of every capture, by name, equals py's frame`, () => {
@@ -351,8 +353,8 @@ describe('parser parity: nba_stats / wnba_stats `section` = sdv-py result_set (r
           multi += Object.keys(py).length;
         }
       }
-      multi.should.be.above(250);
-      one.should.be.above(40);
+      multi.should.be.above(multiFloor, `${family}: result sets compared`);
+      one.should.be.above(oneFloor, `${family}: one-set captures compared`);
     });
     it(`${family}: an unknown name is [] (py: a zero-row frame, no raise); no name keeps the default shape`, () => {
       for (const [path, raw] of captures) {

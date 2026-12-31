@@ -1,12 +1,34 @@
 {
   "_generated": "tools/codegen/generate.mjs — do not edit by hand",
   "leagueCount": 52,
-  "sportCount": 17,
+  "sportCount": 21,
   "sports": [
     {
       "sport": "basketball",
       "prefixes": [
+        "aba",
+        "acb",
+        "atrium",
+        "bleague",
+        "bnxt",
+        "cba",
+        "cebl",
+        "cibacopa",
+        "dbl",
+        "easl",
+        "euroleague",
+        "feb",
         "fiba",
+        "genius",
+        "hunbasket",
+        "ibba",
+        "kbl",
+        "kls",
+        "kzs",
+        "laliganacional",
+        "lba",
+        "lkl",
+        "lnp",
         "mbb",
         "nba",
         "nbagl",
@@ -19,12 +41,52 @@
         "nbl",
         "olympics_mbk",
         "olympics_wbk",
+        "plg",
+        "plk",
+        "proa",
+        "scb",
+        "tbf",
         "torvik",
+        "tpbl",
+        "unrivaled",
+        "vtb",
         "wbb",
+        "wjbl",
         "wnba"
       ],
       "providers": [
-        "torvik"
+        "aba",
+        "acb",
+        "atrium",
+        "bleague",
+        "bnxt",
+        "cba",
+        "cebl",
+        "cibacopa",
+        "dbl",
+        "easl",
+        "euroleague",
+        "feb",
+        "genius",
+        "hunbasket",
+        "ibba",
+        "kbl",
+        "kls",
+        "kzs",
+        "laliganacional",
+        "lba",
+        "lkl",
+        "lnp",
+        "plg",
+        "plk",
+        "proa",
+        "scb",
+        "tbf",
+        "torvik",
+        "tpbl",
+        "unrivaled",
+        "vtb",
+        "wjbl"
       ]
     },
     {
@@ -41,23 +103,54 @@
     {
       "sport": "baseball",
       "prefixes": [
+        "ausl",
         "college_baseball",
         "college_softball",
-        "mlb"
+        "mlb",
+        "wpbl"
       ],
-      "providers": []
+      "providers": [
+        "ausl",
+        "wpbl"
+      ]
     },
     {
       "sport": "hockey",
       "prefixes": [
+        "del",
+        "eihl",
+        "elh",
+        "ha",
         "hockeytech",
+        "icehl",
+        "khl",
+        "liiga",
+        "magnus",
         "mch",
+        "metal",
         "nhl",
+        "nl",
         "pwhl",
+        "shl",
+        "sihf",
+        "vhl",
         "wch"
       ],
       "providers": [
-        "hockeytech"
+        "del",
+        "eihl",
+        "elh",
+        "ha",
+        "hockeytech",
+        "icehl",
+        "khl",
+        "liiga",
+        "magnus",
+        "metal",
+        "nl",
+        "shl",
+        "sihf",
+        "vhl"
       ]
     },
     {
@@ -90,11 +183,29 @@
       "providers": []
     },
     {
+      "sport": "aquatics",
+      "prefixes": [
+        "aquatics"
+      ],
+      "providers": [
+        "aquatics"
+      ]
+    },
+    {
       "sport": "australian-football",
       "prefixes": [
         "australian_football"
       ],
       "providers": []
+    },
+    {
+      "sport": "boxing",
+      "prefixes": [
+        "boxing"
+      ],
+      "providers": [
+        "boxing"
+      ]
     },
     {
       "sport": "field-hockey",
@@ -127,9 +238,12 @@
     {
       "sport": "racing",
       "prefixes": [
+        "f1",
         "racing"
       ],
-      "providers": []
+      "providers": [
+        "f1"
+      ]
     },
     {
       "sport": "rugby",
@@ -146,11 +260,29 @@
       "providers": []
     },
     {
+      "sport": "sumo",
+      "prefixes": [
+        "sumo"
+      ],
+      "providers": [
+        "sumo"
+      ]
+    },
+    {
       "sport": "tennis",
       "prefixes": [
         "tennis"
       ],
       "providers": []
+    },
+    {
+      "sport": "ultimate",
+      "prefixes": [
+        "ultimate"
+      ],
+      "providers": [
+        "ultimate"
+      ]
     },
     {
       "sport": "volleyball",
@@ -173,12 +305,36 @@
       "count": 82
     },
     {
+      "ns": "champion_data",
+      "count": 4
+    },
+    {
+      "ns": "espn_content",
+      "count": 3
+    },
+    {
+      "ns": "espn_fantasy",
+      "count": 16
+    },
+    {
+      "ns": "fleaflicker",
+      "count": 13
+    },
+    {
       "ns": "fox",
       "count": 38
     },
     {
+      "ns": "mfl",
+      "count": 33
+    },
+    {
+      "ns": "ncaa_gql",
+      "count": 8
+    },
+    {
       "ns": "odds",
-      "count": 10
+      "count": 33
     },
     {
       "ns": "on3",
@@ -191,6 +347,10 @@
     {
       "ns": "sports247",
       "count": 47
+    },
+    {
+      "ns": "thesportsdb",
+      "count": 12
     },
     {
       "ns": "yahoo",

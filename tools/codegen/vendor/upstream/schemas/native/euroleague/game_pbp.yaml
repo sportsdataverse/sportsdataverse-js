@@ -1,0 +1,81 @@
+columns:
+- description: 'Period of the play: 1-4, then 5, 6, ... for each overtime period.'
+  name: quarter
+  type: integer
+- description: Display name of team A (= the home side, measured on one game).
+  name: team_a
+  type: character
+- description: Display name of team B (= the away side, measured on one game).
+  name: team_b
+  type: character
+- description: EuroLeague club code of team A (= the home side, measured on one game);
+    Utf8 join key.
+  name: code_team_a
+  type: character
+- description: EuroLeague club code of team B (= the away side, measured on one game);
+    Utf8 join key.
+  name: code_team_b
+  type: character
+- description: Play type (engine integer).
+  name: type
+  type: integer
+- description: Sequence number of the play within the game.
+  name: numberofplay
+  type: integer
+- description: EuroLeague club code of the team on the play (Utf8 join key; blank
+    on administrative plays).
+  name: codeteam
+  type: character
+- description: EuroLeague player code (Utf8 join key; space padding stripped; blank
+    on team rows).
+  name: player_id
+  type: character
+- description: Play type code (BP = begin period, 2FGM, 3FGA, FTM, AS = assist, TO,
+    RV, CM, ...).
+  name: playtype
+  type: character
+- description: Player display name (SURNAME, GIVEN NAME).
+  name: player
+  type: character
+- description: Display name of the team on the play (null on administrative plays).
+  name: team
+  type: character
+- description: Jersey number as displayed.
+  name: dorsal
+  type: character
+- description: Game minute of the event (1-based; 41+ in overtime).
+  name: minute
+  type: integer
+- description: Clock exactly as the feed prints it. EuroCup up to 2014-15 freezes
+    its minute after the first period (10:ss), and a play on the exact minute reads
+    one minute too high up to 2015-16 and now and then since. Use clock.
+  name: markertime
+  type: character
+- description: Running score of team A (= the home side, measured on one game) after
+    the event.
+  name: points_a
+  type: integer
+- description: Running score of team B (= the away side, measured on one game) after
+    the event.
+  name: points_b
+  type: integer
+- description: Free-text annotation of the play.
+  name: comment
+  type: character
+- description: Play description.
+  name: playinfo
+  type: character
+- description: 'Time left in the period (mm:ss), with the minute read from minute.
+    Null where the feed does not settle it: rows without a time (BP, EP, EG, ND),
+    a play on the exact minute that its neighbors do not place, and games recorded
+    without seconds (every game sampled up to 2010-11). It is the time the scorer
+    recorded: where that clock stood still or plays were entered late, many plays
+    share one second. The box scores of 2011-12 to 2015-16 keep the misprinted minute,
+    so time on court rebuilt from clock can differ from them.'
+  name: clock
+  type: character
+- description: clock in seconds.
+  name: clock_seconds
+  type: integer
+kind: dataframe
+schema: game_pbp

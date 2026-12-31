@@ -1,0 +1,21 @@
+columns:
+- description: ''
+  name: season_id
+  type: integer
+- description: ''
+  name: season_label
+  type: character
+- description: ''
+  name: season
+  type: integer
+- description: ''
+  name: start_date
+  type: date
+- description: ''
+  name: end_date
+  type: date
+- description: ''
+  name: international
+  type: logical
+kind: dataframe
+schema: tbf_seasons

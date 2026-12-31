@@ -1,0 +1,1034 @@
+# DERIVED from sportsdataverse/sportsdataverse-py@b388f4e6089851333772a596040aade81434f306
+# tools/codegen/basketball_competitions.yaml by tools/codegen/competitions.mjs.
+# DO NOT EDIT: change the registry upstream, or the table in competitions.mjs, then `npm run vendor`.
+
+api: genius_comps
+host: https://fibalivestats.dcd.shared.geniussports.com
+endpoints:
+- short: wbbl_competitions
+  public_name: wbbl_competitions
+  summary: "Every competition of the WBBL Genius org (Women's British Basketball League), with its END-year season. Women's British Basketball League (women's); season rule: END year; the label span 2025-26 = 2026."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /WBBL/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: wbbl_schedule
+  public_name: wbbl_schedule
+  summary: "Every match of one Women's British Basketball League season (hosted WebStats): ids, status, venue, teams and scores. Women's British Basketball League (women's); season rule: END year; the label span 2025-26 = 2026."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /WBBL/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: wbbl_team_box
+  public_name: wbbl_team_box
+  summary: "Team box score of a finished Women's British Basketball League game. Women's British Basketball League (women's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: wbbl_player_box
+  public_name: wbbl_player_box
+  summary: "Player box score of a finished Women's British Basketball League game. Women's British Basketball League (women's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: wbbl_pbp
+  public_name: wbbl_pbp
+  summary: "Play-by-play of a finished Women's British Basketball League game. Women's British Basketball League (women's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: wbbl_shots
+  public_name: wbbl_shots
+  summary: "Shot chart of a finished Women's British Basketball League game. Women's British Basketball League (women's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: slb_competitions
+  public_name: slb_competitions
+  summary: "Every competition of the SLB Genius org (Super League Basketball (UK)), with its END-year season. Super League Basketball (UK) (men's); season rule: END year; the label span 2025-26 = 2026."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /SLB/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: slb_schedule
+  public_name: slb_schedule
+  summary: "Every match of one Super League Basketball (UK) season (hosted WebStats): ids, status, venue, teams and scores. Super League Basketball (UK) (men's); season rule: END year; the label span 2025-26 = 2026."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /SLB/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: slb_team_box
+  public_name: slb_team_box
+  summary: "Team box score of a finished Super League Basketball (UK) game. Super League Basketball (UK) (men's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: slb_player_box
+  public_name: slb_player_box
+  summary: "Player box score of a finished Super League Basketball (UK) game. Super League Basketball (UK) (men's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: slb_pbp
+  public_name: slb_pbp
+  summary: "Play-by-play of a finished Super League Basketball (UK) game. Super League Basketball (UK) (men's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: slb_shots
+  public_name: slb_shots
+  summary: "Shot chart of a finished Super League Basketball (UK) game. Super League Basketball (UK) (men's); season rule: END year; the label span 2025-26 = 2026."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: bal_competitions
+  public_name: bal_competitions
+  summary: "Every competition of the BAL Genius org (Basketball Africa League), with its END-year season. Basketball Africa League (men's); season rule: calendar year (BAL 2025 = 2025); 2023 lists two competitions, so pass comp_id."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /BAL/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: bal_schedule
+  public_name: bal_schedule
+  summary: "Every match of one Basketball Africa League season (hosted WebStats): ids, status, venue, teams and scores. Basketball Africa League (men's); season rule: calendar year (BAL 2025 = 2025); 2023 lists two competitions, so pass comp_id."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /BAL/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: bal_team_box
+  public_name: bal_team_box
+  summary: "Team box score of a finished Basketball Africa League game. Basketball Africa League (men's); season rule: calendar year (BAL 2025 = 2025); 2023 lists two competitions, so pass comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: bal_player_box
+  public_name: bal_player_box
+  summary: "Player box score of a finished Basketball Africa League game. Basketball Africa League (men's); season rule: calendar year (BAL 2025 = 2025); 2023 lists two competitions, so pass comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: bal_pbp
+  public_name: bal_pbp
+  summary: "Play-by-play of a finished Basketball Africa League game. Basketball Africa League (men's); season rule: calendar year (BAL 2025 = 2025); 2023 lists two competitions, so pass comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: bal_shots
+  public_name: bal_shots
+  summary: "Shot chart of a finished Basketball Africa League game. Basketball Africa League (men's); season rule: calendar year (BAL 2025 = 2025); 2023 lists two competitions, so pass comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: nznbl_competitions
+  public_name: nznbl_competitions
+  summary: "Every competition of the NZNBL Genius org (New Zealand National Basketball League), with its END-year season. New Zealand National Basketball League (men's); season rule: calendar year (2025 = 2025)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /NZNBL/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: nznbl_schedule
+  public_name: nznbl_schedule
+  summary: "Every match of one New Zealand National Basketball League season (hosted WebStats): ids, status, venue, teams and scores. New Zealand National Basketball League (men's); season rule: calendar year (2025 = 2025)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /NZNBL/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: nznbl_team_box
+  public_name: nznbl_team_box
+  summary: "Team box score of a finished New Zealand National Basketball League game. New Zealand National Basketball League (men's); season rule: calendar year (2025 = 2025)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: nznbl_player_box
+  public_name: nznbl_player_box
+  summary: "Player box score of a finished New Zealand National Basketball League game. New Zealand National Basketball League (men's); season rule: calendar year (2025 = 2025)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: nznbl_pbp
+  public_name: nznbl_pbp
+  summary: "Play-by-play of a finished New Zealand National Basketball League game. New Zealand National Basketball League (men's); season rule: calendar year (2025 = 2025)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: nznbl_shots
+  public_name: nznbl_shots
+  summary: "Shot chart of a finished New Zealand National Basketball League game. New Zealand National Basketball League (men's); season rule: calendar year (2025 = 2025)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: esake_competitions
+  public_name: esake_competitions
+  summary: "Every competition of the ESAKE Genius org (Greek Basket League (ESAKE)), with its END-year season. Greek Basket League (ESAKE) (men's); season rule: END year; Genius year + 1 (2022-23 = 2023)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /ESAKE/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: esake_schedule
+  public_name: esake_schedule
+  summary: "Every match of one Greek Basket League (ESAKE) season (hosted WebStats): ids, status, venue, teams and scores. Greek Basket League (ESAKE) (men's); season rule: END year; Genius year + 1 (2022-23 = 2023)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /ESAKE/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2023
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: esake_team_box
+  public_name: esake_team_box
+  summary: "Team box score of a finished Greek Basket League (ESAKE) game. Greek Basket League (ESAKE) (men's); season rule: END year; Genius year + 1 (2022-23 = 2023)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: esake_player_box
+  public_name: esake_player_box
+  summary: "Player box score of a finished Greek Basket League (ESAKE) game. Greek Basket League (ESAKE) (men's); season rule: END year; Genius year + 1 (2022-23 = 2023)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: esake_pbp
+  public_name: esake_pbp
+  summary: "Play-by-play of a finished Greek Basket League (ESAKE) game. Greek Basket League (ESAKE) (men's); season rule: END year; Genius year + 1 (2022-23 = 2023)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: esake_shots
+  public_name: esake_shots
+  summary: "Shot chart of a finished Greek Basket League (ESAKE) game. Greek Basket League (ESAKE) (men's); season rule: END year; Genius year + 1 (2022-23 = 2023)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: lfb_competitions
+  public_name: lfb_competitions
+  summary: "Every competition of the FFBB Genius org (Ligue Feminine de Basket (France, FFBB)), with its END-year season. Ligue Feminine de Basket (France, FFBB) (women's); season rule: END year; Genius year + 1 (2018-19 = 2019); Genius hosts only 2018 and 2019."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /FFBB/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: lfb_schedule
+  public_name: lfb_schedule
+  summary: "Every match of one Ligue Feminine de Basket (France, FFBB) season (hosted WebStats): ids, status, venue, teams and scores. Ligue Feminine de Basket (France, FFBB) (women's); season rule: END year; Genius year + 1 (2018-19 = 2019); Genius hosts only 2018 and 2019."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /FFBB/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2019
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: lfb_team_box
+  public_name: lfb_team_box
+  summary: "Team box score of a finished Ligue Feminine de Basket (France, FFBB) game. Ligue Feminine de Basket (France, FFBB) (women's); season rule: END year; Genius year + 1 (2018-19 = 2019); Genius hosts only 2018 and 2019."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: lfb_player_box
+  public_name: lfb_player_box
+  summary: "Player box score of a finished Ligue Feminine de Basket (France, FFBB) game. Ligue Feminine de Basket (France, FFBB) (women's); season rule: END year; Genius year + 1 (2018-19 = 2019); Genius hosts only 2018 and 2019."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: lfb_pbp
+  public_name: lfb_pbp
+  summary: "Play-by-play of a finished Ligue Feminine de Basket (France, FFBB) game. Ligue Feminine de Basket (France, FFBB) (women's); season rule: END year; Genius year + 1 (2018-19 = 2019); Genius hosts only 2018 and 2019."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: lfb_shots
+  public_name: lfb_shots
+  summary: "Shot chart of a finished Ligue Feminine de Basket (France, FFBB) game. Ligue Feminine de Basket (France, FFBB) (women's); season rule: END year; Genius year + 1 (2018-19 = 2019); Genius hosts only 2018 and 2019."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: lnbm_competitions
+  public_name: lnbm_competitions
+  summary: "Every competition of the FRB Genius org (Liga Nationala de Baschet Masculin (Romania)), with its END-year season. Liga Nationala de Baschet Masculin (Romania) (men's); season rule: END year; Genius year + 1 (2016-17 = 2017)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /FRB/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: lnbm_schedule
+  public_name: lnbm_schedule
+  summary: "Every match of one Liga Nationala de Baschet Masculin (Romania) season (hosted WebStats): ids, status, venue, teams and scores. Liga Nationala de Baschet Masculin (Romania) (men's); season rule: END year; Genius year + 1 (2016-17 = 2017)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /FRB/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2017
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: lnbm_team_box
+  public_name: lnbm_team_box
+  summary: "Team box score of a finished Liga Nationala de Baschet Masculin (Romania) game. Liga Nationala de Baschet Masculin (Romania) (men's); season rule: END year; Genius year + 1 (2016-17 = 2017)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: lnbm_player_box
+  public_name: lnbm_player_box
+  summary: "Player box score of a finished Liga Nationala de Baschet Masculin (Romania) game. Liga Nationala de Baschet Masculin (Romania) (men's); season rule: END year; Genius year + 1 (2016-17 = 2017)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: lnbm_pbp
+  public_name: lnbm_pbp
+  summary: "Play-by-play of a finished Liga Nationala de Baschet Masculin (Romania) game. Liga Nationala de Baschet Masculin (Romania) (men's); season rule: END year; Genius year + 1 (2016-17 = 2017)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: lnbm_shots
+  public_name: lnbm_shots
+  summary: "Shot chart of a finished Liga Nationala de Baschet Masculin (Romania) game. Liga Nationala de Baschet Masculin (Romania) (men's); season rule: END year; Genius year + 1 (2016-17 = 2017)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: lub_competitions
+  public_name: lub_competitions
+  summary: "Every competition of the FUBB Genius org (Liga Uruguaya de Basquetbol), with its END-year season. Liga Uruguaya de Basquetbol (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /FUBB/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: lub_schedule
+  public_name: lub_schedule
+  summary: "Every match of one Liga Uruguaya de Basquetbol season (hosted WebStats): ids, status, venue, teams and scores. Liga Uruguaya de Basquetbol (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /FUBB/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: lub_team_box
+  public_name: lub_team_box
+  summary: "Team box score of a finished Liga Uruguaya de Basquetbol game. Liga Uruguaya de Basquetbol (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: lub_player_box
+  public_name: lub_player_box
+  summary: "Player box score of a finished Liga Uruguaya de Basquetbol game. Liga Uruguaya de Basquetbol (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: lub_pbp
+  public_name: lub_pbp
+  summary: "Play-by-play of a finished Liga Uruguaya de Basquetbol game. Liga Uruguaya de Basquetbol (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: lub_shots
+  public_name: lub_shots
+  summary: "Shot chart of a finished Liga Uruguaya de Basquetbol game. Liga Uruguaya de Basquetbol (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: mpbl_competitions
+  public_name: mpbl_competitions
+  summary: "Every competition of the MPBL Genius org (Maharlika Pilipinas Basketball League (Philippines)), with its END-year season. Maharlika Pilipinas Basketball League (Philippines) (men's); season rule: calendar year the season is played in (2025 = 2025), except 2018-19 = 2019 and 2019-20 = 2020; no 2021 season."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /MPBL/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: mpbl_schedule
+  public_name: mpbl_schedule
+  summary: "Every match of one Maharlika Pilipinas Basketball League (Philippines) season (hosted WebStats): ids, status, venue, teams and scores. Maharlika Pilipinas Basketball League (Philippines) (men's); season rule: calendar year the season is played in (2025 = 2025), except 2018-19 = 2019 and 2019-20 = 2020; no 2021 season."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /MPBL/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: mpbl_team_box
+  public_name: mpbl_team_box
+  summary: "Team box score of a finished Maharlika Pilipinas Basketball League (Philippines) game. Maharlika Pilipinas Basketball League (Philippines) (men's); season rule: calendar year the season is played in (2025 = 2025), except 2018-19 = 2019 and 2019-20 = 2020; no 2021 season."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: mpbl_player_box
+  public_name: mpbl_player_box
+  summary: "Player box score of a finished Maharlika Pilipinas Basketball League (Philippines) game. Maharlika Pilipinas Basketball League (Philippines) (men's); season rule: calendar year the season is played in (2025 = 2025), except 2018-19 = 2019 and 2019-20 = 2020; no 2021 season."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: mpbl_pbp
+  public_name: mpbl_pbp
+  summary: "Play-by-play of a finished Maharlika Pilipinas Basketball League (Philippines) game. Maharlika Pilipinas Basketball League (Philippines) (men's); season rule: calendar year the season is played in (2025 = 2025), except 2018-19 = 2019 and 2019-20 = 2020; no 2021 season."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: mpbl_shots
+  public_name: mpbl_shots
+  summary: "Shot chart of a finished Maharlika Pilipinas Basketball League (Philippines) game. Maharlika Pilipinas Basketball League (Philippines) (men's); season rule: calendar year the season is played in (2025 = 2025), except 2018-19 = 2019 and 2019-20 = 2020; no 2021 season."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: ibl_competitions
+  public_name: ibl_competitions
+  summary: "Every competition of the IBL Genius org (Indonesian Basketball League), with its END-year season. Indonesian Basketball League (men's); season rule: END year (2018-19 = 2019; one-year seasons from 2020: 2026 = 2026); up to 2019 the play-offs have their own comp_id."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /IBL/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: ibl_schedule
+  public_name: ibl_schedule
+  summary: "Every match of one Indonesian Basketball League season (hosted WebStats): ids, status, venue, teams and scores. Indonesian Basketball League (men's); season rule: END year (2018-19 = 2019; one-year seasons from 2020: 2026 = 2026); up to 2019 the play-offs have their own comp_id."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /IBL/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: ibl_team_box
+  public_name: ibl_team_box
+  summary: "Team box score of a finished Indonesian Basketball League game. Indonesian Basketball League (men's); season rule: END year (2018-19 = 2019; one-year seasons from 2020: 2026 = 2026); up to 2019 the play-offs have their own comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: ibl_player_box
+  public_name: ibl_player_box
+  summary: "Player box score of a finished Indonesian Basketball League game. Indonesian Basketball League (men's); season rule: END year (2018-19 = 2019; one-year seasons from 2020: 2026 = 2026); up to 2019 the play-offs have their own comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: ibl_pbp
+  public_name: ibl_pbp
+  summary: "Play-by-play of a finished Indonesian Basketball League game. Indonesian Basketball League (men's); season rule: END year (2018-19 = 2019; one-year seasons from 2020: 2026 = 2026); up to 2019 the play-offs have their own comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: ibl_shots
+  public_name: ibl_shots
+  summary: "Shot chart of a finished Indonesian Basketball League game. Indonesian Basketball League (men's); season rule: END year (2018-19 = 2019; one-year seasons from 2020: 2026 = 2026); up to 2019 the play-offs have their own comp_id."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: sbl_herr_competitions
+  public_name: sbl_herr_competitions
+  summary: "Every competition of the SBF Genius org (Basketligan / SBL Herr (Sweden)), with its END-year season. Basketligan / SBL Herr (Sweden) (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /SBF/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: sbl_herr_schedule
+  public_name: sbl_herr_schedule
+  summary: "Every match of one Basketligan / SBL Herr (Sweden) season (hosted WebStats): ids, status, venue, teams and scores. Basketligan / SBL Herr (Sweden) (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /SBF/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: sbl_herr_team_box
+  public_name: sbl_herr_team_box
+  summary: "Team box score of a finished Basketligan / SBL Herr (Sweden) game. Basketligan / SBL Herr (Sweden) (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: sbl_herr_player_box
+  public_name: sbl_herr_player_box
+  summary: "Player box score of a finished Basketligan / SBL Herr (Sweden) game. Basketligan / SBL Herr (Sweden) (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: sbl_herr_pbp
+  public_name: sbl_herr_pbp
+  summary: "Play-by-play of a finished Basketligan / SBL Herr (Sweden) game. Basketligan / SBL Herr (Sweden) (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: sbl_herr_shots
+  public_name: sbl_herr_shots
+  summary: "Shot chart of a finished Basketligan / SBL Herr (Sweden) game. Basketligan / SBL Herr (Sweden) (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: sbl_dam_competitions
+  public_name: sbl_dam_competitions
+  summary: "Every competition of the SBF Genius org (Basketligan / SBL Dam (Sweden)), with its END-year season. Basketligan / SBL Dam (Sweden) (women's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /SBF/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: sbl_dam_schedule
+  public_name: sbl_dam_schedule
+  summary: "Every match of one Basketligan / SBL Dam (Sweden) season (hosted WebStats): ids, status, venue, teams and scores. Basketligan / SBL Dam (Sweden) (women's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /SBF/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2026
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: sbl_dam_team_box
+  public_name: sbl_dam_team_box
+  summary: "Team box score of a finished Basketligan / SBL Dam (Sweden) game. Basketligan / SBL Dam (Sweden) (women's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: sbl_dam_player_box
+  public_name: sbl_dam_player_box
+  summary: "Player box score of a finished Basketligan / SBL Dam (Sweden) game. Basketligan / SBL Dam (Sweden) (women's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: sbl_dam_pbp
+  public_name: sbl_dam_pbp
+  summary: "Play-by-play of a finished Basketligan / SBL Dam (Sweden) game. Basketligan / SBL Dam (Sweden) (women's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: sbl_dam_shots
+  public_name: sbl_dam_shots
+  summary: "Shot chart of a finished Basketligan / SBL Dam (Sweden) game. Basketligan / SBL Dam (Sweden) (women's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots
+- short: urvalsdeild_competitions
+  public_name: urvalsdeild_competitions
+  summary: "Every competition of the KKI Genius org (Urvalsdeild karla (Iceland)), with its END-year season. Urvalsdeild karla (Iceland) (men's); season rule: END year; Genius year + 1 (2026-27 = 2027); Genius hosts 2025 and 2027 only."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /KKI/en/schedule
+  example_args: {}
+  parser: parse_genius_competitions
+  returns_schema: native/genius/competitions
+- short: urvalsdeild_schedule
+  public_name: urvalsdeild_schedule
+  summary: "Every match of one Urvalsdeild karla (Iceland) season (hosted WebStats): ids, status, venue, teams and scores. Urvalsdeild karla (Iceland) (men's); season rule: END year; Genius year + 1 (2026-27 = 2027); Genius hosts 2025 and 2027 only."
+  host: https://hosted.dcd.shared.geniussports.com
+  path: /KKI/en/schedule
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: END-year season (see the season rule above). Omitted = the newest season the org lists.
+  - name: comp_id
+    query_key: comp_id
+    type: int
+    description: Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
+  - name: round_number
+    query_key: round_number
+    type: int
+    description: Round to list; -1 (default) lists every round.
+    default: -1
+  example_args:
+    season: 2027
+  parser: parse_genius_schedule
+  returns_schema: native/genius/schedule
+- short: urvalsdeild_team_box
+  public_name: urvalsdeild_team_box
+  summary: "Team box score of a finished Urvalsdeild karla (Iceland) game. Urvalsdeild karla (Iceland) (men's); season rule: END year; Genius year + 1 (2026-27 = 2027); Genius hosts 2025 and 2027 only."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_team_box
+  returns_schema: native/genius/team_box
+- short: urvalsdeild_player_box
+  public_name: urvalsdeild_player_box
+  summary: "Player box score of a finished Urvalsdeild karla (Iceland) game. Urvalsdeild karla (Iceland) (men's); season rule: END year; Genius year + 1 (2026-27 = 2027); Genius hosts 2025 and 2027 only."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_player_box
+  returns_schema: native/genius/player_box
+- short: urvalsdeild_pbp
+  public_name: urvalsdeild_pbp
+  summary: "Play-by-play of a finished Urvalsdeild karla (Iceland) game. Urvalsdeild karla (Iceland) (men's); season rule: END year; Genius year + 1 (2026-27 = 2027); Genius hosts 2025 and 2027 only."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_pbp
+  returns_schema: native/genius/pbp
+- short: urvalsdeild_shots
+  public_name: urvalsdeild_shots
+  summary: "Shot chart of a finished Urvalsdeild karla (Iceland) game. Urvalsdeild karla (Iceland) (men's); season rule: END year; Genius year + 1 (2026-27 = 2027); Genius hosts 2025 and 2027 only."
+  path: /data/{match_id}/data.json
+  path_params:
+  - name: match_id
+    type: int
+    description: Genius match id (match_id in the schedule) of a game of this competition.
+    required: true
+  example_args: {}
+  parser: parse_genius_shots
+  returns_schema: native/genius/shots

@@ -29,18 +29,19 @@ codegen:check` (every generated output, this site's pages included), `npm run ap
 | Surface | Source of truth | Generated | Count |
 |---|---|---|---:|
 | [ESPN (vendored)](./espn-vendored) | sdv-py `espn_*.yaml` at the pin | `src/generated/espn/*.ts`, `docs/docs/<league>/` | 148 endpoints × 52 leagues |
-| [Native, vendored](./flat-vendored) | sdv-py `<family>.yaml` at the pin | `src/generated/flat/*.ts` | 23 families |
-| [Native, JS-owned](./flat-js-owned) | `tools/codegen/endpoints/<family>.yaml` in this repo | `src/generated/flat/*.ts` | 4 families |
+| [Native, vendored](./flat-vendored) | sdv-py `<family>.yaml` at the pin | `src/generated/flat/*.ts` | 119 families |
+| [Native, JS-owned](./flat-js-owned) | `tools/codegen/endpoints/<family>.yaml` in this repo | `src/generated/flat/*.ts` | 7 families |
 | [Dataset loaders](./loaders) | sdv-py `releases.yaml` + `loader_schemas.yaml` | `src/generated/loaders/*.ts` | 618 loaders |
 | [Hand-written](./hand-written) | TypeScript under `src/` | `src/generated/utilities.ts`, `docs/docs/utilities/` | 210 utility exports |
 
-sdv-py pin: [`b388f4e60898`](https://github.com/sportsdataverse/sportsdataverse-py/commit/b388f4e6089851333772a596040aade81434f306). 1081 native wrappers in total; 610 verified endpoints carry row types; 56 breaking changes on record.
+sdv-py pin: [`b388f4e60898`](https://github.com/sportsdataverse/sportsdataverse-py/commit/b388f4e6089851333772a596040aade81434f306). 2737 native wrappers in total; 704 verified endpoints carry row types; 56 breaking changes on record.
 <!-- /gen:status -->
 
 ## The surfaces
 
 - [ESPN (vendored)](./espn-vendored) — one YAML per ESPN host family, bound on every league.
-- [Native families, vendored](./flat-vendored) — MLB, NHL, stats.nba.com, PFF, … from sdv-py.
+- [Native families, vendored](./flat-vendored) — MLB, NHL, stats.nba.com, PFF, … from sdv-py;
+  most of them run sdv-py's own parsers, translated to TypeScript.
 - [Native families, JS-owned](./flat-js-owned) — HockeyTech, The Odds API, Yahoo scores.
 - [Dataset loaders](./loaders) — the `load*` readers of the published release parquet.
 - [Hand-written modules](./hand-written) — parsers, analytics, odds math, models, producers,

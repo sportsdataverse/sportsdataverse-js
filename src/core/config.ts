@@ -142,6 +142,8 @@ let user: SdvConfig = fresh();
 // The scalars the user actually passed to `configure`: those beat a family's
 // registered retries / timeoutMs, the built-in DEFAULTS do not.
 let userSet: { retries?: number; timeoutMs?: number } = {};
+/** What the user passed to `configure` of these two: it beats what a translated family's own code asks for. @internal */
+export const _userLimits = (): { retries?: number; timeoutMs?: number } => userSet;
 const familyDefaults: Record<string, FamilyDefaults> = {};
 
 function fresh(): SdvConfig {

@@ -15,16 +15,21 @@ const json = (f) => JSON.parse(read(f));
 const all = json('.c8rc.all.json');
 const gen = json('.c8rc.generated.json');
 const gate = json('.c8rc.json');
+const translated = json('.c8rc.translated.json');
 const TYPE_ONLY = [
   'dist/generated/rows/**',
   'dist/generated/loader_rows/**',
   'dist/generated/params/**',
   'dist/generated/namespaces.*',
 ];
+// The code translated from sportsdataverse-py is reported apart: its branches are Python's, and the recorded
+// responses do not reach them all, so it has floors of its own instead of lowering the others'.
+const TRANSLATED = 'dist/generated/py/**';
 // floors when each report landed; they are only ever raised
 const GATE_MIN = { lines: 94, functions: 95, branches: 84 }; // hand-written (.c8rc.json)
 const ALL_MIN = { lines: 99 }; // Codecov, 99.74% measured: a tripwire for a counted type-only module
 const GENERATED_MIN = { lines: 99, functions: 99 }; // functions 100%: 5720 of 5720 (88.56% before every flat wrapper was called, 31.78% before every ESPN wrapper)
+const TRANSLATED_MIN = { lines: 88, functions: 97, branches: 72 };
 
 // a c8 exclude glob as a RegExp over a repo-relative posix path (`**` any depth, `*` within a segment)
 const globRe = (g) =>
@@ -53,7 +58,7 @@ const atLeast = (cfg, min, name) => {
 
 describe('coverage config: the Codecov report counts generated code', () => {
   it('excludes exactly the type-only generated modules', () => {
-    all.exclude.should.eql(TYPE_ONLY);
+    all.exclude.should.eql([...TYPE_ONLY, TRANSLATED]);
     all.include.should.eql(['dist/**']);
     all.reporter.should.containEql('lcov'); // the file Codecov gets
     all['report-dir'].should.equal('coverage-all');
@@ -71,10 +76,11 @@ describe('coverage config: the Codecov report counts generated code', () => {
 
   it('every report keeps its floors (never lowered)', () => {
     gate.exclude.should.eql(['dist/generated/**']);
-    for (const cfg of [gate, all, gen]) cfg['check-coverage'].should.be.true();
+    for (const cfg of [gate, all, gen, translated]) cfg['check-coverage'].should.be.true();
     atLeast(gate, GATE_MIN, '.c8rc.json');
     atLeast(all, ALL_MIN, '.c8rc.all.json');
     atLeast(gen, GENERATED_MIN, '.c8rc.generated.json');
+    atLeast(translated, TRANSLATED_MIN, '.c8rc.translated.json');
   });
 
   it('the generated-code report covers the generated runtime modules alone', () => {
@@ -83,13 +89,21 @@ describe('coverage config: the Codecov report counts generated code', () => {
     gen['temp-directory'].should.equal(all['temp-directory']);
   });
 
+  it('the translated modules, left out of those two, are all in a report of their own that Codecov also gets', () => {
+    translated.include.should.eql([TRANSLATED]);
+    should.not.exist(translated.exclude);
+    translated.all.should.be.true(); // a module no test loads counts as uncovered
+    translated.reporter.should.containEql('lcov');
+    translated['temp-directory'].should.equal(all['temp-directory']);
+  });
+
   it('the README badge reads the generated functions floor from main', () => {
     read('README.md').should.match(
       /img\.shields\.io\/badge\/dynamic\/json\?url=https%3A%2F%2Fraw\.githubusercontent\.com%2Fsportsdataverse%2Fsportsdataverse-js%2Fmain%2F\.c8rc\.generated\.json&query=%24\.functions&[^)\s]*prefix=%E2%89%A5&suffix=%25/,
     );
   });
 
-  it('CI re-reports with both configs after the test step, enforcing, and uploads the Codecov report', () => {
+  it('CI re-reports with every config after the test step, enforcing, and uploads the Codecov report', () => {
     const steps = parse(read('.github', 'workflows', 'ci.yml')).jobs.build.steps;
     const test = steps.findIndex((s) => s.run === 'npm test');
     const report = steps.findIndex((s) => /npm run -s coverage:all/.test(s.run ?? ''));
@@ -106,13 +120,15 @@ describe('coverage config: the Codecov report counts generated code', () => {
       .should.eql([
         'npm run -s coverage:all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"',
         'npm run -s coverage:generated 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"',
+        'npm run -s coverage:translated 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"',
       ]);
     const pkg = json('package.json');
     pkg.scripts['coverage:all'].should.equal('c8 report --config .c8rc.all.json');
     pkg.scripts['coverage:generated'].should.equal('c8 report --config .c8rc.generated.json');
+    pkg.scripts['coverage:translated'].should.equal('c8 report --config .c8rc.translated.json');
     const upload = steps.findIndex((s) => /codecov\/codecov-action@/.test(s.uses ?? ''));
     upload.should.be.above(report);
-    steps[upload].with.files.should.equal('coverage-all/lcov.info');
+    steps[upload].with.files.should.equal('coverage-all/lcov.info,coverage-translated/lcov.info');
     steps[upload]['continue-on-error'].should.be.true();
   });
 });

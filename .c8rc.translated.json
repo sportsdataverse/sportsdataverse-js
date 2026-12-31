@@ -1,0 +1,11 @@
+{
+  "all": true,
+  "include": ["dist/generated/py/**"],
+  "reporter": ["text-summary", "lcov"],
+  "report-dir": "coverage-translated",
+  "temp-directory": "coverage/tmp",
+  "check-coverage": true,
+  "lines": 88,
+  "functions": 97,
+  "branches": 72
+}

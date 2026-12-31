@@ -1,0 +1,2667 @@
+# DERIVED from sportsdataverse/sportsdataverse-py@b388f4e6089851333772a596040aade81434f306
+# tools/codegen/basketball_competitions.yaml by tools/codegen/competitions.mjs.
+# DO NOT EDIT: change the registry upstream, or the table in competitions.mjs, then `npm run vendor`.
+
+api: fiba_comps
+host: https://digital-api.fiba.basketball/hapi
+endpoints:
+- short: fiba_wc_editions
+  public_name: fiba_wc_editions
+  summary: "Every edition of FIBA Basketball World Cup. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2023
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_wc_schedule
+  public_name: fiba_wc_schedule
+  summary: "Schedule and results of one FIBA Basketball World Cup edition, one row per game. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2023
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_wc_standings
+  public_name: fiba_wc_standings
+  summary: "Final standings of one FIBA Basketball World Cup edition. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2023
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_wc_teams
+  public_name: fiba_wc_teams
+  summary: "Teams of one FIBA Basketball World Cup edition. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2023
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_wc_player_box
+  public_name: fiba_wc_player_box
+  summary: "Player box score of one FIBA Basketball World Cup game. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    game_id: 100720
+    season: 2023
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_wc_team_box
+  public_name: fiba_wc_team_box
+  summary: "Team box score of one FIBA Basketball World Cup game. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    game_id: 100720
+    season: 2023
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_wc_pbp
+  public_name: fiba_wc_pbp
+  summary: "Play-by-play of one FIBA Basketball World Cup game. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    game_id: 100720
+    season: 2023
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_wc_shots
+  public_name: fiba_wc_shots
+  summary: "Shot chart of one FIBA Basketball World Cup game. FIBA Basketball World Cup (men's); season rule: event year (World Cup 2023 = 2023)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    game_id: 100720
+    season: 2023
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_wwc_editions
+  public_name: fiba_wwc_editions
+  summary: "Every edition of FIBA Women's Basketball World Cup. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2022
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_wwc_schedule
+  public_name: fiba_wwc_schedule
+  summary: "Schedule and results of one FIBA Women's Basketball World Cup edition, one row per game. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2022
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_wwc_standings
+  public_name: fiba_wwc_standings
+  summary: "Final standings of one FIBA Women's Basketball World Cup edition. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2022
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_wwc_teams
+  public_name: fiba_wwc_teams
+  summary: "Teams of one FIBA Women's Basketball World Cup edition. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2022
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_wwc_player_box
+  public_name: fiba_wwc_player_box
+  summary: "Player box score of one FIBA Women's Basketball World Cup game. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_wwc_team_box
+  public_name: fiba_wwc_team_box
+  summary: "Team box score of one FIBA Women's Basketball World Cup game. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_wwc_pbp
+  public_name: fiba_wwc_pbp
+  summary: "Play-by-play of one FIBA Women's Basketball World Cup game. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_wwc_shots
+  public_name: fiba_wwc_shots
+  summary: "Shot chart of one FIBA Women's Basketball World Cup game. FIBA Women's Basketball World Cup (women's); season rule: event year (2022 = 2022)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_oly_editions
+  public_name: fiba_oly_editions
+  summary: "Every edition of Men's Olympic Basketball Tournament. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_oly_schedule
+  public_name: fiba_oly_schedule
+  summary: "Schedule and results of one Men's Olympic Basketball Tournament edition, one row per game. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_oly_standings
+  public_name: fiba_oly_standings
+  summary: "Final standings of one Men's Olympic Basketball Tournament edition. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_oly_teams
+  public_name: fiba_oly_teams
+  summary: "Teams of one Men's Olympic Basketball Tournament edition. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_oly_player_box
+  public_name: fiba_oly_player_box
+  summary: "Player box score of one Men's Olympic Basketball Tournament game. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_oly_team_box
+  public_name: fiba_oly_team_box
+  summary: "Team box score of one Men's Olympic Basketball Tournament game. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_oly_pbp
+  public_name: fiba_oly_pbp
+  summary: "Play-by-play of one Men's Olympic Basketball Tournament game. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_oly_shots
+  public_name: fiba_oly_shots
+  summary: "Shot chart of one Men's Olympic Basketball Tournament game. Men's Olympic Basketball Tournament (men's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_woly_editions
+  public_name: fiba_woly_editions
+  summary: "Every edition of Women's Olympic Basketball Tournament. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_woly_schedule
+  public_name: fiba_woly_schedule
+  summary: "Schedule and results of one Women's Olympic Basketball Tournament edition, one row per game. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_woly_standings
+  public_name: fiba_woly_standings
+  summary: "Final standings of one Women's Olympic Basketball Tournament edition. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_woly_teams
+  public_name: fiba_woly_teams
+  summary: "Teams of one Women's Olympic Basketball Tournament edition. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2024
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_woly_player_box
+  public_name: fiba_woly_player_box
+  summary: "Player box score of one Women's Olympic Basketball Tournament game. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_woly_team_box
+  public_name: fiba_woly_team_box
+  summary: "Team box score of one Women's Olympic Basketball Tournament game. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_woly_pbp
+  public_name: fiba_woly_pbp
+  summary: "Play-by-play of one Women's Olympic Basketball Tournament game. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_woly_shots
+  public_name: fiba_woly_shots
+  summary: "Shot chart of one Women's Olympic Basketball Tournament game. Women's Olympic Basketball Tournament (women's); season rule: event year (Paris 2024 = 2024)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_bcl_editions
+  public_name: fiba_bcl_editions
+  summary: "Every edition of Basketball Champions League (FIBA Men's European Club Competitions Tier 1). Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_bcl_schedule
+  public_name: fiba_bcl_schedule
+  summary: "Schedule and results of one Basketball Champions League (FIBA Men's European Club Competitions Tier 1) edition, one row per game. Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_bcl_standings
+  public_name: fiba_bcl_standings
+  summary: "Final standings of one Basketball Champions League (FIBA Men's European Club Competitions Tier 1) edition. Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_bcl_teams
+  public_name: fiba_bcl_teams
+  summary: "Teams of one Basketball Champions League (FIBA Men's European Club Competitions Tier 1) edition. Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_bcl_player_box
+  public_name: fiba_bcl_player_box
+  summary: "Player box score of one Basketball Champions League (FIBA Men's European Club Competitions Tier 1) game. Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_bcl_team_box
+  public_name: fiba_bcl_team_box
+  summary: "Team box score of one Basketball Champions League (FIBA Men's European Club Competitions Tier 1) game. Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_bcl_pbp
+  public_name: fiba_bcl_pbp
+  summary: "Play-by-play of one Basketball Champions League (FIBA Men's European Club Competitions Tier 1) game. Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_bcl_shots
+  public_name: fiba_bcl_shots
+  summary: "Shot chart of one Basketball Champions League (FIBA Men's European Club Competitions Tier 1) game. Basketball Champions League (FIBA Men's European Club Competitions Tier 1) (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_elw_editions
+  public_name: fiba_elw_editions
+  summary: "Every edition of EuroLeague Women (FIBA Women's European Club Competitions Tier 1). EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_elw_schedule
+  public_name: fiba_elw_schedule
+  summary: "Schedule and results of one EuroLeague Women (FIBA Women's European Club Competitions Tier 1) edition, one row per game. EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_elw_standings
+  public_name: fiba_elw_standings
+  summary: "Final standings of one EuroLeague Women (FIBA Women's European Club Competitions Tier 1) edition. EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_elw_teams
+  public_name: fiba_elw_teams
+  summary: "Teams of one EuroLeague Women (FIBA Women's European Club Competitions Tier 1) edition. EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_elw_player_box
+  public_name: fiba_elw_player_box
+  summary: "Player box score of one EuroLeague Women (FIBA Women's European Club Competitions Tier 1) game. EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_elw_team_box
+  public_name: fiba_elw_team_box
+  summary: "Team box score of one EuroLeague Women (FIBA Women's European Club Competitions Tier 1) game. EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_elw_pbp
+  public_name: fiba_elw_pbp
+  summary: "Play-by-play of one EuroLeague Women (FIBA Women's European Club Competitions Tier 1) game. EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_elw_shots
+  public_name: fiba_elw_shots
+  summary: "Shot chart of one EuroLeague Women (FIBA Women's European Club Competitions Tier 1) game. EuroLeague Women (FIBA Women's European Club Competitions Tier 1) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_afrobasket_editions
+  public_name: fiba_afrobasket_editions
+  summary: "Every edition of FIBA AfroBasket. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_afrobasket_schedule
+  public_name: fiba_afrobasket_schedule
+  summary: "Schedule and results of one FIBA AfroBasket edition, one row per game. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_afrobasket_standings
+  public_name: fiba_afrobasket_standings
+  summary: "Final standings of one FIBA AfroBasket edition. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_afrobasket_teams
+  public_name: fiba_afrobasket_teams
+  summary: "Teams of one FIBA AfroBasket edition. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_afrobasket_player_box
+  public_name: fiba_afrobasket_player_box
+  summary: "Player box score of one FIBA AfroBasket game. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_afrobasket_team_box
+  public_name: fiba_afrobasket_team_box
+  summary: "Team box score of one FIBA AfroBasket game. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_afrobasket_pbp
+  public_name: fiba_afrobasket_pbp
+  summary: "Play-by-play of one FIBA AfroBasket game. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_afrobasket_shots
+  public_name: fiba_afrobasket_shots
+  summary: "Shot chart of one FIBA AfroBasket game. FIBA AfroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_weurobasket_editions
+  public_name: fiba_weurobasket_editions
+  summary: "Every edition of FIBA Women's EuroBasket. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_weurobasket_schedule
+  public_name: fiba_weurobasket_schedule
+  summary: "Schedule and results of one FIBA Women's EuroBasket edition, one row per game. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_weurobasket_standings
+  public_name: fiba_weurobasket_standings
+  summary: "Final standings of one FIBA Women's EuroBasket edition. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_weurobasket_teams
+  public_name: fiba_weurobasket_teams
+  summary: "Teams of one FIBA Women's EuroBasket edition. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_weurobasket_player_box
+  public_name: fiba_weurobasket_player_box
+  summary: "Player box score of one FIBA Women's EuroBasket game. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_weurobasket_team_box
+  public_name: fiba_weurobasket_team_box
+  summary: "Team box score of one FIBA Women's EuroBasket game. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_weurobasket_pbp
+  public_name: fiba_weurobasket_pbp
+  summary: "Play-by-play of one FIBA Women's EuroBasket game. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_weurobasket_shots
+  public_name: fiba_weurobasket_shots
+  summary: "Shot chart of one FIBA Women's EuroBasket game. FIBA Women's EuroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_eurobasket_editions
+  public_name: fiba_eurobasket_editions
+  summary: "Every edition of FIBA EuroBasket. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_eurobasket_schedule
+  public_name: fiba_eurobasket_schedule
+  summary: "Schedule and results of one FIBA EuroBasket edition, one row per game. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_eurobasket_standings
+  public_name: fiba_eurobasket_standings
+  summary: "Final standings of one FIBA EuroBasket edition. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_eurobasket_teams
+  public_name: fiba_eurobasket_teams
+  summary: "Teams of one FIBA EuroBasket edition. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_eurobasket_player_box
+  public_name: fiba_eurobasket_player_box
+  summary: "Player box score of one FIBA EuroBasket game. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_eurobasket_team_box
+  public_name: fiba_eurobasket_team_box
+  summary: "Team box score of one FIBA EuroBasket game. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_eurobasket_pbp
+  public_name: fiba_eurobasket_pbp
+  summary: "Play-by-play of one FIBA EuroBasket game. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_eurobasket_shots
+  public_name: fiba_eurobasket_shots
+  summary: "Shot chart of one FIBA EuroBasket game. FIBA EuroBasket (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_americup_editions
+  public_name: fiba_americup_editions
+  summary: "Every edition of FIBA AmeriCup. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_americup_schedule
+  public_name: fiba_americup_schedule
+  summary: "Schedule and results of one FIBA AmeriCup edition, one row per game. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_americup_standings
+  public_name: fiba_americup_standings
+  summary: "Final standings of one FIBA AmeriCup edition. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_americup_teams
+  public_name: fiba_americup_teams
+  summary: "Teams of one FIBA AmeriCup edition. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_americup_player_box
+  public_name: fiba_americup_player_box
+  summary: "Player box score of one FIBA AmeriCup game. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_americup_team_box
+  public_name: fiba_americup_team_box
+  summary: "Team box score of one FIBA AmeriCup game. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_americup_pbp
+  public_name: fiba_americup_pbp
+  summary: "Play-by-play of one FIBA AmeriCup game. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_americup_shots
+  public_name: fiba_americup_shots
+  summary: "Shot chart of one FIBA AmeriCup game. FIBA AmeriCup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_asiacup_editions
+  public_name: fiba_asiacup_editions
+  summary: "Every edition of FIBA Asia Cup. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_asiacup_schedule
+  public_name: fiba_asiacup_schedule
+  summary: "Schedule and results of one FIBA Asia Cup edition, one row per game. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_asiacup_standings
+  public_name: fiba_asiacup_standings
+  summary: "Final standings of one FIBA Asia Cup edition. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_asiacup_teams
+  public_name: fiba_asiacup_teams
+  summary: "Teams of one FIBA Asia Cup edition. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_asiacup_player_box
+  public_name: fiba_asiacup_player_box
+  summary: "Player box score of one FIBA Asia Cup game. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_asiacup_team_box
+  public_name: fiba_asiacup_team_box
+  summary: "Team box score of one FIBA Asia Cup game. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_asiacup_pbp
+  public_name: fiba_asiacup_pbp
+  summary: "Play-by-play of one FIBA Asia Cup game. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_asiacup_shots
+  public_name: fiba_asiacup_shots
+  summary: "Shot chart of one FIBA Asia Cup game. FIBA Asia Cup (men's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_icup_editions
+  public_name: fiba_icup_editions
+  summary: "Every edition of FIBA Intercontinental Cup. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_icup_schedule
+  public_name: fiba_icup_schedule
+  summary: "Schedule and results of one FIBA Intercontinental Cup edition, one row per game. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_icup_standings
+  public_name: fiba_icup_standings
+  summary: "Final standings of one FIBA Intercontinental Cup edition. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_icup_teams
+  public_name: fiba_icup_teams
+  summary: "Teams of one FIBA Intercontinental Cup edition. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_icup_player_box
+  public_name: fiba_icup_player_box
+  summary: "Player box score of one FIBA Intercontinental Cup game. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_icup_team_box
+  public_name: fiba_icup_team_box
+  summary: "Team box score of one FIBA Intercontinental Cup game. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_icup_pbp
+  public_name: fiba_icup_pbp
+  summary: "Play-by-play of one FIBA Intercontinental Cup game. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_icup_shots
+  public_name: fiba_icup_shots
+  summary: "Shot chart of one FIBA Intercontinental Cup game. FIBA Intercontinental Cup (men's); season rule: event year (Singapore 2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_bcla_editions
+  public_name: fiba_bcla_editions
+  summary: "Every edition of Basketball Champions League Americas. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_bcla_schedule
+  public_name: fiba_bcla_schedule
+  summary: "Schedule and results of one Basketball Champions League Americas edition, one row per game. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_bcla_standings
+  public_name: fiba_bcla_standings
+  summary: "Final standings of one Basketball Champions League Americas edition. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_bcla_teams
+  public_name: fiba_bcla_teams
+  summary: "Teams of one Basketball Champions League Americas edition. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_bcla_player_box
+  public_name: fiba_bcla_player_box
+  summary: "Player box score of one Basketball Champions League Americas game. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_bcla_team_box
+  public_name: fiba_bcla_team_box
+  summary: "Team box score of one Basketball Champions League Americas game. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_bcla_pbp
+  public_name: fiba_bcla_pbp
+  summary: "Play-by-play of one Basketball Champions League Americas game. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_bcla_shots
+  public_name: fiba_bcla_shots
+  summary: "Shot chart of one Basketball Champions League Americas game. Basketball Champions League Americas (men's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_ecw_editions
+  public_name: fiba_ecw_editions
+  summary: "Every edition of EuroCup Women (FIBA Women's European Club Competitions Tier 2). EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_ecw_schedule
+  public_name: fiba_ecw_schedule
+  summary: "Schedule and results of one EuroCup Women (FIBA Women's European Club Competitions Tier 2) edition, one row per game. EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_ecw_standings
+  public_name: fiba_ecw_standings
+  summary: "Final standings of one EuroCup Women (FIBA Women's European Club Competitions Tier 2) edition. EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_ecw_teams
+  public_name: fiba_ecw_teams
+  summary: "Teams of one EuroCup Women (FIBA Women's European Club Competitions Tier 2) edition. EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_ecw_player_box
+  public_name: fiba_ecw_player_box
+  summary: "Player box score of one EuroCup Women (FIBA Women's European Club Competitions Tier 2) game. EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_ecw_team_box
+  public_name: fiba_ecw_team_box
+  summary: "Team box score of one EuroCup Women (FIBA Women's European Club Competitions Tier 2) game. EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_ecw_pbp
+  public_name: fiba_ecw_pbp
+  summary: "Play-by-play of one EuroCup Women (FIBA Women's European Club Competitions Tier 2) game. EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_ecw_shots
+  public_name: fiba_ecw_shots
+  summary: "Shot chart of one EuroCup Women (FIBA Women's European Club Competitions Tier 2) game. EuroCup Women (FIBA Women's European Club Competitions Tier 2) (women's); season rule: END year (2024-25 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_wamericup_editions
+  public_name: fiba_wamericup_editions
+  summary: "Every edition of FIBA Women's AmeriCup. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_wamericup_schedule
+  public_name: fiba_wamericup_schedule
+  summary: "Schedule and results of one FIBA Women's AmeriCup edition, one row per game. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_wamericup_standings
+  public_name: fiba_wamericup_standings
+  summary: "Final standings of one FIBA Women's AmeriCup edition. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_wamericup_teams
+  public_name: fiba_wamericup_teams
+  summary: "Teams of one FIBA Women's AmeriCup edition. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_wamericup_player_box
+  public_name: fiba_wamericup_player_box
+  summary: "Player box score of one FIBA Women's AmeriCup game. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_wamericup_team_box
+  public_name: fiba_wamericup_team_box
+  summary: "Team box score of one FIBA Women's AmeriCup game. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_wamericup_pbp
+  public_name: fiba_wamericup_pbp
+  summary: "Play-by-play of one FIBA Women's AmeriCup game. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_wamericup_shots
+  public_name: fiba_wamericup_shots
+  summary: "Shot chart of one FIBA Women's AmeriCup game. FIBA Women's AmeriCup (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_wasiacup_editions
+  public_name: fiba_wasiacup_editions
+  summary: "Every edition of FIBA Women's Asia Cup (Division A). FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_wasiacup_schedule
+  public_name: fiba_wasiacup_schedule
+  summary: "Schedule and results of one FIBA Women's Asia Cup (Division A) edition, one row per game. FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_wasiacup_standings
+  public_name: fiba_wasiacup_standings
+  summary: "Final standings of one FIBA Women's Asia Cup (Division A) edition. FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_wasiacup_teams
+  public_name: fiba_wasiacup_teams
+  summary: "Teams of one FIBA Women's Asia Cup (Division A) edition. FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_wasiacup_player_box
+  public_name: fiba_wasiacup_player_box
+  summary: "Player box score of one FIBA Women's Asia Cup (Division A) game. FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_wasiacup_team_box
+  public_name: fiba_wasiacup_team_box
+  summary: "Team box score of one FIBA Women's Asia Cup (Division A) game. FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_wasiacup_pbp
+  public_name: fiba_wasiacup_pbp
+  summary: "Play-by-play of one FIBA Women's Asia Cup (Division A) game. FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_wasiacup_shots
+  public_name: fiba_wasiacup_shots
+  summary: "Shot chart of one FIBA Women's Asia Cup (Division A) game. FIBA Women's Asia Cup (Division A) (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots
+- short: fiba_wafrobasket_editions
+  public_name: fiba_wafrobasket_editions
+  summary: "Every edition of FIBA Women's AfroBasket. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionsbyseasonsandcompetitionmarketingname
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: First season (inclusive); omitted = all editions.
+  - name: to_season
+    query_key: to_season
+    type: int
+    description: Last season, inclusive.
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_editions
+  returns_schema: native/fiba_gdap/editions
+- short: fiba_wafrobasket_schedule
+  public_name: fiba_wafrobasket_schedule
+  summary: "Schedule and results of one FIBA Women's AfroBasket edition, one row per game. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapgamesbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_schedule
+  returns_schema: native/fiba_gdap/schedule
+- short: fiba_wafrobasket_standings
+  public_name: fiba_wafrobasket_standings
+  summary: "Final standings of one FIBA Women's AfroBasket edition. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionfinalstandingbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_final_standings
+  returns_schema: native/fiba_gdap/final_standings
+- short: fiba_wafrobasket_teams
+  public_name: fiba_wafrobasket_teams
+  summary: "Teams of one FIBA Women's AfroBasket edition. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  path: /getgdapcompetitionteamsbycompetitionid
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Edition season key (see the season rule above). Omitted = the newest edition that has started.
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args:
+    season: 2025
+  parser: parse_fiba_gdap_teams
+  returns_schema: native/fiba_gdap/teams
+- short: fiba_wafrobasket_player_box
+  public_name: fiba_wafrobasket_player_box
+  summary: "Player box score of one FIBA Women's AfroBasket game. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_players
+  returns_schema: native/fiba_gamepage/box_players
+- short: fiba_wafrobasket_team_box
+  public_name: fiba_wafrobasket_team_box
+  summary: "Team box score of one FIBA Women's AfroBasket game. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_box_teams
+  returns_schema: native/fiba_gamepage/box_teams
+- short: fiba_wafrobasket_pbp
+  public_name: fiba_wafrobasket_pbp
+  summary: "Play-by-play of one FIBA Women's AfroBasket game. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_pbp
+  returns_schema: native/fiba_gamepage/pbp
+- short: fiba_wafrobasket_shots
+  public_name: fiba_wafrobasket_shots
+  summary: "Shot chart of one FIBA Women's AfroBasket game. FIBA Women's AfroBasket (women's); season rule: event year (2025 = 2025)."
+  host: https://www.fiba.basketball
+  path: /en/games/{game_id}
+  path_params:
+  - name: game_id
+    type: int
+    description: FIBA game id (game_id in the schedule).
+    required: true
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: "Edition season key. Required unless comp is given: a game function never guesses the edition."
+  - name: comp
+    query_key: comp
+    type: int
+    description: FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
+  example_args: {}
+  parser: parse_fiba_gamepage_shots
+  returns_schema: native/fiba_gamepage/shots

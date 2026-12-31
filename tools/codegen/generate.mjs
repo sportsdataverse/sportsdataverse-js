@@ -9,6 +9,7 @@
 //   node tools/codegen/generate.mjs --check    # drift gate (CI)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { parse } from "yaml";
 import { checkTransform } from "./param-transforms.mjs";
@@ -96,6 +97,7 @@ const FLAT_API_FILES = [
   "nwsl_api",
   "nba_stats",
   "wnba_stats",
+  "nbagl_stats",
 ];
 
 // Which namespace each flat-API family is documented on (mirrors
@@ -145,6 +147,7 @@ const FLAT_API_NAMESPACES = {
   // (sdv.nba.nba_stats_*, sdv.wnba.wnba_stats_*). TLS-impersonation transport.
   nba_stats: "nba",
   wnba_stats: "wnba",
+  nbagl_stats: "nbagl",
 };
 
 // Flat families excluded from the docs playground (see renderEndpointsJson):
@@ -152,6 +155,7 @@ const FLAT_API_NAMESPACES = {
 // stats.nba.com / stats.wnba.com (TLS impersonation + residential IP), and the
 // subscription families, which need the caller's own credentials.
 const NO_PLAYGROUND_FAMILIES = new Set([
+  "nbagl_stats",
   "nba_stats",
   "wnba_stats",
   "sports247",
@@ -160,6 +164,16 @@ const NO_PLAYGROUND_FAMILIES = new Set([
   "nfl_pro",
   "kenpom",
 ]);
+
+// Families whose request code and parsers are translated from sdv-py (tools/transpile/):
+// they are listed once, in tools/transpile/modules.json, with their namespace and label.
+// None is on the playground: it sends requests from our server.
+const PY_FAMILIES = JSON.parse(readFileSync(join(here, "..", "transpile", "modules.json"), "utf8")).families;
+for (const [api, f] of Object.entries(PY_FAMILIES)) {
+  FLAT_API_FILES.push(api);
+  FLAT_API_NAMESPACES[api] = f.namespace;
+  NO_PLAYGROUND_FAMILIES.add(api);
+}
 
 // Human-facing label + upstream-source blurb per flat-API family, shown in the
 // section heading + intro line on the league reference page.
@@ -302,16 +316,53 @@ const FLAT_API_META = {
     source:
       "stats.nba.com (needs a TLS-impersonating transport and a residential IP)",
   },
+  nbagl_stats: {
+    label: "NBA G League Stats API (stats.nba.com)",
+    source:
+      "stats.nba.com with `LeagueID` 20 (needs a TLS-impersonating transport and a residential IP)",
+  },
   wnba_stats: {
     label: "WNBA Stats API (stats.wnba.com)",
     source:
       "stats.wnba.com (needs a TLS-impersonating transport and a residential IP)",
   },
 };
+for (const [api, f] of Object.entries(PY_FAMILIES)) {
+  FLAT_API_META[api] = { label: f.label, source: f.home ? `[${f.label}](${f.home})` : f.label, ...(f.sport ? { sport: f.sport } : {}), ...(f.note ? { note: `**Access and credit:** ${f.note}.` } : {}) };
+}
 
 // Per-standalone-namespace quick-start snippet shown on the generated
 // standalone reference page (each provider namespace authenticates / is called
 // differently, so the example is keyed by namespace). Fallback is a bare call.
+/**
+ * The arguments each translated function was recorded with, so its example is a call sportsdataverse-py made and
+ * got an answer to (test/fixtures/py/translated/<family>.json.gz, the same records test/translated.test.js replays).
+ */
+const RECORDED_ARGS = new Map();
+{
+  const dir = new URL("../../test/fixtures/py/translated/", import.meta.url);
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json.gz")).sort()) {
+    const data = JSON.parse(gunzipSync(readFileSync(new URL(f, dir))));
+    for (const r of data.records ?? data) if (!RECORDED_ARGS.has(r.fn)) RECORDED_ARGS.set(r.fn, r.args);
+  }
+}
+/** `{ season: 2026, team_id: 'x' }`: recorded arguments as a JS object literal; null for a function with no record. */
+function recordedArgsLiteral(fn, extra = {}) {
+  if (!RECORDED_ARGS.has(fn)) return null;
+  const value = (v) => (typeof v === "string" ? `'${v.replace(/[\\']/g, "\\$&")}'` : JSON.stringify(v));
+  const items = Object.entries({ ...RECORDED_ARGS.get(fn), ...extra }).filter(([, v]) => v !== null);
+  return items.length ? `{ ${items.map(([k, v]) => `${k}: ${value(v)}`).join(", ")} }` : "{}";
+}
+
+/** The example at the top of a translated provider's page: its schedule, scores or standings call, else its first. */
+function recordedNsExample(ns, rows) {
+  const names = rows.map((w) => flatSnake(w)).filter((n) => RECORDED_ARGS.has(n));
+  const order = [/_schedule$/, /_(scoreboard|games|matches|events|meetings)$/, /_standings$/, /_teams$/, /./];
+  const fn = order.map((re) => names.find((n) => re.test(n))).find(Boolean);
+  if (!fn) throw new Error(`reference/${ns}.md: no example; add one to STANDALONE_NS_EXAMPLE`);
+  return `await sdv.${ns}.${toCamel(fn)}(${recordedArgsLiteral(fn, { parsed: true })});\n`;
+}
+
 const STANDALONE_NS_EXAMPLE = {
   odds:
     "// The Odds API uses a plain `apiKey` query param (you supply it):\n" +
@@ -379,7 +430,7 @@ function standaloneFlatNamespaces(leagues) {
 // unknown name, or a family-only one on another family, fails the codegen
 // (tools/codegen/param-transforms.mjs). `api`: the flat family (ESPN: none).
 const mapTransform = (ep, p, api) =>
-  p.transform !== undefined
+  p.transform !== undefined && !PY_FAMILIES[api] // a translated family's own code applies its transforms
     ? { transform: checkTransform(p.transform, `${ep.short}.${p.name}`, api) }
     : {};
 
@@ -708,7 +759,7 @@ function loadFlatWrappers() {
     // A top-level `auth: true` on the family YAML (e.g. nfl_api) flags every
     // emitted wrapper so the flat dispatch resolves a bearer-token header set
     // before fetching (see AUTH_HEADER_PROVIDERS in src/leagues/_make_flat.ts).
-    const auth = doc.auth === true || FLAT_API_META[doc.api]?.auth === true;
+    const auth = PY_FAMILIES[doc.api] ? false : doc.auth === true || FLAT_API_META[doc.api]?.auth === true;
     const names = flatFamilyNames(doc);
     FLAT_NAME_RULE[doc.api] = doc.name_pattern
       ? `\`${doc.name_pattern.replace("{short}", "<endpoint>")}\`` +
@@ -1018,7 +1069,7 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   const ts = paramTsType(y?.type, `${specKey}.${p.name}`);
   const bits = [];
   const known = specKey.startsWith("espn.") ? ESPN_PARAM_DOC[p.name] : undefined;
-  if (p.leagueDoc ?? y?.description) bits.push(yamlDoc(p.leagueDoc ?? y.description).replace(/\.$/, ""));
+  if (p.leagueDoc ?? y?.description) bits.push(yamlDoc((p.leagueDoc ?? y.description).replace(/(?:``)?return_parsed=False(?:``)?/g, "without `parsed`").replace(/\bNone = /g, "Leave it out for ")).replace(/\.$/, ""));
   else if (known) bits.push(known);
   else if (kind === "path") bits.push(`the \`{${p.name}}\` path segment`);
   else bits.push(`the \`${p.queryKey || p.name}\`${apiLabel ? ` ${apiLabel}` : ""} query parameter`);
@@ -1609,7 +1660,7 @@ function renderStandaloneFlatPage(ns, position, flatWrappers) {
     `endpoint to get tidy rows instead of raw JSON.\n\n` +
     "```js\n" +
     `import sdv from 'sportsdataverse';\n\n` +
-    STANDALONE_NS_EXAMPLE[ns] +
+    (STANDALONE_NS_EXAMPLE[ns] ?? recordedNsExample(ns, rowsByApi.flatMap((x) => x.rows))) +
     "```\n";
 
   for (const { api, rows } of rowsByApi) {
@@ -2688,6 +2739,35 @@ function renderNamespacesTs(rowNames, loaderPrefixes, paramNames) {
   return body;
 }
 
+/** src/generated/py_families.ts: where the translated families live and how their modules load. */
+function renderPyFamiliesTs() {
+  const load = (m) => `await import("./py/${m.replaceAll(".", "_")}.js")`;
+  // A family can read two sources' answers (FIBA's schedules and its game pages), so `parsers` can be a list.
+  const parsers = (m) => (Array.isArray(m) ? `{ ${m.map((x) => `...(${load(x)})`).join(", ")} }` : load(m));
+  return [
+    "// AUTO-GENERATED by tools/codegen/generate.mjs — do not edit by hand.",
+    'import type { PyFamily } from "../py/call.js";',
+    "",
+    "/** api stem -> the `sdv` namespace its functions are on. */",
+    "export const PY_NAMESPACES: Record<string, string> = {",
+    ...Object.entries(PY_FAMILIES).map(([api, f]) => `  ${api}: ${JSON.stringify(f.namespace)},`),
+    "};",
+    "",
+    "/** api stem -> the host its requests go to (a family can use more: its functions build their own URLs). */",
+    "export const PY_HOSTS: Record<string, string> = {",
+    ...Object.keys(PY_FAMILIES).map((api) => `  ${api}: ${JSON.stringify(parse(readFileSync(join(endpointsDir, `${api}.yaml`), "utf8")).host)},`),
+    "};",
+    "",
+    "/** api stem -> its request functions and parsers, loaded when the family is first used. */",
+    "export const PY_FAMILIES: Record<string, () => Promise<PyFamily>> = {",
+    ...Object.entries(PY_FAMILIES).map(
+      ([api, f]) => `  ${api}: async () => ({ calls: ${load(f.wrappers)}, parsers: ${parsers(f.parsers)} }),`
+    ),
+    "};",
+    "",
+  ].join("\n");
+}
+
 /** src/generated/aliases.ts: the deprecated-alias tables the runtime registers. */
 function renderAliasesTs() {
   const sorted = (table) =>
@@ -2875,6 +2955,7 @@ const outputs = {
   [join(generatedDir, "wrappers.ts")]: wrappersTs,
   [join(generatedDir, "leagues.ts")]: renderTs("LeagueConfig", "LEAGUES", leagues),
   [join(generatedDir, "aliases.ts")]: renderAliasesTs(),
+  [join(generatedDir, "py_families.ts")]: renderPyFamiliesTs(),
   [join(referenceDir, "deprecations.md")]: renderDeprecationsPage(leagues),
   [join(referenceDir, "index.md")]:
     renderReferenceIndex(leagues, wrappers, flatWrappers, standaloneNs) +
@@ -3061,7 +3142,7 @@ function renderWrittenFlatModule(api, defs, rowTypes = new Map()) {
         jsdoc += ` * @param params.section - \`string\` — (with \`parsed: true\`) the table to return: ${names}. Default: ${dflt}; ${sectionUnknownDoc(sec)}.\n`;
       }
       const parsedType = typed ? typed.parsed : objectOfTables ? "ParsedTables" : "Row[]";
-      const verified = typed ? "" : " (rows are untyped: not parity-verified yet)";
+      const verified = typed ? "" : RECORDED_ARGS.has(snake) ? " (rows are untyped)" : " (rows are untyped: not parity-verified yet)";
       jsdoc +=
         objectOfTables
           ? ` * @returns \`Promise<${parsedType}>\` with \`{ parsed: true }\`: an object of tables (arrays of row objects) keyed by result set: ${frames.map((f) => `\`${f.section}\``).join(", ")}${verified}; the raw response (\`unknown\`) otherwise.\n`
@@ -3071,9 +3152,8 @@ function renderWrittenFlatModule(api, defs, rowTypes = new Map()) {
       jsdoc += ` * @returns \`Promise<unknown>\`: the raw response (this endpoint has no parser).\n`;
     }
     const reqPath = (def.pathParams ?? []).filter((p) => p.required !== false);
-    const flatExampleArgs = reqPath.length
-      ? `{ ${reqPath.map((p) => `${p.name}: '…'`).join(", ")} }`
-      : "{}";
+    const flatExampleArgs =
+      recordedArgsLiteral(snake) ?? (reqPath.length ? `{ ${reqPath.map((p) => `${p.name}: '…'`).join(", ")} }` : "{}");
     jsdoc += ` * @example await sdv.${ns}.${camel}(${flatExampleArgs});\n`;
     jsdoc += ` * @see ${flatDocsUrl(api, ns)}\n`;
     if (def.deprecated) jsdoc += ` * @deprecated ${def.deprecated}\n`;
@@ -3268,6 +3348,7 @@ outputs[join(docsGeneratedDir, "sources.json")] = renderSourcesJson({
   isVendored: isVendoredFamily,
   loaders: releaseLoaders,
   parity: PARITY_COVERAGE.families ?? {},
+  recorded: RECORDED_ARGS,
   descriptions: descriptionCoverage().families ?? {},
   espnHosts: hosts,
 });

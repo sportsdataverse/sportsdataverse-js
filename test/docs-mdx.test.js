@@ -131,3 +131,19 @@ describe('docs: every page Docusaurus compiles is MDX-safe', () => {
     bad.should.eql([]);
   });
 });
+
+describe('generated reference examples', () => {
+  it('call each function with values, never with `undefined`', () => {
+    const bad = [];
+    const walk = (dir) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (rel(p).includes('/reference/') && e.name.endsWith('.md'))
+          for (const [block] of readFileSync(p, 'utf8').matchAll(/^```(?:ts|js)\n[\s\S]*?^```/gm)) if (/\bundefined\b/.test(block)) bad.push(`${rel(p)}: ${block.slice(0, 160)}`);
+      }
+    };
+    walk(join(root, 'docs', 'docs'));
+    bad.should.eql([]);
+  });
+});

@@ -5,11 +5,14 @@
 // description fill are all derived here from the same codegen pass, so the page is
 // drift-guarded by `codegen:check` and never hand-maintained.
 
+import { readFileSync } from "node:fs";
+
 // Source table: id -> label, the family stems it groups, auth kind, and a short note.
 // `auth`: none | key | subscription | impersonation (what the CALLER must bring).
 const SOURCES = [
   { id: "espn", label: "ESPN", families: ["espn_site_v2", "espn_core_v2", "espn_web_v3", "espn_fitt_v3", "espn_cdn"], auth: "none", note: "Site v2 / Core v2 / Web v3 / FPI / CDN, one wrapper set bound on every league." },
   { id: "nba_stats", label: "stats.nba.com", families: ["nba_stats"], auth: "impersonation", note: "NBA, G League and Summer League by `league_id`; TLS-impersonating transport, residential IP." },
+  { id: "nbagl_stats", label: "stats.nba.com (G League)", families: ["nbagl_stats"], auth: "impersonation", note: "Same transport as stats.nba.com." },
   { id: "wnba_stats", label: "stats.wnba.com", families: ["wnba_stats"], auth: "impersonation", note: "Same transport as stats.nba.com." },
   { id: "mlb", label: "MLB Stats API", families: ["mlb"], auth: "none" },
   { id: "mlb_statcast", label: "Baseball Savant (Statcast)", families: ["mlb_statcast"], auth: "none", note: "CSV / JSON / HTML leaderboards, search and game feeds." },
@@ -32,6 +35,18 @@ const SOURCES = [
   { id: "recruiting", label: "247Sports (legacy API)", families: ["recruiting"], auth: "none", deprecated: true, note: "`api.247sports.com` answers HTTP 500; every method is deprecated in favour of 247Sports." },
 ];
 
+// Families translated from sdv-py: one row per provider, from tools/transpile/modules.json.
+{
+  const { families } = JSON.parse(readFileSync(new URL("../transpile/modules.json", import.meta.url), "utf8"));
+  const rows = new Map();
+  for (const [api, f] of Object.entries(families)) {
+    const row = rows.get(f.source) ?? { id: f.source, label: f.label, families: [], auth: f.auth ?? "none", ...(f.note ? { note: `${f.note}.` } : {}) };
+    row.families.push(api);
+    rows.set(f.source, row);
+  }
+  SOURCES.splice(SOURCES.findIndex((s) => s.id === "recruiting"), 0, ...rows.values());
+}
+
 const ESPN_HOST_LABEL = {
   site_v2: "site.api.espn.com",
   site_v2_alt: "site.api.espn.com",
@@ -47,7 +62,8 @@ const hostOf = (url) => (url ? url.replace(/^https?:\/\//, "").replace(/\/.*$/, 
  * Build the sources rows from the codegen facts:
  *   leagues, wrappers (ESPN), flatWrappers, namespaces (api -> ns), hosts (api -> host url),
  *   meta (FLAT_API_META), isVendored(api), loaders (Map ns -> loaders[]), parity
- *   (parity_coverage.json), descriptions (descriptionCoverage().families), espnHosts (leagues.yaml).
+ *   (parity_coverage.json), recorded (names of the translated functions replayed against
+ *   sportsdataverse-py on real answers, test/fixtures/py/translated/), descriptions (descriptionCoverage().families), espnHosts (leagues.yaml).
  */
 export function buildSources(f) {
   const leaguePrefixes = new Set(f.leagues.map((l) => l.prefix));
@@ -70,7 +86,14 @@ export function buildSources(f) {
     const leagues = isEspn ? f.leagues.map((l) => l.prefix) : nss.filter((ns) => leaguePrefixes.has(ns));
     const standalone = nss.filter((ns) => !leaguePrefixes.has(ns));
     const owners = [...new Set(families.map((x) => x.ownership))];
-    const parityFams = s.families.map((api) => f.parity[api]).filter(Boolean);
+    // A translated family is checked by test/translated.test.js, not by the parser harness.
+    const parityFams = s.families
+      .filter((api) => f.parity[api])
+      .map((api) => {
+        const { documented, verified } = f.parity[api];
+        const recorded = f.flatWrappers.filter((w) => w.api === api && w.parser && f.recorded.has(w.publicName ?? `${api}_${w.short}`)).length;
+        return { documented, verified: Math.max(verified, Math.min(recorded, documented)) };
+      });
     const descFams = (isEspn ? ["espn"] : s.families).map((api) => f.descriptions[api]).filter(Boolean);
     const docsPath = isEspn
       ? "/docs/reference/"

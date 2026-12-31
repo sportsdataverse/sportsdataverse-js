@@ -1,0 +1,767 @@
+# DERIVED from sportsdataverse/sportsdataverse-py@b388f4e6089851333772a596040aade81434f306
+# tools/codegen/basketball_competitions.yaml by tools/codegen/competitions.mjs.
+# DO NOT EDIT: change the registry upstream, or the table in competitions.mjs, then `npm run vendor`.
+
+api: atrium_comps
+host: https://embed-api.eui.connect.sportradar.com/v1/embed
+endpoints:
+- short: lnb_seasons
+  public_name: lnb_seasons
+  summary: "Every season and competition id of LNB (France). LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/fixtures
+  extra_params:
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_seasons
+  returns_schema: native/atrium/seasons
+- short: lnb_schedule
+  public_name: lnb_schedule
+  summary: "Fixtures (schedule and results) of a LNB (France) season. LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/fixtures
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_fixtures
+  returns_schema: native/atrium/fixtures
+- short: lnb_standings
+  public_name: lnb_standings
+  summary: "Standings of a LNB (France) season. LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/standings
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_standings
+  returns_schema: native/atrium/standings
+- short: lnb_teams
+  public_name: lnb_teams
+  summary: "Teams of a LNB (France) season. LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/entities
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_teams
+  returns_schema: native/atrium/teams
+- short: lnb_player_box
+  public_name: lnb_player_box
+  summary: "Player box score of a LNB (France) game. LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_box_score
+  returns_schema: native/atrium/box_score
+- short: lnb_team_box
+  public_name: lnb_team_box
+  summary: "Team box score of a LNB (France) game. LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_team_box_score
+  returns_schema: native/atrium/team_box_score
+- short: lnb_pbp
+  public_name: lnb_pbp
+  summary: "Play-by-play of a LNB (France) game. LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_pbp
+  returns_schema: native/atrium/pbp
+- short: lnb_shots
+  public_name: lnb_shots
+  summary: "Shot chart of a LNB (France) game. LNB (France) (men's); season rule: END year (2026 = 2025-26; the site's own year is the START year)."
+  path: /12/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_shots
+  returns_schema: native/atrium/shots
+- short: lnbp_seasons
+  public_name: lnbp_seasons
+  summary: "Every season and competition id of LNBP (Mexico, with COPA VALUE and LNBP FEMENIL). LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/fixtures
+  extra_params:
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_seasons
+  returns_schema: native/atrium/seasons
+- short: lnbp_schedule
+  public_name: lnbp_schedule
+  summary: "Fixtures (schedule and results) of a LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) season. LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/fixtures
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_fixtures
+  returns_schema: native/atrium/fixtures
+- short: lnbp_standings
+  public_name: lnbp_standings
+  summary: "Standings of a LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) season. LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/standings
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_standings
+  returns_schema: native/atrium/standings
+- short: lnbp_teams
+  public_name: lnbp_teams
+  summary: "Teams of a LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) season. LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/entities
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_teams
+  returns_schema: native/atrium/teams
+- short: lnbp_player_box
+  public_name: lnbp_player_box
+  summary: "Player box score of a LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) game. LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_box_score
+  returns_schema: native/atrium/box_score
+- short: lnbp_team_box
+  public_name: lnbp_team_box
+  summary: "Team box score of a LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) game. LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_team_box_score
+  returns_schema: native/atrium/team_box_score
+- short: lnbp_pbp
+  public_name: lnbp_pbp
+  summary: "Play-by-play of a LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) game. LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_pbp
+  returns_schema: native/atrium/pbp
+- short: lnbp_shots
+  public_name: lnbp_shots
+  summary: "Shot chart of a LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) game. LNBP (Mexico, with COPA VALUE and LNBP FEMENIL) (men's and women's); season rule: calendar year."
+  path: /14/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_shots
+  returns_schema: native/atrium/shots
+- short: nbl1_seasons
+  public_name: nbl1_seasons
+  summary: "Every season and competition id of NBL1 (Australia). NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/fixtures
+  extra_params:
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_seasons
+  returns_schema: native/atrium/seasons
+- short: nbl1_schedule
+  public_name: nbl1_schedule
+  summary: "Fixtures (schedule and results) of a NBL1 (Australia) season. NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/fixtures
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_fixtures
+  returns_schema: native/atrium/fixtures
+- short: nbl1_standings
+  public_name: nbl1_standings
+  summary: "Standings of a NBL1 (Australia) season. NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/standings
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_standings
+  returns_schema: native/atrium/standings
+- short: nbl1_teams
+  public_name: nbl1_teams
+  summary: "Teams of a NBL1 (Australia) season. NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/entities
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_teams
+  returns_schema: native/atrium/teams
+- short: nbl1_player_box
+  public_name: nbl1_player_box
+  summary: "Player box score of a NBL1 (Australia) game. NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_box_score
+  returns_schema: native/atrium/box_score
+- short: nbl1_team_box
+  public_name: nbl1_team_box
+  summary: "Team box score of a NBL1 (Australia) game. NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_team_box_score
+  returns_schema: native/atrium/team_box_score
+- short: nbl1_pbp
+  public_name: nbl1_pbp
+  summary: "Play-by-play of a NBL1 (Australia) game. NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_pbp
+  returns_schema: native/atrium/pbp
+- short: nbl1_shots
+  public_name: nbl1_shots
+  summary: "Shot chart of a NBL1 (Australia) game. NBL1 (Australia) (men's and women's); season rule: calendar year, Mar-Aug (END year); conferences are competition_ids."
+  path: /3/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_shots
+  returns_schema: native/atrium/shots
+- short: lmb_seasons
+  public_name: lmb_seasons
+  summary: "Every season and competition id of Liga Mayor de Baloncesto (El Salvador). Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/fixtures
+  extra_params:
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_seasons
+  returns_schema: native/atrium/seasons
+- short: lmb_schedule
+  public_name: lmb_schedule
+  summary: "Fixtures (schedule and results) of a Liga Mayor de Baloncesto (El Salvador) season. Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/fixtures
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_fixtures
+  returns_schema: native/atrium/fixtures
+- short: lmb_standings
+  public_name: lmb_standings
+  summary: "Standings of a Liga Mayor de Baloncesto (El Salvador) season. Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/standings
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_standings
+  returns_schema: native/atrium/standings
+- short: lmb_teams
+  public_name: lmb_teams
+  summary: "Teams of a Liga Mayor de Baloncesto (El Salvador) season. Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/entities
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_teams
+  returns_schema: native/atrium/teams
+- short: lmb_player_box
+  public_name: lmb_player_box
+  summary: "Player box score of a Liga Mayor de Baloncesto (El Salvador) game. Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_box_score
+  returns_schema: native/atrium/box_score
+- short: lmb_team_box
+  public_name: lmb_team_box
+  summary: "Team box score of a Liga Mayor de Baloncesto (El Salvador) game. Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_team_box_score
+  returns_schema: native/atrium/team_box_score
+- short: lmb_pbp
+  public_name: lmb_pbp
+  summary: "Play-by-play of a Liga Mayor de Baloncesto (El Salvador) game. Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_pbp
+  returns_schema: native/atrium/pbp
+- short: lmb_shots
+  public_name: lmb_shots
+  summary: "Shot chart of a Liga Mayor de Baloncesto (El Salvador) game. Liga Mayor de Baloncesto (El Salvador) (men's and women's); season rule: calendar year."
+  path: /13/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_shots
+  returns_schema: native/atrium/shots
+- short: lpb_seasons
+  public_name: lpb_seasons
+  summary: "Every season and competition id of LPB / LPBF Liga Profesional de Baloncesto (Panama). LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/fixtures
+  extra_params:
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_seasons
+  returns_schema: native/atrium/seasons
+- short: lpb_schedule
+  public_name: lpb_schedule
+  summary: "Fixtures (schedule and results) of a LPB / LPBF Liga Profesional de Baloncesto (Panama) season. LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/fixtures
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_fixtures
+  returns_schema: native/atrium/fixtures
+- short: lpb_standings
+  public_name: lpb_standings
+  summary: "Standings of a LPB / LPBF Liga Profesional de Baloncesto (Panama) season. LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/standings
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_standings
+  returns_schema: native/atrium/standings
+- short: lpb_teams
+  public_name: lpb_teams
+  summary: "Teams of a LPB / LPBF Liga Profesional de Baloncesto (Panama) season. LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/entities
+  extra_params:
+  - name: season
+    query_key: season
+    type: int
+    description: Season END year (see the season rule above). Omit season and season_id for the site's current season.
+  - name: season_id
+    query_key: season_id
+    type: str
+    description: Season UUID (season_id in the seasons listing); skips the END-year lookup.
+  - name: competition_id
+    query_key: competition_id
+    type: str
+    description: "Competition UUID (a site carries many: conferences, cups); needed when several share the season."
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_teams
+  returns_schema: native/atrium/teams
+- short: lpb_player_box
+  public_name: lpb_player_box
+  summary: "Player box score of a LPB / LPBF Liga Profesional de Baloncesto (Panama) game. LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_box_score
+  returns_schema: native/atrium/box_score
+- short: lpb_team_box
+  public_name: lpb_team_box
+  summary: "Team box score of a LPB / LPBF Liga Profesional de Baloncesto (Panama) game. LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_team_box_score
+  returns_schema: native/atrium/team_box_score
+- short: lpb_pbp
+  public_name: lpb_pbp
+  summary: "Play-by-play of a LPB / LPBF Liga Profesional de Baloncesto (Panama) game. LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_pbp
+  returns_schema: native/atrium/pbp
+- short: lpb_shots
+  public_name: lpb_shots
+  summary: "Shot chart of a LPB / LPBF Liga Profesional de Baloncesto (Panama) game. LPB / LPBF Liga Profesional de Baloncesto (Panama) (men's and women's); season rule: calendar year."
+  path: /22/fixture_detail
+  extra_params:
+  - name: fixture_id
+    query_key: fixture_id
+    type: str
+    description: Fixture UUID (fixture_id in the schedule).
+    required: true
+  - name: locale
+    query_key: locale
+    type: str
+    description: Label locale, e.g. en-EN; omitted = the site's own language.
+  example_args: {}
+  parser: parse_atrium_shots
+  returns_schema: native/atrium/shots
