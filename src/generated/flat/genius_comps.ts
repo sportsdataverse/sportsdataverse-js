@@ -108,7 +108,7 @@ const BAL_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.balCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -141,8 +141,8 @@ const BAL_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.balPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.balPbp({ match_id: 2816790 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const balPbp: Wrapper<Row[], BalPbpParams> = (params: WrapperParams = {}) => callFlat(BAL_PBP_DEF, params);
@@ -174,8 +174,8 @@ const BAL_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.balPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.balPlayerBox({ match_id: 2816790 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const balPlayerBox: Wrapper<Row[], BalPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(BAL_PLAYER_BOX_DEF, params);
@@ -189,7 +189,7 @@ const BAL_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/BAL/en/competition/{comp_id}/schedule",
+  "path": "/BAL/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -213,14 +213,14 @@ const BAL_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — bal schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/BAL/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.balSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.balSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const balSchedule: Wrapper<Row[], BalScheduleParams> = (params: WrapperParams = {}) => callFlat(BAL_SCHEDULE_DEF, params);
@@ -252,8 +252,8 @@ const BAL_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.balShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.balShots({ match_id: 2816790 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const balShots: Wrapper<Row[], BalShotsParams> = (params: WrapperParams = {}) => callFlat(BAL_SHOTS_DEF, params);
@@ -285,8 +285,8 @@ const BAL_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.balTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.balTeamBox({ match_id: 2816790 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const balTeamBox: Wrapper<Row[], BalTeamBoxParams> = (params: WrapperParams = {}) => callFlat(BAL_TEAM_BOX_DEF, params);
@@ -313,7 +313,7 @@ const ESAKE_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.esakeCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -346,8 +346,8 @@ const ESAKE_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.esakePbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.esakePbp({ match_id: 2147860 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const esakePbp: Wrapper<Row[], EsakePbpParams> = (params: WrapperParams = {}) => callFlat(ESAKE_PBP_DEF, params);
@@ -379,8 +379,8 @@ const ESAKE_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.esakePlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.esakePlayerBox({ match_id: 2147860 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const esakePlayerBox: Wrapper<Row[], EsakePlayerBoxParams> = (params: WrapperParams = {}) => callFlat(ESAKE_PLAYER_BOX_DEF, params);
@@ -394,7 +394,7 @@ const ESAKE_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/ESAKE/en/competition/{comp_id}/schedule",
+  "path": "/ESAKE/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -418,14 +418,14 @@ const ESAKE_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — esake schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.esakeSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.esakeSchedule({ season: 2023 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const esakeSchedule: Wrapper<Row[], EsakeScheduleParams> = (params: WrapperParams = {}) => callFlat(ESAKE_SCHEDULE_DEF, params);
@@ -457,8 +457,8 @@ const ESAKE_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.esakeShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.esakeShots({ match_id: 2147860 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const esakeShots: Wrapper<Row[], EsakeShotsParams> = (params: WrapperParams = {}) => callFlat(ESAKE_SHOTS_DEF, params);
@@ -490,8 +490,8 @@ const ESAKE_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.esakeTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.esakeTeamBox({ match_id: 2147860 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const esakeTeamBox: Wrapper<Row[], EsakeTeamBoxParams> = (params: WrapperParams = {}) => callFlat(ESAKE_TEAM_BOX_DEF, params);
@@ -518,7 +518,7 @@ const IBL_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.iblCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -551,8 +551,8 @@ const IBL_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.iblPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.iblPbp({ match_id: 2783625 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const iblPbp: Wrapper<Row[], IblPbpParams> = (params: WrapperParams = {}) => callFlat(IBL_PBP_DEF, params);
@@ -584,8 +584,8 @@ const IBL_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.iblPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.iblPlayerBox({ match_id: 2783625 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const iblPlayerBox: Wrapper<Row[], IblPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(IBL_PLAYER_BOX_DEF, params);
@@ -599,7 +599,7 @@ const IBL_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/IBL/en/competition/{comp_id}/schedule",
+  "path": "/IBL/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -623,14 +623,14 @@ const IBL_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — ibl schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/IBL/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.iblSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.iblSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const iblSchedule: Wrapper<Row[], IblScheduleParams> = (params: WrapperParams = {}) => callFlat(IBL_SCHEDULE_DEF, params);
@@ -662,8 +662,8 @@ const IBL_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.iblShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.iblShots({ match_id: 2783625 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const iblShots: Wrapper<Row[], IblShotsParams> = (params: WrapperParams = {}) => callFlat(IBL_SHOTS_DEF, params);
@@ -695,8 +695,8 @@ const IBL_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.iblTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.iblTeamBox({ match_id: 2783625 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const iblTeamBox: Wrapper<Row[], IblTeamBoxParams> = (params: WrapperParams = {}) => callFlat(IBL_TEAM_BOX_DEF, params);
@@ -723,7 +723,7 @@ const LFB_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.lfbCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -756,8 +756,8 @@ const LFB_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lfbPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lfbPbp({ match_id: 909156 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lfbPbp: Wrapper<Row[], LfbPbpParams> = (params: WrapperParams = {}) => callFlat(LFB_PBP_DEF, params);
@@ -789,8 +789,8 @@ const LFB_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lfbPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lfbPlayerBox({ match_id: 909156 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lfbPlayerBox: Wrapper<Row[], LfbPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(LFB_PLAYER_BOX_DEF, params);
@@ -804,7 +804,7 @@ const LFB_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/FFBB/en/competition/{comp_id}/schedule",
+  "path": "/FFBB/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -828,14 +828,14 @@ const LFB_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — lfb schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lfbSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lfbSchedule({ season: 2019 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lfbSchedule: Wrapper<Row[], LfbScheduleParams> = (params: WrapperParams = {}) => callFlat(LFB_SCHEDULE_DEF, params);
@@ -867,8 +867,8 @@ const LFB_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lfbShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lfbShots({ match_id: 909156 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lfbShots: Wrapper<Row[], LfbShotsParams> = (params: WrapperParams = {}) => callFlat(LFB_SHOTS_DEF, params);
@@ -900,8 +900,8 @@ const LFB_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lfbTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lfbTeamBox({ match_id: 909156 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lfbTeamBox: Wrapper<Row[], LfbTeamBoxParams> = (params: WrapperParams = {}) => callFlat(LFB_TEAM_BOX_DEF, params);
@@ -928,7 +928,7 @@ const LNBM_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.lnbmCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -961,8 +961,8 @@ const LNBM_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lnbmPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lnbmPbp({ match_id: 376629 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lnbmPbp: Wrapper<Row[], LnbmPbpParams> = (params: WrapperParams = {}) => callFlat(LNBM_PBP_DEF, params);
@@ -994,8 +994,8 @@ const LNBM_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lnbmPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lnbmPlayerBox({ match_id: 376629 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lnbmPlayerBox: Wrapper<Row[], LnbmPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(LNBM_PLAYER_BOX_DEF, params);
@@ -1009,7 +1009,7 @@ const LNBM_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/FRB/en/competition/{comp_id}/schedule",
+  "path": "/FRB/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -1033,14 +1033,14 @@ const LNBM_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — lnbm schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FRB/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lnbmSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lnbmSchedule({ season: 2017 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lnbmSchedule: Wrapper<Row[], LnbmScheduleParams> = (params: WrapperParams = {}) => callFlat(LNBM_SCHEDULE_DEF, params);
@@ -1072,8 +1072,8 @@ const LNBM_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lnbmShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lnbmShots({ match_id: 376629 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lnbmShots: Wrapper<Row[], LnbmShotsParams> = (params: WrapperParams = {}) => callFlat(LNBM_SHOTS_DEF, params);
@@ -1105,8 +1105,8 @@ const LNBM_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lnbmTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lnbmTeamBox({ match_id: 376629 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lnbmTeamBox: Wrapper<Row[], LnbmTeamBoxParams> = (params: WrapperParams = {}) => callFlat(LNBM_TEAM_BOX_DEF, params);
@@ -1133,7 +1133,7 @@ const LUB_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.lubCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -1166,8 +1166,8 @@ const LUB_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lubPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lubPbp({ match_id: 2741411 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lubPbp: Wrapper<Row[], LubPbpParams> = (params: WrapperParams = {}) => callFlat(LUB_PBP_DEF, params);
@@ -1199,8 +1199,8 @@ const LUB_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lubPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lubPlayerBox({ match_id: 2741411 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lubPlayerBox: Wrapper<Row[], LubPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(LUB_PLAYER_BOX_DEF, params);
@@ -1214,7 +1214,7 @@ const LUB_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/FUBB/en/competition/{comp_id}/schedule",
+  "path": "/FUBB/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -1238,14 +1238,14 @@ const LUB_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — lub schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lubSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lubSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lubSchedule: Wrapper<Row[], LubScheduleParams> = (params: WrapperParams = {}) => callFlat(LUB_SCHEDULE_DEF, params);
@@ -1277,8 +1277,8 @@ const LUB_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lubShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lubShots({ match_id: 2741411 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lubShots: Wrapper<Row[], LubShotsParams> = (params: WrapperParams = {}) => callFlat(LUB_SHOTS_DEF, params);
@@ -1310,8 +1310,8 @@ const LUB_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.lubTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.lubTeamBox({ match_id: 2741411 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const lubTeamBox: Wrapper<Row[], LubTeamBoxParams> = (params: WrapperParams = {}) => callFlat(LUB_TEAM_BOX_DEF, params);
@@ -1338,7 +1338,7 @@ const MPBL_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.mpblCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -1371,8 +1371,8 @@ const MPBL_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.mpblPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.mpblPbp({ match_id: 2835541 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const mpblPbp: Wrapper<Row[], MpblPbpParams> = (params: WrapperParams = {}) => callFlat(MPBL_PBP_DEF, params);
@@ -1404,8 +1404,8 @@ const MPBL_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.mpblPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.mpblPlayerBox({ match_id: 2835541 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const mpblPlayerBox: Wrapper<Row[], MpblPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(MPBL_PLAYER_BOX_DEF, params);
@@ -1419,7 +1419,7 @@ const MPBL_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/MPBL/en/competition/{comp_id}/schedule",
+  "path": "/MPBL/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -1443,14 +1443,14 @@ const MPBL_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — mpbl schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.mpblSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.mpblSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const mpblSchedule: Wrapper<Row[], MpblScheduleParams> = (params: WrapperParams = {}) => callFlat(MPBL_SCHEDULE_DEF, params);
@@ -1482,8 +1482,8 @@ const MPBL_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.mpblShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.mpblShots({ match_id: 2835541 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const mpblShots: Wrapper<Row[], MpblShotsParams> = (params: WrapperParams = {}) => callFlat(MPBL_SHOTS_DEF, params);
@@ -1515,8 +1515,8 @@ const MPBL_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.mpblTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.mpblTeamBox({ match_id: 2835541 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const mpblTeamBox: Wrapper<Row[], MpblTeamBoxParams> = (params: WrapperParams = {}) => callFlat(MPBL_TEAM_BOX_DEF, params);
@@ -1543,7 +1543,7 @@ const NZNBL_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.nznblCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -1576,8 +1576,8 @@ const NZNBL_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.nznblPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.nznblPbp({ match_id: 2785400 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const nznblPbp: Wrapper<Row[], NznblPbpParams> = (params: WrapperParams = {}) => callFlat(NZNBL_PBP_DEF, params);
@@ -1609,8 +1609,8 @@ const NZNBL_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.nznblPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.nznblPlayerBox({ match_id: 2785400 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const nznblPlayerBox: Wrapper<Row[], NznblPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(NZNBL_PLAYER_BOX_DEF, params);
@@ -1624,7 +1624,7 @@ const NZNBL_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/NZNBL/en/competition/{comp_id}/schedule",
+  "path": "/NZNBL/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -1648,14 +1648,14 @@ const NZNBL_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — nznbl schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.nznblSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.nznblSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const nznblSchedule: Wrapper<Row[], NznblScheduleParams> = (params: WrapperParams = {}) => callFlat(NZNBL_SCHEDULE_DEF, params);
@@ -1687,8 +1687,8 @@ const NZNBL_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.nznblShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.nznblShots({ match_id: 2785400 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const nznblShots: Wrapper<Row[], NznblShotsParams> = (params: WrapperParams = {}) => callFlat(NZNBL_SHOTS_DEF, params);
@@ -1720,8 +1720,8 @@ const NZNBL_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.nznblTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.nznblTeamBox({ match_id: 2785400 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const nznblTeamBox: Wrapper<Row[], NznblTeamBoxParams> = (params: WrapperParams = {}) => callFlat(NZNBL_TEAM_BOX_DEF, params);
@@ -1748,7 +1748,7 @@ const SBL_DAM_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.sblDamCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -1781,8 +1781,8 @@ const SBL_DAM_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblDamPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblDamPbp({ match_id: 2693102 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblDamPbp: Wrapper<Row[], SblDamPbpParams> = (params: WrapperParams = {}) => callFlat(SBL_DAM_PBP_DEF, params);
@@ -1814,8 +1814,8 @@ const SBL_DAM_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblDamPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblDamPlayerBox({ match_id: 2693102 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblDamPlayerBox: Wrapper<Row[], SblDamPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(SBL_DAM_PLAYER_BOX_DEF, params);
@@ -1829,7 +1829,7 @@ const SBL_DAM_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/SBF/en/competition/{comp_id}/schedule",
+  "path": "/SBF/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -1853,14 +1853,14 @@ const SBL_DAM_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — sbl dam schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblDamSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblDamSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblDamSchedule: Wrapper<Row[], SblDamScheduleParams> = (params: WrapperParams = {}) => callFlat(SBL_DAM_SCHEDULE_DEF, params);
@@ -1892,8 +1892,8 @@ const SBL_DAM_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblDamShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblDamShots({ match_id: 2693102 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblDamShots: Wrapper<Row[], SblDamShotsParams> = (params: WrapperParams = {}) => callFlat(SBL_DAM_SHOTS_DEF, params);
@@ -1925,8 +1925,8 @@ const SBL_DAM_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblDamTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblDamTeamBox({ match_id: 2693102 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblDamTeamBox: Wrapper<Row[], SblDamTeamBoxParams> = (params: WrapperParams = {}) => callFlat(SBL_DAM_TEAM_BOX_DEF, params);
@@ -1953,7 +1953,7 @@ const SBL_HERR_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.sblHerrCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -1986,8 +1986,8 @@ const SBL_HERR_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblHerrPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblHerrPbp({ match_id: 2668885 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblHerrPbp: Wrapper<Row[], SblHerrPbpParams> = (params: WrapperParams = {}) => callFlat(SBL_HERR_PBP_DEF, params);
@@ -2019,8 +2019,8 @@ const SBL_HERR_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblHerrPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblHerrPlayerBox({ match_id: 2668885 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblHerrPlayerBox: Wrapper<Row[], SblHerrPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(SBL_HERR_PLAYER_BOX_DEF, params);
@@ -2034,7 +2034,7 @@ const SBL_HERR_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/SBF/en/competition/{comp_id}/schedule",
+  "path": "/SBF/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -2058,14 +2058,14 @@ const SBL_HERR_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — sbl herr schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblHerrSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblHerrSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblHerrSchedule: Wrapper<Row[], SblHerrScheduleParams> = (params: WrapperParams = {}) => callFlat(SBL_HERR_SCHEDULE_DEF, params);
@@ -2097,8 +2097,8 @@ const SBL_HERR_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblHerrShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblHerrShots({ match_id: 2668885 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblHerrShots: Wrapper<Row[], SblHerrShotsParams> = (params: WrapperParams = {}) => callFlat(SBL_HERR_SHOTS_DEF, params);
@@ -2130,8 +2130,8 @@ const SBL_HERR_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.sblHerrTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.sblHerrTeamBox({ match_id: 2668885 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const sblHerrTeamBox: Wrapper<Row[], SblHerrTeamBoxParams> = (params: WrapperParams = {}) => callFlat(SBL_HERR_TEAM_BOX_DEF, params);
@@ -2158,7 +2158,7 @@ const SLB_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.slbCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -2191,8 +2191,8 @@ const SLB_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.slbPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.slbPbp({ match_id: 2702542 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const slbPbp: Wrapper<Row[], SlbPbpParams> = (params: WrapperParams = {}) => callFlat(SLB_PBP_DEF, params);
@@ -2224,8 +2224,8 @@ const SLB_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.slbPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.slbPlayerBox({ match_id: 2702542 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const slbPlayerBox: Wrapper<Row[], SlbPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(SLB_PLAYER_BOX_DEF, params);
@@ -2239,7 +2239,7 @@ const SLB_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/SLB/en/competition/{comp_id}/schedule",
+  "path": "/SLB/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -2263,14 +2263,14 @@ const SLB_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — slb schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SLB/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.slbSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.slbSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const slbSchedule: Wrapper<Row[], SlbScheduleParams> = (params: WrapperParams = {}) => callFlat(SLB_SCHEDULE_DEF, params);
@@ -2302,8 +2302,8 @@ const SLB_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.slbShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.slbShots({ match_id: 2702542 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const slbShots: Wrapper<Row[], SlbShotsParams> = (params: WrapperParams = {}) => callFlat(SLB_SHOTS_DEF, params);
@@ -2335,8 +2335,8 @@ const SLB_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.slbTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.slbTeamBox({ match_id: 2702542 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const slbTeamBox: Wrapper<Row[], SlbTeamBoxParams> = (params: WrapperParams = {}) => callFlat(SLB_TEAM_BOX_DEF, params);
@@ -2363,7 +2363,7 @@ const URVALSDEILD_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.urvalsdeildCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -2396,8 +2396,8 @@ const URVALSDEILD_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.urvalsdeildPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.urvalsdeildPbp({ match_id: 2856114 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const urvalsdeildPbp: Wrapper<Row[], UrvalsdeildPbpParams> = (params: WrapperParams = {}) => callFlat(URVALSDEILD_PBP_DEF, params);
@@ -2429,8 +2429,8 @@ const URVALSDEILD_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.urvalsdeildPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.urvalsdeildPlayerBox({ match_id: 2856114 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const urvalsdeildPlayerBox: Wrapper<Row[], UrvalsdeildPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(URVALSDEILD_PLAYER_BOX_DEF, params);
@@ -2444,7 +2444,7 @@ const URVALSDEILD_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/KKI/en/competition/{comp_id}/schedule",
+  "path": "/KKI/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -2468,14 +2468,14 @@ const URVALSDEILD_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — urvalsdeild schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/KKI/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.urvalsdeildSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.urvalsdeildSchedule({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const urvalsdeildSchedule: Wrapper<Row[], UrvalsdeildScheduleParams> = (params: WrapperParams = {}) => callFlat(URVALSDEILD_SCHEDULE_DEF, params);
@@ -2507,8 +2507,8 @@ const URVALSDEILD_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.urvalsdeildShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.urvalsdeildShots({ match_id: 2856114 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const urvalsdeildShots: Wrapper<Row[], UrvalsdeildShotsParams> = (params: WrapperParams = {}) => callFlat(URVALSDEILD_SHOTS_DEF, params);
@@ -2540,8 +2540,8 @@ const URVALSDEILD_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.urvalsdeildTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.urvalsdeildTeamBox({ match_id: 2856114 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const urvalsdeildTeamBox: Wrapper<Row[], UrvalsdeildTeamBoxParams> = (params: WrapperParams = {}) => callFlat(URVALSDEILD_TEAM_BOX_DEF, params);
@@ -2568,7 +2568,7 @@ const WBBL_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.genius.wbblCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
@@ -2601,8 +2601,8 @@ const WBBL_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.wbblPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.wbblPbp({ match_id: 2767806 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const wbblPbp: Wrapper<Row[], WbblPbpParams> = (params: WrapperParams = {}) => callFlat(WBBL_PBP_DEF, params);
@@ -2634,8 +2634,8 @@ const WBBL_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.wbblPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.wbblPlayerBox({ match_id: 2767806 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const wbblPlayerBox: Wrapper<Row[], WbblPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(WBBL_PLAYER_BOX_DEF, params);
@@ -2649,7 +2649,7 @@ const WBBL_SCHEDULE_DEF: WrapperDef = {
   "api": "genius_comps",
   "host": "https://hosted.dcd.shared.geniussports.com",
   "scope": "universal",
-  "path": "/WBBL/en/competition/{comp_id}/schedule",
+  "path": "/WBBL/en/schedule",
   "pathParams": [],
   "queryParams": [
     {
@@ -2673,14 +2673,14 @@ const WBBL_SCHEDULE_DEF: WrapperDef = {
 /**
  * Genius Sports LiveStats — wbbl schedule.
  *
- * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/competition/{comp_id}/schedule`
+ * **Endpoint:** `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule`
  *
  * @param params.season - `number | string` — END-year season (see the season rule above). Omitted = the newest season the org lists.
  * @param params.comp_id - `number | string` — Genius competition id; skips the season lookup (needed when the label rule matches several competitions).
  * @param params.round_number - `number | string` — Round to list; -1 (default) lists every round; default `-1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.wbblSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.wbblSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const wbblSchedule: Wrapper<Row[], WbblScheduleParams> = (params: WrapperParams = {}) => callFlat(WBBL_SCHEDULE_DEF, params);
@@ -2712,8 +2712,8 @@ const WBBL_SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.wbblShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.wbblShots({ match_id: 2767806 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const wbblShots: Wrapper<Row[], WbblShotsParams> = (params: WrapperParams = {}) => callFlat(WBBL_SHOTS_DEF, params);
@@ -2745,8 +2745,8 @@ const WBBL_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Genius match id (match_id in the schedule) of a game of this competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.genius.wbblTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.genius.wbblTeamBox({ match_id: 2767806 });
  * @see https://js.sportsdataverse.org/docs/reference/genius#native-api--genius-sports-livestats
  */
 export const wbblTeamBox: Wrapper<Row[], WbblTeamBoxParams> = (params: WrapperParams = {}) => callFlat(WBBL_TEAM_BOX_DEF, params);

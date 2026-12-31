@@ -9,6 +9,7 @@
 //   node tools/codegen/generate.mjs --check    # drift gate (CI)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { parse } from "yaml";
 import { checkTransform } from "./param-transforms.mjs";
@@ -327,12 +328,41 @@ const FLAT_API_META = {
   },
 };
 for (const [api, f] of Object.entries(PY_FAMILIES)) {
-  FLAT_API_META[api] = { label: f.label, source: f.home ? `[${f.label}](${f.home})` : f.label, ...(f.sport ? { sport: f.sport } : {}) };
+  FLAT_API_META[api] = { label: f.label, source: f.home ? `[${f.label}](${f.home})` : f.label, ...(f.sport ? { sport: f.sport } : {}), ...(f.note ? { note: `**Access and credit:** ${f.note}.` } : {}) };
 }
 
 // Per-standalone-namespace quick-start snippet shown on the generated
 // standalone reference page (each provider namespace authenticates / is called
 // differently, so the example is keyed by namespace). Fallback is a bare call.
+/**
+ * The arguments each translated function was recorded with, so its example is a call sportsdataverse-py made and
+ * got an answer to (test/fixtures/py/translated/<family>.json.gz, the same records test/translated.test.js replays).
+ */
+const RECORDED_ARGS = new Map();
+{
+  const dir = new URL("../../test/fixtures/py/translated/", import.meta.url);
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json.gz")).sort()) {
+    const data = JSON.parse(gunzipSync(readFileSync(new URL(f, dir))));
+    for (const r of data.records ?? data) if (!RECORDED_ARGS.has(r.fn)) RECORDED_ARGS.set(r.fn, r.args);
+  }
+}
+/** `{ season: 2026, team_id: 'x' }`: recorded arguments as a JS object literal; null for a function with no record. */
+function recordedArgsLiteral(fn, extra = {}) {
+  if (!RECORDED_ARGS.has(fn)) return null;
+  const value = (v) => (typeof v === "string" ? `'${v.replace(/[\\']/g, "\\$&")}'` : JSON.stringify(v));
+  const items = Object.entries({ ...RECORDED_ARGS.get(fn), ...extra }).filter(([, v]) => v !== null);
+  return items.length ? `{ ${items.map(([k, v]) => `${k}: ${value(v)}`).join(", ")} }` : "{}";
+}
+
+/** The example at the top of a translated provider's page: its schedule, scores or standings call, else its first. */
+function recordedNsExample(ns, rows) {
+  const names = rows.map((w) => flatSnake(w)).filter((n) => RECORDED_ARGS.has(n));
+  const order = [/_schedule$/, /_(scoreboard|games|matches|events|meetings)$/, /_standings$/, /_teams$/, /./];
+  const fn = order.map((re) => names.find((n) => re.test(n))).find(Boolean);
+  if (!fn) throw new Error(`reference/${ns}.md: no example; add one to STANDALONE_NS_EXAMPLE`);
+  return `await sdv.${ns}.${toCamel(fn)}(${recordedArgsLiteral(fn, { parsed: true })});\n`;
+}
+
 const STANDALONE_NS_EXAMPLE = {
   odds:
     "// The Odds API uses a plain `apiKey` query param (you supply it):\n" +
@@ -1630,7 +1660,7 @@ function renderStandaloneFlatPage(ns, position, flatWrappers) {
     `endpoint to get tidy rows instead of raw JSON.\n\n` +
     "```js\n" +
     `import sdv from 'sportsdataverse';\n\n` +
-    STANDALONE_NS_EXAMPLE[ns] +
+    (STANDALONE_NS_EXAMPLE[ns] ?? recordedNsExample(ns, rowsByApi.flatMap((x) => x.rows))) +
     "```\n";
 
   for (const { api, rows } of rowsByApi) {
@@ -3112,7 +3142,7 @@ function renderWrittenFlatModule(api, defs, rowTypes = new Map()) {
         jsdoc += ` * @param params.section - \`string\` — (with \`parsed: true\`) the table to return: ${names}. Default: ${dflt}; ${sectionUnknownDoc(sec)}.\n`;
       }
       const parsedType = typed ? typed.parsed : objectOfTables ? "ParsedTables" : "Row[]";
-      const verified = typed ? "" : " (rows are untyped: not parity-verified yet)";
+      const verified = typed ? "" : RECORDED_ARGS.has(snake) ? " (rows are untyped)" : " (rows are untyped: not parity-verified yet)";
       jsdoc +=
         objectOfTables
           ? ` * @returns \`Promise<${parsedType}>\` with \`{ parsed: true }\`: an object of tables (arrays of row objects) keyed by result set: ${frames.map((f) => `\`${f.section}\``).join(", ")}${verified}; the raw response (\`unknown\`) otherwise.\n`
@@ -3122,9 +3152,8 @@ function renderWrittenFlatModule(api, defs, rowTypes = new Map()) {
       jsdoc += ` * @returns \`Promise<unknown>\`: the raw response (this endpoint has no parser).\n`;
     }
     const reqPath = (def.pathParams ?? []).filter((p) => p.required !== false);
-    const flatExampleArgs = reqPath.length
-      ? `{ ${reqPath.map((p) => `${p.name}: '…'`).join(", ")} }`
-      : "{}";
+    const flatExampleArgs =
+      recordedArgsLiteral(snake) ?? (reqPath.length ? `{ ${reqPath.map((p) => `${p.name}: '…'`).join(", ")} }` : "{}");
     jsdoc += ` * @example await sdv.${ns}.${camel}(${flatExampleArgs});\n`;
     jsdoc += ` * @see ${flatDocsUrl(api, ns)}\n`;
     if (def.deprecated) jsdoc += ` * @deprecated ${def.deprecated}\n`;
@@ -3319,6 +3348,7 @@ outputs[join(docsGeneratedDir, "sources.json")] = renderSourcesJson({
   isVendored: isVendoredFamily,
   loaders: releaseLoaders,
   parity: PARITY_COVERAGE.families ?? {},
+  recorded: RECORDED_ARGS,
   descriptions: descriptionCoverage().families ?? {},
   espnHosts: hosts,
 });

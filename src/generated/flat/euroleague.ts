@@ -53,8 +53,8 @@ const CLUBS_DEF: WrapperDef = {
  * @param params.competition_code - `number | string` — E = EuroLeague, U = EuroCup (see /competitions).
  * @param params.season_code - `number | string` — Competition code + start year, e.g. E2025 for 2025-26.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueClubs({ competition_code: '…', season_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueClubs({ competition_code: 'E', season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueClubs: Wrapper<Row[], EuroleagueClubsParams> = (params: WrapperParams = {}) => callFlat(CLUBS_DEF, params);
@@ -80,7 +80,7 @@ const COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api-live.euroleague.net/v2/competitions`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.euroleague.euroleagueCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
@@ -118,8 +118,8 @@ const GAME_BOXSCORE_DEF: WrapperDef = {
  * @param params.game_code - `number | string` — Required. Game number within the season (1-based).
  * @param params.season_code - `number | string` — Required. Competition code + start year: E2025 (EuroLeague 2025-26), U2025 (EuroCup).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueGameBoxscore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueGameBoxscore({ game_code: 1, season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueGameBoxscore: Wrapper<Row[], EuroleagueGameBoxscoreParams> = (params: WrapperParams = {}) => callFlat(GAME_BOXSCORE_DEF, params);
@@ -156,8 +156,8 @@ const GAME_HEADER_DEF: WrapperDef = {
  * @param params.game_code - `number | string` — Required. Game number within the season (1-based).
  * @param params.season_code - `number | string` — Required. Competition code + start year: E2025 (EuroLeague 2025-26), U2025 (EuroCup).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueGameHeader({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueGameHeader({ game_code: 1, season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueGameHeader: Wrapper<Row[], EuroleagueGameHeaderParams> = (params: WrapperParams = {}) => callFlat(GAME_HEADER_DEF, params);
@@ -194,8 +194,8 @@ const GAME_PBP_DEF: WrapperDef = {
  * @param params.game_code - `number | string` — Required. Game number within the season (1-based).
  * @param params.season_code - `number | string` — Required. Competition code + start year: E2025 (EuroLeague 2025-26), U2025 (EuroCup).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueGamePbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueGamePbp({ game_code: 1, season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueGamePbp: Wrapper<Row[], EuroleagueGamePbpParams> = (params: WrapperParams = {}) => callFlat(GAME_PBP_DEF, params);
@@ -232,8 +232,8 @@ const GAME_POINTS_DEF: WrapperDef = {
  * @param params.game_code - `number | string` — Required. Game number within the season (1-based).
  * @param params.season_code - `number | string` — Required. Competition code + start year: E2025 (EuroLeague 2025-26), U2025 (EuroCup).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueGamePoints({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueGamePoints({ game_code: 1, season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueGamePoints: Wrapper<Row[], EuroleagueGamePointsParams> = (params: WrapperParams = {}) => callFlat(GAME_POINTS_DEF, params);
@@ -272,8 +272,8 @@ const GAME_REPORT_DEF: WrapperDef = {
  * @param params.season_code - `number | string` — Competition code + start year, e.g. E2025 for 2025-26.
  * @param params.game_code - `number | string` — Game number within the season (1-based).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueGameReport({ competition_code: '…', season_code: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueGameReport({ competition_code: 'E', game_code: 1, season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueGameReport: Wrapper<Row[], EuroleagueGameReportParams> = (params: WrapperParams = {}) => callFlat(GAME_REPORT_DEF, params);
@@ -312,8 +312,8 @@ const GAME_STATS_DEF: WrapperDef = {
  * @param params.season_code - `number | string` — Competition code + start year, e.g. E2025 for 2025-26.
  * @param params.game_code - `number | string` — Game number within the season (1-based).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueGameStats({ competition_code: '…', season_code: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueGameStats({ competition_code: 'E', game_code: 1, season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueGameStats: Wrapper<Row[], EuroleagueGameStatsParams> = (params: WrapperParams = {}) => callFlat(GAME_STATS_DEF, params);
@@ -359,8 +359,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size (number of rows to return).
  * @param params.offset - `number | string` — Row offset into the full list.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueGames({ competition_code: '…', season_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueGames({ competition_code: 'E', season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueGames: Wrapper<Row[], EuroleagueGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -406,8 +406,8 @@ const PEOPLE_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size (number of rows to return).
  * @param params.offset - `number | string` — Row offset into the full list.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleaguePeople({ competition_code: '…', season_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleaguePeople({ competition_code: 'E', season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleaguePeople: Wrapper<Row[], EuroleaguePeopleParams> = (params: WrapperParams = {}) => callFlat(PEOPLE_DEF, params);
@@ -472,8 +472,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size (the capture used 3).
  * @param params.offset - `number | string` — Row offset into the full list.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (its columns depend on `mode`) (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleaguePlayerStats({ competition_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (its columns depend on `mode`) (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleaguePlayerStats({ competition_code: 'E', season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleaguePlayerStats: Wrapper<Row[], EuroleaguePlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -508,8 +508,8 @@ const ROUNDS_DEF: WrapperDef = {
  * @param params.competition_code - `number | string` — E = EuroLeague, U = EuroCup (see /competitions).
  * @param params.season_code - `number | string` — Competition code + start year, e.g. E2025 for 2025-26.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueRounds({ competition_code: '…', season_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueRounds({ competition_code: 'E', season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueRounds: Wrapper<Row[], EuroleagueRoundsParams> = (params: WrapperParams = {}) => callFlat(ROUNDS_DEF, params);
@@ -540,8 +540,8 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.competition_code - `number | string` — E = EuroLeague, U = EuroCup (see /competitions).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueSeasons({ competition_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueSeasons({ competition_code: 'E' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueSeasons: Wrapper<Row[], EuroleagueSeasonsParams> = (params: WrapperParams = {}) => callFlat(SEASONS_DEF, params);
@@ -586,8 +586,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.round - `number | string` — Round number within the season (the `round` field of /rounds); the standings are as of this round.
  * @param params.kind - `number | string` — Standings table: basicstandings (default), calendarstandings, streaks or aheadbehind; the columns depend on it (see Returns); optional; default `basicstandings`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (its columns depend on `kind`) (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueStandings({ competition_code: '…', season_code: '…', round: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (its columns depend on `kind`) (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueStandings({ competition_code: 'E', round: 1, season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueStandings: Wrapper<Row[], EuroleagueStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -652,8 +652,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size (the capture used 3).
  * @param params.offset - `number | string` — Row offset into the full list.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (its columns depend on `mode`) (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.euroleague.euroleagueTeamStats({ competition_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (its columns depend on `mode`) (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.euroleague.euroleagueTeamStats({ competition_code: 'E', season_code: 'E2025' });
  * @see https://js.sportsdataverse.org/docs/reference/euroleague#native-api--euroleague-competition-engine
  */
 export const euroleagueTeamStats: Wrapper<Row[], EuroleagueTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);

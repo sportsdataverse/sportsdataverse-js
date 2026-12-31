@@ -7,6 +7,8 @@ const kwArgs = (sigText: string, a: unknown[]): unknown[] => {
   const k = a.at(-1) instanceof Kw ? (a.pop() as Kw).v : null;
   return bind(sigText, a, k);
 };
+/** The nearest whole number, a half to the even one, as Python rounds. */
+const even = (x: number): number => (Math.abs(x % 1) === 0.5 ? 2 * Math.round(x / 2) : Math.round(x)) + 0;
 /** Days since 1970-01-01 of a proleptic Gregorian date. */
 function days(y: number, m: number, d: number): number {
   const t = new Date(0);
@@ -25,7 +27,7 @@ export class Timedelta {
   readonly us: number;
   constructor(...a: unknown[]) {
     const [d = 0, s = 0, us = 0, ms = 0, mi = 0, h = 0, w = 0] = kwArgs('days,seconds,microseconds,milliseconds,minutes,hours,weeks', a) as number[];
-    this.us = Math.round(d * DAY + s * 1e6 + us + ms * 1e3 + mi * 6e7 + h * 3600e6 + w * 7 * DAY);
+    this.us = even(d * DAY + s * 1e6 + us + ms * 1e3 + mi * 6e7 + h * 3600e6 + w * 7 * DAY);
   }
   static of(us: number): Timedelta {
     return new Timedelta(0, 0, us);
@@ -114,7 +116,10 @@ export class Timezone implements Zone {
   name(): string {
     return this.label ?? (this.off === 0 ? 'UTC' : `UTC${offsetText(this.off)}`);
   }
-  utcoffset(): unknown {
+  tzname(_dt?: unknown): string {
+    return this.name();
+  }
+  utcoffset(_dt?: unknown): unknown {
     return Timedelta.of(this.off);
   }
   __eq__(o: unknown): boolean {
@@ -443,7 +448,7 @@ export class Time implements Clock {
     return this.isoformat();
   }
   __repr__(): string {
-    return `datetime.time(${this.hour}, ${this.minute}${this.second ? `, ${this.second}` : ''})`;
+    return `datetime.time(${this.hour}, ${this.minute}${this.second || this.microsecond ? `, ${this.second}` : ''}${this.microsecond ? `, ${this.microsecond}` : ''})`;
   }
   __eq__(o: unknown): boolean {
     return o instanceof Time && o.us() === this.us();

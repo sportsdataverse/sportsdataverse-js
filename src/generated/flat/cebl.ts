@@ -52,8 +52,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season: the calendar year it is played in (May to August) = the sdv END year (2025 = the 2025 season). The CEBL's first season is 2019. A season with no data answers NoDataError.
  * @param params.team_id - `number | string` — CEBL team id (`team_id` in cebl_teams): limits the rows to that team; the rows echo it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblGames({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblGames({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblGames: Wrapper<Row[], CeblGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -90,8 +90,8 @@ const NEWS_DEF: WrapperDef = {
  * @param params.language - `number | string` — Required. Language code, e.g. `en`; every language tried answered an empty list.
  * @param params.team_source_id - `number | string` — CEBL team id: only that team's articles.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblNews({ language: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblNews({ language: 'en' });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblNews: Wrapper<Row[], CeblNewsParams> = (params: WrapperParams = {}) => callFlat(NEWS_DEF, params);
@@ -122,8 +122,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. CEBL player id (global across seasons and teams), e.g. 570965 (Javonte Smart); `player_id` in cebl_player_stats.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblPlayer({ player_id: 570965 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblPlayer: Wrapper<Row[], CeblPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -165,8 +165,8 @@ const PLAYER_GAMELOG_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. None = every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
  * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblPlayerGamelog({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblPlayerGamelog({ player_id: 570965, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblPlayerGamelog: Wrapper<Row[], CeblPlayerGamelogParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAMELOG_DEF, params);
@@ -220,8 +220,8 @@ const PLAYER_LEADERS_DEF: WrapperDef = {
  * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
  * @param params.team_id - `number | string` — CEBL team id (`team_id` in cebl_teams): limits the rows to that team; the rows echo it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblPlayerLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblPlayerLeaders({ mode: 'PER_GAME', season: 2025, statistics: 'POINTS,REBOUNDS,ASSISTS,TARGET_SCORES' });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblPlayerLeaders: Wrapper<Row[], CeblPlayerLeadersParams> = (params: WrapperParams = {}) => callFlat(PLAYER_LEADERS_DEF, params);
@@ -270,8 +270,8 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  * @param params.career_only - `boolean` — True returns the career row alone; False the per-season rows and the career row; default `false`.
  * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblPlayerSeasons({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblPlayerSeasons({ mode: 'PER_GAME', player_id: 570965 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblPlayerSeasons: Wrapper<Row[], CeblPlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
@@ -324,8 +324,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.segment - `number | string` — Game subset: HOME, AWAY, L7D (last 7 days), L5G (last 5 games), L10G (last 10 games), MAY, JUNE, JULY or AUGUST. None = all games. Values from the CEBL Stats Hub bundle.
  * @param params.team_id - `number | string` — CEBL team id (`team_id` in cebl_teams): limits the rows to that team; the rows echo it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblPlayerStats({ mode: 'PER_GAME', season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblPlayerStats: Wrapper<Row[], CeblPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -360,8 +360,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. CEBL team id of that season (`team_id` in cebl_standings), e.g. 20 (Ottawa BlackJacks).
  * @param params.season - `number | string` — Required. Season: the calendar year it is played in (May to August) = the sdv END year (2025 = the 2025 season). The CEBL's first season is 2019. A season with no data answers NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblRoster({ team_id: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblRoster({ season: 2025, team_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblRoster: Wrapper<Row[], CeblRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -387,7 +387,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.data.cebl.ca/seasons/`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cebl.ceblSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
@@ -419,8 +419,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season: the calendar year it is played in (May to August) = the sdv END year (2025 = the 2025 season). The CEBL's first season is 2019. A season with no data answers NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblStandings: Wrapper<Row[], CeblStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -478,8 +478,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.vs_team_id - `number | string` — CEBL team id of the opponent: only games against that team count.
  * @param params.vs_conference - `number | string` — EAST or WEST: only games against that conference's teams count.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cebl.ceblTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cebl.ceblTeamStats({ competition: 'REGULAR', mode: 'TOTALS', season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */
 export const ceblTeamStats: Wrapper<Row[], CeblTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -505,7 +505,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.data.cebl.ca/teams/`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cebl.ceblTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/cebl#native-api--cebl-stats-api
  */

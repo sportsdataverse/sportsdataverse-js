@@ -80,8 +80,8 @@ const BOX_INFO_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbBoxInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbBoxInfo({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbBoxInfo: Wrapper<Row[], AcbBoxInfoParams> = (params: WrapperParams = {}) => callFlat(BOX_INFO_DEF, params);
@@ -118,8 +118,8 @@ const BRACKET_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbBracket({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbBracket({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbBracket: Wrapper<Row[], AcbBracketParams> = (params: WrapperParams = {}) => callFlat(BRACKET_DEF, params);
@@ -156,8 +156,8 @@ const BRACKET_GAMES_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbBracketGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbBracketGames({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbBracketGames: Wrapper<Row[], AcbBracketGamesParams> = (params: WrapperParams = {}) => callFlat(BRACKET_GAMES_DEF, params);
@@ -194,8 +194,8 @@ const CALENDAR_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbCalendar({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbCalendar({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbCalendar: Wrapper<Row[], AcbCalendarParams> = (params: WrapperParams = {}) => callFlat(CALENDAR_DEF, params);
@@ -227,8 +227,8 @@ const CAREER_STINTS_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. ACB license number (integer): the person id everywhere (box score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbCareerStints({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbCareerStints({ player_id: 20209407 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbCareerStints: Wrapper<Row[], AcbCareerStintsParams> = (params: WrapperParams = {}) => callFlat(CAREER_STINTS_DEF, params);
@@ -260,8 +260,8 @@ const CAREER_TROPHIES_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. ACB license number (integer): the person id everywhere (box score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbCareerTrophies({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbCareerTrophies({ player_id: 20209407 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbCareerTrophies: Wrapper<Row[], AcbCareerTrophiesParams> = (params: WrapperParams = {}) => callFlat(CAREER_TROPHIES_DEF, params);
@@ -293,8 +293,8 @@ const CLUB_DATA_DEF: WrapperDef = {
  *
  * @param params.club_id - `number | string` — Required. ACB club id (integer), stable across seasons and sponsor names (2 = Barca, 9 = Real Madrid, 13 = Valencia Basket). Not the season-team `team_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbClubData({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbClubData({ club_id: 2 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbClubData: Wrapper<Row[], AcbClubDataParams> = (params: WrapperParams = {}) => callFlat(CLUB_DATA_DEF, params);
@@ -326,7 +326,7 @@ const COMPETITION_CURRENT_DEF: WrapperDef = {
  *
  * @param params.competition_ids - `number | string` — Competition id (1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10) or a list of ids for several. Omitted = 1, because the API sends an empty list without an id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.acb.acbCompetitionCurrent({});
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
@@ -359,7 +359,7 @@ const COMPETITION_EDITIONS_DEF: WrapperDef = {
  *
  * @param params.competition_ids - `number | string` — Competition id (1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10) or a list of ids for several. Omitted = 1, because the API sends an empty list without an id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.acb.acbCompetitionEditions({});
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
@@ -392,7 +392,7 @@ const COMPETITION_ROUNDS_DEF: WrapperDef = {
  *
  * @param params.competition_ids - `number | string` — Competition id (1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10) or a list of ids for several. Omitted = 1, because the API sends an empty list without an id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.acb.acbCompetitionRounds({});
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
@@ -425,7 +425,7 @@ const COMPETITION_WEEKS_DEF: WrapperDef = {
  *
  * @param params.competition_ids - `number | string` — Competition id (1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10) or a list of ids for several. Omitted = 1, because the API sends an empty list without an id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.acb.acbCompetitionWeeks({});
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
@@ -468,8 +468,8 @@ const CURRENT_ROSTER_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbCurrentRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbCurrentRoster({ club_id: 2, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbCurrentRoster: Wrapper<Row[], AcbCurrentRosterParams> = (params: WrapperParams = {}) => callFlat(CURRENT_ROSTER_DEF, params);
@@ -501,8 +501,8 @@ const LEAD_STATS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbLeadStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbLeadStats({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbLeadStats: Wrapper<Row[], AcbLeadStatsParams> = (params: WrapperParams = {}) => callFlat(LEAD_STATS_DEF, params);
@@ -534,8 +534,8 @@ const LEAD_TRACKER_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbLeadTracker({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbLeadTracker({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbLeadTracker: Wrapper<Row[], AcbLeadTrackerParams> = (params: WrapperParams = {}) => callFlat(LEAD_TRACKER_DEF, params);
@@ -572,8 +572,8 @@ const LEAGUE_ZONES_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbLeagueZones({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbLeagueZones({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbLeagueZones: Wrapper<Row[], AcbLeagueZonesParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_ZONES_DEF, params);
@@ -605,8 +605,8 @@ const LINEUP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbLineup({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbLineup({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbLineup: Wrapper<Row[], AcbLineupParams> = (params: WrapperParams = {}) => callFlat(LINEUP_DEF, params);
@@ -638,8 +638,8 @@ const MATCH_ADVANCED_STATS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbMatchAdvancedStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbMatchAdvancedStats({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbMatchAdvancedStats: Wrapper<Row[], AcbMatchAdvancedStatsParams> = (params: WrapperParams = {}) => callFlat(MATCH_ADVANCED_STATS_DEF, params);
@@ -671,8 +671,8 @@ const MATCH_HEADER_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbMatchHeader({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbMatchHeader({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbMatchHeader: Wrapper<Row[], AcbMatchHeaderParams> = (params: WrapperParams = {}) => callFlat(MATCH_HEADER_DEF, params);
@@ -704,8 +704,8 @@ const MATCH_LEADERS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbMatchLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbMatchLeaders({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbMatchLeaders: Wrapper<Row[], AcbMatchLeadersParams> = (params: WrapperParams = {}) => callFlat(MATCH_LEADERS_DEF, params);
@@ -747,8 +747,8 @@ const MATCHLIST_DEF: WrapperDef = {
  * @param params.round_id - `number | string` — Round id (integer): global across seasons, not the round number (6017 = Liga 2026-27 round 3). List them with `acb_competition_rounds` or `acb_calendar`. Omitted = the current (or last) round.
  * @param params.week_id - `number | string` — Week id (integer): global across seasons (2989 = the week of 2026-10-10). List them with `acb_competition_weeks`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbMatchlist({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbMatchlist({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbMatchlist: Wrapper<Row[], AcbMatchlistParams> = (params: WrapperParams = {}) => callFlat(MATCHLIST_DEF, params);
@@ -795,8 +795,8 @@ const NEXT_MATCHES_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbNextMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbNextMatches({ club_id: 2, number_of_matches: 5 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbNextMatches: Wrapper<Row[], AcbNextMatchesParams> = (params: WrapperParams = {}) => callFlat(NEXT_MATCHES_DEF, params);
@@ -828,8 +828,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPbp({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPbp: Wrapper<Row[], AcbPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -861,8 +861,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPeriodScores({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPeriodScores({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPeriodScores: Wrapper<Row[], AcbPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -899,8 +899,8 @@ const PLAYER_ADVANCED_STATS_DEF: WrapperDef = {
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.player_id - `number | string` — Required. ACB license number (integer): the person id everywhere (box score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPlayerAdvancedStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPlayerAdvancedStats({ match_id: 105401, player_id: 20212243 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPlayerAdvancedStats: Wrapper<Row[], AcbPlayerAdvancedStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_ADVANCED_STATS_DEF, params);
@@ -932,8 +932,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPlayerBox({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPlayerBox: Wrapper<Row[], AcbPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -965,8 +965,8 @@ const PLAYER_DATA_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. ACB license number (integer): the person id everywhere (box score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPlayerData({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPlayerData({ player_id: 20209407 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPlayerData: Wrapper<Row[], AcbPlayerDataParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DATA_DEF, params);
@@ -1003,8 +1003,8 @@ const PLAYER_MATCHES_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. ACB license number (integer): the person id everywhere (box score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPlayerMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPlayerMatches({ player_id: 20209407, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPlayerMatches: Wrapper<Row[], AcbPlayerMatchesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_MATCHES_DEF, params);
@@ -1046,8 +1046,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year used as an UPPER bound: the rows keep the seasons up to this one (2026 drops the 2026-27 row). Omitted = all seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPlayerStats({ player_id: 20209407 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPlayerStats: Wrapper<Row[], AcbPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -1089,8 +1089,8 @@ const PLAYER_TOTALS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year used as an UPPER bound for the career rows. Omitted = all seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbPlayerTotals({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbPlayerTotals({ player_id: 20209407 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbPlayerTotals: Wrapper<Row[], AcbPlayerTotalsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_TOTALS_DEF, params);
@@ -1122,8 +1122,8 @@ const QUICKFACTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbQuickfacts({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbQuickfacts({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbQuickfacts: Wrapper<Row[], AcbQuickfactsParams> = (params: WrapperParams = {}) => callFlat(QUICKFACTS_DEF, params);
@@ -1175,8 +1175,8 @@ const ROUND_MATCHES_DEF: WrapperDef = {
  * @param params.week_id - `number | string` — Week id (integer): global across seasons (2989 = the week of 2026-10-10). List them with `acb_competition_weeks`.
  * @param params.is_round_selected - `boolean` — With week_id: false = the games played that week across rounds; true resolves the week to one round.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbRoundMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbRoundMatches({ round_id: 6017, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbRoundMatches: Wrapper<Row[], AcbRoundMatchesParams> = (params: WrapperParams = {}) => callFlat(ROUND_MATCHES_DEF, params);
@@ -1213,8 +1213,8 @@ const SEARCH_DEF: WrapperDef = {
  * @param params.search_term - `number | string` — Required. Name fragment (accent-insensitive on the player rows); a blank term is refused.
  * @param params.limit - `number | string` — Maximum results per kind (players, teams, coaches).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbSearch({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbSearch({ limit: 5, search_term: 'tavares' });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbSearch: Wrapper<Row[], AcbSearchParams> = (params: WrapperParams = {}) => callFlat(SEARCH_DEF, params);
@@ -1246,8 +1246,8 @@ const SEASON_LEADERS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbSeasonLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbSeasonLeaders({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbSeasonLeaders: Wrapper<Row[], AcbSeasonLeadersParams> = (params: WrapperParams = {}) => callFlat(SEASON_LEADERS_DEF, params);
@@ -1279,8 +1279,8 @@ const SERIE_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbSerie({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbSerie({ match_id: 17718 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbSerie: Wrapper<Row[], AcbSerieParams> = (params: WrapperParams = {}) => callFlat(SERIE_DEF, params);
@@ -1312,8 +1312,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbShots({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbShots: Wrapper<Row[], AcbShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -1355,8 +1355,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.round_id - `number | string` — Standings after this round. Round id (integer): global across seasons, not the round number (6017 = Liga 2026-27 round 3). List them with `acb_competition_rounds` or `acb_calendar`. Omitted = the current (or last) round.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbStandings({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbStandings: Wrapper<Row[], AcbStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -1398,8 +1398,8 @@ const STANDINGS_ROUNDS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.round_id - `number | string` — Standings after this round. Round id (integer): global across seasons, not the round number (6017 = Liga 2026-27 round 3). List them with `acb_competition_rounds` or `acb_calendar`. Omitted = the current (or last) round.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbStandingsRounds({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbStandingsRounds({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbStandingsRounds: Wrapper<Row[], AcbStandingsRoundsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_ROUNDS_DEF, params);
@@ -1431,8 +1431,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeamBox({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeamBox: Wrapper<Row[], AcbTeamBoxParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_DEF, params);
@@ -1464,8 +1464,8 @@ const TEAM_COMPARISON_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. ACB match id (integer), one global sequence for every competition: legacy ids (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeamComparison({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeamComparison({ match_id: 105401 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeamComparison: Wrapper<Row[], AcbTeamComparisonParams> = (params: WrapperParams = {}) => callFlat(TEAM_COMPARISON_DEF, params);
@@ -1512,8 +1512,8 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeamLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeamLeaders({ club_id: 2, number_of_players: 3, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeamLeaders: Wrapper<Row[], AcbTeamLeadersParams> = (params: WrapperParams = {}) => callFlat(TEAM_LEADERS_DEF, params);
@@ -1555,8 +1555,8 @@ const TEAM_MATCHES_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeamMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeamMatches({ club_id: 2, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeamMatches: Wrapper<Row[], AcbTeamMatchesParams> = (params: WrapperParams = {}) => callFlat(TEAM_MATCHES_DEF, params);
@@ -1588,8 +1588,8 @@ const TEAM_RECORDS_DEF: WrapperDef = {
  *
  * @param params.club_id - `number | string` — Required. ACB club id (integer), stable across seasons and sponsor names (2 = Barca, 9 = Real Madrid, 13 = Valencia Basket). Not the season-team `team_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeamRecords({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeamRecords({ club_id: 2 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeamRecords: Wrapper<Row[], AcbTeamRecordsParams> = (params: WrapperParams = {}) => callFlat(TEAM_RECORDS_DEF, params);
@@ -1631,8 +1631,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeamStats({ club_id: 2, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeamStats: Wrapper<Row[], AcbTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -1674,8 +1674,8 @@ const TEAM_TOTALS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeamTotals({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeamTotals({ club_id: 2, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeamTotals: Wrapper<Row[], AcbTeamTotalsParams> = (params: WrapperParams = {}) => callFlat(TEAM_TOTALS_DEF, params);
@@ -1712,8 +1712,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10 Minicopa Endesa (youth). Omitted = the API's default competition.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984). `acb_runtime` sends the API's `editionId` = season - 1936. Omitted = the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.acb.acbTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.acb.acbTeams({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/acb#native-api--acb-liga-endesa
  */
 export const acbTeams: Wrapper<Row[], AcbTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

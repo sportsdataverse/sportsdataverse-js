@@ -47,8 +47,8 @@ const FACEOFFS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in icehl_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlFaceoffs({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlFaceoffs({ match_id: 8161 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlFaceoffs: Wrapper<Row[], IcehlFaceoffsParams> = (params: WrapperParams = {}) => callFlat(FACEOFFS_DEF, params);
@@ -80,8 +80,8 @@ const GAME_CENTER_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in icehl_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlGameCenter({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlGameCenter({ match_id: 8161 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlGameCenter: Wrapper<Row[], IcehlGameCenterParams> = (params: WrapperParams = {}) => callFlat(GAME_CENTER_DEF, params);
@@ -113,8 +113,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in icehl_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlGameInfo({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlGameInfo({ match_id: 8161 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlGameInfo: Wrapper<Row[], IcehlGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -146,8 +146,8 @@ const GOALIE_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in icehl_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlGoalieBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlGoalieBox({ match_id: 8161 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlGoalieBox: Wrapper<Row[], IcehlGoalieBoxParams> = (params: WrapperParams = {}) => callFlat(GOALIE_BOX_DEF, params);
@@ -179,8 +179,8 @@ const LEAGUE_PART_PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.league_part_id - `number | string` — League part id, one stage of a competition (league_part_id in icehl_schedule).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlLeaguePartPlayerStats({ league_part_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlLeaguePartPlayerStats({ league_part_id: 56 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlLeaguePartPlayerStats: Wrapper<Row[], IcehlLeaguePartPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_PART_PLAYER_STATS_DEF, params);
@@ -212,8 +212,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in icehl_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlPbp({ match_id: 8161 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlPbp: Wrapper<Row[], IcehlPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -249,8 +249,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in icehl_schedule). Not the league website's game id.
  * @param params.team_id - `number | string` — Team id (per-bucket team key space: home_id / guest_id in icehl_schedule).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlPlayerBox({ match_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlPlayerBox({ match_id: 8161, team_id: 4 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlPlayerBox: Wrapper<Row[], IcehlPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -288,8 +288,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = ICE Hockey League, regular season and playoffs in one file (split them by league_part_name); 2 = pre-season (2025/26 on); optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlSchedule({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlSchedule: Wrapper<Row[], IcehlScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -321,8 +321,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in icehl_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlShots({ match_id: 8161 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlShots: Wrapper<Row[], IcehlShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -360,8 +360,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = ICE Hockey League, regular season and playoffs in one file (split them by league_part_name); 2 = pre-season (2025/26 on); optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlStandings({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlStandings: Wrapper<Row[], IcehlStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -403,8 +403,8 @@ const TEAM_PLAYER_STATS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Competition id. 1 = ICE Hockey League, regular season and playoffs in one file (split them by league_part_name); 2 = pre-season (2025/26 on); optional; default `1`.
  * @param params.team_id - `number | string` — Team id (per-bucket team key space: home_id / guest_id in icehl_schedule).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlTeamPlayerStats({ season: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlTeamPlayerStats({ league_id: 1, season: 2027, team_id: 4 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlTeamPlayerStats: Wrapper<Row[], IcehlTeamPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYER_STATS_DEF, params);
@@ -442,8 +442,8 @@ const TOP_SCORERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = ICE Hockey League, regular season and playoffs in one file (split them by league_part_name); 2 = pre-season (2025/26 on); optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.icehl.icehlTopScorers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.icehl.icehlTopScorers({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/icehl#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const icehlTopScorers: Wrapper<Row[], IcehlTopScorersParams> = (params: WrapperParams = {}) => callFlat(TOP_SCORERS_DEF, params);

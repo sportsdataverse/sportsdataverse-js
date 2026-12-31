@@ -730,6 +730,7 @@
       "parsers": "hockey.khl.khl_rest_parsers",
       "runtime": "hockey.khl.khl_runtime",
       "wrappers": "hockey.khl.khl_rest",
+      "note": "Needs the optional package `impit` (`npm install impit`): khl.ru refuses clients whose TLS handshake is not a browser's",
       "namespace": "khl",
       "label": "KHL (site REST + webcaster API)",
       "home": "https://www.khl.ru",

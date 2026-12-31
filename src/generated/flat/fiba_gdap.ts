@@ -71,8 +71,8 @@ const AWARDS_DEF: WrapperDef = {
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.discipline_format - `number | string` — Optional; the site passes its discipline format. 5x5 answers the same as omitting it (verified on awards and rosters).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapAwards({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapAwards({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapAwards: Wrapper<Row[], FibaGdapAwardsParams> = (params: WrapperParams = {}) => callFlat(AWARDS_DEF, params);
@@ -104,8 +104,8 @@ const COMPETITION_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapCompetition({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapCompetition({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapCompetition: Wrapper<Row[], FibaGdapCompetitionParams> = (params: WrapperParams = {}) => callFlat(COMPETITION_DEF, params);
@@ -147,8 +147,8 @@ const EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season key: the END year for club competitions (BCL 2024-25 = 2025), the event year for national-team events (World Cup 2023 = 2023); qualifiers carry the TARGET tournament year (World Cup 2027 qualifiers played in 2025 = 2027). Sent unchanged. First season, inclusive; omitted = no lower bound.
  * @param params.to_season - `number | string` — Last season, inclusive (same key as season). Omitted with season given = the same season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapEditions({ family_id: 201, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapEditions: Wrapper<Row[], FibaGdapEditionsParams> = (params: WrapperParams = {}) => callFlat(EDITIONS_DEF, params);
@@ -180,8 +180,8 @@ const FEDERATION_GAMES_DEF: WrapperDef = {
  *
  * @param params.federation_id - `number | string` — Required. Federation organisationId, stable across competitions (64 = Germany; teamA.organisationId).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapFederationGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapFederationGames({ federation_id: 64 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapFederationGames: Wrapper<Row[], FibaGdapFederationGamesParams> = (params: WrapperParams = {}) => callFlat(FEDERATION_GAMES_DEF, params);
@@ -225,8 +225,8 @@ const FEDERATION_RANKING_DEF: WrapperDef = {
  * @param params.zone_id - `number | string` — Ranking zone id from getgdaprankingzones (1 = World, 2 = Africa, 3 = Americas, 4 = Asia, 5 = Europe); default `1`.
  * @param params.as_of_date - `number | string` — Ranking as of this date, ISO 8601: the latest ranking published on or before it (2026-03-10 answers the 2026-03-03 ranking). Omitted = the latest ranking.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapFederationRanking({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapFederationRanking({ as_of_date: '2025-09-15', category: 'men', zone_id: 1 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapFederationRanking: Wrapper<Row[], FibaGdapFederationRankingParams> = (params: WrapperParams = {}) => callFlat(FEDERATION_RANKING_DEF, params);
@@ -261,8 +261,8 @@ const FINAL_STANDINGS_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapFinalStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapFinalStandings({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapFinalStandings: Wrapper<Row[], FibaGdapFinalStandingsParams> = (params: WrapperParams = {}) => callFlat(FINAL_STANDINGS_DEF, params);
@@ -294,8 +294,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FIBA game id (global GDAP key space): gameId of a schedule row; the <gameId> of a game page URL.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapGame({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapGame({ game_id: 100720 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapGame: Wrapper<Row[], FibaGdapGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -327,8 +327,8 @@ const GAME_OFFICIALS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FIBA game id (global GDAP key space): gameId of a schedule row; the <gameId> of a game page URL.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapGameOfficials({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapGameOfficials({ game_id: 100720 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapGameOfficials: Wrapper<Row[], FibaGdapGameOfficialsParams> = (params: WrapperParams = {}) => callFlat(GAME_OFFICIALS_DEF, params);
@@ -360,8 +360,8 @@ const GAME_PERIODS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FIBA game id (global GDAP key space): gameId of a schedule row; the <gameId> of a game page URL.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapGamePeriods({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapGamePeriods({ game_id: 100720 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapGamePeriods: Wrapper<Row[], FibaGdapGamePeriodsParams> = (params: WrapperParams = {}) => callFlat(GAME_PERIODS_DEF, params);
@@ -398,8 +398,8 @@ const GAMES_BETWEEN_DEF: WrapperDef = {
  * @param params.date_from - `number | string` — Required. Window start as YYYY-MM-DD, compared with the venue-local gameDateTime (not UTC).
  * @param params.date_to - `number | string` — Required. Window end as YYYY-MM-DD, EXCLUSIVE (date_from = date_to returns nothing).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapGamesBetween({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapGamesBetween({ date_from: '2023-09-08', date_to: '2023-09-11' });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapGamesBetween: Wrapper<Row[], FibaGdapGamesBetweenParams> = (params: WrapperParams = {}) => callFlat(GAMES_BETWEEN_DEF, params);
@@ -439,8 +439,8 @@ const GATEWAY_COMPETITION_IDS_DEF: WrapperDef = {
  * @param params.start_date - `number | string` — Required. Window start as YYYY-MM-DD.
  * @param params.end_date - `number | string` — Required. Window end as YYYY-MM-DD.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapGatewayCompetitionIds({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapGatewayCompetitionIds({ end_date: '2025-01-16', start_date: '2025-01-14' });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapGatewayCompetitionIds: Wrapper<Row[], FibaGdapGatewayCompetitionIdsParams> = (params: WrapperParams = {}) => callFlat(GATEWAY_COMPETITION_IDS_DEF, params);
@@ -487,8 +487,8 @@ const GATEWAY_FEDERATION_RANKING_DEF: WrapperDef = {
  * @param params.zone_id - `number | string` — federationRanking: ranking zone id (= zoneRankingId); default `1`.
  * @param params.as_of_date - `number | string` — Ranking as of this date, ISO 8601: the latest ranking published on or before it (2026-03-10 answers the 2026-03-03 ranking). Omitted = the latest ranking.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapGatewayFederationRanking({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapGatewayFederationRanking({ as_of_date: '2025-09-15', gender: 'men', zone_id: 1 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapGatewayFederationRanking: Wrapper<Row[], FibaGdapGatewayFederationRankingParams> = (params: WrapperParams = {}) => callFlat(GATEWAY_FEDERATION_RANKING_DEF, params);
@@ -520,8 +520,8 @@ const MEDAL_COUNT_DEF: WrapperDef = {
  *
  * @param params.family_id - `number | string` — Required. Competition family id (competitionMarketingName.competitionMarketingNameId): 201 = World Cup, 320 = men's Olympics, 306 = Women's World Cup, 112 = BCL tier 1, 211 = EuroLeague Women.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapMedalCount({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapMedalCount({ family_id: 201 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapMedalCount: Wrapper<Row[], FibaGdapMedalCountParams> = (params: WrapperParams = {}) => callFlat(MEDAL_COUNT_DEF, params);
@@ -547,7 +547,7 @@ const NATIONAL_TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://digital-api.fiba.basketball/hapi/getgdapnationalteams`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.fiba.fibaGdapNationalTeams({});
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
@@ -586,8 +586,8 @@ const NOMINATIONS_DEF: WrapperDef = {
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.level - `number | string` — competition = officials nominated for the whole competition (the only value the site sends); default `competition`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapNominations({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapNominations({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapNominations: Wrapper<Row[], FibaGdapNominationsParams> = (params: WrapperParams = {}) => callFlat(NOMINATIONS_DEF, params);
@@ -624,8 +624,8 @@ const PLAYER_GAME_STATS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. FIBA person id (global): personId of a roster row, pId in play-by-play, P_<id> in the game-page box.
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapPlayerGameStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapPlayerGameStats({ comp: 208182, player_id: 211501 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapPlayerGameStats: Wrapper<Row[], FibaGdapPlayerGameStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAME_STATS_DEF, params);
@@ -662,8 +662,8 @@ const PLAYER_INFO_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. FIBA person id (global): personId of a roster row, pId in play-by-play, P_<id> in the game-page box.
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapPlayerInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapPlayerInfo({ comp: 208182, player_id: 211501 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapPlayerInfo: Wrapper<Row[], FibaGdapPlayerInfoParams> = (params: WrapperParams = {}) => callFlat(PLAYER_INFO_DEF, params);
@@ -700,8 +700,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. FIBA person id (global): personId of a roster row, pId in play-by-play, P_<id> in the game-page box.
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapPlayerStats({ comp: 208182, player_id: 211501 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapPlayerStats: Wrapper<Row[], FibaGdapPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -727,7 +727,7 @@ const RANKING_ZONES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://digital-api.fiba.basketball/hapi/getgdaprankingzones`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.fiba.fibaGdapRankingZones({});
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
@@ -765,8 +765,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. Competition team id: one per team per competition (teamA.teamId of a game row; Germany is 279569 at the 2023 World Cup and 281545 at Paris 2024). Not the federation organisationId.
  * @param params.discipline_format - `number | string` — Optional; the site passes its discipline format. 5x5 answers the same as omitting it (verified on awards and rosters).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapRoster({ team_id: 279569 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapRoster: Wrapper<Row[], FibaGdapRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -803,8 +803,8 @@ const ROSTER_COACHES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. Competition team id: one per team per competition (teamA.teamId of a game row; Germany is 279569 at the 2023 World Cup and 281545 at Paris 2024). Not the federation organisationId.
  * @param params.discipline_format - `number | string` — Optional; the site passes its discipline format. 5x5 answers the same as omitting it (verified on awards and rosters).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapRosterCoaches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapRosterCoaches({ team_id: 279569 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapRosterCoaches: Wrapper<Row[], FibaGdapRosterCoachesParams> = (params: WrapperParams = {}) => callFlat(ROSTER_COACHES_DEF, params);
@@ -836,8 +836,8 @@ const ROSTER_LATEST_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Required. Competition team id: one per team per competition (teamA.teamId of a game row; Germany is 279569 at the 2023 World Cup and 281545 at Paris 2024). Not the federation organisationId.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapRosterLatest({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapRosterLatest({ team_id: 282183 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapRosterLatest: Wrapper<Row[], FibaGdapRosterLatestParams> = (params: WrapperParams = {}) => callFlat(ROSTER_LATEST_DEF, params);
@@ -869,8 +869,8 @@ const ROUND_GAMEDAYS_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapRoundGamedays({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapRoundGamedays({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapRoundGamedays: Wrapper<Row[], FibaGdapRoundGamedaysParams> = (params: WrapperParams = {}) => callFlat(ROUND_GAMEDAYS_DEF, params);
@@ -902,8 +902,8 @@ const ROUND_STANDINGS_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapRoundStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapRoundStandings({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapRoundStandings: Wrapper<Row[], FibaGdapRoundStandingsParams> = (params: WrapperParams = {}) => callFlat(ROUND_STANDINGS_DEF, params);
@@ -935,8 +935,8 @@ const ROUNDS_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapRounds({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapRounds({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapRounds: Wrapper<Row[], FibaGdapRoundsParams> = (params: WrapperParams = {}) => callFlat(ROUNDS_DEF, params);
@@ -968,8 +968,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapSchedule({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapSchedule: Wrapper<Row[], FibaGdapScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -1001,8 +1001,8 @@ const TEAM_GAMES_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Required. Competition team id: one per team per competition (teamA.teamId of a game row; Germany is 279569 at the 2023 World Cup and 281545 at Paris 2024). Not the federation organisationId.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapTeamGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapTeamGames({ team_id: 279569 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapTeamGames: Wrapper<Row[], FibaGdapTeamGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_GAMES_DEF, params);
@@ -1034,8 +1034,8 @@ const TEAM_PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Required. Competition team id: one per team per competition (teamA.teamId of a game row; Germany is 279569 at the 2023 World Cup and 281545 at Paris 2024). Not the federation organisationId.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapTeamPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapTeamPlayerStats({ team_id: 279569 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapTeamPlayerStats: Wrapper<Row[], FibaGdapTeamPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYER_STATS_DEF, params);
@@ -1067,8 +1067,8 @@ const TEAM_STAFF_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapTeamStaff({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapTeamStaff({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapTeamStaff: Wrapper<Row[], FibaGdapTeamStaffParams> = (params: WrapperParams = {}) => callFlat(TEAM_STAFF_DEF, params);
@@ -1100,8 +1100,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Required. Competition team id: one per team per competition (teamA.teamId of a game row; Germany is 279569 at the 2023 World Cup and 281545 at Paris 2024). Not the federation organisationId.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapTeamStats({ team_id: 279569 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapTeamStats: Wrapper<Row[], FibaGdapTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -1136,8 +1136,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.comp - `number | string` — Required. FIBA competition id (GDAP key space), one per edition: competition.competitionId of any game row (208182 = World Cup 2023, 208722 = Paris 2024 men, 208850 = BCL 2024-25). Find it with fiba_gdap_editions or fiba_gdap_games_between.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaGdapTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaGdapTeams({ comp: 208182 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaGdapTeams: Wrapper<Row[], FibaGdapTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

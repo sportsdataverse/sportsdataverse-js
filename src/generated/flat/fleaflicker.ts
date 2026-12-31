@@ -64,8 +64,8 @@ const BOXSCORE_DEF: WrapperDef = {
  * @param params.sport - `number | string` — `NFL`, `MLB`, `NBA` or `NHL`. A league id belongs to one sport; default `NFL`.
  * @param params.period - `number | string` — Week of an NFL season, day of the others; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerBoxscore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerBoxscore({ game_id: 47213790, league_id: 206154 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerBoxscore: Wrapper<Row[], FleaflickerBoxscoreParams> = (params: WrapperParams = {}) => callFlat(BOXSCORE_DEF, params);
@@ -108,8 +108,8 @@ const CATEGORY_STANDINGS_DEF: WrapperDef = {
  * @param params.sport - `number | string` — `NFL`, `MLB`, `NBA` or `NHL`. A league id belongs to one sport; default `NFL`.
  * @param params.season - `number | string` — Season (YYYY); omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerCategoryStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerCategoryStandings({ league_id: 21579, season: 2019, sport: 'MLB' });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerCategoryStandings: Wrapper<Row[], FleaflickerCategoryStandingsParams> = (params: WrapperParams = {}) => callFlat(CATEGORY_STANDINGS_DEF, params);
@@ -157,8 +157,8 @@ const DRAFT_BOARD_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY); omitted, the current one.
  * @param params.draft_number - `number | string` — Which of the season's drafts, from 1; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerDraftBoard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerDraftBoard({ league_id: 12100, season: 2026, sport: 'NHL' });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerDraftBoard: Wrapper<Row[], FleaflickerDraftBoardParams> = (params: WrapperParams = {}) => callFlat(DRAFT_BOARD_DEF, params);
@@ -216,8 +216,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.free_agents_only - `boolean` — True for only the players no team has.
  * @param params.offset - `number | string` — Rows to skip. The raw answer's `resultOffsetNext` is the next page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerPlayers({ league_id: 206154, name: 'Allen' });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerPlayers: Wrapper<Row[], FleaflickerPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -270,8 +270,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY); omitted, the current one.
  * @param params.period - `number | string` — Week of an NFL season, day of the others; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerRoster({ league_id: 206154, team_id: 1373501 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerRoster: Wrapper<Row[], FleaflickerRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -309,8 +309,8 @@ const ROSTER_POSITIONS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Fleaflicker league id.
  * @param params.sport - `number | string` — `NFL`, `MLB`, `NBA` or `NHL`. A league id belongs to one sport; default `NFL`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerRosterPositions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerRosterPositions({ league_id: 206154 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerRosterPositions: Wrapper<Row[], FleaflickerRosterPositionsParams> = (params: WrapperParams = {}) => callFlat(ROSTER_POSITIONS_DEF, params);
@@ -361,8 +361,8 @@ const ROSTERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY); omitted, the current one.
  * @param params.period - `number | string` — Week of an NFL season, day of the others; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerRosters({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerRosters({ league_id: 206154 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerRosters: Wrapper<Row[], FleaflickerRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
@@ -400,8 +400,8 @@ const RULES_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Fleaflicker league id.
  * @param params.sport - `number | string` — `NFL`, `MLB`, `NBA` or `NHL`. A league id belongs to one sport; default `NFL`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerRules({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerRules({ league_id: 206154 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerRules: Wrapper<Row[], FleaflickerRulesParams> = (params: WrapperParams = {}) => callFlat(RULES_DEF, params);
@@ -449,8 +449,8 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY); omitted, the current one.
  * @param params.period - `number | string` — Week of an NFL season, day of the others; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerScoreboard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerScoreboard({ league_id: 206154, period: 5 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerScoreboard: Wrapper<Row[], FleaflickerScoreboardParams> = (params: WrapperParams = {}) => callFlat(SCOREBOARD_DEF, params);
@@ -493,8 +493,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.sport - `number | string` — `NFL`, `MLB`, `NBA` or `NHL`. A league id belongs to one sport; default `NFL`.
  * @param params.season - `number | string` — Season (YYYY); omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerStandings({ league_id: 206154 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerStandings: Wrapper<Row[], FleaflickerStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -537,8 +537,8 @@ const TEAM_PICKS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Fleaflicker team id, from `fleaflicker_standings()`.
  * @param params.sport - `number | string` — `NFL`, `MLB`, `NBA` or `NHL`. A league id belongs to one sport; default `NFL`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerTeamPicks({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerTeamPicks({ league_id: 206154, team_id: 1373501 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerTeamPicks: Wrapper<Row[], FleaflickerTeamPicksParams> = (params: WrapperParams = {}) => callFlat(TEAM_PICKS_DEF, params);
@@ -587,8 +587,8 @@ const TRADES_DEF: WrapperDef = {
  * @param params.status - `number | string` — `TRADES_COMPLETED` or `TRADES_UNDER_REVIEW`; default `TRADES_COMPLETED`.
  * @param params.offset - `number | string` — Rows to skip. The raw answer's `resultOffsetNext` is the next page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerTrades({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerTrades({ league_id: 206154 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerTrades: Wrapper<Row[], FleaflickerTradesParams> = (params: WrapperParams = {}) => callFlat(TRADES_DEF, params);
@@ -636,8 +636,8 @@ const TRANSACTIONS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Only this team.
  * @param params.offset - `number | string` — Rows to skip. The raw answer's `resultOffsetNext` is the next page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fleaflicker.fleaflickerTransactions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fleaflicker.fleaflickerTransactions({ league_id: 206154 });
  * @see https://js.sportsdataverse.org/docs/reference/fleaflicker#native-api--fleaflicker-api
  */
 export const fleaflickerTransactions: Wrapper<Row[], FleaflickerTransactionsParams> = (params: WrapperParams = {}) => callFlat(TRANSACTIONS_DEF, params);

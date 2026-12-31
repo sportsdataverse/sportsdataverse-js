@@ -55,7 +55,7 @@ const CIRCUITS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.f1.f1Circuits({});
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
@@ -98,8 +98,8 @@ const CONSTRUCTOR_STANDINGS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1ConstructorStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1ConstructorStandings({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1ConstructorStandings: Wrapper<Row[], F1ConstructorStandingsParams> = (params: WrapperParams = {}) => callFlat(CONSTRUCTOR_STANDINGS_DEF, params);
@@ -141,8 +141,8 @@ const CONSTRUCTORS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Constructors({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Constructors({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Constructors: Wrapper<Row[], F1ConstructorsParams> = (params: WrapperParams = {}) => callFlat(CONSTRUCTORS_DEF, params);
@@ -184,8 +184,8 @@ const DRIVER_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Driver({ driver_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Driver({ driver_id: 'max_verstappen' });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Driver: Wrapper<Row[], F1DriverParams> = (params: WrapperParams = {}) => callFlat(DRIVER_DEF, params);
@@ -227,8 +227,8 @@ const DRIVER_STANDINGS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1DriverStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1DriverStandings({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1DriverStandings: Wrapper<Row[], F1DriverStandingsParams> = (params: WrapperParams = {}) => callFlat(DRIVER_STANDINGS_DEF, params);
@@ -270,8 +270,8 @@ const DRIVERS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Drivers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Drivers({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Drivers: Wrapper<Row[], F1DriversParams> = (params: WrapperParams = {}) => callFlat(DRIVERS_DEF, params);
@@ -317,8 +317,8 @@ const LAPS_PAGE_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1LapsPage({ season: '…', round: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1LapsPage({ round: 1, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1LapsPage: Wrapper<Row[], F1LapsPageParams> = (params: WrapperParams = {}) => callFlat(LAPS_PAGE_DEF, params);
@@ -364,8 +364,8 @@ const PITSTOPS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Pitstops({ season: '…', round: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Pitstops({ round: 1, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Pitstops: Wrapper<Row[], F1PitstopsParams> = (params: WrapperParams = {}) => callFlat(PITSTOPS_DEF, params);
@@ -411,8 +411,8 @@ const QUALIFYING_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Qualifying({ season: '…', round: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Qualifying({ round: 1, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Qualifying: Wrapper<Row[], F1QualifyingParams> = (params: WrapperParams = {}) => callFlat(QUALIFYING_DEF, params);
@@ -458,8 +458,8 @@ const RACE_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Race({ season: '…', round: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Race({ round: 1, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Race: Wrapper<Row[], F1RaceParams> = (params: WrapperParams = {}) => callFlat(RACE_DEF, params);
@@ -505,8 +505,8 @@ const RESULTS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Results({ season: '…', round: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Results({ round: 1, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Results: Wrapper<Row[], F1ResultsParams> = (params: WrapperParams = {}) => callFlat(RESULTS_DEF, params);
@@ -548,8 +548,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Schedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Schedule({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Schedule: Wrapper<Row[], F1ScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -586,7 +586,7 @@ const SEASONS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.f1.f1Seasons({});
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
@@ -633,8 +633,8 @@ const SPRINT_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.f1Sprint({ season: '…', round: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.f1Sprint({ round: 5, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */
 export const f1Sprint: Wrapper<Row[], F1SprintParams> = (params: WrapperParams = {}) => callFlat(SPRINT_DEF, params);
@@ -671,7 +671,7 @@ const STATUS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. Default 30, maximum 100 (a larger value is clamped to 100 and echoed in `MRData.limit`).
  * @param params.offset - `number | string` — Rows to skip (paging on the innermost rows counted by `MRData.total`). Default 0.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.f1.f1Status({});
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--jolpica-f1-api-ergast-compatible
  */

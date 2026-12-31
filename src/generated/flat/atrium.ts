@@ -70,8 +70,8 @@ const BOX_SCORE_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Game UUID (fixture_id in atrium_fixtures), e.g. 0dc631bd-c34c-11f1-8d16-4d5a21afb79d.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumBoxScore({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumBoxScore({ fixture_id: '0dc631bd-c34c-11f1-8d16-4d5a21afb79d', website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumBoxScore: Wrapper<Row[], AtriumBoxScoreParams> = (params: WrapperParams = {}) => callFlat(BOX_SCORE_DEF, params);
@@ -113,8 +113,8 @@ const COMPETITION_PLAYER_STATS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons); required, e.g. 3f4064bb-51ad-11f0-aaaf-2923c944b404.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumCompetitionPlayerStats({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumCompetitionPlayerStats({ competition_id: '3f4064bb-51ad-11f0-aaaf-2923c944b404', website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumCompetitionPlayerStats: Wrapper<Row[], AtriumCompetitionPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(COMPETITION_PLAYER_STATS_DEF, params);
@@ -156,8 +156,8 @@ const COMPETITION_TEAM_STATS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons); required, e.g. 3f4064bb-51ad-11f0-aaaf-2923c944b404.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumCompetitionTeamStats({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumCompetitionTeamStats({ competition_id: '3f4064bb-51ad-11f0-aaaf-2923c944b404', website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumCompetitionTeamStats: Wrapper<Row[], AtriumCompetitionTeamStatsParams> = (params: WrapperParams = {}) => callFlat(COMPETITION_TEAM_STATS_DEF, params);
@@ -202,8 +202,8 @@ const FIXTURE_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Game UUID (fixture_id in atrium_fixtures), e.g. 0dc631bd-c34c-11f1-8d16-4d5a21afb79d.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumFixture({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumFixture({ fixture_id: '0dc631bd-c34c-11f1-8d16-4d5a21afb79d', website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumFixture: Wrapper<Row[], AtriumFixtureParams> = (params: WrapperParams = {}) => callFlat(FIXTURE_DEF, params);
@@ -248,8 +248,8 @@ const FIXTURE_PERIODS_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Game UUID (fixture_id in atrium_fixtures), e.g. 0dc631bd-c34c-11f1-8d16-4d5a21afb79d.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumFixturePeriods({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumFixturePeriods({ fixture_id: '0dc631bd-c34c-11f1-8d16-4d5a21afb79d', website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumFixturePeriods: Wrapper<Row[], AtriumFixturePeriodsParams> = (params: WrapperParams = {}) => callFlat(FIXTURE_PERIODS_DEF, params);
@@ -316,8 +316,8 @@ const FIXTURES_DEF: WrapperDef = {
  * @param params.sub - `number | string` — Tab: FIXTURES (upcoming) or RESULTS (played). Omitted = the site's default tab.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumFixtures({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumFixtures({ website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumFixtures: Wrapper<Row[], AtriumFixturesParams> = (params: WrapperParams = {}) => callFlat(FIXTURES_DEF, params);
@@ -374,8 +374,8 @@ const FIXTURES_RIBBON_DEF: WrapperDef = {
  * @param params.entity_id - `number | string` — Team UUID (entity_id in atrium_teams or any fixture row).
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumFixturesRibbon({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumFixturesRibbon({ website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumFixturesRibbon: Wrapper<Row[], AtriumFixturesRibbonParams> = (params: WrapperParams = {}) => callFlat(FIXTURES_RIBBON_DEF, params);
@@ -432,8 +432,8 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.entity_id - `number | string` — Team UUID (entity_id in atrium_teams or any fixture row).
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumLeaders({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumLeaders({ website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumLeaders: Wrapper<Row[], AtriumLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -478,8 +478,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Game UUID (fixture_id in atrium_fixtures), e.g. 0dc631bd-c34c-11f1-8d16-4d5a21afb79d.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumPbp({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumPbp({ fixture_id: '0dc631bd-c34c-11f1-8d16-4d5a21afb79d', website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumPbp: Wrapper<Row[], AtriumPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -536,8 +536,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumPlayer({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumPlayer({ person_id: '4458f165-f865-11f0-8ebf-539c931c1654', website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumPlayer: Wrapper<Row[], AtriumPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -597,8 +597,8 @@ const PLAYER_GAME_LOG_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumPlayerGameLog({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumPlayerGameLog({ person_id: '4458f165-f865-11f0-8ebf-539c931c1654', website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumPlayerGameLog: Wrapper<Row[], AtriumPlayerGameLogParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAME_LOG_DEF, params);
@@ -655,8 +655,8 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumPlayerSeasons({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumPlayerSeasons({ person_id: '4458f165-f865-11f0-8ebf-539c931c1654', website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumPlayerSeasons: Wrapper<Row[], AtriumPlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
@@ -708,8 +708,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumPlayerStats({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumPlayerStats({ website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumPlayerStats: Wrapper<Row[], AtriumPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -766,8 +766,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.entity_id - `number | string` — Team UUID (entity_id in atrium_teams or any fixture row).
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumPlayers({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumPlayers({ website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumPlayers: Wrapper<Row[], AtriumPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -804,8 +804,8 @@ const SEASONS_DEF: WrapperDef = {
  * @param params.website_id - `number | string` — Site config id: which league site's widget this is (12 LNB France, 14 LNBP Mexico, 3 NBL1 Australia, 13 El Salvador, 22 Panama, 236 Austria, 326 Montenegro). Not a league id: one site serves several competitions.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumSeasons({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumSeasons({ website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumSeasons: Wrapper<Row[], AtriumSeasonsParams> = (params: WrapperParams = {}) => callFlat(SEASONS_DEF, params);
@@ -850,8 +850,8 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Game UUID (fixture_id in atrium_fixtures), e.g. 0dc631bd-c34c-11f1-8d16-4d5a21afb79d.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumShots({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumShots({ fixture_id: '0dc631bd-c34c-11f1-8d16-4d5a21afb79d', website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumShots: Wrapper<Row[], AtriumShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -908,8 +908,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.round_number - `number | string` — Round (journee) number to show; the pages that take it list their rounds.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumStandings({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumStandings({ website_id: 14 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumStandings: Wrapper<Row[], AtriumStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -961,8 +961,8 @@ const STANDINGS_SUMMARY_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumStandingsSummary({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumStandingsSummary({ website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumStandingsSummary: Wrapper<Row[], AtriumStandingsSummaryParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_SUMMARY_DEF, params);
@@ -1019,8 +1019,8 @@ const TEAM_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumTeam({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumTeam({ entity_id: 'f43b1b0f-55bc-11f0-84d9-01499d2f0a07', website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumTeam: Wrapper<Row[], AtriumTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -1065,8 +1065,8 @@ const TEAM_BOX_SCORE_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Game UUID (fixture_id in atrium_fixtures), e.g. 0dc631bd-c34c-11f1-8d16-4d5a21afb79d.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumTeamBoxScore({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumTeamBoxScore({ fixture_id: '5423072b-6715-11f0-bd8b-9ffadebc148f', website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumTeamBoxScore: Wrapper<Row[], AtriumTeamBoxScoreParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_SCORE_DEF, params);
@@ -1118,8 +1118,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumTeamStats({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumTeamStats({ website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumTeamStats: Wrapper<Row[], AtriumTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -1171,8 +1171,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (competition_id in atrium_seasons). Picks the season together with season, and is then not sent; with neither season nor season_id the API filters by it.
  * @param params.locale - `number | string` — Locale of the labels, e.g. en-EN or fr-FR. Omitted = the site's own language. Ids and codes never change.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.atriumTeams({ website_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.atriumTeams({ website_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const atriumTeams: Wrapper<Row[], AtriumTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

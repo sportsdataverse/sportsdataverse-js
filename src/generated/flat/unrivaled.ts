@@ -43,8 +43,8 @@ const BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id, from `unrivaled_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledBoxScore({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledBoxScore({ game_id: '0ovi1o3gceaf' });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledBoxScore: Wrapper<Row[], UnrivaledBoxScoreParams> = (params: WrapperParams = {}) => callFlat(BOX_SCORE_DEF, params);
@@ -75,8 +75,8 @@ const GAME_SUMMARY_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id, from `unrivaled_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledGameSummary({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledGameSummary({ game_id: '0ovi1o3gceaf' });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledGameSummary: Wrapper<Row[], UnrivaledGameSummaryParams> = (params: WrapperParams = {}) => callFlat(GAME_SUMMARY_DEF, params);
@@ -107,8 +107,8 @@ const PLAY_BY_PLAY_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id, from `unrivaled_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledPlayByPlay({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledPlayByPlay({ game_id: '0ovi1o3gceaf' });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledPlayByPlay: Wrapper<Row[], UnrivaledPlayByPlayParams> = (params: WrapperParams = {}) => callFlat(PLAY_BY_PLAY_DEF, params);
@@ -145,8 +145,8 @@ const PLAYER_GAMES_DEF: WrapperDef = {
  * @param params.player - `number | string` — Name and id as in a player link, such as `monique-billings-3i2p8x364hv1`: the `player_id` of `unrivaled_box_score`.
  * @param params.season - `number | string` — Season, named by the year it is played in (2026 is January to March 2026); omitted, the site's own choice.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledPlayerGames({ player: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledPlayerGames({ player: 'monique-billings-3i2p8x364hv1', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledPlayerGames: Wrapper<Row[], UnrivaledPlayerGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAMES_DEF, params);
@@ -178,8 +178,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, named by the year it is played in (2026 is January to March 2026); omitted, the site's own choice.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledPlayerStats({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledPlayerStats: Wrapper<Row[], UnrivaledPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -205,7 +205,7 @@ const PLAYERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.unrivaled.basketball/players`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.unrivaled.unrivaledPlayers({});
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
@@ -244,8 +244,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season, named by the year it is played in (2026 is January to March 2026); omitted, the site's own choice.
  * @param params.games - `number | string` — `All` for played and coming games; any other value, the coming ones; default `All`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledSchedule: Wrapper<Row[], UnrivaledScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -277,8 +277,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, named by the year it is played in (2026 is January to March 2026); omitted, the season the site shows. The site shows one season only, and the parsed table of any other is refused.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledStandings: Wrapper<Row[], UnrivaledStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -310,8 +310,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, named by the year it is played in (2026 is January to March 2026); omitted, the site's own choice.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.unrivaled.unrivaledTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.unrivaled.unrivaledTeamStats({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/unrivaled#native-api--unrivaled-page-data
  */
 export const unrivaledTeamStats: Wrapper<Row[], UnrivaledTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);

@@ -50,8 +50,8 @@ const ATHLETE_MEDALS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — Athlete id, from `world_aquatics_athletes()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsAthleteMedals({ athlete_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsAthleteMedals({ athlete_id: 1002483 });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsAthleteMedals: Wrapper<Row[], WorldAquaticsAthleteMedalsParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_MEDALS_DEF, params);
@@ -82,8 +82,8 @@ const ATHLETE_RESULTS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — Athlete id, from `world_aquatics_athletes()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsAthleteResults({ athlete_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsAthleteResults({ athlete_id: 1002483 });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsAthleteResults: Wrapper<Row[], WorldAquaticsAthleteResultsParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_RESULTS_DEF, params);
@@ -138,8 +138,8 @@ const ATHLETES_DEF: WrapperDef = {
  * @param params.gender - `number | string` — `F` or `M`.
  * @param params.page - `number | string` — One page of 100, from 0; omitted, every page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsAthletes({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsAthletes({ name: 'ledecky' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsAthletes: Wrapper<Row[], WorldAquaticsAthletesParams> = (params: WrapperParams = {}) => callFlat(ATHLETES_DEF, params);
@@ -189,8 +189,8 @@ const COMPETITIONS_DEF: WrapperDef = {
  * @param params.end - `number | string` — Only competitions that start on this day or earlier (YYYY-MM-DD).
  * @param params.page - `number | string` — One page of 100, from 0; omitted, every page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsCompetitions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsCompetitions({ discipline: 'SW', end: '2025-08-31', start: '2025-07-01' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsCompetitions: Wrapper<Row[], WorldAquaticsCompetitionsParams> = (params: WrapperParams = {}) => callFlat(COMPETITIONS_DEF, params);
@@ -221,8 +221,8 @@ const DIVES_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `world_aquatics_events()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsDives({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsDives({ event_id: '03f597d0-b323-4660-9be3-b65bae0c95b0' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsDives: Wrapper<Row[], WorldAquaticsDivesParams> = (params: WrapperParams = {}) => callFlat(DIVES_DEF, params);
@@ -253,8 +253,8 @@ const EVENTS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id, from `world_aquatics_competitions()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsEvents({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsEvents({ competition_id: 4725 });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsEvents: Wrapper<Row[], WorldAquaticsEventsParams> = (params: WrapperParams = {}) => callFlat(EVENTS_DEF, params);
@@ -285,8 +285,8 @@ const MEDALISTS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id, from `world_aquatics_competitions()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsMedalists({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsMedalists({ competition_id: 4725 });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsMedalists: Wrapper<Row[], WorldAquaticsMedalistsParams> = (params: WrapperParams = {}) => callFlat(MEDALISTS_DEF, params);
@@ -317,8 +317,8 @@ const MEDALS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id, from `world_aquatics_competitions()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsMedals({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsMedals({ competition_id: 4725 });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsMedals: Wrapper<Row[], WorldAquaticsMedalsParams> = (params: WrapperParams = {}) => callFlat(MEDALS_DEF, params);
@@ -350,8 +350,8 @@ const OPEN_WATER_RANKINGS_DEF: WrapperDef = {
  *
  * @param params.gender - `number | string` — `F` or `M`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsOpenWaterRankings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsOpenWaterRankings({ gender: 'F' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsOpenWaterRankings: Wrapper<Row[], WorldAquaticsOpenWaterRankingsParams> = (params: WrapperParams = {}) => callFlat(OPEN_WATER_RANKINGS_DEF, params);
@@ -382,8 +382,8 @@ const RESULTS_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `world_aquatics_events()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsResults({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsResults({ event_id: '6301246c-86e4-498e-b99d-b2b193d87bd1' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsResults: Wrapper<Row[], WorldAquaticsResultsParams> = (params: WrapperParams = {}) => callFlat(RESULTS_DEF, params);
@@ -414,8 +414,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id, from `world_aquatics_competitions()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsSchedule({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsSchedule({ competition_id: 4725 });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsSchedule: Wrapper<Row[], WorldAquaticsScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -446,8 +446,8 @@ const SPLITS_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `world_aquatics_events()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsSplits({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsSplits({ event_id: 'e2210026-833f-4022-80d7-81045556ac4e' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsSplits: Wrapper<Row[], WorldAquaticsSplitsParams> = (params: WrapperParams = {}) => callFlat(SPLITS_DEF, params);
@@ -509,8 +509,8 @@ const SWIMMING_RANKINGS_DEF: WrapperDef = {
  * @param params.year - `number | string` — Year of the swims; omitted, all years.
  * @param params.times - `number | string` — `BEST_TIMES` for each swimmer's best, `ALL_TIMES` for every swim; default `BEST_TIMES`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsSwimmingRankings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsSwimmingRankings({ distance: 800, gender: 'F', stroke: 'FREESTYLE', year: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsSwimmingRankings: Wrapper<Row[], WorldAquaticsSwimmingRankingsParams> = (params: WrapperParams = {}) => callFlat(SWIMMING_RANKINGS_DEF, params);
@@ -557,8 +557,8 @@ const SWIMMING_RECORDS_DEF: WrapperDef = {
  * @param params.pool - `number | string` — `LCM`, the 50 m pool, or `SCM`, the 25 m pool; default `LCM`.
  * @param params.record - `number | string` — `WR` world, `OR` Olympic, `WJ` world junior, or a continent: `AF` Africa, `AM` Americas, `AS` Asia, `ER` Europe, `OC` Oceania; default `WR`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsSwimmingRecords({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsSwimmingRecords({ gender: 'F' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsSwimmingRecords: Wrapper<Row[], WorldAquaticsSwimmingRecordsParams> = (params: WrapperParams = {}) => callFlat(SWIMMING_RECORDS_DEF, params);
@@ -589,8 +589,8 @@ const WATER_POLO_MATCHES_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `world_aquatics_events()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsWaterPoloMatches({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsWaterPoloMatches({ event_id: 'f88f60dc-0e85-4afe-8ab0-dc72f6c16441' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsWaterPoloMatches: Wrapper<Row[], WorldAquaticsWaterPoloMatchesParams> = (params: WrapperParams = {}) => callFlat(WATER_POLO_MATCHES_DEF, params);
@@ -622,8 +622,8 @@ const WATER_POLO_RANKINGS_DEF: WrapperDef = {
  *
  * @param params.gender - `number | string` — `F` or `M`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aquatics.worldAquaticsWaterPoloRankings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aquatics.worldAquaticsWaterPoloRankings({ gender: 'F' });
  * @see https://js.sportsdataverse.org/docs/reference/aquatics#native-api--world-aquatics-site-api
  */
 export const worldAquaticsWaterPoloRankings: Wrapper<Row[], WorldAquaticsWaterPoloRankingsParams> = (params: WrapperParams = {}) => callFlat(WATER_POLO_RANKINGS_DEF, params);

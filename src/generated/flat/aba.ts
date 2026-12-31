@@ -57,8 +57,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaBoxPlayers({ game_no: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaBoxPlayers({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaBoxPlayers: Wrapper<Row[], AbaBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -100,8 +100,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaBoxTeams({ game_no: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaBoxTeams({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaBoxTeams: Wrapper<Row[], AbaBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -139,8 +139,8 @@ const CALENDAR_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaCalendar({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaCalendar({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaCalendar: Wrapper<Row[], AbaCalendarParams> = (params: WrapperParams = {}) => callFlat(CALENDAR_DEF, params);
@@ -182,8 +182,8 @@ const GAME_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaGame({ game_no: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaGame({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaGame: Wrapper<Row[], AbaGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -225,8 +225,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaPbp({ game_no: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaPbp({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaPbp: Wrapper<Row[], AbaPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -268,8 +268,8 @@ const PERIODS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaPeriods({ game_no: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaPeriods({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaPeriods: Wrapper<Row[], AbaPeriodsParams> = (params: WrapperParams = {}) => callFlat(PERIODS_DEF, params);
@@ -311,8 +311,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaPlayer({ player_id: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaPlayer({ player_id: 4807, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaPlayer: Wrapper<Row[], AbaPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -354,8 +354,8 @@ const PLAYER_GAMES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaPlayerGames({ player_id: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaPlayerGames({ player_id: 4807, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaPlayerGames: Wrapper<Row[], AbaPlayerGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAMES_DEF, params);
@@ -398,8 +398,8 @@ const SCORE_DIFFERENCE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaScoreDifference({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaScoreDifference({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaScoreDifference: Wrapper<Row[], AbaScoreDifferenceParams> = (params: WrapperParams = {}) => callFlat(SCORE_DIFFERENCE_DEF, params);
@@ -442,8 +442,8 @@ const SCORE_FLOW_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaScoreFlow({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaScoreFlow({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaScoreFlow: Wrapper<Row[], AbaScoreFlowParams> = (params: WrapperParams = {}) => callFlat(SCORE_FLOW_DEF, params);
@@ -486,8 +486,8 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaShots({ game_no: 6, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaShots: Wrapper<Row[], AbaShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -525,8 +525,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). `aba_runtime` sends the site's START-year key `sez = season - 2001` (25). The ABA League's first season is 2001-02 (`season=2002`).
  * @param params.league - `number | string` — League: `aba` (ABA League, www.aba-liga.com, site code lea=1) or `aba2` (ABA League 2, druga.aba-liga.com, lea=2). Both sites serve one database; the runtime asks the league's own host; default `aba`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.aba.abaStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.aba.abaStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/aba#native-api--aba-league
  */
 export const abaStandings: Wrapper<Row[], AbaStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

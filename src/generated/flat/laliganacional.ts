@@ -49,8 +49,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.game_token - `number | string` — The game's token from `laliganacional_schedule`. The site makes a new one on every request; an earlier one still opens the game.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalBoxPlayers({ league: '…', game_token: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalBoxPlayers({ game_token: 'v2niTV_bwQtiWN3fGJT6-CpMLRcPrCIE46jDpn5L-pzWX5prWCknf4vw==', league: 'laliga' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalBoxPlayers: Wrapper<Row[], LaliganacionalBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -85,8 +85,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.game_token - `number | string` — The game's token from `laliganacional_schedule`. The site makes a new one on every request; an earlier one still opens the game.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalBoxTeams({ league: '…', game_token: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalBoxTeams({ game_token: 'v2niTV_bwQtiWN3fGJT6-CpMLRcPrCIE46jDpn5L-pzWX5prWCknf4vw==', league: 'laliga' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalBoxTeams: Wrapper<Row[], LaliganacionalBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -121,8 +121,8 @@ const GAME_DEF: WrapperDef = {
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.game_token - `number | string` — The game's token from `laliganacional_schedule`. The site makes a new one on every request; an earlier one still opens the game.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalGame({ league: '…', game_token: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalGame({ game_token: 'v2niTV_bwQtiWN3fGJT6-CpMLRcPrCIE46jDpn5L-pzWX5prWCknf4vw==', league: 'laliga' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalGame: Wrapper<Row[], LaliganacionalGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -153,8 +153,8 @@ const GROUPS_DEF: WrapperDef = {
  *
  * @param params.phase_id - `number | string` — Phase id from `laliganacional_phases`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalGroups({ phase_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalGroups({ phase_id: 21913 });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalGroups: Wrapper<Row[], LaliganacionalGroupsParams> = (params: WrapperParams = {}) => callFlat(GROUPS_DEF, params);
@@ -189,8 +189,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.game_token - `number | string` — The game's token from `laliganacional_schedule`. The site makes a new one on every request; an earlier one still opens the game.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalPbp({ league: '…', game_token: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalPbp({ game_token: 'v2niTV_bwQtiWN3fGJT6-CpMLRcPrCIE46jDpn5L-pzWX5prWCknf4vw==', league: 'laliga' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalPbp: Wrapper<Row[], LaliganacionalPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -225,8 +225,8 @@ const PERIODS_DEF: WrapperDef = {
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.game_token - `number | string` — The game's token from `laliganacional_schedule`. The site makes a new one on every request; an earlier one still opens the game.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalPeriods({ league: '…', game_token: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalPeriods({ game_token: 'v2niTV_bwQtiWN3fGJT6-CpMLRcPrCIE46jDpn5L-pzWX5prWCknf4vw==', league: 'laliga' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalPeriods: Wrapper<Row[], LaliganacionalPeriodsParams> = (params: WrapperParams = {}) => callFlat(PERIODS_DEF, params);
@@ -257,8 +257,8 @@ const PHASES_DEF: WrapperDef = {
  *
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalPhases({ league: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalPhases({ league: 'lfb' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalPhases: Wrapper<Row[], LaliganacionalPhasesParams> = (params: WrapperParams = {}) => callFlat(PHASES_DEF, params);
@@ -297,8 +297,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.club_id - `number | string` — Club id, e.g. `home_club_id` of the schedule.
  * @param params.team_id - `number | string` — Team id of the season, e.g. `home_team_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalRoster({ league: '…', club_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalRoster({ club_id: 46, league: 'laliga', team_id: 112566 });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalRoster: Wrapper<Row[], LaliganacionalRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -329,8 +329,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalSchedule({ league: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalSchedule({ league: 'laliga' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalSchedule: Wrapper<Row[], LaliganacionalScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -365,8 +365,8 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.league - `number | string` — `laliga` for the men's Liga Nacional, `lfb` for the women's Liga Femenina.
  * @param params.game_token - `number | string` — The game's token from `laliganacional_schedule`. The site makes a new one on every request; an earlier one still opens the game.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalShots({ league: '…', game_token: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalShots({ game_token: 'v2niTV_bwQtiWN3fGJT6-CpMLRcPrCIE46jDpn5L-pzWX5prWCknf4vw==', league: 'laliga' });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalShots: Wrapper<Row[], LaliganacionalShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -405,8 +405,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — Phase id from `laliganacional_phases`.
  * @param params.group_id - `number | string` — Group id from `laliganacional_groups`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.laliganacional.laliganacionalStandings({ league: '…', phase_id: '…', group_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.laliganacional.laliganacionalStandings({ group_id: 41209, league: 'laliga', phase_id: 21871 });
  * @see https://js.sportsdataverse.org/docs/reference/laliganacional#native-api--liga-nacional-and-liga-femenina-argentina
  */
 export const laliganacionalStandings: Wrapper<Row[], LaliganacionalStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

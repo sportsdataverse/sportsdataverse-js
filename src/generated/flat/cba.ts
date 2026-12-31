@@ -61,8 +61,8 @@ const BEST_PLAYER_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaBestPlayer({ schedule_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaBestPlayer({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaBestPlayer: Wrapper<Row[], CbaBestPlayerParams> = (params: WrapperParams = {}) => callFlat(BEST_PLAYER_DEF, params);
@@ -93,8 +93,8 @@ const BEST_STATS_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaBestStats({ schedule_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaBestStats({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaBestStats: Wrapper<Row[], CbaBestStatsParams> = (params: WrapperParams = {}) => callFlat(BEST_STATS_DEF, params);
@@ -125,8 +125,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaGameInfo({ schedule_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaGameInfo({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaGameInfo: Wrapper<Row[], CbaGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -158,8 +158,8 @@ const GAME_TEAM_FOUR_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaGameTeamFour({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaGameTeamFour({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaGameTeamFour: Wrapper<Row[], CbaGameTeamFourParams> = (params: WrapperParams = {}) => callFlat(GAME_TEAM_FOUR_DEF, params);
@@ -191,8 +191,8 @@ const GAME_TEAM_SHOTS_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaGameTeamShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaGameTeamShots({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaGameTeamShots: Wrapper<Row[], CbaGameTeamShotsParams> = (params: WrapperParams = {}) => callFlat(GAME_TEAM_SHOTS_DEF, params);
@@ -218,7 +218,7 @@ const MATCH_TYPES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://data-server.cbaleague.com/api/com-code-tables/getMatchType`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cba.cbaMatchTypes({});
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
@@ -259,8 +259,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.quarter_num - `number | string` — Optional period number. Omitted = every period (the API serves one period per request; the runtime fetches them all and checks the set).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPbp({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPbp: Wrapper<Row[], CbaPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -292,8 +292,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPeriodScores({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPeriodScores({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPeriodScores: Wrapper<Row[], CbaPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -325,8 +325,8 @@ const PLAYER_ADVANCED_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPlayerAdvanced({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPlayerAdvanced({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPlayerAdvanced: Wrapper<Row[], CbaPlayerAdvancedParams> = (params: WrapperParams = {}) => callFlat(PLAYER_ADVANCED_DEF, params);
@@ -393,8 +393,8 @@ const PLAYER_BASE_DEF: WrapperDef = {
  * @param params.page_number - `number | string` — Page number of the paged list, from 1; default `1`.
  * @param params.page_size - `number | string` — Rows per page (the site uses 100); default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPlayerBase({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPlayerBase({ season: 2026, team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPlayerBase: Wrapper<Row[], CbaPlayerBaseParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BASE_DEF, params);
@@ -426,8 +426,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPlayerBox({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPlayerBox: Wrapper<Row[], CbaPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -506,8 +506,8 @@ const PLAYER_DEFENSIVE_DEF: WrapperDef = {
  * @param params.page_number - `number | string` — Page number of the paged list, from 1; default `1`.
  * @param params.page_size - `number | string` — Rows per page (the site uses 100); default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPlayerDefensive({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPlayerDefensive({ season: 2026, team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPlayerDefensive: Wrapper<Row[], CbaPlayerDefensiveParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEFENSIVE_DEF, params);
@@ -539,8 +539,8 @@ const PLAYER_EXTRAS_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPlayerExtras({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPlayerExtras({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPlayerExtras: Wrapper<Row[], CbaPlayerExtrasParams> = (params: WrapperParams = {}) => callFlat(PLAYER_EXTRAS_DEF, params);
@@ -619,8 +619,8 @@ const PLAYER_OFFENSIVE_DEF: WrapperDef = {
  * @param params.page_number - `number | string` — Page number of the paged list, from 1; default `1`.
  * @param params.page_size - `number | string` — Rows per page (the site uses 100); default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPlayerOffensive({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPlayerOffensive({ season: 2026, team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPlayerOffensive: Wrapper<Row[], CbaPlayerOffensiveParams> = (params: WrapperParams = {}) => callFlat(PLAYER_OFFENSIVE_DEF, params);
@@ -699,8 +699,8 @@ const PLAYER_SHOTS_DEF: WrapperDef = {
  * @param params.page_number - `number | string` — Page number of the paged list, from 1; default `1`.
  * @param params.page_size - `number | string` — Rows per page (the site uses 100); default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaPlayerShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaPlayerShots({ season: 2026, team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaPlayerShots: Wrapper<Row[], CbaPlayerShotsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SHOTS_DEF, params);
@@ -731,8 +731,8 @@ const REPORT_STATUS_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaReportStatus({ schedule_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaReportStatus({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaReportStatus: Wrapper<Row[], CbaReportStatusParams> = (params: WrapperParams = {}) => callFlat(REPORT_STATUS_DEF, params);
@@ -763,8 +763,8 @@ const ROSTERS_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 = 2025-26 round 1). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaRosters({ schedule_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaRosters({ schedule_id: 100105799 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaRosters: Wrapper<Row[], CbaRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
@@ -799,8 +799,8 @@ const SCHEDULE_DAY_DEF: WrapperDef = {
  *
  * @param params.day - `number | string` — Required. Date 'YYYY-MM-DD'. The runtime always sends auto=0 (the site's auto mode jumps to the next game day) and refuses rows on another date.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaScheduleDay({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaScheduleDay({ day: '2025-12-12' });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaScheduleDay: Wrapper<Row[], CbaScheduleDayParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DAY_DEF, params);
@@ -837,8 +837,8 @@ const SCHEDULE_MONTH_DEF: WrapperDef = {
  * @param params.year - `number | string` — Required. CALENDAR year (not the season).
  * @param params.month - `number | string` — Required. Calendar month, 1-12.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaScheduleMonth({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaScheduleMonth({ month: 12, year: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaScheduleMonth: Wrapper<Row[], CbaScheduleMonthParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_MONTH_DEF, params);
@@ -864,7 +864,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://data-server.cbaleague.com/api/com-code-tables/getSeason`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cba.cbaSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
@@ -915,8 +915,8 @@ const TEAM_BASIC_DEF: WrapperDef = {
  * @param params.statistical_dimension - `number | string` — How counting columns are formatted: 1 per game (default), 2 season total, 3 and 4 per 100 possessions; default `1`.
  * @param params.self_or_other - `number | string` — Whose statistics: 1 the team's own (default), 2 its opponents'; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaTeamBasic({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaTeamBasic({ team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaTeamBasic: Wrapper<Row[], CbaTeamBasicParams> = (params: WrapperParams = {}) => callFlat(TEAM_BASIC_DEF, params);
@@ -948,8 +948,8 @@ const TEAM_COUNTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = the 2025-26 season). The API takes the START year (2025), so cba_runtime sends season - 1.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaTeamCounts({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaTeamCounts({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaTeamCounts: Wrapper<Row[], CbaTeamCountsParams> = (params: WrapperParams = {}) => callFlat(TEAM_COUNTS_DEF, params);
@@ -987,8 +987,8 @@ const TEAM_FOUR_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. CBA team id (clubs, stable across seasons and renames).
  * @param params.match_type_id - `number | string` — Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4 all-star, 9 relegation play-off (cba_match_types); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaTeamFour({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaTeamFour({ team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaTeamFour: Wrapper<Row[], CbaTeamFourParams> = (params: WrapperParams = {}) => callFlat(TEAM_FOUR_DEF, params);
@@ -1023,8 +1023,8 @@ const TEAM_OPTIONS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = the 2025-26 season). The API takes the START year (2025), so cba_runtime sends season - 1.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaTeamOptions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaTeamOptions({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaTeamOptions: Wrapper<Row[], CbaTeamOptionsParams> = (params: WrapperParams = {}) => callFlat(TEAM_OPTIONS_DEF, params);
@@ -1074,8 +1074,8 @@ const TEAM_OVERVIEW_DEF: WrapperDef = {
  * @param params.page_number - `number | string` — Page number of the paged list, from 1; default `1`.
  * @param params.page_size - `number | string` — Rows per page (the site uses 100); default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaTeamOverview({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaTeamOverview({ team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaTeamOverview: Wrapper<Row[], CbaTeamOverviewParams> = (params: WrapperParams = {}) => callFlat(TEAM_OVERVIEW_DEF, params);
@@ -1125,8 +1125,8 @@ const TEAM_SHOTS_DEF: WrapperDef = {
  * @param params.page_number - `number | string` — Page number of the paged list, from 1; default `1`.
  * @param params.page_size - `number | string` — Rows per page (the site uses 100); default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cba.cbaTeamShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cba.cbaTeamShots({ team_id: 29128 });
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */
 export const cbaTeamShots: Wrapper<Row[], CbaTeamShotsParams> = (params: WrapperParams = {}) => callFlat(TEAM_SHOTS_DEF, params);
@@ -1152,7 +1152,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://data-server.cbaleague.com/api/teams/teamList`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cba.cbaTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/cba#native-api--cba-data-api-china
  */

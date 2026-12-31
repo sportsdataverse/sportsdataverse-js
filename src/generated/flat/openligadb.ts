@@ -45,8 +45,8 @@ const CURRENT_GROUP_DEF: WrapperDef = {
  *
  * @param params.league_slug - `number | string` — League shortcut from /getavailableleagues, e.g. bl1 (Bundesliga).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbCurrentGroup({ league_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbCurrentGroup({ league_slug: 'bl1' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbCurrentGroup: Wrapper<Row[], OpenligadbCurrentGroupParams> = (params: WrapperParams = {}) => callFlat(CURRENT_GROUP_DEF, params);
@@ -81,8 +81,8 @@ const GOALGETTERS_DEF: WrapperDef = {
  * @param params.league_slug - `number | string` — League shortcut from /getavailableleagues, e.g. bl1 (Bundesliga).
  * @param params.season - `number | string` — Season start year, e.g. 2025 for 2025/26.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbGoalgetters({ league_slug: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbGoalgetters({ league_slug: 'bl1', season: '2025' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbGoalgetters: Wrapper<Row[], OpenligadbGoalgettersParams> = (params: WrapperParams = {}) => callFlat(GOALGETTERS_DEF, params);
@@ -121,8 +121,8 @@ const GROUP_MATCHES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season start year, e.g. 2025 for 2025/26.
  * @param params.group - `number | string` — Matchday number (groupOrderID from /getavailablegroups), e.g. 1.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbGroupMatches({ league_slug: '…', season: '…', group: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbGroupMatches({ group: '1', league_slug: 'bl1', season: '2025' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbGroupMatches: Wrapper<Row[], OpenligadbGroupMatchesParams> = (params: WrapperParams = {}) => callFlat(GROUP_MATCHES_DEF, params);
@@ -157,8 +157,8 @@ const GROUPS_DEF: WrapperDef = {
  * @param params.league_slug - `number | string` — League shortcut from /getavailableleagues, e.g. bl1 (Bundesliga).
  * @param params.season - `number | string` — Season start year, e.g. 2025 for 2025/26.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbGroups({ league_slug: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbGroups({ league_slug: 'bl1', season: '2025' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbGroups: Wrapper<Row[], OpenligadbGroupsParams> = (params: WrapperParams = {}) => callFlat(GROUPS_DEF, params);
@@ -197,8 +197,8 @@ const LAST_CHANGE_DATE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season start year, e.g. 2025 for 2025/26.
  * @param params.group - `number | string` — Matchday number (groupOrderID from /getavailablegroups), e.g. 1.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbLastChangeDate({ league_slug: '…', season: '…', group: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbLastChangeDate({ group: '1', league_slug: 'bl1', season: '2025' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbLastChangeDate: Wrapper<Row[], OpenligadbLastChangeDateParams> = (params: WrapperParams = {}) => callFlat(LAST_CHANGE_DATE_DEF, params);
@@ -224,7 +224,7 @@ const LEAGUES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.openligadb.de/getavailableleagues`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.soccer.openligadbLeagues({});
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
@@ -256,8 +256,8 @@ const MATCH_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (matchID from any getmatchdata list), e.g. 77264.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbMatch({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbMatch({ match_id: '77264' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbMatch: Wrapper<Row[], OpenligadbMatchParams> = (params: WrapperParams = {}) => callFlat(MATCH_DEF, params);
@@ -292,8 +292,8 @@ const NEXT_MATCH_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Numeric leagueId from /getavailableleagues of a season still in progress, e.g. 4937 (bl1 2026); a finished season answers 404 text.
  * @param params.team_id - `number | string` — Team id (teamId from /getavailableteams), e.g. 40 (FC Bayern München).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbNextMatch({ league_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbNextMatch({ league_id: '4937', team_id: '40' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbNextMatch: Wrapper<Row[], OpenligadbNextMatchParams> = (params: WrapperParams = {}) => callFlat(NEXT_MATCH_DEF, params);
@@ -328,8 +328,8 @@ const SEASON_MATCHES_DEF: WrapperDef = {
  * @param params.league_slug - `number | string` — League shortcut from /getavailableleagues, e.g. bl1 (Bundesliga).
  * @param params.season - `number | string` — Season start year, e.g. 2025 for 2025/26.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbSeasonMatches({ league_slug: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbSeasonMatches({ league_slug: 'bl1', season: '2025' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbSeasonMatches: Wrapper<Row[], OpenligadbSeasonMatchesParams> = (params: WrapperParams = {}) => callFlat(SEASON_MATCHES_DEF, params);
@@ -364,8 +364,8 @@ const TABLE_DEF: WrapperDef = {
  * @param params.league_slug - `number | string` — League shortcut from /getavailableleagues, e.g. bl1 (Bundesliga).
  * @param params.season - `number | string` — Season start year, e.g. 2025 for 2025/26.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbTable({ league_slug: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbTable({ league_slug: 'bl1', season: '2025' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbTable: Wrapper<Row[], OpenligadbTableParams> = (params: WrapperParams = {}) => callFlat(TABLE_DEF, params);
@@ -400,8 +400,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.league_slug - `number | string` — League shortcut from /getavailableleagues, e.g. bl1 (Bundesliga).
  * @param params.season - `number | string` — Season start year, e.g. 2025 for 2025/26.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.openligadbTeams({ league_slug: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.openligadbTeams({ league_slug: 'bl1', season: '2025' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--openligadb
  */
 export const openligadbTeams: Wrapper<Row[], OpenligadbTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

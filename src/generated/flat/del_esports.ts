@@ -47,8 +47,8 @@ const FACEOFFS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delFaceoffs({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delFaceoffs({ match_id: 4444 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delFaceoffs: Wrapper<Row[], DelFaceoffsParams> = (params: WrapperParams = {}) => callFlat(FACEOFFS_DEF, params);
@@ -80,8 +80,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delGameInfo({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delGameInfo({ match_id: 4444 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delGameInfo: Wrapper<Row[], DelGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -113,8 +113,8 @@ const GOALIE_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delGoalieBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delGoalieBox({ match_id: 4444 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delGoalieBox: Wrapper<Row[], DelGoalieBoxParams> = (params: WrapperParams = {}) => callFlat(GOALIE_BOX_DEF, params);
@@ -146,8 +146,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delPbp({ match_id: 4444 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delPbp: Wrapper<Row[], DelPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -183,8 +183,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.team_id - `number | string` — Team id (per-bucket team key space: home_id / guest_id in del_schedule).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delPlayerBox({ match_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delPlayerBox({ match_id: 4444, team_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delPlayerBox: Wrapper<Row[], DelPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -216,8 +216,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delRoster({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delRoster({ match_id: 4444 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delRoster: Wrapper<Row[], DelRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -255,8 +255,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = DEL regular season, 3 = DEL playoffs (also 2 = Test-Liga pre-season, 4 = MagentaSport Cup 2020/21, 5 = NHL Global Series 2022/23); optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delSchedule({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delSchedule: Wrapper<Row[], DelScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -288,8 +288,8 @@ const SHIFTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delShifts({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delShifts({ match_id: 4444 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delShifts: Wrapper<Row[], DelShiftsParams> = (params: WrapperParams = {}) => callFlat(SHIFTS_DEF, params);
@@ -321,8 +321,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in del_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delShots({ match_id: 4444 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delShots: Wrapper<Row[], DelShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -360,8 +360,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = DEL regular season, 3 = DEL playoffs (also 2 = Test-Liga pre-season, 4 = MagentaSport Cup 2020/21, 5 = NHL Global Series 2022/23); optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delStandings({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delStandings: Wrapper<Row[], DelStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -403,8 +403,8 @@ const TEAM_PLAYER_STATS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Competition id. 1 = DEL regular season, 3 = DEL playoffs (also 2 = Test-Liga pre-season, 4 = MagentaSport Cup 2020/21, 5 = NHL Global Series 2022/23); optional; default `1`.
  * @param params.team_id - `number | string` — Team id (per-bucket team key space: home_id / guest_id in del_schedule).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delTeamPlayerStats({ season: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delTeamPlayerStats({ league_id: 1, season: 2027, team_id: 12 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delTeamPlayerStats: Wrapper<Row[], DelTeamPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYER_STATS_DEF, params);
@@ -442,8 +442,8 @@ const TOP_SCORERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = DEL regular season, 3 = DEL playoffs (also 2 = Test-Liga pre-season, 4 = MagentaSport Cup 2020/21, 5 = NHL Global Series 2022/23); optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.del.delTopScorers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.del.delTopScorers({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/del#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const delTopScorers: Wrapper<Row[], DelTopScorersParams> = (params: WrapperParams = {}) => callFlat(TOP_SCORERS_DEF, params);

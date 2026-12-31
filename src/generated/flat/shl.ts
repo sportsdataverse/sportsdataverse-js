@@ -67,8 +67,8 @@ const ATHLETE_CAREER_DEF: WrapperDef = {
  * @param params.athlete_uuid - `number | string` — Required. Athlete uuid.
  * @param params.master_site_instance_id - `number | string` — Site instance (shl1_shl). No effect in the drop-one probe.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlAthleteCareer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlAthleteCareer({ athlete_uuid: 'qQ9-349c7WDv6', master_site_instance_id: 'shl1_shl' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlAthleteCareer: Wrapper<Row[], ShlAthleteCareerParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_CAREER_DEF, params);
@@ -99,8 +99,8 @@ const ATHLETE_DETAILS_DEF: WrapperDef = {
  *
  * @param params.athlete_uuid - `number | string` — Athlete uuid (stats-info stats[].info.uuid, roster rows, or athlete-details).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlAthleteDetails({ athlete_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlAthleteDetails({ athlete_uuid: 'qQ9-349c7WDv6' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlAthleteDetails: Wrapper<Row[], ShlAthleteDetailsParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_DETAILS_DEF, params);
@@ -142,8 +142,8 @@ const ATHLETE_GAME_LOG_DEF: WrapperDef = {
  * @param params.master_site_instance_id - `number | string` — Site instance (shl1_shl). No effect in the drop-one probe.
  * @param params.season - `number | string` — Season END year (2026 = 2025/26); the wrapper sends the START year this route takes (season - 1). None = the player's default (shorter) log.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlAthleteGameLog({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlAthleteGameLog({ athlete_uuid: 'qQ9-349c7WDv6', master_site_instance_id: 'shl1_shl', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlAthleteGameLog: Wrapper<Row[], ShlAthleteGameLogParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_GAME_LOG_DEF, params);
@@ -180,8 +180,8 @@ const ATHLETE_PROFILE_DEF: WrapperDef = {
  * @param params.athlete_uuid - `number | string` — Required. Athlete uuid.
  * @param params.master_site_instance_id - `number | string` — Site instance (shl1_shl). No effect in the drop-one probe.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlAthleteProfile({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlAthleteProfile({ athlete_uuid: 'qQ9-349c7WDv6', master_site_instance_id: 'shl1_shl' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlAthleteProfile: Wrapper<Row[], ShlAthleteProfileParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_PROFILE_DEF, params);
@@ -218,8 +218,8 @@ const ATHLETE_SEASONS_DEF: WrapperDef = {
  * @param params.athlete_uuid - `number | string` — Required. Athlete uuid.
  * @param params.master_site_instance_id - `number | string` — Site instance (shl1_shl). No effect in the drop-one probe.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlAthleteSeasons({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlAthleteSeasons({ athlete_uuid: 'qQ9-349c7WDv6', master_site_instance_id: 'shl1_shl' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlAthleteSeasons: Wrapper<Row[], ShlAthleteSeasonsParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_SEASONS_DEF, params);
@@ -250,8 +250,8 @@ const BOXSCORE_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid (gameInfo[].uuid from /sports-v2/game-schedule). gameday/* has data from 2023/24 on; older games answer 200 with an empty body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlBoxscore({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlBoxscore({ game_uuid: 'bdhvuc5tex' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlBoxscore: Wrapper<Row[], ShlBoxscoreParams> = (params: WrapperParams = {}) => callFlat(BOXSCORE_DEF, params);
@@ -282,8 +282,8 @@ const GAME_HEADER_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid (gameInfo[].uuid from /sports-v2/game-schedule). gameday/* has data from 2023/24 on; older games answer 200 with an empty body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlGameHeader({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlGameHeader({ game_uuid: 'bdhvuc5tex' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlGameHeader: Wrapper<Row[], ShlGameHeaderParams> = (params: WrapperParams = {}) => callFlat(GAME_HEADER_DEF, params);
@@ -314,8 +314,8 @@ const GAME_OVERVIEW_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid (gameInfo[].uuid from /sports-v2/game-schedule). gameday/* has data from 2023/24 on; older games answer 200 with an empty body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlGameOverview({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlGameOverview({ game_uuid: 'bdhvuc5tex' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlGameOverview: Wrapper<Row[], ShlGameOverviewParams> = (params: WrapperParams = {}) => callFlat(GAME_OVERVIEW_DEF, params);
@@ -346,8 +346,8 @@ const GAME_SUMMARY_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid (gameInfo[].uuid from /sports-v2/game-schedule). gameday/* has data from 2023/24 on; older games answer 200 with an empty body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlGameSummary({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlGameSummary({ game_uuid: 'bdhvuc5tex' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlGameSummary: Wrapper<Row[], ShlGameSummaryParams> = (params: WrapperParams = {}) => callFlat(GAME_SUMMARY_DEF, params);
@@ -385,7 +385,7 @@ const LAST_GAME_DAY_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (Grundserie), playoff (Slutspel), qualdown (relegation qualification) or playin (2023/24 on); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.shl.shlLastGameDay({});
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
@@ -412,7 +412,7 @@ const LAYOUT_INFO_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.shl.se/api/statistics-v2/layout-info`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.shl.shlLayoutInfo({});
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
@@ -451,7 +451,7 @@ const NEXT_GAME_DAY_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (Grundserie), playoff (Slutspel), qualdown (relegation qualification) or playin (2023/24 on); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.shl.shlNextGameDay({});
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
@@ -483,8 +483,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid (gameInfo[].uuid from /sports-v2/game-schedule). gameday/* has data from 2023/24 on; older games answer 200 with an empty body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlPbp({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlPbp({ game_uuid: 'bdhvuc5tex' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlPbp: Wrapper<Row[], ShlPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -515,8 +515,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid (gameInfo[].uuid from /sports-v2/game-schedule). gameday/* has data from 2023/24 on; older games answer 200 with an empty body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlPlayerBox({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlPlayerBox({ game_uuid: 'bdhvuc5tex' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlPlayerBox: Wrapper<Row[], ShlPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -561,8 +561,8 @@ const PLAYER_H2H_DEF: WrapperDef = {
  * @param params.away_team_uuid - `number | string` — Away team uuid of the game.
  * @param params.game_uuid - `number | string` — Game uuid; narrows the head-to-head to that game's line-ups.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlPlayerH2h({ ssgt_uuid: '…', home_team_uuid: '…', away_team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlPlayerH2h({ away_team_uuid: '41c4-41c4BiYZU', game_uuid: 'bdhvuc5tex', home_team_uuid: '087a-087aTQv9u', ssgt_uuid: 'iuzqg7dqk9' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlPlayerH2h: Wrapper<Row[], ShlPlayerH2hParams> = (params: WrapperParams = {}) => callFlat(PLAYER_H2H_DEF, params);
@@ -609,8 +609,8 @@ const POST_GAME_TEAM_STATS_DEF: WrapperDef = {
  * @param params.home_team_uuid - `number | string` — Required. Home team uuid; without it the home side comes back blank.
  * @param params.away_team_uuid - `number | string` — Required. Away team uuid; without it the away side comes back blank.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlPostGameTeamStats({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlPostGameTeamStats({ away_team_uuid: '41c4-41c4BiYZU', game_uuid: 'bdhvuc5tex', home_team_uuid: '087a-087aTQv9u', ssgt_uuid: 'iuzqg7dqk9' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlPostGameTeamStats: Wrapper<Row[], ShlPostGameTeamStatsParams> = (params: WrapperParams = {}) => callFlat(POST_GAME_TEAM_STATS_DEF, params);
@@ -641,8 +641,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.team_uuid - `number | string` — Team uuid (homeTeamInfo.uuid / awayTeamInfo.uuid in the schedule, or teamList[].uuid).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlRoster({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlRoster({ team_uuid: '087a-087aTQv9u' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlRoster: Wrapper<Row[], ShlRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -680,8 +680,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025/26). Mapped to the provider's ssgt through /statistics-v2/layout-info (SHL 1975/76 on); a season it does not list raises NoDataError.
  * @param params.game_type - `number | string` — Game type: regular (Grundserie), playoff (Slutspel), qualdown (relegation qualification) or playin (2023/24 on); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlSchedule: Wrapper<Row[], ShlScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -718,8 +718,8 @@ const SEASON_FILTER_DEF: WrapperDef = {
  * @param params.series_uuid - `number | string` — Series uuid (SHL qQ9-bb0bzEWUk, CHL qQ9-9397drVEh). No effect on the body in the drop-one probe.
  * @param params.season_uuid - `number | string` — Season uuid; picks the default ssgt returned for that season (omit for the current season).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlSeasonFilter({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlSeasonFilter({ season_uuid: 'xs4m9qupsi', series_uuid: 'qQ9-bb0bzEWUk' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlSeasonFilter: Wrapper<Row[], ShlSeasonFilterParams> = (params: WrapperParams = {}) => callFlat(SEASON_FILTER_DEF, params);
@@ -750,8 +750,8 @@ const SITES_DEF: WrapperDef = {
  *
  * @param params.ssgt_uuid - `number | string` — ssgt uuid: one season + series + game type (e.g. 2025/2026 SHL regular season). Directory: /statistics-v2/layout-info originalSeasonSeriesGameTypeTeams[].ssgtUuid.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlSites({ ssgt_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlSites({ ssgt_uuid: 'iuzqg7dqk9' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlSites: Wrapper<Row[], ShlSitesParams> = (params: WrapperParams = {}) => callFlat(SITES_DEF, params);
@@ -782,8 +782,8 @@ const SSGT_PROVIDER_DEF: WrapperDef = {
  *
  * @param params.ssgt_uuid - `number | string` — ssgt uuid: one season + series + game type (e.g. 2025/2026 SHL regular season). Directory: /statistics-v2/layout-info originalSeasonSeriesGameTypeTeams[].ssgtUuid.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlSsgtProvider({ ssgt_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlSsgtProvider({ ssgt_uuid: 'iuzqg7dqk9' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlSsgtProvider: Wrapper<Row[], ShlSsgtProviderParams> = (params: WrapperParams = {}) => callFlat(SSGT_PROVIDER_DEF, params);
@@ -814,8 +814,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.ssgt_uuid - `number | string` — ssgt uuid: one season + series + game type (e.g. 2025/2026 SHL regular season). Directory: /statistics-v2/layout-info originalSeasonSeriesGameTypeTeams[].ssgtUuid.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlStandings({ ssgt_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlStandings({ ssgt_uuid: 'iuzqg7dqk9' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlStandings: Wrapper<Row[], ShlStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -861,8 +861,8 @@ const STATS_INFO_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025/26). Mapped to the provider's ssgt through /statistics-v2/layout-info (SHL 1975/76 on); a season it does not list raises NoDataError.
  * @param params.game_type - `number | string` — Game type: regular (Grundserie), playoff (Slutspel), qualdown (relegation qualification) or playin (2023/24 on); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlStatsInfo({ module: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlStatsInfo({ module: 'players_summary', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlStatsInfo: Wrapper<Row[], ShlStatsInfoParams> = (params: WrapperParams = {}) => callFlat(STATS_INFO_DEF, params);
@@ -893,8 +893,8 @@ const TEAM_DEF: WrapperDef = {
  *
  * @param params.team_uuid - `number | string` — Team uuid (homeTeamInfo.uuid / awayTeamInfo.uuid in the schedule, or teamList[].uuid).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlTeam({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlTeam({ team_uuid: '087a-087aTQv9u' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlTeam: Wrapper<Row[], ShlTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -925,8 +925,8 @@ const TEAM_PLAYED_GAMES_DEF: WrapperDef = {
  *
  * @param params.team_uuid - `number | string` — Team uuid (homeTeamInfo.uuid / awayTeamInfo.uuid in the schedule, or teamList[].uuid).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlTeamPlayedGames({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlTeamPlayedGames({ team_uuid: '087a-087aTQv9u' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlTeamPlayedGames: Wrapper<Row[], ShlTeamPlayedGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYED_GAMES_DEF, params);
@@ -957,8 +957,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid (gameInfo[].uuid from /sports-v2/game-schedule). gameday/* has data from 2023/24 on; older games answer 200 with an empty body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlTeamStats({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlTeamStats({ game_uuid: 'bdhvuc5tex' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlTeamStats: Wrapper<Row[], ShlTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -995,8 +995,8 @@ const TEAM_UPCOMING_GAMES_DEF: WrapperDef = {
  * @param params.team_uuid - `number | string` — Team uuid (homeTeamInfo.uuid / awayTeamInfo.uuid in the schedule, or teamList[].uuid).
  * @param params.game_place - `number | string` — Home/away filter; empty means all. No effect in the drop-one probe.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.shl.shlTeamUpcomingGames({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.shl.shlTeamUpcomingGames({ team_uuid: '087a-087aTQv9u' });
  * @see https://js.sportsdataverse.org/docs/reference/shl#native-api--shl-site-api
  */
 export const shlTeamUpcomingGames: Wrapper<Row[], ShlTeamUpcomingGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_UPCOMING_GAMES_DEF, params);

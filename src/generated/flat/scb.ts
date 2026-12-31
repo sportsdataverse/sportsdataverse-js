@@ -64,8 +64,8 @@ const GAME_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Game id (`game_id` in `scb_games`), e.g. 2006920 (BBL) or 10130 (DBBL). One sequence per league.
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbGame({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbGame({ game_id: '2006920' });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbGame: Wrapper<Row[], ScbGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -103,8 +103,8 @@ const GAME_ACTIONS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Game id (`game_id` in `scb_games`), e.g. 2006920 (BBL) or 10130 (DBBL). One sequence per league.
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbGameActions({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbGameActions({ game_id: '2006920' });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbGameActions: Wrapper<Row[], ScbGameActionsParams> = (params: WrapperParams = {}) => callFlat(GAME_ACTIONS_DEF, params);
@@ -142,8 +142,8 @@ const GAME_PLAYERS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Game id (`game_id` in `scb_games`), e.g. 2006920 (BBL) or 10130 (DBBL). One sequence per league.
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbGamePlayers({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbGamePlayers({ game_id: '2006920' });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbGamePlayers: Wrapper<Row[], ScbGamePlayersParams> = (params: WrapperParams = {}) => callFlat(GAME_PLAYERS_DEF, params);
@@ -181,8 +181,8 @@ const GAME_TEAMS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Game id (`game_id` in `scb_games`), e.g. 2006920 (BBL) or 10130 (DBBL). One sequence per league.
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbGameTeams({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbGameTeams({ game_id: '2006920' });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbGameTeams: Wrapper<Row[], ScbGameTeamsParams> = (params: WrapperParams = {}) => callFlat(GAME_TEAMS_DEF, params);
@@ -244,8 +244,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Only the games of this team, home or guest (the club id equals the season-team id).
  * @param params.page_size - `number | string` — Rows per page. The wrapper reads page 1 and refuses a result that needs more pages, so keep it large enough for the whole result (500 covers a season); default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbGames({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbGames: Wrapper<Row[], ScbGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -283,7 +283,7 @@ const GAMES_RECENT_DEF: WrapperDef = {
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.slot_size - `number | string` — Games per bucket (past, present, future); the API's default is 9.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.scb.scbGamesRecent({});
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
@@ -328,8 +328,8 @@ const PLAYER_STATISTICS_DEF: WrapperDef = {
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.display_type - `number | string` — Which games the table covers: MAIN_ROUND (regular season), PLAYOFFS, PLAYOFFS_TOTAL, MAIN_ROUND_AND_PLAY_OFFS or CUP; default `MAIN_ROUND`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbPlayerStatistics({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbPlayerStatistics({ display_type: 'MAIN_ROUND', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbPlayerStatistics: Wrapper<Row[], ScbPlayerStatisticsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATISTICS_DEF, params);
@@ -367,8 +367,8 @@ const PLAYOFF_GAMES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26, the sdv key). Sent to the API as its START-year seasonId (season - 1).
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbPlayoffGames({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbPlayoffGames({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbPlayoffGames: Wrapper<Row[], ScbPlayoffGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_GAMES_DEF, params);
@@ -406,8 +406,8 @@ const PLAYOFF_SERIES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26, the sdv key). Sent to the API as its START-year seasonId (season - 1).
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbPlayoffSeries({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbPlayoffSeries({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbPlayoffSeries: Wrapper<Row[], ScbPlayoffSeriesParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_SERIES_DEF, params);
@@ -445,8 +445,8 @@ const RECORDS_PER_GAME_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26, the sdv key). Sent to the API as its START-year seasonId (season - 1).
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbRecordsPerGame({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbRecordsPerGame({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbRecordsPerGame: Wrapper<Row[], ScbRecordsPerGameParams> = (params: WrapperParams = {}) => callFlat(RECORDS_PER_GAME_DEF, params);
@@ -479,7 +479,7 @@ const RECORDS_SEASON_AVERAGES_DEF: WrapperDef = {
  *
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.scb.scbRecordsSeasonAverages({});
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
@@ -516,7 +516,7 @@ const REFEREES_DEF: WrapperDef = {
  *
  * @param params.page_size - `number | string` — Rows per page. 100 returns all current officials in one page; a result that needs more pages is refused; default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.scb.scbReferees({});
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
@@ -555,8 +555,8 @@ const SEASON_PLAYER_DEF: WrapperDef = {
  * @param params.season_player_id - `number | string` — Season-player id (`season_player_id` in a box score, an action or `scb_season_players`): one player's engagement with one club.
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbSeasonPlayer({ season_player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbSeasonPlayer({ season_player_id: '56414' });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbSeasonPlayer: Wrapper<Row[], ScbSeasonPlayerParams> = (params: WrapperParams = {}) => callFlat(SEASON_PLAYER_DEF, params);
@@ -594,8 +594,8 @@ const SEASON_PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26, the sdv key). Sent to the API as its START-year seasonId (season - 1).
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbSeasonPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbSeasonPlayers({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbSeasonPlayers: Wrapper<Row[], ScbSeasonPlayersParams> = (params: WrapperParams = {}) => callFlat(SEASON_PLAYERS_DEF, params);
@@ -633,8 +633,8 @@ const SEASON_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26, the sdv key). Sent to the API as its START-year seasonId (season - 1).
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbSeasonTeams({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbSeasonTeams({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbSeasonTeams: Wrapper<Row[], ScbSeasonTeamsParams> = (params: WrapperParams = {}) => callFlat(SEASON_TEAMS_DEF, params);
@@ -667,7 +667,7 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.scb.scbSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
@@ -711,8 +711,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26, the sdv key). Sent to the API as its START-year seasonId (season - 1). Omitted = the season in progress. Seasons before about 2000 answer an empty table.
  * @param params.competition - `number | string` — Competition: BBL, BBL_CUP, ALLSTAR, CHAMPIONS_CUP (BBL host) or DBBL, DBBL_CUP (DBBL host). BBL_CUP answers an empty table.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbStandings: Wrapper<Row[], ScbStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -750,8 +750,8 @@ const TEAM_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Club id (`team_id` in `scb_season_teams`), e.g. 413 (ALBA BERLIN).
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbTeam({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbTeam({ team_id: '413' });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbTeam: Wrapper<Row[], ScbTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -777,7 +777,7 @@ const TEAM_ROSTERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.basketball-bundesliga.de/transfers/teams`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.scb.scbTeamRosters({});
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
@@ -816,8 +816,8 @@ const TEAM_SEASONS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Club id (`team_id` in `scb_season_teams`), e.g. 413 (ALBA BERLIN).
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbTeamSeasons({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbTeamSeasons({ team_id: '413' });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbTeamSeasons: Wrapper<Row[], ScbTeamSeasonsParams> = (params: WrapperParams = {}) => callFlat(TEAM_SEASONS_DEF, params);
@@ -861,8 +861,8 @@ const TEAM_STATISTICS_DEF: WrapperDef = {
  * @param params.league - `number | string` — League: `bbl` (men, easyCredit Basketball Bundesliga, api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga, api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id); default `bbl`.
  * @param params.display_type - `number | string` — Which games the table covers: MAIN_ROUND (regular season), PLAYOFFS, PLAYOFFS_TOTAL, MAIN_ROUND_AND_PLAY_OFFS or CUP; default `MAIN_ROUND`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.scb.scbTeamStatistics({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.scb.scbTeamStatistics({ display_type: 'MAIN_ROUND', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
 export const scbTeamStatistics: Wrapper<Row[], ScbTeamStatisticsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATISTICS_DEF, params);
@@ -888,7 +888,7 @@ const TRANSFERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.basketball-bundesliga.de/transfers`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.scb.scbTransfers({});
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */
@@ -915,7 +915,7 @@ const TRANSFERS_TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.basketball-bundesliga.de/transfers/teams`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.scb.scbTransfersTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/scb#native-api--scb-basketball-api-bbl-dbbl
  */

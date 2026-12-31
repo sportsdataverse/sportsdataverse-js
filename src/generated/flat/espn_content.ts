@@ -52,8 +52,8 @@ const LEAGUE_NEWS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size (default 10; the body echoes resultsLimit).
  * @param params.offset - `number | string` — Page offset (body echoes resultsOffset).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_content.espnContentLeagueNews({ sport_slug: '…', league_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_content.espnContentLeagueNews({ league_slug: 'nfl', sport_slug: 'football' });
  * @see https://js.sportsdataverse.org/docs/reference/espn_content#native-api--espn-content-api
  */
 export const espnContentLeagueNews: Wrapper<Row[], EspnContentLeagueNewsParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_NEWS_DEF, params);
@@ -90,7 +90,7 @@ const NEWS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size (default 10; the body echoes resultsLimit).
  * @param params.offset - `number | string` — Page offset (body echoes resultsOffset).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.espn_content.espnContentNews({});
  * @see https://js.sportsdataverse.org/docs/reference/espn_content#native-api--espn-content-api
  */
@@ -122,8 +122,8 @@ const STORY_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Story id (headlines[].id; links.api.self.href points here).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_content.espnContentStory({ id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_content.espnContentStory({ id: '49778940' });
  * @see https://js.sportsdataverse.org/docs/reference/espn_content#native-api--espn-content-api
  */
 export const espnContentStory: Wrapper<Row[], EspnContentStoryParams> = (params: WrapperParams = {}) => callFlat(STORY_DEF, params);

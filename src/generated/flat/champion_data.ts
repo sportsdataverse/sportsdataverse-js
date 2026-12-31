@@ -33,7 +33,7 @@ const COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://mc.championdata.com/data/competitions.json`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.champion_data.championDataCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/champion_data#native-api--champion-data-match-centres
  */
@@ -65,8 +65,8 @@ const FIXTURE_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id (one league and season), from `champion_data_competitions`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.champion_data.championDataFixture({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.champion_data.championDataFixture({ competition_id: 12949 });
  * @see https://js.sportsdataverse.org/docs/reference/champion_data#native-api--champion-data-match-centres
  */
 export const championDataFixture: Wrapper<Row[], ChampionDataFixtureParams> = (params: WrapperParams = {}) => callFlat(FIXTURE_DEF, params);
@@ -101,8 +101,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id (one league and season), from `champion_data_competitions`.
  * @param params.match_id - `number | string` — Match id, from `champion_data_fixture`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.champion_data.championDataPlayerStats({ competition_id: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.champion_data.championDataPlayerStats({ competition_id: 12949, match_id: 129490101 });
  * @see https://js.sportsdataverse.org/docs/reference/champion_data#native-api--champion-data-match-centres
  */
 export const championDataPlayerStats: Wrapper<Row[], ChampionDataPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -137,8 +137,8 @@ const SCORE_FLOW_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition id (one league and season), from `champion_data_competitions`.
  * @param params.match_id - `number | string` — Match id, from `champion_data_fixture`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.champion_data.championDataScoreFlow({ competition_id: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.champion_data.championDataScoreFlow({ competition_id: 12949, match_id: 129490101 });
  * @see https://js.sportsdataverse.org/docs/reference/champion_data#native-api--champion-data-match-centres
  */
 export const championDataScoreFlow: Wrapper<Row[], ChampionDataScoreFlowParams> = (params: WrapperParams = {}) => callFlat(SCORE_FLOW_DEF, params);

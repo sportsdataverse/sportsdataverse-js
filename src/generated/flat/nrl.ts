@@ -49,8 +49,8 @@ const LADDER_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.competition_id - `number | string` — Competition id: 111 NRL Premiership, 161 NRLW, 116 State of Origin, 156 women's State of Origin, 113 NSW Cup, 114 Hostplus Cup; default `111`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlLadder({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlLadder({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlLadder: Wrapper<Row[], NrlLadderParams> = (params: WrapperParams = {}) => callFlat(LADDER_DEF, params);
@@ -81,8 +81,8 @@ const MATCH_LINEUPS_DEF: WrapperDef = {
  *
  * @param params.match_path - `number | string` — A match address from `nrl_schedule`: competition, season, round and match, e.g. `nrl-premiership/2026/round-1/knights-v-cowboys`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlMatchLineups({ match_path: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlMatchLineups({ match_path: 'nrl-premiership/2026/round-1/knights-v-cowboys' });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlMatchLineups: Wrapper<Row[], NrlMatchLineupsParams> = (params: WrapperParams = {}) => callFlat(MATCH_LINEUPS_DEF, params);
@@ -113,8 +113,8 @@ const MATCH_PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.match_path - `number | string` — A match address from `nrl_schedule`: competition, season, round and match, e.g. `nrl-premiership/2026/round-1/knights-v-cowboys`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlMatchPlayerStats({ match_path: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlMatchPlayerStats({ match_path: 'nrl-premiership/2026/round-1/knights-v-cowboys' });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlMatchPlayerStats: Wrapper<Row[], NrlMatchPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(MATCH_PLAYER_STATS_DEF, params);
@@ -145,8 +145,8 @@ const MATCH_TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.match_path - `number | string` — A match address from `nrl_schedule`: competition, season, round and match, e.g. `nrl-premiership/2026/round-1/knights-v-cowboys`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlMatchTeamStats({ match_path: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlMatchTeamStats({ match_path: 'nrl-premiership/2026/round-1/knights-v-cowboys' });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlMatchTeamStats: Wrapper<Row[], NrlMatchTeamStatsParams> = (params: WrapperParams = {}) => callFlat(MATCH_TEAM_STATS_DEF, params);
@@ -177,8 +177,8 @@ const MATCH_TIMELINE_DEF: WrapperDef = {
  *
  * @param params.match_path - `number | string` — A match address from `nrl_schedule`: competition, season, round and match, e.g. `nrl-premiership/2026/round-1/knights-v-cowboys`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlMatchTimeline({ match_path: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlMatchTimeline({ match_path: 'nrl-premiership/2026/round-1/knights-v-cowboys' });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlMatchTimeline: Wrapper<Row[], NrlMatchTimelineParams> = (params: WrapperParams = {}) => callFlat(MATCH_TIMELINE_DEF, params);
@@ -216,8 +216,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Club id, from `nrl_schedule`.
  * @param params.competition_id - `number | string` — Competition id: 111 NRL Premiership, 161 NRLW, 116 State of Origin, 156 women's State of Origin, 113 NSW Cup, 114 Hostplus Cup; default `111`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlPlayers({ team_id: 500003 });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlPlayers: Wrapper<Row[], NrlPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -260,8 +260,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.round - `number | string` — Round number; finals weeks continue the count.
  * @param params.competition_id - `number | string` — Competition id: 111 NRL Premiership, 161 NRLW, 116 State of Origin, 156 women's State of Origin, 113 NSW Cup, 114 Hostplus Cup; default `111`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlSchedule({ round: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlSchedule: Wrapper<Row[], NrlScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -299,8 +299,8 @@ const SEASON_LEADERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.competition_id - `number | string` — Competition id: 111 NRL Premiership, 161 NRLW, 116 State of Origin, 156 women's State of Origin, 113 NSW Cup, 114 Hostplus Cup; default `111`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby_league.nrlSeasonLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby_league.nrlSeasonLeaders({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/rugby_league/reference/native#native-api--nrlcom-page-data
  */
 export const nrlSeasonLeaders: Wrapper<Row[], NrlSeasonLeadersParams> = (params: WrapperParams = {}) => callFlat(SEASON_LEADERS_DEF, params);

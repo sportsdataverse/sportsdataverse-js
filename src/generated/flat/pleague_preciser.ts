@@ -47,8 +47,8 @@ const INJURY_DEF: WrapperDef = {
  * @param params.uuid - `number | string` — Required. The Preciser game uuid the site's game page embeds (`uuid` of pleague_game; empty before 2022-23, which have no vendor data), e.g. 'e6f98675-3e5b-11ed-949e-5d17350689cf' (gid 197).
  * @param params.gid - `number | string` — Optional. The site's game id for this uuid. When given the runtime also fetches the site's game page and box (cached) and checks the vendor body against them (uuid, final score, made shots, roster and minutes); the uuid must be the game page's. Without it only the checks the body allows by itself run.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePreciserInjury({ uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePreciserInjury({ uuid: 'e6f98675-3e5b-11ed-949e-5d17350689cf' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePreciserInjury: Wrapper<Row[], PleaguePreciserInjuryParams> = (params: WrapperParams = {}) => callFlat(INJURY_DEF, params);
@@ -85,8 +85,8 @@ const LEAD_FLOW_DEF: WrapperDef = {
  * @param params.uuid - `number | string` — Required. The Preciser game uuid the site's game page embeds (`uuid` of pleague_game; empty before 2022-23, which have no vendor data), e.g. 'e6f98675-3e5b-11ed-949e-5d17350689cf' (gid 197).
  * @param params.gid - `number | string` — Optional. The site's game id for this uuid. When given the runtime also fetches the site's game page and box (cached) and checks the vendor body against them (uuid, final score, made shots, roster and minutes); the uuid must be the game page's. Without it only the checks the body allows by itself run.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePreciserLeadFlow({ uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePreciserLeadFlow({ uuid: 'e6f98675-3e5b-11ed-949e-5d17350689cf' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePreciserLeadFlow: Wrapper<Row[], PleaguePreciserLeadFlowParams> = (params: WrapperParams = {}) => callFlat(LEAD_FLOW_DEF, params);
@@ -123,8 +123,8 @@ const ROTATION_DEF: WrapperDef = {
  * @param params.uuid - `number | string` — Required. The Preciser game uuid the site's game page embeds (`uuid` of pleague_game; empty before 2022-23, which have no vendor data), e.g. 'e6f98675-3e5b-11ed-949e-5d17350689cf' (gid 197).
  * @param params.gid - `number | string` — Optional. The site's game id for this uuid. When given the runtime also fetches the site's game page and box (cached) and checks the vendor body against them (uuid, final score, made shots, roster and minutes); the uuid must be the game page's. Without it only the checks the body allows by itself run.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePreciserRotation({ uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePreciserRotation({ uuid: 'e6f98675-3e5b-11ed-949e-5d17350689cf' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePreciserRotation: Wrapper<Row[], PleaguePreciserRotationParams> = (params: WrapperParams = {}) => callFlat(ROTATION_DEF, params);
@@ -161,8 +161,8 @@ const SCORE_LOG_DEF: WrapperDef = {
  * @param params.uuid - `number | string` — Required. The Preciser game uuid the site's game page embeds (`uuid` of pleague_game; empty before 2022-23, which have no vendor data), e.g. 'e6f98675-3e5b-11ed-949e-5d17350689cf' (gid 197).
  * @param params.gid - `number | string` — Optional. The site's game id for this uuid. When given the runtime also fetches the site's game page and box (cached) and checks the vendor body against them (uuid, final score, made shots, roster and minutes); the uuid must be the game page's. Without it only the checks the body allows by itself run.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePreciserScoreLog({ uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePreciserScoreLog({ uuid: 'e6f98675-3e5b-11ed-949e-5d17350689cf' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePreciserScoreLog: Wrapper<Row[], PleaguePreciserScoreLogParams> = (params: WrapperParams = {}) => callFlat(SCORE_LOG_DEF, params);
@@ -199,8 +199,8 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.uuid - `number | string` — Required. The Preciser game uuid the site's game page embeds (`uuid` of pleague_game; empty before 2022-23, which have no vendor data), e.g. 'e6f98675-3e5b-11ed-949e-5d17350689cf' (gid 197).
  * @param params.gid - `number | string` — Optional. The site's game id for this uuid. When given the runtime also fetches the site's game page and box (cached) and checks the vendor body against them (uuid, final score, made shots, roster and minutes); the uuid must be the game page's. Without it only the checks the body allows by itself run.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePreciserShots({ uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePreciserShots({ uuid: 'e6f98675-3e5b-11ed-949e-5d17350689cf' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePreciserShots: Wrapper<Row[], PleaguePreciserShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -237,8 +237,8 @@ const SUMMARY_TEAMS_DEF: WrapperDef = {
  * @param params.uuid - `number | string` — Required. The Preciser game uuid the site's game page embeds (`uuid` of pleague_game; empty before 2022-23, which have no vendor data), e.g. 'e6f98675-3e5b-11ed-949e-5d17350689cf' (gid 197).
  * @param params.gid - `number | string` — Optional. The site's game id for this uuid. When given the runtime also fetches the site's game page and box (cached) and checks the vendor body against them (uuid, final score, made shots, roster and minutes); the uuid must be the game page's. Without it only the checks the body allows by itself run.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePreciserSummaryTeams({ uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePreciserSummaryTeams({ uuid: 'e6f98675-3e5b-11ed-949e-5d17350689cf' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePreciserSummaryTeams: Wrapper<Row[], PleaguePreciserSummaryTeamsParams> = (params: WrapperParams = {}) => callFlat(SUMMARY_TEAMS_DEF, params);
@@ -275,8 +275,8 @@ const WIN_PROBABILITY_DEF: WrapperDef = {
  * @param params.uuid - `number | string` — Required. The Preciser game uuid the site's game page embeds (`uuid` of pleague_game; empty before 2022-23, which have no vendor data), e.g. 'e6f98675-3e5b-11ed-949e-5d17350689cf' (gid 197).
  * @param params.gid - `number | string` — Optional. The site's game id for this uuid. When given the runtime also fetches the site's game page and box (cached) and checks the vendor body against them (uuid, final score, made shots, roster and minutes); the uuid must be the game page's. Without it only the checks the body allows by itself run.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePreciserWinProbability({ uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePreciserWinProbability({ uuid: 'e6f98675-3e5b-11ed-949e-5d17350689cf' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePreciserWinProbability: Wrapper<Row[], PleaguePreciserWinProbabilityParams> = (params: WrapperParams = {}) => callFlat(WIN_PROBABILITY_DEF, params);

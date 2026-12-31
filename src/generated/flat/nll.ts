@@ -47,8 +47,8 @@ const MATCH_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `nll_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllMatch({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllMatch({ match_id: 720098339 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllMatch: Wrapper<Row[], NllMatchParams> = (params: WrapperParams = {}) => callFlat(MATCH_DEF, params);
@@ -83,8 +83,8 @@ const MATCH_GOALS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `nll_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllMatchGoals({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllMatchGoals({ match_id: 720098339 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllMatchGoals: Wrapper<Row[], NllMatchGoalsParams> = (params: WrapperParams = {}) => callFlat(MATCH_GOALS_DEF, params);
@@ -119,8 +119,8 @@ const MATCH_PENALTIES_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `nll_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllMatchPenalties({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllMatchPenalties({ match_id: 720098339 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllMatchPenalties: Wrapper<Row[], NllMatchPenaltiesParams> = (params: WrapperParams = {}) => callFlat(MATCH_PENALTIES_DEF, params);
@@ -155,8 +155,8 @@ const MATCH_PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `nll_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllMatchPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllMatchPlayerStats({ match_id: 720098339 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllMatchPlayerStats: Wrapper<Row[], NllMatchPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(MATCH_PLAYER_STATS_DEF, params);
@@ -191,8 +191,8 @@ const MATCH_TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `nll_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllMatchTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllMatchTeamStats({ match_id: 720098339 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllMatchTeamStats: Wrapper<Row[], NllMatchTeamStatsParams> = (params: WrapperParams = {}) => callFlat(MATCH_TEAM_STATS_DEF, params);
@@ -232,8 +232,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season, named by the year it ends in (2027 is 2026-27); omitted, the season in progress. The feed has 1999, 2001 to 2004, 2006 to 2008, 2014, 2017 to 2020 and 2022 onward.
  * @param params.team_id - `number | string` — Team id, from `nll_teams`, for one roster; omitted, the whole league.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllPlayers({ season: 2026, team_id: 540 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllPlayers: Wrapper<Row[], NllPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -279,8 +279,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.phase - `number | string` — `REG` for the regular season or `PO` for the playoffs; default `REG`.
  * @param params.week - `number | string` — One week of the season; omitted, all of them. Weeks run on into the playoffs, and a week without matches raises `NoDataError`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllSchedule({ phase: 'PO', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllSchedule: Wrapper<Row[], NllScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -315,8 +315,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, named by the year it ends in (2027 is 2026-27); omitted, the season in progress. The feed has 1999, 2001 to 2004, 2006 to 2008, 2014, 2017 to 2020 and 2022 onward.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllStandings: Wrapper<Row[], NllStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -351,8 +351,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, named by the year it ends in (2027 is 2026-27); omitted, the season in progress. The feed has 1999, 2001 to 2004, 2006 to 2008, 2014, 2017 to 2020 and 2022 onward.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.nllTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.nllTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--national-lacrosse-league-stats-feed
  */
 export const nllTeams: Wrapper<Row[], NllTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

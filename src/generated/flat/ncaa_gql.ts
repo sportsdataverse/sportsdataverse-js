@@ -51,8 +51,8 @@ const BOXSCORE_DEF: WrapperDef = {
  * @param params.contest_id - `number | string` — Contest id, from `ncaa_gql_scoreboard`.
  * @param params.sport_code - `number | string` — Sport code of the game, as in `ncaa_gql_scoreboard` (each sport has its own query); water polo has none.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlBoxscore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlBoxscore({ contest_id: 6645228, sport_code: 'WVB' });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlBoxscore: Wrapper<Row[], NcaaGqlBoxscoreParams> = (params: WrapperParams = {}) => callFlat(BOXSCORE_DEF, params);
@@ -97,8 +97,8 @@ const CHAMPIONSHIP_DEF: WrapperDef = {
  * @param params.division - `number | string` — NCAA division: 1, 2 or 3; for football 11 is FBS and 12 is FCS.
  * @param params.year - `number | string` — The year the championship is played in.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlChampionship({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlChampionship({ division: 1, sport_url: 'volleyball-women', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlChampionship: Wrapper<Row[], NcaaGqlChampionshipParams> = (params: WrapperParams = {}) => callFlat(CHAMPIONSHIP_DEF, params);
@@ -133,8 +133,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.contest_id - `number | string` — Contest id, from `ncaa_gql_scoreboard`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlGame({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlGame({ contest_id: 6645228 });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlGame: Wrapper<Row[], NcaaGqlGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -174,8 +174,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.contest_id - `number | string` — Contest id, from `ncaa_gql_scoreboard`.
  * @param params.sport_code - `number | string` — Sport code of the game, as in `ncaa_gql_scoreboard` (football and basketball have their own queries).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlPbp({ contest_id: 6645228, sport_code: 'WVB' });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlPbp: Wrapper<Row[], NcaaGqlPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -220,8 +220,8 @@ const SCHEDULE_DATES_DEF: WrapperDef = {
  * @param params.division - `number | string` — NCAA division: 1, 2 or 3; for football 11 is FBS and 12 is FCS.
  * @param params.season - `number | string` — The year the academic year starts in: 2026 is 2026-27, so spring 2027 sports are 2026.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlScheduleDates({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlScheduleDates({ division: 1, season: 2026, sport_code: 'WVB' });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlScheduleDates: Wrapper<Row[], NcaaGqlScheduleDatesParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DATES_DEF, params);
@@ -276,8 +276,8 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.contest_date - `number | string` — Day as MM/DD/YYYY. Omitted (with `week`), the whole season.
  * @param params.week - `number | string` — Football week, in place of `contest_date`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlScoreboard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlScoreboard({ contest_date: '12/17/2026', division: 1, season: 2026, sport_code: 'WVB' });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlScoreboard: Wrapper<Row[], NcaaGqlScoreboardParams> = (params: WrapperParams = {}) => callFlat(SCOREBOARD_DEF, params);
@@ -312,8 +312,8 @@ const SCORING_SUMMARY_DEF: WrapperDef = {
  *
  * @param params.contest_id - `number | string` — Contest id, from `ncaa_gql_scoreboard`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlScoringSummary({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlScoringSummary({ contest_id: 6640609 });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlScoringSummary: Wrapper<Row[], NcaaGqlScoringSummaryParams> = (params: WrapperParams = {}) => callFlat(SCORING_SUMMARY_DEF, params);
@@ -353,8 +353,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.contest_id - `number | string` — Contest id, from `ncaa_gql_scoreboard`.
  * @param params.sport_code - `number | string` — Sport code of the game, as in `ncaa_gql_scoreboard` (each sport has its own query); water polo has none.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ncaa_gql.ncaaGqlTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ncaa_gql.ncaaGqlTeamStats({ contest_id: 6645228, sport_code: 'WVB' });
  * @see https://js.sportsdataverse.org/docs/reference/ncaa_gql#native-api--ncaacom-scoreboard-graphql
  */
 export const ncaaGqlTeamStats: Wrapper<Row[], NcaaGqlTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);

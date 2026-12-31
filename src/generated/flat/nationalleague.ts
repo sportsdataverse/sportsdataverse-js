@@ -53,8 +53,8 @@ const CURRENT_GAMES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — The running season's END year (2027 on 2026-10-12). Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlCurrentGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlCurrentGames({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlCurrentGames: Wrapper<Row[], NlCurrentGamesParams> = (params: WrapperParams = {}) => callFlat(CURRENT_GAMES_DEF, params);
@@ -86,8 +86,8 @@ const GAME_OVERVIEW_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — SIHF game id, 14 digits `<season(4)><competition(4)><sequence(6)>` (game_id in nl_schedule; the same id as the sihf family's game_id), e.g. 20261105000325.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlGameOverview({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlGameOverview({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlGameOverview: Wrapper<Row[], NlGameOverviewParams> = (params: WrapperParams = {}) => callFlat(GAME_OVERVIEW_DEF, params);
@@ -119,8 +119,8 @@ const LINEUPS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — SIHF game id, 14 digits `<season(4)><competition(4)><sequence(6)>` (game_id in nl_schedule; the same id as the sihf family's game_id), e.g. 20261105000325.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlLineups({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlLineups({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlLineups: Wrapper<Row[], NlLineupsParams> = (params: WrapperParams = {}) => callFlat(LINEUPS_DEF, params);
@@ -152,8 +152,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — SIHF game id, 14 digits `<season(4)><competition(4)><sequence(6)>` (game_id in nl_schedule; the same id as the sihf family's game_id), e.g. 20261105000325.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlPbp({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlPbp: Wrapper<Row[], NlPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -185,8 +185,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — SIHF game id, 14 digits `<season(4)><competition(4)><sequence(6)>` (game_id in nl_schedule; the same id as the sihf family's game_id), e.g. 20261105000325.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlPlayerBox({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlPlayerBox: Wrapper<Row[], NlPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -229,8 +229,8 @@ const PLAYER_SEASON_DEF: WrapperDef = {
  * @param params.season - `number | string` — Omitted = the current season: /player/305519 without it answered 2027 (gp 7; 51 for season=2026). Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.phase - `number | string` — SIHF phase id (see x-phase-ids). On /player, omitting it served the regular season (byte-identical to phase=4940); that default is assumed but unverified on this route. Phase ids change every season; whether the metadata ids apply to 2027 is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlPlayerSeason({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlPlayerSeason({ phase: 4940, player_id: 305519, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlPlayerSeason: Wrapper<Row[], NlPlayerSeasonParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASON_DEF, params);
@@ -268,8 +268,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.phase - `number | string` — SIHF phase id (see x-phase-ids). Omitted = the regular season: `/player?season=2026` and `phase=4940` answer byte-identical bodies, `phase=5297` (playoffs) a different one (max gp 19 vs 52). Phase ids change every season; whether the metadata ids apply to 2027 is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlPlayerStats({ phase: 4940, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlPlayerStats: Wrapper<Row[], NlPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -302,8 +302,8 @@ const PLAYOFFS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlPlayoffs({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlPlayoffs({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlPlayoffs: Wrapper<Row[], NlPlayoffsParams> = (params: WrapperParams = {}) => callFlat(PLAYOFFS_DEF, params);
@@ -336,8 +336,8 @@ const PLAYOUTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlPlayouts({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlPlayouts({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlPlayouts: Wrapper<Row[], NlPlayoutsParams> = (params: WrapperParams = {}) => callFlat(PLAYOUTS_DEF, params);
@@ -370,8 +370,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlSchedule: Wrapper<Row[], NlScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -403,8 +403,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — SIHF game id, 14 digits `<season(4)><competition(4)><sequence(6)>` (game_id in nl_schedule; the same id as the sihf family's game_id), e.g. 20261105000325.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlShots({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlShots: Wrapper<Row[], NlShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -442,8 +442,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.phase - `number | string` — SIHF phase id (see x-phase-ids). On /player, omitting it served the regular season (byte-identical to phase=4940); that default is assumed but unverified on this route. Phase ids change every season; whether the metadata ids apply to 2027 is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlStandings({ phase: 4940, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlStandings: Wrapper<Row[], NlStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -475,8 +475,8 @@ const TEAM_INFO_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — SIHF team id (team_id in nl_standings; the same id as the sihf family's team_id), e.g. 101144 = EV Zug.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlTeamInfo({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlTeamInfo({ team_id: 101144 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlTeamInfo: Wrapper<Row[], NlTeamInfoParams> = (params: WrapperParams = {}) => callFlat(TEAM_INFO_DEF, params);
@@ -519,8 +519,8 @@ const TEAM_PLAYER_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.phase - `number | string` — SIHF phase id (see x-phase-ids). On /player, omitting it served the regular season (byte-identical to phase=4940); that default is assumed but unverified on this route. Phase ids change every season; whether the metadata ids apply to 2027 is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlTeamPlayerStats({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlTeamPlayerStats({ phase: 4940, season: 2026, team_id: 101144 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlTeamPlayerStats: Wrapper<Row[], NlTeamPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYER_STATS_DEF, params);
@@ -558,8 +558,8 @@ const TEAM_SCHEDULE_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — SIHF team id (team_id in nl_standings; the same id as the sihf family's team_id), e.g. 101144 = EV Zug.
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlTeamSchedule({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlTeamSchedule({ season: 2026, team_id: 101144 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlTeamSchedule: Wrapper<Row[], NlTeamScheduleParams> = (params: WrapperParams = {}) => callFlat(TEAM_SCHEDULE_DEF, params);
@@ -591,8 +591,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — SIHF game id, 14 digits `<season(4)><competition(4)><sequence(6)>` (game_id in nl_schedule; the same id as the sihf family's game_id), e.g. 20261105000325.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlTeamStats({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlTeamStats({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlTeamStats: Wrapper<Row[], NlTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -635,8 +635,8 @@ const TOP_SCORERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year: `2026` = 2025/26. Diffing 2026 vs 2027 changes every list, and /player/{playerId} gp (51 vs 7), so it scopes. Lists are served for 2019-2027 (the app's season picker, /api/content/metadata `seasons`) and patchily before: 2012 and 2017 answered, 2010/2014/2015/2016/2018 answered `[]` (probed 2026-10-12).
  * @param params.phase - `number | string` — SIHF phase id (see x-phase-ids). On /player, omitting it served the regular season (byte-identical to phase=4940); that default is assumed but unverified on this route. Phase ids change every season; whether the metadata ids apply to 2027 is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nl.nlTopScorers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nl.nlTopScorers({ phase: 4940, season: 2026, take: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/nl#native-api--national-league-app-api
  */
 export const nlTopScorers: Wrapper<Row[], NlTopScorersParams> = (params: WrapperParams = {}) => callFlat(TOP_SCORERS_DEF, params);

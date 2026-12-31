@@ -48,8 +48,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklGameInfo({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklGameInfo({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklGameInfo: Wrapper<Row[], LklGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -80,8 +80,8 @@ const GAME_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklGamePlayers({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklGamePlayers({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklGamePlayers: Wrapper<Row[], LklGamePlayersParams> = (params: WrapperParams = {}) => callFlat(GAME_PLAYERS_DEF, params);
@@ -112,8 +112,8 @@ const GAME_SCORE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklGameScore({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklGameScore({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklGameScore: Wrapper<Row[], LklGameScoreParams> = (params: WrapperParams = {}) => callFlat(GAME_SCORE_DEF, params);
@@ -144,8 +144,8 @@ const GAME_STATS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklGameStats({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklGameStats({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklGameStats: Wrapper<Row[], LklGameStatsParams> = (params: WrapperParams = {}) => callFlat(GAME_STATS_DEF, params);
@@ -176,8 +176,8 @@ const LEAD_CHART_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklLeadChart({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklLeadChart({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklLeadChart: Wrapper<Row[], LklLeadChartParams> = (params: WrapperParams = {}) => callFlat(LEAD_CHART_DEF, params);
@@ -208,8 +208,8 @@ const LEADERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklLeaders({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklLeaders({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklLeaders: Wrapper<Row[], LklLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -240,8 +240,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklPbp({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklPbp: Wrapper<Row[], LklPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -272,8 +272,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklPeriodScores({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklPeriodScores({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklPeriodScores: Wrapper<Row[], LklPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -304,8 +304,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklPlayerBox({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklPlayerBox: Wrapper<Row[], LklPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -337,8 +337,8 @@ const RESULTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = the 2025-26 season). The site keys a season by two opaque ids (a results id and a standings id, neither a year); `lkl_runtime` reads them from the site's season selects by the label `YYYY-YYYY m. sezonas`. A year the selects do not list raises NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklResults({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklResults: Wrapper<Row[], LklResultsParams> = (params: WrapperParams = {}) => callFlat(RESULTS_DEF, params);
@@ -369,8 +369,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklShots({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklShots: Wrapper<Row[], LklShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -401,8 +401,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = the 2025-26 season). The site keys a season by two opaque ids (a results id and a standings id, neither a year); `lkl_runtime` reads them from the site's season selects by the label `YYYY-YYYY m. sezonas`. A year the selects do not list raises NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklStandings: Wrapper<Row[], LklStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -433,8 +433,8 @@ const SUMMARY_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklSummary({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklSummary({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklSummary: Wrapper<Row[], LklSummaryParams> = (params: WrapperParams = {}) => callFlat(SUMMARY_DEF, params);
@@ -465,8 +465,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. lkl.lt game id (integer), e.g. 11446; `game_id` in lkl_results. Not sequential by season before 2018-19. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lkl.lklTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lkl.lklTeamBox({ game_id: 11446 });
  * @see https://js.sportsdataverse.org/docs/reference/lkl#native-api--lkl-lithuania
  */
 export const lklTeamBox: Wrapper<Row[], LklTeamBoxParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_DEF, params);

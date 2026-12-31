@@ -63,8 +63,8 @@ const PLAYER_MATCH_STATS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Only this club.
  * @param params.player_id - `number | string` — Only this player.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvPlayerMatchStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvPlayerMatchStats({ match_id: 514 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvPlayerMatchStats: Wrapper<Row[], MlvPlayerMatchStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_MATCH_STATS_DEF, params);
@@ -109,8 +109,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Only this club, by its id in `mlv_teams()`.
  * @param params.player_id - `number | string` — Only this player.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvPlayerStats({ season_id: 36, team_id: 5 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvPlayerStats: Wrapper<Row[], MlvPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -144,8 +144,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.roster_id - `number | string` — Roster id, from `mlv_rosters()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvRoster({ roster_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvRoster({ roster_id: 278 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvRoster: Wrapper<Row[], MlvRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -180,8 +180,8 @@ const ROSTERS_DEF: WrapperDef = {
  *
  * @param params.season_id - `number | string` — Season id, from `mlv_seasons()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvRosters({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvRosters({ season_id: 36 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvRosters: Wrapper<Row[], MlvRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
@@ -216,8 +216,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season_id - `number | string` — Season id, from `mlv_seasons()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvSchedule({ season_id: 36 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvSchedule: Wrapper<Row[], MlvScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -243,7 +243,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://mlvb.com/api/schedules`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.volleyball.mlvSeasons({});
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
@@ -279,8 +279,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.schedule_id - `number | string` — Schedule id, from `mlv_seasons()`; not the season id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvStandings({ schedule_id: 74 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvStandings: Wrapper<Row[], MlvStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -320,8 +320,8 @@ const TEAM_MATCH_STATS_DEF: WrapperDef = {
  * @param params.season_id - `number | string` — Season id, from `mlv_seasons()`.
  * @param params.team_id - `number | string` — Only this club, by its id in `mlv_teams()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvTeamMatchStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvTeamMatchStats({ season_id: 36, team_id: 5 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvTeamMatchStats: Wrapper<Row[], MlvTeamMatchStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_MATCH_STATS_DEF, params);
@@ -356,8 +356,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.season_id - `number | string` — Season id, from `mlv_seasons()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.mlvTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.mlvTeamStats({ season_id: 36 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */
 export const mlvTeamStats: Wrapper<Row[], MlvTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -383,7 +383,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://mlvb.com/api/teams`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.volleyball.mlvTeams({});
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--major-league-volleyball-site-api
  */

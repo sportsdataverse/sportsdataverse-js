@@ -57,8 +57,8 @@ const BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (match_id in kzs_matches), e.g. 101839. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsBoxScore({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsBoxScore({ match_id: 101839 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsBoxScore: Wrapper<Row[], KzsBoxScoreParams> = (params: WrapperParams = {}) => callFlat(BOX_SCORE_DEF, params);
@@ -89,8 +89,8 @@ const COMPETITION_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsCompetition({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsCompetition({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsCompetition: Wrapper<Row[], KzsCompetitionParams> = (params: WrapperParams = {}) => callFlat(COMPETITION_DEF, params);
@@ -125,8 +125,8 @@ const COMPETITIONS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2027 = 2026/2027); the wrapper maps it to KZS' opaque season id. Omitted = every season (627 competitions).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsCompetitions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsCompetitions({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsCompetitions: Wrapper<Row[], KzsCompetitionsParams> = (params: WrapperParams = {}) => callFlat(COMPETITIONS_DEF, params);
@@ -157,8 +157,8 @@ const MATCH_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (match_id in kzs_matches), e.g. 101839. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsMatch({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsMatch({ match_id: 101839 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsMatch: Wrapper<Row[], KzsMatchParams> = (params: WrapperParams = {}) => callFlat(MATCH_DEF, params);
@@ -203,8 +203,8 @@ const MATCHES_DEF: WrapperDef = {
  * @param params.date_from - `number | string` — Earliest tip-off, an ISO instant such as 2025-10-01T00:00:00.000Z (a bare date is a 400). Omitted = the whole competition.
  * @param params.date_to - `number | string` — Latest tip-off, an ISO instant such as 2025-10-31T23:59:59.000Z. Omitted = the whole competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsMatches({ competition_id: 579, date_from: '2025-10-01T00:00:00.000Z', date_to: '2025-10-31T23:59:59.000Z' });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsMatches: Wrapper<Row[], KzsMatchesParams> = (params: WrapperParams = {}) => callFlat(MATCHES_DEF, params);
@@ -235,8 +235,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (match_id in kzs_matches), e.g. 101839. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPbp({ match_id: 101839 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPbp: Wrapper<Row[], KzsPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -267,8 +267,8 @@ const PBP_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (match_id in kzs_matches), e.g. 101839. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPbpPlayers({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPbpPlayers({ match_id: 101839 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPbpPlayers: Wrapper<Row[], KzsPbpPlayersParams> = (params: WrapperParams = {}) => callFlat(PBP_PLAYERS_DEF, params);
@@ -299,8 +299,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (match_id in kzs_matches), e.g. 101839. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPeriodScores({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPeriodScores({ match_id: 101839 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPeriodScores: Wrapper<Row[], KzsPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -331,8 +331,8 @@ const PHASES_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPhases({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPhases({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPhases: Wrapper<Row[], KzsPhasesParams> = (params: WrapperParams = {}) => callFlat(PHASES_DEF, params);
@@ -363,8 +363,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player registry id (player_id in a box score or roster), e.g. 106285. Not the person id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPlayer({ player_id: 106285 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPlayer: Wrapper<Row[], KzsPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -423,8 +423,8 @@ const PLAYER_LEADERBOARD_DEF: WrapperDef = {
  * @param params.sort_by - `number | string` — Row column the board is ordered by: avg (average), sum or max. The runtime checks the order; default `avg`.
  * @param params.sort - `number | string` — Sort direction; default `DESC`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPlayerLeaderboard({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPlayerLeaderboard({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPlayerLeaderboard: Wrapper<Row[], KzsPlayerLeaderboardParams> = (params: WrapperParams = {}) => callFlat(PLAYER_LEADERBOARD_DEF, params);
@@ -461,8 +461,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Player registry id (player_id in a box score or roster), e.g. 106285. Not the person id.
  * @param params.season - `number | string` — Season END year (2027 = 2026/2027); the wrapper maps it to KZS' opaque season id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPlayerStats({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPlayerStats({ player_id: 106285, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPlayerStats: Wrapper<Row[], KzsPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -493,8 +493,8 @@ const PLAYING_DAYS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsPlayingDays({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsPlayingDays({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsPlayingDays: Wrapper<Row[], KzsPlayingDaysParams> = (params: WrapperParams = {}) => callFlat(PLAYING_DAYS_DEF, params);
@@ -534,8 +534,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Team id (team_id in kzs_teams): one club team in one season, e.g. 17551. Not the match-team id nor the club id.
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsRoster({ competition_id: 579, team_id: 17551 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsRoster: Wrapper<Row[], KzsRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -566,8 +566,8 @@ const ROUNDS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsRounds({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsRounds({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsRounds: Wrapper<Row[], KzsRoundsParams> = (params: WrapperParams = {}) => callFlat(ROUNDS_DEF, params);
@@ -598,8 +598,8 @@ const SCORE_CHANGES_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (match_id in kzs_matches), e.g. 101839. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsScoreChanges({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsScoreChanges({ match_id: 101839 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsScoreChanges: Wrapper<Row[], KzsScoreChangesParams> = (params: WrapperParams = {}) => callFlat(SCORE_CHANGES_DEF, params);
@@ -628,7 +628,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.kzs.si/api/v1/public/seasons/`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.kzs.kzsSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
@@ -661,8 +661,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsStandings({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsStandings: Wrapper<Row[], KzsStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -693,8 +693,8 @@ const TEAM_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Team id (team_id in kzs_teams): one club team in one season, e.g. 17551. Not the match-team id nor the club id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsTeam({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsTeam({ team_id: 17551 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsTeam: Wrapper<Row[], KzsTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -725,8 +725,8 @@ const TEAM_BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (match_id in kzs_matches), e.g. 101839. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsTeamBoxScore({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsTeamBoxScore({ match_id: 101839 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsTeamBoxScore: Wrapper<Row[], KzsTeamBoxScoreParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_SCORE_DEF, params);
@@ -763,8 +763,8 @@ const TEAM_GENERAL_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Team id (team_id in kzs_teams): one club team in one season, e.g. 17551. Not the match-team id nor the club id.
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsTeamGeneral({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsTeamGeneral({ competition_id: 579, team_id: 17551 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsTeamGeneral: Wrapper<Row[], KzsTeamGeneralParams> = (params: WrapperParams = {}) => callFlat(TEAM_GENERAL_DEF, params);
@@ -823,8 +823,8 @@ const TEAM_LEADERBOARD_DEF: WrapperDef = {
  * @param params.sort_by - `number | string` — Row column the board is ordered by: avg (average), sum or max. The runtime checks the order; default `avg`.
  * @param params.sort - `number | string` — Sort direction; default `DESC`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsTeamLeaderboard({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsTeamLeaderboard({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsTeamLeaderboard: Wrapper<Row[], KzsTeamLeaderboardParams> = (params: WrapperParams = {}) => callFlat(TEAM_LEADERBOARD_DEF, params);
@@ -859,8 +859,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id (competition_id in kzs_competitions): one per competition per season, e.g. 579 (men's first league 2025/26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kzs.kzsTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kzs.kzsTeams({ competition_id: 579 });
  * @see https://js.sportsdataverse.org/docs/reference/kzs#native-api--kzs-basketball-federation-of-slovenia
  */
 export const kzsTeams: Wrapper<Row[], KzsTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

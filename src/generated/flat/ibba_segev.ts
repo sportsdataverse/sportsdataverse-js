@@ -44,8 +44,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Segev game id (e.g. 50 = Hapoel Be'er Sheva vs Maccabi Tel Aviv, 2025-26 round 1): `segev_game_id` in ibba_games.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaSegevGameInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaSegevGameInfo({ game_id: 50 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaSegevGameInfo: Wrapper<Row[], IbbaSegevGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -80,8 +80,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Segev game id (e.g. 50 = Hapoel Be'er Sheva vs Maccabi Tel Aviv, 2025-26 round 1): `segev_game_id` in ibba_games.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaSegevPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaSegevPbp({ game_id: 50 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaSegevPbp: Wrapper<Row[], IbbaSegevPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -116,8 +116,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Segev game id (e.g. 50 = Hapoel Be'er Sheva vs Maccabi Tel Aviv, 2025-26 round 1): `segev_game_id` in ibba_games.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaSegevPeriodScores({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaSegevPeriodScores({ game_id: 50 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaSegevPeriodScores: Wrapper<Row[], IbbaSegevPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -152,8 +152,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Segev game id (e.g. 50 = Hapoel Be'er Sheva vs Maccabi Tel Aviv, 2025-26 round 1): `segev_game_id` in ibba_games.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaSegevPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaSegevPlayerBox({ game_id: 50 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaSegevPlayerBox: Wrapper<Row[], IbbaSegevPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -188,8 +188,8 @@ const ROSTERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Segev game id (e.g. 50 = Hapoel Be'er Sheva vs Maccabi Tel Aviv, 2025-26 round 1): `segev_game_id` in ibba_games.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaSegevRosters({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaSegevRosters({ game_id: 50 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaSegevRosters: Wrapper<Row[], IbbaSegevRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
@@ -224,8 +224,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Segev game id (e.g. 50 = Hapoel Be'er Sheva vs Maccabi Tel Aviv, 2025-26 round 1): `segev_game_id` in ibba_games.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaSegevTeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaSegevTeamBox({ game_id: 50 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaSegevTeamBox: Wrapper<Row[], IbbaSegevTeamBoxParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_DEF, params);

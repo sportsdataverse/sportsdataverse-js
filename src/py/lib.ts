@@ -3,7 +3,7 @@ import { gunzipSync, inflateRawSync, inflateSync } from 'node:zlib';
 import { decodeHTML } from 'entities';
 import {
   type Fn, KeyError, Kw, NamedTuple, NotImplementedError, OSError, PyDict, PyException, PySet, PyTuple, RuntimeError, type PyType, TypeError, ValueError, bytes_, callf, cmp, dict,
-  dict_, entries, float, floatRepr, funcName, get, hash, int, isDict, isinstance, iter, list, mkType, named, named as rename, onReset, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, typeName, library, wholeNumber,
+  dict_, entries, float, floatRepr, funcName, get, hash, int, isDict, isinstance, iter, list, mkType, named, named as rename, onReset, points, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, units, typeName, library, wholeNumber,
 } from './core.js';
 
 const kwOf = (a: unknown[]): Record<string, unknown> => takeKw(a) ?? {};
@@ -17,7 +17,8 @@ class JSONDecodeError extends ValueError {
     readonly pos: number,
   ) {
     const line = doc.slice(0, pos).split('\n');
-    super(`${msg}: line ${line.length} column ${line[line.length - 1].length + 1} (char ${pos})`);
+    const last = line[line.length - 1];
+    super(`${msg}: line ${line.length} column ${points(last, last.length) + 1} (char ${points(doc, pos)})`);
     this.name = 'JSONDecodeError';
   }
 }
@@ -177,9 +178,9 @@ function dump(x: unknown, o: Dump, depth: number): string {
 }
 const decoder = library({
   raw_decode: (s: unknown, idx: unknown = 0): unknown => {
-    const r = new Reader(s as string, Number(idx));
+    const r = new Reader(s as string, units(s as string, Number(idx)));
     const v = r.value();
-    return tuple_(v, r.at);
+    return tuple_(v, points(s as string, r.at));
   },
   decode: (s: unknown): unknown => json.loads(s),
 });
@@ -329,12 +330,13 @@ export const collections_abc = {
   Callable: abc('Callable', (x) => typeof x === 'function'),
 };
 export const itertools = {
-  *chain(...its: unknown[]): Generator<unknown> {
+  chain: Object.assign(function* (...its: unknown[]): Generator<unknown> {
     for (const it of its) yield* iter(it);
-  },
-  *chain_from_iterable(its: unknown): Generator<unknown> {
-    for (const it of iter(its)) yield* iter(it);
-  },
+  }, {
+    *from_iterable(its: unknown): Generator<unknown> {
+      for (const it of iter(its)) yield* iter(it);
+    },
+  }),
   *islice(it: unknown, ...a: unknown[]): Generator<unknown> {
     const [from, to, step] = a.length === 1 ? [0, a[0], 1] : [a[0] ?? 0, a[1], a[2] ?? 1];
     const end = to === null ? Infinity : Number(to);
@@ -735,6 +737,7 @@ export const saxutils = {
 };
 export const http_cookiejar = { DefaultCookiePolicy: (..._a: unknown[]): unknown => null };
 class ZlibError extends PyException {}
+rename(ZlibError as unknown as Fn, 'error');
 /** `zlib`, and the reading half of `zipfile`. */
 export const zlib = {
   error: ZlibError,

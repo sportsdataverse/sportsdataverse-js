@@ -78,8 +78,8 @@ const DAILY_MATCHES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Optional, with competition: Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError. Default: games of every competition.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl. Optional, with season. Default: every competition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfDailyMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfDailyMatches({ match_date: '2026-10-11' });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -116,8 +116,8 @@ const GAME_HEADER_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfGameHeader({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfGameHeader({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -154,8 +154,8 @@ const GAME_LEADERS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfGameLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfGameLeaders({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -192,8 +192,8 @@ const GAME_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfGamePlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfGamePlayers({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -230,8 +230,8 @@ const HIGHLIGHTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfHighlights({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfHighlights({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -274,8 +274,8 @@ const LEADERS_ASSISTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersAssists({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersAssists({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -318,8 +318,8 @@ const LEADERS_BLOCKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersBlocks({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersBlocks({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -362,8 +362,8 @@ const LEADERS_EFFICIENCY_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersEfficiency({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersEfficiency({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -406,8 +406,8 @@ const LEADERS_MINUTES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersMinutes({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersMinutes({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -450,8 +450,8 @@ const LEADERS_POINTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersPoints({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersPoints({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -494,8 +494,8 @@ const LEADERS_REBOUNDS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersRebounds({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersRebounds({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -538,8 +538,8 @@ const LEADERS_STEALS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersSteals({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersSteals({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -582,8 +582,8 @@ const LEADERS_THREES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersThrees({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersThrees({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -626,8 +626,8 @@ const LEADERS_TURNOVERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeadersTurnovers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeadersTurnovers({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -665,8 +665,8 @@ const LEAGUE_SEASONS_DEF: WrapperDef = {
  *
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeagueSeasons({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeagueSeasons({ competition: 'bsl' });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -703,8 +703,8 @@ const LEAGUES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfLeagues({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfLeagues({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -741,8 +741,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfPbp({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -779,8 +779,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfPeriodScores({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfPeriodScores({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -817,8 +817,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfPlayerBox({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -854,8 +854,8 @@ const PLAYER_CAREER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. TBF person id, e.g. 196413; person_id in tbf_players and the box score.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfPlayerCareer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfPlayerCareer({ player_id: 196413 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -898,8 +898,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfPlayers({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -947,8 +947,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.week - `number | string` — Week (hafta) number as returned by tbf_weeks, e.g. 1; playoff rounds continue the numbering (31-33 in 2025-26). Default: the latest week for standings, every week for the schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfSchedule({ competition: 'bsl', season: 2027, week: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -979,7 +979,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://miniappapi.tbf.org.tr/webapi-service/api/Season/get-seasons`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.tbf.tbfSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
@@ -1017,8 +1017,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfShots({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1066,8 +1066,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.week - `number | string` — Week (hafta) number as returned by tbf_weeks, e.g. 1; playoff rounds continue the numbering (31-33 in 2025-26). Default: the latest week for standings, every week for the schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfStandings({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1104,8 +1104,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Required. TBF game id (integer), e.g. 346279; match_id in tbf_schedule. One global sequence across leagues and seasons. Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfTeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfTeamBox({ match_id: 346279 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1153,8 +1153,8 @@ const TEAM_GAMES_DEF: WrapperDef = {
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.team_process_id - `number | string` — Required. Team-season id (team registration), e.g. 265995 = Tofas in BSL 2026-27; team_process_id in tbf_teams and tbf_schedule. New for every club in every league-season; not the stable club_id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfTeamGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfTeamGames({ season: 2027, team_process_id: 265995 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1202,8 +1202,8 @@ const TEAM_PLAYER_STATS_DEF: WrapperDef = {
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.team_process_id - `number | string` — Required. Team-season id (team registration), e.g. 265995 = Tofas in BSL 2026-27; team_process_id in tbf_teams and tbf_schedule. New for every club in every league-season; not the stable club_id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfTeamPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfTeamPlayerStats({ season: 2027, team_process_id: 265995 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1251,8 +1251,8 @@ const TEAM_ROSTER_DEF: WrapperDef = {
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.team_process_id - `number | string` — Required. Team-season id (team registration), e.g. 265995 = Tofas in BSL 2026-27; team_process_id in tbf_teams and tbf_schedule. New for every club in every league-season; not the stable club_id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfTeamRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfTeamRoster({ season: 2027, team_process_id: 265995 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1300,8 +1300,8 @@ const TEAM_STAFF_DEF: WrapperDef = {
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.team_process_id - `number | string` — Required. Team-season id (team registration), e.g. 265995 = Tofas in BSL 2026-27; team_process_id in tbf_teams and tbf_schedule. New for every club in every league-season; not the stable club_id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfTeamStaff({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfTeamStaff({ season: 2027, team_process_id: 265995 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1344,8 +1344,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfTeams({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */
@@ -1388,8 +1388,8 @@ const WEEKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2027 = the 2026-2027 season). TBF keys a league-season by internal season and activity ids; `tbf_runtime` reads them from the league's season list by the END year of the label. A year the list lacks raises NoDataError.
  * @param params.competition - `number | string` — TBF league: bsl (Basketbol Super Ligi), tbl (second tier) or kbsl (women's Super Ligi). The top flight was named TBL until 2007-08 and is listed under bsl; default `bsl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tbf.tbfWeeks({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tbf.tbfWeeks({ competition: 'bsl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/tbf#native-api--tbf-app-api-bsl-tbl-kbsl
  * @deprecated miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API.
  */

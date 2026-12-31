@@ -50,7 +50,7 @@ const COMPETITIONS_DEF: WrapperDef = {
  *
  * @param params.competition_type - `number | string` — Competition type: 1 = Ligue Magnus, 2 = Division 1. Omitted: success=false 'Aucune donnée disponible' (probed 2026-10-12); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.magnus.magnusCompetitions({});
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
@@ -82,8 +82,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (get_rencontres data.data[].id). Example 77779 (2026-27, shootout + MVPs); also sampled: 68838, 865.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusGame({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusGame({ game_id: 77779 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusGame: Wrapper<Row[], MagnusGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -114,8 +114,8 @@ const LINEUPS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (get_rencontres data.data[].id). Example 77779 (2026-27, shootout + MVPs); also sampled: 68838, 865.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusLineups({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusLineups({ game_id: 77779 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusLineups: Wrapper<Row[], MagnusLineupsParams> = (params: WrapperParams = {}) => callFlat(LINEUPS_DEF, params);
@@ -146,8 +146,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (get_rencontres data.data[].id). Example 77779 (2026-27, shootout + MVPs); also sampled: 68838, 865.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusPbp({ game_id: 77779 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusPbp: Wrapper<Row[], MagnusPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -182,8 +182,8 @@ const PHASES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2027 = 2026-27), sent as the season's competition_id. Coverage starts in 2020-21 (2021); an earlier season, or one the federation does not list, raises NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusPhases({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusPhases({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusPhases: Wrapper<Row[], MagnusPhasesParams> = (params: WrapperParams = {}) => callFlat(PHASES_DEF, params);
@@ -223,8 +223,8 @@ const ROUND_GAMES_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — Required. Phase id from get_phases. Omitted: data='' (probed 2026-10-12).
  * @param params.round - `number | string` — Required. Round number (tour), 1-based. Omitted: data='' (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusRoundGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusRoundGames({ phase_id: 714, round: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusRoundGames: Wrapper<Row[], MagnusRoundGamesParams> = (params: WrapperParams = {}) => callFlat(ROUND_GAMES_DEF, params);
@@ -259,8 +259,8 @@ const ROUNDS_DEF: WrapperDef = {
  *
  * @param params.phase_id - `number | string` — Required. Phase id from get_phases. Omitted: data='' (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusRounds({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusRounds({ phase_id: 714 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusRounds: Wrapper<Row[], MagnusRoundsParams> = (params: WrapperParams = {}) => callFlat(ROUNDS_DEF, params);
@@ -321,8 +321,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.end_date - `number | string` — Latest game date, YYYY-MM-DD.
  * @param params.round - `number | string` — Round number (tour): that round's games only (6 per round, probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusSchedule({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusSchedule: Wrapper<Row[], MagnusScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -353,8 +353,8 @@ const SHOOTOUT_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (get_rencontres data.data[].id). Example 77779 (2026-27, shootout + MVPs); also sampled: 68838, 865.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusShootout({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusShootout({ game_id: 77779 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusShootout: Wrapper<Row[], MagnusShootoutParams> = (params: WrapperParams = {}) => callFlat(SHOOTOUT_DEF, params);
@@ -389,8 +389,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.phase_id - `number | string` — Required. Phase id from get_phases. Omitted: data='' (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusStandings({ phase_id: 714 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusStandings: Wrapper<Row[], MagnusStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -425,8 +425,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.phase_id - `number | string` — Required. Phase id from get_phases. Omitted: every team of every competition in the federation database (~680 KB) (probed 2026-10-12).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.magnus.magnusTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.magnus.magnusTeams({ phase_id: 714 });
  * @see https://js.sportsdataverse.org/docs/reference/magnus#native-api--ligue-magnus
  */
 export const magnusTeams: Wrapper<Row[], MagnusTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

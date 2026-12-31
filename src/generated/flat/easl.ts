@@ -52,8 +52,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.fixture_id - `number | string` — DataCore fixture (game) UUID v1, e.g. '10af8fd4-106e-11f1-960b-5798087c7aa3' (the 2025-26 EASL Championship): the 'id' of easl_schedule rows. Only finished (CONFIRMED) games are served; a malformed id is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlGame({ fixture_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlGame({ fixture_id: '10af8fd4-106e-11f1-960b-5798087c7aa3' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlGame: Wrapper<Row[], EaslGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -79,7 +79,7 @@ const HEALTH_DEF: WrapperDef = {
  * **Endpoint:** `GET https://easl.joshricha.com/api/v1/health`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.easl.easlHealth({});
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
@@ -112,8 +112,8 @@ const LEADERS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = EASL 25-26; the four editions are 2024 to 2027). easl_runtime reads easl_seasons and maps it to the DataCore seasonId. Default: the ACTIVE season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlLeaders({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlLeaders: Wrapper<Row[], EaslLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -144,8 +144,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.fixture_id - `number | string` — DataCore fixture (game) UUID v1, e.g. '10af8fd4-106e-11f1-960b-5798087c7aa3' (the 2025-26 EASL Championship): the 'id' of easl_schedule rows. Only finished (CONFIRMED) games are served; a malformed id is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlPbp({ fixture_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlPbp({ fixture_id: '10af8fd4-106e-11f1-960b-5798087c7aa3' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlPbp: Wrapper<Row[], EaslPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -176,8 +176,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — DataCore person UUID v1, e.g. '85c99dab-9f67-11f0-8780-a731edb5aad5': the player_id of easl_players, the box scores, leaders and play-by-play. A malformed id is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlPlayer({ player_id: '85c99dab-9f67-11f0-8780-a731edb5aad5' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlPlayer: Wrapper<Row[], EaslPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -208,8 +208,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.fixture_id - `number | string` — DataCore fixture (game) UUID v1, e.g. '10af8fd4-106e-11f1-960b-5798087c7aa3' (the 2025-26 EASL Championship): the 'id' of easl_schedule rows. Only finished (CONFIRMED) games are served; a malformed id is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlPlayerBox({ fixture_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlPlayerBox({ fixture_id: '10af8fd4-106e-11f1-960b-5798087c7aa3' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlPlayerBox: Wrapper<Row[], EaslPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -240,8 +240,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — DataCore person UUID v1, e.g. '85c99dab-9f67-11f0-8780-a731edb5aad5': the player_id of easl_players, the box scores, leaders and play-by-play. A malformed id is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlPlayerStats({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlPlayerStats({ player_id: '85c99dab-9f67-11f0-8780-a731edb5aad5' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlPlayerStats: Wrapper<Row[], EaslPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -278,8 +278,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = EASL 25-26; the four editions are 2024 to 2027). easl_runtime reads easl_seasons and maps it to the DataCore seasonId. Default: no season filter.
  * @param params.team_id - `number | string` — DataCore team (entity) UUID v1, e.g. '865489e8-b0f5-11ed-8b3f-c199a9dea184' (Utsunomiya Brex): the team_id of easl_teams, easl_standings and the box scores. easl_team resolves the 12 historical teams easl_teams does not list. Needs season for a roster (jersey number and position).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlPlayers({ season: 2026, team_id: '865489e8-b0f5-11ed-8b3f-c199a9dea184' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlPlayers: Wrapper<Row[], EaslPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -311,8 +311,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = EASL 25-26; the four editions are 2024 to 2027). easl_runtime reads easl_seasons and maps it to the DataCore seasonId. Default: the ACTIVE season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlSchedule: Wrapper<Row[], EaslScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -338,7 +338,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://easl.joshricha.com/api/v1/metadata/seasons`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.easl.easlSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
@@ -371,8 +371,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = EASL 25-26; the four editions are 2024 to 2027). easl_runtime reads easl_seasons and maps it to the DataCore seasonId. Default: the ACTIVE season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlStandings: Wrapper<Row[], EaslStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -403,8 +403,8 @@ const TEAM_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — DataCore team (entity) UUID v1, e.g. '865489e8-b0f5-11ed-8b3f-c199a9dea184' (Utsunomiya Brex): the team_id of easl_teams, easl_standings and the box scores. easl_team resolves the 12 historical teams easl_teams does not list.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlTeam({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlTeam({ team_id: '865489e8-b0f5-11ed-8b3f-c199a9dea184' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlTeam: Wrapper<Row[], EaslTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -435,8 +435,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.fixture_id - `number | string` — DataCore fixture (game) UUID v1, e.g. '10af8fd4-106e-11f1-960b-5798087c7aa3' (the 2025-26 EASL Championship): the 'id' of easl_schedule rows. Only finished (CONFIRMED) games are served; a malformed id is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlTeamBox({ fixture_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlTeamBox({ fixture_id: '10af8fd4-106e-11f1-960b-5798087c7aa3' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlTeamBox: Wrapper<Row[], EaslTeamBoxParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_DEF, params);
@@ -467,8 +467,8 @@ const TEAM_BOX_BY_PERIOD_DEF: WrapperDef = {
  *
  * @param params.fixture_id - `number | string` — DataCore fixture (game) UUID v1, e.g. '10af8fd4-106e-11f1-960b-5798087c7aa3' (the 2025-26 EASL Championship): the 'id' of easl_schedule rows. Only finished (CONFIRMED) games are served; a malformed id is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlTeamBoxByPeriod({ fixture_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlTeamBoxByPeriod({ fixture_id: '10af8fd4-106e-11f1-960b-5798087c7aa3' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlTeamBoxByPeriod: Wrapper<Row[], EaslTeamBoxByPeriodParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_BY_PERIOD_DEF, params);
@@ -505,8 +505,8 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — DataCore team (entity) UUID v1, e.g. '865489e8-b0f5-11ed-8b3f-c199a9dea184' (Utsunomiya Brex): the team_id of easl_teams, easl_standings and the box scores. easl_team resolves the 12 historical teams easl_teams does not list.
  * @param params.season - `number | string` — Season END year (2026 = EASL 25-26; the four editions are 2024 to 2027). easl_runtime reads easl_seasons and maps it to the DataCore seasonId. Default: the ACTIVE season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlTeamLeaders({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlTeamLeaders({ season: 2026, team_id: '865489e8-b0f5-11ed-8b3f-c199a9dea184' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlTeamLeaders: Wrapper<Row[], EaslTeamLeadersParams> = (params: WrapperParams = {}) => callFlat(TEAM_LEADERS_DEF, params);
@@ -543,8 +543,8 @@ const TEAM_SCHEDULE_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — DataCore team (entity) UUID v1, e.g. '865489e8-b0f5-11ed-8b3f-c199a9dea184' (Utsunomiya Brex): the team_id of easl_teams, easl_standings and the box scores. easl_team resolves the 12 historical teams easl_teams does not list.
  * @param params.season - `number | string` — Season END year (2026 = EASL 25-26; the four editions are 2024 to 2027). easl_runtime reads easl_seasons and maps it to the DataCore seasonId. Default: the ACTIVE season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlTeamSchedule({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlTeamSchedule({ season: 2026, team_id: '865489e8-b0f5-11ed-8b3f-c199a9dea184' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlTeamSchedule: Wrapper<Row[], EaslTeamScheduleParams> = (params: WrapperParams = {}) => callFlat(TEAM_SCHEDULE_DEF, params);
@@ -581,8 +581,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — DataCore team (entity) UUID v1, e.g. '865489e8-b0f5-11ed-8b3f-c199a9dea184' (Utsunomiya Brex): the team_id of easl_teams, easl_standings and the box scores. easl_team resolves the 12 historical teams easl_teams does not list.
  * @param params.season - `number | string` — Season END year (2026 = EASL 25-26; the four editions are 2024 to 2027). easl_runtime reads easl_seasons and maps it to the DataCore seasonId. Default: the ACTIVE season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.easl.easlTeamStats({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.easl.easlTeamStats({ season: 2026, team_id: '865489e8-b0f5-11ed-8b3f-c199a9dea184' });
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */
 export const easlTeamStats: Wrapper<Row[], EaslTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -608,7 +608,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://easl.joshricha.com/api/v1/teams`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.easl.easlTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/easl#native-api--easl-third-party-sync-server-over-sportradar-datacore
  */

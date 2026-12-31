@@ -42,8 +42,8 @@ const EVENTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — hokej.cz game id (the S3 file name; hokejcz_game_id of elh_game_ids / elh_scoreboard), e.g. 2928321. Not the onlajny game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhEvents({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhEvents({ match_id: 2928321 });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhEvents: Wrapper<Row[], ElhEventsParams> = (params: WrapperParams = {}) => callFlat(EVENTS_DEF, params);
@@ -105,8 +105,8 @@ const LIST_OBJECTS_DEF: WrapperDef = {
  * @param params.continuation_token - `number | string` — V2 only (`list-type=2`): `NextContinuationToken` of the previous page.
  * @param params.start_after - `number | string` — V2 only (`list-type=2`): list keys after this key.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhListObjects({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhListObjects({ max_keys: '3', prefix: 'match/2026/full/' });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhListObjects: Wrapper<Row[], ElhListObjectsParams> = (params: WrapperParams = {}) => callFlat(LIST_OBJECTS_DEF, params);
@@ -141,8 +141,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026-27); the bucket files it under the START year (match/2026/). Play-by-play starts in 2014-15 (season 2015).
  * @param params.match_id - `number | string` — hokej.cz game id (the S3 file name; hokejcz_game_id of elh_game_ids / elh_scoreboard), e.g. 2928321. Not the onlajny game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhPbp({ season: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhPbp({ match_id: 2928321, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhPbp: Wrapper<Row[], ElhPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -177,8 +177,8 @@ const PBP_GOALS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026-27); the bucket files it under the START year (match/2026/). Play-by-play starts in 2014-15 (season 2015).
  * @param params.match_id - `number | string` — hokej.cz game id (the S3 file name; hokejcz_game_id of elh_game_ids / elh_scoreboard), e.g. 2928321. Not the onlajny game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhPbpGoals({ season: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhPbpGoals({ match_id: 2928321, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhPbpGoals: Wrapper<Row[], ElhPbpGoalsParams> = (params: WrapperParams = {}) => callFlat(PBP_GOALS_DEF, params);
@@ -213,8 +213,8 @@ const PBP_LATEST_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026-27); the bucket files it under the START year (match/2026/). Play-by-play starts in 2014-15 (season 2015).
  * @param params.match_id - `number | string` — hokej.cz game id (the S3 file name; hokejcz_game_id of elh_game_ids / elh_scoreboard), e.g. 2928321. Not the onlajny game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhPbpLatest({ season: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhPbpLatest({ match_id: 2928321, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhPbpLatest: Wrapper<Row[], ElhPbpLatestParams> = (params: WrapperParams = {}) => callFlat(PBP_LATEST_DEF, params);
@@ -249,8 +249,8 @@ const PBP_MOBILE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026-27); the bucket files it under the START year (match/2026/). Play-by-play starts in 2014-15 (season 2015).
  * @param params.match_id - `number | string` — hokej.cz game id (the S3 file name; hokejcz_game_id of elh_game_ids / elh_scoreboard), e.g. 2928321. Not the onlajny game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhPbpMobile({ season: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhPbpMobile({ match_id: 2928321, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhPbpMobile: Wrapper<Row[], ElhPbpMobileParams> = (params: WrapperParams = {}) => callFlat(PBP_MOBILE_DEF, params);
@@ -281,8 +281,8 @@ const SCOREBOARD_DEF: WrapperDef = {
  *
  * @param params.date - `number | string` — Day, YYYY-MM-DD. The scoreboard is a ROLLING window of recent days: an older day (and today) answers 404, raised as NoDataError; a day without an Extraliga game raises NoDataError too.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhScoreboard({ date: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhScoreboard({ date: '2026-10-11' });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhScoreboard: Wrapper<Row[], ElhScoreboardParams> = (params: WrapperParams = {}) => callFlat(SCOREBOARD_DEF, params);
@@ -313,8 +313,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — hokej.cz game id (the S3 file name; hokejcz_game_id of elh_game_ids / elh_scoreboard), e.g. 2928321. Not the onlajny game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.elh.elhShots({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.elh.elhShots({ match_id: 2928321 });
  * @see https://js.sportsdataverse.org/docs/reference/elh#native-api--hokejcz-czech-extraliga
  */
 export const elhShots: Wrapper<Row[], ElhShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);

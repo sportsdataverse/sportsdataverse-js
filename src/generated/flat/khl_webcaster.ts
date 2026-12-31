@@ -50,8 +50,8 @@ const EVENT_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — Required. Webcaster event id (khl_webcaster_events id), not the khl.ru game id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlWebcasterEvent({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlWebcasterEvent({ event_id: 2786714 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlWebcasterEvent: Wrapper<Row[], KhlWebcasterEventParams> = (params: WrapperParams = {}) => callFlat(EVENT_DEF, params);
@@ -121,8 +121,8 @@ const EVENTS_DEF: WrapperDef = {
  * @param params.start_before - `number | string` — Games starting before this unix time (seconds). Needs a stage.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlWebcasterEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlWebcasterEvents({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlWebcasterEvents: Wrapper<Row[], KhlWebcasterEventsParams> = (params: WrapperParams = {}) => callFlat(EVENTS_DEF, params);
@@ -171,8 +171,8 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlWebcasterLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlWebcasterLeaders({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlWebcasterLeaders: Wrapper<Row[], KhlWebcasterLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -226,8 +226,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlWebcasterPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlWebcasterPlayers({ player_ids: [33405,1144], season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlWebcasterPlayers: Wrapper<Row[], KhlWebcasterPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -260,7 +260,7 @@ const PLAYERS_LIGHT_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlWebcasterPlayersLight({});
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
@@ -294,7 +294,7 @@ const STAGES_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlWebcasterStages({});
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
@@ -328,7 +328,7 @@ const TABLES_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlWebcasterTables({});
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
@@ -383,8 +383,8 @@ const TEAM_DEF: WrapperDef = {
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlWebcasterTeam({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlWebcasterTeam({ season: 2026, team_id: 18 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlWebcasterTeam: Wrapper<Row[], KhlWebcasterTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -433,8 +433,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlWebcasterTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlWebcasterTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlWebcasterTeams: Wrapper<Row[], KhlWebcasterTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

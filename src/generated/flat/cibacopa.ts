@@ -33,7 +33,7 @@ const GAMES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cibacopa.mx/api/public/games`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cibacopa.cibacopaGames({});
  * @see https://js.sportsdataverse.org/docs/reference/cibacopa#native-api--cibacopa-mexico-pacific-coast
  */
@@ -60,7 +60,7 @@ const PLAYERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cibacopa.mx/api/public/players`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cibacopa.cibacopaPlayers({});
  * @see https://js.sportsdataverse.org/docs/reference/cibacopa#native-api--cibacopa-mexico-pacific-coast
  */
@@ -87,7 +87,7 @@ const STANDINGS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cibacopa.mx/api/public/standings`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cibacopa.cibacopaStandings({});
  * @see https://js.sportsdataverse.org/docs/reference/cibacopa#native-api--cibacopa-mexico-pacific-coast
  */
@@ -114,7 +114,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cibacopa.mx/api/public/teams`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cibacopa.cibacopaTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/cibacopa#native-api--cibacopa-mexico-pacific-coast
  */

@@ -44,8 +44,8 @@ const EVENT_SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `world_rugby_events`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyEventSchedule({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyEventSchedule({ event_id: '795ee1f0-cbee-4c72-b0b2-aadf1546a18e' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyEventSchedule: Wrapper<Row[], WorldRugbyEventScheduleParams> = (params: WrapperParams = {}) => callFlat(EVENT_SCHEDULE_DEF, params);
@@ -80,8 +80,8 @@ const EVENT_SQUAD_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — Event id, from `world_rugby_events`.
  * @param params.team_id - `number | string` — Team id, from `world_rugby_event_schedule`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyEventSquad({ event_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyEventSquad({ event_id: '795ee1f0-cbee-4c72-b0b2-aadf1546a18e', team_id: '52' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyEventSquad: Wrapper<Row[], WorldRugbyEventSquadParams> = (params: WrapperParams = {}) => callFlat(EVENT_SQUAD_DEF, params);
@@ -112,8 +112,8 @@ const EVENT_STANDINGS_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `world_rugby_events`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyEventStandings({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyEventStandings({ event_id: '795ee1f0-cbee-4c72-b0b2-aadf1546a18e' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyEventStandings: Wrapper<Row[], WorldRugbyEventStandingsParams> = (params: WrapperParams = {}) => callFlat(EVENT_STANDINGS_DEF, params);
@@ -150,7 +150,7 @@ const EVENTS_DEF: WrapperDef = {
  *
  * @param params.page - `number | string` — Page number, from 0; 100 events a page, newest first; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.rugby.worldRugbyEvents({});
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
@@ -182,8 +182,8 @@ const MATCH_LINEUPS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `world_rugby_matches`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyMatchLineups({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyMatchLineups({ match_id: '9cc660b2-da6d-432e-95c2-6826b9119d22' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyMatchLineups: Wrapper<Row[], WorldRugbyMatchLineupsParams> = (params: WrapperParams = {}) => callFlat(MATCH_LINEUPS_DEF, params);
@@ -214,8 +214,8 @@ const MATCH_STATS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `world_rugby_matches`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyMatchStats({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyMatchStats({ match_id: '9cc660b2-da6d-432e-95c2-6826b9119d22' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyMatchStats: Wrapper<Row[], WorldRugbyMatchStatsParams> = (params: WrapperParams = {}) => callFlat(MATCH_STATS_DEF, params);
@@ -246,8 +246,8 @@ const MATCH_TIMELINE_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id, from `world_rugby_matches`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyMatchTimeline({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyMatchTimeline({ match_id: '9cc660b2-da6d-432e-95c2-6826b9119d22' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyMatchTimeline: Wrapper<Row[], WorldRugbyMatchTimelineParams> = (params: WrapperParams = {}) => callFlat(MATCH_TIMELINE_DEF, params);
@@ -298,8 +298,8 @@ const MATCHES_DEF: WrapperDef = {
  * @param params.sport - `number | string` — `mru` men, `wru` women, `mrs` men's sevens, `wrs` women's sevens; omitted, all.
  * @param params.page - `number | string` — One page (from 0) instead of all.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyMatches({ end_date: '2026-11-22', sport: 'mru', start_date: '2026-11-20' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyMatches: Wrapper<Row[], WorldRugbyMatchesParams> = (params: WrapperParams = {}) => callFlat(MATCHES_DEF, params);
@@ -330,8 +330,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id, from `world_rugby_match_lineups`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.rugby.worldRugbyPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.rugby.worldRugbyPlayer({ player_id: '8fd4b914-3b34-47f0-b0f7-4d668337f1f7' });
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */
 export const worldRugbyPlayer: Wrapper<Row[], WorldRugbyPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -364,7 +364,7 @@ const RANKINGS_DEF: WrapperDef = {
  *
  * @param params.sport - `number | string` — `mru` for men, `wru` for women; optional; default `mru`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.rugby.worldRugbyRankings({});
  * @see https://js.sportsdataverse.org/docs/rugby/reference/native#native-api--world-rugby-api-v3
  */

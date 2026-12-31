@@ -46,8 +46,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id, e.g. 2005820: `game_id` in proa_schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaBoxPlayers({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaBoxPlayers({ game_id: 2005820 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaBoxPlayers: Wrapper<Row[], ProaBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -78,8 +78,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id, e.g. 2005820: `game_id` in proa_schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaBoxTeams({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaBoxTeams({ game_id: 2005820 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaBoxTeams: Wrapper<Row[], ProaBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -110,8 +110,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id, e.g. 2005820: `game_id` in proa_schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaGame({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaGame({ game_id: 2005820 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaGame: Wrapper<Row[], ProaGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -142,8 +142,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id, e.g. 2005820: `game_id` in proa_schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaPbp({ game_id: 2005820 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaPbp: Wrapper<Row[], ProaPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -174,8 +174,8 @@ const PERIODS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id, e.g. 2005820: `game_id` in proa_schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaPeriods({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaPeriods({ game_id: 2005820 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaPeriods: Wrapper<Row[], ProaPeriodsParams> = (params: WrapperParams = {}) => callFlat(PERIODS_DEF, params);
@@ -212,8 +212,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. The site's player id, e.g. 57676: `player_id` in proa_roster or proa_box_players.
  * @param params.season - `number | string` — Required. Season END year (2027 = 2026-27). The site's first season is 2014-15 (`season=2015`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaPlayer({ player_id: 57676, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaPlayer: Wrapper<Row[], ProaPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -250,8 +250,8 @@ const PLAYER_GAMES_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. The site's player id, e.g. 57676: `player_id` in proa_roster or proa_box_players.
  * @param params.season - `number | string` — Required. Season END year (2027 = 2026-27). The site's first season is 2014-15 (`season=2015`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaPlayerGames({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaPlayerGames({ player_id: 57676, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaPlayerGames: Wrapper<Row[], ProaPlayerGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAMES_DEF, params);
@@ -288,8 +288,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. The site's team id, e.g. 421 (GIESSEN 46ers): a team id in proa_schedule or proa_standings.
  * @param params.season - `number | string` — Required. Season END year (2027 = 2026-27). The site's first season is 2014-15 (`season=2015`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaRoster({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaRoster({ season: 2027, team_id: 421 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaRoster: Wrapper<Row[], ProaRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -321,8 +321,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2027 = 2026-27). The site's first season is 2014-15 (`season=2015`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaSchedule({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaSchedule: Wrapper<Row[], ProaScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -353,8 +353,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id, e.g. 2005820: `game_id` in proa_schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaShots({ game_id: 2005820 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaShots: Wrapper<Row[], ProaShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -386,8 +386,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2027 = 2026-27). The site's first season is 2014-15 (`season=2015`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaStandings({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaStandings: Wrapper<Row[], ProaStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -424,8 +424,8 @@ const TEAM_PLAYERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. The site's team id, e.g. 421 (GIESSEN 46ers): a team id in proa_schedule or proa_standings.
  * @param params.season - `number | string` — Required. Season END year (2027 = 2026-27). The site's first season is 2014-15 (`season=2015`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.proa.proaTeamPlayers({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.proa.proaTeamPlayers({ season: 2027, team_id: 421 });
  * @see https://js.sportsdataverse.org/docs/reference/proa#native-api--barmer-2-basketball-bundesliga-proa-germany
  */
 export const proaTeamPlayers: Wrapper<Row[], ProaTeamPlayersParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYERS_DEF, params);

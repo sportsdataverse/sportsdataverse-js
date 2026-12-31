@@ -13747,7 +13747,7 @@ export interface GeniusWrappers {
   bal_pbp: Wrapper<Row[], BalPbpParams>;
   /** Genius Sports LiveStats — bal player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   bal_player_box: Wrapper<Row[], BalPlayerBoxParams>;
-  /** Genius Sports LiveStats — bal schedule. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — bal schedule. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` */
   bal_schedule: Wrapper<Row[], BalScheduleParams>;
   /** Genius Sports LiveStats — bal shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   bal_shots: Wrapper<Row[], BalShotsParams>;
@@ -13759,7 +13759,7 @@ export interface GeniusWrappers {
   balPbp: Wrapper<Row[], BalPbpParams>;
   /** Genius Sports LiveStats — bal player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   balPlayerBox: Wrapper<Row[], BalPlayerBoxParams>;
-  /** Genius Sports LiveStats — bal schedule. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — bal schedule. `GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` */
   balSchedule: Wrapper<Row[], BalScheduleParams>;
   /** Genius Sports LiveStats — bal shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   balShots: Wrapper<Row[], BalShotsParams>;
@@ -13771,7 +13771,7 @@ export interface GeniusWrappers {
   esake_pbp: Wrapper<Row[], EsakePbpParams>;
   /** Genius Sports LiveStats — esake player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   esake_player_box: Wrapper<Row[], EsakePlayerBoxParams>;
-  /** Genius Sports LiveStats — esake schedule. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — esake schedule. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` */
   esake_schedule: Wrapper<Row[], EsakeScheduleParams>;
   /** Genius Sports LiveStats — esake shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   esake_shots: Wrapper<Row[], EsakeShotsParams>;
@@ -13783,7 +13783,7 @@ export interface GeniusWrappers {
   esakePbp: Wrapper<Row[], EsakePbpParams>;
   /** Genius Sports LiveStats — esake player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   esakePlayerBox: Wrapper<Row[], EsakePlayerBoxParams>;
-  /** Genius Sports LiveStats — esake schedule. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — esake schedule. `GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` */
   esakeSchedule: Wrapper<Row[], EsakeScheduleParams>;
   /** Genius Sports LiveStats — esake shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   esakeShots: Wrapper<Row[], EsakeShotsParams>;
@@ -13839,7 +13839,7 @@ export interface GeniusWrappers {
   ibl_pbp: Wrapper<Row[], IblPbpParams>;
   /** Genius Sports LiveStats — ibl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   ibl_player_box: Wrapper<Row[], IblPlayerBoxParams>;
-  /** Genius Sports LiveStats — ibl schedule. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — ibl schedule. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` */
   ibl_schedule: Wrapper<Row[], IblScheduleParams>;
   /** Genius Sports LiveStats — ibl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   ibl_shots: Wrapper<Row[], IblShotsParams>;
@@ -13851,7 +13851,7 @@ export interface GeniusWrappers {
   iblPbp: Wrapper<Row[], IblPbpParams>;
   /** Genius Sports LiveStats — ibl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   iblPlayerBox: Wrapper<Row[], IblPlayerBoxParams>;
-  /** Genius Sports LiveStats — ibl schedule. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — ibl schedule. `GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` */
   iblSchedule: Wrapper<Row[], IblScheduleParams>;
   /** Genius Sports LiveStats — ibl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   iblShots: Wrapper<Row[], IblShotsParams>;
@@ -13863,7 +13863,7 @@ export interface GeniusWrappers {
   lfb_pbp: Wrapper<Row[], LfbPbpParams>;
   /** Genius Sports LiveStats — lfb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lfb_player_box: Wrapper<Row[], LfbPlayerBoxParams>;
-  /** Genius Sports LiveStats — lfb schedule. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — lfb schedule. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` */
   lfb_schedule: Wrapper<Row[], LfbScheduleParams>;
   /** Genius Sports LiveStats — lfb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lfb_shots: Wrapper<Row[], LfbShotsParams>;
@@ -13875,7 +13875,7 @@ export interface GeniusWrappers {
   lfbPbp: Wrapper<Row[], LfbPbpParams>;
   /** Genius Sports LiveStats — lfb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lfbPlayerBox: Wrapper<Row[], LfbPlayerBoxParams>;
-  /** Genius Sports LiveStats — lfb schedule. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — lfb schedule. `GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` */
   lfbSchedule: Wrapper<Row[], LfbScheduleParams>;
   /** Genius Sports LiveStats — lfb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lfbShots: Wrapper<Row[], LfbShotsParams>;
@@ -13887,7 +13887,7 @@ export interface GeniusWrappers {
   lnbm_pbp: Wrapper<Row[], LnbmPbpParams>;
   /** Genius Sports LiveStats — lnbm player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lnbm_player_box: Wrapper<Row[], LnbmPlayerBoxParams>;
-  /** Genius Sports LiveStats — lnbm schedule. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — lnbm schedule. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` */
   lnbm_schedule: Wrapper<Row[], LnbmScheduleParams>;
   /** Genius Sports LiveStats — lnbm shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lnbm_shots: Wrapper<Row[], LnbmShotsParams>;
@@ -13899,7 +13899,7 @@ export interface GeniusWrappers {
   lnbmPbp: Wrapper<Row[], LnbmPbpParams>;
   /** Genius Sports LiveStats — lnbm player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lnbmPlayerBox: Wrapper<Row[], LnbmPlayerBoxParams>;
-  /** Genius Sports LiveStats — lnbm schedule. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — lnbm schedule. `GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` */
   lnbmSchedule: Wrapper<Row[], LnbmScheduleParams>;
   /** Genius Sports LiveStats — lnbm shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lnbmShots: Wrapper<Row[], LnbmShotsParams>;
@@ -13911,7 +13911,7 @@ export interface GeniusWrappers {
   lub_pbp: Wrapper<Row[], LubPbpParams>;
   /** Genius Sports LiveStats — lub player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lub_player_box: Wrapper<Row[], LubPlayerBoxParams>;
-  /** Genius Sports LiveStats — lub schedule. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — lub schedule. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` */
   lub_schedule: Wrapper<Row[], LubScheduleParams>;
   /** Genius Sports LiveStats — lub shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lub_shots: Wrapper<Row[], LubShotsParams>;
@@ -13923,7 +13923,7 @@ export interface GeniusWrappers {
   lubPbp: Wrapper<Row[], LubPbpParams>;
   /** Genius Sports LiveStats — lub player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lubPlayerBox: Wrapper<Row[], LubPlayerBoxParams>;
-  /** Genius Sports LiveStats — lub schedule. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — lub schedule. `GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` */
   lubSchedule: Wrapper<Row[], LubScheduleParams>;
   /** Genius Sports LiveStats — lub shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   lubShots: Wrapper<Row[], LubShotsParams>;
@@ -13935,7 +13935,7 @@ export interface GeniusWrappers {
   mpbl_pbp: Wrapper<Row[], MpblPbpParams>;
   /** Genius Sports LiveStats — mpbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   mpbl_player_box: Wrapper<Row[], MpblPlayerBoxParams>;
-  /** Genius Sports LiveStats — mpbl schedule. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — mpbl schedule. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` */
   mpbl_schedule: Wrapper<Row[], MpblScheduleParams>;
   /** Genius Sports LiveStats — mpbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   mpbl_shots: Wrapper<Row[], MpblShotsParams>;
@@ -13947,7 +13947,7 @@ export interface GeniusWrappers {
   mpblPbp: Wrapper<Row[], MpblPbpParams>;
   /** Genius Sports LiveStats — mpbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   mpblPlayerBox: Wrapper<Row[], MpblPlayerBoxParams>;
-  /** Genius Sports LiveStats — mpbl schedule. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — mpbl schedule. `GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` */
   mpblSchedule: Wrapper<Row[], MpblScheduleParams>;
   /** Genius Sports LiveStats — mpbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   mpblShots: Wrapper<Row[], MpblShotsParams>;
@@ -13959,7 +13959,7 @@ export interface GeniusWrappers {
   nznbl_pbp: Wrapper<Row[], NznblPbpParams>;
   /** Genius Sports LiveStats — nznbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   nznbl_player_box: Wrapper<Row[], NznblPlayerBoxParams>;
-  /** Genius Sports LiveStats — nznbl schedule. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — nznbl schedule. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` */
   nznbl_schedule: Wrapper<Row[], NznblScheduleParams>;
   /** Genius Sports LiveStats — nznbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   nznbl_shots: Wrapper<Row[], NznblShotsParams>;
@@ -13971,7 +13971,7 @@ export interface GeniusWrappers {
   nznblPbp: Wrapper<Row[], NznblPbpParams>;
   /** Genius Sports LiveStats — nznbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   nznblPlayerBox: Wrapper<Row[], NznblPlayerBoxParams>;
-  /** Genius Sports LiveStats — nznbl schedule. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — nznbl schedule. `GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` */
   nznblSchedule: Wrapper<Row[], NznblScheduleParams>;
   /** Genius Sports LiveStats — nznbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   nznblShots: Wrapper<Row[], NznblShotsParams>;
@@ -13983,7 +13983,7 @@ export interface GeniusWrappers {
   sbl_dam_pbp: Wrapper<Row[], SblDamPbpParams>;
   /** Genius Sports LiveStats — sbl dam player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sbl_dam_player_box: Wrapper<Row[], SblDamPlayerBoxParams>;
-  /** Genius Sports LiveStats — sbl dam schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — sbl dam schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
   sbl_dam_schedule: Wrapper<Row[], SblDamScheduleParams>;
   /** Genius Sports LiveStats — sbl dam shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sbl_dam_shots: Wrapper<Row[], SblDamShotsParams>;
@@ -13995,7 +13995,7 @@ export interface GeniusWrappers {
   sbl_herr_pbp: Wrapper<Row[], SblHerrPbpParams>;
   /** Genius Sports LiveStats — sbl herr player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sbl_herr_player_box: Wrapper<Row[], SblHerrPlayerBoxParams>;
-  /** Genius Sports LiveStats — sbl herr schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — sbl herr schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
   sbl_herr_schedule: Wrapper<Row[], SblHerrScheduleParams>;
   /** Genius Sports LiveStats — sbl herr shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sbl_herr_shots: Wrapper<Row[], SblHerrShotsParams>;
@@ -14007,7 +14007,7 @@ export interface GeniusWrappers {
   sblDamPbp: Wrapper<Row[], SblDamPbpParams>;
   /** Genius Sports LiveStats — sbl dam player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sblDamPlayerBox: Wrapper<Row[], SblDamPlayerBoxParams>;
-  /** Genius Sports LiveStats — sbl dam schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — sbl dam schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
   sblDamSchedule: Wrapper<Row[], SblDamScheduleParams>;
   /** Genius Sports LiveStats — sbl dam shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sblDamShots: Wrapper<Row[], SblDamShotsParams>;
@@ -14019,7 +14019,7 @@ export interface GeniusWrappers {
   sblHerrPbp: Wrapper<Row[], SblHerrPbpParams>;
   /** Genius Sports LiveStats — sbl herr player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sblHerrPlayerBox: Wrapper<Row[], SblHerrPlayerBoxParams>;
-  /** Genius Sports LiveStats — sbl herr schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — sbl herr schedule. `GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` */
   sblHerrSchedule: Wrapper<Row[], SblHerrScheduleParams>;
   /** Genius Sports LiveStats — sbl herr shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   sblHerrShots: Wrapper<Row[], SblHerrShotsParams>;
@@ -14031,7 +14031,7 @@ export interface GeniusWrappers {
   slb_pbp: Wrapper<Row[], SlbPbpParams>;
   /** Genius Sports LiveStats — slb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   slb_player_box: Wrapper<Row[], SlbPlayerBoxParams>;
-  /** Genius Sports LiveStats — slb schedule. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — slb schedule. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` */
   slb_schedule: Wrapper<Row[], SlbScheduleParams>;
   /** Genius Sports LiveStats — slb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   slb_shots: Wrapper<Row[], SlbShotsParams>;
@@ -14043,7 +14043,7 @@ export interface GeniusWrappers {
   slbPbp: Wrapper<Row[], SlbPbpParams>;
   /** Genius Sports LiveStats — slb player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   slbPlayerBox: Wrapper<Row[], SlbPlayerBoxParams>;
-  /** Genius Sports LiveStats — slb schedule. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — slb schedule. `GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` */
   slbSchedule: Wrapper<Row[], SlbScheduleParams>;
   /** Genius Sports LiveStats — slb shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   slbShots: Wrapper<Row[], SlbShotsParams>;
@@ -14055,7 +14055,7 @@ export interface GeniusWrappers {
   urvalsdeild_pbp: Wrapper<Row[], UrvalsdeildPbpParams>;
   /** Genius Sports LiveStats — urvalsdeild player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   urvalsdeild_player_box: Wrapper<Row[], UrvalsdeildPlayerBoxParams>;
-  /** Genius Sports LiveStats — urvalsdeild schedule. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — urvalsdeild schedule. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` */
   urvalsdeild_schedule: Wrapper<Row[], UrvalsdeildScheduleParams>;
   /** Genius Sports LiveStats — urvalsdeild shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   urvalsdeild_shots: Wrapper<Row[], UrvalsdeildShotsParams>;
@@ -14067,7 +14067,7 @@ export interface GeniusWrappers {
   urvalsdeildPbp: Wrapper<Row[], UrvalsdeildPbpParams>;
   /** Genius Sports LiveStats — urvalsdeild player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   urvalsdeildPlayerBox: Wrapper<Row[], UrvalsdeildPlayerBoxParams>;
-  /** Genius Sports LiveStats — urvalsdeild schedule. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — urvalsdeild schedule. `GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` */
   urvalsdeildSchedule: Wrapper<Row[], UrvalsdeildScheduleParams>;
   /** Genius Sports LiveStats — urvalsdeild shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   urvalsdeildShots: Wrapper<Row[], UrvalsdeildShotsParams>;
@@ -14079,7 +14079,7 @@ export interface GeniusWrappers {
   wbbl_pbp: Wrapper<Row[], WbblPbpParams>;
   /** Genius Sports LiveStats — wbbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   wbbl_player_box: Wrapper<Row[], WbblPlayerBoxParams>;
-  /** Genius Sports LiveStats — wbbl schedule. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — wbbl schedule. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` */
   wbbl_schedule: Wrapper<Row[], WbblScheduleParams>;
   /** Genius Sports LiveStats — wbbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   wbbl_shots: Wrapper<Row[], WbblShotsParams>;
@@ -14091,7 +14091,7 @@ export interface GeniusWrappers {
   wbblPbp: Wrapper<Row[], WbblPbpParams>;
   /** Genius Sports LiveStats — wbbl player box. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   wbblPlayerBox: Wrapper<Row[], WbblPlayerBoxParams>;
-  /** Genius Sports LiveStats — wbbl schedule. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/competition/{comp_id}/schedule` */
+  /** Genius Sports LiveStats — wbbl schedule. `GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` */
   wbblSchedule: Wrapper<Row[], WbblScheduleParams>;
   /** Genius Sports LiveStats — wbbl shots. `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` */
   wbblShots: Wrapper<Row[], WbblShotsParams>;

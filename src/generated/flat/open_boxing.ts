@@ -33,7 +33,7 @@ const BOUTS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://openboxing.org/api/bouts/all/index.json`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.boxing.openBoxingBouts({});
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--open-boxing
  */
@@ -60,7 +60,7 @@ const CHAMPIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://openboxing.org/api/champions/all/index.json`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.boxing.openBoxingChampions({});
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--open-boxing
  */
@@ -87,7 +87,7 @@ const REIGNS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://openboxing.org/api/reigns/all/index.json`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.boxing.openBoxingReigns({});
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--open-boxing
  */
@@ -114,7 +114,7 @@ const SCHEDULED_BOUTS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://openboxing.org/api/bouts/scheduled/index.json`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.boxing.openBoxingScheduledBouts({});
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--open-boxing
  */

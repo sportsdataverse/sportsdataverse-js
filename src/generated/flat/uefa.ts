@@ -42,8 +42,8 @@ const COMPETITIONS_DEF: WrapperDef = {
  *
  * @param params.competition_ids - `number | string` — Required. Comma-separated competition ids.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.uefaCompetitions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.uefaCompetitions({ competition_ids: '1,3,2019' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--uefa
  */
 export const uefaCompetitions: Wrapper<Row[], UefaCompetitionsParams> = (params: WrapperParams = {}) => callFlat(COMPETITIONS_DEF, params);
@@ -69,7 +69,7 @@ const LIVESCORE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://match.uefa.com/v5/livescore`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.soccer.uefaLivescore({});
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--uefa
  */
@@ -119,8 +119,8 @@ const MATCHES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Rows per page. UEFA answers 404 when limit or offset is missing; default `500`.
  * @param params.offset - `number | string` — Rows to skip. For more than 500 rows call again with offset 500, 1000, and so on; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.uefaMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.uefaMatches({ competition_id: '1', limit: '3', offset: '0', season_year: '2026' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--uefa
  */
 export const uefaMatches: Wrapper<Row[], UefaMatchesParams> = (params: WrapperParams = {}) => callFlat(MATCHES_DEF, params);
@@ -169,8 +169,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Rows per page. UEFA answers 404 when limit or offset is missing; default `500`.
  * @param params.offset - `number | string` — Rows to skip. For more than 500 rows call again with offset 500, 1000, and so on; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.uefaPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.uefaPlayers({ competition_id: '1', limit: '3', offset: '0', season_year: '2026' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--uefa
  */
 export const uefaPlayers: Wrapper<Row[], UefaPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -207,8 +207,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Required. 1 = Champions League, 3 = Europa League, 2019 = Conference League (see /v2/competitions).
  * @param params.season_year - `number | string` — The season's end year (2026 = 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.uefaStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.uefaStandings({ competition_id: '1', season_year: '2026' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--uefa
  */
 export const uefaStandings: Wrapper<Row[], UefaStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -239,8 +239,8 @@ const TEAM_STATISTICS_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (from /v5/matches).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.uefaTeamStatistics({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.uefaTeamStatistics({ match_id: '2047742' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--uefa
  */
 export const uefaTeamStatistics: Wrapper<Row[], UefaTeamStatisticsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATISTICS_DEF, params);
@@ -289,8 +289,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Rows per page. UEFA answers 404 when limit or offset is missing; default `500`.
  * @param params.offset - `number | string` — Rows to skip. For more than 500 rows call again with offset 500, 1000, and so on; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.uefaTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.uefaTeams({ competition_id: '1', limit: '3', offset: '0', season_year: '2026' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--uefa
  */
 export const uefaTeams: Wrapper<Row[], UefaTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

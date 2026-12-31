@@ -56,8 +56,8 @@ const MATCH_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaMatch({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaMatch({ match_id: 'b217a699-4bef-11f0-bc08-933162362355' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaMatch: Wrapper<Row[], NblRosettaMatchParams> = (params: WrapperParams = {}) => callFlat(MATCH_DEF, params);
@@ -88,8 +88,8 @@ const MATCH_BY_ID_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaMatchById({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaMatchById({ match_id: 'b217a699-4bef-11f0-bc08-933162362355' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaMatchById: Wrapper<Row[], NblRosettaMatchByIdParams> = (params: WrapperParams = {}) => callFlat(MATCH_BY_ID_DEF, params);
@@ -120,8 +120,8 @@ const MATCH_PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaMatchPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaMatchPbp({ match_id: 'b217a699-4bef-11f0-bc08-933162362355' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaMatchPbp: Wrapper<Row[], NblRosettaMatchPbpParams> = (params: WrapperParams = {}) => callFlat(MATCH_PBP_DEF, params);
@@ -152,8 +152,8 @@ const MATCH_PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaMatchPlayerBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaMatchPlayerBox({ match_id: 'b217a699-4bef-11f0-bc08-933162362355' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaMatchPlayerBox: Wrapper<Row[], NblRosettaMatchPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(MATCH_PLAYER_BOX_DEF, params);
@@ -184,8 +184,8 @@ const MATCH_PLAYER_PERIOD_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaMatchPlayerPeriodBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaMatchPlayerPeriodBox({ match_id: 'b217a699-4bef-11f0-bc08-933162362355' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaMatchPlayerPeriodBox: Wrapper<Row[], NblRosettaMatchPlayerPeriodBoxParams> = (params: WrapperParams = {}) => callFlat(MATCH_PLAYER_PERIOD_BOX_DEF, params);
@@ -216,8 +216,8 @@ const MATCH_TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaMatchTeamBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaMatchTeamBox({ match_id: 'b217a699-4bef-11f0-bc08-933162362355' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaMatchTeamBox: Wrapper<Row[], NblRosettaMatchTeamBoxParams> = (params: WrapperParams = {}) => callFlat(MATCH_TEAM_BOX_DEF, params);
@@ -271,8 +271,8 @@ const MATCHES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
  * @param params.offset - `number | string` — Rows to skip. Pages can overlap, so prefer one large limit.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaMatches({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaMatches({ org: 'nbl', season: 2026, season_type: 'regular' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaMatches: Wrapper<Row[], NblRosettaMatchesParams> = (params: WrapperParams = {}) => callFlat(MATCHES_DEF, params);
@@ -309,8 +309,8 @@ const NEXT_MATCH_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaNextMatch({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaNextMatch({ org: 'nbl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaNextMatch: Wrapper<Row[], NblRosettaNextMatchParams> = (params: WrapperParams = {}) => callFlat(NEXT_MATCH_DEF, params);
@@ -351,8 +351,8 @@ const NEXT_MATCH_TEAM_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaNextMatchTeam({ team_code: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaNextMatchTeam({ org: 'nbl', season: 2027, team_code: 'PER' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaNextMatchTeam: Wrapper<Row[], NblRosettaNextMatchTeamParams> = (params: WrapperParams = {}) => callFlat(NEXT_MATCH_TEAM_DEF, params);
@@ -389,8 +389,8 @@ const NEXT_MATCHES_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaNextMatches({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaNextMatches({ org: 'nbl', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaNextMatches: Wrapper<Row[], NblRosettaNextMatchesParams> = (params: WrapperParams = {}) => callFlat(NEXT_MATCHES_DEF, params);
@@ -433,8 +433,8 @@ const OUTCOMES_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.season_type - `number | string` — Season type: all (every type of the year), regular (includes finals), preseason, in_season (cups, Blitz, NBAxNBL, All-Star) or test; optional; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaOutcomes({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaOutcomes({ org: 'nbl', season: 2026, season_type: 'regular' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaOutcomes: Wrapper<Row[], NblRosettaOutcomesParams> = (params: WrapperParams = {}) => callFlat(OUTCOMES_DEF, params);
@@ -481,8 +481,8 @@ const PLAYER_GAME_LOG_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.participated - `number | string` — 1 = only games the player played in (without it, games on the roster that he sat out too).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaPlayerGameLog({ player_id: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaPlayerGameLog({ org: 'nbl', participated: 1, player_id: '7619d3ea-410d-11f0-9235-2902fc2f936f', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaPlayerGameLog: Wrapper<Row[], NblRosettaPlayerGameLogParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAME_LOG_DEF, params);
@@ -519,8 +519,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Player id: the DataCore person id (player_id of nbl_rosetta_players) or Rosetta's own id; either is accepted.
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaPlayerStats({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaPlayerStats({ org: 'nbl', player_id: '7619d3ea-410d-11f0-9235-2902fc2f936f' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaPlayerStats: Wrapper<Row[], NblRosettaPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -568,8 +568,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
  * @param params.offset - `number | string` — Rows to skip. Pages can overlap, so prefer one large limit.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaPlayers({ org: 'nbl', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaPlayers: Wrapper<Row[], NblRosettaPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -608,8 +608,8 @@ const SEASONS_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.limit - `number | string` — Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaSeasons({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaSeasons({ org: 'nbl' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaSeasons: Wrapper<Row[], NblRosettaSeasonsParams> = (params: WrapperParams = {}) => callFlat(SEASONS_DEF, params);
@@ -642,8 +642,8 @@ const SEASONS_CURRENT_DEF: WrapperDef = {
  *
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaSeasonsCurrent({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaSeasonsCurrent({ org: 'nbl' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaSeasonsCurrent: Wrapper<Row[], NblRosettaSeasonsCurrentParams> = (params: WrapperParams = {}) => callFlat(SEASONS_CURRENT_DEF, params);
@@ -686,8 +686,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.limit - `number | string` — Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaStandings({ org: 'nbl', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaStandings: Wrapper<Row[], NblRosettaStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -730,8 +730,8 @@ const STATS_LEADERS_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.limit - `number | string` — Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaStatsLeaders({ season_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaStatsLeaders({ org: 'nbl', season_id: '1f8e4a79-e98b-457b-85a5-e4b898c6c0bd' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaStatsLeaders: Wrapper<Row[], NblRosettaStatsLeadersParams> = (params: WrapperParams = {}) => callFlat(STATS_LEADERS_DEF, params);
@@ -772,8 +772,8 @@ const TEAM_PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaTeamPlayers({ team_id: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaTeamPlayers({ org: 'nbl', season: 2026, team_id: 'befee10a-410c-11f0-b3f4-1b3c55488bbb' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaTeamPlayers: Wrapper<Row[], NblRosettaTeamPlayersParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYERS_DEF, params);
@@ -816,8 +816,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.limit - `number | string` — Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaTeamStats({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaTeamStats({ org: 'nbl', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaTeamStats: Wrapper<Row[], NblRosettaTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -874,8 +874,8 @@ const TEAM_STATS_LEADERS_DEF: WrapperDef = {
  * @param params.period - `number | string` — Period to keep: 0 = whole game, 1-4 quarters, 5 and up overtime.
  * @param params.sort - `number | string` — Sort key; a leading minus sorts descending, e.g. -points.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaTeamStatsLeaders({ season_id: '…', team_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaTeamStatsLeaders({ org: 'nbl', period: 0, season_id: '1f8e4a79-e98b-457b-85a5-e4b898c6c0bd', sort: '-points', team_code: 'PER' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaTeamStatsLeaders: Wrapper<Row[], NblRosettaTeamStatsLeadersParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_LEADERS_DEF, params);
@@ -914,8 +914,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.org - `number | string` — Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences); optional; default `nbl`.
  * @param params.limit - `number | string` — Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nbl.nblRosettaTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nbl.nblRosettaTeams({ org: 'nbl' });
  * @see https://js.sportsdataverse.org/docs/nbl/reference/native#native-api--nbl-rosetta-proxy-nbl-wnbl-nbl1
  */
 export const nblRosettaTeams: Wrapper<Row[], NblRosettaTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

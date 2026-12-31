@@ -42,8 +42,8 @@ const BEACH_MATCHES_DEF: WrapperDef = {
  *
  * @param params.tournament_id - `number | string` — Tournament id, from `fivb_beach_tournaments`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.fivbBeachMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.fivbBeachMatches({ tournament_id: 8938 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--fivb-vis-web-service
  */
 export const fivbBeachMatches: Wrapper<Row[], FivbBeachMatchesParams> = (params: WrapperParams = {}) => callFlat(BEACH_MATCHES_DEF, params);
@@ -78,8 +78,8 @@ const BEACH_TOURNAMENTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.fivbBeachTournaments({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.fivbBeachTournaments({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--fivb-vis-web-service
  */
 export const fivbBeachTournaments: Wrapper<Row[], FivbBeachTournamentsParams> = (params: WrapperParams = {}) => callFlat(BEACH_TOURNAMENTS_DEF, params);
@@ -124,8 +124,8 @@ const VOLLEYBALL_MATCHES_DEF: WrapperDef = {
  * @param params.first_date - `number | string` — First day (YYYY-MM-DD).
  * @param params.last_date - `number | string` — Last day (YYYY-MM-DD).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.fivbVolleyballMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.fivbVolleyballMatches({ tournament_id: 1670 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--fivb-vis-web-service
  */
 export const fivbVolleyballMatches: Wrapper<Row[], FivbVolleyballMatchesParams> = (params: WrapperParams = {}) => callFlat(VOLLEYBALL_MATCHES_DEF, params);
@@ -160,8 +160,8 @@ const VOLLEYBALL_TOURNAMENTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.fivbVolleyballTournaments({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.fivbVolleyballTournaments({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--fivb-vis-web-service
  */
 export const fivbVolleyballTournaments: Wrapper<Row[], FivbVolleyballTournamentsParams> = (params: WrapperParams = {}) => callFlat(VOLLEYBALL_TOURNAMENTS_DEF, params);

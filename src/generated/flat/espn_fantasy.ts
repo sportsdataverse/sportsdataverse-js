@@ -61,8 +61,8 @@ const DEFAULT_SCORING_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.league_default_id - `number | string` — Default-settings template id (league_default_id in espn_fantasy_league_directory).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyDefaultScoring({ game: '…', season: '…', league_default_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyDefaultScoring({ game: 'ffl', league_default_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyDefaultScoring: Wrapper<Row[], EspnFantasyDefaultScoringParams> = (params: WrapperParams = {}) => callFlat(DEFAULT_SCORING_DEF, params);
@@ -88,7 +88,7 @@ const GAMES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://lm-api-reads.fantasy.espn.com/apis/v3/games`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.espn_fantasy.espnFantasyGames({});
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
@@ -137,8 +137,8 @@ const LEAGUE_BOXSCORES_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.scoring_period_id - `number | string` — Scoring period: the NFL week for ffl, one day of the season for the other games. Omitted = the league's current period.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueBoxscores({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueBoxscores({ game: 'fba', league_id: 1535462463, scoring_period_id: 37, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueBoxscores: Wrapper<Row[], EspnFantasyLeagueBoxscoresParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_BOXSCORES_DEF, params);
@@ -179,8 +179,8 @@ const LEAGUE_DIRECTORY_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.league_sub_type - `number | string` — DRAFT_LOBBY: ESPN-run public leagues with an upcoming or running draft. MOCKDRAFT_LOBBY: mock-draft rooms; optional; default `DRAFT_LOBBY`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueDirectory({ game: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueDirectory({ game: 'fba', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueDirectory: Wrapper<Row[], EspnFantasyLeagueDirectoryParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_DIRECTORY_DEF, params);
@@ -222,8 +222,8 @@ const LEAGUE_DRAFT_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueDraft({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueDraft({ game: 'fba', league_id: 1535462463, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueDraft: Wrapper<Row[], EspnFantasyLeagueDraftParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_DRAFT_DEF, params);
@@ -265,8 +265,8 @@ const LEAGUE_MATCHUPS_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueMatchups({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueMatchups({ game: 'fba', league_id: 1535462463, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueMatchups: Wrapper<Row[], EspnFantasyLeagueMatchupsParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_MATCHUPS_DEF, params);
@@ -308,8 +308,8 @@ const LEAGUE_ROSTERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueRosters({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueRosters({ game: 'fba', league_id: 1535462463, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueRosters: Wrapper<Row[], EspnFantasyLeagueRostersParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_ROSTERS_DEF, params);
@@ -351,8 +351,8 @@ const LEAGUE_SCORING_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueScoring({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueScoring({ game: 'fba', league_id: 1535462463, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueScoring: Wrapper<Row[], EspnFantasyLeagueScoringParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_SCORING_DEF, params);
@@ -394,8 +394,8 @@ const LEAGUE_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueTeams({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueTeams({ game: 'fba', league_id: 1535462463, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueTeams: Wrapper<Row[], EspnFantasyLeagueTeamsParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_TEAMS_DEF, params);
@@ -443,8 +443,8 @@ const LEAGUE_TRANSACTIONS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.scoring_period_id - `number | string` — Scoring period. Honored for past periods; a recent or omitted period returns the league's current activity (pending and future moves). Not a complete ledger.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyLeagueTransactions({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyLeagueTransactions({ game: 'fba', league_id: 1535462463, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyLeagueTransactions: Wrapper<Row[], EspnFantasyLeagueTransactionsParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_TRANSACTIONS_DEF, params);
@@ -481,8 +481,8 @@ const PLAYER_NEWS_DEF: WrapperDef = {
  * @param params.game - `number | string` — Fantasy game: ffl (football), fba (men's basketball), flb (baseball), fhl (hockey), wfba (women's basketball).
  * @param params.player_id - `number | string` — ESPN athlete id (player_id in espn_fantasy_players).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyPlayerNews({ game: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyPlayerNews({ game: 'fba', player_id: 5104157 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyPlayerNews: Wrapper<Row[], EspnFantasyPlayerNewsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_NEWS_DEF, params);
@@ -531,8 +531,8 @@ const PLAYER_POOL_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Public league id (league_id in espn_fantasy_league_directory). A private league answers HTTP 401 without its owner's cookies and is out of scope.
  * @param params.fantasy_filter - `number | string` — JSON object sent as the X-Fantasy-Filter request header. The default returns the 50 most-owned players; add "filterStatus":{"value":["FREEAGENT"]} inside players for free agents only. A limit needs a sort, or the host answers 400; default `{"players":{"limit":50,"sortPercOwned":{"sortPriority":1,"sortAsc":false}}}`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyPlayerPool({ game: '…', season: '…', league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyPlayerPool({ game: 'fba', league_id: 1535462463, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyPlayerPool: Wrapper<Row[], EspnFantasyPlayerPoolParams> = (params: WrapperParams = {}) => callFlat(PLAYER_POOL_DEF, params);
@@ -577,8 +577,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.fantasy_filter - `number | string` — JSON object sent as the X-Fantasy-Filter request header. The default keeps active players only; pass '{}' for every player. A limit needs a sort, or the host answers 400; default `{"filterActive":{"value":true}}`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyPlayers({ game: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyPlayers({ game: 'fba', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyPlayers: Wrapper<Row[], EspnFantasyPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -616,8 +616,8 @@ const PRO_SCHEDULE_DEF: WrapperDef = {
  * @param params.game - `number | string` — Fantasy game: ffl (football), fba (men's basketball), flb (baseball), fhl (hockey), wfba (women's basketball).
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyProSchedule({ game: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyProSchedule({ game: 'fba', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyProSchedule: Wrapper<Row[], EspnFantasyProScheduleParams> = (params: WrapperParams = {}) => callFlat(PRO_SCHEDULE_DEF, params);
@@ -655,8 +655,8 @@ const PRO_TEAMS_DEF: WrapperDef = {
  * @param params.game - `number | string` — Fantasy game: ffl (football), fba (men's basketball), flb (baseball), fhl (hockey), wfba (women's basketball).
  * @param params.season - `number | string` — ESPN's season id: the START year for ffl (2026 = the fall 2026 season), the END year for fba / fhl (2026-27 = 2027); flb and wfba fit in one year. espn_fantasy_games gives each game's current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasyProTeams({ game: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasyProTeams({ game: 'ffl', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasyProTeams: Wrapper<Row[], EspnFantasyProTeamsParams> = (params: WrapperParams = {}) => callFlat(PRO_TEAMS_DEF, params);
@@ -687,8 +687,8 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.game - `number | string` — Fantasy game: ffl (football), fba (men's basketball), flb (baseball), fhl (hockey), wfba (women's basketball).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.espn_fantasy.espnFantasySeasons({ game: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.espn_fantasy.espnFantasySeasons({ game: 'ffl' });
  * @see https://js.sportsdataverse.org/docs/reference/espn_fantasy#native-api--espn-fantasy-public-leagues
  */
 export const espnFantasySeasons: Wrapper<Row[], EspnFantasySeasonsParams> = (params: WrapperParams = {}) => callFlat(SEASONS_DEF, params);

@@ -40,7 +40,7 @@ const COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://aflapi.afl.com.au/afl/v2/competitions`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.australian_football.aflCompetitions({});
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */
@@ -72,8 +72,8 @@ const LADDER_DEF: WrapperDef = {
  *
  * @param params.comp_season_id - `number | string` — Season id, from `afl_seasons` (85 is the 2026 AFL Premiership).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.aflLadder({ comp_season_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.aflLadder({ comp_season_id: 85 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */
 export const aflLadder: Wrapper<Row[], AflLadderParams> = (params: WrapperParams = {}) => callFlat(LADDER_DEF, params);
@@ -113,8 +113,8 @@ const MATCHES_DEF: WrapperDef = {
  * @param params.comp_season_id - `number | string` — Season id, from `afl_seasons` (85 is the 2026 AFL Premiership).
  * @param params.round - `number | string` — Round number; omitted, the whole season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.aflMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.aflMatches({ comp_season_id: 85, round: 1 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */
 export const aflMatches: Wrapper<Row[], AflMatchesParams> = (params: WrapperParams = {}) => callFlat(MATCHES_DEF, params);
@@ -148,8 +148,8 @@ const ROUNDS_DEF: WrapperDef = {
  *
  * @param params.comp_season_id - `number | string` — Season id, from `afl_seasons` (85 is the 2026 AFL Premiership).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.aflRounds({ comp_season_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.aflRounds({ comp_season_id: 85 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */
 export const aflRounds: Wrapper<Row[], AflRoundsParams> = (params: WrapperParams = {}) => callFlat(ROUNDS_DEF, params);
@@ -185,7 +185,7 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Competition id, from `afl_competitions`: 1 AFL, 3 AFLW; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.australian_football.aflSeasons({});
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */
@@ -223,8 +223,8 @@ const SQUAD_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Team id, from `afl_teams`.
  * @param params.comp_season_id - `number | string` — Season id, from `afl_seasons` (85 is the 2026 AFL Premiership).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.aflSquad({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.aflSquad({ comp_season_id: 85, team_id: 1 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */
 export const aflSquad: Wrapper<Row[], AflSquadParams> = (params: WrapperParams = {}) => callFlat(SQUAD_DEF, params);
@@ -259,8 +259,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.comp_season_id - `number | string` — Season id, from `afl_seasons` (85 is the 2026 AFL Premiership).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.aflTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.aflTeams({ comp_season_id: 85 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */
 export const aflTeams: Wrapper<Row[], AflTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);
@@ -289,7 +289,7 @@ const VENUES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://aflapi.afl.com.au/afl/v2/venues`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.australian_football.aflVenues({});
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--afl-api-v2
  */

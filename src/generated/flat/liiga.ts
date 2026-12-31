@@ -61,8 +61,8 @@ const GAME_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGame({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGame({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGame: Wrapper<Row[], LiigaGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -97,8 +97,8 @@ const GAME_GOALS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGameGoals({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGameGoals({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGameGoals: Wrapper<Row[], LiigaGameGoalsParams> = (params: WrapperParams = {}) => callFlat(GAME_GOALS_DEF, params);
@@ -133,8 +133,8 @@ const GAME_LINEUPS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGameLineups({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGameLineups({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGameLineups: Wrapper<Row[], LiigaGameLineupsParams> = (params: WrapperParams = {}) => callFlat(GAME_LINEUPS_DEF, params);
@@ -169,8 +169,8 @@ const GAME_PENALTIES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGamePenalties({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGamePenalties({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGamePenalties: Wrapper<Row[], LiigaGamePenaltiesParams> = (params: WrapperParams = {}) => callFlat(GAME_PENALTIES_DEF, params);
@@ -208,8 +208,8 @@ const GAME_PLAYERS_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGamePlayersStats({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGamePlayersStats({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGamePlayersStats: Wrapper<Row[], LiigaGamePlayersStatsParams> = (params: WrapperParams = {}) => callFlat(GAME_PLAYERS_STATS_DEF, params);
@@ -244,8 +244,8 @@ const GAME_SHOOTOUT_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGameShootout({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGameShootout({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGameShootout: Wrapper<Row[], LiigaGameShootoutParams> = (params: WrapperParams = {}) => callFlat(GAME_SHOOTOUT_DEF, params);
@@ -280,8 +280,8 @@ const GAME_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGameStats({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGameStats({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGameStats: Wrapper<Row[], LiigaGameStatsParams> = (params: WrapperParams = {}) => callFlat(GAME_STATS_DEF, params);
@@ -316,8 +316,8 @@ const GAME_TEAM_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGameTeamStats({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGameTeamStats({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGameTeamStats: Wrapper<Row[], LiigaGameTeamStatsParams> = (params: WrapperParams = {}) => callFlat(GAME_TEAM_STATS_DEF, params);
@@ -354,8 +354,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Omitted = the season in progress.
  * @param params.tournament - `number | string` — Tournament: runkosarja (regular season), playoffs, playout, qualifications, valmistavat_ottelut (preseason) or chl (Champions Hockey League). Omitted = every tournament, preseason included.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGames({ season: 2026, tournament: 'runkosarja' });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGames: Wrapper<Row[], LiigaGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -393,8 +393,8 @@ const GAMEWEEKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Omitted = the season in progress.
  * @param params.tournament - `number | string` — Tournament: runkosarja (regular season), playoffs, playout, qualifications, valmistavat_ottelut (preseason) or chl (Champions Hockey League). Required by the API; defaults to runkosarja; default `runkosarja`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGameweeks({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGameweeks({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGameweeks: Wrapper<Row[], LiigaGameweeksParams> = (params: WrapperParams = {}) => callFlat(GAMEWEEKS_DEF, params);
@@ -431,8 +431,8 @@ const GOALS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Omitted = the season in progress.
  * @param params.tournament - `number | string` — Tournament: runkosarja (regular season), playoffs, playout, qualifications, valmistavat_ottelut (preseason) or chl (Champions Hockey League). Omitted = every tournament, preseason included.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaGoals({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaGoals({ season: 2026, tournament: 'runkosarja' });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaGoals: Wrapper<Row[], LiigaGoalsParams> = (params: WrapperParams = {}) => callFlat(GOALS_DEF, params);
@@ -463,8 +463,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id (player_id in liiga_players_info or a lineup; equals fihaId), e.g. 21870028.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaPlayer({ player_id: 21870028 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaPlayer: Wrapper<Row[], LiigaPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -495,8 +495,8 @@ const PLAYER_CAREER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id (player_id in liiga_players_info or a lineup; equals fihaId), e.g. 21870028.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaPlayerCareer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaPlayerCareer({ player_id: 21870028 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaPlayerCareer: Wrapper<Row[], LiigaPlayerCareerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_CAREER_DEF, params);
@@ -531,8 +531,8 @@ const PLAYER_GAME_LOG_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Player id (player_id in liiga_players_info or a lineup; equals fihaId), e.g. 21870028.
  * @param params.season - `number | string` — Season END year (2026 = 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaPlayerGameLog({ player_id: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaPlayerGameLog({ player_id: 21870028, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaPlayerGameLog: Wrapper<Row[], LiigaPlayerGameLogParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAME_LOG_DEF, params);
@@ -578,8 +578,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.tournament - `number | string` — Tournament: runkosarja (regular season), playoffs, playout, qualifications, valmistavat_ottelut (preseason) or chl (Champions Hockey League).
  * @param params.data_type - `number | string` — Stat table: basicStats, basicStatsGk, advancedStats, goalStats, shotStats, skatingStats, faceOffStats, penaltyStats, powerplayPenaltykillStats, passes, winningShotComp, winningShotCompGk, gameTime; default `basicStats`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaPlayerStats({ season_from: '…', season_to: '…', tournament: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaPlayerStats({ season_from: 2026, season_to: 2026, tournament: 'runkosarja' });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaPlayerStats: Wrapper<Row[], LiigaPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -622,8 +622,8 @@ const PLAYERS_INFO_DEF: WrapperDef = {
  * @param params.season_to - `number | string` — Last season (END year) of the range.
  * @param params.tournament - `number | string` — Tournament: runkosarja (regular season), playoffs, playout, qualifications, valmistavat_ottelut (preseason) or chl (Champions Hockey League). Required by the API; defaults to runkosarja; default `runkosarja`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaPlayersInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaPlayersInfo({ season_from: 2026, season_to: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaPlayersInfo: Wrapper<Row[], LiigaPlayersInfoParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_INFO_DEF, params);
@@ -660,8 +660,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Omitted = the season in progress.
  * @param params.tournament - `number | string` — Tournament: runkosarja (regular season), playoffs, playout, qualifications, valmistavat_ottelut (preseason) or chl (Champions Hockey League). Omitted = runkosarja.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaSchedule({ season: 2026, tournament: 'runkosarja' });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaSchedule: Wrapper<Row[], LiigaScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -696,8 +696,8 @@ const SHOTMAP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Game ids repeat across seasons, so a game is (season, game_id).
  * @param params.game_id - `number | string` — Game id (game_id in liiga_schedule or liiga_games), e.g. 1; unique only within a season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaShotmap({ season: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaShotmap({ game_id: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaShotmap: Wrapper<Row[], LiigaShotmapParams> = (params: WrapperParams = {}) => callFlat(SHOTMAP_DEF, params);
@@ -729,8 +729,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). Omitted = the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaStandings: Wrapper<Row[], LiigaStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -778,8 +778,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.season_to - `number | string` — Last season (END year) of the range.
  * @param params.tournament - `number | string` — Tournament: runkosarja (regular season), playoffs, playout, qualifications, valmistavat_ottelut (preseason) or chl (Champions Hockey League). Required by the API; defaults to runkosarja; default `runkosarja`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.liiga.liigaTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.liiga.liigaTeamStats({ data_type: 'shots', season_from: 2026, season_to: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
 export const liigaTeamStats: Wrapper<Row[], LiigaTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -805,7 +805,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://liiga.fi/api/v2/teams/info`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.liiga.liigaTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
@@ -835,7 +835,7 @@ const TEAMS_HISTORY_DEF: WrapperDef = {
  * **Endpoint:** `GET https://liiga.fi/api/v2/teams/info`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.liiga.liigaTeamsHistory({});
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */
@@ -862,7 +862,7 @@ const TOURNAMENT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://liiga.fi/api/v2/tournament`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.liiga.liigaTournament({});
  * @see https://js.sportsdataverse.org/docs/reference/liiga#native-api--liiga-api
  */

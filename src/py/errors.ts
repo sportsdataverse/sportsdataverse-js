@@ -48,7 +48,6 @@ export function _data_body(payload: unknown): unknown {
 }
 /** Zero rows, never a raise, on a body that is not data. */
 export const _data_only = (parse: unknown): unknown => _normalize_payload(parse, _data_body);
-export const _dict_only = (parse: unknown): unknown => _normalize_payload(parse, (x) => (isDict(x) ? x : {}));
 /** TheSportsDB has its key in the path. */
 export const _redact_secrets = (s: unknown): unknown => (typeof s === 'string' ? s.replace(/(\/api\/v[12]\/json\/)[^/\s?#"']+/g, '$1REDACTED') : s);
 export const _redact_exception = (_e: unknown): void => undefined;

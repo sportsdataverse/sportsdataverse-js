@@ -45,8 +45,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FEB game id (integer), e.g. 2535725; `game_id` in feb_schedule / feb_results / feb_overview.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febGameInfo({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febGameInfo({ game_id: 2535725 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febGameInfo: Wrapper<Row[], FebGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -77,8 +77,8 @@ const LEADERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FEB game id (integer), e.g. 2535725; `game_id` in feb_schedule / feb_results / feb_overview.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febLeaders({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febLeaders({ game_id: 2535725 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febLeaders: Wrapper<Row[], FebLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -104,7 +104,7 @@ const OVERVIEW_DEF: WrapperDef = {
  * **Endpoint:** `GET https://intrafeb.feb.es/LiveStats.API/api/v1/overview`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.feb.febOverview({});
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
@@ -136,8 +136,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FEB game id (integer), e.g. 2535725; `game_id` in feb_schedule / feb_results / feb_overview.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febPbp({ game_id: 2535725 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febPbp: Wrapper<Row[], FebPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -168,8 +168,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FEB game id (integer), e.g. 2535725; `game_id` in feb_schedule / feb_results / feb_overview.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febPeriodScores({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febPeriodScores({ game_id: 2535725 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febPeriodScores: Wrapper<Row[], FebPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -200,8 +200,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FEB game id (integer), e.g. 2535725; `game_id` in feb_schedule / feb_results / feb_overview.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febPlayerBox({ game_id: 2535725 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febPlayerBox: Wrapper<Row[], FebPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -248,8 +248,8 @@ const RESULTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — One phase of the season (integer): a `phase_id` of the page's phase menu, which the raw record lists under `phases` (without `parsed`). Omitted, the phase the site shows first. A phase the menu lacks raises NoDataError. No column names the phase: add it before you stack several. Take the id from the same function's record: the calendar (`feb_schedule`) lists the groups of the regular season only, playoffs and cups are in `feb_results`. The `final` table of `feb_standings` is the same in every phase.
  * @param params.round_id - `number | string` — One round of that phase (integer): a `round_id` of `rounds` in the raw record. Omitted, the round the site shows. A round the menu lacks raises NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febResults({ group: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febResults: Wrapper<Row[], FebResultsParams> = (params: WrapperParams = {}) => callFlat(RESULTS_DEF, params);
@@ -291,8 +291,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). `feb_runtime` sends the site's START-year key `t = season - 1`.
  * @param params.phase_id - `number | string` — One phase of the season (integer): a `phase_id` of the page's phase menu, which the raw record lists under `phases` (without `parsed`). Omitted, the phase the site shows first. A phase the menu lacks raises NoDataError. No column names the phase: add it before you stack several. Take the id from the same function's record: the calendar (`feb_schedule`) lists the groups of the regular season only, playoffs and cups are in `feb_results`. The `final` table of `feb_standings` is the same in every phase.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febSchedule({ group: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febSchedule: Wrapper<Row[], FebScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -323,8 +323,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FEB game id (integer), e.g. 2535725; `game_id` in feb_schedule / feb_results / feb_overview.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febShots({ game_id: 2535725 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febShots: Wrapper<Row[], FebShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -366,8 +366,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). `feb_runtime` sends the site's START-year key `t = season - 1`.
  * @param params.phase_id - `number | string` — One phase of the season (integer): a `phase_id` of the page's phase menu, which the raw record lists under `phases` (without `parsed`). Omitted, the phase the site shows first. A phase the menu lacks raises NoDataError. No column names the phase: add it before you stack several. Take the id from the same function's record: the calendar (`feb_schedule`) lists the groups of the regular season only, playoffs and cups are in `feb_results`. The `final` table of `feb_standings` is the same in every phase.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febStandings({ group: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febStandings: Wrapper<Row[], FebStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -398,8 +398,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. FEB game id (integer), e.g. 2535725; `game_id` in feb_schedule / feb_results / feb_overview.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.feb.febTeamStats({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.feb.febTeamStats({ game_id: 2535725 });
  * @see https://js.sportsdataverse.org/docs/reference/feb#native-api--spanish-feb-livestats--baloncestoenvivo
  */
 export const febTeamStats: Wrapper<Row[], FebTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);

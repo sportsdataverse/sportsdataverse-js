@@ -59,8 +59,8 @@ const CAREER_LEADERS_DEF: WrapperDef = {
  * @param params.stats - `number | string | ReadonlyArray<number | string>` — Stat name or list of stat names in the API's spelling (points, goals, assists, saves, groundBalls, faceoffsWon, ...); required.
  * @param params.limit - `number | string` — Players per stat; omitted, the API's default.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllCareerLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllCareerLeaders({ limit: 5, stats: 'points' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllCareerLeaders: Wrapper<Row[], PllCareerLeadersParams> = (params: WrapperParams = {}) => callFlat(CAREER_LEADERS_DEF, params);
@@ -91,8 +91,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.event_slug - `number | string` — Game slug (event_slug in pll_schedule), e.g. 2026-ev-4.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllGame({ event_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllGame({ event_slug: '2026-ev-4' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllGame: Wrapper<Row[], PllGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -123,8 +123,8 @@ const GAME_INSIGHTS_DEF: WrapperDef = {
  *
  * @param params.event_slug - `number | string` — Game slug (event_slug in pll_schedule), 2021 onward.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllGameInsights({ event_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllGameInsights({ event_slug: '2026-ev-4' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllGameInsights: Wrapper<Row[], PllGameInsightsParams> = (params: WrapperParams = {}) => callFlat(GAME_INSIGHTS_DEF, params);
@@ -163,8 +163,8 @@ const GLG_SCHEDULE_DEF: WrapperDef = {
  * @param params.glg_league - `number | string` — intlm for the men's tournament, intlw for the women's; optional; default `intlm`.
  * @param params.year - `number | string` — Edition year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllGlgSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllGlgSchedule({ glg_league: 'intlm', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllGlgSchedule: Wrapper<Row[], PllGlgScheduleParams> = (params: WrapperParams = {}) => callFlat(GLG_SCHEDULE_DEF, params);
@@ -203,8 +203,8 @@ const GLG_STANDINGS_DEF: WrapperDef = {
  * @param params.glg_league - `number | string` — intlm for the men's tournament, intlw for the women's; optional; default `intlm`.
  * @param params.year - `number | string` — Edition year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllGlgStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllGlgStandings({ glg_league: 'intlm', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllGlgStandings: Wrapper<Row[], PllGlgStandingsParams> = (params: WrapperParams = {}) => callFlat(GLG_STANDINGS_DEF, params);
@@ -235,8 +235,8 @@ const PLAY_BY_PLAY_DEF: WrapperDef = {
  *
  * @param params.event_slug - `number | string` — Game slug (event_slug in pll_schedule), 2021 onward.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllPlayByPlay({ event_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllPlayByPlay({ event_slug: '2026-ev-4' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllPlayByPlay: Wrapper<Row[], PllPlayByPlayParams> = (params: WrapperParams = {}) => callFlat(PLAY_BY_PLAY_DEF, params);
@@ -273,8 +273,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.player_slug - `number | string` — Player slug (player_slug in pll_player_season_stats), e.g. michael-sowers.
  * @param params.year - `number | string` — Season the profile is read for; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllPlayer({ player_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllPlayer({ player_slug: 'michael-sowers' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllPlayer: Wrapper<Row[], PllPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -312,8 +312,8 @@ const PLAYER_ADVANCED_STATS_DEF: WrapperDef = {
  * @param params.year - `number | string` — Season; omitted, the current one.
  * @param params.season_segment - `number | string` — Season segment; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllPlayerAdvancedStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllPlayerAdvancedStats({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllPlayerAdvancedStats: Wrapper<Row[], PllPlayerAdvancedStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_ADVANCED_STATS_DEF, params);
@@ -344,8 +344,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.event_slug - `number | string` — Game slug (event_slug in pll_schedule), 2021 onward.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllPlayerBox({ event_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllPlayerBox({ event_slug: '2026-ev-4' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllPlayerBox: Wrapper<Row[], PllPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -383,8 +383,8 @@ const PLAYER_SEASON_STATS_DEF: WrapperDef = {
  * @param params.year - `number | string` — Season; omitted, the current one.
  * @param params.season_segment - `number | string` — Season segment (the API requires one); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllPlayerSeasonStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllPlayerSeasonStats({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllPlayerSeasonStats: Wrapper<Row[], PllPlayerSeasonStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASON_STATS_DEF, params);
@@ -415,8 +415,8 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  *
  * @param params.player_slug - `number | string` — Player slug (player_slug in pll_player_season_stats), e.g. michael-sowers.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllPlayerSeasons({ player_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllPlayerSeasons({ player_slug: 'michael-sowers' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllPlayerSeasons: Wrapper<Row[], PllPlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
@@ -453,8 +453,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.year - `number | string` — Season, 2019 onward.
  * @param params.include_champ_series - `boolean` — True adds the Championship Series games (the pre-season sixes event); omitted, the regular season and playoffs only.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllSchedule({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllSchedule: Wrapper<Row[], PllScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -502,8 +502,8 @@ const SEASON_LEADERS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Players per stat; omitted, the API's default.
  * @param params.stats - `number | string | ReadonlyArray<number | string>` — Stat name or list of stat names in the API's spelling (points, assists, savePct, faceoffPct, ...); omitted, every stat. A name outside the API's list raises ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllSeasonLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllSeasonLeaders({ limit: 5, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllSeasonLeaders: Wrapper<Row[], PllSeasonLeadersParams> = (params: WrapperParams = {}) => callFlat(SEASON_LEADERS_DEF, params);
@@ -540,8 +540,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.year - `number | string` — Season, 2019 onward.
  * @param params.champ_series - `boolean` — True for the Championship Series table instead of the season's.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllStandings({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllStandings: Wrapper<Row[], PllStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -572,8 +572,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.event_slug - `number | string` — Game slug (event_slug in pll_schedule), 2021 onward.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllTeamBox({ event_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllTeamBox({ event_slug: '2026-ev-4' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllTeamBox: Wrapper<Row[], PllTeamBoxParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_DEF, params);
@@ -616,8 +616,8 @@ const TEAM_ROSTER_DEF: WrapperDef = {
  * @param params.year - `number | string` — Season; omitted, the current one.
  * @param params.season_segment - `number | string` — Season segment; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllTeamRoster({ team_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllTeamRoster({ team_slug: 'waterdogs', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllTeamRoster: Wrapper<Row[], PllTeamRosterParams> = (params: WrapperParams = {}) => callFlat(TEAM_ROSTER_DEF, params);
@@ -655,8 +655,8 @@ const TEAM_SEASON_STATS_DEF: WrapperDef = {
  * @param params.year - `number | string` — Season; omitted, the current one.
  * @param params.season_segment - `number | string` — Season segment; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllTeamSeasonStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllTeamSeasonStats({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllTeamSeasonStats: Wrapper<Row[], PllTeamSeasonStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_SEASON_STATS_DEF, params);
@@ -693,8 +693,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.team_slug - `number | string` — Team slug (team_slug in pll_team_season_stats), e.g. waterdogs, boston-cannons.
  * @param params.year - `number | string` — Season; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllTeamStats({ team_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllTeamStats({ team_slug: 'waterdogs', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllTeamStats: Wrapper<Row[], PllTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -726,8 +726,8 @@ const WLL_SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.year - `number | string` — Season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lacrosse.pllWllSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lacrosse.pllWllSchedule({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/native#native-api--premier-lacrosse-league-stats-api
  */
 export const pllWllSchedule: Wrapper<Row[], PllWllScheduleParams> = (params: WrapperParams = {}) => callFlat(WLL_SCHEDULE_DEF, params);

@@ -38,8 +38,8 @@ const EVENT_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — UFC event id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mma.ufcEvent({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mma.ufcEvent({ event_id: 1300 });
  * @see https://js.sportsdataverse.org/docs/mma/reference/native#native-api--ufc-event-statistics-files
  */
 export const ufcEvent: Wrapper<Row[], UfcEventParams> = (params: WrapperParams = {}) => callFlat(EVENT_DEF, params);
@@ -70,8 +70,8 @@ const FIGHT_STATS_DEF: WrapperDef = {
  *
  * @param params.fight_id - `number | string` — UFC fight id, from `ufc_event`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mma.ufcFightStats({ fight_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mma.ufcFightStats({ fight_id: 12617 });
  * @see https://js.sportsdataverse.org/docs/mma/reference/native#native-api--ufc-event-statistics-files
  */
 export const ufcFightStats: Wrapper<Row[], UfcFightStatsParams> = (params: WrapperParams = {}) => callFlat(FIGHT_STATS_DEF, params);
@@ -102,8 +102,8 @@ const FIGHTERS_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — UFC event id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mma.ufcFighters({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mma.ufcFighters({ event_id: 1300 });
  * @see https://js.sportsdataverse.org/docs/mma/reference/native#native-api--ufc-event-statistics-files
  */
 export const ufcFighters: Wrapper<Row[], UfcFightersParams> = (params: WrapperParams = {}) => callFlat(FIGHTERS_DEF, params);
@@ -134,8 +134,8 @@ const SCORECARDS_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — UFC event id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mma.ufcScorecards({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mma.ufcScorecards({ event_id: 1300 });
  * @see https://js.sportsdataverse.org/docs/mma/reference/native#native-api--ufc-event-statistics-files
  */
 export const ufcScorecards: Wrapper<Row[], UfcScorecardsParams> = (params: WrapperParams = {}) => callFlat(SCORECARDS_DEF, params);

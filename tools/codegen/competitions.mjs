@@ -121,7 +121,10 @@ export function competitionFamilies(registryText, baseText, ref) {
       for (const [suffix, [family, short, query, id, summary]] of Object.entries(table)) {
         const { doc, ep } = base(family, short);
         const fixed = { website_id: entry.website_id, org: entry.org };
-        const path = ep.path.replace(/\{(\w+)\}/g, (token, name) => fixed[name] ?? token);
+        const path = ep.path
+          // an id these names may leave out: the function starts at the page without it (/{org}/en/schedule)
+          .replace(/\/\w+\/\{(\w+)\}/g, (part, name) => (query.some((q) => q.name === name) ? "" : part))
+          .replace(/\{(\w+)\}/g, (token, name) => fixed[name] ?? token);
         const inPath = id && path.includes(`{${id.name}}`);
         const { query_key: _key, ...pathId } = id ?? {};
         const extra = [...(id && !inPath ? [id] : []), ...query];

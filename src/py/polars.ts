@@ -346,7 +346,13 @@ const OPS: Record<string, Op> = {
   },
   floor: (s) => each(s, (v) => Math.floor(v as number)),
   ceil: (s) => each(s, (v) => Math.ceil(v as number)),
-  round: (s, [n = 0]) => each(s, (v) => Number((v as number).toFixed(Number(n)))),
+  round: (s, [n = 0]) => {
+    const p = 10 ** Number(n);
+    return each(s, (v) => {
+      const x = (v as number) * p; // a half goes to the even neighbour, as polars rounds
+      return Number.isFinite(x) ? (Math.abs(x % 1) === 0.5 ? 2 * Math.round(x / 2) : Math.round(x)) / p : v;
+    });
+  },
   abs: (s) => each(s, (v) => Math.abs(v as number)),
   not_: (s) => each(s, (v) => !v, Boolean),
   __invert__: (s) => each(s, (v) => !v, Boolean),
@@ -555,7 +561,7 @@ Object.assign(Series.prototype, {
 Object.defineProperty(Series.prototype, '$lazy', { value: undefined });
 
 class When extends Expr {
-  constructor(private readonly arms: [Expr, unknown][], private readonly rest?: unknown) {
+  constructor(private readonly arms: [Expr, unknown][], rest?: unknown) {
     super((df) => {
       const val = (x: unknown): Series => (isExpr(x) ? x.ev(df)[0] : asS(x ?? null));
       const tests = arms.map(([c]) => val(c));
@@ -925,7 +931,6 @@ export const pl = library({
     if (!r.length && !k.schema) throw new PolarsError('no data, cannot infer schema');
     return Frame(r, new Kw(k));
   },
-  from_pandas: (x: unknown): unknown => x,
   read_csv,
   len: (): Expr => new Expr((df) => [new Series('len', UInt32, [df.height], true)]),
 });

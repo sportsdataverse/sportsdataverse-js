@@ -240,6 +240,10 @@ class Emitter:
         self.n = 0
         self.errors: list = []
         self.in_class = None
+        self.expr_names = set()  # names given a value made with `pl.col`, `pl.lit` or `pl.element`
+        for n in ast.walk(mod.tree):
+            if isinstance(n, ast.Assign) and self.maybe_expr(n.value):
+                self.expr_names.update(t.id for t in n.targets if isinstance(t, ast.Name))
 
     # ---- output ----
     def w(self, line):
@@ -375,7 +379,7 @@ class Emitter:
         if isinstance(v, str):
             return q(v), "str"
         if isinstance(v, bytes):
-            return f"$.bytes_({q(v.decode('latin-1'))})"
+            return f"$.bytes_({q(v.decode('latin-1'))}{'' if v.isascii() else ', ' + q('latin-1')})"
         if isinstance(v, int):
             return (str(v) if abs(v) < 2**53 else f"{float(v)!r}"), "num"
         if isinstance(v, float):
@@ -561,7 +565,9 @@ class Emitter:
 
     def maybe_expr(self, node):
         """Could the left side be a polars expression (`pl.col("x") == "y"`)?"""
-        return any(isinstance(x, ast.Attribute) and x.attr in ("col", "element", "lit") for x in ast.walk(node)) if isinstance(node, ast.AST) else False
+        return isinstance(node, ast.AST) and any(
+            (isinstance(x, ast.Attribute) and x.attr in ("col", "element", "lit")) or (isinstance(x, ast.Name) and x.id in self.expr_names) for x in ast.walk(node)
+        )
 
     # ---- comprehensions ----
     def comp(self, n, body, header, footer, star=""):

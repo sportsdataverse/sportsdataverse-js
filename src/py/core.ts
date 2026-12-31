@@ -37,7 +37,7 @@ export class PyException extends Error {
   declare __cause__: unknown;
   constructor(...args: unknown[]) {
     super('');
-    this.args = args;
+    this.args = tuple_(...args);
     this.name = new.target.name;
     Object.defineProperty(this, 'message', {
       configurable: true,
@@ -46,7 +46,7 @@ export class PyException extends Error {
   }
   __str__(): string {
     if (this.args.length === 0) return '';
-    return this.args.length === 1 ? str(this.args[0]) : repr(tuple_(...this.args));
+    return this.args.length === 1 ? str(this.args[0]) : repr(this.args);
   }
 }
 export { PyException as Exception };
@@ -348,8 +348,6 @@ export function decorate(C: unknown, name: string, deco: unknown): void {
     },
   });
 }
-/** {@link bind} for a call with `*` or `**` in it. */
-export const bound = (sigText: string, args: unknown[], k?: Kw): unknown[] => bind(sigText, args, k ? k.v : null);
 /** The way back: arguments in the emitter's order as Python positionals and keywords. */
 export function spread(sigText: string, a: unknown[]): [unknown[], Kw | undefined] {
   const p = parseSig(sigText);
@@ -479,6 +477,7 @@ export function attr(o: unknown, name: string): unknown {
     if (name === '__name__' || name === '__qualname__') return typeLabel(o);
     if (name === '__doc__') return null;
     if (name === '__wrapped__' && !has(o, name)) throw new AttributeError(`'function' object has no attribute '${name}'`);
+    if ('$test' in o && !(name in o)) return (x: unknown, ...a: unknown[]): unknown => m(x, name, ...a); // `str.lower`
   }
   if (name === '__class__') return type(o);
   if (name === '__dict__') return { ...(o as Obj_) };
@@ -558,9 +557,7 @@ const fromkeys: Fn = (keys, v = null) => {
   return d;
 };
 export const b_int = mkType('int', (...a) => int(...a), (x) => typeof x === 'boolean' || (typeof x === 'number' && Number.isInteger(x)) || typeof x === 'bigint');
-export const b_float = mkType('float', (x) => float(x), (x) => typeof x === 'number' && !Number.isInteger(x), {
-  fromhex: (s) => Number(s),
-});
+export const b_float = mkType('float', (x) => float(x), (x) => typeof x === 'number' && !Number.isInteger(x));
 export const b_bool = mkType('bool', (x) => t(x), (x) => typeof x === 'boolean');
 export const b_str = mkType('str', (...a) => str_(...a), (x) => typeof x === 'string', { maketrans: (...a) => maketrans(...a) });
 export const b_list = mkType('list', (x) => list(x), (x) => Array.isArray(x) && !(x instanceof PyTuple));
@@ -612,7 +609,7 @@ export function isinstance(x: unknown, cls: unknown): boolean {
 }
 export function issubclass(a: unknown, b: unknown): boolean {
   if (Array.isArray(b)) return b.some((c) => issubclass(a, c));
-  return a === b || (a === b_bool && b === b_int) || (typeof a === 'function' && typeof b === 'function' && a.prototype instanceof (b as unknown as new () => object));
+  return a === b || (a === b_bool && b === b_int) || (typeof a === 'function' && typeof b === 'function' && b.prototype !== undefined && a.prototype instanceof (b as unknown as new () => object));
 }
 export const callable = (x: unknown): boolean =>
   typeof x === 'function' || (x !== null && typeof x === 'object' && typeof (x as Obj_).__call__ === 'function');
@@ -926,6 +923,29 @@ function span(n: number, a: unknown, b: unknown, c: unknown): [number, number, n
   };
   return step > 0 ? [at(a, 0), at(b, n), step] : [at(a, n - 1), at(b, -1), step];
 }
+let pairsOf = '';
+let pairs: number[] = [];
+/** Where the characters that take two places here (emoji) are in a text; the last text's are kept, a page is asked hundreds of times. */
+function twos(s: string): number[] {
+  if (s !== pairsOf) {
+    pairs = Array.from(s.matchAll(/[\ud800-\udbff][\udc00-\udfff]/g), (m) => m.index);
+    pairsOf = s;
+  }
+  return pairs;
+}
+/** How many of the sorted `ix` pass `f`, which holds up to some point and never after it. */
+const upTo = (ix: number[], f: (x: number, i: number) => boolean): number => {
+  let [lo, hi] = [0, ix.length];
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (f(ix[mid], mid)) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+};
+/** A place in a JavaScript string as Python counts it, by characters; and the way back. */
+export const points = (s: string, at: number): number => (at < 0 ? -1 : at - upTo(twos(s), (x) => x < at));
+export const units = (s: string, at: number): number => at + upTo(twos(s), (x, i) => x - i < at);
 const hasSurrogate = (s: string): boolean => /[\ud800-\udfff]/.test(s);
 const chars = (s: string): string[] => (hasSurrogate(s) ? Array.from(s) : s.split(''));
 export function slice_(x: unknown, a: unknown, b?: unknown, c?: unknown): unknown {
@@ -1258,10 +1278,6 @@ export function round(x: unknown, n?: unknown): unknown {
   if (d < 0) return Number(fixed(v / 10 ** -d, 0)) * 10 ** -d;
   return Number(fixed(v, d));
 }
-export const print = (...a: unknown[]): null => {
-  console.log(a.filter((x) => !(x instanceof Kw)).map(str).join(' '));
-  return null;
-};
 
 // ---------------------------------------------------------------- text of values
 
@@ -1308,6 +1324,7 @@ export function repr(x: unknown): string {
   }
   if (x instanceof PyTuple) return x.length === 1 ? `(${repr(x[0])},)` : `(${Array.from(x, repr).join(', ')})`;
   if (Array.isArray(x)) return `[${x.map(repr).join(', ')}]`;
+  if (x instanceof PyDict && '__repr__' in x) return (x.__repr__ as Fn)() as string;
   if (isDict(x)) return `{${Array.from(entries(x), ([k, v]) => `${repr(k)}: ${repr(v)}`).join(', ')}}`;
   if (x instanceof PySet) return x.size ? `{${Array.from(x, repr).join(', ')}}` : 'set()';
   if (x instanceof Uint8Array) {
@@ -1316,7 +1333,7 @@ export function repr(x: unknown): string {
   }
   const f = (x as Obj_).__repr__;
   if (typeof f === 'function') return (f as Fn).call(x) as string;
-  if (x instanceof Error) return `${typeName(x)}(${(x instanceof PyException ? x.args : [x.message]).map(repr).join(', ')})`;
+  if (x instanceof Error) return `${typeName(x)}(${Array.from(x instanceof PyException ? x.args : [x.message], repr).join(', ')})`;
   return `<${typeName(x)} object>`;
 }
 function strRepr(s: string): string {
@@ -1642,7 +1659,11 @@ export const STR: Record<string, Fn> = {
   },
   ljust: (s, w, c) => pad(s, w, c, '<'),
   rjust: (s, w, c) => pad(s, w, c, '>'),
-  center: (s, w, c) => pad(s, w, c, '^'),
+  center: (s, w, c) => {
+    const n = Number(w) - len(s);
+    const left = (n >> 1) + (n & Number(w) & 1); // CPython's rule for an odd gap
+    return n > 0 ? str(c ?? ' ').repeat(left) + (s as string) + str(c ?? ' ').repeat(n - left) : s;
+  },
   format: (s, ...a) => {
     const k = takeKw(a) ?? {};
     return formatStr(s as string, a, k);
@@ -1661,7 +1682,15 @@ export const STR: Record<string, Fn> = {
     }
     return out;
   },
-  expandtabs: (s, n) => (s as string).replace(/\t/g, ' '.repeat(Number(n ?? 8))),
+  expandtabs: (s, n) => {
+    const w = Number(n ?? 8);
+    let at = 0; // the column a tab stands in
+    return (s as string).replace(/[^\t\r\n]+|\t|[\r\n]/g, (x) => {
+      const out = x === '\t' ? ' '.repeat(w > 0 ? w - (at % w) : 0) : x;
+      at = /[\r\n]/.test(x) ? 0 : at + out.length;
+      return out;
+    });
+  },
 };
 /** Python's title case of one character ("ß" gives "Ss", the digraph "ǆ" gives "ǅ"). */
 function titleChar(c: string): string {
@@ -1858,6 +1887,7 @@ const NUM: Record<string, Fn> = {
 // ---------------------------------------------------------------- bytes
 
 const LABELS: Record<string, string> = { 'utf-8': 'utf-8', utf8: 'utf-8', 'utf-8-sig': 'utf-8-sig', 'utf_8': 'utf-8', 'latin-1': 'latin1', latin1: 'latin1', 'iso-8859-1': 'latin1', ascii: 'ascii', 'us-ascii': 'ascii' };
+export { fmt as format };
 export function bytes_(x: unknown = null, enc?: unknown, errors?: unknown): Uint8Array {
   if (typeof x === 'string') {
     const k = enc instanceof Kw ? enc.v : errors instanceof Kw ? errors.v : null;

@@ -42,8 +42,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id (`game_id` in plk_games), e.g. 200474. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkBoxPlayers({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkBoxPlayers({ game_id: 200474 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkBoxPlayers: Wrapper<Row[], PlkBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -74,8 +74,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id (`game_id` in plk_games), e.g. 200474. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkBoxTeams({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkBoxTeams({ game_id: 200474 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkBoxTeams: Wrapper<Row[], PlkBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -106,8 +106,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id (`game_id` in plk_games), e.g. 200474. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkGame({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkGame({ game_id: 200474 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkGame: Wrapper<Row[], PlkGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -138,8 +138,8 @@ const GAMES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site lists 2004 (2003-04) on; an earlier year raises NoDataError. `plk_runtime` sends the site's own season id, so the example URL shows the year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkGames({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkGames({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkGames: Wrapper<Row[], PlkGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -170,8 +170,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id (`game_id` in plk_games), e.g. 200474. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkPbp({ game_id: 200474 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkPbp: Wrapper<Row[], PlkPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -202,8 +202,8 @@ const PLAYERS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site lists 2004 (2003-04) on; an earlier year raises NoDataError. `plk_runtime` sends the site's own season id, so the example URL shows the year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkPlayers({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkPlayers: Wrapper<Row[], PlkPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -234,8 +234,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. The site's game id (`game_id` in plk_games), e.g. 200474. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkShots({ game_id: 200474 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkShots: Wrapper<Row[], PlkShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -266,8 +266,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site lists 2004 (2003-04) on; an earlier year raises NoDataError. `plk_runtime` sends the site's own season id, so the example URL shows the year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plk.plkStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plk.plkStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/plk#native-api--plk-polish-basketball-league
  */
 export const plkStandings: Wrapper<Row[], PlkStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

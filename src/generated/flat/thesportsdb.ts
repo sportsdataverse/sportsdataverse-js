@@ -47,8 +47,8 @@ const EVENT_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Required. Event id (idEvent from /eventsseason.php).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbEvent({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbEvent({ id: '2267073' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbEvent: Wrapper<Row[], ThesportsdbEventParams> = (params: WrapperParams = {}) => callFlat(EVENT_DEF, params);
@@ -80,8 +80,8 @@ const LEAGUE_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Required. League id (idLeague from /all_leagues.php).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbLeague({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbLeague({ id: '4328' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbLeague: Wrapper<Row[], ThesportsdbLeagueParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_DEF, params);
@@ -113,8 +113,8 @@ const LEAGUE_NEXT_EVENTS_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Required. League id (idLeague from /all_leagues.php).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbLeagueNextEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbLeagueNextEvents({ id: '4328' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbLeagueNextEvents: Wrapper<Row[], ThesportsdbLeagueNextEventsParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_NEXT_EVENTS_DEF, params);
@@ -146,8 +146,8 @@ const LEAGUE_TEAMS_DEF: WrapperDef = {
  *
  * @param params.league_name - `number | string` — Required. League name as spelled in strLeague.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbLeagueTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbLeagueTeams({ league_name: 'English Premier League' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbLeagueTeams: Wrapper<Row[], ThesportsdbLeagueTeamsParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_TEAMS_DEF, params);
@@ -173,7 +173,7 @@ const LEAGUES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.thesportsdb.com/api/v1/json/123/all_leagues.php`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.thesportsdb.thesportsdbLeagues({});
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
@@ -206,8 +206,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Required. Player id (idPlayer from /lookup_all_players.php).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbPlayer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbPlayer({ id: '34145937' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbPlayer: Wrapper<Row[], ThesportsdbPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -239,8 +239,8 @@ const PLAYER_SEARCH_DEF: WrapperDef = {
  *
  * @param params.player_name - `number | string` — Required. Player name (substring search).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbPlayerSearch({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbPlayerSearch({ player_name: 'Danny Welbeck' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbPlayerSearch: Wrapper<Row[], ThesportsdbPlayerSearchParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEARCH_DEF, params);
@@ -277,8 +277,8 @@ const SEASON_EVENTS_DEF: WrapperDef = {
  * @param params.id - `number | string` — Required. League id (idLeague from /all_leagues.php).
  * @param params.season - `number | string` — Season label, e.g. 2025-2026; omitted, the API answers the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbSeasonEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbSeasonEvents({ id: '4328', season: '2025-2026' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbSeasonEvents: Wrapper<Row[], ThesportsdbSeasonEventsParams> = (params: WrapperParams = {}) => callFlat(SEASON_EVENTS_DEF, params);
@@ -304,7 +304,7 @@ const SPORTS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.thesportsdb.com/api/v1/json/123/all_sports.php`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.thesportsdb.thesportsdbSports({});
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
@@ -342,8 +342,8 @@ const TABLE_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — Required. League id (idLeague from /all_leagues.php).
  * @param params.season - `number | string` — Season label, e.g. 2025-2026; omitted, the API answers the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbTable({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbTable({ league_id: '4328', season: '2025-2026' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbTable: Wrapper<Row[], ThesportsdbTableParams> = (params: WrapperParams = {}) => callFlat(TABLE_DEF, params);
@@ -375,8 +375,8 @@ const TEAM_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Required. Team id (idTeam from /search_all_teams.php).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbTeam({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbTeam({ id: '133604' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbTeam: Wrapper<Row[], ThesportsdbTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -408,8 +408,8 @@ const TEAM_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Required. Team id (idTeam from /search_all_teams.php).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.thesportsdb.thesportsdbTeamPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.thesportsdb.thesportsdbTeamPlayers({ id: '133604' });
  * @see https://js.sportsdataverse.org/docs/reference/thesportsdb#native-api--thesportsdb
  */
 export const thesportsdbTeamPlayers: Wrapper<Row[], ThesportsdbTeamPlayersParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYERS_DEF, params);

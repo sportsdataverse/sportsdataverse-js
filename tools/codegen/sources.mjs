@@ -62,7 +62,8 @@ const hostOf = (url) => (url ? url.replace(/^https?:\/\//, "").replace(/\/.*$/, 
  * Build the sources rows from the codegen facts:
  *   leagues, wrappers (ESPN), flatWrappers, namespaces (api -> ns), hosts (api -> host url),
  *   meta (FLAT_API_META), isVendored(api), loaders (Map ns -> loaders[]), parity
- *   (parity_coverage.json), descriptions (descriptionCoverage().families), espnHosts (leagues.yaml).
+ *   (parity_coverage.json), recorded (names of the translated functions replayed against
+ *   sportsdataverse-py on real answers, test/fixtures/py/translated/), descriptions (descriptionCoverage().families), espnHosts (leagues.yaml).
  */
 export function buildSources(f) {
   const leaguePrefixes = new Set(f.leagues.map((l) => l.prefix));
@@ -85,7 +86,14 @@ export function buildSources(f) {
     const leagues = isEspn ? f.leagues.map((l) => l.prefix) : nss.filter((ns) => leaguePrefixes.has(ns));
     const standalone = nss.filter((ns) => !leaguePrefixes.has(ns));
     const owners = [...new Set(families.map((x) => x.ownership))];
-    const parityFams = s.families.map((api) => f.parity[api]).filter(Boolean);
+    // A translated family is checked by test/translated.test.js, not by the parser harness.
+    const parityFams = s.families
+      .filter((api) => f.parity[api])
+      .map((api) => {
+        const { documented, verified } = f.parity[api];
+        const recorded = f.flatWrappers.filter((w) => w.api === api && w.parser && f.recorded.has(w.publicName ?? `${api}_${w.short}`)).length;
+        return { documented, verified: Math.max(verified, Math.min(recorded, documented)) };
+      });
     const descFams = (isEspn ? ["espn"] : s.families).map((api) => f.descriptions[api]).filter(Boolean);
     const docsPath = isEspn
       ? "/docs/reference/"

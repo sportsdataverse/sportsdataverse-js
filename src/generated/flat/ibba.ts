@@ -51,8 +51,8 @@ const BOARDS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaBoards({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaBoards({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaBoards: Wrapper<Row[], IbbaBoardsParams> = (params: WrapperParams = {}) => callFlat(BOARDS_DEF, params);
@@ -89,8 +89,8 @@ const BOARDS_EX_DEF: WrapperDef = {
  * @param params.team_uid - `number | string` — Required. IBBA club id, stable across seasons (Maccabi Tel Aviv = 10; `team_uid` in ibba_teams). Use 0 for all clubs only where the route says so.
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaBoardsEx({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaBoardsEx({ season: 2026, team_uid: 10 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaBoardsEx: Wrapper<Row[], IbbaBoardsExParams> = (params: WrapperParams = {}) => callFlat(BOARDS_EX_DEF, params);
@@ -127,8 +127,8 @@ const BOX_SCORE_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. IBBA game id (e.g. 26392): `game_id` in ibba_games.
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaBoxScore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaBoxScore({ game_id: 26392, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaBoxScore: Wrapper<Row[], IbbaBoxScoreParams> = (params: WrapperParams = {}) => callFlat(BOX_SCORE_DEF, params);
@@ -170,8 +170,8 @@ const COACHES_DEF: WrapperDef = {
  * @param params.team_uid - `number | string` — Required. IBBA club id, stable across seasons (Maccabi Tel Aviv = 10; `team_uid` in ibba_teams). Use 0 for all clubs only where the route says so.
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaCoaches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaCoaches({ season: 2026, team_id: 1109, team_uid: 10 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaCoaches: Wrapper<Row[], IbbaCoachesParams> = (params: WrapperParams = {}) => callFlat(COACHES_DEF, params);
@@ -203,8 +203,8 @@ const CONFIGURATION_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaConfiguration({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaConfiguration({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaConfiguration: Wrapper<Row[], IbbaConfigurationParams> = (params: WrapperParams = {}) => callFlat(CONFIGURATION_DEF, params);
@@ -266,8 +266,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.team_uid - `number | string` — IBBA club id; 0 (default) for every club; default `0`.
  * @param params.game_id - `number | string` — IBBA game id; 0 (default) for every game; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaGames({ board_id: 5, board_round: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaGames: Wrapper<Row[], IbbaGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -304,8 +304,8 @@ const GAMES_BY_TEAM_DEF: WrapperDef = {
  * @param params.team_uid - `number | string` — Required. IBBA club id, stable across seasons (Maccabi Tel Aviv = 10; `team_uid` in ibba_teams). Use 0 for all clubs only where the route says so.
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaGamesByTeam({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaGamesByTeam({ season: 2026, team_uid: 10 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaGamesByTeam: Wrapper<Row[], IbbaGamesByTeamParams> = (params: WrapperParams = {}) => callFlat(GAMES_BY_TEAM_DEF, params);
@@ -348,8 +348,8 @@ const GAMES_EX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.board_id - `number | string` — External board id from ibba_boards_ex (1001 EuroLeague, 1003 Champions League, ...); 0 (default) for all; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaGamesEx({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaGamesEx({ season: 2026, team_uid: 10 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaGamesEx: Wrapper<Row[], IbbaGamesExParams> = (params: WrapperParams = {}) => callFlat(GAMES_EX_DEF, params);
@@ -392,8 +392,8 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.team_id - `number | string` — Team-season id to restrict the list to one team; 0 (default) for all teams; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaLeaders({ season: 2026, stat_type: 'pts' });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaLeaders: Wrapper<Row[], IbbaLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -430,8 +430,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. Player-season id (new every season; Jaylen Hoard = 21912 in 2025-26): `player_id` in ibba_players.
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaPlayer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaPlayer({ player_id: 21912, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaPlayer: Wrapper<Row[], IbbaPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -480,8 +480,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.is_averages - `boolean` — True returns per-game averages (decimals); False (default) the season totals; default `false`.
  * @param params.is_playoff - `boolean` — True returns the playoff games only; False (default) the regular season; default `false`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaPlayerStats({ player_id: 21912, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaPlayerStats: Wrapper<Row[], IbbaPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -523,8 +523,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.team_uid - `number | string` — Required. IBBA club id, stable across seasons (Maccabi Tel Aviv = 10; `team_uid` in ibba_teams). Use 0 for all clubs only where the route says so.
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaPlayers({ season: 2026, team_id: 1109, team_uid: 10 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaPlayers: Wrapper<Row[], IbbaPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -550,7 +550,7 @@ const STATS_TYPES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://basket.co.il/ws/ws.asmx/StatsTypes`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.ibba.ibbaStatsTypes({});
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
@@ -593,8 +593,8 @@ const TEAM_DEF: WrapperDef = {
  * @param params.team_uid - `number | string` — Required. IBBA club id, stable across seasons (Maccabi Tel Aviv = 10; `team_uid` in ibba_teams). Use 0 for all clubs only where the route says so.
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaTeam({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaTeam({ season: 2026, team_id: 1109, team_uid: 10 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaTeam: Wrapper<Row[], IbbaTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -643,8 +643,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.is_averages - `boolean` — True returns per-game averages (decimals); False (default) the season totals; default `false`.
  * @param params.is_playoff - `boolean` — True returns the playoff games only; False (default) the regular season; default `false`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaTeamStats({ season: 2026, team_id: 1109 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaTeamStats: Wrapper<Row[], IbbaTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -682,8 +682,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26); sent to the host as `cYear` unchanged.
  * @param params.board_id - `number | string` — Competition (board) id: 5 league, 10 cup, 16 / 26 / 17 playoff quarterfinals / semifinals / final, 33 play-in, 34 Supercup. Default 5; default `5`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ibba.ibbaTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ibba.ibbaTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ibba#native-api--ibba-israeli-premier-league-and-segev-stats
  */
 export const ibbaTeams: Wrapper<Row[], IbbaTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

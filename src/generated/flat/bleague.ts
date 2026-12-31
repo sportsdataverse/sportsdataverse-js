@@ -54,8 +54,8 @@ const GAME_INFO_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueGameInfo({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueGameInfo({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueGameInfo: Wrapper<Row[], BleagueGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -92,8 +92,8 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueLeaders({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueLeaders({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueLeaders: Wrapper<Row[], BleagueLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -130,8 +130,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleaguePbp({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleaguePbp({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleaguePbp: Wrapper<Row[], BleaguePbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -168,8 +168,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleaguePeriodScores({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleaguePeriodScores({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleaguePeriodScores: Wrapper<Row[], BleaguePeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -206,8 +206,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleaguePlayerBox({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleaguePlayerBox({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleaguePlayerBox: Wrapper<Row[], BleaguePlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -259,8 +259,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.day - `number | string` — Required. Day of month of the game day.
  * @param params.event - `number | string` — Competition type: 2 B1 league, 3 B1 Championship, 4 B1 relegation playoffs, 5 all-star, 7 B2 league, 8 B2 playoffs, 9 B2 relegation playoffs, 11 B1-B2 promotion/relegation, 17 B2-B3 promotion/relegation, 15 B3 league, 32 B3 playoffs. Omitted = the league competition of the tab (2 / 7 / 15).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueSchedule({ day: 4, month: 10, season: 2026, tab: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueSchedule: Wrapper<Row[], BleagueScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -312,8 +312,8 @@ const SCHEDULE_CLUBS_DEF: WrapperDef = {
  * @param params.day - `number | string` — Required. Day of month of the game day.
  * @param params.event - `number | string` — Competition type: 2 B1 league, 3 B1 Championship, 4 B1 relegation playoffs, 5 all-star, 7 B2 league, 8 B2 playoffs, 9 B2 relegation playoffs, 11 B1-B2 promotion/relegation, 17 B2-B3 promotion/relegation, 15 B3 league, 32 B3 playoffs. Omitted = the league competition of the tab (2 / 7 / 15).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueScheduleClubs({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueScheduleClubs({ day: 4, month: 10, season: 2026, tab: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueScheduleClubs: Wrapper<Row[], BleagueScheduleClubsParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_CLUBS_DEF, params);
@@ -365,8 +365,8 @@ const SCHEDULE_DAYS_DEF: WrapperDef = {
  * @param params.day - `number | string` — Required. Day of month of the game day.
  * @param params.event - `number | string` — Competition type: 2 B1 league, 3 B1 Championship, 4 B1 relegation playoffs, 5 all-star, 7 B2 league, 8 B2 playoffs, 9 B2 relegation playoffs, 11 B1-B2 promotion/relegation, 17 B2-B3 promotion/relegation, 15 B3 league, 32 B3 playoffs. Omitted = the league competition of the tab (2 / 7 / 15).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueScheduleDays({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueScheduleDays({ day: 4, month: 10, season: 2026, tab: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueScheduleDays: Wrapper<Row[], BleagueScheduleDaysParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DAYS_DEF, params);
@@ -418,8 +418,8 @@ const SCHEDULE_EVENTS_DEF: WrapperDef = {
  * @param params.day - `number | string` — Required. Day of month of the game day.
  * @param params.event - `number | string` — Competition type: 2 B1 league, 3 B1 Championship, 4 B1 relegation playoffs, 5 all-star, 7 B2 league, 8 B2 playoffs, 9 B2 relegation playoffs, 11 B1-B2 promotion/relegation, 17 B2-B3 promotion/relegation, 15 B3 league, 32 B3 playoffs. Omitted = the league competition of the tab (2 / 7 / 15).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueScheduleEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueScheduleEvents({ day: 4, month: 10, season: 2026, tab: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueScheduleEvents: Wrapper<Row[], BleagueScheduleEventsParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_EVENTS_DEF, params);
@@ -456,8 +456,8 @@ const SCORE_TRACK_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueScoreTrack({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueScoreTrack({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueScoreTrack: Wrapper<Row[], BleagueScoreTrackParams> = (params: WrapperParams = {}) => callFlat(SCORE_TRACK_DEF, params);
@@ -494,8 +494,8 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueShots({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueShots({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueShots: Wrapper<Row[], BleagueShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -532,8 +532,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = the 2025-26 season). The site's own year is the START year; `bleague_runtime` sends `season - 1`.
  * @param params.tab - `number | string` — Required. Division tab: 1 = B1, 2 = B2, 3 = B3.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueStandings({ season: 2026, tab: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueStandings: Wrapper<Row[], BleagueStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -570,8 +570,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueTeamBox({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueTeamBox({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueTeamBox: Wrapper<Row[], BleagueTeamBoxParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_DEF, params);
@@ -608,8 +608,8 @@ const TEAM_SUMMARY_DEF: WrapperDef = {
  * @param params.schedule_key - `number | string` — Required. B.LEAGUE ScheduleKey (integer, one global sequence across B1, B2, B3 and every season), e.g. 504734 = B1 2025-26 sec 1, Alvark Tokyo v Utsunomiya Brex; list a day's keys with bleague_schedule.
  * @param params.season - `number | string` — Optional guard: the season END year the game must belong to. A context whose Year differs raises AssetFetchError. Omitted = no check (the key alone selects the game).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bleague.bleagueTeamSummary({ schedule_key: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bleague.bleagueTeamSummary({ schedule_key: 504734 });
  * @see https://js.sportsdataverse.org/docs/reference/bleague#native-api--bleague-japan
  */
 export const bleagueTeamSummary: Wrapper<Row[], BleagueTeamSummaryParams> = (params: WrapperParams = {}) => callFlat(TEAM_SUMMARY_DEF, params);

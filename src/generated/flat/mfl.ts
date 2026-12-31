@@ -87,8 +87,8 @@ const AAV_DEF: WrapperDef = {
  * @param params.is_ppr - `number | string` — 1 for only leagues with points per reception, 0 for only those without.
  * @param params.league_types - `number | string` — Letters of the league types to count: N redraft, K keeper, R rookie-only drafts.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflAav({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflAav({ period: 'AUG15', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflAav: Wrapper<Row[], MflAavParams> = (params: WrapperParams = {}) => callFlat(AAV_DEF, params);
@@ -154,8 +154,8 @@ const ADP_DEF: WrapperDef = {
  * @param params.is_mock - `number | string` — 1 for only mock drafts, 0 for none.
  * @param params.cutoff - `number | string` — Only players picked in at least this percentage of the drafts.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflAdp({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflAdp({ period: 'AUG15', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflAdp: Wrapper<Row[], MflAdpParams> = (params: WrapperParams = {}) => callFlat(ADP_DEF, params);
@@ -190,8 +190,8 @@ const ALL_RULES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflAllRules({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflAllRules({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflAllRules: Wrapper<Row[], MflAllRulesParams> = (params: WrapperParams = {}) => callFlat(ALL_RULES_DEF, params);
@@ -232,8 +232,8 @@ const DRAFT_RESULTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflDraftResults({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflDraftResults({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflDraftResults: Wrapper<Row[], MflDraftResultsParams> = (params: WrapperParams = {}) => callFlat(DRAFT_RESULTS_DEF, params);
@@ -274,8 +274,8 @@ const FRANCHISES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflFranchises({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflFranchises({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflFranchises: Wrapper<Row[], MflFranchisesParams> = (params: WrapperParams = {}) => callFlat(FRANCHISES_DEF, params);
@@ -321,8 +321,8 @@ const FREE_AGENTS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.position - `number | string` — Position: `QB`, `RB`, `WR`, `TE`, `PK` or `Def`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflFreeAgents({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflFreeAgents({ league_id: '54040', position: 'TE', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflFreeAgents: Wrapper<Row[], MflFreeAgentsParams> = (params: WrapperParams = {}) => callFlat(FREE_AGENTS_DEF, params);
@@ -363,8 +363,8 @@ const FUTURE_DRAFT_PICKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflFutureDraftPicks({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflFutureDraftPicks({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflFutureDraftPicks: Wrapper<Row[], MflFutureDraftPicksParams> = (params: WrapperParams = {}) => callFlat(FUTURE_DRAFT_PICKS_DEF, params);
@@ -405,8 +405,8 @@ const INJURIES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.week - `number | string` — Week; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflInjuries({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflInjuries({ season: 2026, week: 10 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflInjuries: Wrapper<Row[], MflInjuriesParams> = (params: WrapperParams = {}) => callFlat(INJURIES_DEF, params);
@@ -447,8 +447,8 @@ const LEAGUE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflLeague({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflLeague({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflLeague: Wrapper<Row[], MflLeagueParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_DEF, params);
@@ -494,8 +494,8 @@ const LIVE_SCORING_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.week - `number | string` — Week; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflLiveScoring({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflLiveScoring({ league_id: '54040', season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflLiveScoring: Wrapper<Row[], MflLiveScoringParams> = (params: WrapperParams = {}) => callFlat(LIVE_SCORING_DEF, params);
@@ -536,8 +536,8 @@ const NFL_BYE_WEEKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.week - `number | string` — Only the teams with their bye in this week.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflNflByeWeeks({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflNflByeWeeks({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflNflByeWeeks: Wrapper<Row[], MflNflByeWeeksParams> = (params: WrapperParams = {}) => callFlat(NFL_BYE_WEEKS_DEF, params);
@@ -578,8 +578,8 @@ const NFL_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.week - `number | string` — Week, or `ALL` for the season; omitted, the current week.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflNflSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflNflSchedule({ season: 2026, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflNflSchedule: Wrapper<Row[], MflNflScheduleParams> = (params: WrapperParams = {}) => callFlat(NFL_SCHEDULE_DEF, params);
@@ -620,8 +620,8 @@ const PLAYER_RANKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.position - `number | string` — Position; omitted, all.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflPlayerRanks({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflPlayerRanks({ position: 'TE', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflPlayerRanks: Wrapper<Row[], MflPlayerRanksParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RANKS_DEF, params);
@@ -672,8 +672,8 @@ const PLAYER_ROSTER_STATUS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — MyFantasyLeague player id, or several separated by commas.
  * @param params.week - `number | string` — Week; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflPlayerRosterStatus({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflPlayerRosterStatus({ league_id: '54040', player_id: '13189,12620', season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflPlayerRosterStatus: Wrapper<Row[], MflPlayerRosterStatusParams> = (params: WrapperParams = {}) => callFlat(PLAYER_ROSTER_STATUS_DEF, params);
@@ -739,8 +739,8 @@ const PLAYER_SCORES_DEF: WrapperDef = {
  * @param params.status - `number | string` — `freeagent` for only the players no franchise has.
  * @param params.limit - `number | string` — About how many players to return; the site can send one more.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflPlayerScores({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflPlayerScores({ league_id: '54040', limit: 5, season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflPlayerScores: Wrapper<Row[], MflPlayerScoresParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SCORES_DEF, params);
@@ -787,8 +787,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.details - `number | string` — 1 adds size, birth date, draft, college and the player's ids at other sites; default `1`.
  * @param params.player_id - `number | string` — MyFantasyLeague player id, or several separated by commas.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflPlayers({ player_id: '13189,0531,14836', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflPlayers: Wrapper<Row[], MflPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -834,8 +834,8 @@ const PLAYOFF_BRACKET_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.bracket_id - `number | string` — Bracket id from `mfl_playoff_brackets()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflPlayoffBracket({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflPlayoffBracket({ bracket_id: 1, league_id: '37920', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflPlayoffBracket: Wrapper<Row[], MflPlayoffBracketParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_BRACKET_DEF, params);
@@ -876,8 +876,8 @@ const PLAYOFF_BRACKETS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflPlayoffBrackets({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflPlayoffBrackets({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflPlayoffBrackets: Wrapper<Row[], MflPlayoffBracketsParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_BRACKETS_DEF, params);
@@ -918,8 +918,8 @@ const POINTS_ALLOWED_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflPointsAllowed({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflPointsAllowed({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflPointsAllowed: Wrapper<Row[], MflPointsAllowedParams> = (params: WrapperParams = {}) => callFlat(POINTS_ALLOWED_DEF, params);
@@ -985,8 +985,8 @@ const PROJECTED_SCORES_DEF: WrapperDef = {
  * @param params.status - `number | string` — `freeagent` for only the players no franchise has.
  * @param params.limit - `number | string` — About how many players to return; the site can send one more.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflProjectedScores({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflProjectedScores({ league_id: '54040', limit: 5, season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflProjectedScores: Wrapper<Row[], MflProjectedScoresParams> = (params: WrapperParams = {}) => callFlat(PROJECTED_SCORES_DEF, params);
@@ -1037,8 +1037,8 @@ const ROSTERS_DEF: WrapperDef = {
  * @param params.week - `number | string` — Week; omitted, the current one.
  * @param params.franchise_id - `number | string` — Only this franchise, such as 0001.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflRosters({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflRosters({ league_id: '54040', season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflRosters: Wrapper<Row[], MflRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
@@ -1079,8 +1079,8 @@ const RULES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflRules({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflRules({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflRules: Wrapper<Row[], MflRulesParams> = (params: WrapperParams = {}) => callFlat(RULES_DEF, params);
@@ -1131,8 +1131,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.week - `number | string` — Week; omitted, the whole season.
  * @param params.franchise_id - `number | string` — Only this franchise, such as 0001.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflSchedule({ league_id: '54040', season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflSchedule: Wrapper<Row[], MflScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -1174,8 +1174,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflStandings({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflStandings: Wrapper<Row[], MflStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -1216,8 +1216,8 @@ const TOP_ADDS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.limit - `number | string` — About how many players to return; the site can send one more.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflTopAdds({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflTopAdds({ limit: 5, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflTopAdds: Wrapper<Row[], MflTopAddsParams> = (params: WrapperParams = {}) => callFlat(TOP_ADDS_DEF, params);
@@ -1258,8 +1258,8 @@ const TOP_DROPS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.limit - `number | string` — About how many players to return; the site can send one more.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflTopDrops({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflTopDrops({ limit: 5, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflTopDrops: Wrapper<Row[], MflTopDropsParams> = (params: WrapperParams = {}) => callFlat(TOP_DROPS_DEF, params);
@@ -1300,8 +1300,8 @@ const TOP_OWNS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.limit - `number | string` — About how many players to return; the site can send one more.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflTopOwns({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflTopOwns({ limit: 5, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflTopOwns: Wrapper<Row[], MflTopOwnsParams> = (params: WrapperParams = {}) => callFlat(TOP_OWNS_DEF, params);
@@ -1342,8 +1342,8 @@ const TOP_STARTERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.limit - `number | string` — About how many players to return; the site can send one more.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflTopStarters({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflTopStarters({ limit: 5, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflTopStarters: Wrapper<Row[], MflTopStartersParams> = (params: WrapperParams = {}) => callFlat(TOP_STARTERS_DEF, params);
@@ -1384,8 +1384,8 @@ const TOP_TRADES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.limit - `number | string` — About how many players to return; the site can send one more.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflTopTrades({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflTopTrades({ limit: 5, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflTopTrades: Wrapper<Row[], MflTopTradesParams> = (params: WrapperParams = {}) => callFlat(TOP_TRADES_DEF, params);
@@ -1427,8 +1427,8 @@ const TRADE_BAIT_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY). A league keeps its id but its data is per season.
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflTradeBait({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflTradeBait({ league_id: '54040', season: 2020 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflTradeBait: Wrapper<Row[], MflTradeBaitParams> = (params: WrapperParams = {}) => callFlat(TRADE_BAIT_DEF, params);
@@ -1494,8 +1494,8 @@ const TRANSACTIONS_DEF: WrapperDef = {
  * @param params.days - `number | string` — Only the last so many days.
  * @param params.limit - `number | string` — Most transactions to return.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflTransactions({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflTransactions({ league_id: '54040', season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflTransactions: Wrapper<Row[], MflTransactionsParams> = (params: WrapperParams = {}) => callFlat(TRANSACTIONS_DEF, params);
@@ -1541,8 +1541,8 @@ const WEEKLY_PLAYERS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.week - `number | string` — Week; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflWeeklyPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflWeeklyPlayers({ league_id: '54040', season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflWeeklyPlayers: Wrapper<Row[], MflWeeklyPlayersParams> = (params: WrapperParams = {}) => callFlat(WEEKLY_PLAYERS_DEF, params);
@@ -1588,8 +1588,8 @@ const WEEKLY_RESULTS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — MyFantasyLeague league id. The league must be public.
  * @param params.week - `number | string` — Week; omitted, the current one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.mfl.mflWeeklyResults({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.mfl.mflWeeklyResults({ league_id: '54040', season: 2020, week: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/mfl#native-api--myfantasyleague-api
  */
 export const mflWeeklyResults: Wrapper<Row[], MflWeeklyResultsParams> = (params: WrapperParams = {}) => callFlat(WEEKLY_RESULTS_DEF, params);

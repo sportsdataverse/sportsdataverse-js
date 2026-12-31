@@ -177,8 +177,8 @@ const FIBA_AFROBASKET_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketEditions: Wrapper<Row[], FibaAfrobasketEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_EDITIONS_DEF, params);
@@ -221,8 +221,8 @@ const FIBA_AFROBASKET_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketPbp({ game_id: 127916, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketPbp: Wrapper<Row[], FibaAfrobasketPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_PBP_DEF, params);
@@ -265,8 +265,8 @@ const FIBA_AFROBASKET_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketPlayerBox({ game_id: 127916, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketPlayerBox: Wrapper<Row[], FibaAfrobasketPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_PLAYER_BOX_DEF, params);
@@ -304,8 +304,8 @@ const FIBA_AFROBASKET_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketSchedule: Wrapper<Row[], FibaAfrobasketScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_SCHEDULE_DEF, params);
@@ -348,8 +348,8 @@ const FIBA_AFROBASKET_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketShots({ game_id: 127916, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketShots: Wrapper<Row[], FibaAfrobasketShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_SHOTS_DEF, params);
@@ -387,8 +387,8 @@ const FIBA_AFROBASKET_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketStandings: Wrapper<Row[], FibaAfrobasketStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_STANDINGS_DEF, params);
@@ -431,8 +431,8 @@ const FIBA_AFROBASKET_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketTeamBox({ game_id: 127916, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketTeamBox: Wrapper<Row[], FibaAfrobasketTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_TEAM_BOX_DEF, params);
@@ -470,8 +470,8 @@ const FIBA_AFROBASKET_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAfrobasketTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAfrobasketTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAfrobasketTeams: Wrapper<Row[], FibaAfrobasketTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AFROBASKET_TEAMS_DEF, params);
@@ -509,8 +509,8 @@ const FIBA_AMERICUP_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupEditions: Wrapper<Row[], FibaAmericupEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_EDITIONS_DEF, params);
@@ -553,8 +553,8 @@ const FIBA_AMERICUP_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupPbp({ game_id: 121400, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupPbp: Wrapper<Row[], FibaAmericupPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_PBP_DEF, params);
@@ -597,8 +597,8 @@ const FIBA_AMERICUP_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupPlayerBox({ game_id: 121400, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupPlayerBox: Wrapper<Row[], FibaAmericupPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_PLAYER_BOX_DEF, params);
@@ -636,8 +636,8 @@ const FIBA_AMERICUP_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupSchedule: Wrapper<Row[], FibaAmericupScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_SCHEDULE_DEF, params);
@@ -680,8 +680,8 @@ const FIBA_AMERICUP_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupShots({ game_id: 121400, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupShots: Wrapper<Row[], FibaAmericupShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_SHOTS_DEF, params);
@@ -719,8 +719,8 @@ const FIBA_AMERICUP_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupStandings: Wrapper<Row[], FibaAmericupStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_STANDINGS_DEF, params);
@@ -763,8 +763,8 @@ const FIBA_AMERICUP_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupTeamBox({ game_id: 121400, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupTeamBox: Wrapper<Row[], FibaAmericupTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_TEAM_BOX_DEF, params);
@@ -802,8 +802,8 @@ const FIBA_AMERICUP_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAmericupTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAmericupTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAmericupTeams: Wrapper<Row[], FibaAmericupTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_AMERICUP_TEAMS_DEF, params);
@@ -841,8 +841,8 @@ const FIBA_ASIACUP_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupEditions: Wrapper<Row[], FibaAsiacupEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_EDITIONS_DEF, params);
@@ -885,8 +885,8 @@ const FIBA_ASIACUP_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupPbp({ game_id: 128075, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupPbp: Wrapper<Row[], FibaAsiacupPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_PBP_DEF, params);
@@ -929,8 +929,8 @@ const FIBA_ASIACUP_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupPlayerBox({ game_id: 128075, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupPlayerBox: Wrapper<Row[], FibaAsiacupPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_PLAYER_BOX_DEF, params);
@@ -968,8 +968,8 @@ const FIBA_ASIACUP_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupSchedule: Wrapper<Row[], FibaAsiacupScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_SCHEDULE_DEF, params);
@@ -1012,8 +1012,8 @@ const FIBA_ASIACUP_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupShots({ game_id: 128075, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupShots: Wrapper<Row[], FibaAsiacupShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_SHOTS_DEF, params);
@@ -1051,8 +1051,8 @@ const FIBA_ASIACUP_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupStandings: Wrapper<Row[], FibaAsiacupStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_STANDINGS_DEF, params);
@@ -1095,8 +1095,8 @@ const FIBA_ASIACUP_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupTeamBox({ game_id: 128075, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupTeamBox: Wrapper<Row[], FibaAsiacupTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_TEAM_BOX_DEF, params);
@@ -1134,8 +1134,8 @@ const FIBA_ASIACUP_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaAsiacupTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaAsiacupTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaAsiacupTeams: Wrapper<Row[], FibaAsiacupTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ASIACUP_TEAMS_DEF, params);
@@ -1173,8 +1173,8 @@ const FIBA_BCL_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclEditions: Wrapper<Row[], FibaBclEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_EDITIONS_DEF, params);
@@ -1217,8 +1217,8 @@ const FIBA_BCL_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclPbp({ game_id: 123996, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclPbp: Wrapper<Row[], FibaBclPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_PBP_DEF, params);
@@ -1261,8 +1261,8 @@ const FIBA_BCL_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclPlayerBox({ game_id: 123996, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclPlayerBox: Wrapper<Row[], FibaBclPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_PLAYER_BOX_DEF, params);
@@ -1300,8 +1300,8 @@ const FIBA_BCL_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclSchedule: Wrapper<Row[], FibaBclScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_SCHEDULE_DEF, params);
@@ -1344,8 +1344,8 @@ const FIBA_BCL_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclShots({ game_id: 123996, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclShots: Wrapper<Row[], FibaBclShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_SHOTS_DEF, params);
@@ -1383,8 +1383,8 @@ const FIBA_BCL_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclStandings: Wrapper<Row[], FibaBclStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_STANDINGS_DEF, params);
@@ -1427,8 +1427,8 @@ const FIBA_BCL_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclTeamBox({ game_id: 123996, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclTeamBox: Wrapper<Row[], FibaBclTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_TEAM_BOX_DEF, params);
@@ -1466,8 +1466,8 @@ const FIBA_BCL_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclTeams: Wrapper<Row[], FibaBclTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCL_TEAMS_DEF, params);
@@ -1505,8 +1505,8 @@ const FIBA_BCLA_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaEditions: Wrapper<Row[], FibaBclaEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_EDITIONS_DEF, params);
@@ -1549,8 +1549,8 @@ const FIBA_BCLA_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaPbp({ game_id: 125301, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaPbp: Wrapper<Row[], FibaBclaPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_PBP_DEF, params);
@@ -1593,8 +1593,8 @@ const FIBA_BCLA_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaPlayerBox({ game_id: 125301, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaPlayerBox: Wrapper<Row[], FibaBclaPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_PLAYER_BOX_DEF, params);
@@ -1632,8 +1632,8 @@ const FIBA_BCLA_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaSchedule: Wrapper<Row[], FibaBclaScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_SCHEDULE_DEF, params);
@@ -1676,8 +1676,8 @@ const FIBA_BCLA_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaShots({ game_id: 125301, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaShots: Wrapper<Row[], FibaBclaShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_SHOTS_DEF, params);
@@ -1715,8 +1715,8 @@ const FIBA_BCLA_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaStandings: Wrapper<Row[], FibaBclaStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_STANDINGS_DEF, params);
@@ -1759,8 +1759,8 @@ const FIBA_BCLA_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaTeamBox({ game_id: 125301, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaTeamBox: Wrapper<Row[], FibaBclaTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_TEAM_BOX_DEF, params);
@@ -1798,8 +1798,8 @@ const FIBA_BCLA_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaBclaTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaBclaTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaBclaTeams: Wrapper<Row[], FibaBclaTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_BCLA_TEAMS_DEF, params);
@@ -1837,8 +1837,8 @@ const FIBA_ECW_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwEditions: Wrapper<Row[], FibaEcwEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_EDITIONS_DEF, params);
@@ -1881,8 +1881,8 @@ const FIBA_ECW_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwPbp({ game_id: 123104, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwPbp: Wrapper<Row[], FibaEcwPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_PBP_DEF, params);
@@ -1925,8 +1925,8 @@ const FIBA_ECW_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwPlayerBox({ game_id: 123104, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwPlayerBox: Wrapper<Row[], FibaEcwPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_PLAYER_BOX_DEF, params);
@@ -1964,8 +1964,8 @@ const FIBA_ECW_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwSchedule: Wrapper<Row[], FibaEcwScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_SCHEDULE_DEF, params);
@@ -2008,8 +2008,8 @@ const FIBA_ECW_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwShots({ game_id: 123104, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwShots: Wrapper<Row[], FibaEcwShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_SHOTS_DEF, params);
@@ -2047,8 +2047,8 @@ const FIBA_ECW_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwStandings: Wrapper<Row[], FibaEcwStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_STANDINGS_DEF, params);
@@ -2091,8 +2091,8 @@ const FIBA_ECW_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwTeamBox({ game_id: 123104, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwTeamBox: Wrapper<Row[], FibaEcwTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_TEAM_BOX_DEF, params);
@@ -2130,8 +2130,8 @@ const FIBA_ECW_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEcwTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEcwTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEcwTeams: Wrapper<Row[], FibaEcwTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ECW_TEAMS_DEF, params);
@@ -2169,8 +2169,8 @@ const FIBA_ELW_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwEditions: Wrapper<Row[], FibaElwEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_EDITIONS_DEF, params);
@@ -2213,8 +2213,8 @@ const FIBA_ELW_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwPbp({ game_id: 123548, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwPbp: Wrapper<Row[], FibaElwPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_PBP_DEF, params);
@@ -2257,8 +2257,8 @@ const FIBA_ELW_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwPlayerBox({ game_id: 123548, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwPlayerBox: Wrapper<Row[], FibaElwPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_PLAYER_BOX_DEF, params);
@@ -2296,8 +2296,8 @@ const FIBA_ELW_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwSchedule: Wrapper<Row[], FibaElwScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_SCHEDULE_DEF, params);
@@ -2340,8 +2340,8 @@ const FIBA_ELW_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwShots({ game_id: 123548, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwShots: Wrapper<Row[], FibaElwShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_SHOTS_DEF, params);
@@ -2379,8 +2379,8 @@ const FIBA_ELW_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwStandings: Wrapper<Row[], FibaElwStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_STANDINGS_DEF, params);
@@ -2423,8 +2423,8 @@ const FIBA_ELW_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwTeamBox({ game_id: 123548, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwTeamBox: Wrapper<Row[], FibaElwTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_TEAM_BOX_DEF, params);
@@ -2462,8 +2462,8 @@ const FIBA_ELW_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaElwTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaElwTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaElwTeams: Wrapper<Row[], FibaElwTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ELW_TEAMS_DEF, params);
@@ -2501,8 +2501,8 @@ const FIBA_EUROBASKET_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketEditions: Wrapper<Row[], FibaEurobasketEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_EDITIONS_DEF, params);
@@ -2545,8 +2545,8 @@ const FIBA_EUROBASKET_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketPbp({ game_id: 122972, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketPbp: Wrapper<Row[], FibaEurobasketPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_PBP_DEF, params);
@@ -2589,8 +2589,8 @@ const FIBA_EUROBASKET_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketPlayerBox({ game_id: 122972, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketPlayerBox: Wrapper<Row[], FibaEurobasketPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_PLAYER_BOX_DEF, params);
@@ -2628,8 +2628,8 @@ const FIBA_EUROBASKET_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketSchedule: Wrapper<Row[], FibaEurobasketScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_SCHEDULE_DEF, params);
@@ -2672,8 +2672,8 @@ const FIBA_EUROBASKET_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketShots({ game_id: 122972, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketShots: Wrapper<Row[], FibaEurobasketShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_SHOTS_DEF, params);
@@ -2711,8 +2711,8 @@ const FIBA_EUROBASKET_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketStandings: Wrapper<Row[], FibaEurobasketStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_STANDINGS_DEF, params);
@@ -2755,8 +2755,8 @@ const FIBA_EUROBASKET_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketTeamBox({ game_id: 122972, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketTeamBox: Wrapper<Row[], FibaEurobasketTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_TEAM_BOX_DEF, params);
@@ -2794,8 +2794,8 @@ const FIBA_EUROBASKET_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaEurobasketTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaEurobasketTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaEurobasketTeams: Wrapper<Row[], FibaEurobasketTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_EUROBASKET_TEAMS_DEF, params);
@@ -2833,8 +2833,8 @@ const FIBA_ICUP_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupEditions: Wrapper<Row[], FibaIcupEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_EDITIONS_DEF, params);
@@ -2877,8 +2877,8 @@ const FIBA_ICUP_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupPbp({ game_id: 128666, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupPbp: Wrapper<Row[], FibaIcupPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_PBP_DEF, params);
@@ -2921,8 +2921,8 @@ const FIBA_ICUP_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupPlayerBox({ game_id: 128666, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupPlayerBox: Wrapper<Row[], FibaIcupPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_PLAYER_BOX_DEF, params);
@@ -2960,8 +2960,8 @@ const FIBA_ICUP_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupSchedule: Wrapper<Row[], FibaIcupScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_SCHEDULE_DEF, params);
@@ -3004,8 +3004,8 @@ const FIBA_ICUP_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupShots({ game_id: 128666, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupShots: Wrapper<Row[], FibaIcupShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_SHOTS_DEF, params);
@@ -3043,8 +3043,8 @@ const FIBA_ICUP_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupStandings: Wrapper<Row[], FibaIcupStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_STANDINGS_DEF, params);
@@ -3087,8 +3087,8 @@ const FIBA_ICUP_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupTeamBox({ game_id: 128666, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupTeamBox: Wrapper<Row[], FibaIcupTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_TEAM_BOX_DEF, params);
@@ -3126,8 +3126,8 @@ const FIBA_ICUP_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaIcupTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaIcupTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaIcupTeams: Wrapper<Row[], FibaIcupTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_ICUP_TEAMS_DEF, params);
@@ -3165,8 +3165,8 @@ const FIBA_OLY_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlyEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlyEditions({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlyEditions: Wrapper<Row[], FibaOlyEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_EDITIONS_DEF, params);
@@ -3209,8 +3209,8 @@ const FIBA_OLY_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlyPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlyPbp({ game_id: 117642, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlyPbp: Wrapper<Row[], FibaOlyPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_PBP_DEF, params);
@@ -3253,8 +3253,8 @@ const FIBA_OLY_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlyPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlyPlayerBox({ game_id: 117642, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlyPlayerBox: Wrapper<Row[], FibaOlyPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_PLAYER_BOX_DEF, params);
@@ -3292,8 +3292,8 @@ const FIBA_OLY_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlySchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlySchedule({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlySchedule: Wrapper<Row[], FibaOlyScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_SCHEDULE_DEF, params);
@@ -3336,8 +3336,8 @@ const FIBA_OLY_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlyShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlyShots({ game_id: 117642, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlyShots: Wrapper<Row[], FibaOlyShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_SHOTS_DEF, params);
@@ -3375,8 +3375,8 @@ const FIBA_OLY_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlyStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlyStandings({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlyStandings: Wrapper<Row[], FibaOlyStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_STANDINGS_DEF, params);
@@ -3419,8 +3419,8 @@ const FIBA_OLY_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlyTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlyTeamBox({ game_id: 117642, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlyTeamBox: Wrapper<Row[], FibaOlyTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_TEAM_BOX_DEF, params);
@@ -3458,8 +3458,8 @@ const FIBA_OLY_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaOlyTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaOlyTeams({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaOlyTeams: Wrapper<Row[], FibaOlyTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_OLY_TEAMS_DEF, params);
@@ -3497,8 +3497,8 @@ const FIBA_WAFROBASKET_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketEditions: Wrapper<Row[], FibaWafrobasketEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_EDITIONS_DEF, params);
@@ -3541,8 +3541,8 @@ const FIBA_WAFROBASKET_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketPbp({ game_id: 127700, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketPbp: Wrapper<Row[], FibaWafrobasketPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_PBP_DEF, params);
@@ -3585,8 +3585,8 @@ const FIBA_WAFROBASKET_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketPlayerBox({ game_id: 127700, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketPlayerBox: Wrapper<Row[], FibaWafrobasketPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_PLAYER_BOX_DEF, params);
@@ -3624,8 +3624,8 @@ const FIBA_WAFROBASKET_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketSchedule: Wrapper<Row[], FibaWafrobasketScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_SCHEDULE_DEF, params);
@@ -3668,8 +3668,8 @@ const FIBA_WAFROBASKET_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketShots({ game_id: 127700, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketShots: Wrapper<Row[], FibaWafrobasketShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_SHOTS_DEF, params);
@@ -3707,8 +3707,8 @@ const FIBA_WAFROBASKET_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketStandings: Wrapper<Row[], FibaWafrobasketStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_STANDINGS_DEF, params);
@@ -3751,8 +3751,8 @@ const FIBA_WAFROBASKET_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketTeamBox({ game_id: 127700, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketTeamBox: Wrapper<Row[], FibaWafrobasketTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_TEAM_BOX_DEF, params);
@@ -3790,8 +3790,8 @@ const FIBA_WAFROBASKET_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWafrobasketTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWafrobasketTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWafrobasketTeams: Wrapper<Row[], FibaWafrobasketTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAFROBASKET_TEAMS_DEF, params);
@@ -3829,8 +3829,8 @@ const FIBA_WAMERICUP_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupEditions: Wrapper<Row[], FibaWamericupEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_EDITIONS_DEF, params);
@@ -3873,8 +3873,8 @@ const FIBA_WAMERICUP_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupPbp({ game_id: 121423, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupPbp: Wrapper<Row[], FibaWamericupPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_PBP_DEF, params);
@@ -3917,8 +3917,8 @@ const FIBA_WAMERICUP_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupPlayerBox({ game_id: 121423, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupPlayerBox: Wrapper<Row[], FibaWamericupPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_PLAYER_BOX_DEF, params);
@@ -3956,8 +3956,8 @@ const FIBA_WAMERICUP_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupSchedule: Wrapper<Row[], FibaWamericupScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_SCHEDULE_DEF, params);
@@ -4000,8 +4000,8 @@ const FIBA_WAMERICUP_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupShots({ game_id: 121423, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupShots: Wrapper<Row[], FibaWamericupShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_SHOTS_DEF, params);
@@ -4039,8 +4039,8 @@ const FIBA_WAMERICUP_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupStandings: Wrapper<Row[], FibaWamericupStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_STANDINGS_DEF, params);
@@ -4083,8 +4083,8 @@ const FIBA_WAMERICUP_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupTeamBox({ game_id: 121423, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupTeamBox: Wrapper<Row[], FibaWamericupTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_TEAM_BOX_DEF, params);
@@ -4122,8 +4122,8 @@ const FIBA_WAMERICUP_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWamericupTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWamericupTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWamericupTeams: Wrapper<Row[], FibaWamericupTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WAMERICUP_TEAMS_DEF, params);
@@ -4161,8 +4161,8 @@ const FIBA_WASIACUP_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupEditions: Wrapper<Row[], FibaWasiacupEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_EDITIONS_DEF, params);
@@ -4205,8 +4205,8 @@ const FIBA_WASIACUP_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupPbp({ game_id: 125115, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupPbp: Wrapper<Row[], FibaWasiacupPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_PBP_DEF, params);
@@ -4249,8 +4249,8 @@ const FIBA_WASIACUP_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupPlayerBox({ game_id: 125115, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupPlayerBox: Wrapper<Row[], FibaWasiacupPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_PLAYER_BOX_DEF, params);
@@ -4288,8 +4288,8 @@ const FIBA_WASIACUP_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupSchedule: Wrapper<Row[], FibaWasiacupScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_SCHEDULE_DEF, params);
@@ -4332,8 +4332,8 @@ const FIBA_WASIACUP_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupShots({ game_id: 125115, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupShots: Wrapper<Row[], FibaWasiacupShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_SHOTS_DEF, params);
@@ -4371,8 +4371,8 @@ const FIBA_WASIACUP_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupStandings: Wrapper<Row[], FibaWasiacupStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_STANDINGS_DEF, params);
@@ -4415,8 +4415,8 @@ const FIBA_WASIACUP_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupTeamBox({ game_id: 125115, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupTeamBox: Wrapper<Row[], FibaWasiacupTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_TEAM_BOX_DEF, params);
@@ -4454,8 +4454,8 @@ const FIBA_WASIACUP_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWasiacupTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWasiacupTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWasiacupTeams: Wrapper<Row[], FibaWasiacupTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WASIACUP_TEAMS_DEF, params);
@@ -4493,8 +4493,8 @@ const FIBA_WC_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcEditions({ season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcEditions: Wrapper<Row[], FibaWcEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_EDITIONS_DEF, params);
@@ -4537,8 +4537,8 @@ const FIBA_WC_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcPbp({ game_id: 100803, season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcPbp: Wrapper<Row[], FibaWcPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_PBP_DEF, params);
@@ -4581,8 +4581,8 @@ const FIBA_WC_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcPlayerBox({ game_id: 100803, season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcPlayerBox: Wrapper<Row[], FibaWcPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_PLAYER_BOX_DEF, params);
@@ -4620,8 +4620,8 @@ const FIBA_WC_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcSchedule({ season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcSchedule: Wrapper<Row[], FibaWcScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_SCHEDULE_DEF, params);
@@ -4664,8 +4664,8 @@ const FIBA_WC_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcShots({ game_id: 100803, season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcShots: Wrapper<Row[], FibaWcShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_SHOTS_DEF, params);
@@ -4703,8 +4703,8 @@ const FIBA_WC_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcStandings({ season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcStandings: Wrapper<Row[], FibaWcStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_STANDINGS_DEF, params);
@@ -4747,8 +4747,8 @@ const FIBA_WC_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcTeamBox({ game_id: 100803, season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcTeamBox: Wrapper<Row[], FibaWcTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_TEAM_BOX_DEF, params);
@@ -4786,8 +4786,8 @@ const FIBA_WC_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWcTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWcTeams({ season: 2023 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWcTeams: Wrapper<Row[], FibaWcTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WC_TEAMS_DEF, params);
@@ -4825,8 +4825,8 @@ const FIBA_WEUROBASKET_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketEditions({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketEditions: Wrapper<Row[], FibaWeurobasketEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_EDITIONS_DEF, params);
@@ -4869,8 +4869,8 @@ const FIBA_WEUROBASKET_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketPbp({ game_id: 123034, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketPbp: Wrapper<Row[], FibaWeurobasketPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_PBP_DEF, params);
@@ -4913,8 +4913,8 @@ const FIBA_WEUROBASKET_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketPlayerBox({ game_id: 123034, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketPlayerBox: Wrapper<Row[], FibaWeurobasketPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_PLAYER_BOX_DEF, params);
@@ -4952,8 +4952,8 @@ const FIBA_WEUROBASKET_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketSchedule({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketSchedule: Wrapper<Row[], FibaWeurobasketScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_SCHEDULE_DEF, params);
@@ -4996,8 +4996,8 @@ const FIBA_WEUROBASKET_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketShots({ game_id: 123034, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketShots: Wrapper<Row[], FibaWeurobasketShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_SHOTS_DEF, params);
@@ -5035,8 +5035,8 @@ const FIBA_WEUROBASKET_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketStandings: Wrapper<Row[], FibaWeurobasketStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_STANDINGS_DEF, params);
@@ -5079,8 +5079,8 @@ const FIBA_WEUROBASKET_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketTeamBox({ game_id: 123034, season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketTeamBox: Wrapper<Row[], FibaWeurobasketTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_TEAM_BOX_DEF, params);
@@ -5118,8 +5118,8 @@ const FIBA_WEUROBASKET_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWeurobasketTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWeurobasketTeams({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWeurobasketTeams: Wrapper<Row[], FibaWeurobasketTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WEUROBASKET_TEAMS_DEF, params);
@@ -5157,8 +5157,8 @@ const FIBA_WOLY_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolyEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolyEditions({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolyEditions: Wrapper<Row[], FibaWolyEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_EDITIONS_DEF, params);
@@ -5201,8 +5201,8 @@ const FIBA_WOLY_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolyPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolyPbp({ game_id: 117660, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolyPbp: Wrapper<Row[], FibaWolyPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_PBP_DEF, params);
@@ -5245,8 +5245,8 @@ const FIBA_WOLY_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolyPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolyPlayerBox({ game_id: 117660, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolyPlayerBox: Wrapper<Row[], FibaWolyPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_PLAYER_BOX_DEF, params);
@@ -5284,8 +5284,8 @@ const FIBA_WOLY_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolySchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolySchedule({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolySchedule: Wrapper<Row[], FibaWolyScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_SCHEDULE_DEF, params);
@@ -5328,8 +5328,8 @@ const FIBA_WOLY_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolyShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolyShots({ game_id: 117660, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolyShots: Wrapper<Row[], FibaWolyShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_SHOTS_DEF, params);
@@ -5367,8 +5367,8 @@ const FIBA_WOLY_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolyStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolyStandings({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolyStandings: Wrapper<Row[], FibaWolyStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_STANDINGS_DEF, params);
@@ -5411,8 +5411,8 @@ const FIBA_WOLY_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolyTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolyTeamBox({ game_id: 117660, season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolyTeamBox: Wrapper<Row[], FibaWolyTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_TEAM_BOX_DEF, params);
@@ -5450,8 +5450,8 @@ const FIBA_WOLY_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWolyTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWolyTeams({ season: 2024 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWolyTeams: Wrapper<Row[], FibaWolyTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WOLY_TEAMS_DEF, params);
@@ -5489,8 +5489,8 @@ const FIBA_WWC_EDITIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — First season (inclusive); omitted = all editions.
  * @param params.to_season - `number | string` — Last season, inclusive.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcEditions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcEditions({ season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcEditions: Wrapper<Row[], FibaWwcEditionsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_EDITIONS_DEF, params);
@@ -5533,8 +5533,8 @@ const FIBA_WWC_PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcPbp({ game_id: 110107, season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcPbp: Wrapper<Row[], FibaWwcPbpParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_PBP_DEF, params);
@@ -5577,8 +5577,8 @@ const FIBA_WWC_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcPlayerBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcPlayerBox({ game_id: 110107, season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcPlayerBox: Wrapper<Row[], FibaWwcPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_PLAYER_BOX_DEF, params);
@@ -5616,8 +5616,8 @@ const FIBA_WWC_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcSchedule({ season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcSchedule: Wrapper<Row[], FibaWwcScheduleParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_SCHEDULE_DEF, params);
@@ -5660,8 +5660,8 @@ const FIBA_WWC_SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcShots({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcShots({ game_id: 110107, season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcShots: Wrapper<Row[], FibaWwcShotsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_SHOTS_DEF, params);
@@ -5699,8 +5699,8 @@ const FIBA_WWC_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcStandings({ season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcStandings: Wrapper<Row[], FibaWwcStandingsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_STANDINGS_DEF, params);
@@ -5743,8 +5743,8 @@ const FIBA_WWC_TEAM_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key. Required unless comp is given: a game function never guesses the edition.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcTeamBox({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcTeamBox({ game_id: 110107, season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcTeamBox: Wrapper<Row[], FibaWwcTeamBoxParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_TEAM_BOX_DEF, params);
@@ -5782,8 +5782,8 @@ const FIBA_WWC_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Edition season key (see the season rule above). Omitted = the newest edition that has started.
  * @param params.comp - `number | string` — FIBA competition id (one per edition); skips the edition lookup. Needed when a season lists several editions. Checked to be an edition of this competition (one cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.fiba.fibaWwcTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.fiba.fibaWwcTeams({ season: 2022 });
  * @see https://js.sportsdataverse.org/docs/fiba/reference/native#native-api--fiba-digital-api-and-game-pages
  */
 export const fibaWwcTeams: Wrapper<Row[], FibaWwcTeamsParams> = (params: WrapperParams = {}) => callFlat(FIBA_WWC_TEAMS_DEF, params);

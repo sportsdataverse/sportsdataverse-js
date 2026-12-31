@@ -46,8 +46,8 @@ const PLAYER_MATCH_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season, by the year it ends in (2027 is 2026-27), 2025 on.
  * @param params.match - `number | string` — Match, from `lovb_schedule()`, such as 261216-neb-atx.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbPlayerMatchStats({ season: '…', match: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbPlayerMatchStats({ match: '261216-neb-atx', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbPlayerMatchStats: Wrapper<Row[], LovbPlayerMatchStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_MATCH_STATS_DEF, params);
@@ -78,8 +78,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, by the year it ends in (2027 is 2026-27), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbPlayerStats({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbPlayerStats({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbPlayerStats: Wrapper<Row[], LovbPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -110,8 +110,8 @@ const PLAYER_TOTALS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, by the year it ends in (2027 is 2026-27), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbPlayerTotals({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbPlayerTotals({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbPlayerTotals: Wrapper<Row[], LovbPlayerTotalsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_TOTALS_DEF, params);
@@ -142,8 +142,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.team - `number | string` — Club, from `lovb_schedule()` or `lovb_standings()`, such as lovb-austin-volleyball.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbRoster({ team: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbRoster({ team: 'lovb-austin-volleyball' });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbRoster: Wrapper<Row[], LovbRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -174,8 +174,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, by the year it ends in (2027 is 2026-27), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbSchedule({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbSchedule: Wrapper<Row[], LovbScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -206,8 +206,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, by the year it ends in (2027 is 2026-27), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbStandings({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbStandings: Wrapper<Row[], LovbStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -242,8 +242,8 @@ const TEAM_MATCH_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season, by the year it ends in (2027 is 2026-27), 2025 on.
  * @param params.match - `number | string` — Match, from `lovb_schedule()`, such as 261216-neb-atx.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbTeamMatchStats({ season: '…', match: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbTeamMatchStats({ match: '261216-neb-atx', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbTeamMatchStats: Wrapper<Row[], LovbTeamMatchStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_MATCH_STATS_DEF, params);
@@ -274,8 +274,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, by the year it ends in (2027 is 2026-27), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.volleyball.lovbTeamStats({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.volleyball.lovbTeamStats({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/volleyball/reference/native#native-api--league-one-volleyball-site
  */
 export const lovbTeamStats: Wrapper<Row[], LovbTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);

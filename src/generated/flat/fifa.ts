@@ -59,8 +59,8 @@ const CALENDAR_MATCHES_DEF: WrapperDef = {
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.count - `number | string` — Page size. List routes return ContinuationToken / ContinuationHash in the body; the request parameter that takes the token back is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaCalendarMatches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaCalendarMatches({ count: '3', id_competition: '17', id_season: '285023', language: 'en' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaCalendarMatches: Wrapper<Row[], FifaCalendarMatchesParams> = (params: WrapperParams = {}) => callFlat(CALENDAR_MATCHES_DEF, params);
@@ -97,8 +97,8 @@ const COMPETITION_DEF: WrapperDef = {
  * @param params.id_competition - `number | string` — Competition id; 17 = FIFA World Cup (see /competitions).
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaCompetition({ id_competition: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaCompetition({ id_competition: '17', language: 'en' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaCompetition: Wrapper<Row[], FifaCompetitionParams> = (params: WrapperParams = {}) => callFlat(COMPETITION_DEF, params);
@@ -135,8 +135,8 @@ const COMPETITIONS_DEF: WrapperDef = {
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.count - `number | string` — Page size. List routes return ContinuationToken / ContinuationHash in the body; the request parameter that takes the token back is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaCompetitions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaCompetitions({ count: '3', language: 'en' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaCompetitions: Wrapper<Row[], FifaCompetitionsParams> = (params: WrapperParams = {}) => callFlat(COMPETITIONS_DEF, params);
@@ -168,8 +168,8 @@ const LIVE_FOOTBALL_DEF: WrapperDef = {
  *
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaLiveFootball({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaLiveFootball({ language: 'en' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaLiveFootball: Wrapper<Row[], FifaLiveFootballParams> = (params: WrapperParams = {}) => callFlat(LIVE_FOOTBALL_DEF, params);
@@ -206,8 +206,8 @@ const PLAYERS_SEARCH_DEF: WrapperDef = {
  * @param params.name - `number | string` — Required. Search text.
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaPlayersSearch({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaPlayersSearch({ language: 'en', name: 'Messi' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaPlayersSearch: Wrapper<Row[], FifaPlayersSearchParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_SEARCH_DEF, params);
@@ -249,8 +249,8 @@ const SEASONS_DEF: WrapperDef = {
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.count - `number | string` — Page size. List routes return ContinuationToken / ContinuationHash in the body; the request parameter that takes the token back is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaSeasons({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaSeasons({ count: '3', id_competition: '17', language: 'en' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaSeasons: Wrapper<Row[], FifaSeasonsParams> = (params: WrapperParams = {}) => callFlat(SEASONS_DEF, params);
@@ -287,8 +287,8 @@ const STADIUMS_DEF: WrapperDef = {
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.count - `number | string` — Page size. List routes return ContinuationToken / ContinuationHash in the body; the request parameter that takes the token back is unverified.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaStadiums({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaStadiums({ count: '3', language: 'en' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaStadiums: Wrapper<Row[], FifaStadiumsParams> = (params: WrapperParams = {}) => callFlat(STADIUMS_DEF, params);
@@ -325,8 +325,8 @@ const TEAM_DEF: WrapperDef = {
  * @param params.id_team - `number | string` — Team id (see /teams/search).
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaTeam({ id_team: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaTeam({ id_team: '43922', language: 'en' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaTeam: Wrapper<Row[], FifaTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -363,8 +363,8 @@ const TEAMS_SEARCH_DEF: WrapperDef = {
  * @param params.name - `number | string` — Required. Search text.
  * @param params.language - `number | string` — Content language, e.g. en, es, fr.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.fifaTeamsSearch({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.fifaTeamsSearch({ language: 'en', name: 'Argentina' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--fifa
  */
 export const fifaTeamsSearch: Wrapper<Row[], FifaTeamsSearchParams> = (params: WrapperParams = {}) => callFlat(TEAMS_SEARCH_DEF, params);

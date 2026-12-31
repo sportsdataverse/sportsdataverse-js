@@ -50,15 +50,6 @@ function frame(cols: Map<string, unknown[]>, n: number): DataFrame {
     n,
   );
 }
-/** `json_normalize` of a record or a list of them, nested lists kept as JSON text. */
-export function _json_normalize(data: unknown, record_path: unknown = null, sep: unknown = '.', record_prefix: unknown = ''): unknown {
-  let recs = isDict(data) ? [data] : (data as unknown[]);
-  if (record_path !== null) recs = recs.flatMap((p) => (m(p, 'get', record_path) as unknown[] | null) ?? []);
-  const rows = recs.map((r) => flat(r, sep as string));
-  const cols = columns(rows);
-  return frame(new Map(Array.from(cols, ([k, v]) => [`${record_prefix as string}${k}`, v])), rows.length);
-}
-export const _rows_frame = (rows: unknown): unknown => frame(columns((rows as unknown[]).map((r) => new Map(Array.from(entries(r), ([k, v]) => [str(k), v])))), (rows as unknown[]).length);
 /** Provider records as a frame: snake_case names (the first of two that collide), ids kept as text. */
 export function _normalize_rows(rows: unknown, text_ids: unknown): unknown {
   if (!(rows as unknown[] | null)?.length) return new DataFrame([]);

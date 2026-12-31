@@ -1,6 +1,6 @@
 /** The parts of sportsdataverse-py's `_codegen_runtime` the generated code calls. */
 import { type Fn, Kw, OSError, ValueError, bind, dict_, entries, funcName, get, getattr, hasattr, isDict, isExc, kwargs as plain, m, named, repr, sig, sigOf, str, typeName } from './core.js';
-import { AssetFetchError, NoDataError, SchemaDriftWarning, _error_envelope_code, _redact_secrets } from './errors.js';
+import { AssetFetchError, NoDataError, _error_envelope_code, _redact_secrets } from './errors.js';
 import { type Response, download } from './http.js';
 import { json, urllib_parse, warnings } from './lib.js';
 import { DataFrame, type DType, Int64, type Series, pl } from './polars.js';
@@ -50,15 +50,6 @@ export function _cast_ids_int64(df: unknown, cols: unknown, dtype: unknown = Int
     }
     out = out.with_columns(cast);
   }
-  return out;
-}
-export function _cast_id_columns(df: unknown, where: unknown, text_ids: unknown = []): unknown {
-  const f = df as DataFrame;
-  const skip = new Set(text_ids as Iterable<unknown>);
-  const cols = (f.columns as string[]).filter((c) => (c === 'id' || c.endsWith('_id')) && !skip.has(c));
-  const out = _cast_ids_int64(f, cols) as DataFrame;
-  const refused = cols.filter((c) => !out.column(c).dtype.__eq__(Int64) && out.column(c).dtype.kind !== 'Null');
-  if (refused.length) warnings.warn(`${str(where)}: id columns ${repr(refused)} hold values that are not integer ids; kept as they came`, SchemaDriftWarning);
   return out;
 }
 /** pandas is a Python choice; the rows are the same either way. */

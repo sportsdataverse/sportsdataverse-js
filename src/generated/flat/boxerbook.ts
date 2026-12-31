@@ -39,8 +39,8 @@ const BOXER_SEARCH_DEF: WrapperDef = {
  *
  * @param params.query - `number | string` — Name, or part of one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.boxing.boxerbookBoxerSearch({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.boxing.boxerbookBoxerSearch({ query: 'canelo' });
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--boxerbook-api-v1
  */
 export const boxerbookBoxerSearch: Wrapper<Row[], BoxerbookBoxerSearchParams> = (params: WrapperParams = {}) => callFlat(BOXER_SEARCH_DEF, params);
@@ -78,8 +78,8 @@ const RANKINGS_DEF: WrapperDef = {
  * @param params.division - `number | string` — Division code, e.g. `hea` (heavyweight), `w_fea` (women's featherweight); `p4p` and `w_p4p` are pound for pound.
  * @param params.publisher - `number | string` — Whose rankings: boxerbook, wbc, wba, ibf, wbo, ring, tbrb or wban; default `boxerbook`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.boxing.boxerbookRankings({ division: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.boxing.boxerbookRankings({ division: 'hea' });
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--boxerbook-api-v1
  */
 export const boxerbookRankings: Wrapper<Row[], BoxerbookRankingsParams> = (params: WrapperParams = {}) => callFlat(RANKINGS_DEF, params);
@@ -122,7 +122,7 @@ const RESULTS_DEF: WrapperDef = {
  * @param params.country - `number | string` — Two-letter country code of the bout, e.g. `GB`.
  * @param params.division - `number | string` — Division code, e.g. `hea` (heavyweight), `w_fea` (women's featherweight).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.boxing.boxerbookResults({});
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--boxerbook-api-v1
  */
@@ -166,7 +166,7 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.country - `number | string` — Two-letter country code of the bout, e.g. `GB`.
  * @param params.division - `number | string` — Division code, e.g. `hea` (heavyweight), `w_fea` (women's featherweight).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.boxing.boxerbookSchedule({});
  * @see https://js.sportsdataverse.org/docs/reference/boxing#native-api--boxerbook-api-v1
  */

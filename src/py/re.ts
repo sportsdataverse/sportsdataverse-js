@@ -1,5 +1,5 @@
 /** Python's `re`: its patterns rewritten for JavaScript's `v` flag, and its functions and match objects. */
-import { IndexError, TypeError, type Fn, Kw, PY_SPACE, PyDict, PyException, bind, callf, dict_, len, repr, tuple_, typeName, unpack } from './core.js';
+import { IndexError, TypeError, type Fn, Kw, PY_SPACE, PyDict, PyException, bind, callf, dict_, points, repr, tuple_, typeName, units, unpack } from './core.js';
 
 export class error extends PyException {}
 
@@ -151,8 +151,6 @@ export function translate(p: string, flags: number): { source: string; flags: st
   return { source: out, flags: flags & 2 ? 'vi' : 'v', names };
 }
 
-const points = (s: string, at: number): number => (at < 0 ? -1 : /[\ud800-\udfff]/.test(s) ? len(s.slice(0, at)) : at);
-const units = (s: string, at: number): number => (/[\ud800-\udfff]/.test(s) ? Array.from(s).slice(0, at).join('').length : at);
 
 export class Match {
   constructor(

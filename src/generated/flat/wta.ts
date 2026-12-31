@@ -53,8 +53,8 @@ const HEAD_TO_HEAD_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — WTA player id, from `wta_players` or `wta_rankings`.
  * @param params.opponent_id - `number | string` — The other player's WTA id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaHeadToHead({ player_id: '…', opponent_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaHeadToHead({ opponent_id: 320760, player_id: 324166 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaHeadToHead: Wrapper<Row[], WtaHeadToHeadParams> = (params: WrapperParams = {}) => callFlat(HEAD_TO_HEAD_DEF, params);
@@ -80,7 +80,7 @@ const LIVE_MATCHES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.wtatennis.com/tennis/matches/global`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.tennis.wtaLiveMatches({});
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
@@ -120,8 +120,8 @@ const MATCH_SCORE_DEF: WrapperDef = {
  * @param params.year - `number | string` — Year of the edition.
  * @param params.match_id - `number | string` — Match id, from `wta_tournament_matches`, such as `LS122`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaMatchScore({ tournament_id: '…', year: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaMatchScore({ match_id: 'LS122', tournament_id: 1020, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaMatchScore: Wrapper<Row[], WtaMatchScoreParams> = (params: WrapperParams = {}) => callFlat(MATCH_SCORE_DEF, params);
@@ -160,8 +160,8 @@ const MATCH_STATS_DEF: WrapperDef = {
  * @param params.year - `number | string` — Year of the edition.
  * @param params.match_id - `number | string` — Match id, from `wta_tournament_matches`, such as `LS122`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaMatchStats({ tournament_id: '…', year: '…', match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaMatchStats({ match_id: 'LS122', tournament_id: 1020, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaMatchStats: Wrapper<Row[], WtaMatchStatsParams> = (params: WrapperParams = {}) => callFlat(MATCH_STATS_DEF, params);
@@ -192,8 +192,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — WTA player id, from `wta_players` or `wta_rankings`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaPlayer({ player_id: 324166 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaPlayer: Wrapper<Row[], WtaPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -241,8 +241,8 @@ const PLAYER_MATCHES_DEF: WrapperDef = {
  * @param params.discipline - `number | string` — `singles` or `doubles`; default `singles`.
  * @param params.page - `number | string` — One page of 100 rows, from 0; omitted, every page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaPlayerMatches({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaPlayerMatches({ player_id: 324166, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaPlayerMatches: Wrapper<Row[], WtaPlayerMatchesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_MATCHES_DEF, params);
@@ -273,8 +273,8 @@ const PLAYER_RANKING_HISTORY_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — WTA player id, from `wta_players` or `wta_rankings`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaPlayerRankingHistory({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaPlayerRankingHistory({ player_id: 324166 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaPlayerRankingHistory: Wrapper<Row[], WtaPlayerRankingHistoryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RANKING_HISTORY_DEF, params);
@@ -309,8 +309,8 @@ const PLAYER_SEASON_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — WTA player id, from `wta_players` or `wta_rankings`.
  * @param params.year - `number | string` — Season (YYYY).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaPlayerSeason({ player_id: '…', year: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaPlayerSeason({ player_id: 324166, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaPlayerSeason: Wrapper<Row[], WtaPlayerSeasonParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASON_DEF, params);
@@ -347,8 +347,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.name - `number | string` — Part of a player's name.
  * @param params.page - `number | string` — One page of 100 rows, from 0; omitted, every page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaPlayers({ name: 'swiatek' });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaPlayers: Wrapper<Row[], WtaPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -391,8 +391,8 @@ const RANKINGS_DEF: WrapperDef = {
  * @param params.date - `number | string` — Ranking date as YYYY-MM-DD: the list in force that day. Omitted, the current list.
  * @param params.page - `number | string` — One page of 100 rows, from 0; omitted, every page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaRankings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaRankings({ page: 0 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaRankings: Wrapper<Row[], WtaRankingsParams> = (params: WrapperParams = {}) => callFlat(RANKINGS_DEF, params);
@@ -427,8 +427,8 @@ const TOURNAMENT_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — WTA tournament id, from `wta_tournaments` (901 is the Australian Open); the same in every year.
  * @param params.year - `number | string` — Year of the edition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaTournament({ tournament_id: '…', year: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaTournament({ tournament_id: 901, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaTournament: Wrapper<Row[], WtaTournamentParams> = (params: WrapperParams = {}) => callFlat(TOURNAMENT_DEF, params);
@@ -463,8 +463,8 @@ const TOURNAMENT_DRAW_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — WTA tournament id, from `wta_tournaments` (901 is the Australian Open); the same in every year.
  * @param params.year - `number | string` — Year of the edition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaTournamentDraw({ tournament_id: '…', year: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaTournamentDraw({ tournament_id: 1020, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaTournamentDraw: Wrapper<Row[], WtaTournamentDrawParams> = (params: WrapperParams = {}) => callFlat(TOURNAMENT_DRAW_DEF, params);
@@ -499,8 +499,8 @@ const TOURNAMENT_MATCHES_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — WTA tournament id, from `wta_tournaments` (901 is the Australian Open); the same in every year.
  * @param params.year - `number | string` — Year of the edition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaTournamentMatches({ tournament_id: '…', year: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaTournamentMatches({ tournament_id: 901, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaTournamentMatches: Wrapper<Row[], WtaTournamentMatchesParams> = (params: WrapperParams = {}) => callFlat(TOURNAMENT_MATCHES_DEF, params);
@@ -535,8 +535,8 @@ const TOURNAMENT_PLAYERS_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — WTA tournament id, from `wta_tournaments` (901 is the Australian Open); the same in every year.
  * @param params.year - `number | string` — Year of the edition.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaTournamentPlayers({ tournament_id: '…', year: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaTournamentPlayers({ tournament_id: 1020, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaTournamentPlayers: Wrapper<Row[], WtaTournamentPlayersParams> = (params: WrapperParams = {}) => callFlat(TOURNAMENT_PLAYERS_DEF, params);
@@ -578,8 +578,8 @@ const TOURNAMENTS_DEF: WrapperDef = {
  * @param params.to_date - `number | string` — Last day as YYYY-MM-DD.
  * @param params.page - `number | string` — One page of 100 rows, from 0; omitted, every page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tennis.wtaTournaments({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tennis.wtaTournaments({ from_date: '2026-06-01', to_date: '2026-07-31' });
  * @see https://js.sportsdataverse.org/docs/tennis/reference/native#native-api--wta-api
  */
 export const wtaTournaments: Wrapper<Row[], WtaTournamentsParams> = (params: WrapperParams = {}) => callFlat(TOURNAMENTS_DEF, params);

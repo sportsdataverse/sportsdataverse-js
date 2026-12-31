@@ -46,8 +46,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.slug - `number | string` — Game slug yyyymmdd-home-away (slug in ha_schedule), e.g. 20260918-aik-modo.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haGame({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haGame({ slug: '20260918-aik-modo' });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haGame: Wrapper<Row[], HaGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -121,8 +121,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.game_status - `number | string` — Game status filter: played drops the season's unplayed games; default `all`.
  * @param params.decided_in - `number | string` — How the game was decided: ft full time, ot overtime, so shootout, wo walkover; default `all`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haGames({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haGames: Wrapper<Row[], HaGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -202,8 +202,8 @@ const GOALIE_STATS_DEF: WrapperDef = {
  * @param params.game_status - `number | string` — Game status filter: played drops the season's unplayed games; default `all`.
  * @param params.decided_in - `number | string` — How the game was decided: ft full time, ot overtime, so shootout, wo walkover; default `all`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haGoalieStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haGoalieStats({ category: 'summary', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haGoalieStats: Wrapper<Row[], HaGoalieStatsParams> = (params: WrapperParams = {}) => callFlat(GOALIE_STATS_DEF, params);
@@ -251,8 +251,8 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.team - `number | string` — Team filter; omitted = the whole league (values not probed).
  * @param params.is_goalkeeper - `boolean` — True for a goalkeeper metric.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haLeaders({ metric: 'TP' });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haLeaders: Wrapper<Row[], HaLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -304,8 +304,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.scheduled_date_time - `number | string` — Scheduled start (scheduled_date_time in ha_schedule), ISO 8601 UTC. Required by the site.
  * @param params.played_date_time - `number | string` — Actual start (played_date_time), ISO 8601 UTC. Optional.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haPbp({ away_statnet_id: 'MODO', home_statnet_id: 'AIK', scheduled_date_time: '2026-09-18T17:00:00.000Z', statnet_game_number: 23401 });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haPbp: Wrapper<Row[], HaPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -348,8 +348,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.order_by - `number | string` — Sort: familyName or firstName; default `familyName`.
  * @param params.search_query - `number | string` — Free-text name search; omitted = everyone.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haPlayers({ team: 'AIK' });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haPlayers: Wrapper<Row[], HaPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -375,7 +375,7 @@ const SCHEDULE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://hockeyallsvenskan.se/pages/matcher`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.ha.haSchedule({});
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
@@ -468,8 +468,8 @@ const SKATER_STATS_DEF: WrapperDef = {
  * @param params.game_status - `number | string` — Game status filter: played drops the season's unplayed games; default `all`.
  * @param params.decided_in - `number | string` — How the game was decided: ft full time, ot overtime, so shootout, wo walkover; default `all`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haSkaterStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haSkaterStats({ category: 'summary', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haSkaterStats: Wrapper<Row[], HaSkaterStatsParams> = (params: WrapperParams = {}) => callFlat(SKATER_STATS_DEF, params);
@@ -513,8 +513,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.phase - `number | string` — Game type: HA regular season, HAPlayoff playoffs, HAkval playout (relegation series); default `HA`.
  * @param params.location - `number | string` — Home / away standings split; default `all`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haStandings: Wrapper<Row[], HaStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -594,8 +594,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.game_status - `number | string` — Game status filter: played drops the season's unplayed games; default `all`.
  * @param params.decided_in - `number | string` — How the game was decided: ft full time, ot overtime, so shootout, wo walkover; default `all`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haTeamStats({ category: 'results', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haTeamStats: Wrapper<Row[], HaTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -633,8 +633,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26); the site's START-year key is sent as season - 1. Omitted = the season in progress. Stats and standings start in 2005/06 (2006).
  * @param params.phase - `number | string` — Game type: HA regular season, HAPlayoff playoffs, HAkval playout (relegation series); default `HA`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ha.haTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ha.haTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ha#native-api--hockeyallsvenskan-site-api
  */
 export const haTeams: Wrapper<Row[], HaTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

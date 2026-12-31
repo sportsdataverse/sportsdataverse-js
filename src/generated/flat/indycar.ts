@@ -47,8 +47,8 @@ const DRIVERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_id - `number | string` — Series id; the default is the NTT IndyCar Series; default `b856a4f1-e85c-4fac-8c36-fd58d962227a`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.indycarDrivers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.indycarDrivers({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--indycar-results
  */
 export const indycarDrivers: Wrapper<Row[], IndycarDriversParams> = (params: WrapperParams = {}) => callFlat(DRIVERS_DEF, params);
@@ -86,8 +86,8 @@ const RACE_POINTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_id - `number | string` — Series id; the default is the NTT IndyCar Series; default `b856a4f1-e85c-4fac-8c36-fd58d962227a`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.indycarRacePoints({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.indycarRacePoints({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--indycar-results
  */
 export const indycarRacePoints: Wrapper<Row[], IndycarRacePointsParams> = (params: WrapperParams = {}) => callFlat(RACE_POINTS_DEF, params);
@@ -125,8 +125,8 @@ const RACE_WINNERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_number - `number | string` — Numeric series number, not the series id; 55 is the NTT IndyCar Series; default `55`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.indycarRaceWinners({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.indycarRaceWinners({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--indycar-results
  */
 export const indycarRaceWinners: Wrapper<Row[], IndycarRaceWinnersParams> = (params: WrapperParams = {}) => callFlat(RACE_WINNERS_DEF, params);
@@ -158,8 +158,8 @@ const SESSION_RESULTS_DEF: WrapperDef = {
  *
  * @param params.session_id - `number | string` — Session id, from `indycar_sessions`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.indycarSessionResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.indycarSessionResults({ session_id: 6732 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--indycar-results
  */
 export const indycarSessionResults: Wrapper<Row[], IndycarSessionResultsParams> = (params: WrapperParams = {}) => callFlat(SESSION_RESULTS_DEF, params);
@@ -192,7 +192,7 @@ const SESSIONS_DEF: WrapperDef = {
  *
  * @param params.series_id - `number | string` — Series id; the default is the NTT IndyCar Series; default `b856a4f1-e85c-4fac-8c36-fd58d962227a`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.racing.indycarSessions({});
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--indycar-results
  */
@@ -231,8 +231,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_id - `number | string` — Series id; the default is the NTT IndyCar Series; default `b856a4f1-e85c-4fac-8c36-fd58d962227a`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.indycarStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.indycarStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--indycar-results
  */
 export const indycarStandings: Wrapper<Row[], IndycarStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

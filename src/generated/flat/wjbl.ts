@@ -54,8 +54,8 @@ const BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblBoxScore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblBoxScore({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblBoxScore: Wrapper<Row[], WjblBoxScoreParams> = (params: WrapperParams = {}) => callFlat(BOX_SCORE_DEF, params);
@@ -87,8 +87,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblGame({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblGame({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblGame: Wrapper<Row[], WjblGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -120,8 +120,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblGameInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblGameInfo({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblGameInfo: Wrapper<Row[], WjblGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -153,8 +153,8 @@ const GAME_MONTHS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26, 2000 = 1999-2000); the wrapper maps it to the league edition id (league_id) with the live league list (wjbl_leagues, one extra cached request).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblGameMonths({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblGameMonths({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblGameMonths: Wrapper<Row[], WjblGameMonthsParams> = (params: WrapperParams = {}) => callFlat(GAME_MONTHS_DEF, params);
@@ -186,8 +186,8 @@ const HEAD_TO_HEAD_DEF: WrapperDef = {
  *
  * @param params.season_ids - `number | string` — Season phase id or ids (season_id in wjbl_standing_seasons; a phase inside a league edition, not a year): an integer, a list or a comma string such as '169,170' (2025-26 regular season Premier and Future divisions).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblHeadToHead({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblHeadToHead({ season_ids: '169' });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblHeadToHead: Wrapper<Row[], WjblHeadToHeadParams> = (params: WrapperParams = {}) => callFlat(HEAD_TO_HEAD_DEF, params);
@@ -216,7 +216,7 @@ const LEAGUES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.wjbl.01core.app/api/leagues`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.wjbl.wjblLeagues({});
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
@@ -249,8 +249,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblPbp({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblPbp: Wrapper<Row[], WjblPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -282,8 +282,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblPeriodScores({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblPeriodScores({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblPeriodScores: Wrapper<Row[], WjblPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -315,8 +315,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id (player_id in wjbl_box_score or wjbl_roster): the person, stable across seasons, e.g. 9799.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblPlayer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblPlayer({ player_id: 9799 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblPlayer: Wrapper<Row[], WjblPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -348,8 +348,8 @@ const PLAYER_PERIOD_LEADERS_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblPlayerPeriodLeaders({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblPlayerPeriodLeaders({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblPlayerPeriodLeaders: Wrapper<Row[], WjblPlayerPeriodLeadersParams> = (params: WrapperParams = {}) => callFlat(PLAYER_PERIOD_LEADERS_DEF, params);
@@ -386,8 +386,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Franchise id (team_id in wjbl_teams): stable across seasons and sponsor renames, e.g. 13 (Toyota Antelopes).
  * @param params.season_id - `number | string` — Season phase id (season_id in wjbl_standing_seasons), e.g. 169 (2025-26 regular season, Premier division).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblRoster({ season_id: 169, team_id: 13 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblRoster: Wrapper<Row[], WjblRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -429,8 +429,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.game_month - `number | string` — Month to list, 'YYYY-MM' (see wjbl_game_months). Omitted = the season's latest month only, NOT the whole season: the API pages by month.
  * @param params.team_id - `number | string` — Franchise id (team_id in wjbl_teams): stable across seasons and sponsor renames, e.g. 13 (Toyota Antelopes). Narrows the month to that team's games.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblSchedule({ game_month: '2026-04', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblSchedule: Wrapper<Row[], WjblScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -467,8 +467,8 @@ const STAFF_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Franchise id (team_id in wjbl_teams): stable across seasons and sponsor renames, e.g. 13 (Toyota Antelopes).
  * @param params.season_id - `number | string` — Season phase id (season_id in wjbl_standing_seasons), e.g. 169 (2025-26 regular season, Premier division).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblStaff({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblStaff({ season_id: 169, team_id: 13 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblStaff: Wrapper<Row[], WjblStaffParams> = (params: WrapperParams = {}) => callFlat(STAFF_DEF, params);
@@ -494,7 +494,7 @@ const STANDING_SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.wjbl.01core.app/api/seasons/standings`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.wjbl.wjblStandingSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
@@ -527,8 +527,8 @@ const TEAM_BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblTeamBoxScore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblTeamBoxScore({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblTeamBoxScore: Wrapper<Row[], WjblTeamBoxScoreParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_SCORE_DEF, params);
@@ -560,8 +560,8 @@ const TEAM_PERIOD_STATS_DEF: WrapperDef = {
  *
  * @param params.play_schedule_id - `number | string` — Game id (play_schedule_id in wjbl_schedule): ONE global sequence across every league edition and season, e.g. 7987 (2025-26 playoff final game 1), 5533 (2018-19), 4243 (2013-14 final, box score only). The game must be final.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblTeamPeriodStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblTeamPeriodStats({ play_schedule_id: 7987 });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblTeamPeriodStats: Wrapper<Row[], WjblTeamPeriodStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PERIOD_STATS_DEF, params);
@@ -593,8 +593,8 @@ const TEAM_RANKING_DEF: WrapperDef = {
  *
  * @param params.season_ids - `number | string` — Season phase id or ids (season_id in wjbl_standing_seasons; a phase inside a league edition, not a year): an integer, a list or a comma string such as '169,170' (2025-26 regular season Premier and Future divisions).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblTeamRanking({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblTeamRanking({ season_ids: '169,170' });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblTeamRanking: Wrapper<Row[], WjblTeamRankingParams> = (params: WrapperParams = {}) => callFlat(TEAM_RANKING_DEF, params);
@@ -626,8 +626,8 @@ const TEAM_STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season_ids - `number | string` — Season phase id or ids (season_id in wjbl_standing_seasons; a phase inside a league edition, not a year): an integer, a list or a comma string such as '169,170' (2025-26 regular season Premier and Future divisions).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wjbl.wjblTeamStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wjbl.wjblTeamStandings({ season_ids: '169' });
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */
 export const wjblTeamStandings: Wrapper<Row[], WjblTeamStandingsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STANDINGS_DEF, params);
@@ -653,7 +653,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.wjbl.01core.app/api/teams/base`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.wjbl.wjblTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/wjbl#native-api--w-league-japan
  */

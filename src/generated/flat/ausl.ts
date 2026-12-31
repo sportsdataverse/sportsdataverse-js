@@ -42,8 +42,8 @@ const PLAYER_BATTING_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslPlayerBatting({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslPlayerBatting({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslPlayerBatting: Wrapper<Row[], AuslPlayerBattingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BATTING_DEF, params);
@@ -74,8 +74,8 @@ const PLAYER_FIELDING_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslPlayerFielding({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslPlayerFielding({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslPlayerFielding: Wrapper<Row[], AuslPlayerFieldingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_FIELDING_DEF, params);
@@ -106,8 +106,8 @@ const PLAYER_PITCHING_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslPlayerPitching({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslPlayerPitching({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslPlayerPitching: Wrapper<Row[], AuslPlayerPitchingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_PITCHING_DEF, params);
@@ -138,8 +138,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslSchedule: Wrapper<Row[], AuslScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -170,8 +170,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslStandings: Wrapper<Row[], AuslStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -202,8 +202,8 @@ const TEAM_BATTING_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslTeamBatting({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslTeamBatting({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslTeamBatting: Wrapper<Row[], AuslTeamBattingParams> = (params: WrapperParams = {}) => callFlat(TEAM_BATTING_DEF, params);
@@ -234,8 +234,8 @@ const TEAM_FIELDING_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslTeamFielding({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslTeamFielding({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslTeamFielding: Wrapper<Row[], AuslTeamFieldingParams> = (params: WrapperParams = {}) => callFlat(TEAM_FIELDING_DEF, params);
@@ -266,8 +266,8 @@ const TEAM_PITCHING_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), 2025 on.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ausl.auslTeamPitching({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ausl.auslTeamPitching({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ausl#native-api--ausl-site
  */
 export const auslTeamPitching: Wrapper<Row[], AuslTeamPitchingParams> = (params: WrapperParams = {}) => callFlat(TEAM_PITCHING_DEF, params);

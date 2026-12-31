@@ -49,8 +49,8 @@ const EVENT_DEF: WrapperDef = {
  * @param params.event_ticker - `number | string` — Event ticker, e.g. KXNFLGAME-26OCT08TBDAL (from /events).
  * @param params.with_nested_markets - `number | string` — true nests the event's markets under event.markets.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiEvent({ event_ticker: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiEvent({ event_ticker: 'KXNFLGAME-26OCT08TBDAL', with_nested_markets: 'true' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiEvent: Wrapper<Row[], KalshiEventParams> = (params: WrapperParams = {}) => callFlat(EVENT_DEF, params);
@@ -97,8 +97,8 @@ const EVENTS_DEF: WrapperDef = {
  * @param params.series_ticker - `number | string` — Series ticker, e.g. KXNFLGAME (from /series).
  * @param params.cursor - `number | string` — Opaque page cursor returned in the previous page's `cursor` field (verified 2026-10-06).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiEvents({ limit: '3', series_ticker: 'KXNFLGAME', status: 'open' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiEvents: Wrapper<Row[], KalshiEventsParams> = (params: WrapperParams = {}) => callFlat(EVENTS_DEF, params);
@@ -124,7 +124,7 @@ const EXCHANGE_STATUS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.elections.kalshi.com/trade-api/v2/exchange/status`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.odds.kalshiExchangeStatus({});
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
@@ -156,8 +156,8 @@ const MARKET_DEF: WrapperDef = {
  *
  * @param params.ticker - `number | string` — Market ticker, e.g. KXNFLGAME-26OCT08TBDAL-DAL (from /markets).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiMarket({ ticker: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiMarket({ ticker: 'KXNFLGAME-26OCT08TBDAL-DAL' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiMarket: Wrapper<Row[], KalshiMarketParams> = (params: WrapperParams = {}) => callFlat(MARKET_DEF, params);
@@ -199,8 +199,8 @@ const MARKETS_DEF: WrapperDef = {
  * @param params.event_ticker - `number | string` — Event ticker, e.g. KXNFLGAME-26OCT08TBDAL (from /events).
  * @param params.cursor - `number | string` — Opaque page cursor returned in the previous page's `cursor` field (verified 2026-10-06).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiMarkets({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiMarkets({ event_ticker: 'KXNFLGAME-26OCT08TBDAL', limit: '3' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiMarkets: Wrapper<Row[], KalshiMarketsParams> = (params: WrapperParams = {}) => callFlat(MARKETS_DEF, params);
@@ -237,8 +237,8 @@ const ORDERBOOK_DEF: WrapperDef = {
  * @param params.ticker - `number | string` — Market ticker, e.g. KXNFLGAME-26OCT08TBDAL-DAL (from /markets).
  * @param params.depth - `number | string` — Price levels per side (omit for the full book).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiOrderbook({ ticker: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiOrderbook({ depth: '3', ticker: 'KXNFLGAME-26OCT08TBDAL-DAL' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiOrderbook: Wrapper<Row[], KalshiOrderbookParams> = (params: WrapperParams = {}) => callFlat(ORDERBOOK_DEF, params);
@@ -269,8 +269,8 @@ const SERIES_DEF: WrapperDef = {
  *
  * @param params.series_ticker - `number | string` — Series ticker, e.g. KXNFLGAME (from /series).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiSeries({ series_ticker: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiSeries({ series_ticker: 'KXNFLGAME' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiSeries: Wrapper<Row[], KalshiSeriesParams> = (params: WrapperParams = {}) => callFlat(SERIES_DEF, params);
@@ -302,8 +302,8 @@ const SERIES_LIST_DEF: WrapperDef = {
  *
  * @param params.category - `number | string` — Series category, e.g. Sports.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiSeriesList({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiSeriesList({ category: 'Sports' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiSeriesList: Wrapper<Row[], KalshiSeriesListParams> = (params: WrapperParams = {}) => callFlat(SERIES_LIST_DEF, params);
@@ -345,8 +345,8 @@ const TRADES_DEF: WrapperDef = {
  * @param params.ticker - `number | string` — Market ticker, e.g. KXNFLGAME-26OCT08TBDAL-DAL (from /markets).
  * @param params.cursor - `number | string` — Opaque page cursor returned in the previous page's `cursor` field (verified 2026-10-06).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.kalshiTrades({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.kalshiTrades({ limit: '3', ticker: 'KXNFLGAME-26OCT08TBDAL-DAL' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--kalshi
  */
 export const kalshiTrades: Wrapper<Row[], KalshiTradesParams> = (params: WrapperParams = {}) => callFlat(TRADES_DEF, params);

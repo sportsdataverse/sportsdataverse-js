@@ -41,8 +41,8 @@ const GAME_EVENTS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `ufa_games()`, such as 2026-08-28-MIN-OAK.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ultimate.ufaGameEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ultimate.ufaGameEvents({ game_id: '2026-08-28-MIN-OAK' });
  * @see https://js.sportsdataverse.org/docs/reference/ultimate#native-api--ufa-stats-api
  */
 export const ufaGameEvents: Wrapper<Row[], UfaGameEventsParams> = (params: WrapperParams = {}) => callFlat(GAME_EVENTS_DEF, params);
@@ -94,8 +94,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.status - `number | string` — `Upcoming`, `Live` or `Final`, or several separated by commas.
  * @param params.week - `number | string` — Week, such as week-16, or several separated by commas.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ultimate.ufaGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ultimate.ufaGames({ date: '2026-08' });
  * @see https://js.sportsdataverse.org/docs/reference/ultimate#native-api--ufa-stats-api
  */
 export const ufaGames: Wrapper<Row[], UfaGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -127,8 +127,8 @@ const PLAYER_GAME_STATS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `ufa_games()`, such as 2026-08-28-MIN-OAK.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ultimate.ufaPlayerGameStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ultimate.ufaPlayerGameStats({ game_id: '2026-08-28-MIN-OAK' });
  * @see https://js.sportsdataverse.org/docs/reference/ultimate#native-api--ufa-stats-api
  */
 export const ufaPlayerGameStats: Wrapper<Row[], UfaPlayerGameStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAME_STATS_DEF, params);
@@ -165,8 +165,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Player id, such as bjagt, or up to 100 separated by commas.
  * @param params.season - `number | string` — Season (YYYY), or several separated by commas; omitted, every season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ultimate.ufaPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ultimate.ufaPlayerStats({ player_id: 'bjagt' });
  * @see https://js.sportsdataverse.org/docs/reference/ultimate#native-api--ufa-stats-api
  */
 export const ufaPlayerStats: Wrapper<Row[], UfaPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -208,8 +208,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Team id, such as spiders, or several separated by commas.
  * @param params.player_id - `number | string` — Player id, such as bjagt, or several separated by commas.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ultimate.ufaPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ultimate.ufaPlayers({ season: 2026, team_id: 'spiders' });
  * @see https://js.sportsdataverse.org/docs/reference/ultimate#native-api--ufa-stats-api
  */
 export const ufaPlayers: Wrapper<Row[], UfaPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -251,8 +251,8 @@ const TEAMS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Team id, such as spiders, or several separated by commas.
  * @param params.division_id - `number | string` — Division id, or several separated by commas.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.ultimate.ufaTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.ultimate.ufaTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/ultimate#native-api--ufa-stats-api
  */
 export const ufaTeams: Wrapper<Row[], UfaTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

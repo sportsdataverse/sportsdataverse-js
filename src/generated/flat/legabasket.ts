@@ -58,8 +58,8 @@ const BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (game_id in lba_calendar), e.g. 25602. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaBoxScore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaBoxScore({ game_id: 25602 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaBoxScore: Wrapper<Row[], LbaBoxScoreParams> = (params: WrapperParams = {}) => callFlat(BOX_SCORE_DEF, params);
@@ -102,8 +102,8 @@ const CALENDAR_DEF: WrapperDef = {
  * @param params.round - `number | string` — Round number (day_serial; 1, 2, ..., and 2001 = quarterfinals game 1, 3001 = semifinals game 1, 4001 = finals game 1 in the playoffs). Omitted = the current round. A finished championship has none (NoDataError, which lists the rounds and stages); without `parsed` then still has them in filters.days and filters.phases. The 2023-24 playoffs number the games of every stage from 1, so a round needs its stage there (AssetFetchError without).
  * @param params.stage - `number | string` — Stage of the playoffs: 5 = quarterfinals, 6 = semifinals, 7 = finals. Without a round: all of its games. Omitted: the round alone decides, and a round that several stages share needs a stage.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaCalendar({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaCalendar({ championship_id: 602, round: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaCalendar: Wrapper<Row[], LbaCalendarParams> = (params: WrapperParams = {}) => callFlat(CALENDAR_DEF, params);
@@ -140,8 +140,8 @@ const CHAMPIONSHIPS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). Omitted = every season (310 championships).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaChampionships({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaChampionships({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaChampionships: Wrapper<Row[], LbaChampionshipsParams> = (params: WrapperParams = {}) => callFlat(CHAMPIONSHIPS_DEF, params);
@@ -177,8 +177,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (game_id in lba_calendar), e.g. 25602. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaGame({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaGame({ game_id: 25602 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaGame: Wrapper<Row[], LbaGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -219,8 +219,8 @@ const GAME_LOG_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Player id (player_id in lba_players or a box score), e.g. 969. Global: one id for a whole career.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). Omitted = the site's default season (unverified).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaGameLog({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaGameLog({ player_id: 969, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaGameLog: Wrapper<Row[], LbaGameLogParams> = (params: WrapperParams = {}) => callFlat(GAME_LOG_DEF, params);
@@ -257,8 +257,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (game_id in lba_calendar), e.g. 25602. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaPbp({ game_id: 25602 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaPbp: Wrapper<Row[], LbaPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -295,8 +295,8 @@ const PBP_LEGEND_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (game_id in lba_calendar), e.g. 25602. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaPbpLegend({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaPbpLegend({ game_id: 25602 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaPbpLegend: Wrapper<Row[], LbaPbpLegendParams> = (params: WrapperParams = {}) => callFlat(PBP_LEGEND_DEF, params);
@@ -332,8 +332,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id (player_id in lba_players or a box score), e.g. 969. Global: one id for a whole career.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaPlayer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaPlayer({ player_id: 969 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaPlayer: Wrapper<Row[], LbaPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -366,8 +366,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id (player_id in lba_players or a box score), e.g. 969. Global: one id for a whole career.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaPlayerStats({ player_id: 969 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaPlayerStats: Wrapper<Row[], LbaPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -408,8 +408,8 @@ const PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). Omitted = the site's default season (unverified).
  * @param params.page - `number | string` — Page number, 1-based. Omitted = the first page.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaPlayers({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaPlayers: Wrapper<Row[], LbaPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -451,8 +451,8 @@ const PLAYERS_LEADERBOARD_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). Omitted = the site's default season (unverified).
  * @param params.category - `number | string` — Category: points, rating_lega, total_rebound, assists, shots_3p_perc, ... (the site's filters.categories); default `points`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaPlayersLeaderboard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaPlayersLeaderboard({ category: 'points', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaPlayersLeaderboard: Wrapper<Row[], LbaPlayersLeaderboardParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_LEADERBOARD_DEF, params);
@@ -485,8 +485,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Team id (team_id in lba_teams), e.g. 1764. One team-season: ids are re-issued every season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaRoster({ team_id: 1764 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaRoster: Wrapper<Row[], LbaRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -519,8 +519,8 @@ const ROSTER_COACH_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Team id (team_id in lba_teams), e.g. 1764. One team-season: ids are re-issued every season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaRosterCoach({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaRosterCoach({ team_id: 1764 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaRosterCoach: Wrapper<Row[], LbaRosterCoachParams> = (params: WrapperParams = {}) => callFlat(ROSTER_COACH_DEF, params);
@@ -556,8 +556,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (game_id in lba_calendar), e.g. 25602. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaShots({ game_id: 25602 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaShots: Wrapper<Row[], LbaShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -595,8 +595,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.championship_id - `number | string` — Championship id (championship_id in lba_championships; a Regular Season id carries standings).
  * @param params.round - `number | string` — Standings after this round. Required in practice for a finished championship: without it the site sends none (NoDataError).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaStandings({ championship_id: 602, round: 3 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaStandings: Wrapper<Row[], LbaStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -632,8 +632,8 @@ const TEAM_BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id (game_id in lba_calendar), e.g. 25602. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaTeamBoxScore({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaTeamBoxScore({ game_id: 25602 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaTeamBoxScore: Wrapper<Row[], LbaTeamBoxScoreParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_SCORE_DEF, params);
@@ -674,8 +674,8 @@ const TEAM_PLAYERS_STATS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Team id (team_id in lba_teams), e.g. 1764. One team-season: ids are re-issued every season.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27) of the team id. Omitted = the site's default (unverified).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaTeamPlayersStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaTeamPlayersStats({ season: 2027, team_id: 1764 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaTeamPlayersStats: Wrapper<Row[], LbaTeamPlayersStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYERS_STATS_DEF, params);
@@ -711,8 +711,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). Omitted = the site's default season (unverified).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaTeams({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaTeams: Wrapper<Row[], LbaTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);
@@ -753,8 +753,8 @@ const TEAMS_LEADERBOARD_DEF: WrapperDef = {
  * @param params.board - `number | string` — Board: teams_offensive or teams_defensive.
  * @param params.season - `number | string` — Season END year (2027 = 2026-27). Omitted = the site's default season (unverified).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lba.lbaTeamsLeaderboard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lba.lbaTeamsLeaderboard({ board: 'teams_offensive', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lba#native-api--lega-basket-serie-a
  */
 export const lbaTeamsLeaderboard: Wrapper<Row[], LbaTeamsLeaderboardParams> = (params: WrapperParams = {}) => callFlat(TEAMS_LEADERBOARD_DEF, params);

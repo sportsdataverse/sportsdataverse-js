@@ -17,7 +17,7 @@ endpoints:
   public_name: wbbl_schedule
   summary: "Every match of one Women's British Basketball League season (hosted WebStats): ids, status, venue, teams and scores. Women's British Basketball League (women's); season rule: END year; the label span 2025-26 = 2026."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /WBBL/en/competition/{comp_id}/schedule
+  path: /WBBL/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -96,7 +96,7 @@ endpoints:
   public_name: slb_schedule
   summary: "Every match of one Super League Basketball (UK) season (hosted WebStats): ids, status, venue, teams and scores. Super League Basketball (UK) (men's); season rule: END year; the label span 2025-26 = 2026."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /SLB/en/competition/{comp_id}/schedule
+  path: /SLB/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -175,7 +175,7 @@ endpoints:
   public_name: bal_schedule
   summary: "Every match of one Basketball Africa League season (hosted WebStats): ids, status, venue, teams and scores. Basketball Africa League (men's); season rule: calendar year (BAL 2025 = 2025); 2023 lists two competitions, so pass comp_id."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /BAL/en/competition/{comp_id}/schedule
+  path: /BAL/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -254,7 +254,7 @@ endpoints:
   public_name: nznbl_schedule
   summary: "Every match of one New Zealand National Basketball League season (hosted WebStats): ids, status, venue, teams and scores. New Zealand National Basketball League (men's); season rule: calendar year (2025 = 2025)."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /NZNBL/en/competition/{comp_id}/schedule
+  path: /NZNBL/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -333,7 +333,7 @@ endpoints:
   public_name: esake_schedule
   summary: "Every match of one Greek Basket League (ESAKE) season (hosted WebStats): ids, status, venue, teams and scores. Greek Basket League (ESAKE) (men's); season rule: END year; Genius year + 1 (2022-23 = 2023)."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /ESAKE/en/competition/{comp_id}/schedule
+  path: /ESAKE/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -412,7 +412,7 @@ endpoints:
   public_name: lfb_schedule
   summary: "Every match of one Ligue Feminine de Basket (France, FFBB) season (hosted WebStats): ids, status, venue, teams and scores. Ligue Feminine de Basket (France, FFBB) (women's); season rule: END year; Genius year + 1 (2018-19 = 2019); Genius hosts only 2018 and 2019."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /FFBB/en/competition/{comp_id}/schedule
+  path: /FFBB/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -491,7 +491,7 @@ endpoints:
   public_name: lnbm_schedule
   summary: "Every match of one Liga Nationala de Baschet Masculin (Romania) season (hosted WebStats): ids, status, venue, teams and scores. Liga Nationala de Baschet Masculin (Romania) (men's); season rule: END year; Genius year + 1 (2016-17 = 2017)."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /FRB/en/competition/{comp_id}/schedule
+  path: /FRB/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -570,7 +570,7 @@ endpoints:
   public_name: lub_schedule
   summary: "Every match of one Liga Uruguaya de Basquetbol season (hosted WebStats): ids, status, venue, teams and scores. Liga Uruguaya de Basquetbol (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /FUBB/en/competition/{comp_id}/schedule
+  path: /FUBB/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -649,7 +649,7 @@ endpoints:
   public_name: mpbl_schedule
   summary: "Every match of one Maharlika Pilipinas Basketball League (Philippines) season (hosted WebStats): ids, status, venue, teams and scores. Maharlika Pilipinas Basketball League (Philippines) (men's); season rule: calendar year the season is played in (2025 = 2025), except 2018-19 = 2019 and 2019-20 = 2020; no 2021 season."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /MPBL/en/competition/{comp_id}/schedule
+  path: /MPBL/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -728,7 +728,7 @@ endpoints:
   public_name: ibl_schedule
   summary: "Every match of one Indonesian Basketball League season (hosted WebStats): ids, status, venue, teams and scores. Indonesian Basketball League (men's); season rule: END year (2018-19 = 2019; one-year seasons from 2020: 2026 = 2026); up to 2019 the play-offs have their own comp_id."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /IBL/en/competition/{comp_id}/schedule
+  path: /IBL/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -807,7 +807,7 @@ endpoints:
   public_name: sbl_herr_schedule
   summary: "Every match of one Basketligan / SBL Herr (Sweden) season (hosted WebStats): ids, status, venue, teams and scores. Basketligan / SBL Herr (Sweden) (men's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /SBF/en/competition/{comp_id}/schedule
+  path: /SBF/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -886,7 +886,7 @@ endpoints:
   public_name: sbl_dam_schedule
   summary: "Every match of one Basketligan / SBL Dam (Sweden) season (hosted WebStats): ids, status, venue, teams and scores. Basketligan / SBL Dam (Sweden) (women's); season rule: END year; Genius year + 1 (2025-26 = 2026)."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /SBF/en/competition/{comp_id}/schedule
+  path: /SBF/en/schedule
   extra_params:
   - name: season
     query_key: season
@@ -965,7 +965,7 @@ endpoints:
   public_name: urvalsdeild_schedule
   summary: "Every match of one Urvalsdeild karla (Iceland) season (hosted WebStats): ids, status, venue, teams and scores. Urvalsdeild karla (Iceland) (men's); season rule: END year; Genius year + 1 (2026-27 = 2027); Genius hosts 2025 and 2027 only."
   host: https://hosted.dcd.shared.geniussports.com
-  path: /KKI/en/competition/{comp_id}/schedule
+  path: /KKI/en/schedule
   extra_params:
   - name: season
     query_key: season

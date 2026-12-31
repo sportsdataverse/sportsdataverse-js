@@ -51,8 +51,8 @@ const BANZUKE_DEF: WrapperDef = {
  * @param params.basho_id - `number | string` — Tournament as year and month, such as 202511. The six tournaments are in the odd months.
  * @param params.division - `number | string` — Division: `Makuuchi` (the highest), `Juryo`, `Makushita`, `Sandanme`, `Jonidan` or `Jonokuchi`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoBanzuke({ basho_id: '…', division: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoBanzuke({ basho_id: 202511, division: 'Makuuchi' });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoBanzuke: Wrapper<Row[], SumoBanzukeParams> = (params: WrapperParams = {}) => callFlat(BANZUKE_DEF, params);
@@ -83,8 +83,8 @@ const BASHO_DEF: WrapperDef = {
  *
  * @param params.basho_id - `number | string` — Tournament as year and month, such as 202511. The six tournaments are in the odd months.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoBasho({ basho_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoBasho({ basho_id: 202511 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoBasho: Wrapper<Row[], SumoBashoParams> = (params: WrapperParams = {}) => callFlat(BASHO_DEF, params);
@@ -125,8 +125,8 @@ const HEAD_TO_HEAD_DEF: WrapperDef = {
  * @param params.opponent_id - `number | string` — The other wrestler's Sumo-API id.
  * @param params.basho_id - `number | string` — Only this tournament, as year and month (202511).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoHeadToHead({ rikishi_id: '…', opponent_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoHeadToHead({ opponent_id: 22, rikishi_id: 19 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoHeadToHead: Wrapper<Row[], SumoHeadToHeadParams> = (params: WrapperParams = {}) => callFlat(HEAD_TO_HEAD_DEF, params);
@@ -175,7 +175,7 @@ const KIMARITE_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Most rows to return, 1000 at most.
  * @param params.skip - `number | string` — Rows to skip.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.sumo.sumoKimarite({});
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
@@ -224,8 +224,8 @@ const KIMARITE_MATCHES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Most rows to return, 1000 at most, which is also the default.
  * @param params.skip - `number | string` — Rows to skip.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoKimariteMatches({ kimarite: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoKimariteMatches({ kimarite: 'yorikiri', limit: 100 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoKimariteMatches: Wrapper<Row[], SumoKimariteMatchesParams> = (params: WrapperParams = {}) => callFlat(KIMARITE_MATCHES_DEF, params);
@@ -272,8 +272,8 @@ const MEASUREMENTS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Most rows to return, 100 at most; omitted, every row, read 100 at a time.
  * @param params.skip - `number | string` — Rows to skip.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoMeasurements({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoMeasurements({ rikishi_id: 19 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoMeasurements: Wrapper<Row[], SumoMeasurementsParams> = (params: WrapperParams = {}) => callFlat(MEASUREMENTS_DEF, params);
@@ -320,8 +320,8 @@ const RANKS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Most rows to return, 100 at most; omitted, every row, read 100 at a time.
  * @param params.skip - `number | string` — Rows to skip.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoRanks({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoRanks({ rikishi_id: 19 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoRanks: Wrapper<Row[], SumoRanksParams> = (params: WrapperParams = {}) => callFlat(RANKS_DEF, params);
@@ -352,8 +352,8 @@ const RIKISHI_DEF: WrapperDef = {
  *
  * @param params.rikishi_id - `number | string` — Sumo-API wrestler id, from `sumo_rikishis()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoRikishi({ rikishi_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoRikishi({ rikishi_id: 19 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoRikishi: Wrapper<Row[], SumoRikishiParams> = (params: WrapperParams = {}) => callFlat(RIKISHI_DEF, params);
@@ -400,8 +400,8 @@ const RIKISHI_MATCHES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Most rows to return; omitted, every bout.
  * @param params.skip - `number | string` — Rows to skip.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoRikishiMatches({ rikishi_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoRikishiMatches({ basho_id: 202511, rikishi_id: 19 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoRikishiMatches: Wrapper<Row[], SumoRikishiMatchesParams> = (params: WrapperParams = {}) => callFlat(RIKISHI_MATCHES_DEF, params);
@@ -432,8 +432,8 @@ const RIKISHI_STATS_DEF: WrapperDef = {
  *
  * @param params.rikishi_id - `number | string` — Sumo-API wrestler id, from `sumo_rikishis()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoRikishiStats({ rikishi_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoRikishiStats({ rikishi_id: 19 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoRikishiStats: Wrapper<Row[], SumoRikishiStatsParams> = (params: WrapperParams = {}) => callFlat(RIKISHI_STATS_DEF, params);
@@ -495,8 +495,8 @@ const RIKISHIS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Most rows to return, 1000 at most; omitted, every row, read 1000 at a time.
  * @param params.skip - `number | string` — Rows to skip.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoRikishis({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoRikishis({ heya: 'Isegahama' });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoRikishis: Wrapper<Row[], SumoRikishisParams> = (params: WrapperParams = {}) => callFlat(RIKISHIS_DEF, params);
@@ -543,8 +543,8 @@ const SHIKONAS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Most rows to return, 100 at most; omitted, every row, read 100 at a time.
  * @param params.skip - `number | string` — Rows to skip.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoShikonas({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoShikonas({ rikishi_id: 19 });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoShikonas: Wrapper<Row[], SumoShikonasParams> = (params: WrapperParams = {}) => callFlat(SHIKONAS_DEF, params);
@@ -583,8 +583,8 @@ const TORIKUMI_DEF: WrapperDef = {
  * @param params.division - `number | string` — Division: `Makuuchi` (the highest), `Juryo`, `Makushita`, `Sandanme`, `Jonidan` or `Jonokuchi`.
  * @param params.day - `number | string` — Day of the tournament, 1 to 15; a playoff is day 16.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sumo.sumoTorikumi({ basho_id: '…', division: '…', day: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sumo.sumoTorikumi({ basho_id: 202511, day: 15, division: 'Makuuchi' });
  * @see https://js.sportsdataverse.org/docs/reference/sumo#native-api--sumo-api
  */
 export const sumoTorikumi: Wrapper<Row[], SumoTorikumiParams> = (params: WrapperParams = {}) => callFlat(TORIKUMI_DEF, params);

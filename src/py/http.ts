@@ -8,12 +8,12 @@
  * The code is paused by throwing {@link Pause}, which no Python `except` matches; while paused, the
  * generated `finally` blocks and `with` exits are skipped, so no state changes on the way out.
  */
-import { resolveFamily } from '../core/config.js';
+import { registerFamilyDefaults, resolveFamily } from '../core/config.js';
 import { _timer, retryDelayMs } from '../core/request.js';
 import { SdvError, redactSecrets } from '../core/errors.js';
-import type { TransportRequest } from '../core/transport.js';
-import { type Fn, Kw, NotImplementedError, OSError, PyDict, ValueError, b_int, bind, entries, in_, isDict, library, list, m, named, pyClass, setPaused, str, t, takeKw } from './core.js';
-import { NoDataError } from './errors.js';
+import { type TransportRequest, type TransportResponse, createImpersonatingTransport } from '../core/transport.js';
+import { Kw, NotImplementedError, OSError, PyDict, ValueError, b_int, bind, entries, in_, isDict, library, list, m, named, pyClass, setPaused, str, t, takeKw } from './core.js';
+import { NoDataError, _redact_secrets } from './errors.js';
 import { json as pyJson, urllib_parse } from './lib.js';
 
 // ---------------------------------------------------------------- responses
@@ -77,9 +77,6 @@ export class Response {
   get is_redirect(): boolean {
     return [301, 302, 303, 307, 308].includes(this.status_code) && this.headers.__contains__('location');
   }
-  get apparent_encoding(): string {
-    return 'utf-8';
-  }
 }
 const latin1 = (b: Uint8Array): string => {
   if (typeof Buffer !== 'undefined') return Buffer.from(b.buffer, b.byteOffset, b.byteLength).toString('latin1');
@@ -89,6 +86,27 @@ const latin1 = (b: Uint8Array): string => {
 };
 
 // ---------------------------------------------------------------- the driver
+
+/** A session's cookies by the domain they were set for. */
+type Jar = Map<string, Map<string, string>>;
+// ponytail: a cookie's Path is not looked at; no source sets one that matters
+function keepCookies(jar: Jar, url: string, set: string): void {
+  for (const line of set.split('\n')) {
+    const [pair, ...more] = line.split(';').map((x) => x.trim());
+    const at = Object.fromEntries(more.map((x) => [x.split('=')[0].toLowerCase(), x.slice(x.indexOf('=') + 1)]));
+    const domain = (at.domain || new URL(url).hostname).replace(/^\./, '').toLowerCase();
+    const eq = pair.indexOf('=');
+    if (eq < 1) continue;
+    if (!jar.has(domain)) jar.set(domain, new Map());
+    if (at['max-age'] !== undefined ? Number(at['max-age']) <= 0 : Date.parse(at.expires ?? '') < Date.now()) jar.get(domain)?.delete(pair.slice(0, eq));
+    else jar.get(domain)?.set(pair.slice(0, eq), pair.slice(eq + 1));
+  }
+}
+function cookieHeader(jar: Jar, url: string): Record<string, string> {
+  const host = new URL(url).hostname.toLowerCase();
+  const mine = [...jar].filter(([d]) => host === d || host.endsWith(`.${d}`)).flatMap(([, c]) => Array.from(c, ([k, v]) => `${k}=${v}`));
+  return mine.length ? { Cookie: mine.join('; ') } : {};
+}
 
 interface Send {
   method: string;
@@ -104,8 +122,10 @@ interface Send {
   interval: number;
   clock: string;
   redirect: 'follow' | 'manual';
+  /** The cookies of the session that sends it, which gets those of the answer whenever it reads that (again). */
+  jar: Jar | null;
 }
-type Answer = { ok: Response } | { error: Error };
+type Answer = { ok: Response; cookies: [url: string, set: string][] } | { error: Error };
 interface Run {
   family: string;
   answers: Map<string, Answer[]>;
@@ -135,6 +155,7 @@ function ask(send: Send): Response {
   run.used.set(key, n + 1);
   run.wait = 0;
   if ('error' in got) throw got.error;
+  if (send.jar) for (const [url, set] of got.cookies) keepCookies(send.jar, url, set);
   return got.ok;
 }
 const slots = new Map<string, number>();
@@ -150,6 +171,7 @@ async function turn(clock: string, interval: number): Promise<void> {
 async function perform(family: string, s: Send): Promise<Answer> {
   const cfg = resolveFamily(family);
   const attempts = Math.min(s.attempts, cfg.retries + 1);
+  const cookies: [string, string][] = [];
   for (let i = 0; ; i++) {
     await turn(s.clock, s.interval);
     try {
@@ -164,7 +186,7 @@ async function perform(family: string, s: Send): Promise<Answer> {
         ...(s.redirect === 'manual' ? { redirect: 'manual' as const } : {}),
       };
       const ctx = { family, transport: cfg.transport };
-      let r = await cfg.transport(cfg.auth ? await cfg.auth.apply(req, ctx) : req);
+      let r = await followed(async (q) => cfg.transport(cfg.auth && new URL(q.url).host === new URL(s.url).host ? await cfg.auth.apply(q, ctx) : q), req, s.jar, cookies);
       if (r.status === 401 && cfg.auth?.refresh) {
         await cfg.auth.refresh({ ...ctx, request: req });
         r = await cfg.transport(await cfg.auth.apply(req, ctx));
@@ -173,7 +195,7 @@ async function perform(family: string, s: Send): Promise<Answer> {
         await _timer.sleep(retryDelayMs(i, r.headers['retry-after']));
         continue;
       }
-      return { ok: new Response(r.status, r.headers, bytes(r.data), r.url || s.url) };
+      return { ok: new Response(r.status, r.headers, bytes(r.data), r.url || s.url), cookies };
     } catch (e) {
       if (e instanceof SdvError) return { error: e };
       if (i < attempts - 1) {
@@ -186,6 +208,30 @@ async function perform(family: string, s: Send): Promise<Answer> {
     }
   }
 }
+const MOVED = [301, 302, 303, 307, 308];
+/** Send with the session's cookies; a redirect is followed here, because the cookies it sets belong to the next request. */
+async function followed(send: (r: TransportRequest) => Promise<TransportResponse>, req: TransportRequest, own: Jar | null, got: [string, string][]): Promise<TransportResponse> {
+  if (!own) return send(req);
+  const jar: Jar = new Map(Array.from(own, ([d, c]) => [d, new Map(c)]));
+  for (const [url, set] of got) keepCookies(jar, url, set); // an earlier attempt's
+  let q = req;
+  for (let hops = 0; ; hops++) {
+    const r = await send({ ...q, redirect: 'manual', headers: { ...cookieHeader(jar, q.url), ...q.headers } });
+    const set = r.headers['set-cookie'];
+    if (set) {
+      got.push([q.url, set]);
+      keepCookies(jar, q.url, set);
+    }
+    const to = r.headers.location;
+    if (req.redirect === 'manual' || !to || !MOVED.includes(r.status) || hops === 30) return r;
+    const get = r.status === 303 || (r.status < 303 && q.method === 'POST');
+    const url = new URL(to, q.url);
+    // another host is not shown who asks
+    const drop = [...(url.host === new URL(q.url).host ? [] : ['authorization', 'cookie']), ...(get ? ['content-type'] : [])];
+    const headers = Object.fromEntries(Object.entries(q.headers ?? {}).filter(([k]) => !drop.includes(k.toLowerCase())));
+    q = { ...q, url: url.href, query: {}, headers, ...(get ? { method: 'GET', body: undefined } : {}) };
+  }
+}
 /** A transport may hand the body over as bytes, text or (a stand-in in a test) parsed JSON. */
 function bytes(d: unknown): Uint8Array {
   if (d instanceof Uint8Array) return new Uint8Array(d.buffer, d.byteOffset, d.byteLength);
@@ -196,13 +242,18 @@ function bytes(d: unknown): Uint8Array {
 /** Run one getter call to its end. */
 export async function drive(family: string, call: () => unknown): Promise<unknown> {
   const answers = new Map<string, Answer[]>();
+  let last: { url: string; status: number } | null = null;
   for (;;) {
     let pause: Pause;
     const me: Run = (run = { family, answers, used: new Map(), wait: 0, started: performance.now() / 1e3 });
     try {
       return call();
     } catch (e) {
-      if (!(e instanceof Pause)) throw e;
+      if (!(e instanceof Pause)) {
+        // Python's errors carry a text only: where it came from is added for whoever reads `status` and `url`
+        if (last && e instanceof SdvError && !(e as { url?: string }).url) Object.assign(e, last);
+        throw e;
+      }
       pause = e;
     } finally {
       run = null;
@@ -211,7 +262,9 @@ export async function drive(family: string, call: () => unknown): Promise<unknow
     if (me.wait > 0) await _timer.sleep(me.wait * 1e3);
     const a = answers.get(pause.key) ?? [];
     answers.set(pause.key, a);
-    a.push(await perform(family, pause.send));
+    const got = await perform(family, pause.send);
+    a.push(got);
+    last = 'ok' in got ? { url: _redact_secrets(got.ok.url.split('?')[0]) as string, status: got.ok.status_code } : null;
   }
 }
 /** Python's `time.sleep`, taken before the next request that is really sent. */
@@ -267,7 +320,15 @@ export class Session {
   $redirect: 'follow' | 'manual' = 'follow';
   $attempts = 1;
   $retry: unknown = [];
-  readonly cookies = library({ set_policy: (): null => null, clear: (): null => null });
+  $jar: Jar | null = new Map();
+  readonly cookies = library({
+    /** The one policy the translated code sets: keep no cookies. */
+    set_policy: (): null => (this.$jar = null),
+    clear: (): null => {
+      this.$jar?.clear();
+      return null;
+    },
+  });
   mount(): null {
     return null;
   }
@@ -277,7 +338,7 @@ export class Session {
     const body = payload(k.data ?? a[1], k.json, headers);
     const u = str(url);
     const redirect = k.allow_redirects === undefined || t(k.allow_redirects) ? this.$redirect : 'manual';
-    return ask({ method: str(method).toUpperCase(), url: u, query: query(k.params ?? a[0]), headers, body, attempts: this.$attempts, retry: this.$retry, timeoutMs: ms(k.timeout), interval: Math.max(this.$interval, spaced.get(new URL(u).host) ?? 0), clock: this.$clock ?? new URL(u).host, redirect });
+    return ask({ method: str(method).toUpperCase(), url: u, query: query(k.params ?? a[0]), headers, body, attempts: this.$attempts, retry: this.$retry, timeoutMs: ms(k.timeout), interval: Math.max(this.$interval, spaced.get(new URL(u).host) ?? 0), clock: this.$clock ?? new URL(u).host, redirect, jar: this.$jar });
   }
   get(url: unknown, ...a: unknown[]): unknown {
     const k = takeKw(a) ?? {};
@@ -313,6 +374,9 @@ export const curl_cffi = {
   Session: SessionClass as unknown as (..._a: unknown[]) => unknown,
   CurlOpt: { RESOLVE: 'RESOLVE' },
 };
+// khl.ru answers 403 to a client whose TLS handshake is not a browser's, or whose User-Agent does not fit it.
+const chrome = createImpersonatingTransport();
+registerFamilyDefaults('khl_rest', { transport: (r) => chrome({ ...r, headers: Object.fromEntries(Object.entries(r.headers ?? {}).filter(([k]) => k !== 'User-Agent')) }) });
 export const RETRYABLE = [403, 408, 429, 500, 502, 503, 504];
 /** A 404, or ESPN's 200 whose body says 404, is "nothing here" from every `download`. */
 function noData(resp: unknown): unknown {

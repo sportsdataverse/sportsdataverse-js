@@ -59,8 +59,8 @@ const GAME_INFO_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. Game id (game_id in vhl_schedule; the report's and the broadcast's idgame), e.g. 899223.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlGameInfo({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlGameInfo({ game_id: 899223, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlGameInfo: Wrapper<Row[], VhlGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -103,8 +103,8 @@ const GOALIE_BOX_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. Game id (game_id in vhl_schedule; the report's and the broadcast's idgame), e.g. 899223.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlGoalieBox({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlGoalieBox({ game_id: 899223, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlGoalieBox: Wrapper<Row[], VhlGoalieBoxParams> = (params: WrapperParams = {}) => callFlat(GOALIE_BOX_DEF, params);
@@ -142,8 +142,8 @@ const GOALIE_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26; the calendar covers 2010/11 on). The runtime maps it, with `stage`, to the site's tournament id (tn) in this path segment.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlGoalieStats({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlGoalieStats({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlGoalieStats: Wrapper<Row[], VhlGoalieStatsParams> = (params: WrapperParams = {}) => callFlat(GOALIE_STATS_DEF, params);
@@ -186,8 +186,8 @@ const GOALS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. Game id (game_id in vhl_schedule; the report's and the broadcast's idgame), e.g. 899223.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlGoals({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlGoals({ game_id: 899223, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlGoals: Wrapper<Row[], VhlGoalsParams> = (params: WrapperParams = {}) => callFlat(GOALS_DEF, params);
@@ -230,8 +230,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year of the game; with `stage` it locates the game in the calendar, whose game number the broadcast page must carry (the page names no game id).
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlPbp({ game_id: 899223, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlPbp: Wrapper<Row[], VhlPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -274,8 +274,8 @@ const PENALTIES_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. Game id (game_id in vhl_schedule; the report's and the broadcast's idgame), e.g. 899223.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlPenalties({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlPenalties({ game_id: 899223, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlPenalties: Wrapper<Row[], VhlPenaltiesParams> = (params: WrapperParams = {}) => callFlat(PENALTIES_DEF, params);
@@ -306,8 +306,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id (player_id in any VHL frame), e.g. 34526.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlPlayer({ player_id: 34418 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlPlayer: Wrapper<Row[], VhlPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -350,8 +350,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. Game id (game_id in vhl_schedule; the report's and the broadcast's idgame), e.g. 899223.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlPlayerBox({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlPlayerBox({ game_id: 899223, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlPlayerBox: Wrapper<Row[], VhlPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -382,8 +382,8 @@ const PLAYER_CAREER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id (player_id in any VHL frame), e.g. 34526.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlPlayerCareer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlPlayerCareer({ player_id: 34418 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlPlayerCareer: Wrapper<Row[], VhlPlayerCareerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_CAREER_DEF, params);
@@ -414,8 +414,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.team_page_id - `number | string` — Team page id (home_team_page_id / away_team_page_id in vhl_game_info), e.g. 390. Neither a club id nor a team-season id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlRoster({ team_page_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlRoster({ team_page_id: 390 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlRoster: Wrapper<Row[], VhlRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -453,8 +453,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26; the calendar covers 2010/11 on). The runtime maps it, with `stage`, to the site's tournament id (tn) in this path segment.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlSchedule: Wrapper<Row[], VhlScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -492,8 +492,8 @@ const SKATER_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26; the calendar covers 2010/11 on). The runtime maps it, with `stage`, to the site's tournament id (tn) in this path segment.
  * @param params.stage - `number | string` — Season stage: regular (default) or playoff; default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlSkaterStats({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlSkaterStats({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlSkaterStats: Wrapper<Row[], VhlSkaterStatsParams> = (params: WrapperParams = {}) => callFlat(SKATER_STATS_DEF, params);
@@ -524,8 +524,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025/26; the calendar covers 2010/11 on). The runtime maps it, with `stage`, to the site's tournament id (tn) in this path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vhl.vhlStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vhl.vhlStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vhl#native-api--vhl
  */
 export const vhlStandings: Wrapper<Row[], VhlStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

@@ -18,7 +18,7 @@ export type BalPbpParams = RequiredParam<"match_id", number | string> & GeniusCo
 /** Params of `bal_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type BalPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `bal_schedule` (`GET https://hosted.dcd.shared.geniussports.com/BAL/en/competition/{comp_id}/schedule`). */
+/** Params of `bal_schedule` (`GET https://hosted.dcd.shared.geniussports.com/BAL/en/schedule`). */
 export type BalScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `bal_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -36,7 +36,7 @@ export type EsakePbpParams = RequiredParam<"match_id", number | string> & Genius
 /** Params of `esake_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type EsakePlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `esake_schedule` (`GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/competition/{comp_id}/schedule`). */
+/** Params of `esake_schedule` (`GET https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule`). */
 export type EsakeScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `esake_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -54,7 +54,7 @@ export type IblPbpParams = RequiredParam<"match_id", number | string> & GeniusCo
 /** Params of `ibl_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type IblPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `ibl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/IBL/en/competition/{comp_id}/schedule`). */
+/** Params of `ibl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/IBL/en/schedule`). */
 export type IblScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `ibl_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -72,7 +72,7 @@ export type LfbPbpParams = RequiredParam<"match_id", number | string> & GeniusCo
 /** Params of `lfb_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type LfbPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `lfb_schedule` (`GET https://hosted.dcd.shared.geniussports.com/FFBB/en/competition/{comp_id}/schedule`). */
+/** Params of `lfb_schedule` (`GET https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule`). */
 export type LfbScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `lfb_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -90,7 +90,7 @@ export type LnbmPbpParams = RequiredParam<"match_id", number | string> & GeniusC
 /** Params of `lnbm_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type LnbmPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `lnbm_schedule` (`GET https://hosted.dcd.shared.geniussports.com/FRB/en/competition/{comp_id}/schedule`). */
+/** Params of `lnbm_schedule` (`GET https://hosted.dcd.shared.geniussports.com/FRB/en/schedule`). */
 export type LnbmScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `lnbm_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -108,7 +108,7 @@ export type LubPbpParams = RequiredParam<"match_id", number | string> & GeniusCo
 /** Params of `lub_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type LubPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `lub_schedule` (`GET https://hosted.dcd.shared.geniussports.com/FUBB/en/competition/{comp_id}/schedule`). */
+/** Params of `lub_schedule` (`GET https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule`). */
 export type LubScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `lub_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -126,7 +126,7 @@ export type MpblPbpParams = RequiredParam<"match_id", number | string> & GeniusC
 /** Params of `mpbl_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type MpblPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `mpbl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/MPBL/en/competition/{comp_id}/schedule`). */
+/** Params of `mpbl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule`). */
 export type MpblScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `mpbl_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -144,7 +144,7 @@ export type NznblPbpParams = RequiredParam<"match_id", number | string> & Genius
 /** Params of `nznbl_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type NznblPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `nznbl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/competition/{comp_id}/schedule`). */
+/** Params of `nznbl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule`). */
 export type NznblScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `nznbl_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -162,7 +162,7 @@ export type SblDamPbpParams = RequiredParam<"match_id", number | string> & Geniu
 /** Params of `sbl_dam_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type SblDamPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `sbl_dam_schedule` (`GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule`). */
+/** Params of `sbl_dam_schedule` (`GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule`). */
 export type SblDamScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `sbl_dam_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -180,7 +180,7 @@ export type SblHerrPbpParams = RequiredParam<"match_id", number | string> & Geni
 /** Params of `sbl_herr_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type SblHerrPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `sbl_herr_schedule` (`GET https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule`). */
+/** Params of `sbl_herr_schedule` (`GET https://hosted.dcd.shared.geniussports.com/SBF/en/schedule`). */
 export type SblHerrScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `sbl_herr_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -198,7 +198,7 @@ export type SlbPbpParams = RequiredParam<"match_id", number | string> & GeniusCo
 /** Params of `slb_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type SlbPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `slb_schedule` (`GET https://hosted.dcd.shared.geniussports.com/SLB/en/competition/{comp_id}/schedule`). */
+/** Params of `slb_schedule` (`GET https://hosted.dcd.shared.geniussports.com/SLB/en/schedule`). */
 export type SlbScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `slb_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -216,7 +216,7 @@ export type UrvalsdeildPbpParams = RequiredParam<"match_id", number | string> & 
 /** Params of `urvalsdeild_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type UrvalsdeildPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `urvalsdeild_schedule` (`GET https://hosted.dcd.shared.geniussports.com/KKI/en/competition/{comp_id}/schedule`). */
+/** Params of `urvalsdeild_schedule` (`GET https://hosted.dcd.shared.geniussports.com/KKI/en/schedule`). */
 export type UrvalsdeildScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `urvalsdeild_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
@@ -234,7 +234,7 @@ export type WbblPbpParams = RequiredParam<"match_id", number | string> & GeniusC
 /** Params of `wbbl_player_box` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */
 export type WbblPlayerBoxParams = RequiredParam<"match_id", number | string> & GeniusCompsControls;
 
-/** Params of `wbbl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/WBBL/en/competition/{comp_id}/schedule`). */
+/** Params of `wbbl_schedule` (`GET https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule`). */
 export type WbblScheduleParams = OptionalParams<{ season: number | string; comp_id: number | string; round_number: number | string }> & GeniusCompsControls;
 
 /** Params of `wbbl_shots` (`GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`). */

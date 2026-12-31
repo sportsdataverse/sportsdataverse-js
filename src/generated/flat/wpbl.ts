@@ -49,8 +49,8 @@ const BATTING_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `wpbl_schedule()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblBatting({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblBatting({ game_id: '8alsgvzc90ypwphl' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblBatting: Wrapper<Row[], WpblBattingParams> = (params: WrapperParams = {}) => callFlat(BATTING_DEF, params);
@@ -81,8 +81,8 @@ const FIELDING_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `wpbl_schedule()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblFielding({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblFielding({ game_id: '8alsgvzc90ypwphl' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblFielding: Wrapper<Row[], WpblFieldingParams> = (params: WrapperParams = {}) => callFlat(FIELDING_DEF, params);
@@ -126,8 +126,8 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.stat - `number | string` — Statistic to rank by: `home_runs`, `runs`, `hits`, `rbi`, `stolen_bases`, `era`, `strikeouts` (by pitchers), `wins`, `saves`, `fielding_percentage` or `errors`; default `home_runs`.
  * @param params.limit - `number | string` — Most players to return; default `25`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblLeaders({ season_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblLeaders({ season_id: 'c9sgab9f9yx00z75', stat: 'era' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblLeaders: Wrapper<Row[], WpblLeadersParams> = (params: WrapperParams = {}) => callFlat(LEADERS_DEF, params);
@@ -158,8 +158,8 @@ const LINE_SCORE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `wpbl_schedule()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblLineScore({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblLineScore({ game_id: '8alsgvzc90ypwphl' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblLineScore: Wrapper<Row[], WpblLineScoreParams> = (params: WrapperParams = {}) => callFlat(LINE_SCORE_DEF, params);
@@ -190,8 +190,8 @@ const PITCHES_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `wpbl_schedule()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblPitches({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblPitches({ game_id: '8alsgvzc90ypwphl' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblPitches: Wrapper<Row[], WpblPitchesParams> = (params: WrapperParams = {}) => callFlat(PITCHES_DEF, params);
@@ -222,8 +222,8 @@ const PITCHING_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `wpbl_schedule()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblPitching({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblPitching({ game_id: '8alsgvzc90ypwphl' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblPitching: Wrapper<Row[], WpblPitchingParams> = (params: WrapperParams = {}) => callFlat(PITCHING_DEF, params);
@@ -254,8 +254,8 @@ const PLAY_BY_PLAY_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Game id from `wpbl_schedule()`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblPlayByPlay({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblPlayByPlay({ game_id: '8alsgvzc90ypwphl' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblPlayByPlay: Wrapper<Row[], WpblPlayByPlayParams> = (params: WrapperParams = {}) => callFlat(PLAY_BY_PLAY_DEF, params);
@@ -286,8 +286,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id from `wpbl_roster()`. A player has another id in the playoffs.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblPlayer({ player_id: 'ow19tkcctx9fd643' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblPlayer: Wrapper<Row[], WpblPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -324,8 +324,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Player id from `wpbl_roster()`. A player has another id in the playoffs.
  * @param params.season_id - `number | string` — Season id from `wpbl_seasons()`. The playoffs are a season of their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblPlayerStats({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblPlayerStats({ player_id: 'ow19tkcctx9fd643', season_id: 'c9sgab9f9yx00z75' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblPlayerStats: Wrapper<Row[], WpblPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -356,8 +356,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Team id from `wpbl_teams()`. A team has another id in the playoffs.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblRoster({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblRoster({ team_id: '9f08or2mffx81409' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblRoster: Wrapper<Row[], WpblRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -389,8 +389,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season_id - `number | string` — Season id from `wpbl_seasons()`; omitted, every season. The playoffs are a season of their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblSchedule({ season_id: 'c9sgab9f9yx00z75' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblSchedule: Wrapper<Row[], WpblScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -416,7 +416,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://stats.womensprobaseballleague.com/v1/seasons`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.wpbl.wpblSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
@@ -448,8 +448,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season_id - `number | string` — Season id from `wpbl_seasons()`. The playoffs are a season of their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblStandings({ season_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblStandings({ season_id: 'c9sgab9f9yx00z75' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblStandings: Wrapper<Row[], WpblStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -486,8 +486,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Team id from `wpbl_teams()`. A team has another id in the playoffs.
  * @param params.season_id - `number | string` — Season id from `wpbl_seasons()`. The playoffs are a season of their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblTeamStats({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblTeamStats({ team_id: '9f08or2mffx81409', season_id: 'c9sgab9f9yx00z75' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblTeamStats: Wrapper<Row[], WpblTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -519,8 +519,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.season_id - `number | string` — Season id from `wpbl_seasons()`; omitted, every season. The playoffs are a season of their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.wpbl.wpblTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.wpbl.wpblTeams({ season_id: 'c9sgab9f9yx00z75' });
  * @see https://js.sportsdataverse.org/docs/reference/wpbl#native-api--womens-pro-baseball-league-stats-feed
  */
 export const wpblTeams: Wrapper<Row[], WpblTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

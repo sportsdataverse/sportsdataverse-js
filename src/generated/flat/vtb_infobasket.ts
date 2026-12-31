@@ -74,7 +74,7 @@ const BEST_PLAYER_PARAMETERS_DEF: WrapperDef = {
  *
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.vtb.vtbInfobasketBestPlayerParameters({});
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
@@ -125,8 +125,8 @@ const BEST_PLAYERS_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketBestPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketBestPlayers({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketBestPlayers: Wrapper<Row[], VtbInfobasketBestPlayersParams> = (params: WrapperParams = {}) => callFlat(BEST_PLAYERS_DEF, params);
@@ -162,7 +162,7 @@ const BEST_TEAM_PARAMETERS_DEF: WrapperDef = {
  *
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.vtb.vtbInfobasketBestTeamParameters({});
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
@@ -213,8 +213,8 @@ const BEST_TEAMS_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketBestTeams({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketBestTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketBestTeams: Wrapper<Row[], VtbInfobasketBestTeamsParams> = (params: WrapperParams = {}) => callFlat(BEST_TEAMS_DEF, params);
@@ -248,8 +248,8 @@ const BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Infobasket GameID (game_id in vtb_infobasket_calendar; the v2 matches' match_id), e.g. 921391. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketBoxScore({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketBoxScore({ game_id: 921391 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketBoxScore: Wrapper<Row[], VtbInfobasketBoxScoreParams> = (params: WrapperParams = {}) => callFlat(BOX_SCORE_DEF, params);
@@ -290,8 +290,8 @@ const CALENDAR_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26); the wrapper maps it to the season-level Infobasket CompID with vtb_infobasket_seasons (one extra request per tag, cached). Required.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketCalendar({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketCalendar({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketCalendar: Wrapper<Row[], VtbInfobasketCalendarParams> = (params: WrapperParams = {}) => callFlat(CALENDAR_DEF, params);
@@ -325,8 +325,8 @@ const COACH_DEF: WrapperDef = {
  *
  * @param params.person_id - `number | string` — Infobasket PersonID (person_id in a box score or roster): one person across clubs and seasons, e.g. 423011.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketCoach({ person_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketCoach({ person_id: 131047 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketCoach: Wrapper<Row[], VtbInfobasketCoachParams> = (params: WrapperParams = {}) => callFlat(COACH_DEF, params);
@@ -367,8 +367,8 @@ const COMP_ISSUE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26); the wrapper maps it to the season-level Infobasket CompID with vtb_infobasket_seasons (one extra request per tag, cached).
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketCompIssue({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketCompIssue({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketCompIssue: Wrapper<Row[], VtbInfobasketCompIssueParams> = (params: WrapperParams = {}) => callFlat(COMP_ISSUE_DEF, params);
@@ -402,8 +402,8 @@ const CROSS_TABLE_DEF: WrapperDef = {
  *
  * @param params.comp_id - `number | string` — Stage CompID (comp_id in vtb_infobasket_comp_issue), not a season id and not an END year, e.g. 50720 (Regular Season 2025-26) or 54281 (Playoff 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketCrossTable({ comp_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketCrossTable({ comp_id: 50720 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketCrossTable: Wrapper<Row[], VtbInfobasketCrossTableParams> = (params: WrapperParams = {}) => callFlat(CROSS_TABLE_DEF, params);
@@ -437,8 +437,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Infobasket GameID (game_id in vtb_infobasket_calendar; the v2 matches' match_id), e.g. 921391. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketGame({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketGame({ game_id: 921391 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketGame: Wrapper<Row[], VtbInfobasketGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -472,8 +472,8 @@ const GAME_PAGE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Infobasket GameID (game_id in vtb_infobasket_calendar; the v2 matches' match_id), e.g. 921391. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketGamePage({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketGamePage({ game_id: 921391 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketGamePage: Wrapper<Row[], VtbInfobasketGamePageParams> = (params: WrapperParams = {}) => callFlat(GAME_PAGE_DEF, params);
@@ -507,8 +507,8 @@ const GAME_STAFF_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Infobasket GameID (game_id in vtb_infobasket_calendar; the v2 matches' match_id), e.g. 921391. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketGameStaff({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketGameStaff({ game_id: 921391 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketGameStaff: Wrapper<Row[], VtbInfobasketGameStaffParams> = (params: WrapperParams = {}) => callFlat(GAME_STAFF_DEF, params);
@@ -542,8 +542,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Infobasket GameID (game_id in vtb_infobasket_calendar; the v2 matches' match_id), e.g. 921391. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketPbp({ game_id: 921391 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketPbp: Wrapper<Row[], VtbInfobasketPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -584,8 +584,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.person_id - `number | string` — Infobasket PersonID (person_id in a box score or roster): one person across clubs and seasons, e.g. 423011.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketPlayer({ person_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketPlayer({ person_id: 423011 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketPlayer: Wrapper<Row[], VtbInfobasketPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -626,8 +626,8 @@ const PLAYER_CAREER_STATS_DEF: WrapperDef = {
  * @param params.person_id - `number | string` — Infobasket PersonID (person_id in a box score or roster): one person across clubs and seasons, e.g. 423011.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketPlayerCareerStats({ person_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketPlayerCareerStats({ person_id: 423011 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketPlayerCareerStats: Wrapper<Row[], VtbInfobasketPlayerCareerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_CAREER_STATS_DEF, params);
@@ -684,8 +684,8 @@ const PLAYER_GAME_LOG_DEF: WrapperDef = {
  * @param params.filter - `number | string` — Site filter code; the widget always sends 1 (meaning unverified); default `1`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketPlayerGameLog({ person_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketPlayerGameLog({ person_id: 423011, season: 2026, team: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketPlayerGameLog: Wrapper<Row[], VtbInfobasketPlayerGameLogParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAME_LOG_DEF, params);
@@ -726,8 +726,8 @@ const PLAYER_SEASON_STATS_DEF: WrapperDef = {
  * @param params.person_id - `number | string` — Infobasket PersonID (person_id in a box score or roster): one person across clubs and seasons, e.g. 423011.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketPlayerSeasonStats({ person_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketPlayerSeasonStats({ person_id: 423011 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketPlayerSeasonStats: Wrapper<Row[], VtbInfobasketPlayerSeasonStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASON_STATS_DEF, params);
@@ -761,8 +761,8 @@ const PLAYOFF_DEF: WrapperDef = {
  *
  * @param params.comp_id - `number | string` — Stage CompID (comp_id in vtb_infobasket_comp_issue), not a season id and not an END year, e.g. 50720 (Regular Season 2025-26) or 54281 (Playoff 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketPlayoff({ comp_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketPlayoff({ comp_id: 54281 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketPlayoff: Wrapper<Row[], VtbInfobasketPlayoffParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_DEF, params);
@@ -796,8 +796,8 @@ const PLAYOFF_GAMES_DEF: WrapperDef = {
  *
  * @param params.comp_id - `number | string` — Stage CompID (comp_id in vtb_infobasket_comp_issue), not a season id and not an END year, e.g. 50720 (Regular Season 2025-26) or 54281 (Playoff 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketPlayoffGames({ comp_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketPlayoffGames({ comp_id: 54281 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketPlayoffGames: Wrapper<Row[], VtbInfobasketPlayoffGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_GAMES_DEF, params);
@@ -849,8 +849,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketRoster({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketRoster({ season: 2026, team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketRoster: Wrapper<Row[], VtbInfobasketRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -902,8 +902,8 @@ const ROSTER_COACHES_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketRosterCoaches({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketRosterCoaches({ season: 2026, team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketRosterCoaches: Wrapper<Row[], VtbInfobasketRosterCoachesParams> = (params: WrapperParams = {}) => callFlat(ROSTER_COACHES_DEF, params);
@@ -939,7 +939,7 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.vtb.vtbInfobasketSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
@@ -974,8 +974,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.comp_id - `number | string` — Stage CompID (comp_id in vtb_infobasket_comp_issue), not a season id and not an END year, e.g. 50720 (Regular Season 2025-26) or 54281 (Playoff 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketStandings({ comp_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketStandings({ comp_id: 50720 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketStandings: Wrapper<Row[], VtbInfobasketStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -1022,8 +1022,8 @@ const TEAM_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeam({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeam({ team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeam: Wrapper<Row[], VtbInfobasketTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -1057,8 +1057,8 @@ const TEAM_BOX_SCORE_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Infobasket GameID (game_id in vtb_infobasket_calendar; the v2 matches' match_id), e.g. 921391. Global across seasons.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamBoxScore({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamBoxScore({ game_id: 921391 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamBoxScore: Wrapper<Row[], VtbInfobasketTeamBoxScoreParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_SCORE_DEF, params);
@@ -1110,8 +1110,8 @@ const TEAM_COACH_STATS_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamCoachStats({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamCoachStats({ season: 2026, team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamCoachStats: Wrapper<Row[], VtbInfobasketTeamCoachStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_COACH_STATS_DEF, params);
@@ -1163,8 +1163,8 @@ const TEAM_COMPS_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamComps({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamComps({ season: 2026, team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamComps: Wrapper<Row[], VtbInfobasketTeamCompsParams> = (params: WrapperParams = {}) => callFlat(TEAM_COMPS_DEF, params);
@@ -1210,8 +1210,8 @@ const TEAM_GAMES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26); the wrapper maps it to the season-level Infobasket CompID with vtb_infobasket_seasons (one extra request per tag, cached). Required.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamGames({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamGames({ season: 2026, team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamGames: Wrapper<Row[], VtbInfobasketTeamGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_GAMES_DEF, params);
@@ -1263,8 +1263,8 @@ const TEAM_PLAYER_STATS_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamPlayerStats({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamPlayerStats({ season: 2026, team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamPlayerStats: Wrapper<Row[], VtbInfobasketTeamPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYER_STATS_DEF, params);
@@ -1307,8 +1307,8 @@ const TEAM_PREVIEW_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26); the wrapper maps it to the season-level Infobasket CompID with vtb_infobasket_seasons (one extra request per tag, cached). Optional (the host accepts the call without it).
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamPreview({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamPreview({ game_id: 921391, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamPreview: Wrapper<Row[], VtbInfobasketTeamPreviewParams> = (params: WrapperParams = {}) => callFlat(TEAM_PREVIEW_DEF, params);
@@ -1360,8 +1360,8 @@ const TEAM_SEASON_STATS_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamSeasonStats({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamSeasonStats({ season: 2026, team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamSeasonStats: Wrapper<Row[], VtbInfobasketTeamSeasonStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_SEASON_STATS_DEF, params);
@@ -1408,8 +1408,8 @@ const TEAM_SEASONS_DEF: WrapperDef = {
  * @param params.lang - `number | string` — Label language (en or ru). Most bodies carry both languages whatever is asked; the leader categories' labels follow it; default `en`.
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamSeasons({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamSeasons({ team_id: 2650 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamSeasons: Wrapper<Row[], VtbInfobasketTeamSeasonsParams> = (params: WrapperParams = {}) => callFlat(TEAM_SEASONS_DEF, params);
@@ -1450,8 +1450,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26); the wrapper maps it to the season-level Infobasket CompID with vtb_infobasket_seasons (one extra request per tag, cached).
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamStats({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamStats({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamStats: Wrapper<Row[], VtbInfobasketTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -1492,8 +1492,8 @@ const TEAM_STATS_COACHES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26); the wrapper maps it to the season-level Infobasket CompID with vtb_infobasket_seasons (one extra request per tag, cached).
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamStatsCoaches({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamStatsCoaches({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamStatsCoaches: Wrapper<Row[], VtbInfobasketTeamStatsCoachesParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_COACHES_DEF, params);
@@ -1534,8 +1534,8 @@ const TEAM_STATS_PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025-26); the wrapper maps it to the season-level Infobasket CompID with vtb_infobasket_seasons (one extra request per tag, cached).
  * @param params.tag - `number | string` — Competition tag scoping the profile: vtb (VTB United League, default), vtbyouth, wbc, wpremier or rfb. The season table is read for this tag; default `vtb`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbInfobasketTeamStatsPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbInfobasketTeamStatsPlayers({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbInfobasketTeamStatsPlayers: Wrapper<Row[], VtbInfobasketTeamStatsPlayersParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_PLAYERS_DEF, params);

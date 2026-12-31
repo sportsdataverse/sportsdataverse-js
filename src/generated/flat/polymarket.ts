@@ -49,8 +49,8 @@ const CLOB_BOOK_DEF: WrapperDef = {
  *
  * @param params.token_id - `number | string` — Required. CLOB token id (uint256 as a decimal string) = one entry of a Gamma market's clobTokenIds.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketClobBook({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketClobBook({ token_id: '14940935985254400645996902276818598247231942791302218826999289776538227075176' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketClobBook: Wrapper<Row[], PolymarketClobBookParams> = (params: WrapperParams = {}) => callFlat(CLOB_BOOK_DEF, params);
@@ -82,8 +82,8 @@ const CLOB_MARKETS_DEF: WrapperDef = {
  *
  * @param params.next_cursor - `number | string` — Page cursor from the previous response; MA== (base64 0) or empty is the first page, LTE= means no more pages.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketClobMarkets({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketClobMarkets({ next_cursor: 'MA==' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketClobMarkets: Wrapper<Row[], PolymarketClobMarketsParams> = (params: WrapperParams = {}) => callFlat(CLOB_MARKETS_DEF, params);
@@ -115,8 +115,8 @@ const CLOB_MIDPOINT_DEF: WrapperDef = {
  *
  * @param params.token_id - `number | string` — Required. CLOB token id (uint256 as a decimal string) = one entry of a Gamma market's clobTokenIds.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketClobMidpoint({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketClobMidpoint({ token_id: '14940935985254400645996902276818598247231942791302218826999289776538227075176' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketClobMidpoint: Wrapper<Row[], PolymarketClobMidpointParams> = (params: WrapperParams = {}) => callFlat(CLOB_MIDPOINT_DEF, params);
@@ -153,8 +153,8 @@ const CLOB_PRICE_DEF: WrapperDef = {
  * @param params.token_id - `number | string` — Required. CLOB token id (uint256 as a decimal string) = one entry of a Gamma market's clobTokenIds.
  * @param params.side - `number | string` — Required. buy or sell.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketClobPrice({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketClobPrice({ side: 'buy', token_id: '14940935985254400645996902276818598247231942791302218826999289776538227075176' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketClobPrice: Wrapper<Row[], PolymarketClobPriceParams> = (params: WrapperParams = {}) => callFlat(CLOB_PRICE_DEF, params);
@@ -201,8 +201,8 @@ const GAMMA_EVENTS_DEF: WrapperDef = {
  * @param params.tag_slug - `number | string` — Filter events by tag slug (e.g. sports; see /tags).
  * @param params.offset - `number | string` — Row offset; offset=1 shifts the first row by one (verified 2026-10-06).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketGammaEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketGammaEvents({ closed: 'false', limit: '3', tag_slug: 'sports' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketGammaEvents: Wrapper<Row[], PolymarketGammaEventsParams> = (params: WrapperParams = {}) => callFlat(GAMMA_EVENTS_DEF, params);
@@ -233,8 +233,8 @@ const GAMMA_MARKET_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Gamma market id (from /markets).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketGammaMarket({ id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketGammaMarket({ id: '608565' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketGammaMarket: Wrapper<Row[], PolymarketGammaMarketParams> = (params: WrapperParams = {}) => callFlat(GAMMA_MARKET_DEF, params);
@@ -286,8 +286,8 @@ const GAMMA_MARKETS_DEF: WrapperDef = {
  * @param params.ascending - `number | string` — Sort direction (true/false).
  * @param params.offset - `number | string` — Row offset; offset=1 shifts the first row by one (verified 2026-10-06).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketGammaMarkets({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketGammaMarkets({ ascending: 'false', closed: 'false', limit: '3', order: 'volume24hr' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketGammaMarkets: Wrapper<Row[], PolymarketGammaMarketsParams> = (params: WrapperParams = {}) => callFlat(GAMMA_MARKETS_DEF, params);
@@ -324,8 +324,8 @@ const GAMMA_TAGS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size.
  * @param params.offset - `number | string` — Row offset; offset=1 shifts the first row by one (verified 2026-10-06).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketGammaTags({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketGammaTags({ limit: '3' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketGammaTags: Wrapper<Row[], PolymarketGammaTagsParams> = (params: WrapperParams = {}) => callFlat(GAMMA_TAGS_DEF, params);
@@ -356,8 +356,8 @@ const US_MARKET_BBO_DEF: WrapperDef = {
  *
  * @param params.slug - `number | string` — Exact Polymarket US market slug: the slug field of a /v1/markets row. A game's game-winner (moneyline) market is "aec-" + the Gamma event's usId (aec-nba-sa-sac-2026-11-06) and futures have their own (tec-mls-winner-2026-11-07-sea), so pass the listing's slug rather than building one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketUsMarketBbo({ slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketUsMarketBbo({ slug: 'tec-mls-winner-2026-11-07-sea' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketUsMarketBbo: Wrapper<Row[], PolymarketUsMarketBboParams> = (params: WrapperParams = {}) => callFlat(US_MARKET_BBO_DEF, params);
@@ -388,8 +388,8 @@ const US_MARKET_BOOK_DEF: WrapperDef = {
  *
  * @param params.slug - `number | string` — Exact Polymarket US market slug: the slug field of a /v1/markets row. A game's game-winner (moneyline) market is "aec-" + the Gamma event's usId (aec-nba-sa-sac-2026-11-06) and futures have their own (tec-mls-winner-2026-11-07-sea), so pass the listing's slug rather than building one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketUsMarketBook({ slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketUsMarketBook({ slug: 'tec-mls-winner-2026-11-07-sea' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketUsMarketBook: Wrapper<Row[], PolymarketUsMarketBookParams> = (params: WrapperParams = {}) => callFlat(US_MARKET_BOOK_DEF, params);
@@ -420,8 +420,8 @@ const US_MARKET_BY_ID_DEF: WrapperDef = {
  *
  * @param params.id - `number | string` — Polymarket US market id: the id field of a /v1/markets row (its own namespace, not a Gamma id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketUsMarketById({ id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketUsMarketById({ id: '7984' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketUsMarketById: Wrapper<Row[], PolymarketUsMarketByIdParams> = (params: WrapperParams = {}) => callFlat(US_MARKET_BY_ID_DEF, params);
@@ -452,8 +452,8 @@ const US_MARKET_BY_SLUG_DEF: WrapperDef = {
  *
  * @param params.slug - `number | string` — Exact Polymarket US market slug: the slug field of a /v1/markets row. A game's game-winner (moneyline) market is "aec-" + the Gamma event's usId (aec-nba-sa-sac-2026-11-06) and futures have their own (tec-mls-winner-2026-11-07-sea), so pass the listing's slug rather than building one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketUsMarketBySlug({ slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketUsMarketBySlug({ slug: 'tec-mls-winner-2026-11-07-sea' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketUsMarketBySlug: Wrapper<Row[], PolymarketUsMarketBySlugParams> = (params: WrapperParams = {}) => callFlat(US_MARKET_BY_SLUG_DEF, params);
@@ -484,8 +484,8 @@ const US_MARKET_SETTLEMENT_DEF: WrapperDef = {
  *
  * @param params.slug - `number | string` — Exact Polymarket US market slug: the slug field of a /v1/markets row. A game's game-winner (moneyline) market is "aec-" + the Gamma event's usId (aec-nba-sa-sac-2026-11-06) and futures have their own (tec-mls-winner-2026-11-07-sea), so pass the listing's slug rather than building one.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketUsMarketSettlement({ slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketUsMarketSettlement({ slug: 'aec-nba-sa-sac-2026-11-06' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketUsMarketSettlement: Wrapper<Row[], PolymarketUsMarketSettlementParams> = (params: WrapperParams = {}) => callFlat(US_MARKET_SETTLEMENT_DEF, params);
@@ -532,8 +532,8 @@ const US_MARKETS_DEF: WrapperDef = {
  * @param params.active - `number | string` — Filter active markets (true/false).
  * @param params.offset - `number | string` — Row offset; offset=1 shifts the page (verified 2026-11-18).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.odds.polymarketUsMarkets({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.odds.polymarketUsMarkets({ active: 'true', closed: 'false', limit: '3' });
  * @see https://js.sportsdataverse.org/docs/reference/odds#native-api--polymarket
  */
 export const polymarketUsMarkets: Wrapper<Row[], PolymarketUsMarketsParams> = (params: WrapperParams = {}) => callFlat(US_MARKETS_DEF, params);

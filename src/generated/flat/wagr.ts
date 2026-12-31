@@ -40,7 +40,7 @@ const COUNTRIES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://worldgolfranking2021api.wagr.com/api/wagr/getCountries`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.golf.wagrCountries({});
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
@@ -72,8 +72,8 @@ const EVENT_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `wagr_events`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrEvent({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrEvent({ event_id: 272227 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrEvent: Wrapper<Row[], WagrEventParams> = (params: WrapperParams = {}) => callFlat(EVENT_DEF, params);
@@ -104,8 +104,8 @@ const EVENT_RESULTS_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — Event id, from `wagr_events`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrEventResults({ event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrEventResults({ event_id: 272227 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrEventResults: Wrapper<Row[], WagrEventResultsParams> = (params: WrapperParams = {}) => callFlat(EVENT_RESULTS_DEF, params);
@@ -131,7 +131,7 @@ const EVENT_TYPES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://worldgolfranking2021api.wagr.com/api/wagr/getEventTypes`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.golf.wagrEventTypes({});
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
@@ -196,8 +196,8 @@ const EVENTS_DEF: WrapperDef = {
  * @param params.page - `number | string` — One page, counted from 1; omitted, every page.
  * @param params.page_size - `number | string` — Rows a page, with `page`; default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrEvents({ event_type: 5, gender: 'men', week: 40, year: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrEvents: Wrapper<Row[], WagrEventsParams> = (params: WrapperParams = {}) => callFlat(EVENTS_DEF, params);
@@ -242,8 +242,8 @@ const NUMBER_ONES_DEF: WrapperDef = {
  * @param params.page - `number | string` — Page, counted from 1; default `1`.
  * @param params.page_size - `number | string` — Rows a page; default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrNumberOnes({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrNumberOnes({ gender: 'women' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrNumberOnes: Wrapper<Row[], WagrNumberOnesParams> = (params: WrapperParams = {}) => callFlat(NUMBER_ONES_DEF, params);
@@ -275,8 +275,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Player id, from `wagr_rankings` or `wagr_event_results`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrPlayer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrPlayer({ player_id: 34568 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrPlayer: Wrapper<Row[], WagrPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -325,8 +325,8 @@ const PLAYER_EVENTS_DEF: WrapperDef = {
  * @param params.page - `number | string` — One page, counted from 1; omitted, every page.
  * @param params.page_size - `number | string` — Rows a page, with `page`; default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrPlayerEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrPlayerEvents({ events: '2025', player_id: 34568 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrPlayerEvents: Wrapper<Row[], WagrPlayerEventsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_EVENTS_DEF, params);
@@ -368,8 +368,8 @@ const PLAYER_RANKING_HISTORY_DEF: WrapperDef = {
  * @param params.first_year - `number | string` — First ranking year.
  * @param params.last_year - `number | string` — Last ranking year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrPlayerRankingHistory({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrPlayerRankingHistory({ first_year: 2026, last_year: 2026, player_id: 34568 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrPlayerRankingHistory: Wrapper<Row[], WagrPlayerRankingHistoryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RANKING_HISTORY_DEF, params);
@@ -429,8 +429,8 @@ const RANKINGS_DEF: WrapperDef = {
  * @param params.page - `number | string` — Page, counted from 1; default `1`.
  * @param params.page_size - `number | string` — Rows a page; default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrRankings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrRankings({ gender: 'women', page_size: 25 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrRankings: Wrapper<Row[], WagrRankingsParams> = (params: WrapperParams = {}) => callFlat(RANKINGS_DEF, params);
@@ -475,8 +475,8 @@ const TURNED_PRO_DEF: WrapperDef = {
  * @param params.page - `number | string` — Page, counted from 1; default `1`.
  * @param params.page_size - `number | string` — Rows a page; default `100`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.wagrTurnedPro({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.wagrTurnedPro({ gender: 'men', page_size: 25 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--world-amateur-golf-ranking
  */
 export const wagrTurnedPro: Wrapper<Row[], WagrTurnedProParams> = (params: WrapperParams = {}) => callFlat(TURNED_PRO_DEF, params);

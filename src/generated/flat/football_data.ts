@@ -37,8 +37,8 @@ const EXTRA_LEAGUE_DEF: WrapperDef = {
  *
  * @param params.country - `number | string` — Three-letter country code of an 'extra' league, e.g. BRA (Brazil); ARG, AUT, CHN, DNK, FIN, IRL, JPN, MEX, NOR, POL, ROU, RUS, SWE, SWZ, USA per new_leagues.php.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.footballDataExtraLeague({ country: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.footballDataExtraLeague({ country: 'BRA' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--football-datacouk
  */
 export const footballDataExtraLeague: Wrapper<Row[], FootballDataExtraLeagueParams> = (params: WrapperParams = {}) => callFlat(EXTRA_LEAGUE_DEF, params);
@@ -64,7 +64,7 @@ const FIXTURES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.football-data.co.uk/fixtures.csv`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.soccer.footballDataFixtures({});
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--football-datacouk
  */
@@ -100,8 +100,8 @@ const LEAGUE_SEASON_DEF: WrapperDef = {
  * @param params.season - `number | string` — Two-digit start and end years of the season, e.g. 2526 for 2025/26 (files go back to 9394).
  * @param params.div - `number | string` — Division code, e.g. E0 (Premier League); E1-E3, EC, SC0-SC3, D1, D2, I1, I2, SP1, SP2, F1, F2, N1, B1, P1, T1, G1 per matches.php.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.soccer.footballDataLeagueSeason({ season: '…', div: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.soccer.footballDataLeagueSeason({ div: 'E0', season: '2526' });
  * @see https://js.sportsdataverse.org/docs/soccer/reference/native#native-api--football-datacouk
  */
 export const footballDataLeagueSeason: Wrapper<Row[], FootballDataLeagueSeasonParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_SEASON_DEF, params);

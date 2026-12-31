@@ -52,8 +52,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  * @param params.competition - `number | string` — Required. The site's competition code, e.g. `ita2` or `ita2_ply`; `competition` in lnp_schedule.
  * @param params.game_id - `number | string` — Required. The site's game id within the season, e.g. `ita2_4`; `game_id` in lnp_schedule. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpBoxPlayers({ season: '…', competition: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpBoxPlayers({ competition: 'italega2', game_id: 'italega2_1', season: 2002 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpBoxPlayers: Wrapper<Row[], LnpBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -92,8 +92,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  * @param params.competition - `number | string` — Required. The site's competition code, e.g. `ita2` or `ita2_ply`; `competition` in lnp_schedule.
  * @param params.game_id - `number | string` — Required. The site's game id within the season, e.g. `ita2_4`; `game_id` in lnp_schedule. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpBoxTeams({ season: '…', competition: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpBoxTeams({ competition: 'italega2', game_id: 'italega2_1', season: 2002 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpBoxTeams: Wrapper<Row[], LnpBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -132,8 +132,8 @@ const GAME_DEF: WrapperDef = {
  * @param params.competition - `number | string` — Required. The site's competition code, e.g. `ita2` or `ita2_ply`; `competition` in lnp_schedule.
  * @param params.game_id - `number | string` — Required. The site's game id within the season, e.g. `ita2_4`; `game_id` in lnp_schedule. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpGame({ season: '…', competition: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpGame({ competition: 'italega2', game_id: 'italega2_1', season: 2002 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpGame: Wrapper<Row[], LnpGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -172,8 +172,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.competition - `number | string` — Required. The site's competition code, e.g. `ita2` or `ita2_ply`; `competition` in lnp_schedule.
  * @param params.game_id - `number | string` — Required. The site's game id within the season, e.g. `ita2_4`; `game_id` in lnp_schedule. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpPbp({ season: '…', competition: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpPbp({ competition: 'ita2', game_id: 'ita2_565', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpPbp: Wrapper<Row[], LnpPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -212,8 +212,8 @@ const PERIODS_DEF: WrapperDef = {
  * @param params.competition - `number | string` — Required. The site's competition code, e.g. `ita2` or `ita2_ply`; `competition` in lnp_schedule.
  * @param params.game_id - `number | string` — Required. The site's game id within the season, e.g. `ita2_4`; `game_id` in lnp_schedule. The game must be finished.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpPeriods({ season: '…', competition: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpPeriods({ competition: 'ita2', game_id: 'ita2_565', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpPeriods: Wrapper<Row[], LnpPeriodsParams> = (params: WrapperParams = {}) => callFlat(PERIODS_DEF, params);
@@ -244,8 +244,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. The site's player id, e.g. `A53578`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpPlayer({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpPlayer({ player_id: 'A53578' });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpPlayer: Wrapper<Row[], LnpPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -276,8 +276,8 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. The site's player id, e.g. `A53578`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpPlayerSeasons({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpPlayerSeasons({ player_id: 'A53578' });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpPlayerSeasons: Wrapper<Row[], LnpPlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
@@ -308,8 +308,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Required. The site's team id, e.g. 13088.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpRoster({ team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpRoster({ team_id: 13088 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpRoster: Wrapper<Row[], LnpRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -340,8 +340,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site lists 2002 (2001-02) on; an earlier year raises NoDataError. `lnp_runtime` sends the site's own code (`x2526`), so the example URL shows the year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpSchedule: Wrapper<Row[], LnpScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -376,8 +376,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site lists 2002 (2001-02) on; an earlier year raises NoDataError. `lnp_runtime` sends the site's own code (`x2526`), so the example URL shows the year.
  * @param params.competition - `number | string` — Required. The site's competition code, e.g. `ita2` or `ita2_ply`; `competition` in lnp_schedule.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.lnp.lnpStandings({ season: '…', competition: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.lnp.lnpStandings({ competition: 'ita2', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/lnp#native-api--lnp-italy-serie-a2
  */
 export const lnpStandings: Wrapper<Row[], LnpStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

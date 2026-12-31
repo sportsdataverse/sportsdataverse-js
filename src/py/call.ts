@@ -50,14 +50,17 @@ function tables(parsed: unknown): Record<string, unknown>[] | Record<string, Rec
   if (parsed instanceof DataFrame) return rows(parsed);
   return Object.fromEntries(Array.from(entries(parsed), ([k, f]) => [str(k), rows(f as DataFrame)]));
 }
+/** Python takes a proxy from an environment variable; here it is the transport's. */
+const PROXY_ADVICE = /set [A-Z_]+_PROXY to an http\(s\) proxy URL/;
 function translated(e: unknown, name: string): unknown {
+  if (e instanceof SdvError && PROXY_ADVICE.test(e.message)) e.message = e.message.replace(PROXY_ADVICE, 'send it through a proxy with configure({ transport })');
   if (e instanceof SdvError || !(e instanceof PyException)) return e;
   const text = redactSecrets(`${name}: ${str(e)}`);
   if (e instanceof ValueError) return new InvalidParameterError(text, { url: '', cause: e });
   return new SdvError(redactSecrets(`${name}: ${typeName(e)}: ${str(e)}`), { cause: e });
 }
 const snake = (s: string): string => s.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
-/** Not arguments of the endpoint: what this package reads itself. */
+/** What this package reads itself, unless the endpoint has an argument of that name (`lpga_stat_tables` has a `section`). */
 const CONTROLS = new Set(['parsed', 'section', 'headers']);
 
 export async function callPy(family: PyFamily, def: WrapperDef, params: Record<string, unknown>): Promise<unknown> {
@@ -67,7 +70,7 @@ export async function callPy(family: PyFamily, def: WrapperDef, params: Record<s
   const args: Record<string, unknown> = {};
   const query: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(params)) {
-    if (CONTROLS.has(k) || v === undefined) continue;
+    if (v === undefined || (CONTROLS.has(k) && !own.has(k))) continue;
     const n = own.has(k) ? k : snake(k);
     if (own.has(n)) args[n] = v;
     else query[k] = v; // sent as it is, like every other family's extra parameters
@@ -82,7 +85,7 @@ export async function callPy(family: PyFamily, def: WrapperDef, params: Record<s
     throw translated(e, name);
   }
   if (!params.parsed) return plain(raw);
-  return parsePy(family, def, raw, params.section as string | undefined);
+  return parsePy(family, def, raw, own.has('section') ? undefined : (params.section as string | undefined));
 }
 /** The family's own parser on a body; `section` picks one table of several. */
 export function parsePy(family: PyFamily, def: WrapperDef, raw: unknown, section?: string): unknown {

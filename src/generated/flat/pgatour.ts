@@ -64,8 +64,8 @@ const COURSE_STATS_DEF: WrapperDef = {
  *
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourCourseStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourCourseStats({ tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourCourseStats: Wrapper<Row[], PgatourCourseStatsParams> = (params: WrapperParams = {}) => callFlat(COURSE_STATS_DEF, params);
@@ -106,8 +106,8 @@ const FIELD_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.include_withdrawn - `boolean` — True to keep players who withdrew; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourField({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourField({ tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourField: Wrapper<Row[], PgatourFieldParams> = (params: WrapperParams = {}) => callFlat(FIELD_DEF, params);
@@ -147,8 +147,8 @@ const HOLE_BY_HOLE_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.round - `number | string` — Round number (1-4); omitted, the current round.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourHoleByHole({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourHoleByHole({ round: 4, tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourHoleByHole: Wrapper<Row[], PgatourHoleByHoleParams> = (params: WrapperParams = {}) => callFlat(HOLE_BY_HOLE_DEF, params);
@@ -193,8 +193,8 @@ const HOLE_DETAILS_DEF: WrapperDef = {
  * @param params.course_id - `number | string` — Course id as a string (course_id in pgatour_course_stats; leading zeros matter), e.g. '014'.
  * @param params.hole - `number | string` — Hole number (1-18).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourHoleDetails({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourHoleDetails({ course_id: '014', hole: 12, tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourHoleDetails: Wrapper<Row[], PgatourHoleDetailsParams> = (params: WrapperParams = {}) => callFlat(HOLE_DETAILS_DEF, params);
@@ -229,8 +229,8 @@ const LEADERBOARD_DEF: WrapperDef = {
  *
  * @param params.tournament_id - `number | string` — Tournament id (tournament_id in pgatour_schedule), e.g. R2026014.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourLeaderboard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourLeaderboard({ tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourLeaderboard: Wrapper<Row[], PgatourLeaderboardParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_DEF, params);
@@ -271,8 +271,8 @@ const LEADERBOARD_STATS_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.stats_type - `number | string` — PROBABILITY (win, top 10 and make-cut chances), STROKES_GAINED or ODDS. An event without that table answers no rows; default `PROBABILITY`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourLeaderboardStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourLeaderboardStats({ stats_type: 'PROBABILITY', tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourLeaderboardStats: Wrapper<Row[], PgatourLeaderboardStatsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_STATS_DEF, params);
@@ -307,8 +307,8 @@ const PAST_CHAMPIONS_DEF: WrapperDef = {
  *
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourPastChampions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourPastChampions({ tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourPastChampions: Wrapper<Row[], PgatourPastChampionsParams> = (params: WrapperParams = {}) => callFlat(PAST_CHAMPIONS_DEF, params);
@@ -348,8 +348,8 @@ const PAST_RESULTS_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — Tournament id of any edition, e.g. R2026014.
  * @param params.year - `number | string` — Edition season, e.g. 2025 (sent as the API's five-digit 20250; a five-digit value is sent as given). Omitted, the edition in tournament_id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourPastResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourPastResults({ tournament_id: 'R2026014', year: 2025 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourPastResults: Wrapper<Row[], PgatourPastResultsParams> = (params: WrapperParams = {}) => callFlat(PAST_RESULTS_DEF, params);
@@ -384,8 +384,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — PGA TOUR player id, e.g. 28237.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourPlayer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourPlayer({ player_id: '28237' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourPlayer: Wrapper<Row[], PgatourPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -426,8 +426,8 @@ const PLAYER_DIRECTORY_DEF: WrapperDef = {
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.active - `boolean` — True for active players only; omitted, every player in the directory.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourPlayerDirectory({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourPlayerDirectory({ tour_code: 'R' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourPlayerDirectory: Wrapper<Row[], PgatourPlayerDirectoryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DIRECTORY_DEF, params);
@@ -468,8 +468,8 @@ const PLAYER_RESULTS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — PGA TOUR player id, e.g. 28237.
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourPlayerResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourPlayerResults({ player_id: '28237', tour_code: 'R' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourPlayerResults: Wrapper<Row[], PgatourPlayerResultsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RESULTS_DEF, params);
@@ -510,8 +510,8 @@ const PRIORITY_RANKING_DEF: WrapperDef = {
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.year - `number | string` — Season year, e.g. 2026; omitted, the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourPriorityRanking({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourPriorityRanking({ tour_code: 'H', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourPriorityRanking: Wrapper<Row[], PgatourPriorityRankingParams> = (params: WrapperParams = {}) => callFlat(PRIORITY_RANKING_DEF, params);
@@ -552,8 +552,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.year - `number | string` — Season year, e.g. 2026; omitted, the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourSchedule({ tour_code: 'R', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourSchedule: Wrapper<Row[], PgatourScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -589,8 +589,8 @@ const SCHEDULE_YEARS_DEF: WrapperDef = {
  *
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourScheduleYears({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourScheduleYears({ tour_code: 'R' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourScheduleYears: Wrapper<Row[], PgatourScheduleYearsParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_YEARS_DEF, params);
@@ -630,8 +630,8 @@ const SCORECARD_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.player_id - `number | string` — PGA TOUR player id (player_id in pgatour_leaderboard), e.g. 28237.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourScorecard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourScorecard({ player_id: '28237', tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourScorecard: Wrapper<Row[], PgatourScorecardParams> = (params: WrapperParams = {}) => callFlat(SCORECARD_DEF, params);
@@ -671,8 +671,8 @@ const SCORECARD_STATS_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.player_id - `number | string` — PGA TOUR player id, e.g. 28237.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourScorecardStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourScorecardStats({ player_id: '28237', tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourScorecardStats: Wrapper<Row[], PgatourScorecardStatsParams> = (params: WrapperParams = {}) => callFlat(SCORECARD_STATS_DEF, params);
@@ -717,8 +717,8 @@ const SHOT_DETAILS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — PGA TOUR player id, e.g. 59095.
  * @param params.round - `number | string` — Round number (1-4).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourShotDetails({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourShotDetails({ player_id: '59095', round: 4, tournament_id: 'R2026006' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourShotDetails: Wrapper<Row[], PgatourShotDetailsParams> = (params: WrapperParams = {}) => callFlat(SHOT_DETAILS_DEF, params);
@@ -759,8 +759,8 @@ const STAT_CATALOG_DEF: WrapperDef = {
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.year - `number | string` — Season year; omitted, the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourStatCatalog({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourStatCatalog({ tour_code: 'R', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourStatCatalog: Wrapper<Row[], PgatourStatCatalogParams> = (params: WrapperParams = {}) => callFlat(STAT_CATALOG_DEF, params);
@@ -806,8 +806,8 @@ const STAT_DETAILS_DEF: WrapperDef = {
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.year - `number | string` — Season year; omitted, the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourStatDetails({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourStatDetails({ stat_id: '120', tour_code: 'R', year: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourStatDetails: Wrapper<Row[], PgatourStatDetailsParams> = (params: WrapperParams = {}) => callFlat(STAT_DETAILS_DEF, params);
@@ -842,8 +842,8 @@ const TEE_TIMES_DEF: WrapperDef = {
  *
  * @param params.tournament_id - `number | string` — Tournament id, e.g. R2026014.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourTeeTimes({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourTeeTimes({ tournament_id: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourTeeTimes: Wrapper<Row[], PgatourTeeTimesParams> = (params: WrapperParams = {}) => callFlat(TEE_TIMES_DEF, params);
@@ -890,8 +890,8 @@ const TOUR_CUP_DEF: WrapperDef = {
  * @param params.cup_id - `number | string` — Points race id, as a string (leading zeros matter); 02671 (the default) is the FedExCup, 02698 the FedExCup Fall. Another tour needs its own id, such as 193 (Champions, Charles Schwab Cup) or 02668 (Korn Ferry points list); pgatour_tour_cups lists them. Another tour needs its own id, such as 193 (Champions, Charles Schwab Cup) or 02668 (Korn Ferry points list); pgatour_tour_cups lists them; default `02671`.
  * @param params.year - `number | string` — Season year; omitted, the current season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourTourCup({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourTourCup({ tour_code: 'R', year: 2025 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourTourCup: Wrapper<Row[], PgatourTourCupParams> = (params: WrapperParams = {}) => callFlat(TOUR_CUP_DEF, params);
@@ -927,8 +927,8 @@ const TOUR_CUPS_DEF: WrapperDef = {
  *
  * @param params.tour_code - `number | string` — Tour code (R PGA TOUR, S PGA TOUR Champions, H Korn Ferry Tour, Y PGA TOUR Americas); default `R`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourTourCups({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourTourCups({ tour_code: 'S' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourTourCups: Wrapper<Row[], PgatourTourCupsParams> = (params: WrapperParams = {}) => callFlat(TOUR_CUPS_DEF, params);
@@ -963,8 +963,8 @@ const TOURNAMENTS_DEF: WrapperDef = {
  *
  * @param params.tournament_ids - `number | string | ReadonlyArray<number | string>` — Tournament id, or a list of them (tournament_id in pgatour_schedule), e.g. R2026014.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourTournaments({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourTournaments({ tournament_ids: 'R2026014' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourTournaments: Wrapper<Row[], PgatourTournamentsParams> = (params: WrapperParams = {}) => callFlat(TOURNAMENTS_DEF, params);
@@ -1004,8 +1004,8 @@ const UNIVERSITY_POINTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Graduating class, e.g. 2026 (from 2024); omitted, the latest class.
  * @param params.week - `number | string` — Week number of the list, as the tour counts them; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourUniversityPoints({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourUniversityPoints({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourUniversityPoints: Wrapper<Row[], PgatourUniversityPointsParams> = (params: WrapperParams = {}) => callFlat(UNIVERSITY_POINTS_DEF, params);
@@ -1045,8 +1045,8 @@ const UNIVERSITY_RANKING_DEF: WrapperDef = {
  * @param params.year - `number | string` — Graduating class, e.g. 2027 (from 2021); omitted, the current class.
  * @param params.week - `number | string` — Week number of the list, as the tour counts them; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourUniversityRanking({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourUniversityRanking({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourUniversityRanking: Wrapper<Row[], PgatourUniversityRankingParams> = (params: WrapperParams = {}) => callFlat(UNIVERSITY_RANKING_DEF, params);
@@ -1086,8 +1086,8 @@ const UNIVERSITY_RESULTS_DEF: WrapperDef = {
  * @param params.year - `number | string` — Graduating class, e.g. 2027 (from 2021); omitted, the current class.
  * @param params.week - `number | string` — Week number of the list, as the tour counts them; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.pgatourUniversityResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.pgatourUniversityResults({ year: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--pga-tour-graphql-api
  */
 export const pgatourUniversityResults: Wrapper<Row[], PgatourUniversityResultsParams> = (params: WrapperParams = {}) => callFlat(UNIVERSITY_RESULTS_DEF, params);

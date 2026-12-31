@@ -65,8 +65,8 @@ const ATHLETE_CAREER_DEF: WrapperDef = {
  * @param params.athlete_uuid - `number | string` — Required. Athlete uuid.
  * @param params.master_site_instance_id - `number | string` — Site instance (dbl1_dbl). No effect in the drop-one probe.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityAthleteCareer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityAthleteCareer({ athlete_uuid: 'dpu0901c0t', master_site_instance_id: 'dbl1_dbl' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityAthleteCareer: Wrapper<Row[], SportalityAthleteCareerParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_CAREER_DEF, params);
@@ -97,8 +97,8 @@ const ATHLETE_DETAILS_DEF: WrapperDef = {
  *
  * @param params.athlete_uuid - `number | string` — Athlete uuid: roster `players[].uuid` or stats-info `stats[].info.uuid`. Key space: platform athlete uuids (not the Genius person id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityAthleteDetails({ athlete_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityAthleteDetails({ athlete_uuid: 'dpu0901c0t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityAthleteDetails: Wrapper<Row[], SportalityAthleteDetailsParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_DETAILS_DEF, params);
@@ -135,8 +135,8 @@ const ATHLETE_PROFILE_DEF: WrapperDef = {
  * @param params.athlete_uuid - `number | string` — Required. Athlete uuid.
  * @param params.master_site_instance_id - `number | string` — Site instance (dbl1_dbl). No effect in the drop-one probe.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityAthleteProfile({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityAthleteProfile({ athlete_uuid: 'dpu0901c0t', master_site_instance_id: 'dbl1_dbl' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityAthleteProfile: Wrapper<Row[], SportalityAthleteProfileParams> = (params: WrapperParams = {}) => callFlat(ATHLETE_PROFILE_DEF, params);
@@ -167,8 +167,8 @@ const BOXSCORE_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid: `gameInfo[].uuid` of the schedule (10 lowercase letters and digits). Key space: platform game uuids; the Genius match id is `extId` / `gameSourceId` in the body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityBoxscore({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityBoxscore({ game_uuid: 'c4hh5nig6t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityBoxscore: Wrapper<Row[], SportalityBoxscoreParams> = (params: WrapperParams = {}) => callFlat(BOXSCORE_DEF, params);
@@ -199,8 +199,8 @@ const GAME_HEADER_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid: `gameInfo[].uuid` of the schedule (10 lowercase letters and digits). Key space: platform game uuids; the Genius match id is `extId` / `gameSourceId` in the body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityGameHeader({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityGameHeader({ game_uuid: 'c4hh5nig6t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityGameHeader: Wrapper<Row[], SportalityGameHeaderParams> = (params: WrapperParams = {}) => callFlat(GAME_HEADER_DEF, params);
@@ -231,8 +231,8 @@ const GAME_OVERVIEW_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid: `gameInfo[].uuid` of the schedule (10 lowercase letters and digits). Key space: platform game uuids; the Genius match id is `extId` / `gameSourceId` in the body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityGameOverview({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityGameOverview({ game_uuid: 'c4hh5nig6t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityGameOverview: Wrapper<Row[], SportalityGameOverviewParams> = (params: WrapperParams = {}) => callFlat(GAME_OVERVIEW_DEF, params);
@@ -263,8 +263,8 @@ const GAME_SUMMARY_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid: `gameInfo[].uuid` of the schedule (10 lowercase letters and digits). Key space: platform game uuids; the Genius match id is `extId` / `gameSourceId` in the body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityGameSummary({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityGameSummary({ game_uuid: 'c4hh5nig6t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityGameSummary: Wrapper<Row[], SportalityGameSummaryParams> = (params: WrapperParams = {}) => callFlat(GAME_SUMMARY_DEF, params);
@@ -302,7 +302,7 @@ const LAST_GAME_DAY_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (the league season) or finals (the playoffs, Slutspil); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.dbl.sportalityLastGameDay({});
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
@@ -329,7 +329,7 @@ const LAYOUT_INFO_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.basketligaen.dk/api/statistics-v2/layout-info`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.dbl.sportalityLayoutInfo({});
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
@@ -368,7 +368,7 @@ const NEXT_GAME_DAY_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (the league season) or finals (the playoffs, Slutspil); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.dbl.sportalityNextGameDay({});
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
@@ -400,8 +400,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid: `gameInfo[].uuid` of the schedule (10 lowercase letters and digits). Key space: platform game uuids; the Genius match id is `extId` / `gameSourceId` in the body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityPbp({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityPbp({ game_uuid: 'c4hh5nig6t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityPbp: Wrapper<Row[], SportalityPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -432,8 +432,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid: `gameInfo[].uuid` of the schedule (10 lowercase letters and digits). Key space: platform game uuids; the Genius match id is `extId` / `gameSourceId` in the body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityPlayerBox({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityPlayerBox({ game_uuid: 'c4hh5nig6t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityPlayerBox: Wrapper<Row[], SportalityPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -478,8 +478,8 @@ const PLAYER_H2H_DEF: WrapperDef = {
  * @param params.away_team_uuid - `number | string` — Away team uuid of the game.
  * @param params.game_uuid - `number | string` — Game uuid; selects the game whose box-score lines the head-to-head carries.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityPlayerH2h({ ssgt_uuid: '…', home_team_uuid: '…', away_team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityPlayerH2h({ away_team_uuid: 'gvvuxe9ysw', game_uuid: 'c4hh5nig6t', home_team_uuid: 'rfo82vr830', ssgt_uuid: 'xs07bd3fmp' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityPlayerH2h: Wrapper<Row[], SportalityPlayerH2hParams> = (params: WrapperParams = {}) => callFlat(PLAYER_H2H_DEF, params);
@@ -526,8 +526,8 @@ const POST_GAME_TEAM_STATS_DEF: WrapperDef = {
  * @param params.home_team_uuid - `number | string` — Required. Home team uuid; without it the home side comes back blank.
  * @param params.away_team_uuid - `number | string` — Required. Away team uuid; without it the away side comes back blank.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityPostGameTeamStats({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityPostGameTeamStats({ away_team_uuid: 'gvvuxe9ysw', game_uuid: 'c4hh5nig6t', home_team_uuid: 'rfo82vr830', ssgt_uuid: 'xs07bd3fmp' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityPostGameTeamStats: Wrapper<Row[], SportalityPostGameTeamStatsParams> = (params: WrapperParams = {}) => callFlat(POST_GAME_TEAM_STATS_DEF, params);
@@ -558,8 +558,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.team_uuid - `number | string` — Team uuid: `homeTeamInfo.uuid` / `awayTeamInfo.uuid` in the schedule or `teamList[].uuid`. Key space: platform team uuids (not the numeric Genius team id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityRoster({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityRoster({ team_uuid: 'rfo82vr830' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityRoster: Wrapper<Row[], SportalityRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -597,8 +597,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025/26). Mapped to the provider's ssgt through /statistics-v2/layout-info (Basketligaen 2002/03 on); a season it does not list raises NoDataError.
  * @param params.game_type - `number | string` — Game type: regular (the league season) or finals (the playoffs, Slutspil); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalitySchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalitySchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalitySchedule: Wrapper<Row[], SportalityScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -656,8 +656,8 @@ const SITES_DEF: WrapperDef = {
  *
  * @param params.ssgt_uuid - `number | string` — ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season. Directory: `/statistics-v2/layout-info` `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalitySites({ ssgt_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalitySites({ ssgt_uuid: '34' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalitySites: Wrapper<Row[], SportalitySitesParams> = (params: WrapperParams = {}) => callFlat(SITES_DEF, params);
@@ -688,8 +688,8 @@ const SSGT_PROVIDER_DEF: WrapperDef = {
  *
  * @param params.ssgt_uuid - `number | string` — ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season. Directory: `/statistics-v2/layout-info` `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalitySsgtProvider({ ssgt_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalitySsgtProvider({ ssgt_uuid: 'xs07bd3fmp' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalitySsgtProvider: Wrapper<Row[], SportalitySsgtProviderParams> = (params: WrapperParams = {}) => callFlat(SSGT_PROVIDER_DEF, params);
@@ -720,8 +720,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.ssgt_uuid - `number | string` — ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season. Directory: `/statistics-v2/layout-info` `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityStandings({ ssgt_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityStandings({ ssgt_uuid: 'xs07bd3fmp' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityStandings: Wrapper<Row[], SportalityStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -767,8 +767,8 @@ const STATS_INFO_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025/26). Mapped to the provider's ssgt through /statistics-v2/layout-info (Basketligaen 2002/03 on); a season it does not list raises NoDataError.
  * @param params.game_type - `number | string` — Game type: regular (the league season) or finals (the playoffs, Slutspil); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityStatsInfo({ module: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityStatsInfo({ module: 'players_summary', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityStatsInfo: Wrapper<Row[], SportalityStatsInfoParams> = (params: WrapperParams = {}) => callFlat(STATS_INFO_DEF, params);
@@ -799,8 +799,8 @@ const TEAM_DEF: WrapperDef = {
  *
  * @param params.team_uuid - `number | string` — Team uuid: `homeTeamInfo.uuid` / `awayTeamInfo.uuid` in the schedule or `teamList[].uuid`. Key space: platform team uuids (not the numeric Genius team id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityTeam({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityTeam({ team_uuid: 'rfo82vr830' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityTeam: Wrapper<Row[], SportalityTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
@@ -831,8 +831,8 @@ const TEAM_PLAYED_GAMES_DEF: WrapperDef = {
  *
  * @param params.team_uuid - `number | string` — Team uuid: `homeTeamInfo.uuid` / `awayTeamInfo.uuid` in the schedule or `teamList[].uuid`. Key space: platform team uuids (not the numeric Genius team id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityTeamPlayedGames({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityTeamPlayedGames({ team_uuid: 'rfo82vr830' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityTeamPlayedGames: Wrapper<Row[], SportalityTeamPlayedGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYED_GAMES_DEF, params);
@@ -863,8 +863,8 @@ const TEAM_STATS_DEF: WrapperDef = {
  *
  * @param params.game_uuid - `number | string` — Game uuid: `gameInfo[].uuid` of the schedule (10 lowercase letters and digits). Key space: platform game uuids; the Genius match id is `extId` / `gameSourceId` in the body.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityTeamStats({ game_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityTeamStats({ game_uuid: 'c4hh5nig6t' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityTeamStats: Wrapper<Row[], SportalityTeamStatsParams> = (params: WrapperParams = {}) => callFlat(TEAM_STATS_DEF, params);
@@ -895,8 +895,8 @@ const TEAM_UPCOMING_GAMES_DEF: WrapperDef = {
  *
  * @param params.team_uuid - `number | string` — Team uuid: `homeTeamInfo.uuid` / `awayTeamInfo.uuid` in the schedule or `teamList[].uuid`. Key space: platform team uuids (not the numeric Genius team id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.dbl.sportalityTeamUpcomingGames({ team_uuid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.dbl.sportalityTeamUpcomingGames({ team_uuid: 'rfo82vr830' });
  * @see https://js.sportsdataverse.org/docs/reference/dbl#native-api--basketligaen-denmark-sportality
  */
 export const sportalityTeamUpcomingGames: Wrapper<Row[], SportalityTeamUpcomingGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_UPCOMING_GAMES_DEF, params);

@@ -68,8 +68,8 @@ const CAR_DATA_DEF: WrapperDef = {
  * @param params.start - `number | string` — Only rows from this time on, ISO 8601 in UTC.
  * @param params.end - `number | string` — Only rows up to this time, ISO 8601 in UTC.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1CarData({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1CarData({ driver_number: 4, end: '2025-12-07T13:05:05', session_key: 9839, start: '2025-12-07T13:05:00' });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1CarData: Wrapper<Row[], Openf1CarDataParams> = (params: WrapperParams = {}) => callFlat(CAR_DATA_DEF, params);
@@ -106,8 +106,8 @@ const CHAMPIONSHIP_DRIVERS_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1ChampionshipDrivers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1ChampionshipDrivers({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1ChampionshipDrivers: Wrapper<Row[], Openf1ChampionshipDriversParams> = (params: WrapperParams = {}) => callFlat(CHAMPIONSHIP_DRIVERS_DEF, params);
@@ -144,8 +144,8 @@ const CHAMPIONSHIP_TEAMS_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.team_name - `number | string` — Name of the team, such as McLaren.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1ChampionshipTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1ChampionshipTeams({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1ChampionshipTeams: Wrapper<Row[], Openf1ChampionshipTeamsParams> = (params: WrapperParams = {}) => callFlat(CHAMPIONSHIP_TEAMS_DEF, params);
@@ -182,8 +182,8 @@ const DRIVERS_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Drivers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Drivers({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Drivers: Wrapper<Row[], Openf1DriversParams> = (params: WrapperParams = {}) => callFlat(DRIVERS_DEF, params);
@@ -230,8 +230,8 @@ const INTERVALS_DEF: WrapperDef = {
  * @param params.start - `number | string` — Only rows from this time on, ISO 8601 in UTC.
  * @param params.end - `number | string` — Only rows up to this time, ISO 8601 in UTC.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Intervals({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Intervals({ driver_number: 4, session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Intervals: Wrapper<Row[], Openf1IntervalsParams> = (params: WrapperParams = {}) => callFlat(INTERVALS_DEF, params);
@@ -273,8 +273,8 @@ const LAPS_DEF: WrapperDef = {
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.lap_number - `number | string` — Only this lap.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Laps({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Laps({ driver_number: 4, session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Laps: Wrapper<Row[], Openf1LapsParams> = (params: WrapperParams = {}) => callFlat(LAPS_DEF, params);
@@ -321,8 +321,8 @@ const LOCATION_DEF: WrapperDef = {
  * @param params.start - `number | string` — Only rows from this time on, ISO 8601 in UTC.
  * @param params.end - `number | string` — Only rows up to this time, ISO 8601 in UTC.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Location({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Location({ driver_number: 4, end: '2025-12-07T13:05:05', session_key: 9839, start: '2025-12-07T13:05:00' });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Location: Wrapper<Row[], Openf1LocationParams> = (params: WrapperParams = {}) => callFlat(LOCATION_DEF, params);
@@ -364,8 +364,8 @@ const MEETINGS_DEF: WrapperDef = {
  * @param params.meeting_key - `number | string` — OpenF1 race weekend id from `openf1_meetings()`, or `latest`.
  * @param params.country_name - `number | string` — Country in English, such as Singapore.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Meetings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Meetings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Meetings: Wrapper<Row[], Openf1MeetingsParams> = (params: WrapperParams = {}) => callFlat(MEETINGS_DEF, params);
@@ -407,8 +407,8 @@ const OVERTAKES_DEF: WrapperDef = {
  * @param params.overtaking_driver_number - `number | string` — Car number of the driver who gained the place.
  * @param params.overtaken_driver_number - `number | string` — Car number of the driver who lost it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Overtakes({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Overtakes({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Overtakes: Wrapper<Row[], Openf1OvertakesParams> = (params: WrapperParams = {}) => callFlat(OVERTAKES_DEF, params);
@@ -445,8 +445,8 @@ const PIT_STOPS_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1PitStops({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1PitStops({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1PitStops: Wrapper<Row[], Openf1PitStopsParams> = (params: WrapperParams = {}) => callFlat(PIT_STOPS_DEF, params);
@@ -483,8 +483,8 @@ const POSITIONS_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Positions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Positions({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Positions: Wrapper<Row[], Openf1PositionsParams> = (params: WrapperParams = {}) => callFlat(POSITIONS_DEF, params);
@@ -531,8 +531,8 @@ const RACE_CONTROL_DEF: WrapperDef = {
  * @param params.flag - `number | string` — Flag, such as `YELLOW`, `RED` or `CHEQUERED`.
  * @param params.category - `number | string` — Category, such as `Flag`, `SafetyCar` or `CarEvent`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1RaceControl({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1RaceControl({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1RaceControl: Wrapper<Row[], Openf1RaceControlParams> = (params: WrapperParams = {}) => callFlat(RACE_CONTROL_DEF, params);
@@ -569,8 +569,8 @@ const SESSION_RESULT_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1SessionResult({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1SessionResult({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1SessionResult: Wrapper<Row[], Openf1SessionResultParams> = (params: WrapperParams = {}) => callFlat(SESSION_RESULT_DEF, params);
@@ -622,8 +622,8 @@ const SESSIONS_DEF: WrapperDef = {
  * @param params.session_name - `number | string` — Name of the session, such as `Practice 1`, `Qualifying`, `Sprint` or `Race`.
  * @param params.country_name - `number | string` — Country in English, such as Singapore.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Sessions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Sessions({ season: 2025, session_name: 'Race' });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Sessions: Wrapper<Row[], Openf1SessionsParams> = (params: WrapperParams = {}) => callFlat(SESSIONS_DEF, params);
@@ -660,8 +660,8 @@ const STARTING_GRID_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 id of the qualifying session, not of the race.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1StartingGrid({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1StartingGrid({ session_key: 9835 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1StartingGrid: Wrapper<Row[], Openf1StartingGridParams> = (params: WrapperParams = {}) => callFlat(STARTING_GRID_DEF, params);
@@ -698,8 +698,8 @@ const STINTS_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Stints({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Stints({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Stints: Wrapper<Row[], Openf1StintsParams> = (params: WrapperParams = {}) => callFlat(STINTS_DEF, params);
@@ -736,8 +736,8 @@ const TEAM_RADIO_DEF: WrapperDef = {
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.driver_number - `number | string` — Car number of the driver.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1TeamRadio({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1TeamRadio({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1TeamRadio: Wrapper<Row[], Openf1TeamRadioParams> = (params: WrapperParams = {}) => callFlat(TEAM_RADIO_DEF, params);
@@ -769,8 +769,8 @@ const WEATHER_DEF: WrapperDef = {
  *
  * @param params.session_key - `number | string` — OpenF1 session id from `openf1_sessions()`, or `latest`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.f1.openf1Weather({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.f1.openf1Weather({ session_key: 9839 });
  * @see https://js.sportsdataverse.org/docs/reference/f1#native-api--openf1-api
  */
 export const openf1Weather: Wrapper<Row[], Openf1WeatherParams> = (params: WrapperParams = {}) => callFlat(WEATHER_DEF, params);

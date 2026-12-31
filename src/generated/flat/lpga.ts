@@ -59,8 +59,8 @@ const PAST_WINNERS_DEF: WrapperDef = {
  * @param params.count - `number | string` — Editions to return, latest first; default `100`.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaPastWinners({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaPastWinners({ count: 10, tournament_code: 'CMET' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaPastWinners: Wrapper<Row[], LpgaPastWinnersParams> = (params: WrapperParams = {}) => callFlat(PAST_WINNERS_DEF, params);
@@ -98,8 +98,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.profile - `number | string` — Profile address, the `profile` column of `lpga_results` or `lpga_stats`.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaPlayer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaPlayer({ profile: '/athletes/jeeno-thitikul/99069/overview' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaPlayer: Wrapper<Row[], LpgaPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -142,8 +142,8 @@ const PLAYER_RESULTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaPlayerResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaPlayerResults({ player_id: 99069, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaPlayerResults: Wrapper<Row[], LpgaPlayerResultsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RESULTS_DEF, params);
@@ -181,8 +181,8 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Player id, from `lpga_results` or `lpga_stats`.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaPlayerSeasons({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaPlayerSeasons({ player_id: 99069 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaPlayerSeasons: Wrapper<Row[], LpgaPlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
@@ -225,8 +225,8 @@ const RESULTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY); omitted, the latest edition.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaResults({ season: 2026, tournament_code: 'CMET' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaResults: Wrapper<Row[], LpgaResultsParams> = (params: WrapperParams = {}) => callFlat(RESULTS_DEF, params);
@@ -274,8 +274,8 @@ const ROUND_STATS_DEF: WrapperDef = {
  * @param params.round - `number | string` — Round number; omitted, every round.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaRoundStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaRoundStats({ entry_id: 208960, tournament_id: 2026077 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaRoundStats: Wrapper<Row[], LpgaRoundStatsParams> = (params: WrapperParams = {}) => callFlat(ROUND_STATS_DEF, params);
@@ -319,8 +319,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.state - `number | string` — Part of the season: `all`, `past` or `upcoming`; default `all`.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaSchedule: Wrapper<Row[], LpgaScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -368,8 +368,8 @@ const SCORECARD_DEF: WrapperDef = {
  * @param params.round - `number | string` — Round number; omitted, every round.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaScorecard({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaScorecard({ entry_id: 208960, tournament_id: 2026077 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaScorecard: Wrapper<Row[], LpgaScorecardParams> = (params: WrapperParams = {}) => callFlat(SCORECARD_DEF, params);
@@ -407,8 +407,8 @@ const STAT_TABLES_DEF: WrapperDef = {
  * @param params.section - `number | string` — Statistics section: `strokes_gained`, `putting`, `driving`, `approach_the_green`, `around_the_green`, `scoring`, `money_and_finishes` or `points`.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaStatTables({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaStatTables({ section: 'scoring' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaStatTables: Wrapper<Row[], LpgaStatTablesParams> = (params: WrapperParams = {}) => callFlat(STAT_TABLES_DEF, params);
@@ -446,8 +446,8 @@ const STAT_TOURNAMENTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaStatTournaments({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaStatTournaments({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaStatTournaments: Wrapper<Row[], LpgaStatTournamentsParams> = (params: WrapperParams = {}) => callFlat(STAT_TOURNAMENTS_DEF, params);
@@ -495,8 +495,8 @@ const STATS_DEF: WrapperDef = {
  * @param params.tournament_id - `number | string` — Tournament id, from `lpga_stat_tournaments`; omitted, the whole season.
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaStats({ season: 2026, table_id: '299e3094-a7ec-40a9-8ace-7b2721af6e02' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaStats: Wrapper<Row[], LpgaStatsParams> = (params: WrapperParams = {}) => callFlat(STATS_DEF, params);
@@ -539,8 +539,8 @@ const TOURNAMENT_INFO_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.tour - `number | string` — Tour: `lpga` or `epson`; default `lpga`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.lpgaTournamentInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.lpgaTournamentInfo({ season: 2026, tournament_code: 'CMET' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--lpga-and-epson-tour-site-data
  */
 export const lpgaTournamentInfo: Wrapper<Row[], LpgaTournamentInfoParams> = (params: WrapperParams = {}) => callFlat(TOURNAMENT_INFO_DEF, params);

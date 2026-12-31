@@ -48,8 +48,8 @@ const COACHES_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo; omitted, every team.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsCoaches({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsCoaches({ team_id: '1400' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsCoaches: Wrapper<Row[], NflNgsTrendsCoachesParams> = (params: WrapperParams = {}) => callFlat(COACHES_DEF, params);
@@ -86,8 +86,8 @@ const INSIGHTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo; omitted, the newest for the league.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsInsights({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsInsights({ season: 2023 });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsInsights: Wrapper<Row[], NflNgsTrendsInsightsParams> = (params: WrapperParams = {}) => callFlat(INSIGHTS_DEF, params);
@@ -119,8 +119,8 @@ const LEAGUE_CHANGES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsLeagueChanges({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsLeagueChanges({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsLeagueChanges: Wrapper<Row[], NflNgsTrendsLeagueChangesParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_CHANGES_DEF, params);
@@ -152,8 +152,8 @@ const LEAGUE_TENDENCIES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsLeagueTendencies({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsLeagueTendencies({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsLeagueTendencies: Wrapper<Row[], NflNgsTrendsLeagueTendenciesParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_TENDENCIES_DEF, params);
@@ -190,8 +190,8 @@ const METRIC_TEAMS_DEF: WrapperDef = {
  * @param params.metric - `number | string` — Tendency to rank teams by, e.g. `motion` or `blitzRate`; the `metric` column of `nfl_ngs_trends_league_tendencies` lists them (`tempo` has no ranking here).
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsMetricTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsMetricTeams({ metric: 'motion', season: 2025 });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsMetricTeams: Wrapper<Row[], NflNgsTrendsMetricTeamsParams> = (params: WrapperParams = {}) => callFlat(METRIC_TEAMS_DEF, params);
@@ -228,8 +228,8 @@ const PLAYOFF_ODDS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season, from 2019; omitted, the season in progress. NFL.com has no odds for 2018 or 2020.
  * @param params.conference - `number | string` — `AFC` or `NFC`; omitted, both.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsPlayoffOdds({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsPlayoffOdds({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsPlayoffOdds: Wrapper<Row[], NflNgsTrendsPlayoffOddsParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_ODDS_DEF, params);
@@ -266,8 +266,8 @@ const SIMILAR_TEAMS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsSimilarTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsSimilarTeams({ season: 2025, team_id: '0610' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsSimilarTeams: Wrapper<Row[], NflNgsTrendsSimilarTeamsParams> = (params: WrapperParams = {}) => callFlat(SIMILAR_TEAMS_DEF, params);
@@ -304,8 +304,8 @@ const TEAM_GAMES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsTeamGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsTeamGames({ season: 2025, team_id: '0610' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsTeamGames: Wrapper<Row[], NflNgsTrendsTeamGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_GAMES_DEF, params);
@@ -342,8 +342,8 @@ const TEAM_METRIC_HISTORY_DEF: WrapperDef = {
  * @param params.metric - `number | string` — Tendency to rank teams by, e.g. `motion` or `blitzRate`; the `metric` column of `nfl_ngs_trends_league_tendencies` lists them (`tempo` has no ranking here).
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsTeamMetricHistory({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsTeamMetricHistory({ metric: 'motion', team_id: '0610' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsTeamMetricHistory: Wrapper<Row[], NflNgsTrendsTeamMetricHistoryParams> = (params: WrapperParams = {}) => callFlat(TEAM_METRIC_HISTORY_DEF, params);
@@ -380,8 +380,8 @@ const TEAM_SEASON_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsTeamSeason({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsTeamSeason({ season: 2025, team_id: '0610' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsTeamSeason: Wrapper<Row[], NflNgsTrendsTeamSeasonParams> = (params: WrapperParams = {}) => callFlat(TEAM_SEASON_DEF, params);
@@ -418,8 +418,8 @@ const TEAM_TENDENCIES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsTeamTendencies({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsTeamTendencies({ season: 2025, team_id: '0610' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsTeamTendencies: Wrapper<Row[], NflNgsTrendsTeamTendenciesParams> = (params: WrapperParams = {}) => callFlat(TEAM_TENDENCIES_DEF, params);
@@ -451,8 +451,8 @@ const TEAM_TIMELINE_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsTeamTimeline({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsTeamTimeline({ team_id: '0610' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsTeamTimeline: Wrapper<Row[], NflNgsTrendsTeamTimelineParams> = (params: WrapperParams = {}) => callFlat(TEAM_TIMELINE_DEF, params);
@@ -489,8 +489,8 @@ const WEEKLY_EPA_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.conference - `number | string` — `AFC` or `NFC`; omitted, both.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.nflNgsTrendsWeeklyEpa({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.nflNgsTrendsWeeklyEpa({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
 export const nflNgsTrendsWeeklyEpa: Wrapper<Row[], NflNgsTrendsWeeklyEpaParams> = (params: WrapperParams = {}) => callFlat(WEEKLY_EPA_DEF, params);

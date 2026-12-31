@@ -40,7 +40,7 @@ const PLAYERS_DEF: WrapperDef = {
  *
  * @param params.tour - `number | string` — Tour: `dpworld-tour`, `hotelplanner-tour` or `legends-tour`; optional; default `dpworld-tour`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.golf.dpworldPlayers({});
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--dp-world-tour-page-data
  */
@@ -74,7 +74,7 @@ const RANKINGS_DEF: WrapperDef = {
  *
  * @param params.tour - `number | string` — Tour: `dpworld-tour`, `hotelplanner-tour` or `legends-tour`; optional; default `dpworld-tour`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.golf.dpworldRankings({});
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--dp-world-tour-page-data
  */
@@ -108,7 +108,7 @@ const RECENT_WINNERS_DEF: WrapperDef = {
  *
  * @param params.tour - `number | string` — Tour: `dpworld-tour`, `hotelplanner-tour` or `legends-tour`; optional; default `dpworld-tour`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.golf.dpworldRecentWinners({});
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--dp-world-tour-page-data
  */
@@ -142,7 +142,7 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.tour - `number | string` — Tour: `dpworld-tour`, `hotelplanner-tour` or `legends-tour`; optional; default `dpworld-tour`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.golf.dpworldSchedule({});
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--dp-world-tour-page-data
  */

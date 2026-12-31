@@ -4,7 +4,7 @@
  * invented, an unclosed cell or list item ends at the next one).
  */
 import { decodeHTML, decodeHTMLAttribute, decodeXML } from 'entities';
-import { type Fn, IndexError, KeyError, PyException, type PyTuple, ValueError, bind, callf, list, m as call, pyStrip, str, t, takeKw, tuple_ } from './core.js';
+import { type Fn, IndexError, KeyError, PyException, type PyTuple, ValueError, bind, callf, dict_, list, m as call, pyStrip, str, t, takeKw, tuple_ } from './core.js';
 import { Pattern } from './re.js';
 
 // ---------------------------------------------------------------- tokens
@@ -16,7 +16,7 @@ interface Handler {
   comment(text: string): void;
 }
 const ATTR = /((?<=['"\s/])[^\s/>][^\s/=>]*)(\s*=+\s*('[^']*'|"[^"]*"|(?!['"])[^>\s]*))?(?:\s|\/(?!>))*/g;
-const TAG = /^<([a-zA-Z][^\t\n\r\f />]*)(?:[\s/]*(?:(?<=['"\s/])[^\s/>][^\s/=>]*(?:\s*=+\s*(?:'[^']*'|"[^"]*"|(?!['"])[^>\s]*)\s*)?(?:\s|\/(?!>))*)*)?\s*/;
+const TAG = /^<([a-zA-Z][^\t\n\r\f />]*)(?:(?:\s|\/(?!>))*(?:(?<=['"\s/])[^\s/>][^\s/=>]*(?:\s*=+\s*(?:'[^']*'|"[^"]*"|(?!['"])[^>\s]*)\s*)?(?:\s|\/(?!>))*)*)?\s*/;
 const RAW = new Set(['script', 'style']);
 const RCDATA = new Set(['textarea', 'title']);
 /** Python's `HTMLParser(convert_charrefs=True)` over a whole document. */
@@ -385,6 +385,13 @@ function xpath(src: string): Expr {
     if (typeof a === 'number' || typeof b === 'number') return Number(a) === Number(b);
     return a === b;
   };
+  /** `!=` is not the opposite of `=`: a node set differs when one of its nodes does, so an empty one never does. */
+  const apart = (a: Val, b: Val): boolean => {
+    if (Array.isArray(a)) return a.some((x) => apart(nodeText(x), b));
+    if (Array.isArray(b)) return apart(b, a);
+    if (typeof a === 'number' || typeof b === 'number') return Number(a) !== Number(b);
+    return a !== b;
+  };
   const num = (f: (a: number, b: number) => boolean) => (a: Val, b: Val): Val => f(Number(strOf(a)), Number(strOf(b)));
   /** Document order, by each node's place among its siblings on the way down: the page itself is not walked. */
   const order_ = (ns: (Node | string)[]): (Node | string)[] => {
@@ -409,7 +416,7 @@ function xpath(src: string): Expr {
   };
   const union: () => Expr = binary(() => path(), { '|': (a, b) => order_([...(a as Node[]), ...(b as Node[])]) });
   const rel = binary(union, { '<': num((a, b) => a < b), '>': num((a, b) => a > b), '<=': num((a, b) => a <= b), '>=': num((a, b) => a >= b) });
-  const eql = binary(rel, { '=': same, '!=': (a, b) => !same(a, b) });
+  const eql = binary(rel, { '=': same, '!=': apart });
   const and = binary(eql, { and: (a, b) => truth(a) && truth(b) });
   const expr = binary(and, { or: (a, b) => truth(a) || truth(b) });
   const preds = (): Expr[] => {
@@ -483,8 +490,9 @@ function xpath(src: string): Expr {
         const ps = preds();
         return (n) => keep(n.kids.filter((k) => typeof k === 'string'), ps);
       }
+      if (name !== 'node') throw new ValueError(`not supported here: ${name}() in ${src}`);
       const ps = preds();
-      return (n) => keep(AXES[axis](n), ps); // node()
+      return (n) => keep(AXES[axis](n), ps);
     }
     const ps = preds();
     return (n) => keep(AXES[axis](n).filter((x) => (name === '*' ? x.name !== '#document' : x.name === name)), ps);
@@ -579,34 +587,6 @@ const el = (n: Node): El => {
   return e;
 };
 const kidText = (kids: Kid[], from: number): string | null => (typeof kids[from] === 'string' ? (kids[from] as string) : null);
-class Attrib {
-  constructor(private readonly n: Node) {}
-  get(k: unknown, d: unknown = null): unknown {
-    return this.n.attrs.get(k as string) ?? d;
-  }
-  __getitem__(k: unknown): unknown {
-    if (!this.n.attrs.has(k as string)) throw new KeyError(k);
-    return this.n.attrs.get(k as string);
-  }
-  __contains__(k: unknown): boolean {
-    return this.n.attrs.has(k as string);
-  }
-  items(): unknown[] {
-    return Array.from(this.n.attrs, ([k, v]) => tuple_(k, v));
-  }
-  keys(): unknown[] {
-    return [...this.n.attrs.keys()];
-  }
-  values(): unknown[] {
-    return [...this.n.attrs.values()];
-  }
-  __iter__(): unknown {
-    return this.keys();
-  }
-  __len__(): number {
-    return this.n.attrs.size;
-  }
-}
 /** An element of `lxml` or `xml.etree`. */
 class El {
   constructor(readonly $n: Node) {}
@@ -621,7 +601,7 @@ class El {
     return p ? kidText(p.kids, p.kids.indexOf(this.$n) + 1) : null;
   }
   get attrib(): unknown {
-    return new Attrib(this.$n);
+    return dict_(...this.$n.attrs);
   }
   get(k: unknown, d: unknown = null): unknown {
     return this.$n.attrs.get(k as string) ?? d;

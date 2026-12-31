@@ -43,8 +43,8 @@ const GAME_CENTER_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in metal_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalGameCenter({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalGameCenter({ match_id: 575 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalGameCenter: Wrapper<Row[], MetalGameCenterParams> = (params: WrapperParams = {}) => callFlat(GAME_CENTER_DEF, params);
@@ -76,8 +76,8 @@ const GAME_INFO_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in metal_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalGameInfo({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalGameInfo({ match_id: 575 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalGameInfo: Wrapper<Row[], MetalGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -109,8 +109,8 @@ const GOALIE_BOX_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in metal_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalGoalieBox({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalGoalieBox({ match_id: 575 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalGoalieBox: Wrapper<Row[], MetalGoalieBoxParams> = (params: WrapperParams = {}) => callFlat(GOALIE_BOX_DEF, params);
@@ -142,8 +142,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in metal_schedule). Not the league website's game id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalPbp({ match_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalPbp({ match_id: 575 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalPbp: Wrapper<Row[], MetalPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -179,8 +179,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  * @param params.match_id - `number | string` — Match id (per-bucket match key space: match_id in metal_schedule). Not the league website's game id.
  * @param params.team_id - `number | string` — Team id (per-bucket team key space: home_id / guest_id in metal_schedule).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalPlayerBox({ match_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalPlayerBox({ match_id: 575, team_id: 8 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalPlayerBox: Wrapper<Row[], MetalPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -218,8 +218,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = Metal Ligaen, regular season and playoffs in one file (split them by league_part_name); 2 = pre-season, 4 = Final-4 cup; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalSchedule({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalSchedule: Wrapper<Row[], MetalScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -257,8 +257,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = Metal Ligaen, regular season and playoffs in one file (split them by league_part_name); 2 = pre-season, 4 = Final-4 cup; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalStandings({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalStandings: Wrapper<Row[], MetalStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -296,8 +296,8 @@ const TOP_SCORERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2027 = 2026/27). The bucket keys seasons by their START year; the wrapper requests season - 1.
  * @param params.league_id - `number | string` — Competition id. 1 = Metal Ligaen, regular season and playoffs in one file (split them by league_part_name); 2 = pre-season, 4 = Final-4 cup; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.metal.metalTopScorers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.metal.metalTopScorers({ league_id: 1, season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/metal#native-api--esports-hokejovyzapis-del-icehl-eihl-metal-ligaen
  */
 export const metalTopScorers: Wrapper<Row[], MetalTopScorersParams> = (params: WrapperParams = {}) => callFlat(TOP_SCORERS_DEF, params);

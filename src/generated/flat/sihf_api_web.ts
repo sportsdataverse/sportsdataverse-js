@@ -79,8 +79,8 @@ const GAME_GOALIE_STATS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. SIHF game id (game_id in sihf_results), e.g. 20261105000325.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGameGoalieStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGameGoalieStats({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -127,8 +127,8 @@ const GAME_INFO_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. SIHF game id (game_id in sihf_results), e.g. 20261105000325.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGameInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGameInfo({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -175,8 +175,8 @@ const GAME_LINEUPS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. SIHF game id (game_id in sihf_results), e.g. 20261105000325.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGameLineups({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGameLineups({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -223,8 +223,8 @@ const GAME_PLAYER_STATS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. SIHF game id (game_id in sihf_results), e.g. 20261105000325.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGamePlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGamePlayerStats({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -271,8 +271,8 @@ const GAME_TEAM_STATS_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. SIHF game id (game_id in sihf_results), e.g. 20261105000325.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGameTeamStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGameTeamStats({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -331,8 +331,8 @@ const GOALIE_SHOOTOUTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGoalieShootouts({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGoalieShootouts({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -391,8 +391,8 @@ const GOALIE_SHOTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGoalieShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGoalieShots({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -451,8 +451,8 @@ const GOALIE_STATS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGoalieStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGoalieStats({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -511,8 +511,8 @@ const GOALIE_WINS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfGoalieWins({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfGoalieWins({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -559,8 +559,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — Required. SIHF game id (game_id in sihf_results), e.g. 20261105000325.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPbp({ game_id: 20261105000325 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -620,8 +620,8 @@ const PHASES_DEF: WrapperDef = {
  * @param params.table - `number | string` — SIHF table whose phase list to read; each table lists its own. results (sihf_results) lists every round with its game count; player / goalkeeper (sihf_player_stats / sihf_goalie_stats) add the Playoff Overall and Play-In Overall totals; standing (sihf_standings) lists only the phases played as a table (the regular season, in some seasons a playout round); default `results`.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPhases({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPhases({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -680,8 +680,8 @@ const PLAYER_FACEOFFS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerFaceoffs({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerFaceoffs({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -740,8 +740,8 @@ const PLAYER_FACEOFFS_BY_ZONE_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerFaceoffsByZone({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerFaceoffsByZone({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -800,8 +800,8 @@ const PLAYER_FACEOFFS_BY_ZONE_PER_GAME_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerFaceoffsByZonePerGame({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerFaceoffsByZonePerGame({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -860,8 +860,8 @@ const PLAYER_GOALS_ASSISTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerGoalsAssists({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerGoalsAssists({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -920,8 +920,8 @@ const PLAYER_PENALTIES_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerPenalties({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerPenalties({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -980,8 +980,8 @@ const PLAYER_SHOOTOUTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerShootouts({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerShootouts({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1040,8 +1040,8 @@ const PLAYER_SHOTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerShots({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1100,8 +1100,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerStats({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1160,8 +1160,8 @@ const PLAYER_TIME_ON_ICE_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfPlayerTimeOnIce({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfPlayerTimeOnIce({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1220,8 +1220,8 @@ const RESULTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfResults({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfResults({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1286,8 +1286,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.venue - `number | string` — Which games the table counts: All (the full table), Home or Away. Always sent: without it SIHF answers the away-games table (26 of the 52 National League games); default `All`.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfStandings({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1346,8 +1346,8 @@ const TEAM_ATTENDANCE_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamAttendance({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamAttendance({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1406,8 +1406,8 @@ const TEAM_FACEOFFS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamFaceoffs({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamFaceoffs({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1466,8 +1466,8 @@ const TEAM_FACEOFFS_BY_ZONE_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamFaceoffsByZone({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamFaceoffsByZone({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1526,8 +1526,8 @@ const TEAM_FACEOFFS_BY_ZONE_PER_GAME_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamFaceoffsByZonePerGame({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamFaceoffsByZonePerGame({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1586,8 +1586,8 @@ const TEAM_GOALS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamGoals({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamGoals({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1646,8 +1646,8 @@ const TEAM_GOALS_BY_POSITION_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamGoalsByPosition({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamGoalsByPosition({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1706,8 +1706,8 @@ const TEAM_PENALTIES_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamPenalties({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamPenalties({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1766,8 +1766,8 @@ const TEAM_PENALTY_KILL_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamPenaltyKill({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamPenaltyKill({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1826,8 +1826,8 @@ const TEAM_POWER_PLAY_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamPowerPlay({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamPowerPlay({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1886,8 +1886,8 @@ const TEAM_SHOOTOUTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamShootouts({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamShootouts({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */
@@ -1946,8 +1946,8 @@ const TEAM_SHOTS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.sihf.sihfTeamShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.sihf.sihfTeamShots({ season: 2026, league_id: 1 });
  * @see https://js.sportsdataverse.org/docs/reference/sihf#native-api--sihf-statistics-api
  * @deprecated data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement.
  */

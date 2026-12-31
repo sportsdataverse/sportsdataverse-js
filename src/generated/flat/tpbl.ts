@@ -51,8 +51,8 @@ const BOX_PLAYER_PERIODS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. TPBL game id (integer), e.g. 6; `game_id` in tpbl_games. Not sequential by date (2024-25 = 1-1367, 2025-26 = 1371-8641, 2026-27 = 27535-27667). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblBoxPlayerPeriods({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblBoxPlayerPeriods({ game_id: 6 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblBoxPlayerPeriods: Wrapper<Row[], TpblBoxPlayerPeriodsParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYER_PERIODS_DEF, params);
@@ -83,8 +83,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. TPBL game id (integer), e.g. 6; `game_id` in tpbl_games. Not sequential by date (2024-25 = 1-1367, 2025-26 = 1371-8641, 2026-27 = 27535-27667). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblBoxPlayers({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblBoxPlayers({ game_id: 6 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblBoxPlayers: Wrapper<Row[], TpblBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -115,8 +115,8 @@ const BOX_TEAM_PERIODS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. TPBL game id (integer), e.g. 6; `game_id` in tpbl_games. Not sequential by date (2024-25 = 1-1367, 2025-26 = 1371-8641, 2026-27 = 27535-27667). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblBoxTeamPeriods({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblBoxTeamPeriods({ game_id: 6 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblBoxTeamPeriods: Wrapper<Row[], TpblBoxTeamPeriodsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAM_PERIODS_DEF, params);
@@ -147,8 +147,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. TPBL game id (integer), e.g. 6; `game_id` in tpbl_games. Not sequential by date (2024-25 = 1-1367, 2025-26 = 1371-8641, 2026-27 = 27535-27667). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblBoxTeams({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblBoxTeams({ game_id: 6 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblBoxTeams: Wrapper<Row[], TpblBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -179,8 +179,8 @@ const DIVISIONS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = the 2025-26 season; 2025 is the first). The API keys a season by its own small integer (1, 2, 3 = 2024-25, 2025-26, 2026-27; the event id of /events/{id}/* is the same number): `tpbl_runtime` reads /seasons once and sends that id, so the example URL shows the year. A year the list lacks raises NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblDivisions({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblDivisions({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblDivisions: Wrapper<Row[], TpblDivisionsParams> = (params: WrapperParams = {}) => callFlat(DIVISIONS_DEF, params);
@@ -211,8 +211,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. TPBL game id (integer), e.g. 6; `game_id` in tpbl_games. Not sequential by date (2024-25 = 1-1367, 2025-26 = 1371-8641, 2026-27 = 27535-27667). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblGame({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblGame({ game_id: 6 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblGame: Wrapper<Row[], TpblGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -254,8 +254,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — TPBL team id (2-8): keep only that team's games (the API's own filter). Cannot be combined with `verify`.
  * @param params.verify - `boolean` — Default False. Cross-check the list for completeness: every division's completed games must equal the matches of its own standings (one extra request per division; a division whose standings are empty is checked against the team-filtered lists instead). A mismatch raises AssetFetchError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblGames({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblGames({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblGames: Wrapper<Row[], TpblGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -286,8 +286,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. TPBL game id (integer), e.g. 6; `game_id` in tpbl_games. Not sequential by date (2024-25 = 1-1367, 2025-26 = 1371-8641, 2026-27 = 27535-27667). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblPbp({ game_id: 6 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblPbp: Wrapper<Row[], TpblPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -324,8 +324,8 @@ const PLAYER_GAMES_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. TPBL player id (one per person across seasons and teams); `player_id` in tpbl_roster. Not the GoHoops person id and not the roster id.
  * @param params.division_id - `number | string` — Required. TPBL division id (one competition phase of one season: 1, 2, 5, 6, 7 = 2024-25 preseason, regular season, playoffs, postseason challenge, finals; 8, 9, 11, 12, 35 = 2025-26; 655, 656 = 2026-27); `division_id` in tpbl_divisions. Not the GoHoops division id. Without it the API answers HTTP 422; an unknown id answers HTTP 500, which is not retried.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblPlayerGames({ player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblPlayerGames({ division_id: 2, player_id: 75 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblPlayerGames: Wrapper<Row[], TpblPlayerGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAMES_DEF, params);
@@ -360,8 +360,8 @@ const PLAYER_SHOTS_DEF: WrapperDef = {
  * @param params.division_id - `number | string` — Required. TPBL division id (one competition phase of one season: 1, 2, 5, 6, 7 = 2024-25 preseason, regular season, playoffs, postseason challenge, finals; 8, 9, 11, 12, 35 = 2025-26; 655, 656 = 2026-27); `division_id` in tpbl_divisions. Not the GoHoops division id.
  * @param params.player_id - `number | string` — Required. TPBL player id (one per person across seasons and teams); `player_id` in tpbl_roster. Not the GoHoops person id and not the roster id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblPlayerShots({ division_id: '…', player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblPlayerShots({ division_id: 2, player_id: 75 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblPlayerShots: Wrapper<Row[], TpblPlayerShotsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SHOTS_DEF, params);
@@ -392,8 +392,8 @@ const REFEREES_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. TPBL game id (integer), e.g. 6; `game_id` in tpbl_games. Not sequential by date (2024-25 = 1-1367, 2025-26 = 1371-8641, 2026-27 = 27535-27667). Only a finished game is served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblReferees({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblReferees({ game_id: 6 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblReferees: Wrapper<Row[], TpblRefereesParams> = (params: WrapperParams = {}) => callFlat(REFEREES_DEF, params);
@@ -428,8 +428,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.division_id - `number | string` — Required. TPBL division id (one competition phase of one season: 1, 2, 5, 6, 7 = 2024-25 preseason, regular season, playoffs, postseason challenge, finals; 8, 9, 11, 12, 35 = 2025-26; 655, 656 = 2026-27); `division_id` in tpbl_divisions. Not the GoHoops division id.
  * @param params.team_id - `number | string` — Required. TPBL team id (the franchise, 2-8, stable across seasons); `team_id` in tpbl_teams. Not the GoHoops id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblRoster({ division_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblRoster({ division_id: 2, team_id: 4 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblRoster: Wrapper<Row[], TpblRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -455,7 +455,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.tpbl.basketball/api/seasons`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.tpbl.tpblSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
@@ -487,8 +487,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.division_id - `number | string` — Required. TPBL division id (one competition phase of one season: 1, 2, 5, 6, 7 = 2024-25 preseason, regular season, playoffs, postseason challenge, finals; 8, 9, 11, 12, 35 = 2025-26; 655, 656 = 2026-27); `division_id` in tpbl_divisions. Not the GoHoops division id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblStandings({ division_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblStandings({ division_id: 2 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblStandings: Wrapper<Row[], TpblStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -519,8 +519,8 @@ const STANDINGS_AGAINST_DEF: WrapperDef = {
  *
  * @param params.division_id - `number | string` — Required. TPBL division id (one competition phase of one season: 1, 2, 5, 6, 7 = 2024-25 preseason, regular season, playoffs, postseason challenge, finals; 8, 9, 11, 12, 35 = 2025-26; 655, 656 = 2026-27); `division_id` in tpbl_divisions. Not the GoHoops division id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblStandingsAgainst({ division_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblStandingsAgainst({ division_id: 2 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblStandingsAgainst: Wrapper<Row[], TpblStandingsAgainstParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_AGAINST_DEF, params);
@@ -561,8 +561,8 @@ const TEAM_SHOTS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. TPBL team id (the franchise, 2-8, stable across seasons); `team_id` in tpbl_teams. Not the GoHoops id.
  * @param params.rounds - `ReadonlyArray<number | string>` — Quarter filter: a quarter number or a list of them (1-4, 5 and 6 for overtimes); the runtime sends it as the API's repeatable `rounds[]`. Omit for all quarters.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblTeamShots({ division_id: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblTeamShots({ division_id: 2, team_id: 4 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblTeamShots: Wrapper<Row[], TpblTeamShotsParams> = (params: WrapperParams = {}) => callFlat(TEAM_SHOTS_DEF, params);
@@ -593,8 +593,8 @@ const TEAMS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = the 2025-26 season; 2025 is the first). The API keys a season by its own small integer (1, 2, 3 = 2024-25, 2025-26, 2026-27; the event id of /events/{id}/* is the same number): `tpbl_runtime` reads /seasons once and sends that id, so the example URL shows the year. A year the list lacks raises NoDataError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.tpbl.tpblTeams({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.tpbl.tpblTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/tpbl#native-api--tpbl-taiwan
  */
 export const tpblTeams: Wrapper<Row[], TpblTeamsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_DEF, params);

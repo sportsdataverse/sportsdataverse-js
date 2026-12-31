@@ -61,8 +61,8 @@ const CAUTIONS_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarCautions({ season: '…', race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarCautions({ race_id: 5596, season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarCautions: Wrapper<Row[], NascarCautionsParams> = (params: WrapperParams = {}) => callFlat(CAUTIONS_DEF, params);
@@ -99,8 +99,8 @@ const DRIVER_POINTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarDriverPoints({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarDriverPoints({ season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarDriverPoints: Wrapper<Row[], NascarDriverPointsParams> = (params: WrapperParams = {}) => callFlat(DRIVER_POINTS_DEF, params);
@@ -126,7 +126,7 @@ const DRIVERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cf.nascar.com/cacher/drivers.json`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.racing.nascarDrivers({});
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
@@ -164,8 +164,8 @@ const LAP_AVERAGES_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarLapAverages({ race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarLapAverages({ race_id: 5596, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarLapAverages: Wrapper<Row[], NascarLapAveragesParams> = (params: WrapperParams = {}) => callFlat(LAP_AVERAGES_DEF, params);
@@ -206,8 +206,8 @@ const LAP_NOTES_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarLapNotes({ season: '…', race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarLapNotes({ race_id: 5596, season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarLapNotes: Wrapper<Row[], NascarLapNotesParams> = (params: WrapperParams = {}) => callFlat(LAP_NOTES_DEF, params);
@@ -248,8 +248,8 @@ const LAP_TIMES_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarLapTimes({ season: '…', race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarLapTimes({ race_id: 5596, season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarLapTimes: Wrapper<Row[], NascarLapTimesParams> = (params: WrapperParams = {}) => callFlat(LAP_TIMES_DEF, params);
@@ -286,8 +286,8 @@ const LIVE_FEED_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarLiveFeed({ race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarLiveFeed({ race_id: 5596, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarLiveFeed: Wrapper<Row[], NascarLiveFeedParams> = (params: WrapperParams = {}) => callFlat(LIVE_FEED_DEF, params);
@@ -328,8 +328,8 @@ const LOOP_STATS_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarLoopStats({ season: '…', race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarLoopStats({ race_id: 5596, season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarLoopStats: Wrapper<Row[], NascarLoopStatsParams> = (params: WrapperParams = {}) => callFlat(LOOP_STATS_DEF, params);
@@ -366,8 +366,8 @@ const MANUFACTURER_POINTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarManufacturerPoints({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarManufacturerPoints({ season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarManufacturerPoints: Wrapper<Row[], NascarManufacturerPointsParams> = (params: WrapperParams = {}) => callFlat(MANUFACTURER_POINTS_DEF, params);
@@ -404,8 +404,8 @@ const OWNER_POINTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarOwnerPoints({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarOwnerPoints({ season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarOwnerPoints: Wrapper<Row[], NascarOwnerPointsParams> = (params: WrapperParams = {}) => callFlat(OWNER_POINTS_DEF, params);
@@ -442,8 +442,8 @@ const PIT_STOPS_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarPitStops({ race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarPitStops({ race_id: 5596, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarPitStops: Wrapper<Row[], NascarPitStopsParams> = (params: WrapperParams = {}) => callFlat(PIT_STOPS_DEF, params);
@@ -474,8 +474,8 @@ const RACE_LIST_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarRaceList({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarRaceList({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarRaceList: Wrapper<Row[], NascarRaceListParams> = (params: WrapperParams = {}) => callFlat(RACE_LIST_DEF, params);
@@ -516,8 +516,8 @@ const RACE_RESULTS_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarRaceResults({ season: '…', race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarRaceResults({ race_id: 5596, season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarRaceResults: Wrapper<Row[], NascarRaceResultsParams> = (params: WrapperParams = {}) => callFlat(RACE_RESULTS_DEF, params);
@@ -554,8 +554,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarSchedule({ season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarSchedule: Wrapper<Row[], NascarScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -596,8 +596,8 @@ const STAGE_RESULTS_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarStageResults({ season: '…', race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarStageResults({ race_id: 5596, season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarStageResults: Wrapper<Row[], NascarStageResultsParams> = (params: WrapperParams = {}) => callFlat(STAGE_RESULTS_DEF, params);
@@ -623,7 +623,7 @@ const TRACKS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cf.nascar.com/cacher/tracks.json`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.racing.nascarTracks({});
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
@@ -665,8 +665,8 @@ const WEEKEND_RUNS_DEF: WrapperDef = {
  * @param params.race_id - `number | string` — NASCAR race id, from `nascar_race_list`.
  * @param params.series_id - `number | string` — 1 for the Cup Series, 2 for the second-tier series (O'Reilly Auto Parts Series from 2026, Xfinity Series before), 3 for the Truck Series; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.nascarWeekendRuns({ season: '…', race_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.nascarWeekendRuns({ race_id: 5596, season: 2026, series_id: 1 });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--nascar-results-files
  */
 export const nascarWeekendRuns: Wrapper<Row[], NascarWeekendRunsParams> = (params: WrapperParams = {}) => callFlat(WEEKEND_RUNS_DEF, params);

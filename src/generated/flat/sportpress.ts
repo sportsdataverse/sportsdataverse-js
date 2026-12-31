@@ -61,7 +61,7 @@ const CLUB_SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://bnxt.sportpress.info/api/v1/competition-team/club/seasons`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.bnxt.sportpressClubSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
@@ -94,8 +94,8 @@ const COMPETITION_STAFF_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Required. Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27 (`sportpress_phases` maps a season to it).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressCompetitionStaff({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressCompetitionStaff({ competition_id: 24 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressCompetitionStaff: Wrapper<Row[], SportpressCompetitionStaffParams> = (params: WrapperParams = {}) => callFlat(COMPETITION_STAFF_DEF, params);
@@ -127,8 +127,8 @@ const COMPETITION_TEAMS_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Required. Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27 (`sportpress_phases` maps a season to it).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressCompetitionTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressCompetitionTeams({ competition_id: 24 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressCompetitionTeams: Wrapper<Row[], SportpressCompetitionTeamsParams> = (params: WrapperParams = {}) => callFlat(COMPETITION_TEAMS_DEF, params);
@@ -163,8 +163,8 @@ const GAME_BOX_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Required. Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27 (`sportpress_phases` maps a season to it).
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameBox({ competition_id: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameBox({ competition_id: 25, game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameBox: Wrapper<Row[], SportpressGameBoxParams> = (params: WrapperParams = {}) => callFlat(GAME_BOX_DEF, params);
@@ -199,8 +199,8 @@ const GAME_FILM_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Required. Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27 (`sportpress_phases` maps a season to it).
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameFilm({ competition_id: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameFilm({ competition_id: 25, game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameFilm: Wrapper<Row[], SportpressGameFilmParams> = (params: WrapperParams = {}) => callFlat(GAME_FILM_DEF, params);
@@ -231,8 +231,8 @@ const GAME_FIND_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameFind({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameFind({ game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameFind: Wrapper<Row[], SportpressGameFindParams> = (params: WrapperParams = {}) => callFlat(GAME_FIND_DEF, params);
@@ -263,8 +263,8 @@ const GAME_LEADERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameLeaders({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameLeaders({ game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameLeaders: Wrapper<Row[], SportpressGameLeadersParams> = (params: WrapperParams = {}) => callFlat(GAME_LEADERS_DEF, params);
@@ -295,8 +295,8 @@ const GAME_OVERVIEW_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameOverview({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameOverview({ game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameOverview: Wrapper<Row[], SportpressGameOverviewParams> = (params: WrapperParams = {}) => callFlat(GAME_OVERVIEW_DEF, params);
@@ -327,8 +327,8 @@ const GAME_PERIODS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGamePeriods({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGamePeriods({ game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGamePeriods: Wrapper<Row[], SportpressGamePeriodsParams> = (params: WrapperParams = {}) => callFlat(GAME_PERIODS_DEF, params);
@@ -359,8 +359,8 @@ const GAME_SLIDER_DEF: WrapperDef = {
  *
  * @param params.competition_id - `number | string` — Required. Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27 (`sportpress_phases` maps a season to it).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameSlider({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameSlider({ competition_id: 25 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameSlider: Wrapper<Row[], SportpressGameSliderParams> = (params: WrapperParams = {}) => callFlat(GAME_SLIDER_DEF, params);
@@ -395,8 +395,8 @@ const GAME_TEAM_BOX_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Required. Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27 (`sportpress_phases` maps a season to it).
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameTeamBox({ competition_id: '…', game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameTeamBox({ competition_id: 25, game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameTeamBox: Wrapper<Row[], SportpressGameTeamBoxParams> = (params: WrapperParams = {}) => callFlat(GAME_TEAM_BOX_DEF, params);
@@ -427,8 +427,8 @@ const GAME_TOP_PERFORMERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — Required. Game id (integer), unique across seasons; from `sportpress_schedule` (`game_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressGameTopPerformers({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressGameTopPerformers({ game_id: 11295 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressGameTopPerformers: Wrapper<Row[], SportpressGameTopPerformersParams> = (params: WrapperParams = {}) => callFlat(GAME_TOP_PERFORMERS_DEF, params);
@@ -459,8 +459,8 @@ const NATIONALITY_CODES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26), the API's own key; no mapping is applied.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressNationalityCodes({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressNationalityCodes({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressNationalityCodes: Wrapper<Row[], SportpressNationalityCodesParams> = (params: WrapperParams = {}) => callFlat(NATIONALITY_CODES_DEF, params);
@@ -491,8 +491,8 @@ const PHASES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26), the API's own key; no mapping is applied.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressPhases({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressPhases({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressPhases: Wrapper<Row[], SportpressPhasesParams> = (params: WrapperParams = {}) => callFlat(PHASES_DEF, params);
@@ -523,8 +523,8 @@ const PLAYER_CAREER_DEF: WrapperDef = {
  *
  * @param params.roster_id - `number | string` — Required. Roster id (integer): one player on one team in one season; from the roster frames.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressPlayerCareer({ roster_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressPlayerCareer({ roster_id: 11193 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressPlayerCareer: Wrapper<Row[], SportpressPlayerCareerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_CAREER_DEF, params);
@@ -555,8 +555,8 @@ const PLAYER_GAMES_DEF: WrapperDef = {
  *
  * @param params.roster_id - `number | string` — Required. Roster id (integer): one player on one team in one season; from the roster frames.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressPlayerGames({ roster_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressPlayerGames({ roster_id: 11193 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressPlayerGames: Wrapper<Row[], SportpressPlayerGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAMES_DEF, params);
@@ -603,8 +603,8 @@ const PLAYER_RANKINGS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Cap each ranking list at this many rows. Omitted = the complete lists.
  * @param params.type - `number | string` — Return one ranking category only (e.g. `points`); `all` or omitted = the nine categories.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressPlayerRankings({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressPlayerRankings({ competition_id: 24 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressPlayerRankings: Wrapper<Row[], SportpressPlayerRankingsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RANKINGS_DEF, params);
@@ -633,7 +633,7 @@ const REFEREES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://bnxt.sportpress.info/api/v1/staff/list`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.bnxt.sportpressReferees({});
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
@@ -665,8 +665,8 @@ const ROSTER_FIND_DEF: WrapperDef = {
  *
  * @param params.roster_id - `number | string` — Required. Roster id (integer): one player on one team in one season; from the roster frames.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressRosterFind({ roster_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressRosterFind({ roster_id: 11193 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressRosterFind: Wrapper<Row[], SportpressRosterFindParams> = (params: WrapperParams = {}) => callFlat(ROSTER_FIND_DEF, params);
@@ -713,8 +713,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.month - `number | string` — Calendar month filter; -1 (default) = the whole season in one body; default `-1`.
  * @param params.phase_id - `number | string` — Restrict to one phase (integer), from `sportpress_phases`. Omitted = every phase.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressSchedule: Wrapper<Row[], SportpressScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -745,8 +745,8 @@ const SEASON_ROSTER_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26), the API's own key; no mapping is applied.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressSeasonRoster({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressSeasonRoster({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressSeasonRoster: Wrapper<Row[], SportpressSeasonRosterParams> = (params: WrapperParams = {}) => callFlat(SEASON_ROSTER_DEF, params);
@@ -781,8 +781,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Required. Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27 (`sportpress_phases` maps a season to it).
  * @param params.phase_id - `number | string` — Required. Phase id (integer) of the competition, from `sportpress_phases` (`phase_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressStandings({ competition_id: '…', phase_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressStandings({ competition_id: 24, phase_id: 169 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressStandings: Wrapper<Row[], SportpressStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -813,8 +813,8 @@ const TEAM_FIND_DEF: WrapperDef = {
  *
  * @param params.competition_team_id - `number | string` — Required. Competition-team id (integer): a team in ONE competition, so new every season (e.g. 541 = Antwerp in 2026-27); from `sportpress_competition_teams`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressTeamFind({ competition_team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressTeamFind({ competition_team_id: 541 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressTeamFind: Wrapper<Row[], SportpressTeamFindParams> = (params: WrapperParams = {}) => callFlat(TEAM_FIND_DEF, params);
@@ -845,8 +845,8 @@ const TEAM_GAMES_DEF: WrapperDef = {
  *
  * @param params.competition_team_id - `number | string` — Required. Competition-team id (integer): a team in ONE competition, so new every season (e.g. 541 = Antwerp in 2026-27); from `sportpress_competition_teams`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressTeamGames({ competition_team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressTeamGames({ competition_team_id: 541 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressTeamGames: Wrapper<Row[], SportpressTeamGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_GAMES_DEF, params);
@@ -877,8 +877,8 @@ const TEAM_PLAYER_AVERAGES_DEF: WrapperDef = {
  *
  * @param params.competition_team_id - `number | string` — Required. Competition-team id (integer): a team in ONE competition, so new every season (e.g. 541 = Antwerp in 2026-27); from `sportpress_competition_teams`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressTeamPlayerAverages({ competition_team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressTeamPlayerAverages({ competition_team_id: 541 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressTeamPlayerAverages: Wrapper<Row[], SportpressTeamPlayerAveragesParams> = (params: WrapperParams = {}) => callFlat(TEAM_PLAYER_AVERAGES_DEF, params);
@@ -920,8 +920,8 @@ const TEAM_RANKINGS_DEF: WrapperDef = {
  * @param params.phase_id - `number | string` — Restrict to one phase (integer), from `sportpress_phases`. Omitted = every phase.
  * @param params.limit - `number | string` — Cap each ranking list at this many rows. Omitted = the complete lists.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressTeamRankings({ competition_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressTeamRankings({ competition_id: 24 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressTeamRankings: Wrapper<Row[], SportpressTeamRankingsParams> = (params: WrapperParams = {}) => callFlat(TEAM_RANKINGS_DEF, params);
@@ -952,8 +952,8 @@ const TEAM_ROSTER_DEF: WrapperDef = {
  *
  * @param params.competition_team_id - `number | string` — Required. Competition-team id (integer): a team in ONE competition, so new every season (e.g. 541 = Antwerp in 2026-27); from `sportpress_competition_teams`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.bnxt.sportpressTeamRoster({ competition_team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.bnxt.sportpressTeamRoster({ competition_team_id: 541 });
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */
 export const sportpressTeamRoster: Wrapper<Row[], SportpressTeamRosterParams> = (params: WrapperParams = {}) => callFlat(TEAM_ROSTER_DEF, params);
@@ -979,7 +979,7 @@ const UI_STRINGS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://bnxt.sportpress.info/api/v1/server-config`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.bnxt.sportpressUiStrings({});
  * @see https://js.sportsdataverse.org/docs/reference/bnxt#native-api--bnxt-league-sportpress
  */

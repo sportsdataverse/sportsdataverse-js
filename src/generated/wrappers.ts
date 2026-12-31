@@ -57287,7 +57287,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/WBBL/en/competition/{comp_id}/schedule",
+    "path": "/WBBL/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -57395,7 +57395,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/SLB/en/competition/{comp_id}/schedule",
+    "path": "/SLB/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -57503,7 +57503,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/BAL/en/competition/{comp_id}/schedule",
+    "path": "/BAL/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -57611,7 +57611,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/NZNBL/en/competition/{comp_id}/schedule",
+    "path": "/NZNBL/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -57719,7 +57719,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/ESAKE/en/competition/{comp_id}/schedule",
+    "path": "/ESAKE/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -57827,7 +57827,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/FFBB/en/competition/{comp_id}/schedule",
+    "path": "/FFBB/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -57935,7 +57935,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/FRB/en/competition/{comp_id}/schedule",
+    "path": "/FRB/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -58043,7 +58043,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/FUBB/en/competition/{comp_id}/schedule",
+    "path": "/FUBB/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -58151,7 +58151,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/MPBL/en/competition/{comp_id}/schedule",
+    "path": "/MPBL/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -58259,7 +58259,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/IBL/en/competition/{comp_id}/schedule",
+    "path": "/IBL/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -58367,7 +58367,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/SBF/en/competition/{comp_id}/schedule",
+    "path": "/SBF/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -58475,7 +58475,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/SBF/en/competition/{comp_id}/schedule",
+    "path": "/SBF/en/schedule",
     "pathParams": [],
     "queryParams": [
       {
@@ -58583,7 +58583,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "genius_comps",
     "host": "https://hosted.dcd.shared.geniussports.com",
     "scope": "universal",
-    "path": "/KKI/en/competition/{comp_id}/schedule",
+    "path": "/KKI/en/schedule",
     "pathParams": [],
     "queryParams": [
       {

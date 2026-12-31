@@ -50,8 +50,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site's first season is 2008-09 (`season=2009`).
  * @param params.game_code - `number | string` — Required. The site's game key, e.g. `hun_123069` or `whun_ply_12`; `game_code` in hunbasket_schedule. It carries the league, so no `league` argument is needed. In older seasons a code can come back in another season, so pass the game's own `season`. The site has no box score for the 12 playoff games of 2009-10 with a regular-season code (`hun_815` to `hun_826`): only hunbasket_schedule has them.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketBoxPlayers({ season: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketBoxPlayers({ game_code: 'hun_632', season: 2009 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketBoxPlayers: Wrapper<Row[], HunbasketBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -86,8 +86,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site's first season is 2008-09 (`season=2009`).
  * @param params.game_code - `number | string` — Required. The site's game key, e.g. `hun_123069` or `whun_ply_12`; `game_code` in hunbasket_schedule. It carries the league, so no `league` argument is needed. In older seasons a code can come back in another season, so pass the game's own `season`. The site has no box score for the 12 playoff games of 2009-10 with a regular-season code (`hun_815` to `hun_826`): only hunbasket_schedule has them.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketBoxTeams({ season: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketBoxTeams({ game_code: 'hun_632', season: 2009 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketBoxTeams: Wrapper<Row[], HunbasketBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -122,8 +122,8 @@ const GAME_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site's first season is 2008-09 (`season=2009`).
  * @param params.game_code - `number | string` — Required. The site's game key, e.g. `hun_123069` or `whun_ply_12`; `game_code` in hunbasket_schedule. It carries the league, so no `league` argument is needed. In older seasons a code can come back in another season, so pass the game's own `season`. The site has no box score for the 12 playoff games of 2009-10 with a regular-season code (`hun_815` to `hun_826`): only hunbasket_schedule has them.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketGame({ season: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketGame({ game_code: 'hun_632', season: 2009 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketGame: Wrapper<Row[], HunbasketGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -158,8 +158,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site's first season is 2008-09 (`season=2009`).
  * @param params.game_code - `number | string` — Required. The site's game key, e.g. `hun_123069` or `whun_ply_12`; `game_code` in hunbasket_schedule. It carries the league, so no `league` argument is needed. In older seasons a code can come back in another season, so pass the game's own `season`. The site has no box score for the 12 playoff games of 2009-10 with a regular-season code (`hun_815` to `hun_826`): only hunbasket_schedule has them.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketPbp({ season: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketPbp({ game_code: 'hun_960', season: 2018 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketPbp: Wrapper<Row[], HunbasketPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -194,8 +194,8 @@ const PERIODS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site's first season is 2008-09 (`season=2009`).
  * @param params.game_code - `number | string` — Required. The site's game key, e.g. `hun_123069` or `whun_ply_12`; `game_code` in hunbasket_schedule. It carries the league, so no `league` argument is needed. In older seasons a code can come back in another season, so pass the game's own `season`. The site has no box score for the 12 playoff games of 2009-10 with a regular-season code (`hun_815` to `hun_826`): only hunbasket_schedule has them.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketPeriods({ season: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketPeriods({ game_code: 'hun_632', season: 2009 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketPeriods: Wrapper<Row[], HunbasketPeriodsParams> = (params: WrapperParams = {}) => callFlat(PERIODS_DEF, params);
@@ -237,8 +237,8 @@ const PLAYER_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. The site's player id, a letter and digits, e.g. `A53266`; in hunbasket_box_players.
  * @param params.league - `number | string` — League: `hun` (men's NB I/A) or `whun` (women's NB I/A); default `hun`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketPlayer({ season: '…', player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketPlayer({ player_id: 'A53266', season: 2018 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketPlayer: Wrapper<Row[], HunbasketPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -280,8 +280,8 @@ const PLAYER_CAREER_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. The site's player id, a letter and digits, e.g. `A53266`; in hunbasket_box_players.
  * @param params.league - `number | string` — League: `hun` (men's NB I/A) or `whun` (women's NB I/A); default `hun`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketPlayerCareer({ season: '…', player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketPlayerCareer({ player_id: 'A53266', season: 2018 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketPlayerCareer: Wrapper<Row[], HunbasketPlayerCareerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_CAREER_DEF, params);
@@ -323,8 +323,8 @@ const ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Required. The site's club id, e.g. 9003 (Körmend); `home_team_id` in hunbasket_schedule.
  * @param params.league - `number | string` — League: `hun` (men's NB I/A) or `whun` (women's NB I/A); default `hun`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketRoster({ season: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketRoster({ season: 2009, team_id: 9003 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketRoster: Wrapper<Row[], HunbasketRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -367,8 +367,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.league - `number | string` — League: `hun` (men's NB I/A) or `whun` (women's NB I/A); default `hun`.
  * @param params.stage - `number | string` — Stage code from hunbasket_stages, e.g. `hun_ply` (playoffs). Default: every league stage, one request each plus one for the list.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketSchedule: Wrapper<Row[], HunbasketScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -403,8 +403,8 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site's first season is 2008-09 (`season=2009`).
  * @param params.game_code - `number | string` — Required. The site's game key, e.g. `hun_123069` or `whun_ply_12`; `game_code` in hunbasket_schedule. It carries the league, so no `league` argument is needed. In older seasons a code can come back in another season, so pass the game's own `season`. The site has no box score for the 12 playoff games of 2009-10 with a regular-season code (`hun_815` to `hun_826`): only hunbasket_schedule has them.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketShots({ season: '…', game_code: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketShots({ game_code: 'whun_1441', season: 2022 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketShots: Wrapper<Row[], HunbasketShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -442,8 +442,8 @@ const STAGES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2026 = 2025-26). The site's first season is 2008-09 (`season=2009`).
  * @param params.league - `number | string` — League: `hun` (men's NB I/A) or `whun` (women's NB I/A); default `hun`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketStages({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketStages({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketStages: Wrapper<Row[], HunbasketStagesParams> = (params: WrapperParams = {}) => callFlat(STAGES_DEF, params);
@@ -486,8 +486,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.league - `number | string` — League: `hun` (men's NB I/A) or `whun` (women's NB I/A); default `hun`.
  * @param params.stage - `number | string` — Stage code from hunbasket_stages, e.g. `hun_ply` (playoffs). Default: the regular season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.hunbasket.hunbasketStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.hunbasket.hunbasketStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/hunbasket#native-api--hunbasket
  */
 export const hunbasketStandings: Wrapper<Row[], HunbasketStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

@@ -16,6 +16,7 @@ import { PY_FAMILIES, PY_NAMESPACES } from '../dist/generated/py_families.js';
 import { _timer } from '../dist/core/request.js';
 import { drive, resetWaits } from '../dist/py/http.js';
 import { DataFrame } from '../dist/py/polars.js';
+import { WRITTEN_FLAT } from '../dist/generated/flat/index.js';
 import * as $ from '../dist/py/rt.js';
 import { captureWarnings } from './helpers/warnings.mjs';
 
@@ -81,6 +82,30 @@ async function call(family, record, answers) {
   } catch (error) {
     return { sent, error };
   }
+}
+
+const camel = (s) => s.replace(/_+([a-z0-9])/g, (_, c) => c.toUpperCase());
+/** The same call through the function this package exports, its arguments named as JavaScript names them. */
+async function publicCall(family, record, answers, more) {
+  $.resetKept();
+  resetWaits();
+  const { transport } = standIn(answers);
+  configure({ transport: { [family]: transport, nfl_api: transport } });
+  const f = WRITTEN_FLAT[family][camel(record.fn)];
+  return f({ ...Object.fromEntries(Object.entries(record.args).map(([k, v]) => [camel(k), v])), ...more });
+}
+/** Where the rows a caller gets differ from the recorded table (its values are held by differsTable). */
+function differsRows(rows, want, at = 'rows: ') {
+  if (want.frames) {
+    for (const [name, f] of Object.entries(want.frames)) {
+      const d = differsRows(rows[name], f, `${name}: `);
+      if (d) return d;
+    }
+    return '';
+  }
+  if (rows?.length !== want.n) return `${at}${rows?.length} not ${want.n}`;
+  // sorted: a JavaScript object lists keys that are whole numbers ("1", "2") first
+  return !want.n || JSON.stringify(Object.keys(rows[0]).sort()) === JSON.stringify([...want.columns].sort()) ? '' : `${at}columns ${Object.keys(rows[0])}`;
 }
 
 /** A nested value Python printed as JSON: a whole float has `.0` there and none here. */
@@ -177,6 +202,7 @@ describe('families translated from sportsdataverse-py', () => {
       this.timeout(120000);
       const { parsers } = await PY_FAMILIES[family]();
       const wrong = [];
+      let raws = 0;
       await captureWarnings(async () => {
         for (const r of records(family)) {
           const log = r.log.filter((x) => !TOKEN.test(x.url));
@@ -184,6 +210,8 @@ describe('families translated from sportsdataverse-py', () => {
           const run = await call(family, r, answers);
           let d = run.error ? `threw ${$.typeName(run.error)}: ${$.str(run.error)}` : differsRequests(run.sent, log) || differs(run.got, r.raw);
           if (!d) d = differsTable($.callf(parsers[r.parser], [run.got]), r.parsed, 'parsed: ');
+          if (!d && !raws++) d = differs(await publicCall(family, r, answers), r.raw, 'public: ');
+          if (!d) d = differsRows(await publicCall(family, r, answers, { parsed: true }), r.parsed);
           if (d) wrong.push(`${r.fn}: ${d}`);
           for (const a of r.altered) {
             const [method, url, body] = a.key;

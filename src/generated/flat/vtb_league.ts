@@ -32,7 +32,7 @@ const LEAGUES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.vtb-league.com/v2/leagues`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.vtb.vtbLeagueLeagues({});
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
@@ -71,8 +71,8 @@ const MATCHES_DEF: WrapperDef = {
  * @param params.league_slug - `number | string` — League slug (league in vtb_league_leagues): vtb (VTB United League), vtbyouth (youth league) or wbc (WINLINE Basket Cup).
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). The v2 API holds 2025 onwards (vtb: 2025-2027; wbc: 2026-2027); earlier years answer no rows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbLeagueMatches({ league_slug: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbLeagueMatches({ league_slug: 'vtb', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbLeagueMatches: Wrapper<Row[], VtbLeagueMatchesParams> = (params: WrapperParams = {}) => callFlat(MATCHES_DEF, params);
@@ -103,8 +103,8 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.league_slug - `number | string` — League slug (league in vtb_league_leagues): vtb (VTB United League), vtbyouth (youth league) or wbc (WINLINE Basket Cup).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.vtb.vtbLeagueSeasons({ league_slug: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.vtb.vtbLeagueSeasons({ league_slug: 'vtb' });
  * @see https://js.sportsdataverse.org/docs/reference/vtb#native-api--vtb-united-league
  */
 export const vtbLeagueSeasons: Wrapper<Row[], VtbLeagueSeasonsParams> = (params: WrapperParams = {}) => callFlat(SEASONS_DEF, params);

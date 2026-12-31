@@ -44,8 +44,8 @@ const CATEGORIES_DEF: WrapperDef = {
  *
  * @param params.season_id - `number | string` — Season id, from `motogp_seasons`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.motogpCategories({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.motogpCategories({ season_id: 'e88b4e43-2209-47aa-8e83-0e0b1cedde6e' });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
 export const motogpCategories: Wrapper<Row[], MotogpCategoriesParams> = (params: WrapperParams = {}) => callFlat(CATEGORIES_DEF, params);
@@ -83,8 +83,8 @@ const EVENTS_DEF: WrapperDef = {
  * @param params.season_id - `number | string` — Season id, from `motogp_seasons`.
  * @param params.is_finished - `boolean` — True for finished events, False for the ones to come; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.motogpEvents({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.motogpEvents({ season_id: 'e88b4e43-2209-47aa-8e83-0e0b1cedde6e' });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
 export const motogpEvents: Wrapper<Row[], MotogpEventsParams> = (params: WrapperParams = {}) => callFlat(EVENTS_DEF, params);
@@ -119,8 +119,8 @@ const GRID_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — Event id, from `motogp_events`.
  * @param params.category_id - `number | string` — Class id, from `motogp_categories`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.motogpGrid({ event_id: '…', category_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.motogpGrid({ category_id: 'e8c110ad-64aa-4e8e-8a86-f2f152f6a942', event_id: 'f3fd8ba7-2966-46bd-8687-b92047f5e733' });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
 export const motogpGrid: Wrapper<Row[], MotogpGridParams> = (params: WrapperParams = {}) => callFlat(GRID_DEF, params);
@@ -146,7 +146,7 @@ const LIVE_TIMING_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.motogp.pulselive.com/motogp/v1/timing-gateway/livetiming-lite`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.racing.motogpLiveTiming({});
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
@@ -173,7 +173,7 @@ const RIDERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.motogp.pulselive.com/motogp/v1/riders`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.racing.motogpRiders({});
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
@@ -200,7 +200,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.motogp.pulselive.com/motogp/v1/results/seasons`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.racing.motogpSeasons({});
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
@@ -239,8 +239,8 @@ const SESSION_RESULTS_DEF: WrapperDef = {
  * @param params.session_id - `number | string` — Session id, from `motogp_sessions`.
  * @param params.test - `boolean` — True for a session of a test event; default `false`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.motogpSessionResults({ session_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.motogpSessionResults({ session_id: '656efa33-5c39-4d93-b8ef-8b669fdbec05' });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
 export const motogpSessionResults: Wrapper<Row[], MotogpSessionResultsParams> = (params: WrapperParams = {}) => callFlat(SESSION_RESULTS_DEF, params);
@@ -277,8 +277,8 @@ const SESSIONS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — Event id, from `motogp_events`.
  * @param params.category_id - `number | string` — Class id, from `motogp_categories`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.motogpSessions({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.motogpSessions({ category_id: 'e8c110ad-64aa-4e8e-8a86-f2f152f6a942', event_id: 'f3fd8ba7-2966-46bd-8687-b92047f5e733' });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
 export const motogpSessions: Wrapper<Row[], MotogpSessionsParams> = (params: WrapperParams = {}) => callFlat(SESSIONS_DEF, params);
@@ -321,8 +321,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.category_id - `number | string` — Class id, from `motogp_categories`.
  * @param params.standings_type - `number | string` — Which championship: rider, constructor or team; default `rider`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.racing.motogpStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.racing.motogpStandings({ category_id: 'e8c110ad-64aa-4e8e-8a86-f2f152f6a942', season_id: 'e88b4e43-2209-47aa-8e83-0e0b1cedde6e' });
  * @see https://js.sportsdataverse.org/docs/racing/reference/native#native-api--motogp-results-api
  */
 export const motogpStandings: Wrapper<Row[], MotogpStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);

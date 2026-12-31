@@ -69,8 +69,8 @@ const GAME_HEADER_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlGameHeader({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlGameHeader({ game_id: 898236, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlGameHeader: Wrapper<Row[], KhlGameHeaderParams> = (params: WrapperParams = {}) => callFlat(GAME_HEADER_DEF, params);
@@ -119,8 +119,8 @@ const GAME_INFO_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlGameInfo({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlGameInfo({ game_id: 898236, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlGameInfo: Wrapper<Row[], KhlGameInfoParams> = (params: WrapperParams = {}) => callFlat(GAME_INFO_DEF, params);
@@ -169,8 +169,8 @@ const GAME_PROTOCOL_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlGameProtocol({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlGameProtocol({ game_id: 898236, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlGameProtocol: Wrapper<Row[], KhlGameProtocolParams> = (params: WrapperParams = {}) => callFlat(GAME_PROTOCOL_DEF, params);
@@ -219,8 +219,8 @@ const PBP_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlPbp({ game_id: 898236, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlPbp: Wrapper<Row[], KhlPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -269,8 +269,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlPlayerBox({ game_id: 898236, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlPlayerBox: Wrapper<Row[], KhlPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -303,8 +303,8 @@ const PLAYER_CAREER_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. khl.ru player id (the box score / roster player_id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlPlayerCareer({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlPlayerCareer({ player_id: 41928 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlPlayerCareer: Wrapper<Row[], KhlPlayerCareerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_CAREER_DEF, params);
@@ -337,8 +337,8 @@ const PLAYER_PROFILE_DEF: WrapperDef = {
  *
  * @param params.player_id - `number | string` — Required. khl.ru player id (the box score / roster player_id).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlPlayerProfile({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlPlayerProfile({ player_id: 41928 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlPlayerProfile: Wrapper<Row[], KhlPlayerProfileParams> = (params: WrapperParams = {}) => callFlat(PLAYER_PROFILE_DEF, params);
@@ -404,8 +404,8 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.page - `number | string` — 1-based page (skaters); ignored for goalies. Loop until a page comes back shorter than per_page; default `1`.
  * @param params.per_page - `number | string` — Rows per page: 12, 20, 24 or 36. Keep 20: the site computes page counts and ranks for 20; default `20`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlPlayerStats({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlPlayerStats({ position: 'forwards', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlPlayerStats: Wrapper<Row[], KhlPlayerStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATS_DEF, params);
@@ -447,8 +447,8 @@ const PLAYOFF_BRACKET_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). Required unless tournament_id is given.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlPlayoffBracket({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlPlayoffBracket({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlPlayoffBracket: Wrapper<Row[], KhlPlayoffBracketParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_BRACKET_DEF, params);
@@ -484,8 +484,8 @@ const ROSTER_DEF: WrapperDef = {
  *
  * @param params.club_id - `number | string` — Required. khl.ru CLUB id (7 = Spartak; schedule home_club_id), not a team-season id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlRoster({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlRoster({ club_id: 7 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlRoster: Wrapper<Row[], KhlRosterParams> = (params: WrapperParams = {}) => callFlat(ROSTER_DEF, params);
@@ -529,8 +529,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlSchedule: Wrapper<Row[], KhlScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -579,8 +579,8 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlShots({ game_id: 898236, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlShots: Wrapper<Row[], KhlShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -621,8 +621,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlStandings: Wrapper<Row[], KhlStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -666,8 +666,8 @@ const STAT_FILTERS_DEF: WrapperDef = {
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.khl.khlStatFilters({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.khl.khlStatFilters({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/khl#native-api--khl-site-rest--webcaster-api
  */
 export const khlStatFilters: Wrapper<Row[], KhlStatFiltersParams> = (params: WrapperParams = {}) => callFlat(STAT_FILTERS_DEF, params);

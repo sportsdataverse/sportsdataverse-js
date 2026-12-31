@@ -51,7 +51,7 @@ const CURRENT_STANDINGS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.kbl.or.kr/league/rank/team`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.kbl.kblCurrentStandings({});
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
@@ -83,8 +83,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblGame({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblGame({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblGame: Wrapper<Row[], KblGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -118,8 +118,8 @@ const GAME_LEADERS_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblGameLeaders({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblGameLeaders({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblGameLeaders: Wrapper<Row[], KblGameLeadersParams> = (params: WrapperParams = {}) => callFlat(GAME_LEADERS_DEF, params);
@@ -150,8 +150,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblPbp({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblPbp({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblPbp: Wrapper<Row[], KblPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -182,8 +182,8 @@ const PERIOD_SCORES_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblPeriodScores({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblPeriodScores({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblPeriodScores: Wrapper<Row[], KblPeriodScoresParams> = (params: WrapperParams = {}) => callFlat(PERIOD_SCORES_DEF, params);
@@ -214,8 +214,8 @@ const PLAYER_BOX_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblPlayerBox({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblPlayerBox({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblPlayerBox: Wrapper<Row[], KblPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(PLAYER_BOX_DEF, params);
@@ -259,8 +259,8 @@ const PLAYER_TOTALS_DEF: WrapperDef = {
  * @param params.division - `number | string` — 'kbl' (the KBL itself, the default) or 'd_league' (the KBL D-League reserve league, seasonGrade 2, which has its own season codes; it starts with the 2009 summer edition); default `kbl`.
  * @param params.game_code - `number | string` — Competition inside the season, two digits: '01' regular season (default; the first stage of a D-League edition), '03' playoffs, '04' championship final, '07' EASL, '08' D-League stage 2, '10' All-Star, '11'/'13' cups, '14' Open Match Day. Only '01' was probed live; default `01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblPlayerTotals({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblPlayerTotals({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblPlayerTotals: Wrapper<Row[], KblPlayerTotalsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_TOTALS_DEF, params);
@@ -286,7 +286,7 @@ const PLAYERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.kbl.or.kr/players`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.kbl.kblPlayers({});
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
@@ -318,8 +318,8 @@ const PLAYOFF_GAMES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26; the inaugural 1997 season is 1997, the latest 2027). kbl_runtime maps it to the KBL seasonCode (47 = 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblPlayoffGames({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblPlayoffGames({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblPlayoffGames: Wrapper<Row[], KblPlayoffGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_GAMES_DEF, params);
@@ -350,8 +350,8 @@ const PLAYOFF_SEEDS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26; the inaugural 1997 season is 1997, the latest 2027). kbl_runtime maps it to the KBL seasonCode (47 = 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblPlayoffSeeds({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblPlayoffSeeds({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblPlayoffSeeds: Wrapper<Row[], KblPlayoffSeedsParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_SEEDS_DEF, params);
@@ -382,8 +382,8 @@ const PLAYOFF_SERIES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26; the inaugural 1997 season is 1997, the latest 2027). kbl_runtime maps it to the KBL seasonCode (47 = 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblPlayoffSeries({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblPlayoffSeries({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblPlayoffSeries: Wrapper<Row[], KblPlayoffSeriesParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_SERIES_DEF, params);
@@ -414,8 +414,8 @@ const ROUND_MVPS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26; the inaugural 1997 season is 1997, the latest 2027). kbl_runtime maps it to the KBL seasonCode (47 = 2025-26).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblRoundMvps({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblRoundMvps({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblRoundMvps: Wrapper<Row[], KblRoundMvpsParams> = (params: WrapperParams = {}) => callFlat(ROUND_MVPS_DEF, params);
@@ -459,8 +459,8 @@ const ROUNDS_DEF: WrapperDef = {
  * @param params.division - `number | string` — 'kbl' (the KBL itself, the default) or 'd_league' (the KBL D-League reserve league, seasonGrade 2, which has its own season codes; it starts with the 2009 summer edition); default `kbl`.
  * @param params.game_code - `number | string` — Competition inside the season, two digits: '01' regular season (default; the first stage of a D-League edition), '03' playoffs, '04' championship final, '07' EASL, '08' D-League stage 2, '10' All-Star, '11'/'13' cups, '14' Open Match Day. Only '01' was probed live; default `01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblRounds({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblRounds({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblRounds: Wrapper<Row[], KblRoundsParams> = (params: WrapperParams = {}) => callFlat(ROUNDS_DEF, params);
@@ -502,8 +502,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.from_date - `number | string` — First date of a window, YYYYMMDD (KST). Needs to_date; inside one calendar year the API answers the whole window in one request (up to 396 games a year, no paging).
  * @param params.to_date - `number | string` — Last date of the window, YYYYMMDD (KST), not before from_date.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblSchedule: Wrapper<Row[], KblScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -537,8 +537,8 @@ const SCORE_TRACK_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblScoreTrack({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblScoreTrack({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblScoreTrack: Wrapper<Row[], KblScoreTrackParams> = (params: WrapperParams = {}) => callFlat(SCORE_TRACK_DEF, params);
@@ -564,7 +564,7 @@ const SEASON_LEADERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.kbl.or.kr/league/season-leader`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.kbl.kblSeasonLeaders({});
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
@@ -591,7 +591,7 @@ const SEASONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.kbl.or.kr/season/list`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.kbl.kblSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
@@ -623,8 +623,8 @@ const SHOTS_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblShots({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblShots({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblShots: Wrapper<Row[], KblShotsParams> = (params: WrapperParams = {}) => callFlat(SHOTS_DEF, params);
@@ -668,8 +668,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.division - `number | string` — 'kbl' (the KBL itself, the default) or 'd_league' (the KBL D-League reserve league, seasonGrade 2, which has its own season codes; it starts with the 2009 summer edition); default `kbl`.
  * @param params.game_code - `number | string` — Competition inside the season, two digits: '01' regular season (default; the first stage of a D-League edition), '03' playoffs, '04' championship final, '07' EASL, '08' D-League stage 2, '10' All-Star, '11'/'13' cups, '14' Open Match Day. Only '01' was probed live; default `01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblStandings: Wrapper<Row[], KblStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -700,8 +700,8 @@ const TEAM_BOX_DEF: WrapperDef = {
  *
  * @param params.gmkey - `number | string` — Game key S{seasonCode}G{gameCode}N{gameNo}, e.g. 'S47G01N49' (the 2025-26 regular season's game 49): season_code, game_code and game_no of kbl_schedule. Only final games are served; a malformed key is a ValueError.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblTeamBox({ gmkey: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblTeamBox({ gmkey: 'S47G01N49' });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblTeamBox: Wrapper<Row[], KblTeamBoxParams> = (params: WrapperParams = {}) => callFlat(TEAM_BOX_DEF, params);
@@ -745,8 +745,8 @@ const TEAM_TRACKS_DEF: WrapperDef = {
  * @param params.division - `number | string` — 'kbl' (the KBL itself, the default) or 'd_league' (the KBL D-League reserve league, seasonGrade 2, which has its own season codes; it starts with the 2009 summer edition); default `kbl`.
  * @param params.game_code - `number | string` — Competition inside the season, two digits: '01' regular season (default; the first stage of a D-League edition), '03' playoffs, '04' championship final, '07' EASL, '08' D-League stage 2, '10' All-Star, '11'/'13' cups, '14' Open Match Day. Only '01' was probed live; default `01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kbl.kblTeamTracks({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kbl.kblTeamTracks({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */
 export const kblTeamTracks: Wrapper<Row[], KblTeamTracksParams> = (params: WrapperParams = {}) => callFlat(TEAM_TRACKS_DEF, params);
@@ -772,7 +772,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.kbl.or.kr/common/teamList`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.kbl.kblTeams({});
  * @see https://js.sportsdataverse.org/docs/reference/kbl#native-api--kbl-korea
  */

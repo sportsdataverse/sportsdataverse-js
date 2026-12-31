@@ -50,8 +50,8 @@ const GAMES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.round - `number | string` — Round number; omitted, the whole season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.squiggleGames({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.squiggleGames({ round: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--squiggle-api
  */
 export const squiggleGames: Wrapper<Row[], SquiggleGamesParams> = (params: WrapperParams = {}) => callFlat(GAMES_DEF, params);
@@ -91,8 +91,8 @@ const POWER_RANKINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.round - `number | string` — Round number; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.squigglePowerRankings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.squigglePowerRankings({ round: 3, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--squiggle-api
  */
 export const squigglePowerRankings: Wrapper<Row[], SquigglePowerRankingsParams> = (params: WrapperParams = {}) => callFlat(POWER_RANKINGS_DEF, params);
@@ -132,8 +132,8 @@ const PROJECTED_LADDER_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.round - `number | string` — Round number; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.squiggleProjectedLadder({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.squiggleProjectedLadder({ round: 3, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--squiggle-api
  */
 export const squiggleProjectedLadder: Wrapper<Row[], SquiggleProjectedLadderParams> = (params: WrapperParams = {}) => callFlat(PROJECTED_LADDER_DEF, params);
@@ -162,7 +162,7 @@ const SOURCES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.squiggle.com.au/`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.australian_football.squiggleSources({});
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--squiggle-api
  */
@@ -203,8 +203,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.round - `number | string` — Round number; omitted, the latest.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.squiggleStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.squiggleStandings({ round: 3, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--squiggle-api
  */
 export const squiggleStandings: Wrapper<Row[], SquiggleStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -233,7 +233,7 @@ const TEAMS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.squiggle.com.au/`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.australian_football.squiggleTeams({});
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--squiggle-api
  */
@@ -274,8 +274,8 @@ const TIPS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY).
  * @param params.round - `number | string` — Round number; omitted, the whole season.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.australian_football.squiggleTips({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.australian_football.squiggleTips({ round: 1, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/australian_football/reference/native#native-api--squiggle-api
  */
 export const squiggleTips: Wrapper<Row[], SquiggleTipsParams> = (params: WrapperParams = {}) => callFlat(TIPS_DEF, params);

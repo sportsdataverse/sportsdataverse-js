@@ -81,8 +81,8 @@ const LMB_PBP_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lmbPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lmbPbp({ fixture_id: '9b2437bb-7309-11f1-bafb-af340c5ec805' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lmbPbp: Wrapper<Row[], LmbPbpParams> = (params: WrapperParams = {}) => callFlat(LMB_PBP_DEF, params);
@@ -120,8 +120,8 @@ const LMB_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lmbPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lmbPlayerBox({ fixture_id: '9b2437bb-7309-11f1-bafb-af340c5ec805' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lmbPlayerBox: Wrapper<Row[], LmbPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(LMB_PLAYER_BOX_DEF, params);
@@ -169,8 +169,8 @@ const LMB_SCHEDULE_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lmbSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lmbSchedule({ season_id: '859fbc91-177d-11f1-87ae-9bf3d0ad2c9c' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lmbSchedule: Wrapper<Row[], LmbScheduleParams> = (params: WrapperParams = {}) => callFlat(LMB_SCHEDULE_DEF, params);
@@ -203,7 +203,7 @@ const LMB_SEASONS_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.atrium.lmbSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
@@ -242,8 +242,8 @@ const LMB_SHOTS_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lmbShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lmbShots({ fixture_id: '9b2437bb-7309-11f1-bafb-af340c5ec805' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lmbShots: Wrapper<Row[], LmbShotsParams> = (params: WrapperParams = {}) => callFlat(LMB_SHOTS_DEF, params);
@@ -291,8 +291,8 @@ const LMB_STANDINGS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lmbStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lmbStandings({ season_id: '859fbc91-177d-11f1-87ae-9bf3d0ad2c9c' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lmbStandings: Wrapper<Row[], LmbStandingsParams> = (params: WrapperParams = {}) => callFlat(LMB_STANDINGS_DEF, params);
@@ -330,8 +330,8 @@ const LMB_TEAM_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lmbTeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lmbTeamBox({ fixture_id: '9b2437bb-7309-11f1-bafb-af340c5ec805' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lmbTeamBox: Wrapper<Row[], LmbTeamBoxParams> = (params: WrapperParams = {}) => callFlat(LMB_TEAM_BOX_DEF, params);
@@ -379,8 +379,8 @@ const LMB_TEAMS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lmbTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lmbTeams({ season_id: '859fbc91-177d-11f1-87ae-9bf3d0ad2c9c' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lmbTeams: Wrapper<Row[], LmbTeamsParams> = (params: WrapperParams = {}) => callFlat(LMB_TEAMS_DEF, params);
@@ -418,8 +418,8 @@ const LNB_PBP_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbPbp({ fixture_id: '5423072b-6715-11f0-bd8b-9ffadebc148f' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbPbp: Wrapper<Row[], LnbPbpParams> = (params: WrapperParams = {}) => callFlat(LNB_PBP_DEF, params);
@@ -457,8 +457,8 @@ const LNB_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbPlayerBox({ fixture_id: '5423072b-6715-11f0-bd8b-9ffadebc148f' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbPlayerBox: Wrapper<Row[], LnbPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(LNB_PLAYER_BOX_DEF, params);
@@ -506,8 +506,8 @@ const LNB_SCHEDULE_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbSchedule({ season: 2026, competition_id: '3f4064bb-51ad-11f0-aaaf-2923c944b404' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbSchedule: Wrapper<Row[], LnbScheduleParams> = (params: WrapperParams = {}) => callFlat(LNB_SCHEDULE_DEF, params);
@@ -540,7 +540,7 @@ const LNB_SEASONS_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.atrium.lnbSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
@@ -579,8 +579,8 @@ const LNB_SHOTS_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbShots({ fixture_id: '5423072b-6715-11f0-bd8b-9ffadebc148f' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbShots: Wrapper<Row[], LnbShotsParams> = (params: WrapperParams = {}) => callFlat(LNB_SHOTS_DEF, params);
@@ -628,8 +628,8 @@ const LNB_STANDINGS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbStandings({ season: 2026, competition_id: '3f4064bb-51ad-11f0-aaaf-2923c944b404' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbStandings: Wrapper<Row[], LnbStandingsParams> = (params: WrapperParams = {}) => callFlat(LNB_STANDINGS_DEF, params);
@@ -667,8 +667,8 @@ const LNB_TEAM_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbTeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbTeamBox({ fixture_id: '5423072b-6715-11f0-bd8b-9ffadebc148f' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbTeamBox: Wrapper<Row[], LnbTeamBoxParams> = (params: WrapperParams = {}) => callFlat(LNB_TEAM_BOX_DEF, params);
@@ -716,8 +716,8 @@ const LNB_TEAMS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbTeams({ season: 2026, competition_id: '3f4064bb-51ad-11f0-aaaf-2923c944b404' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbTeams: Wrapper<Row[], LnbTeamsParams> = (params: WrapperParams = {}) => callFlat(LNB_TEAMS_DEF, params);
@@ -755,8 +755,8 @@ const LNBP_PBP_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbpPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbpPbp({ fixture_id: '6561890d-e4a5-11f1-be3d-e715ac613ea0' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbpPbp: Wrapper<Row[], LnbpPbpParams> = (params: WrapperParams = {}) => callFlat(LNBP_PBP_DEF, params);
@@ -794,8 +794,8 @@ const LNBP_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbpPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbpPlayerBox({ fixture_id: '6561890d-e4a5-11f1-be3d-e715ac613ea0' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbpPlayerBox: Wrapper<Row[], LnbpPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(LNBP_PLAYER_BOX_DEF, params);
@@ -843,8 +843,8 @@ const LNBP_SCHEDULE_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbpSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbpSchedule({ season_id: 'cc7d79f3-43ee-11f1-b893-293ce3dbc120' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbpSchedule: Wrapper<Row[], LnbpScheduleParams> = (params: WrapperParams = {}) => callFlat(LNBP_SCHEDULE_DEF, params);
@@ -877,7 +877,7 @@ const LNBP_SEASONS_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.atrium.lnbpSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
@@ -916,8 +916,8 @@ const LNBP_SHOTS_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbpShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbpShots({ fixture_id: '6561890d-e4a5-11f1-be3d-e715ac613ea0' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbpShots: Wrapper<Row[], LnbpShotsParams> = (params: WrapperParams = {}) => callFlat(LNBP_SHOTS_DEF, params);
@@ -965,8 +965,8 @@ const LNBP_STANDINGS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbpStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbpStandings({ season_id: 'cc7d79f3-43ee-11f1-b893-293ce3dbc120' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbpStandings: Wrapper<Row[], LnbpStandingsParams> = (params: WrapperParams = {}) => callFlat(LNBP_STANDINGS_DEF, params);
@@ -1004,8 +1004,8 @@ const LNBP_TEAM_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbpTeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbpTeamBox({ fixture_id: '6561890d-e4a5-11f1-be3d-e715ac613ea0' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbpTeamBox: Wrapper<Row[], LnbpTeamBoxParams> = (params: WrapperParams = {}) => callFlat(LNBP_TEAM_BOX_DEF, params);
@@ -1053,8 +1053,8 @@ const LNBP_TEAMS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lnbpTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lnbpTeams({ season_id: 'cc7d79f3-43ee-11f1-b893-293ce3dbc120' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lnbpTeams: Wrapper<Row[], LnbpTeamsParams> = (params: WrapperParams = {}) => callFlat(LNBP_TEAMS_DEF, params);
@@ -1092,8 +1092,8 @@ const LPB_PBP_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lpbPbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lpbPbp({ fixture_id: '9620a0cf-b2bb-11ef-b467-75e7b28b4f96' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lpbPbp: Wrapper<Row[], LpbPbpParams> = (params: WrapperParams = {}) => callFlat(LPB_PBP_DEF, params);
@@ -1131,8 +1131,8 @@ const LPB_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lpbPlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lpbPlayerBox({ fixture_id: '9620a0cf-b2bb-11ef-b467-75e7b28b4f96' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lpbPlayerBox: Wrapper<Row[], LpbPlayerBoxParams> = (params: WrapperParams = {}) => callFlat(LPB_PLAYER_BOX_DEF, params);
@@ -1180,8 +1180,8 @@ const LPB_SCHEDULE_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lpbSchedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lpbSchedule({ season_id: 'f723df4e-8434-11ef-b378-31b521ff6af3' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lpbSchedule: Wrapper<Row[], LpbScheduleParams> = (params: WrapperParams = {}) => callFlat(LPB_SCHEDULE_DEF, params);
@@ -1214,7 +1214,7 @@ const LPB_SEASONS_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.atrium.lpbSeasons({});
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
@@ -1253,8 +1253,8 @@ const LPB_SHOTS_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lpbShots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lpbShots({ fixture_id: '9620a0cf-b2bb-11ef-b467-75e7b28b4f96' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lpbShots: Wrapper<Row[], LpbShotsParams> = (params: WrapperParams = {}) => callFlat(LPB_SHOTS_DEF, params);
@@ -1302,8 +1302,8 @@ const LPB_STANDINGS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lpbStandings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lpbStandings({ season_id: 'f723df4e-8434-11ef-b378-31b521ff6af3' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lpbStandings: Wrapper<Row[], LpbStandingsParams> = (params: WrapperParams = {}) => callFlat(LPB_STANDINGS_DEF, params);
@@ -1341,8 +1341,8 @@ const LPB_TEAM_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lpbTeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lpbTeamBox({ fixture_id: '9620a0cf-b2bb-11ef-b467-75e7b28b4f96' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lpbTeamBox: Wrapper<Row[], LpbTeamBoxParams> = (params: WrapperParams = {}) => callFlat(LPB_TEAM_BOX_DEF, params);
@@ -1390,8 +1390,8 @@ const LPB_TEAMS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.lpbTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.lpbTeams({ season_id: 'f723df4e-8434-11ef-b378-31b521ff6af3' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const lpbTeams: Wrapper<Row[], LpbTeamsParams> = (params: WrapperParams = {}) => callFlat(LPB_TEAMS_DEF, params);
@@ -1429,8 +1429,8 @@ const NBL1_PBP_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.nbl1Pbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.nbl1Pbp({ fixture_id: 'fbf75fd0-7a7e-11f1-835c-5f55c1997f13' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const nbl1Pbp: Wrapper<Row[], Nbl1PbpParams> = (params: WrapperParams = {}) => callFlat(NBL1_PBP_DEF, params);
@@ -1468,8 +1468,8 @@ const NBL1_PLAYER_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.nbl1PlayerBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.nbl1PlayerBox({ fixture_id: 'fbf75fd0-7a7e-11f1-835c-5f55c1997f13' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const nbl1PlayerBox: Wrapper<Row[], Nbl1PlayerBoxParams> = (params: WrapperParams = {}) => callFlat(NBL1_PLAYER_BOX_DEF, params);
@@ -1517,8 +1517,8 @@ const NBL1_SCHEDULE_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.nbl1Schedule({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.nbl1Schedule({ season: 2026, competition_id: 'e1be4a98-7b55-11eb-9e56-8205bb8987e9' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const nbl1Schedule: Wrapper<Row[], Nbl1ScheduleParams> = (params: WrapperParams = {}) => callFlat(NBL1_SCHEDULE_DEF, params);
@@ -1551,7 +1551,7 @@ const NBL1_SEASONS_DEF: WrapperDef = {
  *
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.atrium.nbl1Seasons({});
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
@@ -1590,8 +1590,8 @@ const NBL1_SHOTS_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.nbl1Shots({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.nbl1Shots({ fixture_id: 'fbf75fd0-7a7e-11f1-835c-5f55c1997f13' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const nbl1Shots: Wrapper<Row[], Nbl1ShotsParams> = (params: WrapperParams = {}) => callFlat(NBL1_SHOTS_DEF, params);
@@ -1639,8 +1639,8 @@ const NBL1_STANDINGS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.nbl1Standings({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.nbl1Standings({ season: 2026, competition_id: 'e1be4a98-7b55-11eb-9e56-8205bb8987e9' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const nbl1Standings: Wrapper<Row[], Nbl1StandingsParams> = (params: WrapperParams = {}) => callFlat(NBL1_STANDINGS_DEF, params);
@@ -1678,8 +1678,8 @@ const NBL1_TEAM_BOX_DEF: WrapperDef = {
  * @param params.fixture_id - `number | string` — Fixture UUID (fixture_id in the schedule).
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.nbl1TeamBox({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.nbl1TeamBox({ fixture_id: 'fbf75fd0-7a7e-11f1-835c-5f55c1997f13' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const nbl1TeamBox: Wrapper<Row[], Nbl1TeamBoxParams> = (params: WrapperParams = {}) => callFlat(NBL1_TEAM_BOX_DEF, params);
@@ -1727,8 +1727,8 @@ const NBL1_TEAMS_DEF: WrapperDef = {
  * @param params.competition_id - `number | string` — Competition UUID (a site carries many: conferences, cups); needed when several share the season.
  * @param params.locale - `number | string` — Label locale, e.g. en-EN; omitted = the site's own language.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.atrium.nbl1Teams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.atrium.nbl1Teams({ season: 2026, competition_id: 'e1be4a98-7b55-11eb-9e56-8205bb8987e9' });
  * @see https://js.sportsdataverse.org/docs/reference/atrium#native-api--sportradar-atrium-embed-api
  */
 export const nbl1Teams: Wrapper<Row[], Nbl1TeamsParams> = (params: WrapperParams = {}) => callFlat(NBL1_TEAMS_DEF, params);

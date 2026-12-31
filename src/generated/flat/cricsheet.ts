@@ -39,7 +39,7 @@ const DATASETS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cricsheet.org/downloads/`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cricket.cricsheetDatasets({});
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
@@ -82,8 +82,8 @@ const DELIVERIES_DEF: WrapperDef = {
  * @param params.gender - `number | string` — `female` or `male` for that half of the set; omitted, both.
  * @param params.match_id - `number | string` — One match of the set; omitted, every match.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cricket.cricsheetDeliveries({ dataset: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cricket.cricsheetDeliveries({ dataset: 'all', match_id: 1543984 });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
 export const cricsheetDeliveries: Wrapper<Row[], CricsheetDeliveriesParams> = (params: WrapperParams = {}) => callFlat(DELIVERIES_DEF, params);
@@ -125,8 +125,8 @@ const INNINGS_DEF: WrapperDef = {
  * @param params.gender - `number | string` — `female` or `male` for that half of the set; omitted, both.
  * @param params.match_id - `number | string` — One match of the set; omitted, every match.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cricket.cricsheetInnings({ dataset: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cricket.cricsheetInnings({ dataset: 'mlc' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
 export const cricsheetInnings: Wrapper<Row[], CricsheetInningsParams> = (params: WrapperParams = {}) => callFlat(INNINGS_DEF, params);
@@ -168,8 +168,8 @@ const MATCH_PLAYERS_DEF: WrapperDef = {
  * @param params.gender - `number | string` — `female` or `male` for that half of the set; omitted, both.
  * @param params.match_id - `number | string` — One match of the set; omitted, every match.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cricket.cricsheetMatchPlayers({ dataset: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cricket.cricsheetMatchPlayers({ dataset: 'mlc' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
 export const cricsheetMatchPlayers: Wrapper<Row[], CricsheetMatchPlayersParams> = (params: WrapperParams = {}) => callFlat(MATCH_PLAYERS_DEF, params);
@@ -211,8 +211,8 @@ const MATCHES_DEF: WrapperDef = {
  * @param params.gender - `number | string` — `female` or `male` for that half of the set; omitted, both.
  * @param params.match_id - `number | string` — One match of the set; omitted, every match.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cricket.cricsheetMatches({ dataset: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cricket.cricsheetMatches({ dataset: 'mlc' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
 export const cricsheetMatches: Wrapper<Row[], CricsheetMatchesParams> = (params: WrapperParams = {}) => callFlat(MATCHES_DEF, params);
@@ -238,7 +238,7 @@ const PEOPLE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cricsheet.org/register/people.csv`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cricket.cricsheetPeople({});
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
@@ -265,7 +265,7 @@ const PEOPLE_NAMES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cricsheet.org/register/names.csv`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cricket.cricsheetPeopleNames({});
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
@@ -292,7 +292,7 @@ const VENUE_NAMES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cricsheet.org/register/venue_names.csv`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cricket.cricsheetVenueNames({});
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
@@ -319,7 +319,7 @@ const VENUES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://cricsheet.org/register/venues.csv`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cricket.cricsheetVenues({});
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
@@ -362,8 +362,8 @@ const WICKETS_DEF: WrapperDef = {
  * @param params.gender - `number | string` — `female` or `male` for that half of the set; omitted, both.
  * @param params.match_id - `number | string` — One match of the set; omitted, every match.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.cricket.cricsheetWickets({ dataset: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.cricket.cricsheetWickets({ dataset: 'mlc' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/native#native-api--cricsheet
  */
 export const cricsheetWickets: Wrapper<Row[], CricsheetWicketsParams> = (params: WrapperParams = {}) => callFlat(WICKETS_DEF, params);

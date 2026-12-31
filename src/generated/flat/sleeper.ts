@@ -49,8 +49,8 @@ const DRAFT_DEF: WrapperDef = {
  *
  * @param params.draft_id - `number | string` — the `{draft_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperDraft({ draft_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperDraft({ draft_id: '257270643320426496' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperDraft: Wrapper<Row[], SleeperDraftParams> = (params: WrapperParams = {}) => callFlat(DRAFT_DEF, params);
@@ -81,8 +81,8 @@ const DRAFT_PICKS_DEF: WrapperDef = {
  *
  * @param params.draft_id - `number | string` — the `{draft_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperDraftPicks({ draft_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperDraftPicks({ draft_id: '257270643320426496' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperDraftPicks: Wrapper<Row[], SleeperDraftPicksParams> = (params: WrapperParams = {}) => callFlat(DRAFT_PICKS_DEF, params);
@@ -113,8 +113,8 @@ const DRAFTS_DEF: WrapperDef = {
  *
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperDrafts({ league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperDrafts({ league_id: '289646328504385536' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperDrafts: Wrapper<Row[], SleeperDraftsParams> = (params: WrapperParams = {}) => callFlat(DRAFTS_DEF, params);
@@ -145,8 +145,8 @@ const LEAGUE_DEF: WrapperDef = {
  *
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperLeague({ league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperLeague({ league_id: '289646328504385536' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperLeague: Wrapper<Row[], SleeperLeagueParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_DEF, params);
@@ -181,8 +181,8 @@ const MATCHUPS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.week - `number | string` — the `{week}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperMatchups({ league_id: '…', week: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperMatchups({ league_id: '289646328504385536', week: '1' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperMatchups: Wrapper<Row[], SleeperMatchupsParams> = (params: WrapperParams = {}) => callFlat(MATCHUPS_DEF, params);
@@ -208,7 +208,7 @@ const PLAYERS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.sleeper.app/v1/players/nfl`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.sleeperPlayers({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
@@ -240,8 +240,8 @@ const ROSTERS_DEF: WrapperDef = {
  *
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperRosters({ league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperRosters({ league_id: '289646328504385536' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperRosters: Wrapper<Row[], SleeperRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
@@ -267,7 +267,7 @@ const STATE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.sleeper.app/v1/state/nfl`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.sleeperState({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
@@ -299,8 +299,8 @@ const TRADED_PICKS_DEF: WrapperDef = {
  *
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperTradedPicks({ league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperTradedPicks({ league_id: '289646328504385536' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperTradedPicks: Wrapper<Row[], SleeperTradedPicksParams> = (params: WrapperParams = {}) => callFlat(TRADED_PICKS_DEF, params);
@@ -335,8 +335,8 @@ const TRANSACTIONS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.week - `number | string` — the `{week}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperTransactions({ league_id: '…', week: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperTransactions({ league_id: '289646328504385536', week: '1' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperTransactions: Wrapper<Row[], SleeperTransactionsParams> = (params: WrapperParams = {}) => callFlat(TRANSACTIONS_DEF, params);
@@ -373,7 +373,7 @@ const TRENDING_ADDS_DEF: WrapperDef = {
  * @param params.lookback_hours - `number | string` — Hours to look back (default 24).
  * @param params.limit - `number | string` — Number of players (default 25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.sleeperTrendingAdds({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
@@ -405,8 +405,8 @@ const USER_DEF: WrapperDef = {
  *
  * @param params.username - `number | string` — the `{username}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperUser({ username: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperUser({ username: '457511950237696' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperUser: Wrapper<Row[], SleeperUserParams> = (params: WrapperParams = {}) => callFlat(USER_DEF, params);
@@ -441,8 +441,8 @@ const USER_LEAGUES_DEF: WrapperDef = {
  * @param params.user_id - `number | string` — the `{user_id}` path segment.
  * @param params.season - `number | string` — the `{season}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperUserLeagues({ user_id: '…', season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperUserLeagues({ season: '2018', user_id: '457511950237696' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperUserLeagues: Wrapper<Row[], SleeperUserLeaguesParams> = (params: WrapperParams = {}) => callFlat(USER_LEAGUES_DEF, params);
@@ -473,8 +473,8 @@ const USERS_DEF: WrapperDef = {
  *
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperUsers({ league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperUsers({ league_id: '289646328504385536' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperUsers: Wrapper<Row[], SleeperUsersParams> = (params: WrapperParams = {}) => callFlat(USERS_DEF, params);
@@ -505,8 +505,8 @@ const WINNERS_BRACKET_DEF: WrapperDef = {
  *
  * @param params.league_id - `number | string` — the `{league_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.nfl.sleeperWinnersBracket({ league_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.nfl.sleeperWinnersBracket({ league_id: '289646328504385536' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--sleeper-fantasy-api
  */
 export const sleeperWinnersBracket: Wrapper<Row[], SleeperWinnersBracketParams> = (params: WrapperParams = {}) => callFlat(WINNERS_BRACKET_DEF, params);

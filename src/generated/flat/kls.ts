@@ -44,8 +44,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — `game_id` of `kls_schedule`: END year, phase and game number, e.g. `2026-2-10`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsBoxPlayers({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsBoxPlayers({ game_id: '2026-2-10' });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsBoxPlayers: Wrapper<Row[], KlsBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -76,8 +76,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — `game_id` of `kls_schedule`: END year, phase and game number, e.g. `2026-2-10`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsBoxTeams({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsBoxTeams({ game_id: '2026-2-10' });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsBoxTeams: Wrapper<Row[], KlsBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -108,8 +108,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — `game_id` of `kls_schedule`: END year, phase and game number, e.g. `2026-2-10`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsGame({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsGame({ game_id: '2026-2-10' });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsGame: Wrapper<Row[], KlsGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -140,8 +140,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — `game_id` of `kls_schedule`: END year, phase and game number, e.g. `2026-2-10`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsPbp({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsPbp({ game_id: '2026-2-10' });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsPbp: Wrapper<Row[], KlsPbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -172,8 +172,8 @@ const PERIODS_DEF: WrapperDef = {
  *
  * @param params.game_id - `number | string` — `game_id` of `kls_schedule`: END year, phase and game number, e.g. `2026-2-10`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsPeriods({ game_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsPeriods({ game_id: '2026-2-10' });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsPeriods: Wrapper<Row[], KlsPeriodsParams> = (params: WrapperParams = {}) => callFlat(PERIODS_DEF, params);
@@ -213,8 +213,8 @@ const PLAYER_GAMES_DEF: WrapperDef = {
  * @param params.phase - `number | string` — `1` for the regular season, `2` for the playoffs; optional; default `1`.
  * @param params.player_id - `number | string` — The player's id in that season and phase.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsPlayerGames({ season: '…', phase: '…', player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsPlayerGames({ phase: 2, player_id: 25, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsPlayerGames: Wrapper<Row[], KlsPlayerGamesParams> = (params: WrapperParams = {}) => callFlat(PLAYER_GAMES_DEF, params);
@@ -254,8 +254,8 @@ const PLAYER_SEASON_STATS_DEF: WrapperDef = {
  * @param params.phase - `number | string` — `1` for the regular season, `2` for the playoffs; optional; default `1`.
  * @param params.team_id - `number | string` — The team's id in that season and phase.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsPlayerSeasonStats({ season: '…', phase: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsPlayerSeasonStats({ phase: 2, season: 2026, team_id: 5 });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsPlayerSeasonStats: Wrapper<Row[], KlsPlayerSeasonStatsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASON_STATS_DEF, params);
@@ -286,8 +286,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). The first season on the site is 2024.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsSchedule: Wrapper<Row[], KlsScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -318,8 +318,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season END year (2026 = 2025-26). The first season on the site is 2024.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsStandings({ season: 2027 });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsStandings: Wrapper<Row[], KlsStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -359,8 +359,8 @@ const TEAM_GAMES_DEF: WrapperDef = {
  * @param params.phase - `number | string` — `1` for the regular season, `2` for the playoffs; optional; default `1`.
  * @param params.team_id - `number | string` — The team's id in that season and phase.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.kls.klsTeamGames({ season: '…', phase: '…', team_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.kls.klsTeamGames({ phase: 2, season: 2026, team_id: 5 });
  * @see https://js.sportsdataverse.org/docs/reference/kls#native-api--košarkaška-liga-srbije-serbia
  */
 export const klsTeamGames: Wrapper<Row[], KlsTeamGamesParams> = (params: WrapperParams = {}) => callFlat(TEAM_GAMES_DEF, params);

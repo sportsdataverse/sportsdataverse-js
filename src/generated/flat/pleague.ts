@@ -46,8 +46,8 @@ const BOX_PLAYERS_DEF: WrapperDef = {
  *
  * @param params.gid - `number | string` — Required. P. LEAGUE+ game id on the site: ONE global integer sequence over every stage and season (197 = the 2022-23 opener, 662 = the 2025-26 opener), e.g. 197; `gid` in pleague_schedule. Only finished games are served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleagueBoxPlayers({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleagueBoxPlayers({ gid: 197 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleagueBoxPlayers: Wrapper<Row[], PleagueBoxPlayersParams> = (params: WrapperParams = {}) => callFlat(BOX_PLAYERS_DEF, params);
@@ -79,8 +79,8 @@ const BOX_TEAMS_DEF: WrapperDef = {
  *
  * @param params.gid - `number | string` — Required. P. LEAGUE+ game id on the site: ONE global integer sequence over every stage and season (197 = the 2022-23 opener, 662 = the 2025-26 opener), e.g. 197; `gid` in pleague_schedule. Only finished games are served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleagueBoxTeams({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleagueBoxTeams({ gid: 197 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleagueBoxTeams: Wrapper<Row[], PleagueBoxTeamsParams> = (params: WrapperParams = {}) => callFlat(BOX_TEAMS_DEF, params);
@@ -111,8 +111,8 @@ const GAME_DEF: WrapperDef = {
  *
  * @param params.gid - `number | string` — Required. P. LEAGUE+ game id on the site: ONE global integer sequence over every stage and season (197 = the 2022-23 opener, 662 = the 2025-26 opener), e.g. 197; `gid` in pleague_schedule. Only finished games are served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleagueGame({ gid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleagueGame({ gid: 197 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleagueGame: Wrapper<Row[], PleagueGameParams> = (params: WrapperParams = {}) => callFlat(GAME_DEF, params);
@@ -143,8 +143,8 @@ const OFFICIALS_DEF: WrapperDef = {
  *
  * @param params.gid - `number | string` — Required. P. LEAGUE+ game id on the site: ONE global integer sequence over every stage and season (197 = the 2022-23 opener, 662 = the 2025-26 opener), e.g. 197; `gid` in pleague_schedule. Only finished games are served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleagueOfficials({ gid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleagueOfficials({ gid: 197 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleagueOfficials: Wrapper<Row[], PleagueOfficialsParams> = (params: WrapperParams = {}) => callFlat(OFFICIALS_DEF, params);
@@ -176,8 +176,8 @@ const PBP_DEF: WrapperDef = {
  *
  * @param params.gid - `number | string` — Required. P. LEAGUE+ game id on the site: ONE global integer sequence over every stage and season (197 = the 2022-23 opener, 662 = the 2025-26 opener), e.g. 197; `gid` in pleague_schedule. Only finished games are served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePbp({});
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePbp({ gid: 197 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePbp: Wrapper<Row[], PleaguePbpParams> = (params: WrapperParams = {}) => callFlat(PBP_DEF, params);
@@ -208,8 +208,8 @@ const PERIODS_DEF: WrapperDef = {
  *
  * @param params.gid - `number | string` — Required. P. LEAGUE+ game id on the site: ONE global integer sequence over every stage and season (197 = the 2022-23 opener, 662 = the 2025-26 opener), e.g. 197; `gid` in pleague_schedule. Only finished games are served.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePeriods({ gid: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePeriods({ gid: 197 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePeriods: Wrapper<Row[], PleaguePeriodsParams> = (params: WrapperParams = {}) => callFlat(PERIODS_DEF, params);
@@ -240,8 +240,8 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.player_page_id - `number | string` — Required. The 8-character page id of /player/{id} (e.g. '1JbPozLB' = Lai Ting-En); `player_page_id` in pleague_stat_player, `random_id` in pleague_box_players from 2022-23 (unreliable before).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePlayer({ player_page_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePlayer({ player_page_id: '1JbPozLB' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePlayer: Wrapper<Row[], PleaguePlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
@@ -272,8 +272,8 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  *
  * @param params.player_page_id - `number | string` — Required. The 8-character page id of /player/{id} (e.g. '1JbPozLB' = Lai Ting-En); `player_page_id` in pleague_stat_player, `random_id` in pleague_box_players from 2022-23 (unreliable before).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleaguePlayerSeasons({ player_page_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleaguePlayerSeasons({ player_page_id: '1JbPozLB' });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleaguePlayerSeasons: Wrapper<Row[], PleaguePlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
@@ -311,8 +311,8 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2025 = the site's slug '2024-25'). `pleague_runtime` sends the slug `f'{season - 1}-{season % 100:02d}'`. The first season is 2020-21 (`season=2021`); earlier slugs redirect.
  * @param params.stage - `number | string` — Stage: pre-season (熱身賽, exhibition games), regular-season (例行賽), playoffs (季後賽) or finals (總冠軍賽). A stage a season does not have (2025-26 pre-season) answers NoDataError; default `regular-season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleagueSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleagueSchedule({ season: 2023 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleagueSchedule: Wrapper<Row[], PleagueScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -343,8 +343,8 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season END year (2025 = the site's slug '2024-25'). `pleague_runtime` sends the slug `f'{season - 1}-{season % 100:02d}'`. The first season is 2020-21 (`season=2021`); earlier slugs redirect.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleagueStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleagueStandings({ season: 2025 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleagueStandings: Wrapper<Row[], PleagueStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -379,8 +379,8 @@ const STAT_PLAYER_DEF: WrapperDef = {
  * @param params.season - `number | string` — Required. Season END year (2025 = the site's slug '2024-25'). `pleague_runtime` sends the slug `f'{season - 1}-{season % 100:02d}'`. The first season is 2020-21 (`season=2021`); earlier slugs redirect.
  * @param params.stage_sn - `number | string` — Required. Stage select value of the player table: 2 = regular season, 3 = playoffs, 4 = finals.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.plg.pleagueStatPlayer({ season: '…', stage_sn: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.plg.pleagueStatPlayer({ season: 2025, stage_sn: 2 });
  * @see https://js.sportsdataverse.org/docs/reference/plg#native-api--p-league-taiwan-and-preciser
  */
 export const pleagueStatPlayer: Wrapper<Row[], PleagueStatPlayerParams> = (params: WrapperParams = {}) => callFlat(STAT_PLAYER_DEF, params);

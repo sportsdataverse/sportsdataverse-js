@@ -51,8 +51,8 @@ const HOLE_SCORES_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.event_id - `number | string` — Tournament code, from `let_schedule`. It is text: older ones look like `TM01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letHoleScores({ season: '…', event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letHoleScores({ event_id: '1918', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letHoleScores: Wrapper<Row[], LetHoleScoresParams> = (params: WrapperParams = {}) => callFlat(HOLE_SCORES_DEF, params);
@@ -87,8 +87,8 @@ const LEADERBOARD_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.event_id - `number | string` — Tournament code, from `let_schedule`. It is text: older ones look like `TM01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letLeaderboard({ season: '…', event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letLeaderboard({ event_id: '1918', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letLeaderboard: Wrapper<Row[], LetLeaderboardParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_DEF, params);
@@ -123,8 +123,8 @@ const PLAYER_EVENTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.player_id - `number | string` — Player id (six digits), from `let_players`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letPlayerEvents({ season: '…', player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letPlayerEvents({ player_id: 912606, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letPlayerEvents: Wrapper<Row[], LetPlayerEventsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_EVENTS_DEF, params);
@@ -159,8 +159,8 @@ const PLAYER_STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.player_id - `number | string` — Player id (six digits), from `let_players`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letPlayerStandings({ season: '…', player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letPlayerStandings({ player_id: 912606, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letPlayerStandings: Wrapper<Row[], LetPlayerStandingsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STANDINGS_DEF, params);
@@ -195,8 +195,8 @@ const PLAYER_STATISTICS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.player_id - `number | string` — Player id (six digits), from `let_players`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letPlayerStatistics({ season: '…', player_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letPlayerStatistics({ player_id: 912606, season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letPlayerStatistics: Wrapper<Row[], LetPlayerStatisticsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_STATISTICS_DEF, params);
@@ -227,8 +227,8 @@ const PLAYERS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letPlayers({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letPlayers({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letPlayers: Wrapper<Row[], LetPlayersParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_DEF, params);
@@ -263,8 +263,8 @@ const PRIZE_MONEY_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.event_id - `number | string` — Tournament code, from `let_schedule`. It is text: older ones look like `TM01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letPrizeMoney({ season: '…', event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letPrizeMoney({ event_id: '1918', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letPrizeMoney: Wrapper<Row[], LetPrizeMoneyParams> = (params: WrapperParams = {}) => callFlat(PRIZE_MONEY_DEF, params);
@@ -299,8 +299,8 @@ const RESULTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.event_id - `number | string` — Tournament code, from `let_schedule`. It is text: older ones look like `TM01`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letResults({ season: '…', event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letResults({ event_id: '1918', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letResults: Wrapper<Row[], LetResultsParams> = (params: WrapperParams = {}) => callFlat(RESULTS_DEF, params);
@@ -331,8 +331,8 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letSchedule({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letSchedule({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letSchedule: Wrapper<Row[], LetScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
@@ -369,8 +369,8 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.table_id - `number | string` — Code of the table, from `let_tables`: `PT` Order of Merit, `OM` Money List, `RK` Rookie of the Year; optional; default `PT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letStandings({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letStandings({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letStandings: Wrapper<Row[], LetStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
@@ -407,8 +407,8 @@ const STATISTICS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.statistic_id - `number | string` — Code of the statistic, from `let_tables`: `X1` stroke average, `Z2` driving distance, `Z3` greens in regulation, `Z5` putts a round; optional; default `X1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letStatistics({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letStatistics({ season: 2026, statistic_id: 'Z2' });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letStatistics: Wrapper<Row[], LetStatisticsParams> = (params: WrapperParams = {}) => callFlat(STATISTICS_DEF, params);
@@ -439,8 +439,8 @@ const TABLES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season (YYYY), from 1979.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letTables({ season: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letTables({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letTables: Wrapper<Row[], LetTablesParams> = (params: WrapperParams = {}) => callFlat(TABLES_DEF, params);
@@ -481,8 +481,8 @@ const TEE_TIMES_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — Tournament code, from `let_schedule`. It is text: older ones look like `TM01`.
  * @param params.round - `number | string` — Round, from 1; optional; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.golf.letTeeTimes({ season: '…', event_id: '…' });
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
+ * @example await sdv.golf.letTeeTimes({ event_id: '1918', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/golf/reference/native#native-api--ladies-european-tour
  */
 export const letTeeTimes: Wrapper<Row[], LetTeeTimesParams> = (params: WrapperParams = {}) => callFlat(TEE_TIMES_DEF, params);
