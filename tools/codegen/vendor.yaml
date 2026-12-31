@@ -65,6 +65,14 @@ copy:
   - manual_column_descriptions.yaml
   - r_column_descriptions.yaml
 
+# sdv-py endpoint files with no family here, each with its reason. A source in neither
+# `families:`, `copy:` nor this list fails vendor:check (vendor/upstream/SOURCES names
+# every one at the pin), so a source added to sdv-py cannot be missed.
+not_ported:
+  fotmob: FotMob refuses the calls. On 2026-12-23 matchDetails answered HTTP 403, on 2026-12-31 allLeagues HTTP 401. Port it once it answers again.
+  parameters: Not a source. It holds the parameter texts sdv-py's own docs share.
+  pff: PFF Premium, the legacy cookie login that sdv-py no longer extends. PFF's current API is the pff_api family.
+
 # sdv-py public names, written by hand in sdv-py at `source.ref`, that its
 # emit-time rename layer treats as taken: py reads them off its own package
 # (generate.py `_handwritten_espn_names` for ESPN, `reserved_names` for a flat

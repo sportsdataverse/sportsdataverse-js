@@ -28,6 +28,7 @@ import {
   PY_NAMES_FILE,
   pyModuleStems,
   pyPublicNames,
+  readSources,
   rewriteSchema,
   schemaFilesFor,
   transformFamily,
@@ -450,8 +451,53 @@ describe('vendor:check (offline drift gate)', function () {
     findStaleAfterBump(tmp, deriveAll(tmp), incoming).should.eql([]);
   });
 
+  describe('sources not ported', () => {
+    const sourcesFile = () => join(tmp, 'vendor', 'upstream', 'SOURCES');
+    const edit = (from, to) => {
+      const f = join(tmp, 'vendor.yaml');
+      const before = readFileSync(f, 'utf8');
+      before.should.match(from);
+      writeFileSync(f, before.replace(from, to));
+    };
+    it('fails when sdv-py has a source that is neither a family nor listed with a reason', () => {
+      writeFileSync(sourcesFile(), `${readSources(tmp).concat('brand_new_api').join('\n')}\n`);
+      checkVendor(tmp).should.eql([
+        "NOT PORTED: sdv-py's endpoints/brand_new_api.yaml is not a family in vendor.yaml (port it, or list it under `not_ported:` with the reason)",
+      ]);
+    });
+    it('fails when a listed source loses its reason, or its listing', () => {
+      edit(/^ {2}pff: .*$/m, '  pff: ""');
+      checkVendor(tmp).should.eql(['NOT PORTED: vendor.yaml not_ported.pff gives no reason']);
+      edit(/^ {2}pff: ""\n/m, '');
+      checkVendor(tmp).should.have.length(1);
+      checkVendor(tmp)[0].should.match(/endpoints\/pff\.yaml is not a family/);
+    });
+    it('fails on a stale listing: a source that is ported, or that sdv-py dropped', () => {
+      edit(/^not_ported:\n/m, 'not_ported:\n  uefa: is a family here\n  long_gone: no such file\n');
+      checkVendor(tmp).map((l) => l.replace(/ \(.*/, '')).should.eql([
+        'NOT PORTED: uefa is a family in vendor.yaml and listed under `not_ported:`',
+        'NOT PORTED: sdv-py has no endpoints/long_gone.yaml any more',
+      ]);
+    });
+    it('fails when SOURCES itself is missing', () => {
+      rmSync(sourcesFile());
+      checkVendor(tmp)[0].should.match(/^UPSTREAM: vendor\/upstream\/SOURCES is missing/);
+    });
+  });
+
   describe('online LOCK check', () => {
-    const treeOf = (lock) => async () => new Map(lock);
+    it('fails when SOURCES hides a source sdv-py has, or names one it does not', async () => {
+      const f = join(tmp, 'vendor', 'upstream', 'SOURCES');
+      const tree = treeOf(readLock(tmp));
+      writeFileSync(f, readFileSync(f, 'utf8').replace('fotmob\n', 'invented\n'));
+      (await verifyLockOnline(tmp, tree)).should.eql([
+        'SOURCES: fotmob is missing (sdv-py has endpoints/fotmob.yaml)',
+        'SOURCES: invented is listed but sdv-py has no endpoints/invented.yaml',
+      ]);
+    });
+
+    const treeOf = (lock) => async () =>
+      new Map([...Object.keys(manifest.not_ported).map((s) => [`endpoints/${s}.yaml`, 'not vendored']), ...lock]);
     it('passes when LOCK equals the upstream tree', async () => {
       (await verifyLockOnline(tmp, treeOf(readLock(tmp)))).should.eql([]);
     });
