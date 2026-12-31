@@ -1,0 +1,305 @@
+/**
+ * How synchronous Python fetch code runs here. The generated code calls `download()` and sessions as
+ * Python does, and gets its answer at once; the request itself is asynchronous. So {@link drive} runs
+ * the code until it needs an answer that has not arrived, sends that request, and runs the code again
+ * from the start with the answers so far, until it returns. Nothing is sent twice: an answer is found
+ * again by its request (and its turn, when the same request is made more than once).
+ *
+ * The code is paused by throwing {@link Pause}, which no Python `except` matches; while paused, the
+ * generated `finally` blocks and `with` exits are skipped, so no state changes on the way out.
+ */
+import { resolveFamily } from '../core/config.js';
+import { _timer, retryDelayMs } from '../core/request.js';
+import type { TransportRequest } from '../core/transport.js';
+import { type Fn, Kw, NotImplementedError, OSError, PyDict, ValueError, b_int, bind, entries, in_, isDict, list, setPaused, str, t, takeKw } from './core.js';
+import { json as pyJson, urllib_parse } from './lib.js';
+
+// ---------------------------------------------------------------- responses
+
+export class RequestException extends OSError {}
+export class RequestsConnectionError extends RequestException {}
+export class Timeout extends RequestException {}
+/** Headers found whatever their case. */
+export class Headers {
+  private readonly m = new Map<string, [string, string]>();
+  constructor(h: Record<string, unknown> = {}) {
+    for (const [k, v] of Object.entries(h)) if (v !== undefined && v !== null) this.m.set(k.toLowerCase(), [k, Array.isArray(v) ? v.join(', ') : String(v)]);
+  }
+  get(k: unknown, d: unknown = null): unknown {
+    return this.m.get((k as string).toLowerCase())?.[1] ?? d;
+  }
+  __getitem__(k: unknown): unknown {
+    return this.get(k, '');
+  }
+  __contains__(k: unknown): boolean {
+    return this.m.has((k as string).toLowerCase());
+  }
+  items(): unknown[] {
+    return [...this.m.values()];
+  }
+}
+export class Response {
+  readonly headers: Headers;
+  encoding: string | null;
+  constructor(
+    readonly status_code: number,
+    headers: Record<string, unknown>,
+    readonly content: Uint8Array,
+    readonly url: string,
+  ) {
+    this.headers = new Headers(headers);
+    const type = String(this.headers.get('content-type', ''));
+    this.encoding = /charset=["']?([\w-]+)/i.exec(type)?.[1] ?? (/^text\//i.test(type) ? 'ISO-8859-1' : /json/i.test(type) ? 'utf-8' : null);
+  }
+  get text(): string {
+    const e = this.encoding ?? 'utf-8';
+    if (/^iso-8859-1$/i.test(e)) return latin1(this.content);
+    try {
+      return new TextDecoder(e, { ignoreBOM: true }).decode(this.content);
+    } catch {
+      return new TextDecoder('utf-8', { ignoreBOM: true }).decode(this.content);
+    }
+  }
+  json(): unknown {
+    return pyJson.loads(new TextDecoder().decode(this.content));
+  }
+  get ok(): boolean {
+    return this.status_code < 400;
+  }
+  get is_redirect(): boolean {
+    return [301, 302, 303, 307, 308].includes(this.status_code) && this.headers.__contains__('location');
+  }
+  get apparent_encoding(): string {
+    return 'utf-8';
+  }
+}
+const latin1 = (b: Uint8Array): string => {
+  let s = '';
+  for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+  return s;
+};
+
+// ---------------------------------------------------------------- the driver
+
+interface Send {
+  method: string;
+  url: string;
+  query: Record<string, unknown>;
+  headers: Record<string, string>;
+  body?: unknown;
+  /** Attempts in all, and the statuses asked again. */
+  attempts: number;
+  retry: unknown;
+  timeoutMs?: number;
+  /** Seconds between two sends to one clock (a host, or a name several hosts share). */
+  interval: number;
+  clock: string;
+  redirect: 'follow' | 'manual';
+}
+type Answer = { ok: Response } | { error: Error };
+interface Run {
+  family: string;
+  answers: Map<string, Answer[]>;
+  used: Map<string, number>;
+  /** Seconds the code asked to wait before its next request. */
+  wait: number;
+  started: number;
+}
+class Pause {
+  constructor(
+    readonly key: string,
+    readonly send: Send,
+  ) {}
+}
+let run: Run | null = null;
+
+/** The answer to one request, or a pause until it is there. */
+function ask(send: Send): Response {
+  if (!run) throw new NotImplementedError('a request outside a getter call');
+  const key = JSON.stringify([send.method, send.url, send.query, send.headers, send.body instanceof Uint8Array ? [...send.body] : (send.body ?? null)]);
+  const n = run.used.get(key) ?? 0;
+  const got = run.answers.get(key)?.[n];
+  if (!got) {
+    setPaused(true);
+    throw new Pause(key, send);
+  }
+  run.used.set(key, n + 1);
+  run.wait = 0;
+  if ('error' in got) throw got.error;
+  return got.ok;
+}
+const slots = new Map<string, number>();
+async function turn(clock: string, interval: number): Promise<void> {
+  if (!(interval > 0)) return;
+  const now = performance.now() / 1e3;
+  const at = Math.max(now, (slots.get(clock) ?? -Infinity) + interval);
+  slots.set(clock, at);
+  if (at > now) await _timer.sleep((at - now) * 1e3);
+}
+async function perform(family: string, s: Send): Promise<Answer> {
+  const cfg = resolveFamily(family);
+  const attempts = Math.min(s.attempts, cfg.retries + 1);
+  for (let i = 0; ; i++) {
+    await turn(s.clock, s.interval);
+    try {
+      const req: TransportRequest = {
+        method: s.method as 'GET',
+        url: s.url,
+        query: s.query,
+        headers: { 'User-Agent': cfg.userAgent, ...s.headers },
+        timeoutMs: s.timeoutMs ?? cfg.timeoutMs,
+        responseType: 'arraybuffer',
+        ...(s.body === undefined ? {} : { body: s.body }),
+        ...(s.redirect === 'manual' ? { redirect: 'manual' as const } : {}),
+      };
+      const r = await cfg.transport(req);
+      if (i < attempts - 1 && in_(r.status, s.retry)) {
+        await _timer.sleep(retryDelayMs(i, r.headers['retry-after']));
+        continue;
+      }
+      return { ok: new Response(r.status, r.headers, bytes(r.data), r.url || s.url) };
+    } catch (e) {
+      if (i < attempts - 1) {
+        await _timer.sleep(retryDelayMs(i));
+        continue;
+      }
+      const err = new RequestsConnectionError(`${(e as Error).name}`);
+      err.__cause__ = e;
+      return { error: err };
+    }
+  }
+}
+/** A transport may hand the body over as bytes, text or (a stand-in in a test) parsed JSON. */
+function bytes(d: unknown): Uint8Array {
+  if (d instanceof Uint8Array) return new Uint8Array(d.buffer, d.byteOffset, d.byteLength);
+  if (d instanceof ArrayBuffer) return new Uint8Array(d);
+  if (d === null || d === undefined) return new Uint8Array();
+  return new TextEncoder().encode(typeof d === 'string' ? d : JSON.stringify(d));
+}
+/** Run one getter call to its end. */
+export async function drive(family: string, call: () => unknown): Promise<unknown> {
+  const answers = new Map<string, Answer[]>();
+  for (;;) {
+    let pause: Pause;
+    const me: Run = (run = { family, answers, used: new Map(), wait: 0, started: performance.now() / 1e3 });
+    try {
+      return call();
+    } catch (e) {
+      if (!(e instanceof Pause)) throw e;
+      pause = e;
+    } finally {
+      run = null;
+      setPaused(false);
+    }
+    if (me.wait > 0) await _timer.sleep(me.wait * 1e3);
+    const a = answers.get(pause.key) ?? [];
+    answers.set(pause.key, a);
+    a.push(await perform(family, pause.send));
+  }
+}
+/** Python's `time.sleep`, taken before the next request that is really sent. */
+export function sleep(s: unknown): null {
+  if (run) run.wait += Number(s);
+  return null;
+}
+export const monotonic = (): number => performance.now() / 1e3 + (run?.wait ?? 0);
+
+// ---------------------------------------------------------------- requests
+
+const plainText = (v: unknown): unknown => (typeof v === 'boolean' || typeof v === 'number' ? str(v) : v);
+/** Query values as `requests` writes them: null dropped, a list repeated. */
+export function query(p: unknown): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (p === null || p === undefined) return out;
+  for (const [k, v] of isDict(p) ? entries(p) : (list(p) as [unknown, unknown][])) {
+    if (v === null) continue;
+    const x = v !== null && typeof v === 'object' ? list(v).map(plainText) : plainText(v);
+    const n = str(k);
+    out[n] = n in out ? [out[n], x].flat() : x;
+  }
+  return out;
+}
+const heads = (...hs: unknown[]): Record<string, string> => {
+  const out = new Map<string, [string, string]>();
+  for (const h of hs)
+    if (h !== null && h !== undefined)
+      for (const [k, v] of h instanceof Headers ? (h.items() as [string, string][]) : entries(h)) {
+        if (v === null) out.delete((k as string).toLowerCase());
+        else out.set((k as string).toLowerCase(), [k as string, str(v)]);
+      }
+  return Object.fromEntries(out.values());
+};
+function payload(data: unknown, json: unknown, h: Record<string, string>): unknown {
+  const has = Object.keys(h).some((k) => k.toLowerCase() === 'content-type');
+  if (json !== null && json !== undefined) {
+    if (!has) h['Content-Type'] = 'application/json';
+    return pyJson.dumps(json);
+  }
+  if (data === null || data === undefined) return undefined;
+  if (typeof data === 'string' || data instanceof Uint8Array) return data;
+  if (!has) h['Content-Type'] = 'application/x-www-form-urlencoded';
+  return urllib_parse.urlencode(data, new Kw({ doseq: true }));
+}
+/** `requests.Session`: default headers, and (for the polite ones) a wait between requests to one host. */
+export class Session {
+  [name: string]: unknown;
+  headers: unknown = new PyDict();
+  /** Seconds between two sends, and the clock they share (`null`: each host its own). */
+  $interval = 0;
+  $clock: string | null = null;
+  $redirect: 'follow' | 'manual' = 'follow';
+  $attempts = 1;
+  $retry: unknown = [];
+  readonly cookies = { set_policy: (): null => null, clear: (): null => null };
+  mount(): null {
+    return null;
+  }
+  request(method: unknown, url: unknown, ...a: unknown[]): unknown {
+    const k = takeKw(a) ?? {};
+    const headers = heads(this.headers, k.headers);
+    const body = payload(k.data ?? a[1], k.json, headers);
+    const u = str(url);
+    const redirect = k.allow_redirects === undefined || t(k.allow_redirects) ? this.$redirect : 'manual';
+    return ask({ method: str(method).toUpperCase(), url: u, query: query(k.params ?? a[0]), headers, body, attempts: this.$attempts, retry: this.$retry, timeoutMs: ms(k.timeout), interval: this.$interval, clock: this.$clock ?? new URL(u).host, redirect });
+  }
+  get(url: unknown, ...a: unknown[]): unknown {
+    const k = takeKw(a) ?? {};
+    return (this.request as Fn)('GET', url, new Kw({ ...(a[0] === undefined ? {} : { params: a[0] }), ...k }));
+  }
+  post(url: unknown, ...a: unknown[]): unknown {
+    const k = takeKw(a) ?? {};
+    return (this.request as Fn)('POST', url, new Kw({ ...(a[0] === undefined ? {} : { data: a[0] }), ...(a[1] === undefined ? {} : { json: a[1] }), ...k }));
+  }
+  close(): null {
+    return null;
+  }
+}
+const ms = (x: unknown): number | undefined => {
+  if (Array.isArray(x)) x = x[x.length - 1];
+  return typeof x === 'number' ? x * 1e3 : undefined;
+};
+const plain = new Session();
+export const RETRYABLE = [403, 408, 429, 500, 502, 503, 504];
+/** sportsdataverse-py's `download`: one URL, its retries, and the response whatever its status. */
+export function download(...a: unknown[]): unknown {
+  const [url, params = null, headers = null, , timeout, num_retries, session = null, , , retry = RETRYABLE, data = null, json_body = null] = bind(
+    'url,params,headers,proxy,timeout,num_retries,session,logger,cache_ttl,retry_statuses,data,json_body',
+    a,
+    takeKw(a),
+  );
+  const s = (session ?? plain) as Session;
+  const n = b_int.$test(num_retries) ? Number(num_retries) + 1 : 4;
+  const k: Record<string, unknown> = { params, headers };
+  if (data !== null) k.data = data;
+  if (json_body !== null) k.json = json_body;
+  if (typeof timeout === 'number' || Array.isArray(timeout)) k.timeout = timeout;
+  const was = [s.$attempts, s.$retry] as const;
+  s.$attempts = n;
+  s.$retry = retry;
+  try {
+    return (s.request as Fn)(data !== null || json_body !== null ? 'POST' : 'GET', url, new Kw(k));
+  } finally {
+    [s.$attempts, s.$retry] = was;
+  }
+}
+export class InvalidProxyURL extends ValueError {}

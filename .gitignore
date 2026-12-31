@@ -19,3 +19,4 @@ __pycache__/
 examples/node_modules/
 examples/package-lock.json
 examples/out/
+__pycache__/
