@@ -78,7 +78,8 @@ jobs:
       # counted. Generated wrappers are one-line arrow functions, so their line coverage reads 100% whether
       # called or not: function coverage is the number that tracks them, and coverage:generated
       # (.c8rc.generated.json, the generated runtime modules alone) fails below its functions floor, which
-      # the README badge shows. test/coverage-config.test.js keeps this step enforcing.
+      # the README badge shows. The modules translated from sportsdataverse-py (dist/generated/py/) have a report
+      # and floors of their own (coverage:translated, .c8rc.translated.json). test/coverage-config.test.js keeps this step enforcing.
       - name: Coverage incl. generated code (Codecov report + generated functions gate)
         shell: bash
         # bash runs with -eo pipefail: a c8 threshold failure fails the step; 2>&1 puts c8's
@@ -87,6 +88,7 @@ jobs:
           echo '```text' >> "$GITHUB_STEP_SUMMARY"
           npm run -s coverage:all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           npm run -s coverage:generated 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          npm run -s coverage:translated 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       # The hand-written report of `npm test` (.c8rc.json: dist/** minus dist/generated/**,
       # thresholds fail the run). Keep its lcov report for inspection.
@@ -98,8 +100,9 @@ jobs:
           path: |
             coverage/lcov.info
             coverage-all/lcov.info
+            coverage-translated/lcov.info
           if-no-files-found: error
-      # Codecov (the README badge), generated code included (coverage-all/, from the coverage step). c8 remaps dist/
+      # Codecov (the README badge), generated code included (coverage-all/ and coverage-translated/, from the coverage step). c8 remaps dist/
       # to src/ through the tsc source maps. The org CODECOV_TOKEN;
       # a fork's pull request gets an empty one, which Codecov accepts for forks. fail_ci_if_error stops the
       # uploader on a failed signature or checksum check (it would otherwise run the downloaded binary);
@@ -112,7 +115,7 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         with:
-          files: coverage-all/lcov.info
+          files: coverage-all/lcov.info,coverage-translated/lcov.info
           fail_ci_if_error: true
 
   docs:

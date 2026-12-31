@@ -25,7 +25,8 @@
   },
   "sideEffects": true,
   "files": [
-    "dist"
+    "dist",
+    "!dist/generated/py/**/*.map"
   ],
   "directories": {
     "test": "test"
@@ -99,6 +100,7 @@
     "docs:examples": "node tools/docs/inject-outputs.mjs && node tools/docs/examples-source.mjs",
     "docs:examples:check": "node tools/docs/inject-outputs.mjs --check && node tools/docs/examples-source.mjs --check",
     "coverage:generated": "c8 report --config .c8rc.generated.json",
+    "coverage:translated": "c8 report --config .c8rc.translated.json",
     "coverage:all": "c8 report --config .c8rc.all.json"
   },
   "repository": {
