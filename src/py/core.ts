@@ -16,6 +16,14 @@ const LIBRARY = Object.create(Object.prototype) as object;
 /** An object of functions that is a module or an instance to Python, never a dict. */
 export const library = <T extends object>(o: T): T => Object.setPrototypeOf(o, LIBRARY) as T;
 
+const resets: (() => void)[] = [];
+/** Generated modules say here how to forget what they keep between calls (a token, a kept answer). */
+export const onReset = (f: () => void): void => void resets.push(f);
+/** Forget everything the translated families keep between calls. */
+export const resetKept = (): void => {
+  for (const f of resets) f();
+};
+
 /** Keyword arguments, always passed last. */
 export class Kw {
   constructor(readonly v: Obj_) {}
@@ -795,6 +803,12 @@ export function sub(a: unknown, b: unknown): unknown {
 export function mul(a: unknown, b: unknown): unknown {
   if (isNum(a) && isNum(b)) return Number(a) * Number(b);
   if (typeof a === 'string' && isNum(b)) return a.repeat(Math.max(0, Number(b)));
+  if (a instanceof Uint8Array && isNum(b)) {
+    const n = Math.max(0, Number(b));
+    const out = new Uint8Array(a.length * n);
+    for (let i = 0; i < n; i++) out.set(a, i * a.length);
+    return out;
+  }
   if (Array.isArray(a) && isNum(b)) {
     const out: unknown[] = [];
     for (let i = 0; i < Number(b); i++) out.push(...a);
@@ -920,7 +934,7 @@ export function slice_(x: unknown, a: unknown, b?: unknown, c?: unknown): unknow
     const r = pick(x, span(x.length, a, b, c));
     return x instanceof PyTuple ? tuple_(...r) : r;
   }
-  if (x instanceof Uint8Array) return Uint8Array.from(pick(Array.from(x), span(x.length, a, b, c)) as number[]);
+  if (x instanceof Uint8Array) return Uint8Array.from(pick(x, span(x.length, a, b, c)));
   return get(x, new Slice(a ?? null, b ?? null, c ?? null));
 }
 function pick<T>(x: ArrayLike<T>, [i, j, k]: [number, number, number]): T[] {

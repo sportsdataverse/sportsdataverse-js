@@ -295,3 +295,4 @@ export const _get = $.callf(m_basketball_basketball_runtime._one_proxy, [$.callf
 export function _build_query(qs: unknown): unknown {
   return ((): unknown => { const $r = $.dict_(); for (const $x22 of $.iter($.m(qs, "items"))) { const [k, v] = $.unpack($x22, 2); if (!((k !== "league"))) continue; $r.set(k, v); } return $r; })();
 }
+$.onReset(() => { $.m(_secrets, "clear"); });

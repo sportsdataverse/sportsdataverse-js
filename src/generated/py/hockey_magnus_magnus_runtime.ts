@@ -223,3 +223,4 @@ const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()
   return _check_ajax(url, $.callf(m_hockey_euro_hockey_runtime._fetch_json, [url, clean], $.kw({ ...$.kwargs(kwargs) })), clean);
 };
 export const _get = $.callf(m__codegen_runtime._no_content_is_empty, [$.sig(_get$, "url,params,**kwargs")]) as (url?: unknown, params?: unknown, kwargs?: unknown) => unknown;
+$.onReset(() => { $.m(_SEASONS, "clear"); $.m(_SEASONS, "update", $.dict_([2021, 1], [2022, 34], [2023, 79], [2024, 120], [2025, 157], [2026, 197], [2027, 240])); });

@@ -203,7 +203,15 @@ class Node {
   }
   *walk(): Generator<Node> {
     yield this;
-    for (const k of this.kids) if (typeof k !== 'string') yield* k.walk();
+    const open = [this.kids.values()];
+    while (open.length) {
+      const next = open[open.length - 1].next();
+      if (next.done) open.pop();
+      else if (typeof next.value !== 'string') {
+        yield next.value;
+        open.push(next.value.kids.values());
+      }
+    }
   }
   *strings(): Generator<string> {
     for (const k of this.kids)
@@ -378,12 +386,26 @@ function xpath(src: string): Expr {
     return a === b;
   };
   const num = (f: (a: number, b: number) => boolean) => (a: Val, b: Val): Val => f(Number(strOf(a)), Number(strOf(b)));
+  /** Document order, by each node's place among its siblings on the way down: the page itself is not walked. */
   const order_ = (ns: (Node | string)[]): (Node | string)[] => {
     if (ns.length < 2 || typeof ns[0] === 'string') return ns;
-    const at = new Map<Node, number>();
-    let k = 0;
-    for (const x of (ns[0] as Node).root().walk()) at.set(x, k++);
-    return [...new Set(ns as Node[])].sort((a, b) => (at.get(a) as number) - (at.get(b) as number));
+    const places = new Map<Node, Map<Node | string, number>>();
+    const way = (n: Node): number[] => {
+      const up: number[] = [];
+      for (let x = n; x.parent; x = x.parent) {
+        let at = places.get(x.parent);
+        if (!at) places.set(x.parent, (at = new Map(x.parent.kids.map((k, i) => [k, i]))));
+        up.push(at.get(x) as number);
+      }
+      return up.reverse();
+    };
+    const ways = new Map((ns as Node[]).map((n) => [n, way(n)]));
+    return [...ways.keys()].sort((a, b) => {
+      const [p, q] = [ways.get(a) as number[], ways.get(b) as number[]];
+      let i = 0;
+      while (i < p.length && i < q.length && p[i] === q[i]) i++;
+      return i < p.length && i < q.length ? p[i] - q[i] : p.length - q.length;
+    });
   };
   const union: () => Expr = binary(() => path(), { '|': (a, b) => order_([...(a as Node[]), ...(b as Node[])]) });
   const rel = binary(union, { '<': num((a, b) => a < b), '>': num((a, b) => a > b), '<=': num((a, b) => a <= b), '>=': num((a, b) => a >= b) });

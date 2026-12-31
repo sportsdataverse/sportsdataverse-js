@@ -129,3 +129,4 @@ const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()
   return $.dict_([m__league_feeds.ITEMS_KEY, rows]);
 };
 export const _get = $.callf(m__codegen_runtime._no_content_is_empty, [$.sig(_get$, "url,params,**kwargs")]) as (url?: unknown, params?: unknown, kwargs?: unknown) => unknown;
+$.onReset(() => { _kept = null; });

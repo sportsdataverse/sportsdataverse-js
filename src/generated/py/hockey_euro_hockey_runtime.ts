@@ -135,3 +135,4 @@ export function get_text(url: unknown, params: unknown = null, transport: unknow
   return text;
 }
 $.sig(get_text, "url,params,*,transport,expect,is_missing,no_content,**kwargs");
+$.onReset(() => { $.m(_last, "clear"); $.m(_host_locks, "clear"); });

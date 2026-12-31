@@ -381,3 +381,4 @@ const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()
   return _table_response(body, where, stamp, $.m(send, "get", "team_id"));
 };
 export const _get = $.callf(m__codegen_runtime._no_content_is_empty, [$.sig(_get$, "url,params,**kwargs")]) as (url?: unknown, params?: unknown, kwargs?: unknown) => unknown;
+$.onReset(() => { $.m(_key, "clear"); $.m(_key, "update", { value: null, source: null }); });

@@ -1,7 +1,8 @@
 /**
- * Functions written by hand where the Python one is written in pandas, by `<module>_<function>`;
- * `tools/transpile/modules.json` lists them under `override`.
+ * Functions written by hand where the Python one is written in pandas, named `<module>_<function>`;
+ * `tools/transpile/modules.json` lists them under `override`; also where the translation would be too slow.
  */
+import { createDecipheriv, type Decipher } from 'node:crypto';
 import { _cast_ids_int64 } from './_codegen_runtime.js';
 import { _normalize_rows } from './_parser_common.js';
 import { Session, space } from './http.js';
@@ -31,4 +32,16 @@ export function hockey_euro_hockey_runtime__polite_wait(url: unknown, interval: 
 export function hockey_euro_hockey_runtime__polite(url: unknown, interval: unknown = 1): unknown {
   space(url, interval);
   return contextlib.nullcontext();
+}
+
+const deciphers = new WeakMap<object, Decipher>();
+/** One AES-128 block. Node's own cipher: a game's play-by-play is thousands of blocks, seconds in translated code. */
+export function basketball_cba_cba_aes_decrypt_block(block: unknown, rks: unknown): Uint8Array {
+  const keys = rks as unknown[][];
+  let cipher = deciphers.get(keys);
+  if (!cipher) {
+    cipher = createDecipheriv('aes-128-ecb', Uint8Array.from(keys[0] as number[]), null).setAutoPadding(false);
+    deciphers.set(keys, cipher);
+  }
+  return new Uint8Array(cipher.update(block as Uint8Array));
 }

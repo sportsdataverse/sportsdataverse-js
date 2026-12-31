@@ -460,3 +460,4 @@ export function _scope_list(route: unknown, body: unknown, q: unknown): unknown 
   }
   return null;
 }
+$.onReset(() => { $.m(_INFO, "clear"); $.m(_BOX, "clear"); });

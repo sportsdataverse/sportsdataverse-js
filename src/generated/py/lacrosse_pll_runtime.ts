@@ -99,3 +99,4 @@ const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()
   return $.dict_($.star(data), [REQUEST_KEY, _stamp(url, wire)]);
 };
 export const _get = $.callf(m__codegen_runtime._no_content_is_empty, [$.sig(_get$, "url,params,**kwargs")]) as (url?: unknown, params?: unknown, kwargs?: unknown) => unknown;
+$.onReset(() => { $.m(_last, "clear"); $.m(_last, "extend", [0.0]); });

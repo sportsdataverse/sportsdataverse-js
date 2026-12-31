@@ -988,6 +988,7 @@
     }
   },
   "override": [
+    "basketball.cba.cba_aes.decrypt_block",
     "providers.espn_content.espn_content_parsers._to_frame",
     "hockey.euro_hockey_runtime._polite_wait",
     "hockey.euro_hockey_runtime._polite",

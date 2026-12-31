@@ -132,6 +132,8 @@ function ask(send: Send): Response {
   return got.ok;
 }
 const slots = new Map<string, number>();
+/** Forget when each host was last asked (tests). */
+export const resetWaits = (): void => slots.clear();
 async function turn(clock: string, interval: number): Promise<void> {
   if (!(interval > 0)) return;
   const now = performance.now() / 1e3;

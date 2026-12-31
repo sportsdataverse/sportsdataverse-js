@@ -445,3 +445,4 @@ const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()
   throw new $.ValueError(`not an LKL route: ${$.str(m__codegen_runtime._where(url))}`);
 };
 export const _get = $.callf(m__codegen_runtime._no_content_is_empty, [$.sig(_get$, "url,params,**kwargs")]) as (url?: unknown, params?: unknown, kwargs?: unknown) => unknown;
+$.onReset(() => { $.m(_GAMES, "clear"); });

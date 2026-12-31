@@ -366,3 +366,4 @@ const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()
   return out;
 };
 export const _get = $.callf(m__codegen_runtime._no_content_is_empty, [$.sig(_get$, "url,params,**kwargs")]) as (url?: unknown, params?: unknown, kwargs?: unknown) => unknown;
+$.onReset(() => { $.m(_LEAGUES, "clear"); $.m(_HEADERS, "clear"); });

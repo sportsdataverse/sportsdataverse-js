@@ -331,3 +331,4 @@ export function _all_goalies(url: unknown, form: unknown, headers: unknown, time
   $.set(merged, "sort", { gp: "desc", w: "desc", name: "asc" });
   return first;
 }
+$.onReset(() => { $.m(_sessions, "clear"); });

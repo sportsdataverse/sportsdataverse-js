@@ -3,7 +3,7 @@ import { gunzipSync, inflateRawSync, inflateSync } from 'node:zlib';
 import { decodeHTML } from 'entities';
 import {
   type Fn, KeyError, Kw, NamedTuple, NotImplementedError, OSError, PyDict, PyException, PySet, PyTuple, RuntimeError, type PyType, TypeError, ValueError, bytes_, callf, cmp, dict,
-  dict_, entries, float, floatRepr, funcName, get, hash, int, isDict, isinstance, iter, list, mkType, named, named as rename, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, typeName, library, wholeNumber,
+  dict_, entries, float, floatRepr, funcName, get, hash, int, isDict, isinstance, iter, list, mkType, named, named as rename, onReset, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, typeName, library, wholeNumber,
 } from './core.js';
 
 const kwOf = (a: unknown[]): Record<string, unknown> => takeKw(a) ?? {};
@@ -409,6 +409,7 @@ const cmpSame = (a: unknown, b: unknown): boolean => hash(a) === hash(b);
 /** A cache of one function's answers; one that failed is not kept. */
 function lru(f: unknown, max: number): unknown {
   const kept = new Map<unknown, unknown>();
+  onReset(() => kept.clear());
   const g: Fn = (...a) => {
     const key = hash(tuple_(...a.map((x) => (x instanceof Kw ? tuple_(...Object.entries(x.v).map(([k, v]) => tuple_(k, v))) : (x ?? null)))));
     if (kept.has(key)) {

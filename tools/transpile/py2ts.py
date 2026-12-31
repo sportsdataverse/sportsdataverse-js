@@ -1261,6 +1261,7 @@ class Emitter:
             self.flush_temps()
             self.lines += tail
         self.flush_temps()
+        self.reset(body, mutated)
         if self.mod.name in self.world.wrappers:
             need = {}
             for f in body:
@@ -1270,6 +1271,43 @@ class Emitter:
             self.w("/** The arguments each function cannot do without. */")
             self.w(f"export const $required: Record<string, string[]> = {json.dumps({k: v for k, v in need.items() if v})};")
         return self.lines
+
+    def reset(self, body, mutated):
+        """Say how to put back what the module keeps between calls: its `global` names and its empty containers."""
+        lines = []
+        for s in body:
+            if not isinstance(s, (ast.Assign, ast.AnnAssign)) or s.value is None:
+                continue
+            t = s.targets[0] if isinstance(s, ast.Assign) else s.target
+            if not isinstance(t, ast.Name):
+                continue
+            v = s.value
+            empty = (isinstance(v, (ast.Dict, ast.List)) and not (v.keys if isinstance(v, ast.Dict) else v.elts)) or ast.unparse(v) in ("set()", "dict()", "list()", "collections.OrderedDict()", "OrderedDict()")
+            if t.id in mutated:
+                lines.append(f"{js(t.id)} = {self.e(v)};")
+            elif self.kept(t.id):
+                lines.append(f"$.m({js(t.id)}, \"clear\");" + ("" if empty else f" $.m({js(t.id)}, \"{'extend' if isinstance(v, (ast.List, ast.ListComp)) else 'update'}\", {self.e(v)});"))
+        if lines:
+            self.flush_temps()
+            self.w("$.onReset(() => { " + " ".join(lines) + " });")
+
+    def kept(self, name):
+        """Whether functions, and nothing at module level, change this module-level container."""
+
+        def changed(tree):
+            for n in ast.walk(tree):
+                if isinstance(n, ast.Subscript) and isinstance(n.ctx, (ast.Store, ast.Del)):
+                    n = n.value
+                elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("append", "extend", "update", "setdefault", "pop", "clear", "add", "discard", "insert"):
+                    n = n.func.value
+                else:
+                    continue
+                if isinstance(n, ast.Name) and n.id == name:
+                    return True
+            return False
+
+        inside = [s for s in self.mod.tree.body if isinstance(s, (ast.FunctionDef, ast.ClassDef))]
+        return any(changed(s) for s in inside) and not any(changed(s) for s in self.mod.tree.body if s not in inside)
 
     def flush_temps(self):
         if self.scope.temps:

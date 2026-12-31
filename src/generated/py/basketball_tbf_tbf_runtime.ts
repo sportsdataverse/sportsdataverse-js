@@ -522,3 +522,4 @@ const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()
   return $.callf(handler, [args]);
 };
 export const _get = $.callf(m_basketball_basketball_runtime._one_proxy, [$.callf(m__codegen_runtime._no_content_is_empty, [$.sig(_get$, "url,params,**kwargs")])]) as (url?: unknown, params?: unknown, kwargs?: unknown) => unknown;
+$.onReset(() => { $.m(_PREFIX, "clear"); $.m(_GAMES, "clear"); });
