@@ -10,6 +10,7 @@
 // Ids are opaque Sportec strings (`MLS-MAT/CLU/OBJ-*`) and event ids; both stay strings.
 
 import { isPlainObject, pickSection, rowsToFrame, type Row } from "./_frames.js";
+import { objectRows } from "./_normalize.js";
 
 type Obj = Record<string, any>;
 
@@ -44,7 +45,7 @@ const EVENT_PEOPLE: Record<string, [string, string]> = {
   penalties: ["player_", "causing_player_"],
 };
 
-const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isPlainObject) : []);
+const objs = (v: unknown): Obj[] => objectRows(v) ?? [];
 /** A feed value as text; the feed's empty string means "none". */
 const text = (v: unknown): string | null => (v === null || v === undefined || v === "" ? null : String(v));
 /** A feed number; anything else is null. */

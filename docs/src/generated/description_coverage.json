@@ -28,8 +28,8 @@
       "rate": 1
     },
     "loaders": {
-      "filled": 26182,
-      "total": 26248,
+      "filled": 26300,
+      "total": 26366,
       "rate": 0.9975
     },
     "mlb": {
@@ -98,8 +98,8 @@
       "rate": 1
     },
     "pff_api": {
-      "filled": 8009,
-      "total": 8009,
+      "filled": 7994,
+      "total": 7994,
       "rate": 1
     },
     "recruiting": {
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 83524,
-    "total": 87029,
-    "rate": 0.9597
+    "filled": 83627,
+    "total": 87132,
+    "rate": 0.9598
   },
   "breaking_pages": 307
 }

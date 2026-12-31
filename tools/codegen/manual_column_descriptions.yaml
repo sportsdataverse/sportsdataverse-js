@@ -3099,9 +3099,9 @@ cfb_playoff_seeds:
   losses: Losses across all played games.
   pd: Point differential (points for minus points against, via game margins) summed over all played games.
   seed: College Football Playoff seed under the straight-seeding rule (1 = best); null for teams outside the field. From
-    2026 the ACC / Big Ten / Big 12 / SEC champions, the highest-ranked Group-of-6 team (champion or not) and a Notre
-    Dame ranked within the field size are selected before at-large teams; before 2026, the five highest-ranked
-    conference champions. Automatic qualifiers are capped at the field size. Always null for a non-FBS division.
+    2026 the ACC / Big Ten / Big 12 / SEC champions and the highest-ranked Group-of-6 team (champion or not) are selected
+    before at-large teams, and in 2026 alone so is a Notre Dame ranked within the field size; before 2026, the five
+    highest-ranked conference champions. Automatic qualifiers are capped at the field size. Always null for a non-FBS division.
   sim: Season or simulation identifier the standings row belongs to.
   sos: Strength of schedule, conference-REG-scoped (unlike nflseedR's overall version) - conference opponents' summed conference
     wins (ties half) over their summed conference games, one term per conference game played (pooled, as cfbseedR); 0.0 for
@@ -13225,7 +13225,7 @@ load_cfb_passing:
     in the group have the metric. Rows with a null metric are excluded from the denominator.
   TEPA_rank: Rank of the passer's total EPA summed over every play among passers clearing the leaderboard minimum of 14 dropbacks
     per team game, where 1 is best.
-  att: Pass attempts thrown.
+  att: Completions plus incompletions; interceptions (pass_int) and sacks (sacked) are counted apart.
   boom_rate: Share of dispersion_games in which the passer's EPA per play was more than one EPAplay_sd ABOVE their own unweighted
     per-game mean (not the play-weighted EPAplay). Strict, so a player whose games are all equal is neither a boom nor a bust.
     Null when dispersion_games is below 3.
@@ -13342,6 +13342,8 @@ load_cfb_passing:
   success_rank: Rank of the passer's success rate across their plays among passers clearing the leaderboard minimum of 14
     dropbacks per team game, where 1 is best.
   team_games: Games the team played, used as the per-game denominator.
+  yards_per_att: 'Passing yards per throw: yards / (att + pass_int), since att leaves interceptions out. Sacks do not count
+    as throws. Null for a passer with no throw (162 of 11,723 player-seasons, 2004-2026).'
   yards_pct: Percentile position (0-100) of the player's yards among qualifying players that season.
   yards_pos_pct: Percentile (0-100) of total yards among passers clearing the leaderboard minimum of 14 dropbacks per team
     game at the same position group (position_group), where higher is better. Direction is already encoded in the matching
@@ -14477,16 +14479,6 @@ load_cfb_player_box:
   season_type_id: load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason,
     5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null.
   soloTackles: Player's solo (unassisted) tackles (ESPN box score).
-  stat_1: First value of ESPN's raw athlete stats array, written only when the category's key list does not line up with the
-    stats list; on those rows the named per-category columns are all null.
-  stat_2: Second value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and
-    the named columns could not be filled.
-  stat_3: Third value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and
-    the named columns could not be filled.
-  stat_4: Fourth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and
-    the named columns could not be filled.
-  stat_5: Fifth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and
-    the named columns could not be filled.
   tacklesForLoss: Player's tackles made behind the line of scrimmage (ESPN box score).
   totalKickingPoints: Total points scored by kicking.
   totalTackles: Player's total tackles, solo plus assisted (ESPN box score).
@@ -15262,6 +15254,8 @@ load_cfb_receiving:
     group have the metric. Rows with a null metric are excluded from the denominator.
   targets_rank: Ordinal rank of the player's targets among qualifying players that season; ties share a fractional rank.
   team_games: Games the team played, used as the per-game denominator.
+  yards_per_catch: 'Receiving yards per catch: yards / comp. Null for a player with targets and no catch (2,621 of 45,547
+    player-seasons, 2004-2026). Unlike yardsplay it does not use targets, so 2021-2024 have it too.'
   yards_pct: Percentile position (0-100) of the player's yards among qualifying players that season.
   yards_pos_pct: Percentile (0-100) of total yards among receivers clearing the leaderboard minimum of 1.875 targets per team
     game at the same position group (position_group), where higher is better. Direction is already encoded in the matching
@@ -30796,7 +30790,9 @@ lnp_box_teams:
     team.
   minutes: Minutes played, rounded by the site to whole minutes; the players' sum
     on a team row.
-  offensive_efficiency: 'The site''s OER: points per possession used.'
+  offensive_efficiency: 'The site''s OER: points per possession used. Null in four
+    2001-02 playoff games, where the site adds one player''s line to both teams''
+    totals; the other totals of these games leave it out.'
   offensive_rebounds: Offensive rebounds.
   opponent: Name of the opponent.
   opponent_id: The site's team id of the opponent; null when an old page carries none.
@@ -52971,7 +52967,8 @@ load_ncaa_baseball_pbp:
   inning_top_bot: 'Half of the inning in which the play occurred: `top` or `bot` (bottom).'
   batting: Name of the team at bat on the play.
   fielding: Name of the team in the field on the play.
-  play_number: Sequence number of the play within the game.
+  play_number: Sequence number of the play within the game. It can skip numbers (2019-2023, most often in 2021-2023), because
+    rows that only gave an inning's totals are left out, so don't use it to count plays.
   rbi: Runs batted in credited to the batter on the play.
 load_ncaa_baseball_player_batting_from_pbp:
   contest_id: stats.ncaa.org contest id of the game.
@@ -53021,6 +53018,7 @@ load_ncaa_baseball_player_stats:
   opp_dp: Double plays turned by the opposing defense against this side.
   pb: Passed balls charged to the catcher.
   picked: Times the baserunner was picked off.
+  player_id: stats.ncaa.org id of the player that season, as in load_ncaa_baseball_rosters(); null on a team's total row, where name is the school.
   po: Putouts recorded by the fielder.
   position: 'Position the NCAA baseball feed reports for the player.'
   sb: Stolen bases by the baserunner.
@@ -53033,6 +53031,8 @@ load_ncaa_baseball_player_stats:
   so: 'Strikeouts: the batter''s strikeouts on the batting line, the pitcher''s strikeouts recorded on the pitching line.'
   tb: Total bases accumulated by the batter.
   tc: Total chances for the fielder (putouts + assists + errors).
+  team: School name as the box page writes it.
+  team_id: stats.ncaa.org id of the team that season, as in load_ncaa_baseball_rosters() (which lacks some lower-division opponents); null for an opponent outside the NCAA.
   tp: Triple plays the player took part in.
   tuer: Team unearned runs scored while this pitcher was in the game.
   wp: 'Wild pitches charged to the pitcher.'
@@ -53967,6 +53967,18 @@ load_ncaa_mfb_pbp_cfbfastr:
   away_wp_before: Away team win probability at the snap.
   home_wp_after: Home team win probability after the play.
   away_wp_after: Away team win probability after the play.
+load_ncaa_mfb_player_crosswalk:
+  espn_athlete_id: ESPN athlete id of the same player; empty when none was found (see `unmatched_reason`).
+  espn_team_id: ESPN id of the player's school.
+  jersey: Jersey number on the stats.ncaa.org roster.
+  match_method: "How the two rosters were matched: `name_jersey` (name and number), `name`, `last_jersey` (surname and number) or `jaro_winkler` (a close spelling); empty without a match."
+  ncaa_player_id: stats.ncaa.org player id. It is issued per season, so a player's id changes from year to year.
+  ncaa_team_id: stats.ncaa.org team id, issued per season like the player's.
+  player_name: Name on the stats.ncaa.org roster.
+  position: Position on the stats.ncaa.org roster.
+  season: Season as a 4-digit starting year (integer).
+  team_name: School name as stats.ncaa.org lists it.
+  unmatched_reason: "Why there is no ESPN id: `no_espn_players` (ESPN's game rosters have no players for the school that season), `no_candidate`, `ambiguous` (several players fit) or `no_espn_team`; empty with a match."
 load_ncaa_mfb_player_defense:
   contest_id: stats.ncaa.org contest id, as text.
   team: Team the player was defending for, as the page's drive titles name it.
@@ -59785,6 +59797,8 @@ load_players:
   weight: Player's listed weight in pounds.
   years_of_experience: Number of accrued NFL seasons of experience.
 load_pwhl_pbp:
+  game_season: Calendar year of game_date, not the season's end year (a game on 2024-12-01 gives 2024); game_season_id
+    identifies the season itself.
   skaters_away: Number of away skaters on the ice for the event, derived from HockeyTech shift data.
   skaters_home: Number of home skaters on the ice for the event, derived from HockeyTech shift data.
   strength_state: Skater-strength state formatted home-first as skaters_home v skaters_away (5v4 = home has the extra skater),
@@ -59798,6 +59812,9 @@ load_pwhl_pbp:
   y_coord: Vertical rink coordinate in feet, -42.5 to 42.5, center ice at 0.
   y_coord_neutral: Vertical coordinate in the feed's own units, moved so center ice is 0.
   y_coord_original: Vertical coordinate in the feed's own units, 0 to 300, measured from the top.
+  home_win_prob: Home team's win probability (0 to 1) after the play, from the bundled in-game model. Every game starts at the
+    same home-ice number, whoever plays. A shootout row counts as tied overtime, so a shootout game doesn't end at 0 or 1.
+  away_win_prob: Away team's win probability (0 to 1) after the play; 1 minus home_win_prob.
 load_pwhl_schedules:
   game_info: 'CONSTANT true: marks that the source game record carried a game-info block.'
   three_stars: 'CONSTANT true: marks that the source game record carried a three-stars block.'
@@ -63479,6 +63496,21 @@ nfl_player_props:
   stat: Projected stat name (passing_yards for QB, rushing_yards for RB, receiving_yards for WR/TE).
   team_id: Player's team nflverse abbreviation as of the projection week.
   week: Week of the projected game; only weeks strictly before it feed the projection.
+nfl_player_moves:
+  espn_text: 'ESPN''s sentence.'
+  espn_transaction_key: 'Key of the row in ``load_nfl_espn_transactions``.'
+  from_team_id: 'ESPN id of the club a traded or claimed player left, where a feed names it.'
+  gsis_id: 'nflverse player id; null when the name fits no player or several.'
+  in_espn: 'True when ESPN''s feed has the move.'
+  in_yahoo: 'True when Yahoo''s feed has the move.'
+  move: 'Kind of move, from the list above.'
+  player_name: 'Name as Yahoo gives it, else as ESPN''s entry does.'
+  position: 'Position as the feed gives it.'
+  team_id: 'ESPN id of the club that made the move; of a trade or claim, the new club. Null if unclear.'
+  transaction_date: 'Day of the move; ESPN''s where both feeds have it.'
+  yahoo_player_id: 'Yahoo player id (Yahoo only).'
+  yahoo_text: 'Yahoo''s sentence.'
+  yahoo_transaction_key: 'Key of the row in ``load_nfl_transactions``.'
 nfl_player_war:
   air_ipa: 'Air-yards WPA added per pass (QB) or target (others): the model intercept.'
   air_war: 'Air wins above replacement: plays x (`air_ipa` - replacement level''s).'
@@ -73976,6 +74008,23 @@ pwhl_player_toi:
   avg_shift_s: Average duration of a single shift for the player during the game or reporting period, measured in seconds.
   num_shifts: Total number of shifts the player took during the game or reporting period.
   toi_seconds: Total time on ice for the PWHL player during the game or reporting period, recorded in seconds.
+pwhl_upcoming_predictions:
+  season: 'Season (Int64), keyed by its END year (2027 for 2026-27).'
+  game_id: 'PWHL game id (Int64), the one pwhl_schedule and the published PWHL files use.'
+  game_date: 'Date of the game (Date).'
+  as_of_date: 'Day the forecast is made (Date): it uses only games played before that day.'
+  home_team: 'Home team''s city, as the ratings name it (e.g. ''Boston'').'
+  away_team: 'Away team''s city, as the ratings name it (e.g. ''Montreal'').'
+  neutral_site: 'Whether the game is forecast without a home edge. The league does not mark neutral-site games, so it is False unless the schedule passed in says otherwise.'
+  exp_margin: 'Expected home margin in goals from the two teams'' ratings. Null, like every forecast column, when a team has no game yet this season.'
+  home_win_prob: 'Probability the home team wins, overtime and shootout included.'
+  exp_total: 'Expected total goals in the final score.'
+  market_edge: 'exp_margin less the closing puck line. Always null: no PWHL line is attached.'
+  home_reg_win_prob: 'Probability the home team leads after 60 minutes.'
+  reg_tie_prob: 'Probability the game is tied after 60 minutes.'
+  away_reg_win_prob: 'Probability the away team leads after 60 minutes.'
+  exp_home_reg_goals: 'Expected home goals in the first 60 minutes.'
+  exp_away_reg_goals: 'Expected away goals in the first 60 minutes.'
 pwhl_transactions:
   transaction_type: HockeyTech transaction category code, for example '2' for a signing.
   title: Display title of the transaction, for example 'Signed'.
@@ -94227,6 +94276,23 @@ wnba_game_on_off:
     throw to the lineup at the last foul).
   season: Season, named by the year it ends (the WNBA season is its calendar year).
   team_id: stats.nba.com team id.
+mbb_live_stints:
+  athlete_id: ESPN athlete id of the player on the floor.
+  clock_in: Seconds left in the period when the player came on.
+  clock_out: Seconds left in the period when they went off, or at the latest play while they are still on.
+  game_id: ESPN game id, as in the play-by-play.
+  minutes: Game-clock minutes of the stint (seconds / 60).
+  on_floor: True on the stint a player is in at the latest play of a game that has not ended.
+  opp_pts: The opponent's points during the stint, credited as pts is.
+  opp_team_id: The opponent's ESPN team id.
+  period: Period of the stint (a stint never spans a period end).
+  plus_minus: 'The stint''s +/-: pts - opp_pts.'
+  pts: The team's points during the stint, each scoring play credited to the five on the floor at it (a free throw to the
+    five at its foul).
+  season: Season, named by the year it ends (2027 is 2026-27).
+  seconds: Game-clock seconds of the stint.
+  stint_number: The stint's place among the player's stints in the game, from 1 in game order.
+  team_id: ESPN team id of the player's side.
 mbb_game_stints:
   clock_in: 'Period clock (seconds left) when the stint began: the clock at the action before their first.'
   clock_out: 'Period clock (seconds left) when the stint ended: the clock at their last action.'
@@ -94372,6 +94438,23 @@ mbb_game_on_off:
     throw to the lineup at the last foul).
   season: Season, named by the year it ends (2025 is 2024-25).
   team_id: ESPN team id; a non-D1 team has none and gets no rows.
+wbb_live_stints:
+  athlete_id: ESPN athlete id of the player on the floor.
+  clock_in: Seconds left in the period when the player came on.
+  clock_out: Seconds left in the period when they went off, or at the latest play while they are still on.
+  game_id: ESPN game id, as in the play-by-play.
+  minutes: Game-clock minutes of the stint (seconds / 60).
+  on_floor: True on the stint a player is in at the latest play of a game that has not ended.
+  opp_pts: The opponent's points during the stint, credited as pts is.
+  opp_team_id: The opponent's ESPN team id.
+  period: Period of the stint (a stint never spans a period end).
+  plus_minus: 'The stint''s +/-: pts - opp_pts.'
+  pts: The team's points during the stint, each scoring play credited to the five on the floor at it (a free throw to the
+    five at its foul).
+  season: Season, named by the year it ends (2027 is 2026-27).
+  seconds: Game-clock seconds of the stint.
+  stint_number: The stint's place among the player's stints in the game, from 1 in game order.
+  team_id: ESPN team id of the player's side.
 wbb_game_stints:
   clock_in: 'Period clock (seconds left) when the stint began: the clock at the action before their first.'
   clock_out: 'Period clock (seconds left) when the stint ended: the clock at their last action.'
@@ -106370,8 +106453,7 @@ load_nfl_drives:
   nflverse_game_id: nflverse game id 'season_week_away_home' from the nfl-raw crosswalk (String, e.g. '2026_01_ARI_LAC');
     preseason games use the PRE form, e.g. '2026_PRE1_TEN_SF' for ESPN preseason week 2.
 load_nfl_player_box:
-  completions/passingAttempts: 'Passing category: completions and pass attempts as ESPN''s combined ''C/ATT'' text (e.g. ''21/34'').
-    Null on other categories and on passing rows that fell to stat_1-stat_7.'
+  completions/passingAttempts: 'Passing category: completions and pass attempts as ESPN''s combined ''C/ATT'' text (e.g. ''21/34''). Null on other categories.'
   passingYards: 'Passing category: passing yards for the passer, as text.'
   yardsPerPassAttempt: 'Passing category: yards per pass attempt, one decimal, as text.'
   passingTouchdowns: 'Passing category: touchdown passes thrown, as text.'
@@ -106379,9 +106461,8 @@ load_nfl_player_box:
     interceptions-category rows the interceptions the defender made.'
   sacks-sackYardsLost: 'Passing category: times sacked and yards lost to sacks as ESPN''s combined ''sacks-yards'' text (e.g.
     ''1-10'').'
-  adjQBR: 'Passing category: ESPN''s adjusted Total QBR for the passer (0-100), as text; ''--'' where ESPN shows no value.
-    Null on passing rows ESPN served without a QBR value, which land in stat_1-stat_7.'
-  QBRating: 'Passing category: NFL passer rating for the passer (0-158.3 scale), as text.'
+  adjQBR: 'Passing category: ESPN''s adjusted Total QBR for the passer (0-100), as text; ''--'' where ESPN shows no value. Null on passing rows ESPN served without a QBR value; their other values are in the named passing columns and, by position, in stat_1-stat_7.'
+  QBRating: 'Passing category: NFL passer rating for the passer (0-158.3 scale), as text. Null on most passing rows of 2013, where the value ESPN served last is not the passer rating.'
   category: 'ESPN box-score stat category of the row: passing, rushing, receiving, fumbles, defensive, interceptions, kickReturns,
     puntReturns, kicking or punting. It decides which stat columns are filled; the rest are null.'
   athlete_id: ESPN athlete id of the player (Int64).
@@ -106434,8 +106515,8 @@ load_nfl_player_box:
   puntReturnTouchdowns: 'Punt-return category: punt returns taken for touchdowns, as text.'
   game_id: ESPN event id of the game (Int64, e.g. 401872656).
   season: NFL season, the STARTING year (2026 = the 2026-27 season, playoffs included).
-  week: 'ESPN week number of the game; it restarts at 1 within each season_type (2026: preseason weeks 1-4, regular season
-    1-14 so far), so pair it with season_type.'
+  week: 'ESPN week number of the game; it restarts at 1 within each season_type (in 2026 both the preseason and the regular
+    season start at week 1), so pair it with season_type.'
   season_type: 'ESPN season type of the game as an integer: 1 preseason, 2 regular season, 3 postseason (the 2026 asset holds
     1 and 2 so far).'
   nflverse_game_id: nflverse game id 'season_week_away_home' from the nfl-raw crosswalk (String, e.g. '2026_01_ARI_LAC');
@@ -106443,27 +106524,13 @@ load_nfl_player_box:
   fumbles: 'Fumbles category: fumbles by the player, as text.'
   fumblesLost: 'Fumbles category: the player''s fumbles lost to the opponent, as text.'
   fumblesRecovered: 'Fumbles category: fumbles the player recovered, as text.'
-  stat_1: 'Value 1 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: completions/attempts
-    as ''C/ATT'' text. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025
-    assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here.'
-  stat_2: 'Value 2 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passing yards.
-    Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season
-    read null-fills it); in 2002-2005 every passing row lands here.'
-  stat_3: 'Value 3 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: yards per pass
-    attempt. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets
-    (a multi-season read null-fills it); in 2002-2005 every passing row lands here.'
-  stat_4: 'Value 4 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: touchdown passes.
-    Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season
-    read null-fills it); in 2002-2005 every passing row lands here.'
-  stat_5: 'Value 5 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: interceptions
-    thrown. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets
-    (a multi-season read null-fills it); in 2002-2005 every passing row lands here.'
-  stat_6: 'Value 6 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: times sacked
-    and yards lost as ''sacks-yards'' text. Filled only on those rows, where the named passing columns are null; absent from
-    the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here.'
-  stat_7: 'Value 7 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passer rating,
-    the QBRating value. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025
-    assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here.'
+  stat_1: 'Value 1 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: completions/attempts as ''C/ATT'' text, the completions/passingAttempts value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it.'
+  stat_2: 'Value 2 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passing yards, the passingYards value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it.'
+  stat_3: 'Value 3 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: yards per pass attempt, the yardsPerPassAttempt value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it.'
+  stat_4: 'Value 4 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: touchdown passes, the passingTouchdowns value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it.'
+  stat_5: 'Value 5 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: interceptions, the interceptions value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it.'
+  stat_6: 'Value 6 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: sacks and yards lost as ''sacks-yards'' text, the sacks-sackYardsLost value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it.'
+  stat_7: 'Value 7 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passer rating. Filled only on those rows. Equals QBRating, except on 17 of the 23 such rows in 2013, where it is another number and QBRating is null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it.'
 load_nfl_espn_depth_charts:
   as_of_date: Date of the daily snapshot the row belongs to; one ESPN depth chart per team per as_of_date, so filter to one
     date (the latest is the current chart).
@@ -107313,6 +107380,12 @@ load_cfb_adv_player_usage:
   rz_targets: The player's targets in this game snapped in the red zone.
   rz_touches: The player's touches (rushes plus receptions) in this game snapped in the red zone.
   rz_touchdowns: The player's red-zone rushes and targets in this game that scored an offensive touchdown.
+  air_yards: 'Air yards summed over the player''s targets in this game that carry them (the play''s air_yards: yards from the
+    line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions,
+    adds nothing -- the numerator of adot. 0 when no target carries one: the play text names the spot in nearly every game of
+    2026 and in 411 of 956 in 2025, and in almost none before.'
+  air_yards_targets: The player's targets in this game that carry air yards -- the denominator of adot. 0 in nearly every game
+    before 2025, where the play text names no spot.
   so_rushes: 'The player''s rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to
     the end zone).'
   so_targets: The player's targets in this game snapped in scoring-opportunity territory.
@@ -107331,6 +107404,8 @@ load_cfb_adv_player_usage:
   epa_per_opportunity: epa / opportunities for this game.
   epa_per_rush: rush_epa / rushes for this game; null when there was no rush.
   epa_per_target: target_epa / targets for this game; null when there was no target.
+  adot: 'Average depth of target: air_yards / air_yards_targets for this game; null when no target carries air yards, which
+    is nearly every row before 2025.'
   rz_touchdown_rate: rz_touchdowns / rz_touches for this game; null when there was no red-zone touch.
   so_touchdown_rate: so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch.
   third_down_rate: third_down_conversions / third_down_opportunities for this game; null when there was no third-down play.
@@ -107340,16 +107415,24 @@ load_cfb_adv_player_usage:
     the denominator of target_share.
   team_first_downs: The offense's first downs created on standing scrimmage plays in this game -- the denominator of first_down_share.
   team_touches: The offense's rushes plus completions in this game -- the denominator of touch_share.
+  team_rz_touches: The offense's rushes plus completions snapped in the red zone in this game (20 or fewer yards to the end
+    zone), whether or not a player was named -- the denominator of rz_touch_share.
+  team_rz_targets: The offense's targets snapped in the red zone in this game, whether or not a receiver was named -- the denominator
+    of rz_target_share.
   target_share: 'targets / team_targets: the player''s share of the offense''s targets in this game.'
   first_down_share: 'first_downs / team_first_downs: the player''s share of the offense''s first downs in this game.'
   touch_share: 'touches / team_touches: the player''s share of the offense''s touches in this game.'
-  player_id: ESPN athlete id of the rusher or receiver (Int64); null when the play-by-play named him without an id (138 of
-    21,428 rows in 2026, several of them team names such as "TCU"). One 2026 row carries id -5866 named "TEAM".
+  rz_touch_share: 'rz_touches / team_rz_touches: the player''s share of the offense''s red-zone touches in this game; null when
+    the offense had none.'
+  rz_target_share: 'rz_targets / team_rz_targets: the player''s share of the offense''s red-zone targets in this game; null
+    when the offense had none.'
+  player_id: ESPN athlete id of the rusher or receiver (Int64); null when the play-by-play named him without an id (140 of
+    21,977 rows in 2026, several of them team names such as "TCU"). One 2026 row carries id -5866 named "TEAM".
   player_name: Rusher or receiver name as carried on the plays (rusher_player_name / receiver_player_name), the first non-null
     spelling in the game; can be abbreviated ("C.Kouemi") or a team name. Null on one 2026 row.
   position_group: Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group),
     from the ESPN position id on the play participants or, failing that, the game roster; null when neither lists the player
-    (296 of 21,428 rows in 2026).
+    (297 of 21,977 rows in 2026).
   game_id: ESPN game id of the game the row covers (Int64), stamped on every row by the producer.
   season: Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload.
   week: ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column.
@@ -107409,6 +107492,12 @@ load_cfb_adv_position_group_usage:
   rz_targets: The group's targets in this game snapped in the red zone.
   rz_touches: The group's touches (rushes plus receptions) in this game snapped in the red zone.
   rz_touchdowns: The group's red-zone rushes and targets in this game that scored an offensive touchdown.
+  air_yards: 'Air yards summed over the position group''s targets in this game that carry them (the play''s air_yards: yards
+    from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions,
+    adds nothing -- the numerator of adot. 0 when no target carries one: the play text names the spot in nearly every game of
+    2026 and in 411 of 956 in 2025, and in almost none before.'
+  air_yards_targets: The position group's targets in this game that carry air yards -- the denominator of adot. 0 in nearly
+    every game before 2025, where the play text names no spot.
   so_rushes: 'The group''s rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to
     the end zone).'
   so_targets: The group's targets in this game snapped in scoring-opportunity territory.
@@ -107427,6 +107516,8 @@ load_cfb_adv_position_group_usage:
   epa_per_opportunity: epa / opportunities for this game.
   epa_per_rush: rush_epa / rushes for this game; null when there was no rush.
   epa_per_target: target_epa / targets for this game; null when there was no target.
+  adot: 'Average depth of target: air_yards / air_yards_targets for this game; null when no target carries air yards, which
+    is nearly every row before 2025.'
   rz_touchdown_rate: rz_touchdowns / rz_touches for this game; null when there was no red-zone touch.
   so_touchdown_rate: so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch.
   third_down_rate: third_down_conversions / third_down_opportunities for this game; null when there was no third-down play.
@@ -107436,10 +107527,18 @@ load_cfb_adv_position_group_usage:
     the denominator of target_share.
   team_first_downs: The offense's first downs created on standing scrimmage plays in this game -- the denominator of first_down_share.
   team_touches: The offense's rushes plus completions in this game -- the denominator of touch_share.
+  team_rz_touches: The offense's rushes plus completions snapped in the red zone in this game (20 or fewer yards to the end
+    zone), whether or not a player was named -- the denominator of rz_touch_share.
+  team_rz_targets: The offense's targets snapped in the red zone in this game, whether or not a receiver was named -- the denominator
+    of rz_target_share.
   target_share: 'targets / team_targets: the group''s share of the offense''s targets in this game (the team total counts
     every target, so group shares sum to at most 1).'
   first_down_share: 'first_downs / team_first_downs: the group''s share of the offense''s first downs in this game.'
   touch_share: 'touches / team_touches: the group''s share of the offense''s touches in this game.'
+  rz_touch_share: 'rz_touches / team_rz_touches: the position group''s share of the offense''s red-zone touches in this game;
+    null when the offense had none.'
+  rz_target_share: 'rz_targets / team_rz_targets: the position group''s share of the offense''s red-zone targets in this game;
+    null when the offense had none.'
   game_id: ESPN game id of the game the row covers (Int64), stamped on every row by the producer.
   season: Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload.
   week: ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column.
@@ -107646,6 +107745,8 @@ load_cfb_adv_team_usage:
   rushes: Of those plays, the rushes (rush flag).
   targets: Of those plays, the pass targets (target flag), whether or not a receiver was named.
   completions: Of those plays, the completed passes (completion flag).
+  touches: The offense's rushes plus completions in this game on standing scrimmage plays, a play flagged as both counting once
+    -- team_touches on the game's player rows.
   first_downs: Of those plays, the ones that created a first down (first_down_created); a touchdown is one only past the
     line to gain.
   touchdowns: Offensive touchdowns scored on those plays (a defensive return score is excluded).
@@ -107659,12 +107760,14 @@ load_cfb_adv_team_usage:
     curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third
     and 8 or more 1.2 too high in 2026 so far.'
   rz_plays: 'Standing scrimmage plays the offense snapped in the red zone (rz_play: 20 or fewer yards to the end zone) in
-    this game; every rz_* column is null when it ran none (75 of 1,846 team-games in 2026).'
+    this game; every rz_* column except rz_touches is null when it ran none (75 of 1,896 team-games in 2026).'
   rz_successes: Red-zone plays flagged EPA_success.
   rz_epa: Play EPA summed over the red-zone plays.
   rz_touchdowns: Red-zone plays that scored an offensive touchdown.
   rz_targets: Red-zone plays that were pass targets.
   rz_rushes: Red-zone plays that were rushes.
+  rz_touches: The offense's rushes plus completions snapped in the red zone in this game -- team_rz_touches on the game's player
+    rows; 0 when it ran no red-zone play.
   rz_trips: Drives with at least one standing scrimmage play in the red zone.
   rz_points: 'Drive points summed over the red-zone trips: 7 for a drive whose drive.result is TD, 3 for FG, else 0.'
   rz_touchdown_rate: 'rz_touchdowns / rz_trips: red-zone touchdowns per trip.'
@@ -107672,12 +107775,15 @@ load_cfb_adv_team_usage:
   rz_success_rate: rz_successes / rz_plays.
   rz_epa_per_play: Red-zone EPA per play in this game, rz_epa / rz_plays; null when the offense ran no red-zone play.
   so_plays: 'Standing scrimmage plays the offense snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards
-    to the end zone) in this game; every so_* column is null when it ran none (11 of 1,846 team-games in 2026).'
+    to the end zone) in this game; every so_* column except so_touches is null when it ran none (11 of 1,896 team-games in
+    2026).'
   so_successes: Scoring-opportunity plays flagged EPA_success.
   so_epa: Play EPA summed over the scoring-opportunity plays.
   so_touchdowns: Scoring-opportunity plays that scored an offensive touchdown.
   so_targets: Scoring-opportunity plays that were pass targets.
   so_rushes: Scoring-opportunity plays that were rushes.
+  so_touches: 'The offense''s rushes plus completions snapped in scoring-opportunity territory in this game (scoring_opp: 40
+    or fewer yards to the end zone); 0 when it ran no play there.'
   so_trips: Drives with at least one standing scrimmage play in scoring-opportunity territory.
   so_points: 'Drive points summed over the scoring-opportunity trips: 7 for a drive whose drive.result is TD, 3 for FG, else
     0.'
@@ -115217,6 +115323,8 @@ prepare_xg_features:
   last_penalty: 1 when the event immediately before the shot in the same period was a penalty, otherwise 0.
   last_goal: 1 when the event immediately before the shot in the same game and period was a goal, otherwise 0.
 pwhl_pbp:
+  game_season: Calendar year of game_date, not the season's end year (a game on 2024-12-01 gives 2024); game_season_id
+    identifies the season itself.
   is_goal_twin: True on the duplicate shot row the feed emits alongside a goal row; twin shot rows count toward boxscore shots-on-goal
     totals, and dropping them gives a deduplicated event stream.
 raw_game_efficiency:
@@ -133460,3 +133568,97 @@ load_wbb_assistant_coaches:
   source_article: "Title of the Wikipedia season article the row was read from."
   source_url: "Link to the exact revision of that article."
   license: "License of the row: CC BY-SA 4.0."
+load_nba_stats_l2m:
+  season: 'Season (Int64), keyed by its END year (2026 for 2025-26).'
+  season_type_id: 'NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final.'
+  game_id: 'NBA Stats game id (String, 10 characters, e.g. 0022500001).'
+  game_date: 'Date the game was played (Date, US Eastern).'
+  home_team_id: 'NBA Stats team id of the home team (Int64).'
+  away_team_id: 'NBA Stats team id of the away team (Int64).'
+  home_team_abbr: 'Home team''s three-letter code.'
+  away_team_abbr: 'Away team''s three-letter code.'
+  home_score: 'Home team''s final score, as the report gives it.'
+  away_score: 'Away team''s final score, as the report gives it.'
+  play_num: 'Place of the play in the game''s report, from 1.'
+  period: 'Period number (1-4; 5 and up are overtimes).'
+  period_name: 'Period as the report prints it ("Q4"; "Q5" is the first overtime).'
+  pc_time: 'Game clock at the play, as printed ("01:58.7").'
+  seconds_remaining: 'Seconds left in the period at the play.'
+  call_type: 'What was reviewed, as printed ("Foul: Loose Ball").'
+  call: 'FOUL, TURNOVER, VIOLATION, STOPPAGE or INSTANT REPLAY: the part of call_type before the colon.'
+  type: 'The kind of foul, turnover or violation (SHOOTING, LOOSE BALL): the part of call_type after the colon.'
+  committing: 'Who committed the foul or violation, or would have: a player, a team or a coach.'
+  committing_player_id: 'NBA Stats player id of committing (Int64), matched by full name to the game''s box score. Null for a team or a coach, and for a name the box score spells another way.'
+  disadvantaged: 'Who was fouled or hurt by the play, or would have been: a player or a team.'
+  disadvantaged_player_id: 'NBA Stats player id of disadvantaged (Int64), matched the same way.'
+  decision: 'The NBA''s grade: CC (correct call), CNC (correct non-call), IC (incorrect call) or INC (incorrect non-call). Null where it gave none.'
+  decision_raw: 'The grade as printed; null when blank.'
+  comment: 'The NBA''s explanation of its grade.'
+  difficulty: 'How visible the play was, as printed ("Observable", "Undetectable").'
+  video_event_id: 'The NBA''s id for the clip of the play.'
+  pos_id: 'Id of the possession in the report''s own numbering.'
+  pos_start: 'Game clock when that possession began.'
+  pos_end: 'Game clock when that possession ended.'
+  pos_team_id: 'NBA Stats team id of the team in possession (Int64).'
+  l2m_comments: 'The NBA''s note on the whole report, repeated on each of its rows; null for most games.'
+load_nba_stats_referee_assignments:
+  season: 'Season (Int64), keyed by its END year (2026 for 2025-26).'
+  season_type_id: 'NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final.'
+  game_id: 'NBA Stats game id (String, 10 characters, e.g. 0022500001).'
+  game_date: 'Date the game was played (Date, US Eastern).'
+  home_team_id: 'NBA Stats team id of the home team (Int64).'
+  away_team_id: 'NBA Stats team id of the away team (Int64).'
+  home_team_abbr: 'Home team''s three-letter code.'
+  away_team_abbr: 'Away team''s three-letter code.'
+  crew_position: 'Place in the NBA''s crew list, 1 to 4. The first is the crew chief by custom and the fourth the alternate; the source does not name the roles.'
+  official_id: 'NBA Stats id of the official (Int64). A few officials carry another id in load_nba_stats_officials.'
+  official_name: 'The official''s full name.'
+  jersey_num: 'The official''s jersey number; null in 2015-16.'
+load_pwhl_team_ratings:
+  season: 'Season (Int64), keyed by its END year (2027 for 2026-27).'
+  as_of_date: 'Date the rating is for (Date): it uses only games played before that day.'
+  team: 'Team''s city, as the published PWHL files name it (e.g. ''Boston'').'
+  adj_xgf: 'Opponent-adjusted, shrunk even-strength expected-goals-for rate of the team. It is the primary offensive rating, where higher is better.'
+  adj_xga: 'Opponent-adjusted, shrunk even-strength expected-goals-against rate of the team. It is the primary defensive rating, where lower is better.'
+  adj_xg_net: 'Net opponent-adjusted, shrunk even-strength expected-goals rating of the team, combining the for and against xG rates. Higher is better.'
+  adj_gf: 'Opponent-adjusted, shrunk even-strength rate of actual goals scored. It is computed alongside the xG rating as a realized-goal sanity check.'
+  adj_ga: 'Opponent-adjusted, shrunk even-strength rate of actual goals allowed. It is computed alongside the xG rating as a realized-goal sanity check, where lower is better.'
+  games: 'Regular-season games of the team behind the rating.'
+  off_rank: 'Ordinal rank of the team''s adj_xgf among the rated teams, where 1 is the highest adjusted xG-for rate. Ties get distinct ranks.'
+  def_rank: 'Ordinal rank of the team''s adj_xga among the rated teams, where 1 is the lowest adjusted xG-against rate. Ties get distinct ranks.'
+  net_rank: 'Ordinal rank of the team''s adj_xg_net among the rated teams, where 1 is the best net xG rating. Ties get distinct ranks.'
+  net_z: 'Z-score of the team''s adj_xg_net relative to the mean and standard deviation across the rated teams. It is 0.0 when that spread is zero or undefined.'
+load_pwhl_game_predictions:
+  season: 'Season (Int64), keyed by its END year (2027 for 2026-27).'
+  game_id: 'PWHL game id (Int64), the one pwhl_schedule and the published PWHL files use.'
+  game_date: 'Date of the game (Date).'
+  as_of_date: 'Date the prediction is made for (Date): it uses only games played before that day.'
+  home_team: 'Home team''s city, as the ratings name it (e.g. ''Boston'').'
+  away_team: 'Away team''s city, as the ratings name it (e.g. ''Montreal'').'
+  neutral_site: 'Whether the game is forecast without a home edge. The league does not mark neutral-site games, so it is False on every row.'
+  exp_margin: 'Expected home margin in goals from the two teams'' ratings. Null, like every forecast column, when a team had no game yet that season.'
+  home_win_prob: 'Probability the home team wins, overtime and shootout included.'
+  exp_total: 'Expected total goals in the final score.'
+  market_edge: 'exp_margin less the closing puck line. Always null: no PWHL line is attached.'
+  home_reg_win_prob: 'Probability the home team leads after 60 minutes.'
+  reg_tie_prob: 'Probability the game is tied after 60 minutes.'
+  away_reg_win_prob: 'Probability the away team leads after 60 minutes.'
+  exp_home_reg_goals: 'Expected home goals in the first 60 minutes.'
+  exp_away_reg_goals: 'Expected away goals in the first 60 minutes.'
+load_pwhl_upcoming_predictions:
+  season: 'Season (Int64), keyed by its END year (2027 for 2026-27).'
+  game_id: 'PWHL game id (Int64), the one pwhl_schedule and the published PWHL files use.'
+  game_date: 'Date of the game (Date).'
+  as_of_date: 'Day the forecast is made (Date): it uses only games played before that day.'
+  home_team: 'Home team''s city, as the ratings name it (e.g. ''Boston'').'
+  away_team: 'Away team''s city, as the ratings name it (e.g. ''Montreal'').'
+  neutral_site: 'Whether the game is forecast without a home edge. The league does not mark neutral-site games, so it is False on every row.'
+  exp_margin: 'Expected home margin in goals from the two teams'' ratings. Null, like every forecast column, when a team has no game yet this season.'
+  home_win_prob: 'Probability the home team wins, overtime and shootout included.'
+  exp_total: 'Expected total goals in the final score.'
+  market_edge: 'exp_margin less the closing puck line. Always null: no PWHL line is attached.'
+  home_reg_win_prob: 'Probability the home team leads after 60 minutes.'
+  reg_tie_prob: 'Probability the game is tied after 60 minutes.'
+  away_reg_win_prob: 'Probability the away team leads after 60 minutes.'
+  exp_home_reg_goals: 'Expected home goals in the first 60 minutes.'
+  exp_away_reg_goals: 'Expected away goals in the first 60 minutes.'

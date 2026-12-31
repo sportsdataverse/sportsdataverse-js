@@ -2221,16 +2221,6 @@ export interface LoadCfbTeamBoxRow {
 
 /** One row of `sdv.cfb.loadCfbPlayerBox` (`espn_cfb_player_box`; sdv-py loader schema `load_cfb_player_box`). */
 export interface LoadCfbPlayerBoxRow {
-  /** First value of ESPN's raw athlete stats array, written only when the category's key list does not line up with the stats list; on those rows the named per-category columns are all null. `String` */
-  stat_1?: string | null;
-  /** Second value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. `String` */
-  stat_2?: string | null;
-  /** Third value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. `String` */
-  stat_3?: string | null;
-  /** Fourth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. `String` */
-  stat_4?: string | null;
-  /** Fifth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. `String` */
-  stat_5?: string | null;
   /** ESPN box-score category of the row, such as passing, rushing, receiving, defensive or fumbles. Columns of other categories are null. `String` */
   category?: string | null;
   /** ESPN athlete id. `Int64` (an id) */
@@ -3799,7 +3789,7 @@ export interface LoadCfbPassingRow {
   success?: number | null;
   /** Completed passes. `Float64` */
   comp?: number | null;
-  /** Pass attempts thrown. `Float64` */
+  /** Completions plus incompletions; interceptions (pass_int) and sacks (sacked) are counted apart. `Float64` */
   att?: number | null;
   /** Completion percentage. `Float64` */
   comppct?: number | null;
@@ -3829,6 +3819,8 @@ export interface LoadCfbPassingRow {
   detmergame?: number | null;
   /** Dropbacks taken by the passer. `Float64` */
   dropbacks?: number | null;
+  /** Passing yards per throw: yards / (att + pass_int), since att leaves interceptions out. Sacks do not count as throws. Null for a passer with no throw (162 of 11,723 player-seasons, 2004-2026). `Float64` */
+  yards_per_att?: number | null;
   /** Passing yards adjusted for sack yardage lost. `Float64` */
   sack_adj_yards?: number | null;
   /** Yards per dropback. `Float64` */
@@ -4081,6 +4073,8 @@ export interface LoadCfbReceivingRow {
   yardsgame?: number | null;
   /** Catch rate on a 0-to-1 scale, receptions divided by targets for the season. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. `Float64` */
   catchpct?: number | null;
+  /** Receiving yards per catch: yards / comp. Null for a player with targets and no catch (2,621 of 45,547 player-seasons, 2004-2026). Unlike yardsplay it does not use targets, so 2021-2024 have it too. `Float64` */
+  yards_per_catch?: number | null;
   /** Games with at least one target by the receiver: the sample the dispersion columns (EPAplay_sd, EPAplay_p10, EPAplay_p90, boom_rate, bust_rate) are computed over. Those five are null below 3 games. `Int64` */
   dispersion_games?: number | bigint | null;
   /** Population standard deviation (ddof=0) of the receiver's per-game EPA per play (a game's EPA summed over the receiver's targets, divided by those targets), across dispersion_games. Null when dispersion_games is below 3. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. `Float64` */
@@ -12813,7 +12807,7 @@ export interface LoadCfbPbpRRow {
   start_date?: string | null;
   /** `TRUE` if the game is complete. `Boolean` */
   completed?: boolean | null;
-  /** ESPN home team id (parsed from `home_team_ref`). `Int32` (an id) */
+  /** ESPN home team id (parsed from `home_team_ref`). `Int64` (an id) */
   home_team_id?: string | null;
   /** Home team name. `String` */
   home_team?: string | null;
@@ -12823,7 +12817,7 @@ export interface LoadCfbPbpRRow {
   home_team_conference?: string | null;
   /** Home team's pregame Elo rating, carried on the cfbfastR-shaped schema. `Int32` */
   home_team_pregame_elo?: number | null;
-  /** ESPN away team id (parsed from `away_team_ref`). `Int32` (an id) */
+  /** ESPN away team id (parsed from `away_team_ref`). `Int64` (an id) */
   away_team_id?: string | null;
   /** Away team name. `String` */
   away_team?: string | null;
@@ -13255,10 +13249,10 @@ export interface LoadCfbPbpRRow {
   sack_taken_stat?: number | null;
   /** CFBD athlete_id of the defender credited with the pass breakup (PBU). `Float64` (an id) */
   pass_breakup_player_id?: string | number | null;
-  /** Name of the defender credited with the pass breakup (PBU). `Boolean` */
-  pass_breakup_player?: boolean | null;
-  /** Pass breakup (PBU) stat value reported by CFBD (typically 1 per PBU). `Boolean` */
-  pass_breakup_stat?: boolean | null;
+  /** Name of the defender credited with the pass breakup (PBU). `String` */
+  pass_breakup_player?: string | null;
+  /** Pass breakup (PBU) stat value reported by CFBD (typically 1 per PBU). `Int32` */
+  pass_breakup_stat?: number | null;
   /** CFBD athlete_id of the kicker attempting the field goal. `String` (an id) */
   field_goal_attempt_player_id?: string | null;
   /** Name of the kicker attempting the field goal. `String` */
@@ -13902,6 +13896,34 @@ export interface LoadNcaaMfbTeamsRow {
   /** stats.ncaa.org division code, 11 = FBS and 12 = FCS; not a conference division (the table has no conference column). `Int32` */
   division?: number | null;
   /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadNcaaMfbPlayerCrosswalk` (`ncaa_mfb_player_crosswalk`; sdv-py loader schema `load_ncaa_mfb_player_crosswalk`). */
+export interface LoadNcaaMfbPlayerCrosswalkRow {
+  /** stats.ncaa.org team id, issued per season like the player's. `String` (an id) */
+  ncaa_team_id?: string | null;
+  /** School name as stats.ncaa.org lists it. `String` */
+  team_name?: string | null;
+  /** stats.ncaa.org player id. It is issued per season, so a player's id changes from year to year. `String` (an id) */
+  ncaa_player_id?: string | null;
+  /** Name on the stats.ncaa.org roster. `String` */
+  player_name?: string | null;
+  /** Jersey number on the stats.ncaa.org roster. `String` */
+  jersey?: string | null;
+  /** Position on the stats.ncaa.org roster. `String` */
+  position?: string | null;
+  /** ESPN id of the player's school. `Int64` (an id) */
+  espn_team_id?: string | null;
+  /** ESPN athlete id of the same player; empty when none was found (see `unmatched_reason`). `Int64` (an id) */
+  espn_athlete_id?: string | null;
+  /** How the two rosters were matched: `name_jersey` (name and number), `name`, `last_jersey` (surname and number) or `jaro_winkler` (a close spelling); empty without a match. `String` */
+  match_method?: string | null;
+  /** Why there is no ESPN id: `no_espn_players` (ESPN's game rosters have no players for the school that season), `no_candidate`, `ambiguous` (several players fit) or `no_espn_team`; empty with a match. `String` */
+  unmatched_reason?: string | null;
+  /** Season as a 4-digit starting year (integer). `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -14639,6 +14661,10 @@ export interface LoadCfbAdvPlayerUsageRow {
   rz_touches?: number | bigint | null;
   /** The player's red-zone rushes and targets in this game that scored an offensive touchdown. `Int64` */
   rz_touchdowns?: number | bigint | null;
+  /** Air yards summed over the player's targets in this game that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. 0 when no target carries one: the play text names the spot in nearly every game of 2026 and in 411 of 956 in 2025, and in almost none before. `Float64` */
+  air_yards?: number | null;
+  /** The player's targets in this game that carry air yards -- the denominator of adot. 0 in nearly every game before 2025, where the play text names no spot. `Int64` */
+  air_yards_targets?: number | bigint | null;
   /** The player's rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone). `Int64` */
   so_rushes?: number | bigint | null;
   /** The player's targets in this game snapped in scoring-opportunity territory. `Int64` */
@@ -14665,6 +14691,8 @@ export interface LoadCfbAdvPlayerUsageRow {
   epa_per_rush?: number | null;
   /** target_epa / targets for this game; null when there was no target. `Float64` */
   epa_per_target?: number | null;
+  /** Average depth of target: air_yards / air_yards_targets for this game; null when no target carries air yards, which is nearly every row before 2025. `Float64` */
+  adot?: number | null;
   /** rz_touchdowns / rz_touches for this game; null when there was no red-zone touch. `Float64` */
   rz_touchdown_rate?: number | null;
   /** so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch. `Float64` */
@@ -14679,17 +14707,25 @@ export interface LoadCfbAdvPlayerUsageRow {
   team_first_downs?: number | bigint | null;
   /** The offense's rushes plus completions in this game -- the denominator of touch_share. `Int64` */
   team_touches?: number | bigint | null;
+  /** The offense's rushes plus completions snapped in the red zone in this game (20 or fewer yards to the end zone), whether or not a player was named -- the denominator of rz_touch_share. `Int64` */
+  team_rz_touches?: number | bigint | null;
+  /** The offense's targets snapped in the red zone in this game, whether or not a receiver was named -- the denominator of rz_target_share. `Int64` */
+  team_rz_targets?: number | bigint | null;
   /** targets / team_targets: the player's share of the offense's targets in this game. `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the player's share of the offense's first downs in this game. `Float64` */
   first_down_share?: number | null;
   /** touches / team_touches: the player's share of the offense's touches in this game. `Float64` */
   touch_share?: number | null;
-  /** ESPN athlete id of the rusher or receiver (Int64); null when the play-by-play named him without an id (138 of 21,428 rows in 2026, several of them team names such as "TCU"). One 2026 row carries id -5866 named "TEAM". `Int64` (an id) */
+  /** rz_touches / team_rz_touches: the player's share of the offense's red-zone touches in this game; null when the offense had none. `Float64` */
+  rz_touch_share?: number | null;
+  /** rz_targets / team_rz_targets: the player's share of the offense's red-zone targets in this game; null when the offense had none. `Float64` */
+  rz_target_share?: number | null;
+  /** ESPN athlete id of the rusher or receiver (Int64); null when the play-by-play named him without an id (140 of 21,977 rows in 2026, several of them team names such as "TCU"). One 2026 row carries id -5866 named "TEAM". `Int64` (an id) */
   player_id?: string | null;
   /** Rusher or receiver name as carried on the plays (rusher_player_name / receiver_player_name), the first non-null spelling in the game; can be abbreviated ("C.Kouemi") or a team name. Null on one 2026 row. `String` */
   player_name?: string | null;
-  /** Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group), from the ESPN position id on the play participants or, failing that, the game roster; null when neither lists the player (296 of 21,428 rows in 2026). `String` */
+  /** Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group), from the ESPN position id on the play participants or, failing that, the game roster; null when neither lists the player (297 of 21,977 rows in 2026). `String` */
   position_group?: string | null;
   /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
   game_id?: string | null;
@@ -14779,6 +14815,10 @@ export interface LoadCfbAdvPositionGroupUsageRow {
   rz_touches?: number | bigint | null;
   /** The group's red-zone rushes and targets in this game that scored an offensive touchdown. `Int64` */
   rz_touchdowns?: number | bigint | null;
+  /** Air yards summed over the position group's targets in this game that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. 0 when no target carries one: the play text names the spot in nearly every game of 2026 and in 411 of 956 in 2025, and in almost none before. `Float64` */
+  air_yards?: number | null;
+  /** The position group's targets in this game that carry air yards -- the denominator of adot. 0 in nearly every game before 2025, where the play text names no spot. `Int64` */
+  air_yards_targets?: number | bigint | null;
   /** The group's rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone). `Int64` */
   so_rushes?: number | bigint | null;
   /** The group's targets in this game snapped in scoring-opportunity territory. `Int64` */
@@ -14805,6 +14845,8 @@ export interface LoadCfbAdvPositionGroupUsageRow {
   epa_per_rush?: number | null;
   /** target_epa / targets for this game; null when there was no target. `Float64` */
   epa_per_target?: number | null;
+  /** Average depth of target: air_yards / air_yards_targets for this game; null when no target carries air yards, which is nearly every row before 2025. `Float64` */
+  adot?: number | null;
   /** rz_touchdowns / rz_touches for this game; null when there was no red-zone touch. `Float64` */
   rz_touchdown_rate?: number | null;
   /** so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch. `Float64` */
@@ -14819,12 +14861,20 @@ export interface LoadCfbAdvPositionGroupUsageRow {
   team_first_downs?: number | bigint | null;
   /** The offense's rushes plus completions in this game -- the denominator of touch_share. `Int64` */
   team_touches?: number | bigint | null;
+  /** The offense's rushes plus completions snapped in the red zone in this game (20 or fewer yards to the end zone), whether or not a player was named -- the denominator of rz_touch_share. `Int64` */
+  team_rz_touches?: number | bigint | null;
+  /** The offense's targets snapped in the red zone in this game, whether or not a receiver was named -- the denominator of rz_target_share. `Int64` */
+  team_rz_targets?: number | bigint | null;
   /** targets / team_targets: the group's share of the offense's targets in this game (the team total counts every target, so group shares sum to at most 1). `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the group's share of the offense's first downs in this game. `Float64` */
   first_down_share?: number | null;
   /** touches / team_touches: the group's share of the offense's touches in this game. `Float64` */
   touch_share?: number | null;
+  /** rz_touches / team_rz_touches: the position group's share of the offense's red-zone touches in this game; null when the offense had none. `Float64` */
+  rz_touch_share?: number | null;
+  /** rz_targets / team_rz_targets: the position group's share of the offense's red-zone targets in this game; null when the offense had none. `Float64` */
+  rz_target_share?: number | null;
   /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
   game_id?: string | null;
   /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
@@ -15173,6 +15223,8 @@ export interface LoadCfbAdvTeamUsageRow {
   targets?: number | bigint | null;
   /** Of those plays, the completed passes (completion flag). `Int64` */
   completions?: number | bigint | null;
+  /** The offense's rushes plus completions in this game on standing scrimmage plays, a play flagged as both counting once -- team_touches on the game's player rows. `Int64` */
+  touches?: number | bigint | null;
   /** Of those plays, the ones that created a first down (first_down_created); a touchdown is one only past the line to gain. `Int64` */
   first_downs?: number | bigint | null;
   /** Offensive touchdowns scored on those plays (a defensive return score is excluded). `Int64` */
@@ -15189,7 +15241,7 @@ export interface LoadCfbAdvTeamUsageRow {
   third_down_conversions?: number | bigint | null;
   /** Expected conversions on those third downs: sdv-py's bundled CFB third-down curve (conversion rate by yards to go, clipped to 1-25) summed over them; null when the team had no third down or no curve was loaded. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
   third_down_expected?: number | null;
-  /** Standing scrimmage plays the offense snapped in the red zone (rz_play: 20 or fewer yards to the end zone) in this game; every rz_* column is null when it ran none (75 of 1,846 team-games in 2026). `Int64` */
+  /** Standing scrimmage plays the offense snapped in the red zone (rz_play: 20 or fewer yards to the end zone) in this game; every rz_* column except rz_touches is null when it ran none (75 of 1,896 team-games in 2026). `Int64` */
   rz_plays?: number | bigint | null;
   /** Red-zone plays flagged EPA_success. `Int64` */
   rz_successes?: number | bigint | null;
@@ -15201,6 +15253,8 @@ export interface LoadCfbAdvTeamUsageRow {
   rz_targets?: number | bigint | null;
   /** Red-zone plays that were rushes. `Int64` */
   rz_rushes?: number | bigint | null;
+  /** The offense's rushes plus completions snapped in the red zone in this game -- team_rz_touches on the game's player rows; 0 when it ran no red-zone play. `Int64` */
+  rz_touches?: number | bigint | null;
   /** Drives with at least one standing scrimmage play in the red zone. `Int64` */
   rz_trips?: number | bigint | null;
   /** Drive points summed over the red-zone trips: 7 for a drive whose drive.result is TD, 3 for FG, else 0. `Float64` */
@@ -15213,7 +15267,7 @@ export interface LoadCfbAdvTeamUsageRow {
   rz_success_rate?: number | null;
   /** Red-zone EPA per play in this game, rz_epa / rz_plays; null when the offense ran no red-zone play. `Float64` */
   rz_epa_per_play?: number | null;
-  /** Standing scrimmage plays the offense snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone) in this game; every so_* column is null when it ran none (11 of 1,846 team-games in 2026). `Int64` */
+  /** Standing scrimmage plays the offense snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone) in this game; every so_* column except so_touches is null when it ran none (11 of 1,896 team-games in 2026). `Int64` */
   so_plays?: number | bigint | null;
   /** Scoring-opportunity plays flagged EPA_success. `Int64` */
   so_successes?: number | bigint | null;
@@ -15225,6 +15279,8 @@ export interface LoadCfbAdvTeamUsageRow {
   so_targets?: number | bigint | null;
   /** Scoring-opportunity plays that were rushes. `Int64` */
   so_rushes?: number | bigint | null;
+  /** The offense's rushes plus completions snapped in scoring-opportunity territory in this game (scoring_opp: 40 or fewer yards to the end zone); 0 when it ran no play there. `Int64` */
+  so_touches?: number | bigint | null;
   /** Drives with at least one standing scrimmage play in scoring-opportunity territory. `Int64` */
   so_trips?: number | bigint | null;
   /** Drive points summed over the scoring-opportunity trips: 7 for a drive whose drive.result is TD, 3 for FG, else 0. `Float64` */

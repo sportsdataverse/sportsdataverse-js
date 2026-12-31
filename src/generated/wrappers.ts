@@ -18881,7 +18881,6 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_pff_report",
-    "returnsSchema": "native/pff/franchise_groups",
     "auth": true
   },
   {
@@ -20251,7 +20250,6 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_pff_report",
-    "returnsSchema": "native/pff/rushing_direction_stats",
     "auth": true
   },
   {

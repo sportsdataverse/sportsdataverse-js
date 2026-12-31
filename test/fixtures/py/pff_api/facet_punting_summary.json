@@ -1,0 +1,39 @@
+{
+  "punting_summary": [
+    {
+      "touchbacks": 1,
+      "attempts_with_hangtime": 3,
+      "draft_season": 2009,
+      "percent_returned": 33.3,
+      "fair_catches": 1,
+      "team_name": "CIN",
+      "jersey_number": "10",
+      "player_game_count": 1,
+      "eligible_season": 2009,
+      "average_net_yards": 39.33,
+      "yards": 158,
+      "average_hangtime": 4.48,
+      "total_net_yards": 118,
+      "penalties": 0,
+      "attempts": 3,
+      "inside_twenties": 1,
+      "out_of_bounds": 0,
+      "team": "CIN",
+      "average_yards_per_return": 20,
+      "total_hangtime": 13.44,
+      "declined_penalties": 0,
+      "returns": 1,
+      "position": "P",
+      "long": 58,
+      "blocks": 0,
+      "average_yards_per_attempt": 52.67,
+      "player": "Kevin Huber",
+      "franchise_id": 7,
+      "grades_punter": 63,
+      "return_yards": 20,
+      "downeds": 0,
+      "player_id": 5066,
+      "snaps": 3
+    }
+  ]
+}

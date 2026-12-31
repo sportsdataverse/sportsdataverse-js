@@ -1,0 +1,98 @@
+{
+  "run_blocking": {
+    "career": {
+      "declined_penalties": 1,
+      "gap_run_block_percent": 100,
+      "gap_snap_counts_run_block": 73,
+      "gap_snap_counts_run_block_percent": 45.3,
+      "gap_snap_counts_run_play": 73,
+      "penalties": 2,
+      "player_id": 10855,
+      "run_block_percent": 100,
+      "snap_counts_run_block": 161,
+      "snap_counts_run_play": 161,
+      "zone_run_block_percent": 100,
+      "zone_snap_counts_run_block": 62,
+      "zone_snap_counts_run_block_percent": 38.5,
+      "zone_snap_counts_run_play": 62
+    },
+    "seasons": [
+      {
+        "declined_penalties": 0,
+        "franchise_id": [
+          7
+        ],
+        "gap_run_block_percent": 100,
+        "gap_snap_counts_run_block": 13,
+        "gap_snap_counts_run_block_percent": 59.1,
+        "gap_snap_counts_run_play": 13,
+        "grades_run_block": 58.8,
+        "penalties": 0,
+        "run_block_percent": 100,
+        "season": 2025,
+        "season_id": 2025,
+        "snap_counts_run_block": 22,
+        "snap_counts_run_play": 22,
+        "zone_run_block_percent": 100,
+        "zone_snap_counts_run_block": 5,
+        "zone_snap_counts_run_block_percent": 22.7,
+        "zone_snap_counts_run_play": 5
+      },
+      {
+        "declined_penalties": 1,
+        "franchise_id": [
+          7
+        ],
+        "gap_run_block_percent": 100,
+        "gap_snap_counts_run_block": 8,
+        "gap_snap_counts_run_block_percent": 61.5,
+        "gap_snap_counts_run_play": 8,
+        "grades_run_block": 55.1,
+        "penalties": 1,
+        "run_block_percent": 100,
+        "season": 2024,
+        "season_id": 2024,
+        "snap_counts_run_block": 13,
+        "snap_counts_run_play": 13,
+        "zone_run_block_percent": 100,
+        "zone_snap_counts_run_block": 4,
+        "zone_snap_counts_run_block_percent": 30.8,
+        "zone_snap_counts_run_play": 4
+      },
+      {
+        "declined_penalties": 0,
+        "franchise_id": [
+          7
+        ],
+        "gap_run_block_percent": 100,
+        "gap_snap_counts_run_block": 9,
+        "gap_snap_counts_run_block_percent": 45,
+        "gap_snap_counts_run_play": 9,
+        "grades_run_block": 70.7,
+        "penalties": 0,
+        "run_block_percent": 100,
+        "season": 2023,
+        "season_id": 2023,
+        "snap_counts_run_block": 20,
+        "snap_counts_run_play": 20,
+        "zone_run_block_percent": 100,
+        "zone_snap_counts_run_block": 9,
+        "zone_snap_counts_run_block_percent": 45,
+        "zone_snap_counts_run_play": 9
+      }
+    ],
+    "subject": {
+      "eligible": "offense",
+      "grade_keys": [
+        "run_block"
+      ],
+      "league_id": 1,
+      "player_id": 10855,
+      "roster": "offense",
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    }
+  }
+}

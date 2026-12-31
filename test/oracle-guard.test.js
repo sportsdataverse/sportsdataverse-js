@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 // gen_norm_cdf_oracle.py never imports sdv-py (scipy + a Decimal truth), so it takes no pin.
 const tools = fileURLToPath(new URL('../tools/', import.meta.url));
 const PIN = {
+  'parity/altered_oracle.py': 'vendor_pin()', // the unusual-response cases of the vendored parsers
   'parity/espn_basketball_box_oracle.py': 'PORT_PIN',
   'parity/espn_basketball_pbp_oracle.py': 'BASKETBALL_PBP_PIN',
   'parity/golf_oracle.py': 'vendor_pin()', // parse_golf_leaderboard rides in with the vendored YAML

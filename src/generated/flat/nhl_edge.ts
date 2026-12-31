@@ -11,24 +11,36 @@ import type {
   NhlEdgeCatGoalieDetailRow,
   NhlEdgeCatSkaterDetailRow,
   NhlEdgeGoalie5v5DetailRow,
+  NhlEdgeGoalie5v5Top10Row,
   NhlEdgeGoalieComparisonRow,
   NhlEdgeGoalieDetailRow,
+  NhlEdgeGoalieEdgeSavePctgTop10Row,
   NhlEdgeGoalieLandingRow,
   NhlEdgeGoalieSavePercentageDetailRow,
   NhlEdgeGoalieShotLocationDetailRow,
+  NhlEdgeGoalieShotLocationTop10Row,
   NhlEdgeSkaterComparisonRow,
   NhlEdgeSkaterDetailRow,
+  NhlEdgeSkaterDistanceTop10Row,
   NhlEdgeSkaterLandingRow,
   NhlEdgeSkaterShotLocationDetailRow,
+  NhlEdgeSkaterShotLocationTop10Row,
   NhlEdgeSkaterShotSpeedDetailRow,
+  NhlEdgeSkaterShotSpeedTop10Row,
   NhlEdgeSkaterSkatingDistanceDetailRow,
   NhlEdgeSkaterSkatingSpeedDetailRow,
+  NhlEdgeSkaterSpeedTop10Row,
   NhlEdgeSkaterZoneTimeRow,
+  NhlEdgeSkaterZoneTimeTop10Row,
   NhlEdgeTeamDetailRow,
   NhlEdgeTeamLandingRow,
   NhlEdgeTeamShotLocationDetailRow,
+  NhlEdgeTeamShotLocationTop10Row,
   NhlEdgeTeamShotSpeedDetailRow,
+  NhlEdgeTeamSkatingDistanceTop10Row,
+  NhlEdgeTeamSkatingSpeedTop10Row,
   NhlEdgeTeamZoneTimeDetailsRow,
+  NhlEdgeTeamZoneTimeTop10Row,
 } from "../rows/nhl_edge.js";
 import type {
   NhlEdgeCatGoalieDetailParams,
@@ -244,11 +256,11 @@ const GOALIE_5V5_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeGoalie5v5Top10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeGoalie5v5Top10({ sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeGoalie5v5Top10: Wrapper<Row[], NhlEdgeGoalie5v5Top10Params> = (params: WrapperParams = {}) => callFlat(GOALIE_5V5_TOP_10_DEF, params);
+export const nhlEdgeGoalie5v5Top10: Wrapper<NhlEdgeGoalie5v5Top10Row[], NhlEdgeGoalie5v5Top10Params> = (params: WrapperParams = {}) => callFlat(GOALIE_5V5_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeGoalie5v5Top10} (py/R parity). */
 export const nhl_edge_goalie_5v5_top_10 = nhlEdgeGoalie5v5Top10;
 
@@ -382,11 +394,11 @@ const GOALIE_EDGE_SAVE_PCTG_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeGoalieEdgeSavePctgTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeGoalieEdgeSavePctgTop10({ sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeGoalieEdgeSavePctgTop10: Wrapper<Row[], NhlEdgeGoalieEdgeSavePctgTop10Params> = (params: WrapperParams = {}) => callFlat(GOALIE_EDGE_SAVE_PCTG_TOP_10_DEF, params);
+export const nhlEdgeGoalieEdgeSavePctgTop10: Wrapper<NhlEdgeGoalieEdgeSavePctgTop10Row[], NhlEdgeGoalieEdgeSavePctgTop10Params> = (params: WrapperParams = {}) => callFlat(GOALIE_EDGE_SAVE_PCTG_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeGoalieEdgeSavePctgTop10} (py/R parity). */
 export const nhl_edge_goalie_edge_save_pctg_top_10 = nhlEdgeGoalieEdgeSavePctgTop10;
 
@@ -566,11 +578,11 @@ const GOALIE_SHOT_LOCATION_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeGoalieShotLocationTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeGoalieShotLocationTop10({ category: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeGoalieShotLocationTop10: Wrapper<Row[], NhlEdgeGoalieShotLocationTop10Params> = (params: WrapperParams = {}) => callFlat(GOALIE_SHOT_LOCATION_TOP_10_DEF, params);
+export const nhlEdgeGoalieShotLocationTop10: Wrapper<NhlEdgeGoalieShotLocationTop10Row[], NhlEdgeGoalieShotLocationTop10Params> = (params: WrapperParams = {}) => callFlat(GOALIE_SHOT_LOCATION_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeGoalieShotLocationTop10} (py/R parity). */
 export const nhl_edge_goalie_shot_location_top_10 = nhlEdgeGoalieShotLocationTop10;
 
@@ -712,11 +724,11 @@ const SKATER_DISTANCE_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeSkaterDistanceTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeSkaterDistanceTop10({ positions: '…', strength: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeSkaterDistanceTop10: Wrapper<Row[], NhlEdgeSkaterDistanceTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_DISTANCE_TOP_10_DEF, params);
+export const nhlEdgeSkaterDistanceTop10: Wrapper<NhlEdgeSkaterDistanceTop10Row[], NhlEdgeSkaterDistanceTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_DISTANCE_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeSkaterDistanceTop10} (py/R parity). */
 export const nhl_edge_skater_distance_top_10 = nhlEdgeSkaterDistanceTop10;
 
@@ -854,11 +866,11 @@ const SKATER_SHOT_LOCATION_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeSkaterShotLocationTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeSkaterShotLocationTop10({ position: '…', category: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeSkaterShotLocationTop10: Wrapper<Row[], NhlEdgeSkaterShotLocationTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_SHOT_LOCATION_TOP_10_DEF, params);
+export const nhlEdgeSkaterShotLocationTop10: Wrapper<NhlEdgeSkaterShotLocationTop10Row[], NhlEdgeSkaterShotLocationTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_SHOT_LOCATION_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeSkaterShotLocationTop10} (py/R parity). */
 export const nhl_edge_skater_shot_location_top_10 = nhlEdgeSkaterShotLocationTop10;
 
@@ -950,11 +962,11 @@ const SKATER_SHOT_SPEED_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeSkaterShotSpeedTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeSkaterShotSpeedTop10({ positions: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeSkaterShotSpeedTop10: Wrapper<Row[], NhlEdgeSkaterShotSpeedTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_SHOT_SPEED_TOP_10_DEF, params);
+export const nhlEdgeSkaterShotSpeedTop10: Wrapper<NhlEdgeSkaterShotSpeedTop10Row[], NhlEdgeSkaterShotSpeedTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_SHOT_SPEED_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeSkaterShotSpeedTop10} (py/R parity). */
 export const nhl_edge_skater_shot_speed_top_10 = nhlEdgeSkaterShotSpeedTop10;
 
@@ -1092,11 +1104,11 @@ const SKATER_SPEED_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeSkaterSpeedTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeSkaterSpeedTop10({ positions: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeSkaterSpeedTop10: Wrapper<Row[], NhlEdgeSkaterSpeedTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_SPEED_TOP_10_DEF, params);
+export const nhlEdgeSkaterSpeedTop10: Wrapper<NhlEdgeSkaterSpeedTop10Row[], NhlEdgeSkaterSpeedTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_SPEED_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeSkaterSpeedTop10} (py/R parity). */
 export const nhl_edge_skater_speed_top_10 = nhlEdgeSkaterSpeedTop10;
 
@@ -1192,11 +1204,11 @@ const SKATER_ZONE_TIME_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeSkaterZoneTimeTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeSkaterZoneTimeTop10({ positions: '…', strength: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeSkaterZoneTimeTop10: Wrapper<Row[], NhlEdgeSkaterZoneTimeTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_ZONE_TIME_TOP_10_DEF, params);
+export const nhlEdgeSkaterZoneTimeTop10: Wrapper<NhlEdgeSkaterZoneTimeTop10Row[], NhlEdgeSkaterZoneTimeTop10Params> = (params: WrapperParams = {}) => callFlat(SKATER_ZONE_TIME_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeSkaterZoneTimeTop10} (py/R parity). */
 export const nhl_edge_skater_zone_time_top_10 = nhlEdgeSkaterZoneTimeTop10;
 
@@ -1380,11 +1392,11 @@ const TEAM_SHOT_LOCATION_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeTeamShotLocationTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeTeamShotLocationTop10({ position: '…', category: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeTeamShotLocationTop10: Wrapper<Row[], NhlEdgeTeamShotLocationTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_SHOT_LOCATION_TOP_10_DEF, params);
+export const nhlEdgeTeamShotLocationTop10: Wrapper<NhlEdgeTeamShotLocationTop10Row[], NhlEdgeTeamShotLocationTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_SHOT_LOCATION_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeTeamShotLocationTop10} (py/R parity). */
 export const nhl_edge_team_shot_location_top_10 = nhlEdgeTeamShotLocationTop10;
 
@@ -1524,11 +1536,11 @@ const TEAM_SKATING_DISTANCE_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeTeamSkatingDistanceTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeTeamSkatingDistanceTop10({ positions: '…', strength: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeTeamSkatingDistanceTop10: Wrapper<Row[], NhlEdgeTeamSkatingDistanceTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_SKATING_DISTANCE_TOP_10_DEF, params);
+export const nhlEdgeTeamSkatingDistanceTop10: Wrapper<NhlEdgeTeamSkatingDistanceTop10Row[], NhlEdgeTeamSkatingDistanceTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_SKATING_DISTANCE_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeTeamSkatingDistanceTop10} (py/R parity). */
 export const nhl_edge_team_skating_distance_top_10 = nhlEdgeTeamSkatingDistanceTop10;
 
@@ -1618,11 +1630,11 @@ const TEAM_SKATING_SPEED_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeTeamSkatingSpeedTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeTeamSkatingSpeedTop10({ positions: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeTeamSkatingSpeedTop10: Wrapper<Row[], NhlEdgeTeamSkatingSpeedTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_SKATING_SPEED_TOP_10_DEF, params);
+export const nhlEdgeTeamSkatingSpeedTop10: Wrapper<NhlEdgeTeamSkatingSpeedTop10Row[], NhlEdgeTeamSkatingSpeedTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_SKATING_SPEED_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeTeamSkatingSpeedTop10} (py/R parity). */
 export const nhl_edge_team_skating_speed_top_10 = nhlEdgeTeamSkatingSpeedTop10;
 
@@ -1714,10 +1726,10 @@ const TEAM_ZONE_TIME_TOP_10_DEF: WrapperDef = {
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlEdgeTeamZoneTimeTop10Row[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlEdgeTeamZoneTimeTop10({ strength: '…', sort_by: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-edge-player-tracking
  */
-export const nhlEdgeTeamZoneTimeTop10: Wrapper<Row[], NhlEdgeTeamZoneTimeTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_ZONE_TIME_TOP_10_DEF, params);
+export const nhlEdgeTeamZoneTimeTop10: Wrapper<NhlEdgeTeamZoneTimeTop10Row[], NhlEdgeTeamZoneTimeTop10Params> = (params: WrapperParams = {}) => callFlat(TEAM_ZONE_TIME_TOP_10_DEF, params);
 /** snake_case alias of {@link nhlEdgeTeamZoneTimeTop10} (py/R parity). */
 export const nhl_edge_team_zone_time_top_10 = nhlEdgeTeamZoneTimeTop10;

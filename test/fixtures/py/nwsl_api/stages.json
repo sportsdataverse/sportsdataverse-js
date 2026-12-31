@@ -1,0 +1,16 @@
+{
+  "seasonId": "nwsl::Football_Season::8dd837a7ec614f3f8e645c2d3cd38321",
+  "competitonId": "nwsl::Football_Competition::de3bf05b5d2141df980b54447443bd85",
+  "name": "2026",
+  "stages": [
+    {
+      "stageId": "nwsl::Football_Stage::81d2608663f649a2a234984fe01d3b73",
+      "name": "Final",
+      "startDate": "0001-01-01T00:00:00Z",
+      "endDate": "0001-01-01T00:00:00Z",
+      "vertical": 1,
+      "horizontal": null
+    }
+  ],
+  "apiCallRequestTime": "2026-12-31T00:31:42.391161+00:00"
+}

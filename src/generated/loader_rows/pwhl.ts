@@ -777,7 +777,7 @@ export interface LoadPwhlPbpRow {
   penalty_length?: string | null;
   /** Game date. `String` */
   game_date?: string | null;
-  /** Season (concluding year, YYYY). `Int64` */
+  /** Calendar year of game_date, not the season's end year (a game on 2024-12-01 gives 2024); game_season_id identifies the season itself. `Int64` */
   game_season?: number | bigint | null;
   /** HockeyTech season identifier. `String` (an id) */
   game_season_id?: string | null;
@@ -841,6 +841,10 @@ export interface LoadPwhlPbpRow {
   goalie_out_first?: string | null;
   /** Last name of the goalie leaving the ice on a goalie change. `String` */
   goalie_out_last?: string | null;
+  /** Home team's win probability (0 to 1) after the play, from the bundled in-game model. Every game starts at the same home-ice number, whoever plays. A shootout row counts as tied overtime, so a shootout game doesn't end at 0 or 1. `Float64` */
+  home_win_prob?: number | null;
+  /** Away team's win probability (0 to 1) after the play; 1 minus home_win_prob. `Float64` */
+  away_win_prob?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1341,6 +1345,114 @@ export interface LoadPwhlThreeStarsRow {
   goals_against?: number | bigint | null;
   /** Time on ice in seconds. `String` */
   time_on_ice?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.pwhl.loadPwhlTeamRatings` (`pwhl_team_ratings`; sdv-py loader schema `load_pwhl_team_ratings`). */
+export interface LoadPwhlTeamRatingsRow {
+  /** Season (Int64), keyed by its END year (2027 for 2026-27). `Int64` */
+  season?: number | bigint | null;
+  /** Date the rating is for (Date): it uses only games played before that day. `Date` */
+  as_of_date?: Date | null;
+  /** Team's city, as the published PWHL files name it (e.g. 'Boston'). `String` */
+  team?: string | null;
+  /** Opponent-adjusted, shrunk even-strength expected-goals-for rate of the team. It is the primary offensive rating, where higher is better. `Float64` */
+  adj_xgf?: number | null;
+  /** Opponent-adjusted, shrunk even-strength expected-goals-against rate of the team. It is the primary defensive rating, where lower is better. `Float64` */
+  adj_xga?: number | null;
+  /** Net opponent-adjusted, shrunk even-strength expected-goals rating of the team, combining the for and against xG rates. Higher is better. `Float64` */
+  adj_xg_net?: number | null;
+  /** Opponent-adjusted, shrunk even-strength rate of actual goals scored. It is computed alongside the xG rating as a realized-goal sanity check. `Float64` */
+  adj_gf?: number | null;
+  /** Opponent-adjusted, shrunk even-strength rate of actual goals allowed. It is computed alongside the xG rating as a realized-goal sanity check, where lower is better. `Float64` */
+  adj_ga?: number | null;
+  /** Regular-season games of the team behind the rating. `Int64` */
+  games?: number | bigint | null;
+  /** Ordinal rank of the team's adj_xgf among the rated teams, where 1 is the highest adjusted xG-for rate. Ties get distinct ranks. `Int64` */
+  off_rank?: number | bigint | null;
+  /** Ordinal rank of the team's adj_xga among the rated teams, where 1 is the lowest adjusted xG-against rate. Ties get distinct ranks. `Int64` */
+  def_rank?: number | bigint | null;
+  /** Ordinal rank of the team's adj_xg_net among the rated teams, where 1 is the best net xG rating. Ties get distinct ranks. `Int64` */
+  net_rank?: number | bigint | null;
+  /** Z-score of the team's adj_xg_net relative to the mean and standard deviation across the rated teams. It is 0.0 when that spread is zero or undefined. `Float64` */
+  net_z?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.pwhl.loadPwhlGamePredictions` (`pwhl_game_predictions`; sdv-py loader schema `load_pwhl_game_predictions`). */
+export interface LoadPwhlGamePredictionsRow {
+  /** Season (Int64), keyed by its END year (2027 for 2026-27). `Int64` */
+  season?: number | bigint | null;
+  /** PWHL game id (Int64), the one pwhl_schedule and the published PWHL files use. `Int64` (an id) */
+  game_id?: string | null;
+  /** Date of the game (Date). `Date` */
+  game_date?: Date | null;
+  /** Date the prediction is made for (Date): it uses only games played before that day. `Date` */
+  as_of_date?: Date | null;
+  /** Home team's city, as the ratings name it (e.g. 'Boston'). `String` */
+  home_team?: string | null;
+  /** Away team's city, as the ratings name it (e.g. 'Montreal'). `String` */
+  away_team?: string | null;
+  /** Whether the game is forecast without a home edge. The league does not mark neutral-site games, so it is False on every row. `Boolean` */
+  neutral_site?: boolean | null;
+  /** Expected home margin in goals from the two teams' ratings. Null, like every forecast column, when a team had no game yet that season. `Float64` */
+  exp_margin?: number | null;
+  /** Probability the home team wins, overtime and shootout included. `Float64` */
+  home_win_prob?: number | null;
+  /** Expected total goals in the final score. `Float64` */
+  exp_total?: number | null;
+  /** exp_margin less the closing puck line. Always null: no PWHL line is attached. `Float64` */
+  market_edge?: number | null;
+  /** Probability the home team leads after 60 minutes. `Float64` */
+  home_reg_win_prob?: number | null;
+  /** Probability the game is tied after 60 minutes. `Float64` */
+  reg_tie_prob?: number | null;
+  /** Probability the away team leads after 60 minutes. `Float64` */
+  away_reg_win_prob?: number | null;
+  /** Expected home goals in the first 60 minutes. `Float64` */
+  exp_home_reg_goals?: number | null;
+  /** Expected away goals in the first 60 minutes. `Float64` */
+  exp_away_reg_goals?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.pwhl.loadPwhlUpcomingPredictions` (`pwhl_upcoming_predictions`; sdv-py loader schema `load_pwhl_upcoming_predictions`). */
+export interface LoadPwhlUpcomingPredictionsRow {
+  /** Season (Int64), keyed by its END year (2027 for 2026-27). `Int64` */
+  season?: number | bigint | null;
+  /** PWHL game id (Int64), the one pwhl_schedule and the published PWHL files use. `Int64` (an id) */
+  game_id?: string | null;
+  /** Date of the game (Date). `Date` */
+  game_date?: Date | null;
+  /** Day the forecast is made (Date): it uses only games played before that day. `Date` */
+  as_of_date?: Date | null;
+  /** Home team's city, as the ratings name it (e.g. 'Boston'). `String` */
+  home_team?: string | null;
+  /** Away team's city, as the ratings name it (e.g. 'Montreal'). `String` */
+  away_team?: string | null;
+  /** Whether the game is forecast without a home edge. The league does not mark neutral-site games, so it is False on every row. `Boolean` */
+  neutral_site?: boolean | null;
+  /** Expected home margin in goals from the two teams' ratings. Null, like every forecast column, when a team has no game yet this season. `Float64` */
+  exp_margin?: number | null;
+  /** Probability the home team wins, overtime and shootout included. `Float64` */
+  home_win_prob?: number | null;
+  /** Expected total goals in the final score. `Float64` */
+  exp_total?: number | null;
+  /** exp_margin less the closing puck line. Always null: no PWHL line is attached. `Float64` */
+  market_edge?: number | null;
+  /** Probability the home team leads after 60 minutes. `Float64` */
+  home_reg_win_prob?: number | null;
+  /** Probability the game is tied after 60 minutes. `Float64` */
+  reg_tie_prob?: number | null;
+  /** Probability the away team leads after 60 minutes. `Float64` */
+  away_reg_win_prob?: number | null;
+  /** Expected home goals in the first 60 minutes. `Float64` */
+  exp_home_reg_goals?: number | null;
+  /** Expected away goals in the first 60 minutes. `Float64` */
+  exp_away_reg_goals?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

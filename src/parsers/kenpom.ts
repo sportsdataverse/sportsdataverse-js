@@ -520,7 +520,7 @@ function kenpomTables(raw: any): Record<string, Row[]> {
 
 const WP_DATASET = /var dataset\s*=\s*(\[[\s\S]*?\])\s*;/;
 const WP_RUNS = /var runs\s*=\s*(\[[\s\S]*?\])\s*;/;
-const WP_DATA = /var data\s*=\s*\{([\s\S]*?)\}\s*makeWP/;
+const WP_DATA = /var data\s*=\s*\{([\s\S]*?)\}(?:\s*;)?\s*makeWP/;
 // one `key:value` pair of a JS object literal: a bare or quoted key, then a single- or
 // double-quoted string (its own quote `\\`-escaped) or a bare token (number / identifier)
 const JS_PAIR = /['"]?(\w+)['"]?\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|[^,}\s]+)/g;

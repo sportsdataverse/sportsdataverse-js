@@ -10,6 +10,7 @@ sidebar_position: 50
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
 - **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
+- **Two college football loader row types change seven columns** — TypeScript only. `LoadCfbPlayerBoxRow` no longer lists `stat_1` to `stat_5`; in `LoadCfbPbpRRow`, `pass_breakup_player` is text and `pass_breakup_stat` a number (both were `boolean`). ([changelog](/CHANGELOG#two-college-football-loader-row-types-change-seven-columns))
 
 :::
 
@@ -23,7 +24,7 @@ sidebar_position: 50
 
 # `sdv.nba` — dataset loaders
 
-90 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+92 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -117,6 +118,8 @@ sidebar_position: 50
 | [`loadNbaTransactions`](#loadnbatransactions) | [espn_nba_transactions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_transactions) | 2027+ |
 | [`loadNbaStatsGameRotations`](#loadnbastatsgamerotations) | [nba_stats_game_rotations](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_rotations) | 2015+ |
 | [`loadNbaStatsGameHustle`](#loadnbastatsgamehustle) | [nba_stats_game_hustle](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_hustle) | 2015+ |
+| [`loadNbaStatsL2m`](#loadnbastatsl2m) | [nba_stats_l2m](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_l2m) | 2018+ |
+| [`loadNbaStatsRefereeAssignments`](#loadnbastatsrefereeassignments) | [nba_stats_referee_assignments](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_referee_assignments) | 2015+ |
 | [`loadNbaTimeoutHabitsTeam`](#loadnbatimeouthabitsteam) | [nba_timeout_habits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_timeout_habits) | one asset |
 | [`loadNbaTimeoutHabitsCoach`](#loadnbatimeouthabitscoach) | [nba_timeout_habits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_timeout_habits) | one asset |
 | [`loadNbaGameStints`](#loadnbagamestints) | [nba_game_stints](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_game_stints) | 1997+ |
@@ -5764,6 +5767,110 @@ const rows = await sdv.nba.loadNbaStatsGameHustle({ seasons: 2025 });
 | `box_outs` | `number \| bigint` | Box outs, both ends; null before 2017-18, when it was not tracked. |
 | `season` | `number` | Season (Int32), keyed by its END year (2026 for 2025-26). |
 | `season_type_id` | `string` | NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final. |
+
+## `loadNbaStatsL2m`
+
+Release: [nba_stats_l2m](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_l2m) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_l2m/l2m_{season + 1}.parquet`
+
+:::caution[Coverage]
+One row per play the NBA reviewed in a Last Two Minute report, with its grade in decision: CC (correct call), CNC (correct non-call), IC (incorrect call) or INC (incorrect non-call). Regular season, playoffs and play-in. Player ids are matched to the game's box score by name, and null for a team or a coach. Earlier reports are PDFs and are not included. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data from official.nba.com.
+:::
+
+Pass the season's START year (e.g. `2018` for the 2018-19 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2018) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaStatsL2m({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_stats_l2m(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaStatsL2mRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `season_type_id` | `string` | NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final. |
+| `game_id` | `string` | NBA Stats game id (String, 10 characters, e.g. 0022500001). |
+| `game_date` | `Date` | Date the game was played (Date, US Eastern). |
+| `home_team_id` | `string` | NBA Stats team id of the home team (Int64). |
+| `away_team_id` | `string` | NBA Stats team id of the away team (Int64). |
+| `home_team_abbr` | `string` | Home team's three-letter code. |
+| `away_team_abbr` | `string` | Away team's three-letter code. |
+| `home_score` | `number \| bigint` | Home team's final score, as the report gives it. |
+| `away_score` | `number \| bigint` | Away team's final score, as the report gives it. |
+| `play_num` | `number \| bigint` | Place of the play in the game's report, from 1. |
+| `period` | `number \| bigint` | Period number (1-4; 5 and up are overtimes). |
+| `period_name` | `string` | Period as the report prints it ("Q4"; "Q5" is the first overtime). |
+| `pc_time` | `string` | Game clock at the play, as printed ("01:58.7"). |
+| `seconds_remaining` | `number` | Seconds left in the period at the play. |
+| `call_type` | `string` | What was reviewed, as printed ("Foul: Loose Ball"). |
+| `call` | `string` | FOUL, TURNOVER, VIOLATION, STOPPAGE or INSTANT REPLAY: the part of call_type before the colon. |
+| `type` | `string` | The kind of foul, turnover or violation (SHOOTING, LOOSE BALL): the part of call_type after the colon. |
+| `committing` | `string` | Who committed the foul or violation, or would have: a player, a team or a coach. |
+| `committing_player_id` | `string` | NBA Stats player id of committing (Int64), matched by full name to the game's box score. Null for a team or a coach, and for a name the box score spells another way. |
+| `disadvantaged` | `string` | Who was fouled or hurt by the play, or would have been: a player or a team. |
+| `disadvantaged_player_id` | `string` | NBA Stats player id of disadvantaged (Int64), matched the same way. |
+| `decision` | `string` | The NBA's grade: CC (correct call), CNC (correct non-call), IC (incorrect call) or INC (incorrect non-call). Null where it gave none. |
+| `decision_raw` | `string` | The grade as printed; null when blank. |
+| `comment` | `string` | The NBA's explanation of its grade. |
+| `difficulty` | `string` | How visible the play was, as printed ("Observable", "Undetectable"). |
+| `video_event_id` | `string` | The NBA's id for the clip of the play. |
+| `pos_id` | `string` | Id of the possession in the report's own numbering. |
+| `pos_start` | `string` | Game clock when that possession began. |
+| `pos_end` | `string` | Game clock when that possession ended. |
+| `pos_team_id` | `string` | NBA Stats team id of the team in possession (Int64). |
+| `l2m_comments` | `string` | The NBA's note on the whole report, repeated on each of its rows; null for most games. |
+
+## `loadNbaStatsRefereeAssignments`
+
+Release: [nba_stats_referee_assignments](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_referee_assignments) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_referee_assignments/referee_assignments_{season + 1}.parquet`
+
+:::caution[Coverage]
+One row per official per game: the crew the NBA announced that morning, from December 2, 2015 on. A late change can differ from load_nba_stats_officials, which has the officials of the box score. Match the two by official_id first and then by name. The 12 games of April 3, 2019 are missing at the source. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data from official.nba.com.
+:::
+
+Pass the season's START year (e.g. `2015` for the 2015-16 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2015) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nba.loadNbaStatsRefereeAssignments({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.nba.load_nba_stats_referee_assignments(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNbaStatsRefereeAssignmentsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2026 for 2025-26). |
+| `season_type_id` | `string` | NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final. |
+| `game_id` | `string` | NBA Stats game id (String, 10 characters, e.g. 0022500001). |
+| `game_date` | `Date` | Date the game was played (Date, US Eastern). |
+| `home_team_id` | `string` | NBA Stats team id of the home team (Int64). |
+| `away_team_id` | `string` | NBA Stats team id of the away team (Int64). |
+| `home_team_abbr` | `string` | Home team's three-letter code. |
+| `away_team_abbr` | `string` | Away team's three-letter code. |
+| `crew_position` | `number \| bigint` | Place in the NBA's crew list, 1 to 4. The first is the crew chief by custom and the fourth the alternate; the source does not name the roles. |
+| `official_id` | `string` | NBA Stats id of the official (Int64). A few officials carry another id in load_nba_stats_officials. |
+| `official_name` | `string` | The official's full name. |
+| `jersey_num` | `string` | The official's jersey number; null in 2015-16. |
 
 ## `loadNbaTimeoutHabitsTeam`
 

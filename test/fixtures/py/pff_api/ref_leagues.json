@@ -1,0 +1,279 @@
+{
+  "leagues": [
+    {
+      "abbreviation": "NFL",
+      "default_season": 2026,
+      "default_week": -4,
+      "default_week_group": "PRE",
+      "id": 1,
+      "name": "Pro Football",
+      "seasons": [
+        2026,
+        2025,
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019,
+        2018,
+        2017
+      ],
+      "slug": "nfl",
+      "week_groups": [
+        {
+          "default": false,
+          "label": "Preseason",
+          "value": "PRE",
+          "weeks": [
+            -1,
+            -2,
+            -3,
+            -4,
+            -5
+          ]
+        },
+        {
+          "default": false,
+          "label": "Regular",
+          "value": "REG",
+          "weeks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "default": false,
+          "label": "Postseason",
+          "value": "PO",
+          "weeks": [
+            28,
+            29,
+            30,
+            32
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "abbreviation": "HF",
+          "all_star": false,
+          "display_order": 1,
+          "id": -1,
+          "name": "Hall of Fame",
+          "post_season": false,
+          "pre_season": true,
+          "regular_season": false
+        },
+        {
+          "abbreviation": "P1",
+          "all_star": false,
+          "display_order": 2,
+          "id": -2,
+          "name": "Preseason Week 1",
+          "post_season": false,
+          "pre_season": true,
+          "regular_season": false
+        },
+        {
+          "abbreviation": "P2",
+          "all_star": false,
+          "display_order": 3,
+          "id": -3,
+          "name": "Preseason Week 2",
+          "post_season": false,
+          "pre_season": true,
+          "regular_season": false
+        }
+      ]
+    },
+    {
+      "abbreviation": "NCAA",
+      "default_season": 2026,
+      "default_week": 1,
+      "default_week_group": "REGPO",
+      "id": 2,
+      "name": "College Football",
+      "seasons": [
+        2026,
+        2025,
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019,
+        2018,
+        2017
+      ],
+      "slug": "ncaa",
+      "week_groups": [
+        {
+          "default": false,
+          "label": "Regular",
+          "value": "REG",
+          "weeks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "default": false,
+          "label": "Postseason",
+          "value": "PO",
+          "weeks": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "default": true,
+          "label": "Reg + Post",
+          "value": "REGPO",
+          "weeks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "abbreviation": "0",
+          "all_star": false,
+          "display_order": 1,
+          "id": 0,
+          "name": "Week 0",
+          "post_season": false,
+          "pre_season": false,
+          "regular_season": true
+        },
+        {
+          "abbreviation": "1",
+          "all_star": false,
+          "display_order": 2,
+          "id": 1,
+          "name": "Week 1",
+          "post_season": false,
+          "pre_season": false,
+          "regular_season": true
+        },
+        {
+          "abbreviation": "2",
+          "all_star": false,
+          "display_order": 3,
+          "id": 2,
+          "name": "Week 2",
+          "post_season": false,
+          "pre_season": false,
+          "regular_season": true
+        }
+      ]
+    },
+    {
+      "abbreviation": "AAF",
+      "default_season": 2019,
+      "default_week": 8,
+      "default_week_group": "REGPO",
+      "id": 4,
+      "name": "Alliance of American Football",
+      "seasons": [
+        2019
+      ],
+      "slug": "aaf",
+      "week_groups": [
+        {
+          "default": false,
+          "label": "Preseason",
+          "value": "PRE",
+          "weeks": [
+            -1
+          ]
+        },
+        {
+          "default": false,
+          "label": "Regular",
+          "value": "REG",
+          "weeks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "default": false,
+          "label": "Postseason",
+          "value": "PO",
+          "weeks": [
+            11,
+            12
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "abbreviation": "P1",
+          "all_star": false,
+          "display_order": 1,
+          "id": -1,
+          "name": "Practice Games",
+          "post_season": false,
+          "pre_season": true,
+          "regular_season": false
+        },
+        {
+          "abbreviation": "1",
+          "all_star": false,
+          "display_order": 2,
+          "id": 1,
+          "name": "Week 1",
+          "post_season": false,
+          "pre_season": false,
+          "regular_season": true
+        },
+        {
+          "abbreviation": "2",
+          "all_star": false,
+          "display_order": 3,
+          "id": 2,
+          "name": "Week 2",
+          "post_season": false,
+          "pre_season": false,
+          "regular_season": true
+        }
+      ]
+    }
+  ]
+}

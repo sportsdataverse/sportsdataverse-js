@@ -1,0 +1,40 @@
+{
+  "field_goal_summary": [
+    {
+      "twenty_attempts": 2,
+      "pat_percent": 0,
+      "draft_season": 2021,
+      "forty_made": 0,
+      "team_name": "CIN",
+      "fifty_percent": 100,
+      "total_made": 2,
+      "jersey_number": "02",
+      "one_made": 0,
+      "fifty_attempts": 1,
+      "forty_attempts": 0,
+      "player_game_count": 1,
+      "eligible_season": 2021,
+      "thirty_percent": null,
+      "total_attempts": 3,
+      "pat_attempts": 1,
+      "twenty_made": 1,
+      "one_attempts": 0,
+      "grades_fgep_kicker": 53.2,
+      "thirty_attempts": 0,
+      "penalties": 0,
+      "pat_made": 0,
+      "team": "CIN",
+      "declined_penalties": 0,
+      "one_percent": null,
+      "total_percent": 66.7,
+      "position": "K",
+      "twenty_percent": 50,
+      "forty_percent": null,
+      "player": "Evan McPherson",
+      "franchise_id": 7,
+      "fifty_made": 1,
+      "thirty_made": 0,
+      "player_id": 82583
+    }
+  ]
+}

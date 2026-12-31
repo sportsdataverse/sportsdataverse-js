@@ -111,6 +111,80 @@ export interface MlsApiCompetitionsRow {
 }
 
 /**
+ * One row of `sdv.mls.mls_content_season({ parsed: true })` (returns schema `native/mls_api/content_season`, verified on a real sdv-py capture).
+ */
+export interface MlsApiContentSeasonRow {
+  /** Type discriminator for the record. Schema `character`. */
+  type?: string | null;
+  /** Contentful translation-group id shared by every locale of this entry. Schema `character` (an id). */
+  _translation_id?: string | null;
+  /** Contentful entity id for the content entry. Schema `character` (an id). */
+  _entity_id?: string | null;
+  /** Canonical API URL of this content entry. Schema `character`. */
+  self_url?: string | null;
+  /** URL slug. Schema `character`. */
+  slug?: string | null;
+  /** Display title. Schema `character`. */
+  title?: string | null;
+  /** Content tags, JSON-encoded. Schema `character`. */
+  tags?: string | null;
+  /** Related content entries, JSON-encoded. Schema `character`. */
+  relations?: string | null;
+  /** User or service that created the content entry. Schema `character`. */
+  created_by?: string | null;
+  /** User or service that last updated the content entry. Schema `character`. */
+  last_updated_by?: string | null;
+  /** Timestamp of the last content update (ISO 8601). Schema `character`. */
+  last_updated_date?: string | null;
+  /** Editorial content date (ISO 8601). Schema `character`. */
+  content_date?: string | null;
+  /** Whether the entry is flagged as featured (1 = featured). Schema `integer`. */
+  featured?: number | null;
+  /** Contentful entity-type code. Schema `character`. */
+  entity_code?: string | null;
+  /** Contentful flag controlling whether the entry appears in listings. Schema `integer`. */
+  _list_availability?: number | null;
+  /** Contentful reference list: reference list of clubs that have clinched, list variant x. Schema `character`. */
+  references_list_of_clubs_clinched_x?: string | null;
+  /** Contentful reference list: reference list of clubs that have clinched, list variant e. Schema `character`. */
+  references_list_of_clubs_clinched_e?: string | null;
+  /** Contentful reference list: reference list of clubs that have clinched, list variant s. Schema `character`. */
+  references_list_of_clubs_clinched_s?: string | null;
+  /** Contentful reference list: reference list of clubs that have clinched, list variant y. Schema `character`. */
+  references_list_of_clubs_clinched_y?: string | null;
+  /** Season content field: parallel Opta integer id for the entity. Schema `character` (an id). */
+  fields_opta_id?: string | null;
+  /** Season content field: Sportec opaque id for the entity (Utf8 join key, never numeric). Schema `character` (an id). */
+  fields_sportec_id?: string | null;
+  /** Season content field: display name. Schema `character`. */
+  fields_name?: string | null;
+  /** Season content field: parallel Opta integer id of the competition. Schema `character` (an id). */
+  fields_competition_opta_id?: string | null;
+  /** Season content field: Sportec opaque id of the competition (Utf8 join key). Schema `character` (an id). */
+  fields_competition_sportec_id?: string | null;
+  /** Season content field: prose legend explaining the standings qualification bands. Schema `character`. */
+  fields_standings_legend?: string | null;
+  /** Season content field: number of clubs qualifying from the top of the table. Schema `integer`. */
+  fields_top_clubs?: number | null;
+  /** Season content field: prose legend explaining the top-clubs cut line. Schema `character`. */
+  fields_top_clubs_legend?: string | null;
+  /** Season content field: points of home advantage applied by the playoff seeding rules. Schema `integer`. */
+  fields_home_advantage?: number | null;
+  /** Season content field: prose legend explaining the home-advantage rule. Schema `character`. */
+  fields_home_advantage_legend?: string | null;
+  /** Season content field: count of Eastern Conference clubs that have clinched a playoff berth. Schema `integer`. */
+  fields_playoff_qualified_east_conference?: number | null;
+  /** Season content field: count of Western Conference clubs that have clinched a playoff berth. Schema `integer`. */
+  fields_playoff_qualified_west_conference?: number | null;
+  /** Season content field: competition: whether the season's Sportec id is manually overridden in the CMS. Schema `logical`. */
+  fields_competition_sportec_id_overwrite?: boolean | null;
+  /** Number of clubs in the standings' third highlighted block. Schema `integer`. */
+  fields_third_block_clubs?: number | null;
+  /** Legend for the standings' third highlighted block. Schema `character`. */
+  fields_third_block_clubs_legend?: string | null;
+}
+
+/**
  * One row of `sdv.mls.mls_content_seasons({ parsed: true })` (returns schema `native/mls_api/content_seasons`, verified on a real sdv-py capture).
  */
 export interface MlsApiContentSeasonsRow {
@@ -846,6 +920,36 @@ export interface MlsApiSportapiClubPlayersRow {
 }
 
 /**
+ * One row of `sdv.mls.mls_sportapi_clubs_by_sportec_ids({ parsed: true })` (returns schema `native/mls_api/sportapi_clubs_by_sportec_ids`, verified on a real sdv-py capture).
+ */
+export interface MlsApiSportapiClubsBySportecIdsRow {
+  /** Parallel Opta integer id for the entity. Schema `character` (an id). */
+  opta_id?: string | null;
+  /** Sportec opaque id for the entity (Utf8 join key, never numeric). Schema `character` (an id). */
+  sportec_id?: string | null;
+  /** Full name Schema `character`. */
+  full_name?: string | null;
+  /** URL slug. Schema `character`. */
+  slug?: string | null;
+  /** Short name Schema `character`. */
+  short_name?: string | null;
+  /** Schema `character`. */
+  abbreviation?: string | null;
+  /** Brand background color (hex). Schema `character`. */
+  background_color?: string | null;
+  /** Asset slug for the black-and-white logo. Schema `character`. */
+  logo_bw_slug?: string | null;
+  /** Asset slug for the full-color logo. Schema `character`. */
+  logo_color_slug?: string | null;
+  /** URL of the full-color logo asset. Schema `character`. */
+  logo_color_url?: string | null;
+  /** Asset slug for the full-color club crest. Schema `character`. */
+  crest_color_slug?: string | null;
+  /** Identifier of the eCal calendar-subscription widget. Schema `character` (an id). */
+  ecal_widget_id?: string | null;
+}
+
+/**
  * One row of `sdv.mls.mls_sportapi_match({ parsed: true })` (returns schema `native/mls_api/sportapi_match`, verified on a real sdv-py capture).
  */
 export interface MlsApiSportapiMatchRow {
@@ -963,6 +1067,170 @@ export interface MlsApiSportapiMatchRow {
   season_opta_id?: string | null;
   /** Season: Sportec opaque id for the entity (Utf8 join key, never numeric). Schema `character` (an id). */
   season_sportec_id?: string | null;
+  /** Season: parallel Opta integer id of the competition. Schema `character` (an id). */
+  season_competition_opta_id?: string | null;
+  /** Season: display name. Schema `character`. */
+  season_name?: string | null;
+  /** Parallel Opta integer id of the competition. Schema `character` (an id). */
+  competition_opta_id?: string | null;
+  /** Sportec opaque id of the competition (Utf8 join key). Schema `character` (an id). */
+  competition_sportec_id?: string | null;
+  /** Competition display name Schema `character`. */
+  competition_name?: string | null;
+  /** Competition: identifier of the embedded provider widget. Schema `character` (an id). */
+  competition_widget_id?: string | null;
+  /** Competition: URL slug. Schema `character`. */
+  competition_slug?: string | null;
+  /** Competition: short name Schema `character`. */
+  competition_short_name?: string | null;
+  /** Competition: Match classification Schema `character`. */
+  competition_match_type?: string | null;
+  /** Competition light-theme logo: URL slug. Schema `character`. */
+  competition_logo_light_slug?: string | null;
+  /** Competition dark-theme logo: URL slug. Schema `character`. */
+  competition_logo_dark_slug?: string | null;
+  /** Competition: header label used for this competition on the site. Schema `character`. */
+  competition_block_header_name?: string | null;
+  /** Competition: MGM sportsbook partner identifier. Schema `character` (an id). */
+  competition_mgm_id?: string | null;
+  /** Competition: whether the match hub shows the eCal subscribe control. Schema `logical`. */
+  competition_nextgen_ecal_match_hub_display?: boolean | null;
+  /** Competition: content field the site reads player headshots from. Schema `character`. */
+  competition_player_headshot_thumbnail_field?: string | null;
+  /** League promo image: URL of the image asset. Schema `character`. */
+  league_promo_image_asset_url?: string | null;
+  /** MLS-operated ticketing link: button label for the ticketing link. Schema `character`. */
+  first_party_tickets_display_text?: string | null;
+  /** MLS-operated ticketing link: accessible (screen-reader) label for the ticketing link. Schema `character`. */
+  first_party_tickets_accessible_text?: string | null;
+  /** MLS-operated ticketing link: link URL. Schema `character`. */
+  first_party_tickets_url?: string | null;
+  /** MLS-operated ticketing link: whether the link opens in a new tab. Schema `logical`. */
+  first_party_tickets_open_in_new_tab?: boolean | null;
+  /** MLS-operated ticketing link: whether the link is shown. Schema `logical`. */
+  first_party_tickets_is_visible?: boolean | null;
+}
+
+/**
+ * One row of `sdv.mls.mls_sportapi_matches_by_sportec_ids({ parsed: true })` (returns schema `native/mls_api/sportapi_matches_by_sportec_ids`, verified on a real sdv-py capture).
+ */
+export interface MlsApiSportapiMatchesBySportecIdsRow {
+  /** Parallel Opta integer id for the entity. Schema `character` (an id). */
+  opta_id?: string | null;
+  /** Sportec opaque id for the entity (Utf8 join key, never numeric). Schema `character` (an id). */
+  sportec_id?: string | null;
+  /** URL slug. Schema `character`. */
+  slug?: string | null;
+  /** Home:Away match title as rendered in league listings. Schema `character`. */
+  league_match_title?: string | null;
+  /** Broadcast listings for the match, JSON-encoded. Schema `character`. */
+  broadcasters?: string | null;
+  /** Scheduled kickoff timestamp (ISO 8601). Schema `character`. */
+  match_date?: string | null;
+  /** Content tags, JSON-encoded. Schema `character`. */
+  tags?: string | null;
+  /** Home club: club-specific broadcast listings, JSON-encoded. Schema `character`. */
+  home_club_broadcasters?: string | null;
+  /** Away club: club-specific broadcast listings, JSON-encoded. Schema `character`. */
+  away_club_broadcasters?: string | null;
+  /** Club-specific broadcast listings, JSON-encoded. Schema `character`. */
+  club_broadcasters?: string | null;
+  /** Whether the kickoff time is still to be confirmed. Schema `logical`. */
+  is_time_tbd?: boolean | null;
+  /** MGM sportsbook partner identifier. Schema `character` (an id). */
+  mgm_id?: string | null;
+  /** Apple broadcast: Apple TV stream URL for the match. Schema `character`. */
+  apple_stream_url?: string | null;
+  /** Apple broadcast: Apple subscription tier required to watch. Schema `character`. */
+  apple_subscription_tier?: string | null;
+  /** Apple broadcast: Apple advertising category for the stream. Schema `character`. */
+  apple_advertisement_category?: string | null;
+  /** Name of the round or series this match belongs to. Schema `character`. */
+  round_name?: string | null;
+  /** Competition: competition phase of the match (regular season, playoffs, ...). Schema `character`. */
+  competition_phase?: string | null;
+  /** Home club: club's standings rank at the time of the request. Schema `character`. */
+  home_club_rank?: string | null;
+  /** Away club: club's standings rank at the time of the request. Schema `character`. */
+  away_club_rank?: string | null;
+  /** Round number; 0 for a regular-season match. Schema `integer`. */
+  round_number?: number | null;
+  /** Group label within the round (tournaments). Schema `character`. */
+  round_group?: string | null;
+  /** Matchday / round number Schema `character`. */
+  match_day?: string | null;
+  /** Calendar (.ics) subscription URL for the match. Schema `character`. */
+  calendar_url?: string | null;
+  /** Site display flag: hide the sponsor's image on the match page. Schema `logical`. */
+  hide_promotional_sponsor_branded_image_on_match_hub?: boolean | null;
+  /** Whether the match is flagged as delayed. Schema `logical`. */
+  delayed_match?: boolean | null;
+  /** Priority-match window: end of the display window (ISO 8601). Schema `character`. */
+  priority_match_date_to?: string | null;
+  /** Priority-match window: sponsor name attached to the priority match. Schema `character`. */
+  priority_match_sponsor?: string | null;
+  /** Home club: parallel Opta integer id for the entity. Schema `character` (an id). */
+  home_opta_id?: string | null;
+  /** Home club: Sportec opaque id for the entity (Utf8 join key, never numeric). Schema `character` (an id). */
+  home_sportec_id?: string | null;
+  /** Home club: full name Schema `character`. */
+  home_full_name?: string | null;
+  /** Home club: URL slug. Schema `character`. */
+  home_slug?: string | null;
+  /** Home club: short name Schema `character`. */
+  home_short_name?: string | null;
+  /** Home club abbreviation, e.g. MTL. Schema `character`. */
+  home_abbreviation?: string | null;
+  /** Home club: brand background color (hex). Schema `character`. */
+  home_background_color?: string | null;
+  /** Home club: asset slug for the black-and-white logo. Schema `character`. */
+  home_logo_bw_slug?: string | null;
+  /** Home club: asset slug for the full-color logo. Schema `character`. */
+  home_logo_color_slug?: string | null;
+  /** Home club: URL of the full-color logo asset. Schema `character`. */
+  home_logo_color_url?: string | null;
+  /** Home club: asset slug for the full-color club crest. Schema `character`. */
+  home_crest_color_slug?: string | null;
+  /** Home club: identifier of the eCal calendar-subscription widget. Schema `character` (an id). */
+  home_ecal_widget_id?: string | null;
+  /** Away club: parallel Opta integer id for the entity. Schema `character` (an id). */
+  away_opta_id?: string | null;
+  /** Away club: Sportec opaque id for the entity (Utf8 join key, never numeric). Schema `character` (an id). */
+  away_sportec_id?: string | null;
+  /** Away club: full name Schema `character`. */
+  away_full_name?: string | null;
+  /** Away club: URL slug. Schema `character`. */
+  away_slug?: string | null;
+  /** Away club: short name Schema `character`. */
+  away_short_name?: string | null;
+  /** Away club abbreviation, e.g. TOR. Schema `character`. */
+  away_abbreviation?: string | null;
+  /** Away club: brand background color (hex). Schema `character`. */
+  away_background_color?: string | null;
+  /** Away club: asset slug for the black-and-white logo. Schema `character`. */
+  away_logo_bw_slug?: string | null;
+  /** Away club: asset slug for the full-color logo. Schema `character`. */
+  away_logo_color_slug?: string | null;
+  /** Away club: URL of the full-color logo asset. Schema `character`. */
+  away_logo_color_url?: string | null;
+  /** Away club: asset slug for the full-color club crest. Schema `character`. */
+  away_crest_color_slug?: string | null;
+  /** Away club: identifier of the eCal calendar-subscription widget. Schema `character` (an id). */
+  away_ecal_widget_id?: string | null;
+  /** Venue: Sportec opaque id of the venue (Utf8 join key). Schema `character` (an id). */
+  venue_venue_sportec_id?: string | null;
+  /** Venue: display name. Schema `character`. */
+  venue_name?: string | null;
+  /** Venue: home city Schema `character`. */
+  venue_city?: string | null;
+  /** Season: URL slug. Schema `character`. */
+  season_slug?: string | null;
+  /** Season: parallel Opta integer id for the entity. Schema `character` (an id). */
+  season_opta_id?: string | null;
+  /** Season: Sportec opaque id for the entity (Utf8 join key, never numeric). Schema `character` (an id). */
+  season_sportec_id?: string | null;
+  /** Season: competition: URL slug. Schema `character`. */
+  season_competition_slug?: string | null;
   /** Season: parallel Opta integer id of the competition. Schema `character` (an id). */
   season_competition_opta_id?: string | null;
   /** Season: display name. Schema `character`. */

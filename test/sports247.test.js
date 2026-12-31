@@ -10,11 +10,13 @@ import sdv, {
   resetConfig,
   sports247ClearTokenCache,
   AssetFetchError,
+  NoDataError,
+  InvalidParameterError,
   TransportUnavailableError,
   createImpersonatingTransport,
 } from '../dist/index.js';
 import { _impitLoader } from '../dist/core/transport.js';
-import { SPORTS247_HEADERS } from '../dist/core/sports247_runtime.js';
+import { SPORTS247_HEADERS, guestJwtFromSetCookie } from '../dist/core/sports247_runtime.js';
 import handler from '../docs/api/run.mjs';
 import { resetWarnOnce } from '../dist/core/deprecation.js';
 import { captureWarnings } from './helpers/warnings.mjs';
@@ -200,29 +202,55 @@ describe('sports247: guest JWT + transport (offline)', () => {
     seen[0].should.match(/no JWT cookie.*continuing without a token/);
   });
 
-  it('a failed mint (network error included) still fails a gated route loudly: 401 -> refresh -> throw', async () => {
-    const { transport, calls } = fakeTransport({
-      respond: (req) => (header(req, 'authorization') ? { status: 200, data: [] } : { status: 401, data: '' }),
-    });
-    const offline = async (req) => {
-      if (req.url === 'https://247sports.com/') throw new Error('ECONNRESET');
-      return transport(req);
-    };
-    configure({ transport: { sports247: offline } });
-    const err = await sdv.sports247.sports247Recruits().then(() => null, (e) => e);
-    err.should.be.instanceOf(AssetFetchError);
-    err.message.should.match(/guest JWT mint failed .*network/);
-    dataCalls(calls).length.should.equal(1); // one unauthenticated try; the refresh mint fails
+  it('a route that needs a guest session fails before it is called when none can be had (sdv-py `_GUEST_ROUTES`)', async () => {
+    for (const root of ['no cookie', 'network error']) {
+      sports247ClearTokenCache();
+      const { transport, calls } = fakeTransport({ jwts: [] });
+      const offline = async (req) => {
+        if (root === 'network error' && req.url === 'https://247sports.com/') throw new Error('ECONNRESET');
+        return transport(req);
+      };
+      configure({ transport: { sports247: offline } });
+      for (const name of ['sports247Recruits', 'sports247Coaches', 'sports247Positions']) {
+        const err = await sdv.sports247[name]().then(() => null, (e) => e);
+        should(err).be.instanceOf(AssetFetchError, `${name}: ${root}`);
+        err.message.should.match(/247Sports guest session unavailable/);
+      }
+      dataCalls(calls).length.should.equal(0);
+    }
   });
 
-  it('a failed mint still fails a gated route that answers 403', async () => {
-    const { transport, calls } = fakeTransport({ jwts: [], respond: () => ({ status: 403, data: '' }) });
-    configure({ transport: { sports247: transport } });
-    const err = await sdv.sports247.sports247Coaches().then(() => null, (e) => e);
-    err.should.be.instanceOf(AssetFetchError);
-    err.status.should.equal(403);
-    dataCalls(calls).length.should.equal(1);
-    should(header(dataCalls(calls)[0], 'authorization')).be.undefined();
+  it('a JWT cookie holding whitespace is not a token (sdv-py `_mint_guest_jwt`)', () => {
+    should(guestJwtFromSetCookie('JWT=a b; path=/')).be.undefined();
+    guestJwtFromSetCookie('X=1; path=/\nJWT=a.b.c; path=/').should.equal('a.b.c');
+  });
+
+  it('a failure after a token was sent quotes neither the body nor the network error (sdv-py `_send`, `_read_reply`)', async () => {
+    const jwt = fakeJwt(later(), 'x');
+    const echo = 'session opaque-value-1';
+    const answers = [
+      [{ status: 400, data: echo }, InvalidParameterError, /247Sports returned an invalid response \(HTTP 400\)/],
+      [{ status: 200, data: echo }, AssetFetchError, /247Sports returned an invalid response \(HTTP 200\)/],
+      [{ status: 200, data: { code: 500, message: echo } }, AssetFetchError, /247Sports returned an invalid response \(HTTP 200\)/],
+      [{ status: 200, data: { code: 404, message: echo } }, NoDataError, /247Sports returned an invalid response \(HTTP 200\)/],
+      [new Error(echo), AssetFetchError, /247Sports request failed during transport/],
+    ];
+    for (const [answer, cls, message] of answers) {
+      sports247ClearTokenCache();
+      const { transport } = fakeTransport({
+        jwts: [jwt],
+        respond: () => {
+          if (answer instanceof Error) throw answer;
+          return answer;
+        },
+      });
+      configure({ transport: { sports247: transport }, retries: 1 });
+      const err = await sdv.sports247.sports247Teams().then(() => null, (e) => e);
+      should(err).be.instanceOf(cls);
+      err.message.should.match(message);
+      err.message.should.not.containEql(echo);
+      should(err.cause).be.undefined();
+    }
   });
 
   it('a 403 re-mints once and retries with the fresh token (sdv-py: an expired guest token can 403)', async () => {

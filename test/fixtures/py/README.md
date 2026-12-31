@@ -4,8 +4,10 @@ Real API response bodies copied from sportsdataverse-py: the first batch at
 `719de79edb685b89c524f8b4c0c146fea0b53855`, the stats.nba.com / stats.wnba.com / On3
 batch (the captures sdv-py #683 derives those returns tables from, trimmed by its
 `tools/codegen/vendor_captures.py`) at `81eb7e7060de58ec79b6bdf8bbc1a797f9eb537f`, and
-ten later stats captures at `3fa88e8fe803ecd8bad145dc05a7e02247d70789`, and two Baseball
-Savant pages at `4a8bc29cd5ca9ee38d16bfec758a5428505e203d`.
+ten later stats captures at `3fa88e8fe803ecd8bad145dc05a7e02247d70789`, two Baseball
+Savant pages at `4a8bc29cd5ca9ee38d16bfec758a5428505e203d`, and the largest later batch at
+`b388f4e6089851333772a596040aade81434f306`. The PFF Developer API files in that batch are PFF's
+own published spec examples, not captures.
 No synthetic payloads: each file is the sdv-py capture byte for byte, and a
 `*.gz` file is that capture gzipped (`gzip -9 -n`; byte-identical after
 gunzip) to keep the repo small. Capture dates, request URLs and any trimming are
@@ -13,7 +15,7 @@ in the README of the sdv-py source directory named below.
 
 - `manifest.yaml`: capture -> the endpoint it verifies (also lists captures
   already vendored under `../on3`, `../asa`, `../mls_api`, `../nwsl_api`, `../nba_stats`,
-  `../sports247`).
+  `../sports247`, `../sports247_site_pages`, `../pff_api`, `../nfl_pro`).
   The fixture-to-endpoint mapping follows sdv-py's `tools/codegen/native_fixture_map.yaml`
   (MLB Stats, NHL api-web / EDGE / Records / Stats REST) and the provenance READMEs
   for the other families.
@@ -29,6 +31,11 @@ in the README of the sdv-py source directory named below.
   `SDV_PARITY_WRITE=1`, drift-checked otherwise. Generated row types are emitted
   only for `verified_endpoints`, and an unexercised column (its type unchecked:
   py types an all-null column `character`) must be typed `unknown`.
+- `altered.yaml` + `oracle/altered.json.gz`: the captures above with one value changed (a missing
+  block, a null row, a number sent as text), and what sdv-py's parser returns for each. The file's
+  header documents the format; `tools/parity/altered_oracle.py` writes the oracle at the vendored pin
+  and `test/parsers/altered.test.js` compares. They check how a parser treats a response no
+  capture shows, never whether a returns table is right.
 - `test/parsers/parity.test.js` is the harness.
 - `schemas/pff_api/team_leaders.yaml`: sdv-py's `tools/codegen/schemas/native/pff_api/team_leaders.yaml`
   at `fbcf17dfaaf5ce08e8895edea47f5da6483e4591`, verbatim (blob `72516d42`). A real `frames_by`
@@ -36,7 +43,7 @@ in the README of the sdv-py source directory named below.
   docs renderer.
 
 Not vendored: captures whose parse is empty in both languages (nothing to verify:
-WNBA `playbyplayv3`; On3 `drafts`, `people_combine_measurements`,
+On3 `drafts`, `people_combine_measurements`,
 `people_person_connections`, `recruitment_recruitment_evaluations`, `recruitments_rpm_picks`),
 On3 `on3_player_rankings` / `on3_team_rankings` (they back sdv-py's deprecated shims, not
 a vendored endpoint),
@@ -518,3 +525,152 @@ At `@4a8bc29cd5`:
 |---|---|---|
 | `mlb_statcast/leaderboard_fielding_run_value.html` | `tests/fixtures/mlb_statcast/leaderboard_fielding_run_value.html` |  |
 | `mlb_statcast/leaderboard_park_factors.html` | `tests/fixtures/mlb_statcast/leaderboard_park_factors.html` |  |
+
+At `@b388f4e608`:
+
+| file (under `py/`) | sdv-py source (`@b388f4e608`) | |
+|---|---|---|
+| `asa/games_xgoals.json` | `tests/fixtures/asa/games_xgoals.json` | |
+| `asa/goalkeepers_goals_added.json` | `tests/fixtures/asa/goalkeepers_goals_added.json` | |
+| `asa/goalkeepers_xgoals.json` | `tests/fixtures/asa/goalkeepers_xgoals.json` | |
+| `asa/managers.json` | `tests/fixtures/asa/managers.json` | |
+| `asa/players_xpass.json` | `tests/fixtures/asa/players_xpass.json` | |
+| `asa/referees.json` | `tests/fixtures/asa/referees.json` | |
+| `asa/stadia.json` | `tests/fixtures/asa/stadia.json` | |
+| `asa/teams_xgoals.json` | `tests/fixtures/asa/teams_xgoals.json` | |
+| `asa/teams_xpass.json` | `tests/fixtures/asa/teams_xpass.json` | |
+| `mlb_statcast/leaderboard_active_spin.csv` | `tests/fixtures/mlb_statcast/leaderboard_active_spin.csv` | |
+| `mlb_statcast/leaderboard_arm_angles.csv` | `tests/fixtures/mlb_statcast/leaderboard_arm_angles.csv` | |
+| `mlb_statcast/leaderboard_arm_strength.csv` | `tests/fixtures/mlb_statcast/leaderboard_arm_strength.csv` | |
+| `mlb_statcast/leaderboard_baserunning.csv` | `tests/fixtures/mlb_statcast/leaderboard_baserunning.csv` | |
+| `mlb_statcast/leaderboard_baserunning_run_value.csv` | `tests/fixtures/mlb_statcast/leaderboard_baserunning_run_value.csv` | |
+| `mlb_statcast/leaderboard_basestealing_run_value.csv` | `tests/fixtures/mlb_statcast/leaderboard_basestealing_run_value.csv` | |
+| `mlb_statcast/leaderboard_bat_tracking.csv` | `tests/fixtures/mlb_statcast/leaderboard_bat_tracking.csv` | |
+| `mlb_statcast/leaderboard_batted_ball.csv` | `tests/fixtures/mlb_statcast/leaderboard_batted_ball.csv` | |
+| `mlb_statcast/leaderboard_catch_probability.csv` | `tests/fixtures/mlb_statcast/leaderboard_catch_probability.csv` | |
+| `mlb_statcast/leaderboard_catcher_blocking.csv` | `tests/fixtures/mlb_statcast/leaderboard_catcher_blocking.csv` | |
+| `mlb_statcast/leaderboard_catcher_framing.csv` | `tests/fixtures/mlb_statcast/leaderboard_catcher_framing.csv` | |
+| `mlb_statcast/leaderboard_catcher_throwing.csv` | `tests/fixtures/mlb_statcast/leaderboard_catcher_throwing.csv` | |
+| `mlb_statcast/leaderboard_custom.csv` | `tests/fixtures/mlb_statcast/leaderboard_custom.csv` | |
+| `mlb_statcast/leaderboard_exit_velocity_barrels.csv` | `tests/fixtures/mlb_statcast/leaderboard_exit_velocity_barrels.csv` | |
+| `mlb_statcast/leaderboard_expected_stats.csv` | `tests/fixtures/mlb_statcast/leaderboard_expected_stats.csv` | |
+| `mlb_statcast/leaderboard_home_runs.csv` | `tests/fixtures/mlb_statcast/leaderboard_home_runs.csv` | |
+| `mlb_statcast/leaderboard_outfield_directional_oaa.csv` | `tests/fixtures/mlb_statcast/leaderboard_outfield_directional_oaa.csv` | |
+| `mlb_statcast/leaderboard_outfield_jump.csv` | `tests/fixtures/mlb_statcast/leaderboard_outfield_jump.csv` | |
+| `mlb_statcast/leaderboard_outs_above_average.csv` | `tests/fixtures/mlb_statcast/leaderboard_outs_above_average.csv` | |
+| `mlb_statcast/leaderboard_percentile_rankings.csv` | `tests/fixtures/mlb_statcast/leaderboard_percentile_rankings.csv` | |
+| `mlb_statcast/leaderboard_pitch_arsenal_stats.csv` | `tests/fixtures/mlb_statcast/leaderboard_pitch_arsenal_stats.csv` | |
+| `mlb_statcast/leaderboard_pitch_arsenals.csv` | `tests/fixtures/mlb_statcast/leaderboard_pitch_arsenals.csv` | |
+| `mlb_statcast/leaderboard_pitch_movement.csv` | `tests/fixtures/mlb_statcast/leaderboard_pitch_movement.csv` | |
+| `mlb_statcast/leaderboard_pitch_tempo.csv` | `tests/fixtures/mlb_statcast/leaderboard_pitch_tempo.csv` | |
+| `mlb_statcast/leaderboard_pitcher_running_game.csv` | `tests/fixtures/mlb_statcast/leaderboard_pitcher_running_game.csv` | |
+| `mlb_statcast/leaderboard_poptime.csv` | `tests/fixtures/mlb_statcast/leaderboard_poptime.csv` | |
+| `mlb_statcast/leaderboard_running_splits.csv` | `tests/fixtures/mlb_statcast/leaderboard_running_splits.csv` | |
+| `mlb_statcast/leaderboard_spin_direction.csv` | `tests/fixtures/mlb_statcast/leaderboard_spin_direction.csv` | |
+| `mlb_statcast/leaderboard_sprint_speed.csv` | `tests/fixtures/mlb_statcast/leaderboard_sprint_speed.csv` | |
+| `mlb_statcast/leaderboard_swing_path.csv` | `tests/fixtures/mlb_statcast/leaderboard_swing_path.csv` | |
+| `mlb_statcast/leaderboard_swing_take.csv` | `tests/fixtures/mlb_statcast/leaderboard_swing_take.csv` | |
+| `mlb_statcast/leaderboard_swing_timing.csv` | `tests/fixtures/mlb_statcast/leaderboard_swing_timing.csv` | |
+| `mlb_statcast/leaderboard_timer_infractions.csv` | `tests/fixtures/mlb_statcast/leaderboard_timer_infractions.csv` | |
+| `mlb_statcast/leaderboard_year_to_year.csv` | `tests/fixtures/mlb_statcast/leaderboard_year_to_year.csv` | |
+| `mls_api/content_season.json.gz` | `tests/fixtures/mls_api/content_season.json` | gzipped |
+| `mls_api/sportapi_clubs_by_sportec_ids.json` | `tests/fixtures/mls_api/sportapi_clubs_by_sportec_ids.json` | |
+| `mls_api/sportapi_matches_by_sportec_ids.json` | `tests/fixtures/mls_api/sportapi_matches_by_sportec_ids.json` | |
+| `nba_stats/playernextngames.json` | `tests/fixtures/nba_stats/endpoints/playernextngames.json` |  |
+| `nfl_api/combine_profiles.json.gz` | `tests/fixtures/nfl_api/combine_profiles.json` | gzipped |
+| `nfl_api/draft_picks.json` | `tests/fixtures/nfl_api/draft_picks.json` | |
+| `nfl_api/game_summaries.json` | `tests/fixtures/nfl_api/game_summaries.json` | |
+| `nfl_api/injuries.json` | `tests/fixtures/nfl_api/injuries.json` | |
+| `nfl_api/rosters.json.gz` | `tests/fixtures/nfl_api/rosters.json` | gzipped |
+| `nfl_api/standings.json` | `tests/fixtures/nfl_api/standings.json` | |
+| `nfl_api/team.json` | `https://api.nfl.com/football/v2/teams/10403800-517c-7b8c-65a3-c61b95d86123`, 2026-12-31 | captured for this harness, not in sdv-py |
+| `nfl_api/teams_history.json` | `tests/fixtures/nfl_api/teams_history.json` | |
+| `nfl_api/weekly_game_details.json.gz` | `tests/fixtures/nfl_api/weekly_game_details.json` | gzipped |
+| `nfl_api/weeks.json` | `tests/fixtures/nfl_api/weeks.json` | |
+| `nfl_api/weeks_by_date.json` | `tests/fixtures/nfl_api/weeks_by_date.json` | |
+| `nhl_edge/goalie_5v5_top_10.json` | `tests/fixtures/nhl_edge/goalie_5v5_top_10.json` | |
+| `nhl_edge/goalie_edge_save_pctg_top_10.json` | `tests/fixtures/nhl_edge/goalie_edge_save_pctg_top_10.json` | |
+| `nhl_edge/goalie_shot_location_top_10.json` | `tests/fixtures/nhl_edge/goalie_shot_location_top_10.json` | |
+| `nhl_edge/skater_distance_top_10.json.gz` | `tests/fixtures/nhl_edge/skater_distance_top_10.json` | gzipped |
+| `nhl_edge/skater_shot_location_top_10.json` | `tests/fixtures/nhl_edge/skater_shot_location_top_10.json` | |
+| `nhl_edge/skater_shot_speed_top_10.json` | `tests/fixtures/nhl_edge/skater_shot_speed_top_10.json` | |
+| `nhl_edge/skater_speed_top_10.json` | `tests/fixtures/nhl_edge/skater_speed_top_10.json` | |
+| `nhl_edge/skater_zone_time_top_10.json` | `tests/fixtures/nhl_edge/skater_zone_time_top_10.json` | |
+| `nhl_edge/team_shot_location_top_10.json` | `tests/fixtures/nhl_edge/team_shot_location_top_10.json` | |
+| `nhl_edge/team_skating_distance_top_10.json` | `tests/fixtures/nhl_edge/team_skating_distance_top_10.json` | |
+| `nhl_edge/team_skating_speed_top_10.json` | `tests/fixtures/nhl_edge/team_skating_speed_top_10.json` | |
+| `nhl_edge/team_zone_time_top_10.json` | `tests/fixtures/nhl_edge/team_zone_time_top_10.json` | |
+| `nhl_records/records_skater_career_stats.json` | `tests/fixtures/nhl_records/records_skater_career_stats.json` | |
+| `nwsl_api/matchdays.json` | `tests/fixtures/nwsl_api/matchdays.json` | |
+| `nwsl_api/stages.json` | `/seasons/nwsl::Football_Season::8dd837a7ec614f3f8e645c2d3cd38321/stages` on `api-sdp.nwslsoccer.com/v1/nwsl/football`, 2026-12-31 | captured for this harness, not in sdv-py (its example season has no stages) |
+| `on3/coaches_history.json` | `tests/fixtures/on3/coaches_history.json` | |
+| `pff_api/facet_defense_coverage.json` | PFF Developer API spec 2.1.0, `/v1/facet/defense/coverage`, example `default` | PFF's own published example |
+| `pff_api/facet_defense_coverage_matchup.json` | PFF Developer API spec 2.1.0, `/v1/facet/defense/coverage_matchup`, example `default` | PFF's own published example |
+| `pff_api/facet_defense_coverage_scheme.json` | PFF Developer API spec 2.1.0, `/v1/facet/defense/coverage_scheme`, example `default` | PFF's own published example |
+| `pff_api/facet_defense_pass_rush.json` | PFF Developer API spec 2.1.0, `/v1/facet/defense/pass_rush`, example `default` | PFF's own published example |
+| `pff_api/facet_defense_run.json` | PFF Developer API spec 2.1.0, `/v1/facet/defense/run`, example `default` | PFF's own published example |
+| `pff_api/facet_defense_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/defense/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_field_goal_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/field_goal/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_kickoff_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/kickoff/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_offense_blocking.json` | PFF Developer API spec 2.1.0, `/v1/facet/offense/blocking`, example `default` | PFF's own published example |
+| `pff_api/facet_offense_pass_blocking.json` | PFF Developer API spec 2.1.0, `/v1/facet/offense/pass_blocking`, example `default` | PFF's own published example |
+| `pff_api/facet_offense_run_blocking.json` | PFF Developer API spec 2.1.0, `/v1/facet/offense/run_blocking`, example `default` | PFF's own published example |
+| `pff_api/facet_offense_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/offense/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_passing_allowed_pressure.json` | PFF Developer API spec 2.1.0, `/v1/facet/passing/allowed_pressure`, example `default` | PFF's own published example |
+| `pff_api/facet_passing_concept.json` | PFF Developer API spec 2.1.0, `/v1/facet/passing/concept`, example `default` | PFF's own published example |
+| `pff_api/facet_passing_depth.json.gz` | PFF Developer API spec 2.1.0, `/v1/facet/passing/depth`, example `default` | gzipped; PFF's own published example |
+| `pff_api/facet_passing_detail.json.gz` | PFF Developer API spec 2.1.0, `/v1/facet/passing/detail`, example `default` | gzipped; PFF's own published example |
+| `pff_api/facet_passing_pressure.json` | PFF Developer API spec 2.1.0, `/v1/facet/passing/pressure`, example `default` | PFF's own published example |
+| `pff_api/facet_punting_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/punting/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_receiving_concept.json` | PFF Developer API spec 2.1.0, `/v1/facet/receiving/concept`, example `default` | PFF's own published example |
+| `pff_api/facet_receiving_coverage.json` | PFF Developer API spec 2.1.0, `/v1/facet/receiving/coverage`, example `default` | PFF's own published example |
+| `pff_api/facet_receiving_depth.json.gz` | PFF Developer API spec 2.1.0, `/v1/facet/receiving/depth`, example `default` | gzipped; PFF's own published example |
+| `pff_api/facet_receiving_scheme.json` | PFF Developer API spec 2.1.0, `/v1/facet/receiving/scheme`, example `default` | PFF's own published example |
+| `pff_api/facet_receiving_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/receiving/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_return_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/return/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_rushing_direction.json` | PFF Developer API spec 2.1.0, `/v1/facet/rushing/direction`, example `default` | PFF's own published example |
+| `pff_api/facet_rushing_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/rushing/summary`, example `default` | PFF's own published example |
+| `pff_api/facet_special_summary.json` | PFF Developer API spec 2.1.0, `/v1/facet/special/summary`, example `default` | PFF's own published example |
+| `pff_api/player_defense_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/defense/summary`, example `default` | PFF's own published example |
+| `pff_api/player_defense_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/defense/summary`, example `career` | PFF's own published example |
+| `pff_api/player_field_goal_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/field_goal/summary`, example `default` | PFF's own published example |
+| `pff_api/player_field_goal_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/field_goal/summary`, example `career` | PFF's own published example |
+| `pff_api/player_kickoff_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/kickoff/summary`, example `default` | PFF's own published example |
+| `pff_api/player_kickoff_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/kickoff/summary`, example `career` | PFF's own published example |
+| `pff_api/player_offense_blocking.json` | PFF Developer API spec 2.1.0, `/v1/player/offense/blocking`, example `default` | PFF's own published example |
+| `pff_api/player_offense_blocking__career.json` | PFF Developer API spec 2.1.0, `/v1/player/offense/blocking`, example `career` | PFF's own published example |
+| `pff_api/player_offense_pass_blocking__weekly.json` | `tests/fixtures/pff_api/weekly/player_offense_pass_blocking.json` |  |
+| `pff_api/player_offense_run_blocking.json` | PFF Developer API spec 2.1.0, `/v1/player/offense/run_blocking`, example `default` | PFF's own published example |
+| `pff_api/player_offense_run_blocking__career.json` | PFF Developer API spec 2.1.0, `/v1/player/offense/run_blocking`, example `career` | PFF's own published example |
+| `pff_api/player_offense_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/offense/summary`, example `default` | PFF's own published example |
+| `pff_api/player_offense_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/offense/summary`, example `career` | PFF's own published example |
+| `pff_api/player_passing_depth.json.gz` | PFF Developer API spec 2.1.0, `/v1/player/passing/depth`, example `default` | gzipped; PFF's own published example |
+| `pff_api/player_passing_pressure.json` | PFF Developer API spec 2.1.0, `/v1/player/passing/pressure`, example `default` | PFF's own published example |
+| `pff_api/player_passing_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/passing/summary`, example `default` | PFF's own published example |
+| `pff_api/player_passing_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/passing/summary`, example `career` | PFF's own published example |
+| `pff_api/player_position_pivot.json` | PFF Developer API spec 2.1.0, `/v1/player/position/pivot`, example `default` | PFF's own published example |
+| `pff_api/player_punting_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/punting/summary`, example `default` | PFF's own published example |
+| `pff_api/player_punting_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/punting/summary`, example `career` | PFF's own published example |
+| `pff_api/player_receiving_depth.json.gz` | PFF Developer API spec 2.1.0, `/v1/player/receiving/depth`, example `default` | gzipped; PFF's own published example |
+| `pff_api/player_receiving_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/receiving/summary`, example `default` | PFF's own published example |
+| `pff_api/player_receiving_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/receiving/summary`, example `career` | PFF's own published example |
+| `pff_api/player_return_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/return/summary`, example `default` | PFF's own published example |
+| `pff_api/player_return_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/return/summary`, example `career` | PFF's own published example |
+| `pff_api/player_rushing_direction.json` | `tests/fixtures/pff_api/player_rushing_direction.json` | |
+| `pff_api/player_rushing_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/rushing/summary`, example `default` | PFF's own published example |
+| `pff_api/player_rushing_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/rushing/summary`, example `career` | PFF's own published example |
+| `pff_api/player_seasons.json` | PFF Developer API spec 2.1.0, `/v1/player/seasons`, example `default` | PFF's own published example |
+| `pff_api/player_snaps_summary.json` | `tests/fixtures/pff_api/player_snaps_summary.json` | |
+| `pff_api/player_special_summary.json` | PFF Developer API spec 2.1.0, `/v1/player/special/summary`, example `default` | PFF's own published example |
+| `pff_api/player_special_summary__career.json` | PFF Developer API spec 2.1.0, `/v1/player/special/summary`, example `career` | PFF's own published example |
+| `pff_api/ref_games.json` | PFF Developer API spec 2.1.0, `/v1/games`, example `default` | PFF's own published example |
+| `pff_api/ref_leagues.json` | PFF Developer API spec 2.1.0, `/v1/leagues`, example `default` | PFF's own published example |
+| `pff_api/ref_players.json` | PFF Developer API spec 2.1.0, `/v1/players`, example `default` | PFF's own published example |
+| `pff_api/signature_defense_outside_pass_rush.json` | PFF Developer API spec 2.1.0, `/v1/facet/signature/defense/outside_pass_rush`, example `default` | PFF's own published example |
+| `pff_api/signature_defense_slot_coverage.json` | PFF Developer API spec 2.1.0, `/v1/facet/signature/defense/slot_coverage`, example `default` | PFF's own published example |
+| `pff_api/signature_pass_blocking_efficiency_line.json` | PFF Developer API spec 2.1.0, `/v1/facet/signature/pass-blocking/efficiency/line`, example `default` | PFF's own published example |
+| `pff_api/signature_passing_time_in_pocket.json` | PFF Developer API spec 2.1.0, `/v1/facet/signature/passing/time_in_pocket`, example `default` | PFF's own published example |
+| `pff_api/team_list.json` | PFF Developer API spec 2.1.0, `/v1/teams`, example `default` | PFF's own published example |
+| `pff_api/team_overview.json` | PFF Developer API spec 2.1.0, `/v1/teams/overview`, example `default` | PFF's own published example |
+| `pff_api/team_report.json` | PFF Developer API spec 2.1.0, `/v2/{league}/teams/{team}/reports/{report}`, example `default` | PFF's own published example |
+| `wnba_stats/playbyplayv3.json.gz` | `tests/fixtures/nba_engine/1042000304/playbyplayv3.json.gz` | gzipped |

@@ -10,7 +10,7 @@
 //   - empty / malformed payloads return `[]` instead of throwing;
 //   - keys are deep-flattened (`_`) and snake_cased via `normalize`.
 
-import { normalize } from "./_normalize.js";
+import { normalizeRecords, objectRows } from "./_normalize.js";
 import type { ParserRow } from "../core/types.js";
 
 /** Is `v` a plain object (not null, not an array)? */
@@ -27,20 +27,22 @@ function isPlainObject(v: any): boolean {
 export function parse_nfl_standings(raw: any): ParserRow[] {
   if (!isPlainObject(raw)) return [];
   const records: any[] = [];
-  for (const wk of raw.weeks ?? []) {
-    for (const s of wk?.standings ?? []) records.push(s);
+  for (const wk of objectRows(raw.weeks) ?? []) {
+    const standings = objectRows(wk.standings);
+    if (standings === null) return []; // a drifted week: no rows, never a partial table
+    records.push(...standings);
   }
-  return normalize(records);
+  return normalizeRecords(records);
 }
 
 /** Flatten `/football/v2/rosters` into one row per team roster (`rosters[]`). */
 export function parse_nfl_rosters(raw: any): ParserRow[] {
-  return normalize(raw?.rosters ?? []);
+  return normalizeRecords(raw?.rosters ?? []);
 }
 
 /** Flatten `/football/v2/teams/history` into one row per team (`teams[]`). */
 export function parse_nfl_teams_history(raw: any): ParserRow[] {
-  return normalize(raw?.teams ?? []);
+  return normalizeRecords(raw?.teams ?? []);
 }
 
 /**
@@ -50,14 +52,14 @@ export function parse_nfl_teams_history(raw: any): ParserRow[] {
  * — or an already-list payload, which is flattened directly.
  */
 export function parse_nfl_team(raw: any): ParserRow[] {
-  if (Array.isArray(raw)) return normalize(raw);
-  if (isPlainObject(raw)) return normalize([raw]);
+  if (Array.isArray(raw)) return normalizeRecords(raw);
+  if (isPlainObject(raw)) return normalizeRecords([raw]);
   return [];
 }
 
 /** Flatten `/football/v2/weeks/season/...` into one row per week (`weeks[]`). */
 export function parse_nfl_weeks(raw: any): ParserRow[] {
-  return normalize(raw?.weeks ?? []);
+  return normalizeRecords(raw?.weeks ?? []);
 }
 
 /**
@@ -66,8 +68,8 @@ export function parse_nfl_weeks(raw: any): ParserRow[] {
  * Returns a single week object (wrapped into a one-element list) or a list.
  */
 export function parse_nfl_weeks_by_date(raw: any): ParserRow[] {
-  if (Array.isArray(raw)) return normalize(raw);
-  if (isPlainObject(raw)) return normalize([raw]);
+  if (Array.isArray(raw)) return normalizeRecords(raw);
+  if (isPlainObject(raw)) return normalizeRecords([raw]);
   return [];
 }
 
@@ -76,17 +78,17 @@ export function parse_nfl_weeks_by_date(raw: any): ParserRow[] {
  * (`combineProfiles[]`).
  */
 export function parse_nfl_combine_profiles(raw: any): ParserRow[] {
-  return normalize(raw?.combineProfiles ?? []);
+  return normalizeRecords(raw?.combineProfiles ?? []);
 }
 
 /** Flatten `/football/v2/draft/picks/report` into one row per pick (`picks[]`). */
 export function parse_nfl_draft_picks(raw: any): ParserRow[] {
-  return normalize(raw?.picks ?? []);
+  return normalizeRecords(raw?.picks ?? []);
 }
 
 /** Flatten `/football/v2/injuries` into one row per injured player (`injuries[]`). */
 export function parse_nfl_injuries(raw: any): ParserRow[] {
-  return normalize(raw?.injuries ?? []);
+  return normalizeRecords(raw?.injuries ?? []);
 }
 
 /**
@@ -94,7 +96,7 @@ export function parse_nfl_injuries(raw: any): ParserRow[] {
  * (records under the `data` key).
  */
 export function parse_nfl_game_summaries(raw: any): ParserRow[] {
-  return normalize(raw?.data ?? []);
+  return normalizeRecords(raw?.data ?? []);
 }
 
 /**
@@ -103,8 +105,8 @@ export function parse_nfl_game_summaries(raw: any): ParserRow[] {
  * Typically a bare list, with a `games` / `data` dict fallback.
  */
 export function parse_nfl_weekly_game_details(raw: any): ParserRow[] {
-  if (Array.isArray(raw)) return normalize(raw);
-  if (isPlainObject(raw)) return normalize(raw.games ?? raw.data ?? []);
+  if (Array.isArray(raw)) return normalizeRecords(raw);
+  if (isPlainObject(raw)) return normalizeRecords(raw.games ?? raw.data ?? []);
   return [];
 }
 

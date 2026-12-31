@@ -145,7 +145,21 @@ export function normalize(rows: any[]): ParserRow[] {
     for (const [k, v] of Object.entries(out)) snaked[snakeCase(k)] = v;
     return snaked;
   });
-  return idColumnsToStrings(flat);
+  // A table without a column has no rows: a list of nothing but `{}` (sdv-py's zero-width frame).
+  return flat.some((row) => Object.keys(row).length > 0) ? idColumnsToStrings(flat) : [];
+}
+
+/** `rows` without its empty `{}` records, which carry no field (sdv-py `_data_only` and `not in (None, {})`). */
+export function withoutEmptyRecords<T>(rows: T[]): T[] {
+  return rows.filter((row) => !isPlainObject(row) || Object.keys(row).length > 0);
+}
+
+/**
+ * {@link normalize} for the feeds where sdv-py reads an empty `{}` record as no row (NHL, MLB,
+ * NFL.com, 247Sports). ESPN and the EDGE tables keep it as an all-null row: those parsers call `normalize`.
+ */
+export function normalizeRecords(rows: any[]): ParserRow[] {
+  return Array.isArray(rows) ? normalize(withoutEmptyRecords(rows)) : [];
 }
 
 /**
@@ -155,4 +169,46 @@ export function normalize(rows: any[]): ParserRow[] {
 export function isErrorEnvelope(payload: Record<string, any>): boolean {
   const keys = Object.keys(payload);
   return keys.length === 2 && "code" in payload && "message" in payload && Number.isInteger(payload.code) && payload.code >= 400 && payload.code <= 599;
+}
+
+/**
+ * The one row rule (sdv-py `_object_rows`): `rows` without its null rows. A `rows` that is
+ * not an array, or any other row that is not an object, is a shape this parser does not
+ * know: `null`, so the caller reads no rows from it. `null` / `undefined` is no rows.
+ */
+export function objectRows(rows: unknown): Record<string, any>[] | null {
+  if (rows === null || rows === undefined) return [];
+  if (!Array.isArray(rows)) return null;
+  const kept = rows.filter((row) => row !== null && row !== undefined);
+  return kept.every(isPlainObject) ? kept : null;
+}
+
+/** The first row that is not null (sdv-py `_first_row`): a leading null must not pick the shape. */
+export function firstRow(rows: any[]): any {
+  return rows.find((row) => row !== null && row !== undefined);
+}
+
+/**
+ * A nested row with its parent's columns (sdv-py `_with_parent_fields`): the parent's come
+ * first and win, an explicit `null` included, so a child field never replaces a join key.
+ */
+export function withParentFields(parent: Record<string, any>, child: Record<string, any>): Record<string, any> {
+  return { ...parent, ...child, ...parent };
+}
+
+/**
+ * Names for columns whose source keys fold to the same name (sdv-py `_unique_column_names`):
+ * the first keeps the name, later ones gain `_2`, `_3`, ... and skip any suffixed name another
+ * key already has, so `x, x, x_2` becomes `x, x_3, x_2`.
+ */
+export function uniqueColumnNames(names: string[]): string[] {
+  const reserved = new Set(names);
+  if (reserved.size === names.length) return names;
+  const counts = new Map<string, number>();
+  return names.map((name) => {
+    let suffix = (counts.get(name) ?? 0) + 1;
+    if (suffix > 1) while (reserved.has(`${name}_${suffix}`)) suffix += 1;
+    counts.set(name, suffix);
+    return suffix === 1 ? name : `${name}_${suffix}`;
+  });
 }

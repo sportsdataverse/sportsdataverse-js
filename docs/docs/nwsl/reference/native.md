@@ -145,7 +145,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `end_date_utc` | character | Season window end (ISO-8601 UTC). |
 | `matchday_status` | character | Status of the match day (scheduled, in progress, completed). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NwslApiMatchdaysRow` (exported from the package root).
 
 ### Returns — `nwsl_player_stats` / `nwslPlayerStats`
 

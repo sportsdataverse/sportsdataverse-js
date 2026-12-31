@@ -10,6 +10,7 @@ sidebar_position: 50
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
 - **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
+- **Two college football loader row types change seven columns** — TypeScript only. `LoadCfbPlayerBoxRow` no longer lists `stat_1` to `stat_5`; in `LoadCfbPbpRRow`, `pass_breakup_player` is text and `pass_breakup_stat` a number (both were `boolean`). ([changelog](/CHANGELOG#two-college-football-loader-row-types-change-seven-columns))
 
 :::
 
@@ -23,7 +24,7 @@ sidebar_position: 50
 
 # `sdv.pwhl` — dataset loaders
 
-21 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+24 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -53,6 +54,9 @@ sidebar_position: 50
 | [`loadPwhlSkaterBoxscores`](#loadpwhlskaterboxscores) | [pwhl_skater_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_skater_boxscores) | 2024+ |
 | [`loadPwhlTeamBoxscores`](#loadpwhlteamboxscores) | [pwhl_team_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_team_boxscores) | 2024+ |
 | [`loadPwhlThreeStars`](#loadpwhlthreestars) | [pwhl_three_stars](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_three_stars) | 2024+ |
+| [`loadPwhlTeamRatings`](#loadpwhlteamratings) | [pwhl_team_ratings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_team_ratings) | 2024+ |
+| [`loadPwhlGamePredictions`](#loadpwhlgamepredictions) | [pwhl_game_predictions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_game_predictions) | 2024+ |
+| [`loadPwhlUpcomingPredictions`](#loadpwhlupcomingpredictions) | [pwhl_upcoming_predictions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_upcoming_predictions) | 2027+ |
 
 ## `loadPhfPbp`
 
@@ -651,7 +655,7 @@ const rows = await sdv.pwhl.loadPwhlPbp({ seasons: 2024, columns: ['game_id', 'p
 | `minus_player_five_position` | `string` | On-ice minus player five position. |
 | `penalty_length` | `string` | Penalty length in minutes. |
 | `game_date` | `string` | Game date. |
-| `game_season` | `number \| bigint` | Season (concluding year, YYYY). |
+| `game_season` | `number \| bigint` | Calendar year of game_date, not the season's end year (a game on 2024-12-01 gives 2024); game_season_id identifies the season itself. |
 | `game_season_id` | `string` | HockeyTech season identifier. |
 | `home_team` | `string` | Home team name. |
 | `home_team_id` | `string` | Home team identifier. |
@@ -683,6 +687,8 @@ const rows = await sdv.pwhl.loadPwhlPbp({ seasons: 2024, columns: ['game_id', 'p
 | `goalie_out_id` | `string` | Identifier of the goalie leaving the ice on a goalie change; the goalie coming in is `goalie_id`. |
 | `goalie_out_first` | `string` | First name of the goalie leaving the ice on a goalie change. |
 | `goalie_out_last` | `string` | Last name of the goalie leaving the ice on a goalie change. |
+| `home_win_prob` | `number` | Home team's win probability (0 to 1) after the play, from the bundled in-game model. Every game starts at the same home-ice number, whoever plays. A shootout row counts as tied overtime, so a shootout game doesn't end at 0 or 1. |
+| `away_win_prob` | `number` | Away team's win probability (0 to 1) after the play; 1 minus home_win_prob. |
 
 ## `loadPwhlXgPbp`
 
@@ -1164,5 +1170,134 @@ const rows = await sdv.pwhl.loadPwhlThreeStars({ seasons: 2024 });
 | `shots_against` | `number \| bigint` | Shots faced. |
 | `goals_against` | `number \| bigint` | Goals against. |
 | `time_on_ice` | `string` | Time on ice in seconds. |
+
+## `loadPwhlTeamRatings`
+
+Release: [pwhl_team_ratings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_team_ratings) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_team_ratings/pwhl_team_ratings_{season}.parquet`
+
+:::caution[Coverage]
+One row per team and game date: opponent-adjusted expected goals and goals for and against, from the games played before that day, with ranks. Filter to one as_of_date for a table of the league. A season's first game date has no rows. Built by fastRhockey-pwhl-data from the league's play-by-play. season is the END year, 2024 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2024) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.pwhl.loadPwhlTeamRatings({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.pwhl.load_pwhl_team_ratings(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadPwhlTeamRatingsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2027 for 2026-27). |
+| `as_of_date` | `Date` | Date the rating is for (Date): it uses only games played before that day. |
+| `team` | `string` | Team's city, as the published PWHL files name it (e.g. 'Boston'). |
+| `adj_xgf` | `number` | Opponent-adjusted, shrunk even-strength expected-goals-for rate of the team. It is the primary offensive rating, where higher is better. |
+| `adj_xga` | `number` | Opponent-adjusted, shrunk even-strength expected-goals-against rate of the team. It is the primary defensive rating, where lower is better. |
+| `adj_xg_net` | `number` | Net opponent-adjusted, shrunk even-strength expected-goals rating of the team, combining the for and against xG rates. Higher is better. |
+| `adj_gf` | `number` | Opponent-adjusted, shrunk even-strength rate of actual goals scored. It is computed alongside the xG rating as a realized-goal sanity check. |
+| `adj_ga` | `number` | Opponent-adjusted, shrunk even-strength rate of actual goals allowed. It is computed alongside the xG rating as a realized-goal sanity check, where lower is better. |
+| `games` | `number \| bigint` | Regular-season games of the team behind the rating. |
+| `off_rank` | `number \| bigint` | Ordinal rank of the team's adj_xgf among the rated teams, where 1 is the highest adjusted xG-for rate. Ties get distinct ranks. |
+| `def_rank` | `number \| bigint` | Ordinal rank of the team's adj_xga among the rated teams, where 1 is the lowest adjusted xG-against rate. Ties get distinct ranks. |
+| `net_rank` | `number \| bigint` | Ordinal rank of the team's adj_xg_net among the rated teams, where 1 is the best net xG rating. Ties get distinct ranks. |
+| `net_z` | `number` | Z-score of the team's adj_xg_net relative to the mean and standard deviation across the rated teams. It is 0.0 when that spread is zero or undefined. |
+
+## `loadPwhlGamePredictions`
+
+Release: [pwhl_game_predictions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_game_predictions) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_game_predictions/pwhl_game_predictions_{season}.parquet`
+
+:::caution[Coverage]
+One row per game already played: its pregame expected goals, win and regulation-tie probabilities from the two teams' ratings on that day. The first game date of a season has no rows, and a team's first game is null. load_pwhl_upcoming_predictions has the games still to come. Built by fastRhockey-pwhl-data from the league's play-by-play. season is the END year, 2024 on.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2024) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.pwhl.loadPwhlGamePredictions({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.pwhl.load_pwhl_game_predictions(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadPwhlGamePredictionsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2027 for 2026-27). |
+| `game_id` | `string` | PWHL game id (Int64), the one pwhl_schedule and the published PWHL files use. |
+| `game_date` | `Date` | Date of the game (Date). |
+| `as_of_date` | `Date` | Date the prediction is made for (Date): it uses only games played before that day. |
+| `home_team` | `string` | Home team's city, as the ratings name it (e.g. 'Boston'). |
+| `away_team` | `string` | Away team's city, as the ratings name it (e.g. 'Montreal'). |
+| `neutral_site` | `boolean` | Whether the game is forecast without a home edge. The league does not mark neutral-site games, so it is False on every row. |
+| `exp_margin` | `number` | Expected home margin in goals from the two teams' ratings. Null, like every forecast column, when a team had no game yet that season. |
+| `home_win_prob` | `number` | Probability the home team wins, overtime and shootout included. |
+| `exp_total` | `number` | Expected total goals in the final score. |
+| `market_edge` | `number` | exp_margin less the closing puck line. Always null: no PWHL line is attached. |
+| `home_reg_win_prob` | `number` | Probability the home team leads after 60 minutes. |
+| `reg_tie_prob` | `number` | Probability the game is tied after 60 minutes. |
+| `away_reg_win_prob` | `number` | Probability the away team leads after 60 minutes. |
+| `exp_home_reg_goals` | `number` | Expected home goals in the first 60 minutes. |
+| `exp_away_reg_goals` | `number` | Expected away goals in the first 60 minutes. |
+
+## `loadPwhlUpcomingPredictions`
+
+Release: [pwhl_upcoming_predictions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_upcoming_predictions) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_upcoming_predictions/pwhl_upcoming_predictions_{season}.parquet`
+
+:::caution[Coverage]
+One row per game of the season still to be played: expected goals, win and regulation-tie probabilities from the two teams' ratings on as_of_date, the day the file was built. Rebuilt after each daily PWHL build; a game leaves the table once it is played and is then in load_pwhl_game_predictions, except the games of the season's first game date, which that table leaves out. Not a full schedule: a postponed game is missing until it has a new date. When the season is over the file has no rows. The forecasts are not kept, so yesterday's are gone. season is the END year, 2027 on. Built by fastRhockey-pwhl-data with pwhl_upcoming_predictions.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.pwhl.loadPwhlUpcomingPredictions({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.pwhl.load_pwhl_upcoming_predictions(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadPwhlUpcomingPredictionsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (Int64), keyed by its END year (2027 for 2026-27). |
+| `game_id` | `string` | PWHL game id (Int64), the one pwhl_schedule and the published PWHL files use. |
+| `game_date` | `Date` | Date of the game (Date). |
+| `as_of_date` | `Date` | Day the forecast is made (Date): it uses only games played before that day. |
+| `home_team` | `string` | Home team's city, as the ratings name it (e.g. 'Boston'). |
+| `away_team` | `string` | Away team's city, as the ratings name it (e.g. 'Montreal'). |
+| `neutral_site` | `boolean` | Whether the game is forecast without a home edge. The league does not mark neutral-site games, so it is False on every row. |
+| `exp_margin` | `number` | Expected home margin in goals from the two teams' ratings. Null, like every forecast column, when a team has no game yet this season. |
+| `home_win_prob` | `number` | Probability the home team wins, overtime and shootout included. |
+| `exp_total` | `number` | Expected total goals in the final score. |
+| `market_edge` | `number` | exp_margin less the closing puck line. Always null: no PWHL line is attached. |
+| `home_reg_win_prob` | `number` | Probability the home team leads after 60 minutes. |
+| `reg_tie_prob` | `number` | Probability the game is tied after 60 minutes. |
+| `away_reg_win_prob` | `number` | Probability the away team leads after 60 minutes. |
+| `exp_home_reg_goals` | `number` | Expected home goals in the first 60 minutes. |
+| `exp_away_reg_goals` | `number` | Expected away goals in the first 60 minutes. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

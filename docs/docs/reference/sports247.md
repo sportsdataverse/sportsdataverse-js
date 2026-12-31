@@ -421,7 +421,7 @@ Flat (non-ESPN) wrappers for the 247sports.com `*.json` page models. Host: `http
 | `quote_asset` | character | Nested 247Sports image asset used alongside the coach's quote block (stringified). |
 | `default_name` | character | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesCoachRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_coach_alma_mater` / `sports247SitePagesCoachAlmaMater`
 
@@ -468,7 +468,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `region_name` | character | Name of the region (state/province) for the location. |
 | `default_name` | character | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesCoachHometownRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_coach_ranking` / `sports247SitePagesCoachRanking`
 
@@ -514,7 +514,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `previous_coach_ranking` | numeric | Nested prior-cycle recruiter-ranking row for the coach (stringified). |
 | `default_name` | integer | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesCoachRankingRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_coach_rankings` / `sports247SitePagesCoachRankings`
 
@@ -576,7 +576,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `year` | integer |  |
 | `default_name` | character | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesEventRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_institution` / `sports247SitePagesInstitution`
 
@@ -634,7 +634,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `telephone` | character | Institution's telephone number. |
 | `website` | character | Institution's website URL. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesInstitutionRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_institution_location` / `sports247SitePagesInstitutionLocation`
 
@@ -652,7 +652,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `region_name` | character | Name of the region (state/province) for the location. |
 | `default_name` | character | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesInstitutionLocationRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_institution_timeline_events` / `sports247SitePagesInstitutionTimelineEvents`
 
@@ -664,7 +664,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `author_last_name` | character | Last name of the entry's author. |
 | `author_affiliation` | character | Outlet or site the author writes for, per 247Sports. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesTimelineEventRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_league_draft_picks` / `sports247SitePagesLeagueDraftPicks`
 
@@ -689,7 +689,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `mock` | character | Whether this is a mock-draft projection vs an actual pick. |
 | `default_name` | integer | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesDraftPickRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_league_institutions` / `sports247SitePagesLeagueInstitutions`
 
@@ -730,7 +730,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `main_text` | character | Body text of the feed item. |
 | `redirection_url` | character | URL the feed item links out to. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesFeedRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_player` / `sports247SitePagesPlayer`
 
@@ -774,7 +774,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_high_school_name` | character | Name of the player's high school. |
 | `primary_player_position_abbreviation` | character | Abbreviation of the player's primary position. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesPlayerRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_player_current_institution` / `sports247SitePagesPlayerCurrentInstitution`
 
@@ -902,7 +902,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `event` | character |  |
 | `default_name` | integer | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesPlayerInstitutionEvaluationRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_player_primary_sport` / `sports247SitePagesPlayerPrimarySport`
 
@@ -990,7 +990,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_high_school_name` | character | Name of the player's high school. |
 | `primary_player_position_abbreviation` | character | Abbreviation of the player's primary position. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesPlayerSearchRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_playersport` / `sports247SitePagesPlayersport`
 
@@ -1071,7 +1071,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `start_year` | integer |  |
 | `start_date` | character | Date the player's time at the institution starts, as a US-format text timestamp (M/D/YYYY h:mm:ss AM/PM); null when 247Sports has none. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesPlayerInstitutionRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_playersport_rank_history` / `sports247SitePagesPlayersportRankHistory`
 
@@ -1176,7 +1176,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `commit_status` | character | Commitment status label (e.g. Committed, Signed). |
 | `default_name` | character | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesRecruitInterestRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_recruitment_final_choice` / `sports247SitePagesRecruitmentFinalChoice`
 
@@ -1371,7 +1371,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `is_zero_zone` | character | Whether the prediction fell in 247Sports' zero zone (logged too close to the announcement to earn accuracy credit). |
 | `default_name` | integer | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesPlayerInstitutionPredictionRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_season_recruit_interest_events` / `sports247SitePagesSeasonRecruitInterestEvents`
 
@@ -1385,7 +1385,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `date` | character | Date of the recruiting-interest event, per 247Sports. |
 | `default_name` | integer | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesRecruitInterestEventRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_season_recruit_interests` / `sports247SitePagesSeasonRecruitInterests`
 
@@ -1420,7 +1420,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `commit_status` | character | Commitment status label (e.g. Committed, Signed). |
 | `default_name` | character | Server-rendered display label for the entity. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSeasonRecruitInterestsRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_season_recruits` / `sports247SitePagesSeasonRecruits`
 
@@ -1486,7 +1486,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_player_high_school_name` | character | Name of the player's high school. |
 | `player_primary_player_position_abbreviation` | character | Abbreviation of the player's primary position. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `Sports247SitePagesSports247SitePagesRecruitRow` (exported from the package root).
 
 ### Returns — `sports247_site_pages_season_roster_embed` / `sports247SitePagesSeasonRosterEmbed`
 

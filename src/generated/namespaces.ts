@@ -9,16 +9,27 @@
 import type { LeagueParam, ParsedTables, Row, SectionedWrapper, Wrapper } from "../core/types.js";
 import type {
   AsaGamesRow,
+  AsaGamesXgoalsRow,
+  AsaGoalkeepersGoalsAddedActionsRow,
+  AsaGoalkeepersGoalsAddedSummaryRow,
+  AsaGoalkeepersGoalsAddedTables,
+  AsaGoalkeepersXgoalsRow,
+  AsaManagersRow,
   AsaPlayersGoalsAddedActionsRow,
   AsaPlayersGoalsAddedSummaryRow,
   AsaPlayersGoalsAddedTables,
   AsaPlayersRow,
   AsaPlayersSalariesRow,
   AsaPlayersXgoalsRow,
+  AsaPlayersXpassRow,
+  AsaRefereesRow,
+  AsaStadiaRow,
   AsaTeamsGoalsAddedActionsRow,
   AsaTeamsGoalsAddedSummaryRow,
   AsaTeamsGoalsAddedTables,
   AsaTeamsRow,
+  AsaTeamsXgoalsRow,
+  AsaTeamsXpassRow,
   MlbAllStarBallotRow,
   MlbAllStarFinalVoteRow,
   MlbAllStarWriteInsRow,
@@ -58,8 +69,42 @@ import type {
   MlbSportPlayersRow,
   MlbSportRow,
   MlbSportsRow,
+  MlbStatcastLeaderboardActiveSpinRow,
+  MlbStatcastLeaderboardArmAnglesRow,
+  MlbStatcastLeaderboardArmStrengthRow,
+  MlbStatcastLeaderboardBaserunningRow,
+  MlbStatcastLeaderboardBaserunningRunValueRow,
+  MlbStatcastLeaderboardBasestealingRunValueRow,
+  MlbStatcastLeaderboardBatTrackingRow,
+  MlbStatcastLeaderboardBattedBallRow,
+  MlbStatcastLeaderboardCatchProbabilityRow,
+  MlbStatcastLeaderboardCatcherBlockingRow,
+  MlbStatcastLeaderboardCatcherFramingRow,
+  MlbStatcastLeaderboardCatcherThrowingRow,
+  MlbStatcastLeaderboardCustomRow,
+  MlbStatcastLeaderboardExitVelocityBarrelsRow,
+  MlbStatcastLeaderboardExpectedStatsRow,
   MlbStatcastLeaderboardFieldingRunValueRow,
+  MlbStatcastLeaderboardHomeRunsRow,
+  MlbStatcastLeaderboardOutfieldDirectionalOaaRow,
+  MlbStatcastLeaderboardOutfieldJumpRow,
+  MlbStatcastLeaderboardOutsAboveAverageRow,
   MlbStatcastLeaderboardParkFactorsRow,
+  MlbStatcastLeaderboardPercentileRankingsRow,
+  MlbStatcastLeaderboardPitchArsenalStatsRow,
+  MlbStatcastLeaderboardPitchArsenalsRow,
+  MlbStatcastLeaderboardPitchMovementRow,
+  MlbStatcastLeaderboardPitchTempoRow,
+  MlbStatcastLeaderboardPitcherRunningGameRow,
+  MlbStatcastLeaderboardPoptimeRow,
+  MlbStatcastLeaderboardRunningSplitsRow,
+  MlbStatcastLeaderboardSpinDirectionRow,
+  MlbStatcastLeaderboardSprintSpeedRow,
+  MlbStatcastLeaderboardSwingPathRow,
+  MlbStatcastLeaderboardSwingTakeRow,
+  MlbStatcastLeaderboardSwingTimingRow,
+  MlbStatcastLeaderboardTimerInfractionsRow,
+  MlbStatcastLeaderboardYearToYearRow,
   MlbStatcastScheduleRow,
   MlbTeamAffiliatesRow,
   MlbTeamAlumniRow,
@@ -76,6 +121,7 @@ import type {
   MlsApiClubRow,
   MlsApiCompetitionSeasonsRow,
   MlsApiCompetitionsRow,
+  MlsApiContentSeasonRow,
   MlsApiContentSeasonsRow,
   MlsApiMatchCommentaryCommentaryRow,
   MlsApiMatchCommentaryMatchInfoRow,
@@ -94,7 +140,9 @@ import type {
   MlsApiMatchTeamsRow,
   MlsApiSeasonMatchesRow,
   MlsApiSportapiClubPlayersRow,
+  MlsApiSportapiClubsBySportecIdsRow,
   MlsApiSportapiMatchRow,
+  MlsApiSportapiMatchesBySportecIdsRow,
   MlsApiStandingsEntriesRow,
   MlsApiStandingsTables,
   MlsApiStandingsTablesRow,
@@ -366,6 +414,7 @@ import type {
   NbaStatsPlayergamelogsRow,
   NbaStatsPlayergamestreakfinderRow,
   NbaStatsPlayerindexRow,
+  NbaStatsPlayernextngamesRow,
   NbaStatsPlayerprofilev2CareerHighsRow,
   NbaStatsPlayerprofilev2CareerTotalsAllStarSeasonRow,
   NbaStatsPlayerprofilev2CareerTotalsCollegeSeasonRow,
@@ -544,6 +593,20 @@ import type {
   NbaStatsVideoeventsassetVideoUrlsRow,
   NbaStatsVideostatusRow,
   NbaStatsZonedefenseteamleadersRow,
+  NflApiCombineProfilesRow,
+  NflApiDraftPicksRow,
+  NflApiGameSummariesRow,
+  NflApiInjuriesRow,
+  NflApiRostersRow,
+  NflApiStandingsRow,
+  NflApiTeamRow,
+  NflApiTeamsHistoryRow,
+  NflApiWeeklyGameDetailsRow,
+  NflApiWeeksByDateRow,
+  NflApiWeeksRow,
+  NflproFantasyGameRow,
+  NflproPlayersOffensePassingSeasonRow,
+  NflproTeamOffenseOverviewSeasonRow,
   NhlApiWebBoxscoreRow,
   NhlApiWebClubScheduleSeasonRow,
   NhlApiWebClubStatsGoaliesRow,
@@ -586,24 +649,36 @@ import type {
   NhlEdgeCatGoalieDetailRow,
   NhlEdgeCatSkaterDetailRow,
   NhlEdgeGoalie5v5DetailRow,
+  NhlEdgeGoalie5v5Top10Row,
   NhlEdgeGoalieComparisonRow,
   NhlEdgeGoalieDetailRow,
+  NhlEdgeGoalieEdgeSavePctgTop10Row,
   NhlEdgeGoalieLandingRow,
   NhlEdgeGoalieSavePercentageDetailRow,
   NhlEdgeGoalieShotLocationDetailRow,
+  NhlEdgeGoalieShotLocationTop10Row,
   NhlEdgeSkaterComparisonRow,
   NhlEdgeSkaterDetailRow,
+  NhlEdgeSkaterDistanceTop10Row,
   NhlEdgeSkaterLandingRow,
   NhlEdgeSkaterShotLocationDetailRow,
+  NhlEdgeSkaterShotLocationTop10Row,
   NhlEdgeSkaterShotSpeedDetailRow,
+  NhlEdgeSkaterShotSpeedTop10Row,
   NhlEdgeSkaterSkatingDistanceDetailRow,
   NhlEdgeSkaterSkatingSpeedDetailRow,
+  NhlEdgeSkaterSpeedTop10Row,
   NhlEdgeSkaterZoneTimeRow,
+  NhlEdgeSkaterZoneTimeTop10Row,
   NhlEdgeTeamDetailRow,
   NhlEdgeTeamLandingRow,
   NhlEdgeTeamShotLocationDetailRow,
+  NhlEdgeTeamShotLocationTop10Row,
   NhlEdgeTeamShotSpeedDetailRow,
+  NhlEdgeTeamSkatingDistanceTop10Row,
+  NhlEdgeTeamSkatingSpeedTop10Row,
   NhlEdgeTeamZoneTimeDetailsRow,
+  NhlEdgeTeamZoneTimeTop10Row,
   NhlRecordsAllTimeRecordVsFranchiseRow,
   NhlRecordsAllstarCoachCareerRow,
   NhlRecordsAllstarGoalieCareerRow,
@@ -645,6 +720,7 @@ import type {
   NhlRecordsHofPlayersByOfficeRow,
   NhlRecordsHofPlayersRow,
   NhlRecordsHomeTeamRecordRow,
+  NhlRecordsSkaterCareerStatsRow,
   NhlStatsRestCountryRow,
   NhlStatsRestDraftRow,
   NhlStatsRestFranchiseRow,
@@ -666,10 +742,12 @@ import type {
   NwslApiMatchLineupsStaffRow,
   NwslApiMatchLineupsTables,
   NwslApiMatchLineupsTeamsRow,
+  NwslApiMatchdaysRow,
   NwslApiPlayerStatsRow,
   NwslApiSeasonMatchesRow,
   NwslApiTeamStatsRow,
   NwslApiTeamsRow,
+  On3CoachesHistoryRow,
   On3CollectiveGroupsRow,
   On3DraftsByStarsRow,
   On3FiltersDraftRoundsRow,
@@ -693,6 +771,67 @@ import type {
   On3RecruitmentsProfileRow,
   On3RecruitmentsRpmSummaryRow,
   On3TeamRankingTeamRankingsRow,
+  PffApiPlayerDefenseSummaryRow,
+  PffApiPlayerFieldGoalSummaryRow,
+  PffApiPlayerKickoffSummaryRow,
+  PffApiPlayerOffenseBlockingRow,
+  PffApiPlayerOffensePassBlockingRow,
+  PffApiPlayerOffenseRunBlockingRow,
+  PffApiPlayerPassingSummaryRow,
+  PffApiPlayerPositionPivotRow,
+  PffApiPlayerPuntingSummaryRow,
+  PffApiPlayerReceivingSummaryRow,
+  PffApiPlayerRushingDirectionRow,
+  PffApiPlayerRushingSummaryRow,
+  PffApiPlayerSeasonsRow,
+  PffApiPlayerSnapsSummaryRow,
+  PffApiTeamDirectoryRow,
+  PffApiTeamRosterRow,
+  PffApiTeamRushingDirectionRow,
+  PffApiTeamSummaryRow,
+  PffBlockingSummaryRow,
+  PffCoverageSchemeRow,
+  PffCoverageSummaryRow,
+  PffDefenseSummaryRow,
+  PffFieldGoalSummaryRow,
+  PffGamesRow,
+  PffKickingSummaryRow,
+  PffLeaguesRow,
+  PffPassBlockingRow,
+  PffPassRushSummaryRow,
+  PffPassingAllowedPressureRow,
+  PffPassingDepthRow,
+  PffPbesRow,
+  PffPlayersRow,
+  PffPrpsRow,
+  PffPuntingSummaryRow,
+  PffReceivingConceptRow,
+  PffReceivingDepthRow,
+  PffReceivingSchemeRow,
+  PffReceivingSummaryRow,
+  PffRunBlockingRow,
+  PffRunDefenseSummaryRow,
+  PffRushingSummaryRow,
+  PffSlotCoveragesRow,
+  PffTeamOverviewRow,
+  Sports247SitePagesCoachHometownRow,
+  Sports247SitePagesInstitutionLocationRow,
+  Sports247SitePagesPlayerRow,
+  Sports247SitePagesPlayerSearchRow,
+  Sports247SitePagesRecruitInterestRow,
+  Sports247SitePagesSeasonRecruitInterestsRow,
+  Sports247SitePagesSports247SitePagesCoachRankingRow,
+  Sports247SitePagesSports247SitePagesCoachRow,
+  Sports247SitePagesSports247SitePagesDraftPickRow,
+  Sports247SitePagesSports247SitePagesEventRow,
+  Sports247SitePagesSports247SitePagesFeedRow,
+  Sports247SitePagesSports247SitePagesInstitutionRow,
+  Sports247SitePagesSports247SitePagesPlayerInstitutionEvaluationRow,
+  Sports247SitePagesSports247SitePagesPlayerInstitutionPredictionRow,
+  Sports247SitePagesSports247SitePagesPlayerInstitutionRow,
+  Sports247SitePagesSports247SitePagesRecruitInterestEventRow,
+  Sports247SitePagesSports247SitePagesRecruitRow,
+  Sports247SitePagesSports247SitePagesTimelineEventRow,
   Sports247Sports247CoachesRow,
   Sports247Sports247CompositeTeamRankingFeedRow,
   Sports247Sports247InstitutionRankingsRow,
@@ -863,6 +1002,7 @@ import type {
   WnbaStatsPlaybyplayv2AvailableVideoRow,
   WnbaStatsPlaybyplayv2PlayByPlayRow,
   WnbaStatsPlaybyplayv2Tables,
+  WnbaStatsPlaybyplayv3Row,
   WnbaStatsPlayerawardsRow,
   WnbaStatsPlayercareerbycollegerollupEastRow,
   WnbaStatsPlayercareerbycollegerollupMidwestRow,
@@ -2383,13 +2523,13 @@ export interface AsaWrappers {
   /** American Soccer Analysis — games. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/games` */
   asa_games: Wrapper<AsaGamesRow[], AsaGamesParams>;
   /** American Soccer Analysis — games xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/games/xgoals` */
-  asa_games_xgoals: Wrapper<Row[], AsaGamesXgoalsParams>;
+  asa_games_xgoals: Wrapper<AsaGamesXgoalsRow[], AsaGamesXgoalsParams>;
   /** American Soccer Analysis — goalkeepers goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/goalkeepers/goals-added` */
-  asa_goalkeepers_goals_added: SectionedWrapper<Row[], {}, AsaGoalkeepersGoalsAddedParams>;
+  asa_goalkeepers_goals_added: SectionedWrapper<AsaGoalkeepersGoalsAddedSummaryRow[], AsaGoalkeepersGoalsAddedTables, AsaGoalkeepersGoalsAddedParams>;
   /** American Soccer Analysis — goalkeepers xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/goalkeepers/xgoals` */
-  asa_goalkeepers_xgoals: Wrapper<Row[], AsaGoalkeepersXgoalsParams>;
+  asa_goalkeepers_xgoals: Wrapper<AsaGoalkeepersXgoalsRow[], AsaGoalkeepersXgoalsParams>;
   /** American Soccer Analysis — managers. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/managers` */
-  asa_managers: Wrapper<Row[], AsaManagersParams>;
+  asa_managers: Wrapper<AsaManagersRow[], AsaManagersParams>;
   /** American Soccer Analysis — players. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players` */
   asa_players: Wrapper<AsaPlayersRow[], AsaPlayersParams>;
   /** American Soccer Analysis — players goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/goals-added` */
@@ -2399,29 +2539,29 @@ export interface AsaWrappers {
   /** American Soccer Analysis — players xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/xgoals` */
   asa_players_xgoals: Wrapper<AsaPlayersXgoalsRow[], AsaPlayersXgoalsParams>;
   /** American Soccer Analysis — players xpass. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/xpass` */
-  asa_players_xpass: Wrapper<Row[], AsaPlayersXpassParams>;
+  asa_players_xpass: Wrapper<AsaPlayersXpassRow[], AsaPlayersXpassParams>;
   /** American Soccer Analysis — referees. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/referees` */
-  asa_referees: Wrapper<Row[], AsaRefereesParams>;
+  asa_referees: Wrapper<AsaRefereesRow[], AsaRefereesParams>;
   /** American Soccer Analysis — stadia. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/stadia` */
-  asa_stadia: Wrapper<Row[], AsaStadiaParams>;
+  asa_stadia: Wrapper<AsaStadiaRow[], AsaStadiaParams>;
   /** American Soccer Analysis — teams. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams` */
   asa_teams: Wrapper<AsaTeamsRow[], AsaTeamsParams>;
   /** American Soccer Analysis — teams goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/goals-added` */
   asa_teams_goals_added: SectionedWrapper<AsaTeamsGoalsAddedSummaryRow[], AsaTeamsGoalsAddedTables, AsaTeamsGoalsAddedParams>;
   /** American Soccer Analysis — teams xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xgoals` */
-  asa_teams_xgoals: Wrapper<Row[], AsaTeamsXgoalsParams>;
+  asa_teams_xgoals: Wrapper<AsaTeamsXgoalsRow[], AsaTeamsXgoalsParams>;
   /** American Soccer Analysis — teams xpass. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xpass` */
-  asa_teams_xpass: Wrapper<Row[], AsaTeamsXpassParams>;
+  asa_teams_xpass: Wrapper<AsaTeamsXpassRow[], AsaTeamsXpassParams>;
   /** American Soccer Analysis — games. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/games` */
   asaGames: Wrapper<AsaGamesRow[], AsaGamesParams>;
   /** American Soccer Analysis — games xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/games/xgoals` */
-  asaGamesXgoals: Wrapper<Row[], AsaGamesXgoalsParams>;
+  asaGamesXgoals: Wrapper<AsaGamesXgoalsRow[], AsaGamesXgoalsParams>;
   /** American Soccer Analysis — goalkeepers goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/goalkeepers/goals-added` */
-  asaGoalkeepersGoalsAdded: SectionedWrapper<Row[], {}, AsaGoalkeepersGoalsAddedParams>;
+  asaGoalkeepersGoalsAdded: SectionedWrapper<AsaGoalkeepersGoalsAddedSummaryRow[], AsaGoalkeepersGoalsAddedTables, AsaGoalkeepersGoalsAddedParams>;
   /** American Soccer Analysis — goalkeepers xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/goalkeepers/xgoals` */
-  asaGoalkeepersXgoals: Wrapper<Row[], AsaGoalkeepersXgoalsParams>;
+  asaGoalkeepersXgoals: Wrapper<AsaGoalkeepersXgoalsRow[], AsaGoalkeepersXgoalsParams>;
   /** American Soccer Analysis — managers. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/managers` */
-  asaManagers: Wrapper<Row[], AsaManagersParams>;
+  asaManagers: Wrapper<AsaManagersRow[], AsaManagersParams>;
   /** American Soccer Analysis — players. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players` */
   asaPlayers: Wrapper<AsaPlayersRow[], AsaPlayersParams>;
   /** American Soccer Analysis — players goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/goals-added` */
@@ -2431,19 +2571,19 @@ export interface AsaWrappers {
   /** American Soccer Analysis — players xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/xgoals` */
   asaPlayersXgoals: Wrapper<AsaPlayersXgoalsRow[], AsaPlayersXgoalsParams>;
   /** American Soccer Analysis — players xpass. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/xpass` */
-  asaPlayersXpass: Wrapper<Row[], AsaPlayersXpassParams>;
+  asaPlayersXpass: Wrapper<AsaPlayersXpassRow[], AsaPlayersXpassParams>;
   /** American Soccer Analysis — referees. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/referees` */
-  asaReferees: Wrapper<Row[], AsaRefereesParams>;
+  asaReferees: Wrapper<AsaRefereesRow[], AsaRefereesParams>;
   /** American Soccer Analysis — stadia. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/stadia` */
-  asaStadia: Wrapper<Row[], AsaStadiaParams>;
+  asaStadia: Wrapper<AsaStadiaRow[], AsaStadiaParams>;
   /** American Soccer Analysis — teams. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams` */
   asaTeams: Wrapper<AsaTeamsRow[], AsaTeamsParams>;
   /** American Soccer Analysis — teams goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/goals-added` */
   asaTeamsGoalsAdded: SectionedWrapper<AsaTeamsGoalsAddedSummaryRow[], AsaTeamsGoalsAddedTables, AsaTeamsGoalsAddedParams>;
   /** American Soccer Analysis — teams xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xgoals` */
-  asaTeamsXgoals: Wrapper<Row[], AsaTeamsXgoalsParams>;
+  asaTeamsXgoals: Wrapper<AsaTeamsXgoalsRow[], AsaTeamsXgoalsParams>;
   /** American Soccer Analysis — teams xpass. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xpass` */
-  asaTeamsXpass: Wrapper<Row[], AsaTeamsXpassParams>;
+  asaTeamsXpass: Wrapper<AsaTeamsXpassRow[], AsaTeamsXpassParams>;
 }
 
 /** The generated wrappers of `sdv.australian_football` (and their deprecated pre-v4 names). */
@@ -13739,79 +13879,79 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — gamefeed. `GET https://baseballsavant.mlb.com/gf` */
   mlb_statcast_gamefeed: Wrapper<Row[], MlbStatcastGamefeedParams>;
   /** Baseball Savant / Statcast — leaderboard active spin. `GET https://baseballsavant.mlb.com/leaderboard/active-spin` */
-  mlb_statcast_leaderboard_active_spin: Wrapper<Row[], MlbStatcastLeaderboardActiveSpinParams>;
+  mlb_statcast_leaderboard_active_spin: Wrapper<MlbStatcastLeaderboardActiveSpinRow[], MlbStatcastLeaderboardActiveSpinParams>;
   /** Baseball Savant / Statcast — leaderboard arm angles. `GET https://baseballsavant.mlb.com/leaderboard/pitcher-arm-angles` */
-  mlb_statcast_leaderboard_arm_angles: Wrapper<Row[], MlbStatcastLeaderboardArmAnglesParams>;
+  mlb_statcast_leaderboard_arm_angles: Wrapper<MlbStatcastLeaderboardArmAnglesRow[], MlbStatcastLeaderboardArmAnglesParams>;
   /** Baseball Savant / Statcast — leaderboard arm strength. `GET https://baseballsavant.mlb.com/leaderboard/arm-strength` */
-  mlb_statcast_leaderboard_arm_strength: Wrapper<Row[], MlbStatcastLeaderboardArmStrengthParams>;
+  mlb_statcast_leaderboard_arm_strength: Wrapper<MlbStatcastLeaderboardArmStrengthRow[], MlbStatcastLeaderboardArmStrengthParams>;
   /** Baseball Savant / Statcast — leaderboard baserunning. `GET https://baseballsavant.mlb.com/leaderboard/baserunning` */
-  mlb_statcast_leaderboard_baserunning: Wrapper<Row[], MlbStatcastLeaderboardBaserunningParams>;
+  mlb_statcast_leaderboard_baserunning: Wrapper<MlbStatcastLeaderboardBaserunningRow[], MlbStatcastLeaderboardBaserunningParams>;
   /** Baseball Savant / Statcast — leaderboard baserunning run value. `GET https://baseballsavant.mlb.com/leaderboard/baserunning-run-value` */
-  mlb_statcast_leaderboard_baserunning_run_value: Wrapper<Row[], MlbStatcastLeaderboardBaserunningRunValueParams>;
+  mlb_statcast_leaderboard_baserunning_run_value: Wrapper<MlbStatcastLeaderboardBaserunningRunValueRow[], MlbStatcastLeaderboardBaserunningRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard basestealing run value. `GET https://baseballsavant.mlb.com/leaderboard/basestealing-run-value` */
-  mlb_statcast_leaderboard_basestealing_run_value: Wrapper<Row[], MlbStatcastLeaderboardBasestealingRunValueParams>;
+  mlb_statcast_leaderboard_basestealing_run_value: Wrapper<MlbStatcastLeaderboardBasestealingRunValueRow[], MlbStatcastLeaderboardBasestealingRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard bat tracking. `GET https://baseballsavant.mlb.com/leaderboard/bat-tracking` */
-  mlb_statcast_leaderboard_bat_tracking: Wrapper<Row[], MlbStatcastLeaderboardBatTrackingParams>;
+  mlb_statcast_leaderboard_bat_tracking: Wrapper<MlbStatcastLeaderboardBatTrackingRow[], MlbStatcastLeaderboardBatTrackingParams>;
   /** Baseball Savant / Statcast — leaderboard batted ball. `GET https://baseballsavant.mlb.com/leaderboard/batted-ball` */
-  mlb_statcast_leaderboard_batted_ball: Wrapper<Row[], MlbStatcastLeaderboardBattedBallParams>;
+  mlb_statcast_leaderboard_batted_ball: Wrapper<MlbStatcastLeaderboardBattedBallRow[], MlbStatcastLeaderboardBattedBallParams>;
   /** Baseball Savant / Statcast — leaderboard catch probability. `GET https://baseballsavant.mlb.com/leaderboard/catch_probability` */
-  mlb_statcast_leaderboard_catch_probability: Wrapper<Row[], MlbStatcastLeaderboardCatchProbabilityParams>;
+  mlb_statcast_leaderboard_catch_probability: Wrapper<MlbStatcastLeaderboardCatchProbabilityRow[], MlbStatcastLeaderboardCatchProbabilityParams>;
   /** Baseball Savant / Statcast — leaderboard catcher blocking. `GET https://baseballsavant.mlb.com/leaderboard/catcher-blocking` */
-  mlb_statcast_leaderboard_catcher_blocking: Wrapper<Row[], MlbStatcastLeaderboardCatcherBlockingParams>;
+  mlb_statcast_leaderboard_catcher_blocking: Wrapper<MlbStatcastLeaderboardCatcherBlockingRow[], MlbStatcastLeaderboardCatcherBlockingParams>;
   /** Baseball Savant / Statcast — leaderboard catcher framing. `GET https://baseballsavant.mlb.com/leaderboard/catcher-framing` */
-  mlb_statcast_leaderboard_catcher_framing: Wrapper<Row[], MlbStatcastLeaderboardCatcherFramingParams>;
+  mlb_statcast_leaderboard_catcher_framing: Wrapper<MlbStatcastLeaderboardCatcherFramingRow[], MlbStatcastLeaderboardCatcherFramingParams>;
   /** Baseball Savant / Statcast — leaderboard catcher stance. `GET https://baseballsavant.mlb.com/leaderboard/catcher-stance` */
   mlb_statcast_leaderboard_catcher_stance: Wrapper<Row[], MlbStatcastLeaderboardCatcherStanceParams>;
   /** Baseball Savant / Statcast — leaderboard catcher throwing. `GET https://baseballsavant.mlb.com/leaderboard/catcher-throwing` */
-  mlb_statcast_leaderboard_catcher_throwing: Wrapper<Row[], MlbStatcastLeaderboardCatcherThrowingParams>;
+  mlb_statcast_leaderboard_catcher_throwing: Wrapper<MlbStatcastLeaderboardCatcherThrowingRow[], MlbStatcastLeaderboardCatcherThrowingParams>;
   /** Baseball Savant / Statcast — leaderboard custom. `GET https://baseballsavant.mlb.com/leaderboard/custom` */
-  mlb_statcast_leaderboard_custom: Wrapper<Row[], MlbStatcastLeaderboardCustomParams>;
+  mlb_statcast_leaderboard_custom: Wrapper<MlbStatcastLeaderboardCustomRow[], MlbStatcastLeaderboardCustomParams>;
   /** Baseball Savant / Statcast — leaderboard exit velocity barrels. `GET https://baseballsavant.mlb.com/leaderboard/statcast` */
-  mlb_statcast_leaderboard_exit_velocity_barrels: Wrapper<Row[], MlbStatcastLeaderboardExitVelocityBarrelsParams>;
+  mlb_statcast_leaderboard_exit_velocity_barrels: Wrapper<MlbStatcastLeaderboardExitVelocityBarrelsRow[], MlbStatcastLeaderboardExitVelocityBarrelsParams>;
   /** Baseball Savant / Statcast — leaderboard expected stats. `GET https://baseballsavant.mlb.com/leaderboard/expected_statistics` */
-  mlb_statcast_leaderboard_expected_stats: Wrapper<Row[], MlbStatcastLeaderboardExpectedStatsParams>;
+  mlb_statcast_leaderboard_expected_stats: Wrapper<MlbStatcastLeaderboardExpectedStatsRow[], MlbStatcastLeaderboardExpectedStatsParams>;
   /** Baseball Savant / Statcast — leaderboard fielding run value. `GET https://baseballsavant.mlb.com/leaderboard/fielding-run-value` */
   mlb_statcast_leaderboard_fielding_run_value: Wrapper<MlbStatcastLeaderboardFieldingRunValueRow[], MlbStatcastLeaderboardFieldingRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard home runs. `GET https://baseballsavant.mlb.com/leaderboard/home-runs` */
-  mlb_statcast_leaderboard_home_runs: Wrapper<Row[], MlbStatcastLeaderboardHomeRunsParams>;
+  mlb_statcast_leaderboard_home_runs: Wrapper<MlbStatcastLeaderboardHomeRunsRow[], MlbStatcastLeaderboardHomeRunsParams>;
   /** Baseball Savant / Statcast — leaderboard outfield directional oaa. `GET https://baseballsavant.mlb.com/leaderboard/outfield_directional_outs_above_average` */
-  mlb_statcast_leaderboard_outfield_directional_oaa: Wrapper<Row[], MlbStatcastLeaderboardOutfieldDirectionalOaaParams>;
+  mlb_statcast_leaderboard_outfield_directional_oaa: Wrapper<MlbStatcastLeaderboardOutfieldDirectionalOaaRow[], MlbStatcastLeaderboardOutfieldDirectionalOaaParams>;
   /** Baseball Savant / Statcast — leaderboard outfield jump. `GET https://baseballsavant.mlb.com/leaderboard/outfield_jump` */
-  mlb_statcast_leaderboard_outfield_jump: Wrapper<Row[], MlbStatcastLeaderboardOutfieldJumpParams>;
+  mlb_statcast_leaderboard_outfield_jump: Wrapper<MlbStatcastLeaderboardOutfieldJumpRow[], MlbStatcastLeaderboardOutfieldJumpParams>;
   /** Baseball Savant / Statcast — leaderboard outs above average. `GET https://baseballsavant.mlb.com/leaderboard/outs_above_average` */
-  mlb_statcast_leaderboard_outs_above_average: Wrapper<Row[], MlbStatcastLeaderboardOutsAboveAverageParams>;
+  mlb_statcast_leaderboard_outs_above_average: Wrapper<MlbStatcastLeaderboardOutsAboveAverageRow[], MlbStatcastLeaderboardOutsAboveAverageParams>;
   /** Baseball Savant / Statcast — leaderboard park factors. `GET https://baseballsavant.mlb.com/leaderboard/statcast-park-factors` */
   mlb_statcast_leaderboard_park_factors: Wrapper<MlbStatcastLeaderboardParkFactorsRow[], MlbStatcastLeaderboardParkFactorsParams>;
   /** Baseball Savant / Statcast — leaderboard percentile rankings. `GET https://baseballsavant.mlb.com/leaderboard/percentile-rankings` */
-  mlb_statcast_leaderboard_percentile_rankings: Wrapper<Row[], MlbStatcastLeaderboardPercentileRankingsParams>;
+  mlb_statcast_leaderboard_percentile_rankings: Wrapper<MlbStatcastLeaderboardPercentileRankingsRow[], MlbStatcastLeaderboardPercentileRankingsParams>;
   /** Baseball Savant / Statcast — leaderboard pitch arsenal stats. `GET https://baseballsavant.mlb.com/leaderboard/pitch-arsenal-stats` */
-  mlb_statcast_leaderboard_pitch_arsenal_stats: Wrapper<Row[], MlbStatcastLeaderboardPitchArsenalStatsParams>;
+  mlb_statcast_leaderboard_pitch_arsenal_stats: Wrapper<MlbStatcastLeaderboardPitchArsenalStatsRow[], MlbStatcastLeaderboardPitchArsenalStatsParams>;
   /** Baseball Savant / Statcast — leaderboard pitch arsenals. `GET https://baseballsavant.mlb.com/leaderboard/pitch-arsenals` */
-  mlb_statcast_leaderboard_pitch_arsenals: Wrapper<Row[], MlbStatcastLeaderboardPitchArsenalsParams>;
+  mlb_statcast_leaderboard_pitch_arsenals: Wrapper<MlbStatcastLeaderboardPitchArsenalsRow[], MlbStatcastLeaderboardPitchArsenalsParams>;
   /** Baseball Savant / Statcast — leaderboard pitch movement. `GET https://baseballsavant.mlb.com/leaderboard/pitch-movement` */
-  mlb_statcast_leaderboard_pitch_movement: Wrapper<Row[], MlbStatcastLeaderboardPitchMovementParams>;
+  mlb_statcast_leaderboard_pitch_movement: Wrapper<MlbStatcastLeaderboardPitchMovementRow[], MlbStatcastLeaderboardPitchMovementParams>;
   /** Baseball Savant / Statcast — leaderboard pitch tempo. `GET https://baseballsavant.mlb.com/leaderboard/pitch-tempo` */
-  mlb_statcast_leaderboard_pitch_tempo: Wrapper<Row[], MlbStatcastLeaderboardPitchTempoParams>;
+  mlb_statcast_leaderboard_pitch_tempo: Wrapper<MlbStatcastLeaderboardPitchTempoRow[], MlbStatcastLeaderboardPitchTempoParams>;
   /** Baseball Savant / Statcast — leaderboard pitcher running game. `GET https://baseballsavant.mlb.com/leaderboard/pitcher-running-game` */
-  mlb_statcast_leaderboard_pitcher_running_game: Wrapper<Row[], MlbStatcastLeaderboardPitcherRunningGameParams>;
+  mlb_statcast_leaderboard_pitcher_running_game: Wrapper<MlbStatcastLeaderboardPitcherRunningGameRow[], MlbStatcastLeaderboardPitcherRunningGameParams>;
   /** Baseball Savant / Statcast — leaderboard poptime. `GET https://baseballsavant.mlb.com/leaderboard/poptime` */
-  mlb_statcast_leaderboard_poptime: Wrapper<Row[], MlbStatcastLeaderboardPoptimeParams>;
+  mlb_statcast_leaderboard_poptime: Wrapper<MlbStatcastLeaderboardPoptimeRow[], MlbStatcastLeaderboardPoptimeParams>;
   /** Baseball Savant / Statcast — leaderboard running splits. `GET https://baseballsavant.mlb.com/leaderboard/running_splits` */
-  mlb_statcast_leaderboard_running_splits: Wrapper<Row[], MlbStatcastLeaderboardRunningSplitsParams>;
+  mlb_statcast_leaderboard_running_splits: Wrapper<MlbStatcastLeaderboardRunningSplitsRow[], MlbStatcastLeaderboardRunningSplitsParams>;
   /** Baseball Savant / Statcast — leaderboard spin direction. `GET https://baseballsavant.mlb.com/leaderboard/spin-direction-pitches` */
-  mlb_statcast_leaderboard_spin_direction: Wrapper<Row[], MlbStatcastLeaderboardSpinDirectionParams>;
+  mlb_statcast_leaderboard_spin_direction: Wrapper<MlbStatcastLeaderboardSpinDirectionRow[], MlbStatcastLeaderboardSpinDirectionParams>;
   /** Baseball Savant / Statcast — leaderboard sprint speed. `GET https://baseballsavant.mlb.com/leaderboard/sprint_speed` */
-  mlb_statcast_leaderboard_sprint_speed: Wrapper<Row[], MlbStatcastLeaderboardSprintSpeedParams>;
+  mlb_statcast_leaderboard_sprint_speed: Wrapper<MlbStatcastLeaderboardSprintSpeedRow[], MlbStatcastLeaderboardSprintSpeedParams>;
   /** Baseball Savant / Statcast — leaderboard swing path. `GET https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-path-attack-angle` */
-  mlb_statcast_leaderboard_swing_path: Wrapper<Row[], MlbStatcastLeaderboardSwingPathParams>;
+  mlb_statcast_leaderboard_swing_path: Wrapper<MlbStatcastLeaderboardSwingPathRow[], MlbStatcastLeaderboardSwingPathParams>;
   /** Baseball Savant / Statcast — leaderboard swing take. `GET https://baseballsavant.mlb.com/leaderboard/swing-take` */
-  mlb_statcast_leaderboard_swing_take: Wrapper<Row[], MlbStatcastLeaderboardSwingTakeParams>;
+  mlb_statcast_leaderboard_swing_take: Wrapper<MlbStatcastLeaderboardSwingTakeRow[], MlbStatcastLeaderboardSwingTakeParams>;
   /** Baseball Savant / Statcast — leaderboard swing timing. `GET https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-timing-miss-distance` */
-  mlb_statcast_leaderboard_swing_timing: Wrapper<Row[], MlbStatcastLeaderboardSwingTimingParams>;
+  mlb_statcast_leaderboard_swing_timing: Wrapper<MlbStatcastLeaderboardSwingTimingRow[], MlbStatcastLeaderboardSwingTimingParams>;
   /** Baseball Savant / Statcast — leaderboard timer infractions. `GET https://baseballsavant.mlb.com/leaderboard/pitch-timer-infractions` */
-  mlb_statcast_leaderboard_timer_infractions: Wrapper<Row[], MlbStatcastLeaderboardTimerInfractionsParams>;
+  mlb_statcast_leaderboard_timer_infractions: Wrapper<MlbStatcastLeaderboardTimerInfractionsRow[], MlbStatcastLeaderboardTimerInfractionsParams>;
   /** Baseball Savant / Statcast — leaderboard year to year. `GET https://baseballsavant.mlb.com/leaderboard/statcast-year-to-year` */
-  mlb_statcast_leaderboard_year_to_year: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
+  mlb_statcast_leaderboard_year_to_year: Wrapper<MlbStatcastLeaderboardYearToYearRow[], MlbStatcastLeaderboardYearToYearParams>;
   /** Baseball Savant / Statcast — schedule. `GET https://baseballsavant.mlb.com/schedule` */
   mlb_statcast_schedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
   /** MLB Stats API — stats. `GET https://statsapi.mlb.com/api/v1/stats` */
@@ -14129,79 +14269,79 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — gamefeed. `GET https://baseballsavant.mlb.com/gf` */
   mlbStatcastGamefeed: Wrapper<Row[], MlbStatcastGamefeedParams>;
   /** Baseball Savant / Statcast — leaderboard active spin. `GET https://baseballsavant.mlb.com/leaderboard/active-spin` */
-  mlbStatcastLeaderboardActiveSpin: Wrapper<Row[], MlbStatcastLeaderboardActiveSpinParams>;
+  mlbStatcastLeaderboardActiveSpin: Wrapper<MlbStatcastLeaderboardActiveSpinRow[], MlbStatcastLeaderboardActiveSpinParams>;
   /** Baseball Savant / Statcast — leaderboard arm angles. `GET https://baseballsavant.mlb.com/leaderboard/pitcher-arm-angles` */
-  mlbStatcastLeaderboardArmAngles: Wrapper<Row[], MlbStatcastLeaderboardArmAnglesParams>;
+  mlbStatcastLeaderboardArmAngles: Wrapper<MlbStatcastLeaderboardArmAnglesRow[], MlbStatcastLeaderboardArmAnglesParams>;
   /** Baseball Savant / Statcast — leaderboard arm strength. `GET https://baseballsavant.mlb.com/leaderboard/arm-strength` */
-  mlbStatcastLeaderboardArmStrength: Wrapper<Row[], MlbStatcastLeaderboardArmStrengthParams>;
+  mlbStatcastLeaderboardArmStrength: Wrapper<MlbStatcastLeaderboardArmStrengthRow[], MlbStatcastLeaderboardArmStrengthParams>;
   /** Baseball Savant / Statcast — leaderboard baserunning. `GET https://baseballsavant.mlb.com/leaderboard/baserunning` */
-  mlbStatcastLeaderboardBaserunning: Wrapper<Row[], MlbStatcastLeaderboardBaserunningParams>;
+  mlbStatcastLeaderboardBaserunning: Wrapper<MlbStatcastLeaderboardBaserunningRow[], MlbStatcastLeaderboardBaserunningParams>;
   /** Baseball Savant / Statcast — leaderboard baserunning run value. `GET https://baseballsavant.mlb.com/leaderboard/baserunning-run-value` */
-  mlbStatcastLeaderboardBaserunningRunValue: Wrapper<Row[], MlbStatcastLeaderboardBaserunningRunValueParams>;
+  mlbStatcastLeaderboardBaserunningRunValue: Wrapper<MlbStatcastLeaderboardBaserunningRunValueRow[], MlbStatcastLeaderboardBaserunningRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard basestealing run value. `GET https://baseballsavant.mlb.com/leaderboard/basestealing-run-value` */
-  mlbStatcastLeaderboardBasestealingRunValue: Wrapper<Row[], MlbStatcastLeaderboardBasestealingRunValueParams>;
+  mlbStatcastLeaderboardBasestealingRunValue: Wrapper<MlbStatcastLeaderboardBasestealingRunValueRow[], MlbStatcastLeaderboardBasestealingRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard batted ball. `GET https://baseballsavant.mlb.com/leaderboard/batted-ball` */
-  mlbStatcastLeaderboardBattedBall: Wrapper<Row[], MlbStatcastLeaderboardBattedBallParams>;
+  mlbStatcastLeaderboardBattedBall: Wrapper<MlbStatcastLeaderboardBattedBallRow[], MlbStatcastLeaderboardBattedBallParams>;
   /** Baseball Savant / Statcast — leaderboard bat tracking. `GET https://baseballsavant.mlb.com/leaderboard/bat-tracking` */
-  mlbStatcastLeaderboardBatTracking: Wrapper<Row[], MlbStatcastLeaderboardBatTrackingParams>;
+  mlbStatcastLeaderboardBatTracking: Wrapper<MlbStatcastLeaderboardBatTrackingRow[], MlbStatcastLeaderboardBatTrackingParams>;
   /** Baseball Savant / Statcast — leaderboard catcher blocking. `GET https://baseballsavant.mlb.com/leaderboard/catcher-blocking` */
-  mlbStatcastLeaderboardCatcherBlocking: Wrapper<Row[], MlbStatcastLeaderboardCatcherBlockingParams>;
+  mlbStatcastLeaderboardCatcherBlocking: Wrapper<MlbStatcastLeaderboardCatcherBlockingRow[], MlbStatcastLeaderboardCatcherBlockingParams>;
   /** Baseball Savant / Statcast — leaderboard catcher framing. `GET https://baseballsavant.mlb.com/leaderboard/catcher-framing` */
-  mlbStatcastLeaderboardCatcherFraming: Wrapper<Row[], MlbStatcastLeaderboardCatcherFramingParams>;
+  mlbStatcastLeaderboardCatcherFraming: Wrapper<MlbStatcastLeaderboardCatcherFramingRow[], MlbStatcastLeaderboardCatcherFramingParams>;
   /** Baseball Savant / Statcast — leaderboard catcher stance. `GET https://baseballsavant.mlb.com/leaderboard/catcher-stance` */
   mlbStatcastLeaderboardCatcherStance: Wrapper<Row[], MlbStatcastLeaderboardCatcherStanceParams>;
   /** Baseball Savant / Statcast — leaderboard catcher throwing. `GET https://baseballsavant.mlb.com/leaderboard/catcher-throwing` */
-  mlbStatcastLeaderboardCatcherThrowing: Wrapper<Row[], MlbStatcastLeaderboardCatcherThrowingParams>;
+  mlbStatcastLeaderboardCatcherThrowing: Wrapper<MlbStatcastLeaderboardCatcherThrowingRow[], MlbStatcastLeaderboardCatcherThrowingParams>;
   /** Baseball Savant / Statcast — leaderboard catch probability. `GET https://baseballsavant.mlb.com/leaderboard/catch_probability` */
-  mlbStatcastLeaderboardCatchProbability: Wrapper<Row[], MlbStatcastLeaderboardCatchProbabilityParams>;
+  mlbStatcastLeaderboardCatchProbability: Wrapper<MlbStatcastLeaderboardCatchProbabilityRow[], MlbStatcastLeaderboardCatchProbabilityParams>;
   /** Baseball Savant / Statcast — leaderboard custom. `GET https://baseballsavant.mlb.com/leaderboard/custom` */
-  mlbStatcastLeaderboardCustom: Wrapper<Row[], MlbStatcastLeaderboardCustomParams>;
+  mlbStatcastLeaderboardCustom: Wrapper<MlbStatcastLeaderboardCustomRow[], MlbStatcastLeaderboardCustomParams>;
   /** Baseball Savant / Statcast — leaderboard exit velocity barrels. `GET https://baseballsavant.mlb.com/leaderboard/statcast` */
-  mlbStatcastLeaderboardExitVelocityBarrels: Wrapper<Row[], MlbStatcastLeaderboardExitVelocityBarrelsParams>;
+  mlbStatcastLeaderboardExitVelocityBarrels: Wrapper<MlbStatcastLeaderboardExitVelocityBarrelsRow[], MlbStatcastLeaderboardExitVelocityBarrelsParams>;
   /** Baseball Savant / Statcast — leaderboard expected stats. `GET https://baseballsavant.mlb.com/leaderboard/expected_statistics` */
-  mlbStatcastLeaderboardExpectedStats: Wrapper<Row[], MlbStatcastLeaderboardExpectedStatsParams>;
+  mlbStatcastLeaderboardExpectedStats: Wrapper<MlbStatcastLeaderboardExpectedStatsRow[], MlbStatcastLeaderboardExpectedStatsParams>;
   /** Baseball Savant / Statcast — leaderboard fielding run value. `GET https://baseballsavant.mlb.com/leaderboard/fielding-run-value` */
   mlbStatcastLeaderboardFieldingRunValue: Wrapper<MlbStatcastLeaderboardFieldingRunValueRow[], MlbStatcastLeaderboardFieldingRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard home runs. `GET https://baseballsavant.mlb.com/leaderboard/home-runs` */
-  mlbStatcastLeaderboardHomeRuns: Wrapper<Row[], MlbStatcastLeaderboardHomeRunsParams>;
+  mlbStatcastLeaderboardHomeRuns: Wrapper<MlbStatcastLeaderboardHomeRunsRow[], MlbStatcastLeaderboardHomeRunsParams>;
   /** Baseball Savant / Statcast — leaderboard outfield directional oaa. `GET https://baseballsavant.mlb.com/leaderboard/outfield_directional_outs_above_average` */
-  mlbStatcastLeaderboardOutfieldDirectionalOaa: Wrapper<Row[], MlbStatcastLeaderboardOutfieldDirectionalOaaParams>;
+  mlbStatcastLeaderboardOutfieldDirectionalOaa: Wrapper<MlbStatcastLeaderboardOutfieldDirectionalOaaRow[], MlbStatcastLeaderboardOutfieldDirectionalOaaParams>;
   /** Baseball Savant / Statcast — leaderboard outfield jump. `GET https://baseballsavant.mlb.com/leaderboard/outfield_jump` */
-  mlbStatcastLeaderboardOutfieldJump: Wrapper<Row[], MlbStatcastLeaderboardOutfieldJumpParams>;
+  mlbStatcastLeaderboardOutfieldJump: Wrapper<MlbStatcastLeaderboardOutfieldJumpRow[], MlbStatcastLeaderboardOutfieldJumpParams>;
   /** Baseball Savant / Statcast — leaderboard outs above average. `GET https://baseballsavant.mlb.com/leaderboard/outs_above_average` */
-  mlbStatcastLeaderboardOutsAboveAverage: Wrapper<Row[], MlbStatcastLeaderboardOutsAboveAverageParams>;
+  mlbStatcastLeaderboardOutsAboveAverage: Wrapper<MlbStatcastLeaderboardOutsAboveAverageRow[], MlbStatcastLeaderboardOutsAboveAverageParams>;
   /** Baseball Savant / Statcast — leaderboard park factors. `GET https://baseballsavant.mlb.com/leaderboard/statcast-park-factors` */
   mlbStatcastLeaderboardParkFactors: Wrapper<MlbStatcastLeaderboardParkFactorsRow[], MlbStatcastLeaderboardParkFactorsParams>;
   /** Baseball Savant / Statcast — leaderboard percentile rankings. `GET https://baseballsavant.mlb.com/leaderboard/percentile-rankings` */
-  mlbStatcastLeaderboardPercentileRankings: Wrapper<Row[], MlbStatcastLeaderboardPercentileRankingsParams>;
+  mlbStatcastLeaderboardPercentileRankings: Wrapper<MlbStatcastLeaderboardPercentileRankingsRow[], MlbStatcastLeaderboardPercentileRankingsParams>;
   /** Baseball Savant / Statcast — leaderboard pitch arsenals. `GET https://baseballsavant.mlb.com/leaderboard/pitch-arsenals` */
-  mlbStatcastLeaderboardPitchArsenals: Wrapper<Row[], MlbStatcastLeaderboardPitchArsenalsParams>;
+  mlbStatcastLeaderboardPitchArsenals: Wrapper<MlbStatcastLeaderboardPitchArsenalsRow[], MlbStatcastLeaderboardPitchArsenalsParams>;
   /** Baseball Savant / Statcast — leaderboard pitch arsenal stats. `GET https://baseballsavant.mlb.com/leaderboard/pitch-arsenal-stats` */
-  mlbStatcastLeaderboardPitchArsenalStats: Wrapper<Row[], MlbStatcastLeaderboardPitchArsenalStatsParams>;
+  mlbStatcastLeaderboardPitchArsenalStats: Wrapper<MlbStatcastLeaderboardPitchArsenalStatsRow[], MlbStatcastLeaderboardPitchArsenalStatsParams>;
   /** Baseball Savant / Statcast — leaderboard pitcher running game. `GET https://baseballsavant.mlb.com/leaderboard/pitcher-running-game` */
-  mlbStatcastLeaderboardPitcherRunningGame: Wrapper<Row[], MlbStatcastLeaderboardPitcherRunningGameParams>;
+  mlbStatcastLeaderboardPitcherRunningGame: Wrapper<MlbStatcastLeaderboardPitcherRunningGameRow[], MlbStatcastLeaderboardPitcherRunningGameParams>;
   /** Baseball Savant / Statcast — leaderboard pitch movement. `GET https://baseballsavant.mlb.com/leaderboard/pitch-movement` */
-  mlbStatcastLeaderboardPitchMovement: Wrapper<Row[], MlbStatcastLeaderboardPitchMovementParams>;
+  mlbStatcastLeaderboardPitchMovement: Wrapper<MlbStatcastLeaderboardPitchMovementRow[], MlbStatcastLeaderboardPitchMovementParams>;
   /** Baseball Savant / Statcast — leaderboard pitch tempo. `GET https://baseballsavant.mlb.com/leaderboard/pitch-tempo` */
-  mlbStatcastLeaderboardPitchTempo: Wrapper<Row[], MlbStatcastLeaderboardPitchTempoParams>;
+  mlbStatcastLeaderboardPitchTempo: Wrapper<MlbStatcastLeaderboardPitchTempoRow[], MlbStatcastLeaderboardPitchTempoParams>;
   /** Baseball Savant / Statcast — leaderboard poptime. `GET https://baseballsavant.mlb.com/leaderboard/poptime` */
-  mlbStatcastLeaderboardPoptime: Wrapper<Row[], MlbStatcastLeaderboardPoptimeParams>;
+  mlbStatcastLeaderboardPoptime: Wrapper<MlbStatcastLeaderboardPoptimeRow[], MlbStatcastLeaderboardPoptimeParams>;
   /** Baseball Savant / Statcast — leaderboard running splits. `GET https://baseballsavant.mlb.com/leaderboard/running_splits` */
-  mlbStatcastLeaderboardRunningSplits: Wrapper<Row[], MlbStatcastLeaderboardRunningSplitsParams>;
+  mlbStatcastLeaderboardRunningSplits: Wrapper<MlbStatcastLeaderboardRunningSplitsRow[], MlbStatcastLeaderboardRunningSplitsParams>;
   /** Baseball Savant / Statcast — leaderboard spin direction. `GET https://baseballsavant.mlb.com/leaderboard/spin-direction-pitches` */
-  mlbStatcastLeaderboardSpinDirection: Wrapper<Row[], MlbStatcastLeaderboardSpinDirectionParams>;
+  mlbStatcastLeaderboardSpinDirection: Wrapper<MlbStatcastLeaderboardSpinDirectionRow[], MlbStatcastLeaderboardSpinDirectionParams>;
   /** Baseball Savant / Statcast — leaderboard sprint speed. `GET https://baseballsavant.mlb.com/leaderboard/sprint_speed` */
-  mlbStatcastLeaderboardSprintSpeed: Wrapper<Row[], MlbStatcastLeaderboardSprintSpeedParams>;
+  mlbStatcastLeaderboardSprintSpeed: Wrapper<MlbStatcastLeaderboardSprintSpeedRow[], MlbStatcastLeaderboardSprintSpeedParams>;
   /** Baseball Savant / Statcast — leaderboard swing path. `GET https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-path-attack-angle` */
-  mlbStatcastLeaderboardSwingPath: Wrapper<Row[], MlbStatcastLeaderboardSwingPathParams>;
+  mlbStatcastLeaderboardSwingPath: Wrapper<MlbStatcastLeaderboardSwingPathRow[], MlbStatcastLeaderboardSwingPathParams>;
   /** Baseball Savant / Statcast — leaderboard swing take. `GET https://baseballsavant.mlb.com/leaderboard/swing-take` */
-  mlbStatcastLeaderboardSwingTake: Wrapper<Row[], MlbStatcastLeaderboardSwingTakeParams>;
+  mlbStatcastLeaderboardSwingTake: Wrapper<MlbStatcastLeaderboardSwingTakeRow[], MlbStatcastLeaderboardSwingTakeParams>;
   /** Baseball Savant / Statcast — leaderboard swing timing. `GET https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-timing-miss-distance` */
-  mlbStatcastLeaderboardSwingTiming: Wrapper<Row[], MlbStatcastLeaderboardSwingTimingParams>;
+  mlbStatcastLeaderboardSwingTiming: Wrapper<MlbStatcastLeaderboardSwingTimingRow[], MlbStatcastLeaderboardSwingTimingParams>;
   /** Baseball Savant / Statcast — leaderboard timer infractions. `GET https://baseballsavant.mlb.com/leaderboard/pitch-timer-infractions` */
-  mlbStatcastLeaderboardTimerInfractions: Wrapper<Row[], MlbStatcastLeaderboardTimerInfractionsParams>;
+  mlbStatcastLeaderboardTimerInfractions: Wrapper<MlbStatcastLeaderboardTimerInfractionsRow[], MlbStatcastLeaderboardTimerInfractionsParams>;
   /** Baseball Savant / Statcast — leaderboard year to year. `GET https://baseballsavant.mlb.com/leaderboard/statcast-year-to-year` */
-  mlbStatcastLeaderboardYearToYear: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
+  mlbStatcastLeaderboardYearToYear: Wrapper<MlbStatcastLeaderboardYearToYearRow[], MlbStatcastLeaderboardYearToYearParams>;
   /** Baseball Savant / Statcast — schedule. `GET https://baseballsavant.mlb.com/schedule` */
   mlbStatcastSchedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
   /** MLB Stats API — stats. `GET https://statsapi.mlb.com/api/v1/stats` */
@@ -14895,7 +15035,7 @@ export interface MlsWrappers {
   /** MLS web API — competitions. `GET https://stats-api.mlssoccer.com/competitions` */
   mls_competitions: Wrapper<MlsApiCompetitionsRow[], MlsCompetitionsParams>;
   /** MLS web API — content season. `GET https://dapi.mlssoccer.com/v2/content/en-us/seasons/{slug}` */
-  mls_content_season: Wrapper<Row[], MlsContentSeasonParams>;
+  mls_content_season: Wrapper<MlsApiContentSeasonRow[], MlsContentSeasonParams>;
   /** MLS web API — content seasons. `GET https://dapi.mlssoccer.com/v2/content/en-us/seasons` */
   mls_content_seasons: Wrapper<MlsApiContentSeasonsRow[], MlsContentSeasonsParams>;
   /** MLS web API — match. `GET https://stats-api.mlssoccer.com/matches/{match_id}` */
@@ -14909,11 +15049,11 @@ export interface MlsWrappers {
   /** MLS web API — sportapi club players. `GET https://sportapi.mlssoccer.com/api/players/byClub/{club_id}` */
   mls_sportapi_club_players: Wrapper<MlsApiSportapiClubPlayersRow[], MlsSportapiClubPlayersParams>;
   /** MLS web API — sportapi clubs by sportec ids. `GET https://sportapi.mlssoccer.com/api/clubs/bySportecIds/{ids}` */
-  mls_sportapi_clubs_by_sportec_ids: Wrapper<Row[], MlsSportapiClubsBySportecIdsParams>;
+  mls_sportapi_clubs_by_sportec_ids: Wrapper<MlsApiSportapiClubsBySportecIdsRow[], MlsSportapiClubsBySportecIdsParams>;
   /** MLS web API — sportapi match. `GET https://sportapi.mlssoccer.com/api/matches/{match_id}` */
   mls_sportapi_match: Wrapper<MlsApiSportapiMatchRow[], MlsSportapiMatchParams>;
   /** MLS web API — sportapi matches by sportec ids. `GET https://sportapi.mlssoccer.com/api/matches/bySportecIds/{ids}` */
-  mls_sportapi_matches_by_sportec_ids: Wrapper<Row[], MlsSportapiMatchesBySportecIdsParams>;
+  mls_sportapi_matches_by_sportec_ids: Wrapper<MlsApiSportapiMatchesBySportecIdsRow[], MlsSportapiMatchesBySportecIdsParams>;
   /** MLS web API — standings. `GET https://stats-api.mlssoccer.com/competitions/{competition_id}/seasons/{season_id}/standings` */
   mls_standings: SectionedWrapper<MlsApiStandingsEntriesRow[], MlsApiStandingsTables, MlsStandingsParams>;
   /** MLS web API — club. `GET https://stats-api.mlssoccer.com/clubs/{club_id}` */
@@ -14923,7 +15063,7 @@ export interface MlsWrappers {
   /** MLS web API — competition seasons. `GET https://stats-api.mlssoccer.com/competitions/{competition_id}/seasons` */
   mlsCompetitionSeasons: Wrapper<MlsApiCompetitionSeasonsRow[], MlsCompetitionSeasonsParams>;
   /** MLS web API — content season. `GET https://dapi.mlssoccer.com/v2/content/en-us/seasons/{slug}` */
-  mlsContentSeason: Wrapper<Row[], MlsContentSeasonParams>;
+  mlsContentSeason: Wrapper<MlsApiContentSeasonRow[], MlsContentSeasonParams>;
   /** MLS web API — content seasons. `GET https://dapi.mlssoccer.com/v2/content/en-us/seasons` */
   mlsContentSeasons: Wrapper<MlsApiContentSeasonsRow[], MlsContentSeasonsParams>;
   /** MLS web API — match. `GET https://stats-api.mlssoccer.com/matches/{match_id}` */
@@ -14937,11 +15077,11 @@ export interface MlsWrappers {
   /** MLS web API — sportapi club players. `GET https://sportapi.mlssoccer.com/api/players/byClub/{club_id}` */
   mlsSportapiClubPlayers: Wrapper<MlsApiSportapiClubPlayersRow[], MlsSportapiClubPlayersParams>;
   /** MLS web API — sportapi clubs by sportec ids. `GET https://sportapi.mlssoccer.com/api/clubs/bySportecIds/{ids}` */
-  mlsSportapiClubsBySportecIds: Wrapper<Row[], MlsSportapiClubsBySportecIdsParams>;
+  mlsSportapiClubsBySportecIds: Wrapper<MlsApiSportapiClubsBySportecIdsRow[], MlsSportapiClubsBySportecIdsParams>;
   /** MLS web API — sportapi match. `GET https://sportapi.mlssoccer.com/api/matches/{match_id}` */
   mlsSportapiMatch: Wrapper<MlsApiSportapiMatchRow[], MlsSportapiMatchParams>;
   /** MLS web API — sportapi matches by sportec ids. `GET https://sportapi.mlssoccer.com/api/matches/bySportecIds/{ids}` */
-  mlsSportapiMatchesBySportecIds: Wrapper<Row[], MlsSportapiMatchesBySportecIdsParams>;
+  mlsSportapiMatchesBySportecIds: Wrapper<MlsApiSportapiMatchesBySportecIdsRow[], MlsSportapiMatchesBySportecIdsParams>;
   /** MLS web API — standings. `GET https://stats-api.mlssoccer.com/competitions/{competition_id}/seasons/{season_id}/standings` */
   mlsStandings: SectionedWrapper<MlsApiStandingsEntriesRow[], MlsApiStandingsTables, MlsStandingsParams>;
 }
@@ -15925,7 +16065,7 @@ export interface NbaWrappers {
   /** NBA Stats API (stats.nba.com) — playerindex. `GET https://stats.nba.com/stats/playerindex` */
   nba_stats_playerindex: SectionedWrapper<NbaStatsPlayerindexRow[] | ParsedTables, {}, NbaStatsPlayerindexParams>;
   /** NBA Stats API (stats.nba.com) — playernextngames. `GET https://stats.nba.com/stats/playernextngames` */
-  nba_stats_playernextngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsPlayernextngamesParams>;
+  nba_stats_playernextngames: SectionedWrapper<NbaStatsPlayernextngamesRow[] | ParsedTables, {}, NbaStatsPlayernextngamesParams>;
   /** NBA Stats API (stats.nba.com) — playerprofilev2. `GET https://stats.nba.com/stats/playerprofilev2` */
   nba_stats_playerprofilev2: SectionedWrapper<NbaStatsPlayerprofilev2Tables | Row[], NbaStatsPlayerprofilev2Tables, NbaStatsPlayerprofilev2Params>;
   /** NBA Stats API (stats.nba.com) — playervsplayer. `GET https://stats.nba.com/stats/playervsplayer` */
@@ -16197,7 +16337,7 @@ export interface NbaWrappers {
   /** NBA Stats API (stats.nba.com) — playerindex. `GET https://stats.nba.com/stats/playerindex` */
   nbaStatsPlayerindex: SectionedWrapper<NbaStatsPlayerindexRow[] | ParsedTables, {}, NbaStatsPlayerindexParams>;
   /** NBA Stats API (stats.nba.com) — playernextngames. `GET https://stats.nba.com/stats/playernextngames` */
-  nbaStatsPlayernextngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsPlayernextngamesParams>;
+  nbaStatsPlayernextngames: SectionedWrapper<NbaStatsPlayernextngamesRow[] | ParsedTables, {}, NbaStatsPlayernextngamesParams>;
   /** NBA Stats API (stats.nba.com) — playerprofilev2. `GET https://stats.nba.com/stats/playerprofilev2` */
   nbaStatsPlayerprofilev2: SectionedWrapper<NbaStatsPlayerprofilev2Tables | Row[], NbaStatsPlayerprofilev2Tables, NbaStatsPlayerprofilev2Params>;
   /** NBA Stats API (stats.nba.com) — playervsplayer. `GET https://stats.nba.com/stats/playervsplayer` */
@@ -20629,47 +20769,47 @@ export interface NflWrappers {
   /** NFL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/venues` */
   espnNflVenues: Wrapper<Row[], EspnVenuesParams>;
   /** Pre-v4 name of `nfl_combine_profiles`: forwards to it and warns once per process. @deprecated Renamed `nfl_combine_profiles` in v4. */
-  nfl_api_combine_profiles: Wrapper<Row[], NflCombineProfilesParams>;
+  nfl_api_combine_profiles: Wrapper<NflApiCombineProfilesRow[], NflCombineProfilesParams>;
   /** Pre-v4 name of `nfl_draft_picks`: forwards to it and warns once per process. @deprecated Renamed `nfl_draft_picks` in v4. */
-  nfl_api_draft_picks: Wrapper<Row[], NflDraftPicksParams>;
+  nfl_api_draft_picks: Wrapper<NflApiDraftPicksRow[], NflDraftPicksParams>;
   /** Pre-v4 name of `nfl_game_details_by_slug`: forwards to it and warns once per process. @deprecated Renamed `nfl_game_details_by_slug` in v4. */
   nfl_api_game_details_by_slug: Wrapper<Row[], NflGameDetailsBySlugParams>;
   /** Pre-v4 name of `nfl_game_details_v2`: forwards to it and warns once per process. @deprecated Renamed `nfl_game_details_v2` in v4. */
   nfl_api_game_details_v2: Wrapper<Row[], NflGameDetailsV2Params>;
   /** Pre-v4 name of `nfl_game_summaries`: forwards to it and warns once per process. @deprecated Renamed `nfl_game_summaries` in v4. */
-  nfl_api_game_summaries: Wrapper<Row[], NflGameSummariesParams>;
+  nfl_api_game_summaries: Wrapper<NflApiGameSummariesRow[], NflGameSummariesParams>;
   /** Pre-v4 name of `nfl_injuries`: forwards to it and warns once per process. @deprecated Renamed `nfl_injuries` in v4. */
-  nfl_api_injuries: Wrapper<Row[], NflInjuriesParams>;
+  nfl_api_injuries: Wrapper<NflApiInjuriesRow[], NflInjuriesParams>;
   /** Pre-v4 name of `nfl_live_player_statistics`: forwards to it and warns once per process. @deprecated Renamed `nfl_live_player_statistics` in v4. */
   nfl_api_live_player_statistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** Pre-v4 name of `nfl_live_team_statistics`: forwards to it and warns once per process. @deprecated Renamed `nfl_live_team_statistics` in v4. */
   nfl_api_live_team_statistics: Wrapper<Row[], NflLiveTeamStatisticsParams>;
   /** Pre-v4 name of `nfl_rosters`: forwards to it and warns once per process. @deprecated Renamed `nfl_rosters` in v4. */
-  nfl_api_rosters: Wrapper<Row[], NflRostersParams>;
+  nfl_api_rosters: Wrapper<NflApiRostersRow[], NflRostersParams>;
   /** Pre-v4 name of `nfl_standings`: forwards to it and warns once per process. @deprecated Renamed `nfl_standings` in v4. */
-  nfl_api_standings: Wrapper<Row[], NflStandingsParams>;
+  nfl_api_standings: Wrapper<NflApiStandingsRow[], NflStandingsParams>;
   /** Pre-v4 name of `nfl_team`: forwards to it and warns once per process. @deprecated Renamed `nfl_team` in v4. */
-  nfl_api_team: Wrapper<Row[], NflTeamParams>;
+  nfl_api_team: Wrapper<NflApiTeamRow[], NflTeamParams>;
   /** Pre-v4 name of `nfl_teams_history`: forwards to it and warns once per process. @deprecated Renamed `nfl_teams_history` in v4. */
-  nfl_api_teams_history: Wrapper<Row[], NflTeamsHistoryParams>;
+  nfl_api_teams_history: Wrapper<NflApiTeamsHistoryRow[], NflTeamsHistoryParams>;
   /** Pre-v4 name of `nfl_weekly_game_details`: forwards to it and warns once per process. @deprecated Renamed `nfl_weekly_game_details` in v4. */
-  nfl_api_weekly_game_details: Wrapper<Row[], NflWeeklyGameDetailsParams>;
+  nfl_api_weekly_game_details: Wrapper<NflApiWeeklyGameDetailsRow[], NflWeeklyGameDetailsParams>;
   /** Pre-v4 name of `nfl_weeks`: forwards to it and warns once per process. @deprecated Renamed `nfl_weeks` in v4. */
-  nfl_api_weeks: Wrapper<Row[], NflWeeksParams>;
+  nfl_api_weeks: Wrapper<NflApiWeeksRow[], NflWeeksParams>;
   /** Pre-v4 name of `nfl_weeks_by_date`: forwards to it and warns once per process. @deprecated Renamed `nfl_weeks_by_date` in v4. */
-  nfl_api_weeks_by_date: Wrapper<Row[], NflWeeksByDateParams>;
+  nfl_api_weeks_by_date: Wrapper<NflApiWeeksByDateRow[], NflWeeksByDateParams>;
   /** NFL.com Shield API — combine profiles. `GET https://api.nfl.com/football/v2/combine/profiles` */
-  nfl_combine_profiles: Wrapper<Row[], NflCombineProfilesParams>;
+  nfl_combine_profiles: Wrapper<NflApiCombineProfilesRow[], NflCombineProfilesParams>;
   /** NFL.com Shield API — draft picks. `GET https://api.nfl.com/football/v2/draft/picks/report` */
-  nfl_draft_picks: Wrapper<Row[], NflDraftPicksParams>;
+  nfl_draft_picks: Wrapper<NflApiDraftPicksRow[], NflDraftPicksParams>;
   /** NFL.com Shield API — game details by slug. `GET https://api.nfl.com/experience/v1/gamedetailsbyslug/{slug}` */
   nfl_game_details_by_slug: Wrapper<Row[], NflGameDetailsBySlugParams>;
   /** NFL.com Shield API — game details v2. `GET https://api.nfl.com/experience/v2/gamedetails/{game_id}` */
   nfl_game_details_v2: Wrapper<Row[], NflGameDetailsV2Params>;
   /** NFL.com Shield API — game summaries. `GET https://api.nfl.com/football/v2/stats/live/game-summaries` */
-  nfl_game_summaries: Wrapper<Row[], NflGameSummariesParams>;
+  nfl_game_summaries: Wrapper<NflApiGameSummariesRow[], NflGameSummariesParams>;
   /** NFL.com Shield API — injuries. `GET https://api.nfl.com/football/v2/injuries` */
-  nfl_injuries: Wrapper<Row[], NflInjuriesParams>;
+  nfl_injuries: Wrapper<NflApiInjuriesRow[], NflInjuriesParams>;
   /** NFL.com Shield API — live player statistics. `GET https://api.nfl.com/football/v2/stats/live/player-statistics/{game_id}` */
   nfl_live_player_statistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** NFL.com Shield API — live team statistics. `GET https://api.nfl.com/football/v2/stats/live/team-statistics/{game_id}` */
@@ -20683,11 +20823,11 @@ export interface NflWrappers {
   /** NFL Pro (Next Gen Stats) — defense overview week. `GET https://pro.nfl.com/api/secured/stats/defense/overview/week` */
   nfl_pro_defense_overview_week: Wrapper<Row[], NflProDefenseOverviewWeekParams>;
   /** NFL Pro (Next Gen Stats) — fantasy game. `GET https://pro.nfl.com/api/secured/stats/fantasy/game` */
-  nfl_pro_fantasy_game: Wrapper<Row[], NflProFantasyGameParams>;
+  nfl_pro_fantasy_game: Wrapper<NflproFantasyGameRow[], NflProFantasyGameParams>;
   /** NFL Pro (Next Gen Stats) — fantasy season. `GET https://pro.nfl.com/api/secured/stats/fantasy/season` */
   nfl_pro_fantasy_season: Wrapper<Row[], NflProFantasySeasonParams>;
   /** NFL Pro (Next Gen Stats) — players offense passing season. `GET https://pro.nfl.com/api/secured/stats/players-offense/passing/season` */
-  nfl_pro_players_offense_passing_season: Wrapper<Row[], NflProPlayersOffensePassingSeasonParams>;
+  nfl_pro_players_offense_passing_season: Wrapper<NflproPlayersOffensePassingSeasonRow[], NflProPlayersOffensePassingSeasonParams>;
   /** NFL Pro (Next Gen Stats) — players offense passing week. `GET https://pro.nfl.com/api/secured/stats/players-offense/passing/week` */
   nfl_pro_players_offense_passing_week: Wrapper<Row[], NflProPlayersOffensePassingWeekParams>;
   /** NFL Pro (Next Gen Stats) — players offense receiving season. `GET https://pro.nfl.com/api/secured/stats/players-offense/receiving/season` */
@@ -20703,65 +20843,65 @@ export interface NflWrappers {
   /** NFL Pro (Next Gen Stats) — team defense overview week. `GET https://pro.nfl.com/api/secured/stats/team-defense/overview/week` */
   nfl_pro_team_defense_overview_week: Wrapper<Row[], NflProTeamDefenseOverviewWeekParams>;
   /** NFL Pro (Next Gen Stats) — team offense overview season. `GET https://pro.nfl.com/api/secured/stats/team-offense/overview/season` */
-  nfl_pro_team_offense_overview_season: Wrapper<Row[], NflProTeamOffenseOverviewSeasonParams>;
+  nfl_pro_team_offense_overview_season: Wrapper<NflproTeamOffenseOverviewSeasonRow[], NflProTeamOffenseOverviewSeasonParams>;
   /** NFL Pro (Next Gen Stats) — team offense overview week. `GET https://pro.nfl.com/api/secured/stats/team-offense/overview/week` */
   nfl_pro_team_offense_overview_week: Wrapper<Row[], NflProTeamOffenseOverviewWeekParams>;
   /** NFL.com Shield API — rosters. `GET https://api.nfl.com/football/v2/rosters` */
-  nfl_rosters: Wrapper<Row[], NflRostersParams>;
+  nfl_rosters: Wrapper<NflApiRostersRow[], NflRostersParams>;
   /** NFL.com Shield API — standings. `GET https://api.nfl.com/football/v2/standings` */
-  nfl_standings: Wrapper<Row[], NflStandingsParams>;
+  nfl_standings: Wrapper<NflApiStandingsRow[], NflStandingsParams>;
   /** NFL.com Shield API — team. `GET https://api.nfl.com/football/v2/teams/{team_id}` */
-  nfl_team: Wrapper<Row[], NflTeamParams>;
+  nfl_team: Wrapper<NflApiTeamRow[], NflTeamParams>;
   /** NFL.com Shield API — teams history. `GET https://api.nfl.com/football/v2/teams/history` */
-  nfl_teams_history: Wrapper<Row[], NflTeamsHistoryParams>;
+  nfl_teams_history: Wrapper<NflApiTeamsHistoryRow[], NflTeamsHistoryParams>;
   /** NFL.com Shield API — weekly game details. `GET https://api.nfl.com/football/v2/experience/weekly-game-details` */
-  nfl_weekly_game_details: Wrapper<Row[], NflWeeklyGameDetailsParams>;
+  nfl_weekly_game_details: Wrapper<NflApiWeeklyGameDetailsRow[], NflWeeklyGameDetailsParams>;
   /** NFL.com Shield API — weeks. `GET https://api.nfl.com/football/v2/weeks/season/{season}/seasonType/{season_type}` */
-  nfl_weeks: Wrapper<Row[], NflWeeksParams>;
+  nfl_weeks: Wrapper<NflApiWeeksRow[], NflWeeksParams>;
   /** NFL.com Shield API — weeks by date. `GET https://api.nfl.com/football/v2/weeks/date/{date}` */
-  nfl_weeks_by_date: Wrapper<Row[], NflWeeksByDateParams>;
+  nfl_weeks_by_date: Wrapper<NflApiWeeksByDateRow[], NflWeeksByDateParams>;
   /** Pre-v4 name of `nflCombineProfiles`: forwards to it and warns once per process. @deprecated Renamed `nflCombineProfiles` in v4. */
-  nflApiCombineProfiles: Wrapper<Row[], NflCombineProfilesParams>;
+  nflApiCombineProfiles: Wrapper<NflApiCombineProfilesRow[], NflCombineProfilesParams>;
   /** Pre-v4 name of `nflDraftPicks`: forwards to it and warns once per process. @deprecated Renamed `nflDraftPicks` in v4. */
-  nflApiDraftPicks: Wrapper<Row[], NflDraftPicksParams>;
+  nflApiDraftPicks: Wrapper<NflApiDraftPicksRow[], NflDraftPicksParams>;
   /** Pre-v4 name of `nflGameDetailsBySlug`: forwards to it and warns once per process. @deprecated Renamed `nflGameDetailsBySlug` in v4. */
   nflApiGameDetailsBySlug: Wrapper<Row[], NflGameDetailsBySlugParams>;
   /** Pre-v4 name of `nflGameDetailsV2`: forwards to it and warns once per process. @deprecated Renamed `nflGameDetailsV2` in v4. */
   nflApiGameDetailsV2: Wrapper<Row[], NflGameDetailsV2Params>;
   /** Pre-v4 name of `nflGameSummaries`: forwards to it and warns once per process. @deprecated Renamed `nflGameSummaries` in v4. */
-  nflApiGameSummaries: Wrapper<Row[], NflGameSummariesParams>;
+  nflApiGameSummaries: Wrapper<NflApiGameSummariesRow[], NflGameSummariesParams>;
   /** Pre-v4 name of `nflInjuries`: forwards to it and warns once per process. @deprecated Renamed `nflInjuries` in v4. */
-  nflApiInjuries: Wrapper<Row[], NflInjuriesParams>;
+  nflApiInjuries: Wrapper<NflApiInjuriesRow[], NflInjuriesParams>;
   /** Pre-v4 name of `nflLivePlayerStatistics`: forwards to it and warns once per process. @deprecated Renamed `nflLivePlayerStatistics` in v4. */
   nflApiLivePlayerStatistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** Pre-v4 name of `nflLiveTeamStatistics`: forwards to it and warns once per process. @deprecated Renamed `nflLiveTeamStatistics` in v4. */
   nflApiLiveTeamStatistics: Wrapper<Row[], NflLiveTeamStatisticsParams>;
   /** Pre-v4 name of `nflRosters`: forwards to it and warns once per process. @deprecated Renamed `nflRosters` in v4. */
-  nflApiRosters: Wrapper<Row[], NflRostersParams>;
+  nflApiRosters: Wrapper<NflApiRostersRow[], NflRostersParams>;
   /** Pre-v4 name of `nflStandings`: forwards to it and warns once per process. @deprecated Renamed `nflStandings` in v4. */
-  nflApiStandings: Wrapper<Row[], NflStandingsParams>;
+  nflApiStandings: Wrapper<NflApiStandingsRow[], NflStandingsParams>;
   /** Pre-v4 name of `nflTeam`: forwards to it and warns once per process. @deprecated Renamed `nflTeam` in v4. */
-  nflApiTeam: Wrapper<Row[], NflTeamParams>;
+  nflApiTeam: Wrapper<NflApiTeamRow[], NflTeamParams>;
   /** Pre-v4 name of `nflTeamsHistory`: forwards to it and warns once per process. @deprecated Renamed `nflTeamsHistory` in v4. */
-  nflApiTeamsHistory: Wrapper<Row[], NflTeamsHistoryParams>;
+  nflApiTeamsHistory: Wrapper<NflApiTeamsHistoryRow[], NflTeamsHistoryParams>;
   /** Pre-v4 name of `nflWeeklyGameDetails`: forwards to it and warns once per process. @deprecated Renamed `nflWeeklyGameDetails` in v4. */
-  nflApiWeeklyGameDetails: Wrapper<Row[], NflWeeklyGameDetailsParams>;
+  nflApiWeeklyGameDetails: Wrapper<NflApiWeeklyGameDetailsRow[], NflWeeklyGameDetailsParams>;
   /** Pre-v4 name of `nflWeeks`: forwards to it and warns once per process. @deprecated Renamed `nflWeeks` in v4. */
-  nflApiWeeks: Wrapper<Row[], NflWeeksParams>;
+  nflApiWeeks: Wrapper<NflApiWeeksRow[], NflWeeksParams>;
   /** Pre-v4 name of `nflWeeksByDate`: forwards to it and warns once per process. @deprecated Renamed `nflWeeksByDate` in v4. */
-  nflApiWeeksByDate: Wrapper<Row[], NflWeeksByDateParams>;
+  nflApiWeeksByDate: Wrapper<NflApiWeeksByDateRow[], NflWeeksByDateParams>;
   /** NFL.com Shield API — combine profiles. `GET https://api.nfl.com/football/v2/combine/profiles` */
-  nflCombineProfiles: Wrapper<Row[], NflCombineProfilesParams>;
+  nflCombineProfiles: Wrapper<NflApiCombineProfilesRow[], NflCombineProfilesParams>;
   /** NFL.com Shield API — draft picks. `GET https://api.nfl.com/football/v2/draft/picks/report` */
-  nflDraftPicks: Wrapper<Row[], NflDraftPicksParams>;
+  nflDraftPicks: Wrapper<NflApiDraftPicksRow[], NflDraftPicksParams>;
   /** NFL.com Shield API — game details by slug. `GET https://api.nfl.com/experience/v1/gamedetailsbyslug/{slug}` */
   nflGameDetailsBySlug: Wrapper<Row[], NflGameDetailsBySlugParams>;
   /** NFL.com Shield API — game details v2. `GET https://api.nfl.com/experience/v2/gamedetails/{game_id}` */
   nflGameDetailsV2: Wrapper<Row[], NflGameDetailsV2Params>;
   /** NFL.com Shield API — game summaries. `GET https://api.nfl.com/football/v2/stats/live/game-summaries` */
-  nflGameSummaries: Wrapper<Row[], NflGameSummariesParams>;
+  nflGameSummaries: Wrapper<NflApiGameSummariesRow[], NflGameSummariesParams>;
   /** NFL.com Shield API — injuries. `GET https://api.nfl.com/football/v2/injuries` */
-  nflInjuries: Wrapper<Row[], NflInjuriesParams>;
+  nflInjuries: Wrapper<NflApiInjuriesRow[], NflInjuriesParams>;
   /** NFL.com Shield API — live player statistics. `GET https://api.nfl.com/football/v2/stats/live/player-statistics/{game_id}` */
   nflLivePlayerStatistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** NFL.com Shield API — live team statistics. `GET https://api.nfl.com/football/v2/stats/live/team-statistics/{game_id}` */
@@ -20775,11 +20915,11 @@ export interface NflWrappers {
   /** NFL Pro (Next Gen Stats) — defense overview week. `GET https://pro.nfl.com/api/secured/stats/defense/overview/week` */
   nflProDefenseOverviewWeek: Wrapper<Row[], NflProDefenseOverviewWeekParams>;
   /** NFL Pro (Next Gen Stats) — fantasy game. `GET https://pro.nfl.com/api/secured/stats/fantasy/game` */
-  nflProFantasyGame: Wrapper<Row[], NflProFantasyGameParams>;
+  nflProFantasyGame: Wrapper<NflproFantasyGameRow[], NflProFantasyGameParams>;
   /** NFL Pro (Next Gen Stats) — fantasy season. `GET https://pro.nfl.com/api/secured/stats/fantasy/season` */
   nflProFantasySeason: Wrapper<Row[], NflProFantasySeasonParams>;
   /** NFL Pro (Next Gen Stats) — players offense passing season. `GET https://pro.nfl.com/api/secured/stats/players-offense/passing/season` */
-  nflProPlayersOffensePassingSeason: Wrapper<Row[], NflProPlayersOffensePassingSeasonParams>;
+  nflProPlayersOffensePassingSeason: Wrapper<NflproPlayersOffensePassingSeasonRow[], NflProPlayersOffensePassingSeasonParams>;
   /** NFL Pro (Next Gen Stats) — players offense passing week. `GET https://pro.nfl.com/api/secured/stats/players-offense/passing/week` */
   nflProPlayersOffensePassingWeek: Wrapper<Row[], NflProPlayersOffensePassingWeekParams>;
   /** NFL Pro (Next Gen Stats) — players offense receiving season. `GET https://pro.nfl.com/api/secured/stats/players-offense/receiving/season` */
@@ -20795,53 +20935,53 @@ export interface NflWrappers {
   /** NFL Pro (Next Gen Stats) — team defense overview week. `GET https://pro.nfl.com/api/secured/stats/team-defense/overview/week` */
   nflProTeamDefenseOverviewWeek: Wrapper<Row[], NflProTeamDefenseOverviewWeekParams>;
   /** NFL Pro (Next Gen Stats) — team offense overview season. `GET https://pro.nfl.com/api/secured/stats/team-offense/overview/season` */
-  nflProTeamOffenseOverviewSeason: Wrapper<Row[], NflProTeamOffenseOverviewSeasonParams>;
+  nflProTeamOffenseOverviewSeason: Wrapper<NflproTeamOffenseOverviewSeasonRow[], NflProTeamOffenseOverviewSeasonParams>;
   /** NFL Pro (Next Gen Stats) — team offense overview week. `GET https://pro.nfl.com/api/secured/stats/team-offense/overview/week` */
   nflProTeamOffenseOverviewWeek: Wrapper<Row[], NflProTeamOffenseOverviewWeekParams>;
   /** NFL.com Shield API — rosters. `GET https://api.nfl.com/football/v2/rosters` */
-  nflRosters: Wrapper<Row[], NflRostersParams>;
+  nflRosters: Wrapper<NflApiRostersRow[], NflRostersParams>;
   /** NFL.com Shield API — standings. `GET https://api.nfl.com/football/v2/standings` */
-  nflStandings: Wrapper<Row[], NflStandingsParams>;
+  nflStandings: Wrapper<NflApiStandingsRow[], NflStandingsParams>;
   /** NFL.com Shield API — team. `GET https://api.nfl.com/football/v2/teams/{team_id}` */
-  nflTeam: Wrapper<Row[], NflTeamParams>;
+  nflTeam: Wrapper<NflApiTeamRow[], NflTeamParams>;
   /** NFL.com Shield API — teams history. `GET https://api.nfl.com/football/v2/teams/history` */
-  nflTeamsHistory: Wrapper<Row[], NflTeamsHistoryParams>;
+  nflTeamsHistory: Wrapper<NflApiTeamsHistoryRow[], NflTeamsHistoryParams>;
   /** NFL.com Shield API — weekly game details. `GET https://api.nfl.com/football/v2/experience/weekly-game-details` */
-  nflWeeklyGameDetails: Wrapper<Row[], NflWeeklyGameDetailsParams>;
+  nflWeeklyGameDetails: Wrapper<NflApiWeeklyGameDetailsRow[], NflWeeklyGameDetailsParams>;
   /** NFL.com Shield API — weeks. `GET https://api.nfl.com/football/v2/weeks/season/{season}/seasonType/{season_type}` */
-  nflWeeks: Wrapper<Row[], NflWeeksParams>;
+  nflWeeks: Wrapper<NflApiWeeksRow[], NflWeeksParams>;
   /** NFL.com Shield API — weeks by date. `GET https://api.nfl.com/football/v2/weeks/date/{date}` */
-  nflWeeksByDate: Wrapper<Row[], NflWeeksByDateParams>;
+  nflWeeksByDate: Wrapper<NflApiWeeksByDateRow[], NflWeeksByDateParams>;
   /** PFF Developer API — facet defense coverage. `GET https://api.pff.com/v1/facet/defense/coverage` */
-  pff_api_facet_defense_coverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageParams>;
+  pff_api_facet_defense_coverage: SectionedWrapper<PffCoverageSummaryRow[], {}, PffApiFacetDefenseCoverageParams>;
   /** PFF Developer API — facet defense coverage matchup. `GET https://api.pff.com/v1/facet/defense/coverage_matchup` */
   pff_api_facet_defense_coverage_matchup: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageMatchupParams>;
   /** PFF Developer API — facet defense coverage scheme. `GET https://api.pff.com/v1/facet/defense/coverage_scheme` */
-  pff_api_facet_defense_coverage_scheme: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageSchemeParams>;
+  pff_api_facet_defense_coverage_scheme: SectionedWrapper<PffCoverageSchemeRow[], {}, PffApiFacetDefenseCoverageSchemeParams>;
   /** PFF Developer API — facet defense pass rush. `GET https://api.pff.com/v1/facet/defense/pass_rush` */
-  pff_api_facet_defense_pass_rush: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefensePassRushParams>;
+  pff_api_facet_defense_pass_rush: SectionedWrapper<PffPassRushSummaryRow[], {}, PffApiFacetDefensePassRushParams>;
   /** PFF Developer API — facet defense run. `GET https://api.pff.com/v1/facet/defense/run` */
-  pff_api_facet_defense_run: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseRunParams>;
+  pff_api_facet_defense_run: SectionedWrapper<PffRunDefenseSummaryRow[], {}, PffApiFacetDefenseRunParams>;
   /** PFF Developer API — facet defense summary. `GET https://api.pff.com/v1/facet/defense/summary` */
-  pff_api_facet_defense_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseSummaryParams>;
+  pff_api_facet_defense_summary: SectionedWrapper<PffDefenseSummaryRow[], {}, PffApiFacetDefenseSummaryParams>;
   /** PFF Developer API — facet field goal summary. `GET https://api.pff.com/v1/facet/field_goal/summary` */
-  pff_api_facet_field_goal_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetFieldGoalSummaryParams>;
+  pff_api_facet_field_goal_summary: SectionedWrapper<PffFieldGoalSummaryRow[], {}, PffApiFacetFieldGoalSummaryParams>;
   /** PFF Developer API — facet kickoff summary. `GET https://api.pff.com/v1/facet/kickoff/summary` */
-  pff_api_facet_kickoff_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetKickoffSummaryParams>;
+  pff_api_facet_kickoff_summary: SectionedWrapper<PffKickingSummaryRow[], {}, PffApiFacetKickoffSummaryParams>;
   /** PFF Developer API — facet offense blocking. `GET https://api.pff.com/v1/facet/offense/blocking` */
-  pff_api_facet_offense_blocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseBlockingParams>;
+  pff_api_facet_offense_blocking: SectionedWrapper<PffBlockingSummaryRow[], {}, PffApiFacetOffenseBlockingParams>;
   /** PFF Developer API — facet offense pass blocking. `GET https://api.pff.com/v1/facet/offense/pass_blocking` */
-  pff_api_facet_offense_pass_blocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffensePassBlockingParams>;
+  pff_api_facet_offense_pass_blocking: SectionedWrapper<PffPassBlockingRow[], {}, PffApiFacetOffensePassBlockingParams>;
   /** PFF Developer API — facet offense run blocking. `GET https://api.pff.com/v1/facet/offense/run_blocking` */
-  pff_api_facet_offense_run_blocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseRunBlockingParams>;
+  pff_api_facet_offense_run_blocking: SectionedWrapper<PffRunBlockingRow[], {}, PffApiFacetOffenseRunBlockingParams>;
   /** PFF Developer API — facet offense summary. `GET https://api.pff.com/v1/facet/offense/summary` */
   pff_api_facet_offense_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseSummaryParams>;
   /** PFF Developer API — facet passing allowed pressure. `GET https://api.pff.com/v1/facet/passing/allowed_pressure` */
-  pff_api_facet_passing_allowed_pressure: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingAllowedPressureParams>;
+  pff_api_facet_passing_allowed_pressure: SectionedWrapper<PffPassingAllowedPressureRow[], {}, PffApiFacetPassingAllowedPressureParams>;
   /** PFF Developer API — facet passing concept. `GET https://api.pff.com/v1/facet/passing/concept` */
   pff_api_facet_passing_concept: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingConceptParams>;
   /** PFF Developer API — facet passing depth. `GET https://api.pff.com/v1/facet/passing/depth` */
-  pff_api_facet_passing_depth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingDepthParams>;
+  pff_api_facet_passing_depth: SectionedWrapper<PffPassingDepthRow[], {}, PffApiFacetPassingDepthParams>;
   /** PFF Developer API — facet passing detail. `GET https://api.pff.com/v1/facet/passing/detail` */
   pff_api_facet_passing_detail: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingDetailParams>;
   /** PFF Developer API — facet passing pressure. `GET https://api.pff.com/v1/facet/passing/pressure` */
@@ -20849,37 +20989,37 @@ export interface NflWrappers {
   /** PFF Developer API — facet passing summary. `GET https://api.pff.com/v1/facet/passing/summary` */
   pff_api_facet_passing_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingSummaryParams>;
   /** PFF Developer API — facet punting summary. `GET https://api.pff.com/v1/facet/punting/summary` */
-  pff_api_facet_punting_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPuntingSummaryParams>;
+  pff_api_facet_punting_summary: SectionedWrapper<PffPuntingSummaryRow[], {}, PffApiFacetPuntingSummaryParams>;
   /** PFF Developer API — facet receiving concept. `GET https://api.pff.com/v1/facet/receiving/concept` */
-  pff_api_facet_receiving_concept: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingConceptParams>;
+  pff_api_facet_receiving_concept: SectionedWrapper<PffReceivingConceptRow[], {}, PffApiFacetReceivingConceptParams>;
   /** PFF Developer API — facet receiving coverage. `GET https://api.pff.com/v1/facet/receiving/coverage` */
   pff_api_facet_receiving_coverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingCoverageParams>;
   /** PFF Developer API — facet receiving depth. `GET https://api.pff.com/v1/facet/receiving/depth` */
-  pff_api_facet_receiving_depth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingDepthParams>;
+  pff_api_facet_receiving_depth: SectionedWrapper<PffReceivingDepthRow[], {}, PffApiFacetReceivingDepthParams>;
   /** PFF Developer API — facet receiving scheme. `GET https://api.pff.com/v1/facet/receiving/scheme` */
-  pff_api_facet_receiving_scheme: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingSchemeParams>;
+  pff_api_facet_receiving_scheme: SectionedWrapper<PffReceivingSchemeRow[], {}, PffApiFacetReceivingSchemeParams>;
   /** PFF Developer API — facet receiving summary. `GET https://api.pff.com/v1/facet/receiving/summary` */
-  pff_api_facet_receiving_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingSummaryParams>;
+  pff_api_facet_receiving_summary: SectionedWrapper<PffReceivingSummaryRow[], {}, PffApiFacetReceivingSummaryParams>;
   /** PFF Developer API — facet return summary. `GET https://api.pff.com/v1/facet/return/summary` */
   pff_api_facet_return_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReturnSummaryParams>;
   /** PFF Developer API — facet rushing direction. `GET https://api.pff.com/v1/facet/rushing/direction` */
   pff_api_facet_rushing_direction: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetRushingDirectionParams>;
   /** PFF Developer API — facet rushing summary. `GET https://api.pff.com/v1/facet/rushing/summary` */
-  pff_api_facet_rushing_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetRushingSummaryParams>;
+  pff_api_facet_rushing_summary: SectionedWrapper<PffRushingSummaryRow[], {}, PffApiFacetRushingSummaryParams>;
   /** PFF Developer API — facet special summary. `GET https://api.pff.com/v1/facet/special/summary` */
   pff_api_facet_special_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetSpecialSummaryParams>;
   /** PFF Developer API — player defense summary. `GET https://api.pff.com/v1/player/defense/summary` */
-  pff_api_player_defense_summary: SectionedWrapper<Row[], {}, PffApiPlayerDefenseSummaryParams>;
+  pff_api_player_defense_summary: SectionedWrapper<PffApiPlayerDefenseSummaryRow[], { weeks: PffApiPlayerDefenseSummaryRow[] }, PffApiPlayerDefenseSummaryParams>;
   /** PFF Developer API — player field goal summary. `GET https://api.pff.com/v1/player/field_goal/summary` */
-  pff_api_player_field_goal_summary: SectionedWrapper<Row[], {}, PffApiPlayerFieldGoalSummaryParams>;
+  pff_api_player_field_goal_summary: SectionedWrapper<PffApiPlayerFieldGoalSummaryRow[], { weeks: PffApiPlayerFieldGoalSummaryRow[] }, PffApiPlayerFieldGoalSummaryParams>;
   /** PFF Developer API — player kickoff summary. `GET https://api.pff.com/v1/player/kickoff/summary` */
-  pff_api_player_kickoff_summary: SectionedWrapper<Row[], {}, PffApiPlayerKickoffSummaryParams>;
+  pff_api_player_kickoff_summary: SectionedWrapper<PffApiPlayerKickoffSummaryRow[], { weeks: PffApiPlayerKickoffSummaryRow[] }, PffApiPlayerKickoffSummaryParams>;
   /** PFF Developer API — player offense blocking. `GET https://api.pff.com/v1/player/offense/blocking` */
-  pff_api_player_offense_blocking: SectionedWrapper<Row[], {}, PffApiPlayerOffenseBlockingParams>;
+  pff_api_player_offense_blocking: SectionedWrapper<PffApiPlayerOffenseBlockingRow[], { weeks: PffApiPlayerOffenseBlockingRow[] }, PffApiPlayerOffenseBlockingParams>;
   /** PFF Developer API — player offense pass blocking. `GET https://api.pff.com/v1/player/offense/pass_blocking` */
-  pff_api_player_offense_pass_blocking: SectionedWrapper<Row[], {}, PffApiPlayerOffensePassBlockingParams>;
+  pff_api_player_offense_pass_blocking: SectionedWrapper<PffApiPlayerOffensePassBlockingRow[], { weeks: PffApiPlayerOffensePassBlockingRow[] }, PffApiPlayerOffensePassBlockingParams>;
   /** PFF Developer API — player offense run blocking. `GET https://api.pff.com/v1/player/offense/run_blocking` */
-  pff_api_player_offense_run_blocking: SectionedWrapper<Row[], {}, PffApiPlayerOffenseRunBlockingParams>;
+  pff_api_player_offense_run_blocking: SectionedWrapper<PffApiPlayerOffenseRunBlockingRow[], { weeks: PffApiPlayerOffenseRunBlockingRow[] }, PffApiPlayerOffenseRunBlockingParams>;
   /** PFF Developer API — player offense summary. `GET https://api.pff.com/v1/player/offense/summary` */
   pff_api_player_offense_summary: SectionedWrapper<Row[], {}, PffApiPlayerOffenseSummaryParams>;
   /** PFF Developer API — player passing concept. `GET https://api.pff.com/v1/player/passing/concept` */
@@ -20889,95 +21029,95 @@ export interface NflWrappers {
   /** PFF Developer API — player passing pressure. `GET https://api.pff.com/v1/player/passing/pressure` */
   pff_api_player_passing_pressure: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerPassingPressureParams>;
   /** PFF Developer API — player passing summary. `GET https://api.pff.com/v1/player/passing/summary` */
-  pff_api_player_passing_summary: SectionedWrapper<Row[], {}, PffApiPlayerPassingSummaryParams>;
+  pff_api_player_passing_summary: SectionedWrapper<PffApiPlayerPassingSummaryRow[], { weeks: PffApiPlayerPassingSummaryRow[] }, PffApiPlayerPassingSummaryParams>;
   /** PFF Developer API — player position pivot. `GET https://api.pff.com/v1/player/position/pivot` */
-  pff_api_player_position_pivot: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerPositionPivotParams>;
+  pff_api_player_position_pivot: SectionedWrapper<PffApiPlayerPositionPivotRow[], {}, PffApiPlayerPositionPivotParams>;
   /** PFF Developer API — player punting summary. `GET https://api.pff.com/v1/player/punting/summary` */
-  pff_api_player_punting_summary: SectionedWrapper<Row[], {}, PffApiPlayerPuntingSummaryParams>;
+  pff_api_player_punting_summary: SectionedWrapper<PffApiPlayerPuntingSummaryRow[], { weeks: PffApiPlayerPuntingSummaryRow[] }, PffApiPlayerPuntingSummaryParams>;
   /** PFF Developer API — player receiving depth. `GET https://api.pff.com/v1/player/receiving/depth` */
   pff_api_player_receiving_depth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerReceivingDepthParams>;
   /** PFF Developer API — player receiving summary. `GET https://api.pff.com/v1/player/receiving/summary` */
-  pff_api_player_receiving_summary: SectionedWrapper<Row[], {}, PffApiPlayerReceivingSummaryParams>;
+  pff_api_player_receiving_summary: SectionedWrapper<PffApiPlayerReceivingSummaryRow[], { weeks: PffApiPlayerReceivingSummaryRow[] }, PffApiPlayerReceivingSummaryParams>;
   /** PFF Developer API — player return summary. `GET https://api.pff.com/v1/player/return/summary` */
   pff_api_player_return_summary: SectionedWrapper<Row[], {}, PffApiPlayerReturnSummaryParams>;
   /** PFF Developer API — player rushing direction. `GET https://api.pff.com/v1/player/rushing/direction` */
-  pff_api_player_rushing_direction: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerRushingDirectionParams>;
+  pff_api_player_rushing_direction: SectionedWrapper<PffApiPlayerRushingDirectionRow[], {}, PffApiPlayerRushingDirectionParams>;
   /** PFF Developer API — player rushing summary. `GET https://api.pff.com/v1/player/rushing/summary` */
-  pff_api_player_rushing_summary: SectionedWrapper<Row[], {}, PffApiPlayerRushingSummaryParams>;
+  pff_api_player_rushing_summary: SectionedWrapper<PffApiPlayerRushingSummaryRow[], { weeks: PffApiPlayerRushingSummaryRow[] }, PffApiPlayerRushingSummaryParams>;
   /** PFF Developer API — player seasons. `GET https://api.pff.com/v1/player/seasons` */
-  pff_api_player_seasons: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerSeasonsParams>;
+  pff_api_player_seasons: SectionedWrapper<PffApiPlayerSeasonsRow[], {}, PffApiPlayerSeasonsParams>;
   /** PFF Developer API — player snaps summary. `GET https://api.pff.com/v1/player/snaps/summary` */
-  pff_api_player_snaps_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerSnapsSummaryParams>;
+  pff_api_player_snaps_summary: SectionedWrapper<PffApiPlayerSnapsSummaryRow[], {}, PffApiPlayerSnapsSummaryParams>;
   /** PFF Developer API — player special summary. `GET https://api.pff.com/v1/player/special/summary` */
   pff_api_player_special_summary: SectionedWrapper<Row[], {}, PffApiPlayerSpecialSummaryParams>;
   /** PFF Developer API — position report. `GET https://api.pff.com/v2/{league}/positions/reports/{report}` */
   pff_api_position_report: SectionedWrapper<Row[], {}, PffApiPositionReportParams>;
   /** PFF Developer API — ref games. `GET https://api.pff.com/v1/games` */
-  pff_api_ref_games: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefGamesParams>;
+  pff_api_ref_games: SectionedWrapper<PffGamesRow[], {}, PffApiRefGamesParams>;
   /** PFF Developer API — ref leagues. `GET https://api.pff.com/v1/leagues` */
-  pff_api_ref_leagues: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefLeaguesParams>;
+  pff_api_ref_leagues: SectionedWrapper<PffLeaguesRow[], {}, PffApiRefLeaguesParams>;
   /** PFF Developer API — ref players. `GET https://api.pff.com/v1/players` */
-  pff_api_ref_players: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefPlayersParams>;
+  pff_api_ref_players: SectionedWrapper<PffPlayersRow[], {}, PffApiRefPlayersParams>;
   /** PFF Developer API — signature defense outside pass rush. `GET https://api.pff.com/v1/facet/signature/defense/outside_pass_rush` */
-  pff_api_signature_defense_outside_pass_rush: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignatureDefenseOutsidePassRushParams>;
+  pff_api_signature_defense_outside_pass_rush: SectionedWrapper<PffPrpsRow[], {}, PffApiSignatureDefenseOutsidePassRushParams>;
   /** PFF Developer API — signature defense slot coverage. `GET https://api.pff.com/v1/facet/signature/defense/slot_coverage` */
-  pff_api_signature_defense_slot_coverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignatureDefenseSlotCoverageParams>;
+  pff_api_signature_defense_slot_coverage: SectionedWrapper<PffSlotCoveragesRow[], {}, PffApiSignatureDefenseSlotCoverageParams>;
   /** PFF Developer API — signature pass blocking efficiency line. `GET https://api.pff.com/v1/facet/signature/pass-blocking/efficiency/line` */
-  pff_api_signature_pass_blocking_efficiency_line: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignaturePassBlockingEfficiencyLineParams>;
+  pff_api_signature_pass_blocking_efficiency_line: SectionedWrapper<PffPbesRow[], {}, PffApiSignaturePassBlockingEfficiencyLineParams>;
   /** PFF Developer API — signature passing time in pocket. `GET https://api.pff.com/v1/facet/signature/passing/time_in_pocket` */
   pff_api_signature_passing_time_in_pocket: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignaturePassingTimeInPocketParams>;
   /** PFF Developer API — team directory. `GET https://api.pff.com/v2/{league}/teams` */
-  pff_api_team_directory: SectionedWrapper<Row[], {}, PffApiTeamDirectoryParams>;
+  pff_api_team_directory: SectionedWrapper<PffApiTeamDirectoryRow[], { rows: PffApiTeamDirectoryRow[] }, PffApiTeamDirectoryParams>;
   /** PFF Developer API — team leaders. `GET https://api.pff.com/v2/{league}/teams/{team}/leaders` */
   pff_api_team_leaders: SectionedWrapper<Row[], {}, PffApiTeamLeadersParams>;
   /** PFF Developer API — team list. `GET https://api.pff.com/v1/teams` */
   pff_api_team_list: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamListParams>;
   /** PFF Developer API — team overview. `GET https://api.pff.com/v1/teams/overview` */
-  pff_api_team_overview: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamOverviewParams>;
+  pff_api_team_overview: SectionedWrapper<PffTeamOverviewRow[], {}, PffApiTeamOverviewParams>;
   /** PFF Developer API — team report. `GET https://api.pff.com/v2/{league}/teams/{team}/reports/{report}` */
   pff_api_team_report: SectionedWrapper<Row[], {}, PffApiTeamReportParams>;
   /** PFF Developer API — team roster. `GET https://api.pff.com/v2/{league}/teams/{team}/roster` */
-  pff_api_team_roster: SectionedWrapper<Row[], {}, PffApiTeamRosterParams>;
+  pff_api_team_roster: SectionedWrapper<PffApiTeamRosterRow[], { rows: PffApiTeamRosterRow[] }, PffApiTeamRosterParams>;
   /** PFF Developer API — team rushing direction. `GET https://api.pff.com/v2/{league}/teams/{team}/reports/rushing-direction` */
-  pff_api_team_rushing_direction: SectionedWrapper<Row[], {}, PffApiTeamRushingDirectionParams>;
+  pff_api_team_rushing_direction: SectionedWrapper<PffApiTeamRushingDirectionRow[], { rows: PffApiTeamRushingDirectionRow[] }, PffApiTeamRushingDirectionParams>;
   /** PFF Developer API — team schedule. `GET https://api.pff.com/v2/{league}/teams/{team}/schedule` */
   pff_api_team_schedule: SectionedWrapper<Row[], {}, PffApiTeamScheduleParams>;
   /** PFF Developer API — team stats. `GET https://api.pff.com/v2/{league}/teams/stats` */
   pff_api_team_stats: SectionedWrapper<Row[], {}, PffApiTeamStatsParams>;
   /** PFF Developer API — team summary. `GET https://api.pff.com/v1/teams/summary` */
-  pff_api_team_summary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamSummaryParams>;
+  pff_api_team_summary: SectionedWrapper<PffApiTeamSummaryRow[], {}, PffApiTeamSummaryParams>;
   /** PFF Developer API — whoami. `GET https://api.pff.com/v1/auth/whoami` */
   pff_api_whoami: Wrapper<unknown, PffApiWhoamiParams>;
   /** PFF Developer API — facet defense coverage. `GET https://api.pff.com/v1/facet/defense/coverage` */
-  pffApiFacetDefenseCoverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageParams>;
+  pffApiFacetDefenseCoverage: SectionedWrapper<PffCoverageSummaryRow[], {}, PffApiFacetDefenseCoverageParams>;
   /** PFF Developer API — facet defense coverage matchup. `GET https://api.pff.com/v1/facet/defense/coverage_matchup` */
   pffApiFacetDefenseCoverageMatchup: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageMatchupParams>;
   /** PFF Developer API — facet defense coverage scheme. `GET https://api.pff.com/v1/facet/defense/coverage_scheme` */
-  pffApiFacetDefenseCoverageScheme: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageSchemeParams>;
+  pffApiFacetDefenseCoverageScheme: SectionedWrapper<PffCoverageSchemeRow[], {}, PffApiFacetDefenseCoverageSchemeParams>;
   /** PFF Developer API — facet defense pass rush. `GET https://api.pff.com/v1/facet/defense/pass_rush` */
-  pffApiFacetDefensePassRush: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefensePassRushParams>;
+  pffApiFacetDefensePassRush: SectionedWrapper<PffPassRushSummaryRow[], {}, PffApiFacetDefensePassRushParams>;
   /** PFF Developer API — facet defense run. `GET https://api.pff.com/v1/facet/defense/run` */
-  pffApiFacetDefenseRun: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseRunParams>;
+  pffApiFacetDefenseRun: SectionedWrapper<PffRunDefenseSummaryRow[], {}, PffApiFacetDefenseRunParams>;
   /** PFF Developer API — facet defense summary. `GET https://api.pff.com/v1/facet/defense/summary` */
-  pffApiFacetDefenseSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseSummaryParams>;
+  pffApiFacetDefenseSummary: SectionedWrapper<PffDefenseSummaryRow[], {}, PffApiFacetDefenseSummaryParams>;
   /** PFF Developer API — facet field goal summary. `GET https://api.pff.com/v1/facet/field_goal/summary` */
-  pffApiFacetFieldGoalSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetFieldGoalSummaryParams>;
+  pffApiFacetFieldGoalSummary: SectionedWrapper<PffFieldGoalSummaryRow[], {}, PffApiFacetFieldGoalSummaryParams>;
   /** PFF Developer API — facet kickoff summary. `GET https://api.pff.com/v1/facet/kickoff/summary` */
-  pffApiFacetKickoffSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetKickoffSummaryParams>;
+  pffApiFacetKickoffSummary: SectionedWrapper<PffKickingSummaryRow[], {}, PffApiFacetKickoffSummaryParams>;
   /** PFF Developer API — facet offense blocking. `GET https://api.pff.com/v1/facet/offense/blocking` */
-  pffApiFacetOffenseBlocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseBlockingParams>;
+  pffApiFacetOffenseBlocking: SectionedWrapper<PffBlockingSummaryRow[], {}, PffApiFacetOffenseBlockingParams>;
   /** PFF Developer API — facet offense pass blocking. `GET https://api.pff.com/v1/facet/offense/pass_blocking` */
-  pffApiFacetOffensePassBlocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffensePassBlockingParams>;
+  pffApiFacetOffensePassBlocking: SectionedWrapper<PffPassBlockingRow[], {}, PffApiFacetOffensePassBlockingParams>;
   /** PFF Developer API — facet offense run blocking. `GET https://api.pff.com/v1/facet/offense/run_blocking` */
-  pffApiFacetOffenseRunBlocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseRunBlockingParams>;
+  pffApiFacetOffenseRunBlocking: SectionedWrapper<PffRunBlockingRow[], {}, PffApiFacetOffenseRunBlockingParams>;
   /** PFF Developer API — facet offense summary. `GET https://api.pff.com/v1/facet/offense/summary` */
   pffApiFacetOffenseSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseSummaryParams>;
   /** PFF Developer API — facet passing allowed pressure. `GET https://api.pff.com/v1/facet/passing/allowed_pressure` */
-  pffApiFacetPassingAllowedPressure: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingAllowedPressureParams>;
+  pffApiFacetPassingAllowedPressure: SectionedWrapper<PffPassingAllowedPressureRow[], {}, PffApiFacetPassingAllowedPressureParams>;
   /** PFF Developer API — facet passing concept. `GET https://api.pff.com/v1/facet/passing/concept` */
   pffApiFacetPassingConcept: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingConceptParams>;
   /** PFF Developer API — facet passing depth. `GET https://api.pff.com/v1/facet/passing/depth` */
-  pffApiFacetPassingDepth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingDepthParams>;
+  pffApiFacetPassingDepth: SectionedWrapper<PffPassingDepthRow[], {}, PffApiFacetPassingDepthParams>;
   /** PFF Developer API — facet passing detail. `GET https://api.pff.com/v1/facet/passing/detail` */
   pffApiFacetPassingDetail: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingDetailParams>;
   /** PFF Developer API — facet passing pressure. `GET https://api.pff.com/v1/facet/passing/pressure` */
@@ -20985,37 +21125,37 @@ export interface NflWrappers {
   /** PFF Developer API — facet passing summary. `GET https://api.pff.com/v1/facet/passing/summary` */
   pffApiFacetPassingSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingSummaryParams>;
   /** PFF Developer API — facet punting summary. `GET https://api.pff.com/v1/facet/punting/summary` */
-  pffApiFacetPuntingSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPuntingSummaryParams>;
+  pffApiFacetPuntingSummary: SectionedWrapper<PffPuntingSummaryRow[], {}, PffApiFacetPuntingSummaryParams>;
   /** PFF Developer API — facet receiving concept. `GET https://api.pff.com/v1/facet/receiving/concept` */
-  pffApiFacetReceivingConcept: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingConceptParams>;
+  pffApiFacetReceivingConcept: SectionedWrapper<PffReceivingConceptRow[], {}, PffApiFacetReceivingConceptParams>;
   /** PFF Developer API — facet receiving coverage. `GET https://api.pff.com/v1/facet/receiving/coverage` */
   pffApiFacetReceivingCoverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingCoverageParams>;
   /** PFF Developer API — facet receiving depth. `GET https://api.pff.com/v1/facet/receiving/depth` */
-  pffApiFacetReceivingDepth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingDepthParams>;
+  pffApiFacetReceivingDepth: SectionedWrapper<PffReceivingDepthRow[], {}, PffApiFacetReceivingDepthParams>;
   /** PFF Developer API — facet receiving scheme. `GET https://api.pff.com/v1/facet/receiving/scheme` */
-  pffApiFacetReceivingScheme: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingSchemeParams>;
+  pffApiFacetReceivingScheme: SectionedWrapper<PffReceivingSchemeRow[], {}, PffApiFacetReceivingSchemeParams>;
   /** PFF Developer API — facet receiving summary. `GET https://api.pff.com/v1/facet/receiving/summary` */
-  pffApiFacetReceivingSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingSummaryParams>;
+  pffApiFacetReceivingSummary: SectionedWrapper<PffReceivingSummaryRow[], {}, PffApiFacetReceivingSummaryParams>;
   /** PFF Developer API — facet return summary. `GET https://api.pff.com/v1/facet/return/summary` */
   pffApiFacetReturnSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReturnSummaryParams>;
   /** PFF Developer API — facet rushing direction. `GET https://api.pff.com/v1/facet/rushing/direction` */
   pffApiFacetRushingDirection: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetRushingDirectionParams>;
   /** PFF Developer API — facet rushing summary. `GET https://api.pff.com/v1/facet/rushing/summary` */
-  pffApiFacetRushingSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetRushingSummaryParams>;
+  pffApiFacetRushingSummary: SectionedWrapper<PffRushingSummaryRow[], {}, PffApiFacetRushingSummaryParams>;
   /** PFF Developer API — facet special summary. `GET https://api.pff.com/v1/facet/special/summary` */
   pffApiFacetSpecialSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetSpecialSummaryParams>;
   /** PFF Developer API — player defense summary. `GET https://api.pff.com/v1/player/defense/summary` */
-  pffApiPlayerDefenseSummary: SectionedWrapper<Row[], {}, PffApiPlayerDefenseSummaryParams>;
+  pffApiPlayerDefenseSummary: SectionedWrapper<PffApiPlayerDefenseSummaryRow[], { weeks: PffApiPlayerDefenseSummaryRow[] }, PffApiPlayerDefenseSummaryParams>;
   /** PFF Developer API — player field goal summary. `GET https://api.pff.com/v1/player/field_goal/summary` */
-  pffApiPlayerFieldGoalSummary: SectionedWrapper<Row[], {}, PffApiPlayerFieldGoalSummaryParams>;
+  pffApiPlayerFieldGoalSummary: SectionedWrapper<PffApiPlayerFieldGoalSummaryRow[], { weeks: PffApiPlayerFieldGoalSummaryRow[] }, PffApiPlayerFieldGoalSummaryParams>;
   /** PFF Developer API — player kickoff summary. `GET https://api.pff.com/v1/player/kickoff/summary` */
-  pffApiPlayerKickoffSummary: SectionedWrapper<Row[], {}, PffApiPlayerKickoffSummaryParams>;
+  pffApiPlayerKickoffSummary: SectionedWrapper<PffApiPlayerKickoffSummaryRow[], { weeks: PffApiPlayerKickoffSummaryRow[] }, PffApiPlayerKickoffSummaryParams>;
   /** PFF Developer API — player offense blocking. `GET https://api.pff.com/v1/player/offense/blocking` */
-  pffApiPlayerOffenseBlocking: SectionedWrapper<Row[], {}, PffApiPlayerOffenseBlockingParams>;
+  pffApiPlayerOffenseBlocking: SectionedWrapper<PffApiPlayerOffenseBlockingRow[], { weeks: PffApiPlayerOffenseBlockingRow[] }, PffApiPlayerOffenseBlockingParams>;
   /** PFF Developer API — player offense pass blocking. `GET https://api.pff.com/v1/player/offense/pass_blocking` */
-  pffApiPlayerOffensePassBlocking: SectionedWrapper<Row[], {}, PffApiPlayerOffensePassBlockingParams>;
+  pffApiPlayerOffensePassBlocking: SectionedWrapper<PffApiPlayerOffensePassBlockingRow[], { weeks: PffApiPlayerOffensePassBlockingRow[] }, PffApiPlayerOffensePassBlockingParams>;
   /** PFF Developer API — player offense run blocking. `GET https://api.pff.com/v1/player/offense/run_blocking` */
-  pffApiPlayerOffenseRunBlocking: SectionedWrapper<Row[], {}, PffApiPlayerOffenseRunBlockingParams>;
+  pffApiPlayerOffenseRunBlocking: SectionedWrapper<PffApiPlayerOffenseRunBlockingRow[], { weeks: PffApiPlayerOffenseRunBlockingRow[] }, PffApiPlayerOffenseRunBlockingParams>;
   /** PFF Developer API — player offense summary. `GET https://api.pff.com/v1/player/offense/summary` */
   pffApiPlayerOffenseSummary: SectionedWrapper<Row[], {}, PffApiPlayerOffenseSummaryParams>;
   /** PFF Developer API — player passing concept. `GET https://api.pff.com/v1/player/passing/concept` */
@@ -21025,63 +21165,63 @@ export interface NflWrappers {
   /** PFF Developer API — player passing pressure. `GET https://api.pff.com/v1/player/passing/pressure` */
   pffApiPlayerPassingPressure: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerPassingPressureParams>;
   /** PFF Developer API — player passing summary. `GET https://api.pff.com/v1/player/passing/summary` */
-  pffApiPlayerPassingSummary: SectionedWrapper<Row[], {}, PffApiPlayerPassingSummaryParams>;
+  pffApiPlayerPassingSummary: SectionedWrapper<PffApiPlayerPassingSummaryRow[], { weeks: PffApiPlayerPassingSummaryRow[] }, PffApiPlayerPassingSummaryParams>;
   /** PFF Developer API — player position pivot. `GET https://api.pff.com/v1/player/position/pivot` */
-  pffApiPlayerPositionPivot: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerPositionPivotParams>;
+  pffApiPlayerPositionPivot: SectionedWrapper<PffApiPlayerPositionPivotRow[], {}, PffApiPlayerPositionPivotParams>;
   /** PFF Developer API — player punting summary. `GET https://api.pff.com/v1/player/punting/summary` */
-  pffApiPlayerPuntingSummary: SectionedWrapper<Row[], {}, PffApiPlayerPuntingSummaryParams>;
+  pffApiPlayerPuntingSummary: SectionedWrapper<PffApiPlayerPuntingSummaryRow[], { weeks: PffApiPlayerPuntingSummaryRow[] }, PffApiPlayerPuntingSummaryParams>;
   /** PFF Developer API — player receiving depth. `GET https://api.pff.com/v1/player/receiving/depth` */
   pffApiPlayerReceivingDepth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerReceivingDepthParams>;
   /** PFF Developer API — player receiving summary. `GET https://api.pff.com/v1/player/receiving/summary` */
-  pffApiPlayerReceivingSummary: SectionedWrapper<Row[], {}, PffApiPlayerReceivingSummaryParams>;
+  pffApiPlayerReceivingSummary: SectionedWrapper<PffApiPlayerReceivingSummaryRow[], { weeks: PffApiPlayerReceivingSummaryRow[] }, PffApiPlayerReceivingSummaryParams>;
   /** PFF Developer API — player return summary. `GET https://api.pff.com/v1/player/return/summary` */
   pffApiPlayerReturnSummary: SectionedWrapper<Row[], {}, PffApiPlayerReturnSummaryParams>;
   /** PFF Developer API — player rushing direction. `GET https://api.pff.com/v1/player/rushing/direction` */
-  pffApiPlayerRushingDirection: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerRushingDirectionParams>;
+  pffApiPlayerRushingDirection: SectionedWrapper<PffApiPlayerRushingDirectionRow[], {}, PffApiPlayerRushingDirectionParams>;
   /** PFF Developer API — player rushing summary. `GET https://api.pff.com/v1/player/rushing/summary` */
-  pffApiPlayerRushingSummary: SectionedWrapper<Row[], {}, PffApiPlayerRushingSummaryParams>;
+  pffApiPlayerRushingSummary: SectionedWrapper<PffApiPlayerRushingSummaryRow[], { weeks: PffApiPlayerRushingSummaryRow[] }, PffApiPlayerRushingSummaryParams>;
   /** PFF Developer API — player seasons. `GET https://api.pff.com/v1/player/seasons` */
-  pffApiPlayerSeasons: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerSeasonsParams>;
+  pffApiPlayerSeasons: SectionedWrapper<PffApiPlayerSeasonsRow[], {}, PffApiPlayerSeasonsParams>;
   /** PFF Developer API — player snaps summary. `GET https://api.pff.com/v1/player/snaps/summary` */
-  pffApiPlayerSnapsSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerSnapsSummaryParams>;
+  pffApiPlayerSnapsSummary: SectionedWrapper<PffApiPlayerSnapsSummaryRow[], {}, PffApiPlayerSnapsSummaryParams>;
   /** PFF Developer API — player special summary. `GET https://api.pff.com/v1/player/special/summary` */
   pffApiPlayerSpecialSummary: SectionedWrapper<Row[], {}, PffApiPlayerSpecialSummaryParams>;
   /** PFF Developer API — position report. `GET https://api.pff.com/v2/{league}/positions/reports/{report}` */
   pffApiPositionReport: SectionedWrapper<Row[], {}, PffApiPositionReportParams>;
   /** PFF Developer API — ref games. `GET https://api.pff.com/v1/games` */
-  pffApiRefGames: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefGamesParams>;
+  pffApiRefGames: SectionedWrapper<PffGamesRow[], {}, PffApiRefGamesParams>;
   /** PFF Developer API — ref leagues. `GET https://api.pff.com/v1/leagues` */
-  pffApiRefLeagues: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefLeaguesParams>;
+  pffApiRefLeagues: SectionedWrapper<PffLeaguesRow[], {}, PffApiRefLeaguesParams>;
   /** PFF Developer API — ref players. `GET https://api.pff.com/v1/players` */
-  pffApiRefPlayers: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefPlayersParams>;
+  pffApiRefPlayers: SectionedWrapper<PffPlayersRow[], {}, PffApiRefPlayersParams>;
   /** PFF Developer API — signature defense outside pass rush. `GET https://api.pff.com/v1/facet/signature/defense/outside_pass_rush` */
-  pffApiSignatureDefenseOutsidePassRush: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignatureDefenseOutsidePassRushParams>;
+  pffApiSignatureDefenseOutsidePassRush: SectionedWrapper<PffPrpsRow[], {}, PffApiSignatureDefenseOutsidePassRushParams>;
   /** PFF Developer API — signature defense slot coverage. `GET https://api.pff.com/v1/facet/signature/defense/slot_coverage` */
-  pffApiSignatureDefenseSlotCoverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignatureDefenseSlotCoverageParams>;
+  pffApiSignatureDefenseSlotCoverage: SectionedWrapper<PffSlotCoveragesRow[], {}, PffApiSignatureDefenseSlotCoverageParams>;
   /** PFF Developer API — signature pass blocking efficiency line. `GET https://api.pff.com/v1/facet/signature/pass-blocking/efficiency/line` */
-  pffApiSignaturePassBlockingEfficiencyLine: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignaturePassBlockingEfficiencyLineParams>;
+  pffApiSignaturePassBlockingEfficiencyLine: SectionedWrapper<PffPbesRow[], {}, PffApiSignaturePassBlockingEfficiencyLineParams>;
   /** PFF Developer API — signature passing time in pocket. `GET https://api.pff.com/v1/facet/signature/passing/time_in_pocket` */
   pffApiSignaturePassingTimeInPocket: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignaturePassingTimeInPocketParams>;
   /** PFF Developer API — team directory. `GET https://api.pff.com/v2/{league}/teams` */
-  pffApiTeamDirectory: SectionedWrapper<Row[], {}, PffApiTeamDirectoryParams>;
+  pffApiTeamDirectory: SectionedWrapper<PffApiTeamDirectoryRow[], { rows: PffApiTeamDirectoryRow[] }, PffApiTeamDirectoryParams>;
   /** PFF Developer API — team leaders. `GET https://api.pff.com/v2/{league}/teams/{team}/leaders` */
   pffApiTeamLeaders: SectionedWrapper<Row[], {}, PffApiTeamLeadersParams>;
   /** PFF Developer API — team list. `GET https://api.pff.com/v1/teams` */
   pffApiTeamList: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamListParams>;
   /** PFF Developer API — team overview. `GET https://api.pff.com/v1/teams/overview` */
-  pffApiTeamOverview: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamOverviewParams>;
+  pffApiTeamOverview: SectionedWrapper<PffTeamOverviewRow[], {}, PffApiTeamOverviewParams>;
   /** PFF Developer API — team report. `GET https://api.pff.com/v2/{league}/teams/{team}/reports/{report}` */
   pffApiTeamReport: SectionedWrapper<Row[], {}, PffApiTeamReportParams>;
   /** PFF Developer API — team roster. `GET https://api.pff.com/v2/{league}/teams/{team}/roster` */
-  pffApiTeamRoster: SectionedWrapper<Row[], {}, PffApiTeamRosterParams>;
+  pffApiTeamRoster: SectionedWrapper<PffApiTeamRosterRow[], { rows: PffApiTeamRosterRow[] }, PffApiTeamRosterParams>;
   /** PFF Developer API — team rushing direction. `GET https://api.pff.com/v2/{league}/teams/{team}/reports/rushing-direction` */
-  pffApiTeamRushingDirection: SectionedWrapper<Row[], {}, PffApiTeamRushingDirectionParams>;
+  pffApiTeamRushingDirection: SectionedWrapper<PffApiTeamRushingDirectionRow[], { rows: PffApiTeamRushingDirectionRow[] }, PffApiTeamRushingDirectionParams>;
   /** PFF Developer API — team schedule. `GET https://api.pff.com/v2/{league}/teams/{team}/schedule` */
   pffApiTeamSchedule: SectionedWrapper<Row[], {}, PffApiTeamScheduleParams>;
   /** PFF Developer API — team stats. `GET https://api.pff.com/v2/{league}/teams/stats` */
   pffApiTeamStats: SectionedWrapper<Row[], {}, PffApiTeamStatsParams>;
   /** PFF Developer API — team summary. `GET https://api.pff.com/v1/teams/summary` */
-  pffApiTeamSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamSummaryParams>;
+  pffApiTeamSummary: SectionedWrapper<PffApiTeamSummaryRow[], {}, PffApiTeamSummaryParams>;
   /** PFF Developer API — whoami. `GET https://api.pff.com/v1/auth/whoami` */
   pffApiWhoami: Wrapper<unknown, PffApiWhoamiParams>;
 }
@@ -21815,13 +21955,13 @@ export interface NhlWrappers {
   /** NHL EDGE (player tracking) — goalie 5v5 detail. `GET https://api-web.nhle.com/v1/edge/goalie-5v5-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_goalie_5v5_detail: Wrapper<NhlEdgeGoalie5v5DetailRow[], NhlEdgeGoalie5v5DetailParams>;
   /** NHL EDGE (player tracking) — goalie 5v5 top 10. `GET https://api-web.nhle.com/v1/edge/goalie-5v5-top-10/{sort_by}/{season}/{game_type}` */
-  nhl_edge_goalie_5v5_top_10: Wrapper<Row[], NhlEdgeGoalie5v5Top10Params>;
+  nhl_edge_goalie_5v5_top_10: Wrapper<NhlEdgeGoalie5v5Top10Row[], NhlEdgeGoalie5v5Top10Params>;
   /** NHL EDGE (player tracking) — goalie comparison. `GET https://api-web.nhle.com/v1/edge/goalie-comparison/{player_id}/{season}/{game_type}` */
   nhl_edge_goalie_comparison: Wrapper<NhlEdgeGoalieComparisonRow[], NhlEdgeGoalieComparisonParams>;
   /** NHL EDGE (player tracking) — goalie detail. `GET https://api-web.nhle.com/v1/edge/goalie-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_goalie_detail: Wrapper<NhlEdgeGoalieDetailRow[], NhlEdgeGoalieDetailParams>;
   /** NHL EDGE (player tracking) — goalie edge save pctg top 10. `GET https://api-web.nhle.com/v1/edge/goalie-edge-save-pctg-top-10/{sort_by}/{season}/{game_type}` */
-  nhl_edge_goalie_edge_save_pctg_top_10: Wrapper<Row[], NhlEdgeGoalieEdgeSavePctgTop10Params>;
+  nhl_edge_goalie_edge_save_pctg_top_10: Wrapper<NhlEdgeGoalieEdgeSavePctgTop10Row[], NhlEdgeGoalieEdgeSavePctgTop10Params>;
   /** NHL EDGE (player tracking) — goalie landing. `GET https://api-web.nhle.com/v1/edge/goalie-landing/{season}/{game_type}` */
   nhl_edge_goalie_landing: Wrapper<NhlEdgeGoalieLandingRow[], NhlEdgeGoalieLandingParams>;
   /** NHL EDGE (player tracking) — goalie save percentage detail. `GET https://api-web.nhle.com/v1/edge/goalie-save-percentage-detail/{player_id}/{season}/{game_type}` */
@@ -21829,33 +21969,33 @@ export interface NhlWrappers {
   /** NHL EDGE (player tracking) — goalie shot location detail. `GET https://api-web.nhle.com/v1/edge/goalie-shot-location-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_goalie_shot_location_detail: Wrapper<NhlEdgeGoalieShotLocationDetailRow[], NhlEdgeGoalieShotLocationDetailParams>;
   /** NHL EDGE (player tracking) — goalie shot location top 10. `GET https://api-web.nhle.com/v1/edge/goalie-shot-location-top-10/{category}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_goalie_shot_location_top_10: Wrapper<Row[], NhlEdgeGoalieShotLocationTop10Params>;
+  nhl_edge_goalie_shot_location_top_10: Wrapper<NhlEdgeGoalieShotLocationTop10Row[], NhlEdgeGoalieShotLocationTop10Params>;
   /** NHL EDGE (player tracking) — skater comparison. `GET https://api-web.nhle.com/v1/edge/skater-comparison/{player_id}/{season}/{game_type}` */
   nhl_edge_skater_comparison: Wrapper<NhlEdgeSkaterComparisonRow[], NhlEdgeSkaterComparisonParams>;
   /** NHL EDGE (player tracking) — skater detail. `GET https://api-web.nhle.com/v1/edge/skater-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_skater_detail: Wrapper<NhlEdgeSkaterDetailRow[], NhlEdgeSkaterDetailParams>;
   /** NHL EDGE (player tracking) — skater distance top 10. `GET https://api-web.nhle.com/v1/edge/skater-distance-top-10/{positions}/{strength}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_skater_distance_top_10: Wrapper<Row[], NhlEdgeSkaterDistanceTop10Params>;
+  nhl_edge_skater_distance_top_10: Wrapper<NhlEdgeSkaterDistanceTop10Row[], NhlEdgeSkaterDistanceTop10Params>;
   /** NHL EDGE (player tracking) — skater landing. `GET https://api-web.nhle.com/v1/edge/skater-landing/{season}/{game_type}` */
   nhl_edge_skater_landing: Wrapper<NhlEdgeSkaterLandingRow[], NhlEdgeSkaterLandingParams>;
   /** NHL EDGE (player tracking) — skater shot location detail. `GET https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_skater_shot_location_detail: Wrapper<NhlEdgeSkaterShotLocationDetailRow[], NhlEdgeSkaterShotLocationDetailParams>;
   /** NHL EDGE (player tracking) — skater shot location top 10. `GET https://api-web.nhle.com/v1/edge/skater-shot-location-top-10/{position}/{category}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_skater_shot_location_top_10: Wrapper<Row[], NhlEdgeSkaterShotLocationTop10Params>;
+  nhl_edge_skater_shot_location_top_10: Wrapper<NhlEdgeSkaterShotLocationTop10Row[], NhlEdgeSkaterShotLocationTop10Params>;
   /** NHL EDGE (player tracking) — skater shot speed detail. `GET https://api-web.nhle.com/v1/edge/skater-shot-speed-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_skater_shot_speed_detail: Wrapper<NhlEdgeSkaterShotSpeedDetailRow[], NhlEdgeSkaterShotSpeedDetailParams>;
   /** NHL EDGE (player tracking) — skater shot speed top 10. `GET https://api-web.nhle.com/v1/edge/skater-shot-speed-top-10/{positions}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_skater_shot_speed_top_10: Wrapper<Row[], NhlEdgeSkaterShotSpeedTop10Params>;
+  nhl_edge_skater_shot_speed_top_10: Wrapper<NhlEdgeSkaterShotSpeedTop10Row[], NhlEdgeSkaterShotSpeedTop10Params>;
   /** NHL EDGE (player tracking) — skater skating distance detail. `GET https://api-web.nhle.com/v1/edge/skater-skating-distance-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_skater_skating_distance_detail: Wrapper<NhlEdgeSkaterSkatingDistanceDetailRow[], NhlEdgeSkaterSkatingDistanceDetailParams>;
   /** NHL EDGE (player tracking) — skater skating speed detail. `GET https://api-web.nhle.com/v1/edge/skater-skating-speed-detail/{player_id}/{season}/{game_type}` */
   nhl_edge_skater_skating_speed_detail: Wrapper<NhlEdgeSkaterSkatingSpeedDetailRow[], NhlEdgeSkaterSkatingSpeedDetailParams>;
   /** NHL EDGE (player tracking) — skater speed top 10. `GET https://api-web.nhle.com/v1/edge/skater-speed-top-10/{positions}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_skater_speed_top_10: Wrapper<Row[], NhlEdgeSkaterSpeedTop10Params>;
+  nhl_edge_skater_speed_top_10: Wrapper<NhlEdgeSkaterSpeedTop10Row[], NhlEdgeSkaterSpeedTop10Params>;
   /** NHL EDGE (player tracking) — skater zone time. `GET https://api-web.nhle.com/v1/edge/skater-zone-time/{player_id}/{season}/{game_type}` */
   nhl_edge_skater_zone_time: Wrapper<NhlEdgeSkaterZoneTimeRow[], NhlEdgeSkaterZoneTimeParams>;
   /** NHL EDGE (player tracking) — skater zone time top 10. `GET https://api-web.nhle.com/v1/edge/skater-zone-time-top-10/{positions}/{strength}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_skater_zone_time_top_10: Wrapper<Row[], NhlEdgeSkaterZoneTimeTop10Params>;
+  nhl_edge_skater_zone_time_top_10: Wrapper<NhlEdgeSkaterZoneTimeTop10Row[], NhlEdgeSkaterZoneTimeTop10Params>;
   /** NHL EDGE (player tracking) — team detail. `GET https://api-web.nhle.com/v1/edge/team-detail/{team_id}/{season}/{game_type}` */
   nhl_edge_team_detail: Wrapper<NhlEdgeTeamDetailRow[], NhlEdgeTeamDetailParams>;
   /** NHL EDGE (player tracking) — team landing. `GET https://api-web.nhle.com/v1/edge/team-landing/{season}/{game_type}` */
@@ -21863,21 +22003,21 @@ export interface NhlWrappers {
   /** NHL EDGE (player tracking) — team shot location detail. `GET https://api-web.nhle.com/v1/edge/team-shot-location-detail/{team_id}/{season}/{game_type}` */
   nhl_edge_team_shot_location_detail: Wrapper<NhlEdgeTeamShotLocationDetailRow[], NhlEdgeTeamShotLocationDetailParams>;
   /** NHL EDGE (player tracking) — team shot location top 10. `GET https://api-web.nhle.com/v1/edge/team-shot-location-top-10/{position}/{category}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_team_shot_location_top_10: Wrapper<Row[], NhlEdgeTeamShotLocationTop10Params>;
+  nhl_edge_team_shot_location_top_10: Wrapper<NhlEdgeTeamShotLocationTop10Row[], NhlEdgeTeamShotLocationTop10Params>;
   /** NHL EDGE (player tracking) — team shot speed detail. `GET https://api-web.nhle.com/v1/edge/team-shot-speed-detail/{team_id}/{season}/{game_type}` */
   nhl_edge_team_shot_speed_detail: Wrapper<NhlEdgeTeamShotSpeedDetailRow[], NhlEdgeTeamShotSpeedDetailParams>;
   /** NHL EDGE (player tracking) — team skating distance detail. `GET https://api-web.nhle.com/v1/edge/team-skating-distance-detail/{team_id}/{season}/{game_type}` */
   nhl_edge_team_skating_distance_detail: Wrapper<unknown, NhlEdgeTeamSkatingDistanceDetailParams>;
   /** NHL EDGE (player tracking) — team skating distance top 10. `GET https://api-web.nhle.com/v1/edge/team-skating-distance-top-10/{positions}/{strength}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_team_skating_distance_top_10: Wrapper<Row[], NhlEdgeTeamSkatingDistanceTop10Params>;
+  nhl_edge_team_skating_distance_top_10: Wrapper<NhlEdgeTeamSkatingDistanceTop10Row[], NhlEdgeTeamSkatingDistanceTop10Params>;
   /** NHL EDGE (player tracking) — team skating speed detail. `GET https://api-web.nhle.com/v1/edge/team-skating-speed-detail/{team_id}/{season}/{game_type}` */
   nhl_edge_team_skating_speed_detail: Wrapper<unknown, NhlEdgeTeamSkatingSpeedDetailParams>;
   /** NHL EDGE (player tracking) — team skating speed top 10. `GET https://api-web.nhle.com/v1/edge/team-skating-speed-top-10/{positions}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_team_skating_speed_top_10: Wrapper<Row[], NhlEdgeTeamSkatingSpeedTop10Params>;
+  nhl_edge_team_skating_speed_top_10: Wrapper<NhlEdgeTeamSkatingSpeedTop10Row[], NhlEdgeTeamSkatingSpeedTop10Params>;
   /** NHL EDGE (player tracking) — team zone time details. `GET https://api-web.nhle.com/v1/edge/team-zone-time-details/{team_id}/{season}/{game_type}` */
   nhl_edge_team_zone_time_details: Wrapper<NhlEdgeTeamZoneTimeDetailsRow[], NhlEdgeTeamZoneTimeDetailsParams>;
   /** NHL EDGE (player tracking) — team zone time top 10. `GET https://api-web.nhle.com/v1/edge/team-zone-time-top-10/{strength}/{sort_by}/{season}/{game_type}` */
-  nhl_edge_team_zone_time_top_10: Wrapper<Row[], NhlEdgeTeamZoneTimeTop10Params>;
+  nhl_edge_team_zone_time_top_10: Wrapper<NhlEdgeTeamZoneTimeTop10Row[], NhlEdgeTeamZoneTimeTop10Params>;
   /** NHL api-web (game feed) — goalie leaders. `GET https://api-web.nhle.com/v1/goalie-stats-leaders/{season}/{game_type}` */
   nhl_goalie_leaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
   /** NHL api-web (game feed) — landing. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/landing` */
@@ -21991,7 +22131,7 @@ export interface NhlWrappers {
   /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: 'points' }` is ignored). */
   nhl_records_skater_career_leaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams>;
   /** NHL Records — skater career stats. `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season` */
-  nhl_records_skater_career_stats: Wrapper<Row[], NhlRecordsSkaterCareerStatsParams>;
+  nhl_records_skater_career_stats: Wrapper<NhlRecordsSkaterCareerStatsRow[], NhlRecordsSkaterCareerStatsParams>;
   /** NHL api-web (game feed) — right rail. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/right-rail` */
   nhl_right_rail: SectionedWrapper<NhlApiWebRightRailSeasonSeriesRow[], NhlApiWebRightRailTables, NhlRightRailParams>;
   /** NHL api-web (game feed) — roster. `GET https://api-web.nhle.com/v1/roster/{team}/{season}` */
@@ -22145,13 +22285,13 @@ export interface NhlWrappers {
   /** NHL EDGE (player tracking) — goalie 5v5 detail. `GET https://api-web.nhle.com/v1/edge/goalie-5v5-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeGoalie5v5Detail: Wrapper<NhlEdgeGoalie5v5DetailRow[], NhlEdgeGoalie5v5DetailParams>;
   /** NHL EDGE (player tracking) — goalie 5v5 top 10. `GET https://api-web.nhle.com/v1/edge/goalie-5v5-top-10/{sort_by}/{season}/{game_type}` */
-  nhlEdgeGoalie5v5Top10: Wrapper<Row[], NhlEdgeGoalie5v5Top10Params>;
+  nhlEdgeGoalie5v5Top10: Wrapper<NhlEdgeGoalie5v5Top10Row[], NhlEdgeGoalie5v5Top10Params>;
   /** NHL EDGE (player tracking) — goalie comparison. `GET https://api-web.nhle.com/v1/edge/goalie-comparison/{player_id}/{season}/{game_type}` */
   nhlEdgeGoalieComparison: Wrapper<NhlEdgeGoalieComparisonRow[], NhlEdgeGoalieComparisonParams>;
   /** NHL EDGE (player tracking) — goalie detail. `GET https://api-web.nhle.com/v1/edge/goalie-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeGoalieDetail: Wrapper<NhlEdgeGoalieDetailRow[], NhlEdgeGoalieDetailParams>;
   /** NHL EDGE (player tracking) — goalie edge save pctg top 10. `GET https://api-web.nhle.com/v1/edge/goalie-edge-save-pctg-top-10/{sort_by}/{season}/{game_type}` */
-  nhlEdgeGoalieEdgeSavePctgTop10: Wrapper<Row[], NhlEdgeGoalieEdgeSavePctgTop10Params>;
+  nhlEdgeGoalieEdgeSavePctgTop10: Wrapper<NhlEdgeGoalieEdgeSavePctgTop10Row[], NhlEdgeGoalieEdgeSavePctgTop10Params>;
   /** NHL EDGE (player tracking) — goalie landing. `GET https://api-web.nhle.com/v1/edge/goalie-landing/{season}/{game_type}` */
   nhlEdgeGoalieLanding: Wrapper<NhlEdgeGoalieLandingRow[], NhlEdgeGoalieLandingParams>;
   /** NHL EDGE (player tracking) — goalie save percentage detail. `GET https://api-web.nhle.com/v1/edge/goalie-save-percentage-detail/{player_id}/{season}/{game_type}` */
@@ -22159,33 +22299,33 @@ export interface NhlWrappers {
   /** NHL EDGE (player tracking) — goalie shot location detail. `GET https://api-web.nhle.com/v1/edge/goalie-shot-location-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeGoalieShotLocationDetail: Wrapper<NhlEdgeGoalieShotLocationDetailRow[], NhlEdgeGoalieShotLocationDetailParams>;
   /** NHL EDGE (player tracking) — goalie shot location top 10. `GET https://api-web.nhle.com/v1/edge/goalie-shot-location-top-10/{category}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeGoalieShotLocationTop10: Wrapper<Row[], NhlEdgeGoalieShotLocationTop10Params>;
+  nhlEdgeGoalieShotLocationTop10: Wrapper<NhlEdgeGoalieShotLocationTop10Row[], NhlEdgeGoalieShotLocationTop10Params>;
   /** NHL EDGE (player tracking) — skater comparison. `GET https://api-web.nhle.com/v1/edge/skater-comparison/{player_id}/{season}/{game_type}` */
   nhlEdgeSkaterComparison: Wrapper<NhlEdgeSkaterComparisonRow[], NhlEdgeSkaterComparisonParams>;
   /** NHL EDGE (player tracking) — skater detail. `GET https://api-web.nhle.com/v1/edge/skater-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeSkaterDetail: Wrapper<NhlEdgeSkaterDetailRow[], NhlEdgeSkaterDetailParams>;
   /** NHL EDGE (player tracking) — skater distance top 10. `GET https://api-web.nhle.com/v1/edge/skater-distance-top-10/{positions}/{strength}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeSkaterDistanceTop10: Wrapper<Row[], NhlEdgeSkaterDistanceTop10Params>;
+  nhlEdgeSkaterDistanceTop10: Wrapper<NhlEdgeSkaterDistanceTop10Row[], NhlEdgeSkaterDistanceTop10Params>;
   /** NHL EDGE (player tracking) — skater landing. `GET https://api-web.nhle.com/v1/edge/skater-landing/{season}/{game_type}` */
   nhlEdgeSkaterLanding: Wrapper<NhlEdgeSkaterLandingRow[], NhlEdgeSkaterLandingParams>;
   /** NHL EDGE (player tracking) — skater shot location detail. `GET https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeSkaterShotLocationDetail: Wrapper<NhlEdgeSkaterShotLocationDetailRow[], NhlEdgeSkaterShotLocationDetailParams>;
   /** NHL EDGE (player tracking) — skater shot location top 10. `GET https://api-web.nhle.com/v1/edge/skater-shot-location-top-10/{position}/{category}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeSkaterShotLocationTop10: Wrapper<Row[], NhlEdgeSkaterShotLocationTop10Params>;
+  nhlEdgeSkaterShotLocationTop10: Wrapper<NhlEdgeSkaterShotLocationTop10Row[], NhlEdgeSkaterShotLocationTop10Params>;
   /** NHL EDGE (player tracking) — skater shot speed detail. `GET https://api-web.nhle.com/v1/edge/skater-shot-speed-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeSkaterShotSpeedDetail: Wrapper<NhlEdgeSkaterShotSpeedDetailRow[], NhlEdgeSkaterShotSpeedDetailParams>;
   /** NHL EDGE (player tracking) — skater shot speed top 10. `GET https://api-web.nhle.com/v1/edge/skater-shot-speed-top-10/{positions}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeSkaterShotSpeedTop10: Wrapper<Row[], NhlEdgeSkaterShotSpeedTop10Params>;
+  nhlEdgeSkaterShotSpeedTop10: Wrapper<NhlEdgeSkaterShotSpeedTop10Row[], NhlEdgeSkaterShotSpeedTop10Params>;
   /** NHL EDGE (player tracking) — skater skating distance detail. `GET https://api-web.nhle.com/v1/edge/skater-skating-distance-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeSkaterSkatingDistanceDetail: Wrapper<NhlEdgeSkaterSkatingDistanceDetailRow[], NhlEdgeSkaterSkatingDistanceDetailParams>;
   /** NHL EDGE (player tracking) — skater skating speed detail. `GET https://api-web.nhle.com/v1/edge/skater-skating-speed-detail/{player_id}/{season}/{game_type}` */
   nhlEdgeSkaterSkatingSpeedDetail: Wrapper<NhlEdgeSkaterSkatingSpeedDetailRow[], NhlEdgeSkaterSkatingSpeedDetailParams>;
   /** NHL EDGE (player tracking) — skater speed top 10. `GET https://api-web.nhle.com/v1/edge/skater-speed-top-10/{positions}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeSkaterSpeedTop10: Wrapper<Row[], NhlEdgeSkaterSpeedTop10Params>;
+  nhlEdgeSkaterSpeedTop10: Wrapper<NhlEdgeSkaterSpeedTop10Row[], NhlEdgeSkaterSpeedTop10Params>;
   /** NHL EDGE (player tracking) — skater zone time. `GET https://api-web.nhle.com/v1/edge/skater-zone-time/{player_id}/{season}/{game_type}` */
   nhlEdgeSkaterZoneTime: Wrapper<NhlEdgeSkaterZoneTimeRow[], NhlEdgeSkaterZoneTimeParams>;
   /** NHL EDGE (player tracking) — skater zone time top 10. `GET https://api-web.nhle.com/v1/edge/skater-zone-time-top-10/{positions}/{strength}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeSkaterZoneTimeTop10: Wrapper<Row[], NhlEdgeSkaterZoneTimeTop10Params>;
+  nhlEdgeSkaterZoneTimeTop10: Wrapper<NhlEdgeSkaterZoneTimeTop10Row[], NhlEdgeSkaterZoneTimeTop10Params>;
   /** NHL EDGE (player tracking) — team detail. `GET https://api-web.nhle.com/v1/edge/team-detail/{team_id}/{season}/{game_type}` */
   nhlEdgeTeamDetail: Wrapper<NhlEdgeTeamDetailRow[], NhlEdgeTeamDetailParams>;
   /** NHL EDGE (player tracking) — team landing. `GET https://api-web.nhle.com/v1/edge/team-landing/{season}/{game_type}` */
@@ -22193,21 +22333,21 @@ export interface NhlWrappers {
   /** NHL EDGE (player tracking) — team shot location detail. `GET https://api-web.nhle.com/v1/edge/team-shot-location-detail/{team_id}/{season}/{game_type}` */
   nhlEdgeTeamShotLocationDetail: Wrapper<NhlEdgeTeamShotLocationDetailRow[], NhlEdgeTeamShotLocationDetailParams>;
   /** NHL EDGE (player tracking) — team shot location top 10. `GET https://api-web.nhle.com/v1/edge/team-shot-location-top-10/{position}/{category}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeTeamShotLocationTop10: Wrapper<Row[], NhlEdgeTeamShotLocationTop10Params>;
+  nhlEdgeTeamShotLocationTop10: Wrapper<NhlEdgeTeamShotLocationTop10Row[], NhlEdgeTeamShotLocationTop10Params>;
   /** NHL EDGE (player tracking) — team shot speed detail. `GET https://api-web.nhle.com/v1/edge/team-shot-speed-detail/{team_id}/{season}/{game_type}` */
   nhlEdgeTeamShotSpeedDetail: Wrapper<NhlEdgeTeamShotSpeedDetailRow[], NhlEdgeTeamShotSpeedDetailParams>;
   /** NHL EDGE (player tracking) — team skating distance detail. `GET https://api-web.nhle.com/v1/edge/team-skating-distance-detail/{team_id}/{season}/{game_type}` */
   nhlEdgeTeamSkatingDistanceDetail: Wrapper<unknown, NhlEdgeTeamSkatingDistanceDetailParams>;
   /** NHL EDGE (player tracking) — team skating distance top 10. `GET https://api-web.nhle.com/v1/edge/team-skating-distance-top-10/{positions}/{strength}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeTeamSkatingDistanceTop10: Wrapper<Row[], NhlEdgeTeamSkatingDistanceTop10Params>;
+  nhlEdgeTeamSkatingDistanceTop10: Wrapper<NhlEdgeTeamSkatingDistanceTop10Row[], NhlEdgeTeamSkatingDistanceTop10Params>;
   /** NHL EDGE (player tracking) — team skating speed detail. `GET https://api-web.nhle.com/v1/edge/team-skating-speed-detail/{team_id}/{season}/{game_type}` */
   nhlEdgeTeamSkatingSpeedDetail: Wrapper<unknown, NhlEdgeTeamSkatingSpeedDetailParams>;
   /** NHL EDGE (player tracking) — team skating speed top 10. `GET https://api-web.nhle.com/v1/edge/team-skating-speed-top-10/{positions}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeTeamSkatingSpeedTop10: Wrapper<Row[], NhlEdgeTeamSkatingSpeedTop10Params>;
+  nhlEdgeTeamSkatingSpeedTop10: Wrapper<NhlEdgeTeamSkatingSpeedTop10Row[], NhlEdgeTeamSkatingSpeedTop10Params>;
   /** NHL EDGE (player tracking) — team zone time details. `GET https://api-web.nhle.com/v1/edge/team-zone-time-details/{team_id}/{season}/{game_type}` */
   nhlEdgeTeamZoneTimeDetails: Wrapper<NhlEdgeTeamZoneTimeDetailsRow[], NhlEdgeTeamZoneTimeDetailsParams>;
   /** NHL EDGE (player tracking) — team zone time top 10. `GET https://api-web.nhle.com/v1/edge/team-zone-time-top-10/{strength}/{sort_by}/{season}/{game_type}` */
-  nhlEdgeTeamZoneTimeTop10: Wrapper<Row[], NhlEdgeTeamZoneTimeTop10Params>;
+  nhlEdgeTeamZoneTimeTop10: Wrapper<NhlEdgeTeamZoneTimeTop10Row[], NhlEdgeTeamZoneTimeTop10Params>;
   /** NHL api-web (game feed) — goalie leaders. `GET https://api-web.nhle.com/v1/goalie-stats-leaders/{season}/{game_type}` */
   nhlGoalieLeaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
   /** NHL api-web (game feed) — landing. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/landing` */
@@ -22321,7 +22461,7 @@ export interface NhlWrappers {
   /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: 'points' }` is ignored). */
   nhlRecordsSkaterCareerLeaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams>;
   /** NHL Records — skater career stats. `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season` */
-  nhlRecordsSkaterCareerStats: Wrapper<Row[], NhlRecordsSkaterCareerStatsParams>;
+  nhlRecordsSkaterCareerStats: Wrapper<NhlRecordsSkaterCareerStatsRow[], NhlRecordsSkaterCareerStatsParams>;
   /** NHL api-web (game feed) — right rail. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/right-rail` */
   nhlRightRail: SectionedWrapper<NhlApiWebRightRailSeasonSeriesRow[], NhlApiWebRightRailTables, NhlRightRailParams>;
   /** NHL api-web (game feed) — roster. `GET https://api-web.nhle.com/v1/roster/{team}/{season}` */
@@ -23033,7 +23173,7 @@ export interface NwslWrappers {
   /** NWSL (StatsPerform SDP) — match lineups. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matches/{match_id}/lineups` */
   nwsl_match_lineups: SectionedWrapper<NwslApiMatchLineupsPlayersRow[], NwslApiMatchLineupsTables, NwslMatchLineupsParams>;
   /** NWSL (StatsPerform SDP) — matchdays. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matchdays` */
-  nwsl_matchdays: Wrapper<Row[], NwslMatchdaysParams>;
+  nwsl_matchdays: Wrapper<NwslApiMatchdaysRow[], NwslMatchdaysParams>;
   /** NWSL (StatsPerform SDP) — player stats. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/stats/players` */
   nwsl_player_stats: Wrapper<NwslApiPlayerStatsRow[], NwslPlayerStatsParams>;
   /** NWSL (StatsPerform SDP) — season matches. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/multipleSeasonMatches` */
@@ -23049,7 +23189,7 @@ export interface NwslWrappers {
   /** NWSL (StatsPerform SDP) — competitions. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/competitions` */
   nwslCompetitions: Wrapper<NwslApiCompetitionsRow[], NwslCompetitionsParams>;
   /** NWSL (StatsPerform SDP) — matchdays. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matchdays` */
-  nwslMatchdays: Wrapper<Row[], NwslMatchdaysParams>;
+  nwslMatchdays: Wrapper<NwslApiMatchdaysRow[], NwslMatchdaysParams>;
   /** NWSL (StatsPerform SDP) — match lineups. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matches/{match_id}/lineups` */
   nwslMatchLineups: SectionedWrapper<NwslApiMatchLineupsPlayersRow[], NwslApiMatchLineupsTables, NwslMatchLineupsParams>;
   /** NWSL (StatsPerform SDP) — player stats. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/stats/players` */
@@ -24033,7 +24173,7 @@ export interface OlympicsWbkWrappers {
 /** The generated wrappers of `sdv.on3` (and their deprecated pre-v4 names). */
 export interface On3Wrappers {
   /** On3 Recruit Database — coaches history. `GET https://api.on3.com/public/rdb/v1/coaches/{person_key}/history` */
-  on3_coaches_history: Wrapper<Row[], On3CoachesHistoryParams>;
+  on3_coaches_history: Wrapper<On3CoachesHistoryRow[], On3CoachesHistoryParams>;
   /** On3 Recruit Database — coaches profile. `GET https://api.on3.com/public/rdb/v1/coaches/{person_key}/profile` */
   on3_coaches_profile: Wrapper<Row[], On3CoachesProfileParams>;
   /** On3 Recruit Database — collective groups. `GET https://api.on3.com/public/rdb/v1/collective-groups` */
@@ -24189,7 +24329,7 @@ export interface On3Wrappers {
   /** On3 Recruit Database — videos video key. `GET https://api.on3.com/public/rdb/v1/videos/{video_key}` */
   on3_videos_video_key: Wrapper<Row[], On3VideosVideoKeyParams>;
   /** On3 Recruit Database — coaches history. `GET https://api.on3.com/public/rdb/v1/coaches/{person_key}/history` */
-  on3CoachesHistory: Wrapper<Row[], On3CoachesHistoryParams>;
+  on3CoachesHistory: Wrapper<On3CoachesHistoryRow[], On3CoachesHistoryParams>;
   /** On3 Recruit Database — coaches profile. `GET https://api.on3.com/public/rdb/v1/coaches/{person_key}/profile` */
   on3CoachesProfile: Wrapper<Row[], On3CoachesProfileParams>;
   /** On3 Recruit Database — collective groups. `GET https://api.on3.com/public/rdb/v1/collective-groups` */
@@ -26347,33 +26487,33 @@ export interface Sports247Wrappers {
   /** 247Sports RDB — recruits. `GET https://ipa.247sports.com/rdb/v1/recruits/` */
   sports247_recruits: Wrapper<Sports247Sports247RecruitsRow[], Sports247RecruitsParams>;
   /** 247Sports site pages — coach. `GET https://247sports.com/Coach/{key}.json` */
-  sports247_site_pages_coach: Wrapper<Row[], Sports247SitePagesCoachParams>;
+  sports247_site_pages_coach: Wrapper<Sports247SitePagesSports247SitePagesCoachRow[], Sports247SitePagesCoachParams>;
   /** 247Sports site pages — coach alma mater. `GET https://247sports.com/Coach/{key}/AlmaMater.json` */
   sports247_site_pages_coach_alma_mater: Wrapper<Row[], Sports247SitePagesCoachAlmaMaterParams>;
   /** 247Sports site pages — coach hometown. `GET https://247sports.com/Coach/{key}/Hometown.json` */
-  sports247_site_pages_coach_hometown: Wrapper<Row[], Sports247SitePagesCoachHometownParams>;
+  sports247_site_pages_coach_hometown: Wrapper<Sports247SitePagesCoachHometownRow[], Sports247SitePagesCoachHometownParams>;
   /** 247Sports site pages — coach ranking. `GET https://247sports.com/CoachRanking/{key}.json` */
-  sports247_site_pages_coach_ranking: Wrapper<Row[], Sports247SitePagesCoachRankingParams>;
+  sports247_site_pages_coach_ranking: Wrapper<Sports247SitePagesSports247SitePagesCoachRankingRow[], Sports247SitePagesCoachRankingParams>;
   /** 247Sports site pages — coach rankings. `GET https://247sports.com/Coach/{key}/CoachRankings.json` */
   sports247_site_pages_coach_rankings: Wrapper<Row[], Sports247SitePagesCoachRankingsParams>;
   /** 247Sports site pages — event. `GET https://247sports.com/Event/{slug}.json` */
-  sports247_site_pages_event: Wrapper<Row[], Sports247SitePagesEventParams>;
+  sports247_site_pages_event: Wrapper<Sports247SitePagesSports247SitePagesEventRow[], Sports247SitePagesEventParams>;
   /** 247Sports site pages — institution. `GET https://247sports.com/Institution/{key}.json` */
   sports247_site_pages_institution: Wrapper<Row[], Sports247SitePagesInstitutionParams>;
   /** 247Sports site pages — institution list. `GET https://247sports.com/Institution.json` */
-  sports247_site_pages_institution_list: Wrapper<Row[], Sports247SitePagesInstitutionListParams>;
+  sports247_site_pages_institution_list: Wrapper<Sports247SitePagesSports247SitePagesInstitutionRow[], Sports247SitePagesInstitutionListParams>;
   /** 247Sports site pages — institution location. `GET https://247sports.com/Institution/{key}/Location.json` */
-  sports247_site_pages_institution_location: Wrapper<Row[], Sports247SitePagesInstitutionLocationParams>;
+  sports247_site_pages_institution_location: Wrapper<Sports247SitePagesInstitutionLocationRow[], Sports247SitePagesInstitutionLocationParams>;
   /** 247Sports site pages — institution timeline events. `GET https://247sports.com/college/{school_slug}/Institution/{key}/TimelineEvents.json` */
-  sports247_site_pages_institution_timeline_events: Wrapper<Row[], Sports247SitePagesInstitutionTimelineEventsParams>;
+  sports247_site_pages_institution_timeline_events: Wrapper<Sports247SitePagesSports247SitePagesTimelineEventRow[], Sports247SitePagesInstitutionTimelineEventsParams>;
   /** 247Sports site pages — league draft picks. `GET https://247sports.com/League/{league_slug}/DraftPicks/ConfigureEmbed/.json` */
-  sports247_site_pages_league_draft_picks: Wrapper<Row[], Sports247SitePagesLeagueDraftPicksParams>;
+  sports247_site_pages_league_draft_picks: Wrapper<Sports247SitePagesSports247SitePagesDraftPickRow[], Sports247SitePagesLeagueDraftPicksParams>;
   /** 247Sports site pages — league institutions. `GET https://247sports.com/League/{league_id}/Institutions.json` */
   sports247_site_pages_league_institutions: Wrapper<Row[], Sports247SitePagesLeagueInstitutionsParams>;
   /** 247Sports site pages — page feeds. `GET https://247sports.com/Page/{page_id}/Feeds.json` */
-  sports247_site_pages_page_feeds: Wrapper<Row[], Sports247SitePagesPageFeedsParams>;
+  sports247_site_pages_page_feeds: Wrapper<Sports247SitePagesSports247SitePagesFeedRow[], Sports247SitePagesPageFeedsParams>;
   /** 247Sports site pages — player. `GET https://247sports.com/Player/{key}.json` */
-  sports247_site_pages_player: Wrapper<Row[], Sports247SitePagesPlayerParams>;
+  sports247_site_pages_player: Wrapper<Sports247SitePagesPlayerRow[], Sports247SitePagesPlayerParams>;
   /** 247Sports site pages — player current institution. `GET https://247sports.com/Player/{key}/CurrentPlayerInstitution.json` */
   sports247_site_pages_player_current_institution: Wrapper<Row[], Sports247SitePagesPlayerCurrentInstitutionParams>;
   /** 247Sports site pages — player high school. `GET https://247sports.com/Player/{key}/PlayerHighSchool.json` */
@@ -26381,21 +26521,21 @@ export interface Sports247Wrappers {
   /** 247Sports site pages — player institution. `GET https://247sports.com/PlayerInstitution/{key}.json` */
   sports247_site_pages_player_institution: Wrapper<Row[], Sports247SitePagesPlayerInstitutionParams>;
   /** 247Sports site pages — player institution evaluation. `GET https://247sports.com/PlayerInstitutionEvaluation/{key}.json` */
-  sports247_site_pages_player_institution_evaluation: Wrapper<Row[], Sports247SitePagesPlayerInstitutionEvaluationParams>;
+  sports247_site_pages_player_institution_evaluation: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionEvaluationRow[], Sports247SitePagesPlayerInstitutionEvaluationParams>;
   /** 247Sports site pages — player primary sport. `GET https://247sports.com/Player/{key}/PrimaryPlayerSport.json` */
   sports247_site_pages_player_primary_sport: Wrapper<Row[], Sports247SitePagesPlayerPrimarySportParams>;
   /** 247Sports site pages — player search. `GET https://247sports.com/Player.json` */
-  sports247_site_pages_player_search: Wrapper<Row[], Sports247SitePagesPlayerSearchParams>;
+  sports247_site_pages_player_search: Wrapper<Sports247SitePagesPlayerSearchRow[], Sports247SitePagesPlayerSearchParams>;
   /** 247Sports site pages — playersport. `GET https://247sports.com/playersport/{key}.json` */
   sports247_site_pages_playersport: Wrapper<Row[], Sports247SitePagesPlayersportParams>;
   /** 247Sports site pages — playersport institution. `GET https://247sports.com/PlayerSport/{key}/PlayerInstitution.json` */
-  sports247_site_pages_playersport_institution: Wrapper<Row[], Sports247SitePagesPlayersportInstitutionParams>;
+  sports247_site_pages_playersport_institution: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionRow[], Sports247SitePagesPlayersportInstitutionParams>;
   /** 247Sports site pages — playersport rank history. `GET https://247sports.com/PlayerSport/{key}/RecruitRankHistory.json` */
   sports247_site_pages_playersport_rank_history: Wrapper<Row[], Sports247SitePagesPlayersportRankHistoryParams>;
   /** 247Sports site pages — position rankings. `GET https://247sports.com/Position/{key}/playersportrankings.json` */
   sports247_site_pages_position_rankings: Wrapper<Row[], Sports247SitePagesPositionRankingsParams>;
   /** 247Sports site pages — recruit interest. `GET https://247sports.com/RecruitInterest/{key}.json` */
-  sports247_site_pages_recruit_interest: Wrapper<Row[], Sports247SitePagesRecruitInterestParams>;
+  sports247_site_pages_recruit_interest: Wrapper<Sports247SitePagesRecruitInterestRow[], Sports247SitePagesRecruitInterestParams>;
   /** 247Sports site pages — recruitment final choice. `GET https://247sports.com/Recruitment/{key}/FinalChoice.json` */
   sports247_site_pages_recruitment_final_choice: Wrapper<Row[], Sports247SitePagesRecruitmentFinalChoiceParams>;
   /** 247Sports site pages — recruitment institution. `GET https://247sports.com/Recruitment/{key}/Institution.json` */
@@ -26407,13 +26547,13 @@ export interface Sports247Wrappers {
   /** 247Sports site pages — recruitment player sport. `GET https://247sports.com/Recruitment/{key}/PlayerSport.json` */
   sports247_site_pages_recruitment_player_sport: Wrapper<Row[], Sports247SitePagesRecruitmentPlayerSportParams>;
   /** 247Sports site pages — season current expert predictions. `GET https://247sports.com/Season/{season}/CurrentExpertPredictions.json` */
-  sports247_site_pages_season_current_expert_predictions: Wrapper<Row[], Sports247SitePagesSeasonCurrentExpertPredictionsParams>;
+  sports247_site_pages_season_current_expert_predictions: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionPredictionRow[], Sports247SitePagesSeasonCurrentExpertPredictionsParams>;
   /** 247Sports site pages — season recruit interest events. `GET https://247sports.com/Season/{season}/RecruitInterestEvents.json` */
-  sports247_site_pages_season_recruit_interest_events: Wrapper<Row[], Sports247SitePagesSeasonRecruitInterestEventsParams>;
+  sports247_site_pages_season_recruit_interest_events: Wrapper<Sports247SitePagesSports247SitePagesRecruitInterestEventRow[], Sports247SitePagesSeasonRecruitInterestEventsParams>;
   /** 247Sports site pages — season recruit interests. `GET https://247sports.com/Season/{season}/RecruitInterests.json` */
-  sports247_site_pages_season_recruit_interests: Wrapper<Row[], Sports247SitePagesSeasonRecruitInterestsParams>;
+  sports247_site_pages_season_recruit_interests: Wrapper<Sports247SitePagesSeasonRecruitInterestsRow[], Sports247SitePagesSeasonRecruitInterestsParams>;
   /** 247Sports site pages — season recruits. `GET https://247sports.com/Season/{season}/Recruits.json` */
-  sports247_site_pages_season_recruits: Wrapper<Row[], Sports247SitePagesSeasonRecruitsParams>;
+  sports247_site_pages_season_recruits: Wrapper<Sports247SitePagesSports247SitePagesRecruitRow[], Sports247SitePagesSeasonRecruitsParams>;
   /** 247Sports site pages — season roster embed. `GET https://247sports.com/Season/{season}/Roster/Embed.json` */
   sports247_site_pages_season_roster_embed: Wrapper<Row[], Sports247SitePagesSeasonRosterEmbedParams>;
   /** 247Sports RDB — sport years. `GET https://ipa.247sports.com/rdb/v1/sports/{sport_key}/year/` */
@@ -26441,33 +26581,33 @@ export interface Sports247Wrappers {
   /** 247Sports RDB — recruits. `GET https://ipa.247sports.com/rdb/v1/recruits/` */
   sports247Recruits: Wrapper<Sports247Sports247RecruitsRow[], Sports247RecruitsParams>;
   /** 247Sports site pages — coach. `GET https://247sports.com/Coach/{key}.json` */
-  sports247SitePagesCoach: Wrapper<Row[], Sports247SitePagesCoachParams>;
+  sports247SitePagesCoach: Wrapper<Sports247SitePagesSports247SitePagesCoachRow[], Sports247SitePagesCoachParams>;
   /** 247Sports site pages — coach alma mater. `GET https://247sports.com/Coach/{key}/AlmaMater.json` */
   sports247SitePagesCoachAlmaMater: Wrapper<Row[], Sports247SitePagesCoachAlmaMaterParams>;
   /** 247Sports site pages — coach hometown. `GET https://247sports.com/Coach/{key}/Hometown.json` */
-  sports247SitePagesCoachHometown: Wrapper<Row[], Sports247SitePagesCoachHometownParams>;
+  sports247SitePagesCoachHometown: Wrapper<Sports247SitePagesCoachHometownRow[], Sports247SitePagesCoachHometownParams>;
   /** 247Sports site pages — coach ranking. `GET https://247sports.com/CoachRanking/{key}.json` */
-  sports247SitePagesCoachRanking: Wrapper<Row[], Sports247SitePagesCoachRankingParams>;
+  sports247SitePagesCoachRanking: Wrapper<Sports247SitePagesSports247SitePagesCoachRankingRow[], Sports247SitePagesCoachRankingParams>;
   /** 247Sports site pages — coach rankings. `GET https://247sports.com/Coach/{key}/CoachRankings.json` */
   sports247SitePagesCoachRankings: Wrapper<Row[], Sports247SitePagesCoachRankingsParams>;
   /** 247Sports site pages — event. `GET https://247sports.com/Event/{slug}.json` */
-  sports247SitePagesEvent: Wrapper<Row[], Sports247SitePagesEventParams>;
+  sports247SitePagesEvent: Wrapper<Sports247SitePagesSports247SitePagesEventRow[], Sports247SitePagesEventParams>;
   /** 247Sports site pages — institution. `GET https://247sports.com/Institution/{key}.json` */
   sports247SitePagesInstitution: Wrapper<Row[], Sports247SitePagesInstitutionParams>;
   /** 247Sports site pages — institution list. `GET https://247sports.com/Institution.json` */
-  sports247SitePagesInstitutionList: Wrapper<Row[], Sports247SitePagesInstitutionListParams>;
+  sports247SitePagesInstitutionList: Wrapper<Sports247SitePagesSports247SitePagesInstitutionRow[], Sports247SitePagesInstitutionListParams>;
   /** 247Sports site pages — institution location. `GET https://247sports.com/Institution/{key}/Location.json` */
-  sports247SitePagesInstitutionLocation: Wrapper<Row[], Sports247SitePagesInstitutionLocationParams>;
+  sports247SitePagesInstitutionLocation: Wrapper<Sports247SitePagesInstitutionLocationRow[], Sports247SitePagesInstitutionLocationParams>;
   /** 247Sports site pages — institution timeline events. `GET https://247sports.com/college/{school_slug}/Institution/{key}/TimelineEvents.json` */
-  sports247SitePagesInstitutionTimelineEvents: Wrapper<Row[], Sports247SitePagesInstitutionTimelineEventsParams>;
+  sports247SitePagesInstitutionTimelineEvents: Wrapper<Sports247SitePagesSports247SitePagesTimelineEventRow[], Sports247SitePagesInstitutionTimelineEventsParams>;
   /** 247Sports site pages — league draft picks. `GET https://247sports.com/League/{league_slug}/DraftPicks/ConfigureEmbed/.json` */
-  sports247SitePagesLeagueDraftPicks: Wrapper<Row[], Sports247SitePagesLeagueDraftPicksParams>;
+  sports247SitePagesLeagueDraftPicks: Wrapper<Sports247SitePagesSports247SitePagesDraftPickRow[], Sports247SitePagesLeagueDraftPicksParams>;
   /** 247Sports site pages — league institutions. `GET https://247sports.com/League/{league_id}/Institutions.json` */
   sports247SitePagesLeagueInstitutions: Wrapper<Row[], Sports247SitePagesLeagueInstitutionsParams>;
   /** 247Sports site pages — page feeds. `GET https://247sports.com/Page/{page_id}/Feeds.json` */
-  sports247SitePagesPageFeeds: Wrapper<Row[], Sports247SitePagesPageFeedsParams>;
+  sports247SitePagesPageFeeds: Wrapper<Sports247SitePagesSports247SitePagesFeedRow[], Sports247SitePagesPageFeedsParams>;
   /** 247Sports site pages — player. `GET https://247sports.com/Player/{key}.json` */
-  sports247SitePagesPlayer: Wrapper<Row[], Sports247SitePagesPlayerParams>;
+  sports247SitePagesPlayer: Wrapper<Sports247SitePagesPlayerRow[], Sports247SitePagesPlayerParams>;
   /** 247Sports site pages — player current institution. `GET https://247sports.com/Player/{key}/CurrentPlayerInstitution.json` */
   sports247SitePagesPlayerCurrentInstitution: Wrapper<Row[], Sports247SitePagesPlayerCurrentInstitutionParams>;
   /** 247Sports site pages — player high school. `GET https://247sports.com/Player/{key}/PlayerHighSchool.json` */
@@ -26475,21 +26615,21 @@ export interface Sports247Wrappers {
   /** 247Sports site pages — player institution. `GET https://247sports.com/PlayerInstitution/{key}.json` */
   sports247SitePagesPlayerInstitution: Wrapper<Row[], Sports247SitePagesPlayerInstitutionParams>;
   /** 247Sports site pages — player institution evaluation. `GET https://247sports.com/PlayerInstitutionEvaluation/{key}.json` */
-  sports247SitePagesPlayerInstitutionEvaluation: Wrapper<Row[], Sports247SitePagesPlayerInstitutionEvaluationParams>;
+  sports247SitePagesPlayerInstitutionEvaluation: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionEvaluationRow[], Sports247SitePagesPlayerInstitutionEvaluationParams>;
   /** 247Sports site pages — player primary sport. `GET https://247sports.com/Player/{key}/PrimaryPlayerSport.json` */
   sports247SitePagesPlayerPrimarySport: Wrapper<Row[], Sports247SitePagesPlayerPrimarySportParams>;
   /** 247Sports site pages — player search. `GET https://247sports.com/Player.json` */
-  sports247SitePagesPlayerSearch: Wrapper<Row[], Sports247SitePagesPlayerSearchParams>;
+  sports247SitePagesPlayerSearch: Wrapper<Sports247SitePagesPlayerSearchRow[], Sports247SitePagesPlayerSearchParams>;
   /** 247Sports site pages — playersport. `GET https://247sports.com/playersport/{key}.json` */
   sports247SitePagesPlayersport: Wrapper<Row[], Sports247SitePagesPlayersportParams>;
   /** 247Sports site pages — playersport institution. `GET https://247sports.com/PlayerSport/{key}/PlayerInstitution.json` */
-  sports247SitePagesPlayersportInstitution: Wrapper<Row[], Sports247SitePagesPlayersportInstitutionParams>;
+  sports247SitePagesPlayersportInstitution: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionRow[], Sports247SitePagesPlayersportInstitutionParams>;
   /** 247Sports site pages — playersport rank history. `GET https://247sports.com/PlayerSport/{key}/RecruitRankHistory.json` */
   sports247SitePagesPlayersportRankHistory: Wrapper<Row[], Sports247SitePagesPlayersportRankHistoryParams>;
   /** 247Sports site pages — position rankings. `GET https://247sports.com/Position/{key}/playersportrankings.json` */
   sports247SitePagesPositionRankings: Wrapper<Row[], Sports247SitePagesPositionRankingsParams>;
   /** 247Sports site pages — recruit interest. `GET https://247sports.com/RecruitInterest/{key}.json` */
-  sports247SitePagesRecruitInterest: Wrapper<Row[], Sports247SitePagesRecruitInterestParams>;
+  sports247SitePagesRecruitInterest: Wrapper<Sports247SitePagesRecruitInterestRow[], Sports247SitePagesRecruitInterestParams>;
   /** 247Sports site pages — recruitment final choice. `GET https://247sports.com/Recruitment/{key}/FinalChoice.json` */
   sports247SitePagesRecruitmentFinalChoice: Wrapper<Row[], Sports247SitePagesRecruitmentFinalChoiceParams>;
   /** 247Sports site pages — recruitment institution. `GET https://247sports.com/Recruitment/{key}/Institution.json` */
@@ -26501,13 +26641,13 @@ export interface Sports247Wrappers {
   /** 247Sports site pages — recruitment player sport. `GET https://247sports.com/Recruitment/{key}/PlayerSport.json` */
   sports247SitePagesRecruitmentPlayerSport: Wrapper<Row[], Sports247SitePagesRecruitmentPlayerSportParams>;
   /** 247Sports site pages — season current expert predictions. `GET https://247sports.com/Season/{season}/CurrentExpertPredictions.json` */
-  sports247SitePagesSeasonCurrentExpertPredictions: Wrapper<Row[], Sports247SitePagesSeasonCurrentExpertPredictionsParams>;
+  sports247SitePagesSeasonCurrentExpertPredictions: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionPredictionRow[], Sports247SitePagesSeasonCurrentExpertPredictionsParams>;
   /** 247Sports site pages — season recruit interest events. `GET https://247sports.com/Season/{season}/RecruitInterestEvents.json` */
-  sports247SitePagesSeasonRecruitInterestEvents: Wrapper<Row[], Sports247SitePagesSeasonRecruitInterestEventsParams>;
+  sports247SitePagesSeasonRecruitInterestEvents: Wrapper<Sports247SitePagesSports247SitePagesRecruitInterestEventRow[], Sports247SitePagesSeasonRecruitInterestEventsParams>;
   /** 247Sports site pages — season recruit interests. `GET https://247sports.com/Season/{season}/RecruitInterests.json` */
-  sports247SitePagesSeasonRecruitInterests: Wrapper<Row[], Sports247SitePagesSeasonRecruitInterestsParams>;
+  sports247SitePagesSeasonRecruitInterests: Wrapper<Sports247SitePagesSeasonRecruitInterestsRow[], Sports247SitePagesSeasonRecruitInterestsParams>;
   /** 247Sports site pages — season recruits. `GET https://247sports.com/Season/{season}/Recruits.json` */
-  sports247SitePagesSeasonRecruits: Wrapper<Row[], Sports247SitePagesSeasonRecruitsParams>;
+  sports247SitePagesSeasonRecruits: Wrapper<Sports247SitePagesSports247SitePagesRecruitRow[], Sports247SitePagesSeasonRecruitsParams>;
   /** 247Sports site pages — season roster embed. `GET https://247sports.com/Season/{season}/Roster/Embed.json` */
   sports247SitePagesSeasonRosterEmbed: Wrapper<Row[], Sports247SitePagesSeasonRosterEmbedParams>;
   /** 247Sports RDB — sport years. `GET https://ipa.247sports.com/rdb/v1/sports/{sport_key}/year/` */
@@ -31707,7 +31847,7 @@ export interface WnbaWrappers {
   /** WNBA Stats API (stats.wnba.com) — playbyplayv2. `GET https://stats.wnba.com/stats/playbyplayv2` */
   wnba_stats_playbyplayv2: SectionedWrapper<WnbaStatsPlaybyplayv2Tables | Row[], WnbaStatsPlaybyplayv2Tables, WnbaStatsPlaybyplayv2Params>;
   /** WNBA Stats API (stats.wnba.com) — playbyplayv3. `GET https://stats.wnba.com/stats/playbyplayv3` */
-  wnba_stats_playbyplayv3: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsPlaybyplayv3Params>;
+  wnba_stats_playbyplayv3: SectionedWrapper<WnbaStatsPlaybyplayv3Row[] | ParsedTables, {}, WnbaStatsPlaybyplayv3Params>;
   /** WNBA Stats API (stats.wnba.com) — playerawards. `GET https://stats.wnba.com/stats/playerawards` */
   wnba_stats_playerawards: SectionedWrapper<WnbaStatsPlayerawardsRow[] | ParsedTables, {}, WnbaStatsPlayerawardsParams>;
   /** WNBA Stats API (stats.wnba.com) — playercareerbycollegerollup. `GET https://stats.wnba.com/stats/playercareerbycollegerollup` */
@@ -31933,7 +32073,7 @@ export interface WnbaWrappers {
   /** WNBA Stats API (stats.wnba.com) — playbyplayv2. `GET https://stats.wnba.com/stats/playbyplayv2` */
   wnbaStatsPlaybyplayv2: SectionedWrapper<WnbaStatsPlaybyplayv2Tables | Row[], WnbaStatsPlaybyplayv2Tables, WnbaStatsPlaybyplayv2Params>;
   /** WNBA Stats API (stats.wnba.com) — playbyplayv3. `GET https://stats.wnba.com/stats/playbyplayv3` */
-  wnbaStatsPlaybyplayv3: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsPlaybyplayv3Params>;
+  wnbaStatsPlaybyplayv3: SectionedWrapper<WnbaStatsPlaybyplayv3Row[] | ParsedTables, {}, WnbaStatsPlaybyplayv3Params>;
   /** WNBA Stats API (stats.wnba.com) — playerawards. `GET https://stats.wnba.com/stats/playerawards` */
   wnbaStatsPlayerawards: SectionedWrapper<WnbaStatsPlayerawardsRow[] | ParsedTables, {}, WnbaStatsPlayerawardsParams>;
   /** WNBA Stats API (stats.wnba.com) — playercareerbycollegerollup. `GET https://stats.wnba.com/stats/playercareerbycollegerollup` */

@@ -1,0 +1,98 @@
+{
+  "field_goal_summary": {
+    "subject": {
+      "eligible": "field_goals",
+      "grade_keys": [
+        "fgep_kicker"
+      ],
+      "league_id": 1,
+      "player_id": 82583,
+      "roster": "special",
+      "season": 2022,
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    },
+    "week_totals": [
+      {
+        "fifty_attempts": 1,
+        "fifty_made": 1,
+        "fifty_percent": 100,
+        "forty_attempts": 0,
+        "forty_made": 0,
+        "forty_percent": null,
+        "franchise_id": 7,
+        "grades_fgep_kicker": 53.2,
+        "league_id": 1,
+        "one_attempts": 0,
+        "one_made": 0,
+        "one_percent": null,
+        "pat_attempts": 1,
+        "pat_made": 0,
+        "pat_percent": 0,
+        "player_game_count": 1,
+        "season": 2022,
+        "season_id": 2022,
+        "team_name": "CIN",
+        "thirty_attempts": 0,
+        "thirty_made": 0,
+        "thirty_percent": null,
+        "total_attempts": 3,
+        "total_made": 2,
+        "total_percent": 66.7,
+        "twenty_attempts": 2,
+        "twenty_made": 1,
+        "twenty_percent": 50
+      }
+    ],
+    "weeks": [
+      {
+        "game": {
+          "away_franchise_id": 25,
+          "away_team_name": "PIT",
+          "game_id": 23108,
+          "home_franchise_id": 7,
+          "home_team_name": "CIN",
+          "player_franchise_id": 7,
+          "position": "K",
+          "status": "P",
+          "week": 1
+        },
+        "twenty_attempts": 2,
+        "game_id": 23108,
+        "pat_percent": 0,
+        "week": 1,
+        "status": "P",
+        "forty_made": 0,
+        "fifty_percent": 100,
+        "total_made": 2,
+        "jersey_number": "02",
+        "away_team_name": "PIT",
+        "one_made": 0,
+        "fifty_attempts": 1,
+        "forty_attempts": 0,
+        "thirty_percent": null,
+        "total_attempts": 3,
+        "pat_attempts": 1,
+        "player_franchise_id": 7,
+        "twenty_made": 1,
+        "one_attempts": 0,
+        "grades_fgep_kicker": 53.2,
+        "thirty_attempts": 0,
+        "pat_made": 0,
+        "one_percent": null,
+        "total_percent": 66.7,
+        "position": "K",
+        "twenty_percent": 50,
+        "away_franchise_id": 25,
+        "forty_percent": null,
+        "fifty_made": 1,
+        "thirty_made": 0,
+        "home_franchise_id": 7,
+        "home_team_name": "CIN",
+        "player_id": 82583
+      }
+    ]
+  }
+}

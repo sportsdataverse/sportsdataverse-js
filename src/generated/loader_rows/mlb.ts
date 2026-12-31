@@ -709,7 +709,7 @@ export interface LoadNcaaBaseballPbpRow {
   batting?: string | null;
   /** Name of the team in the field on the play. `String` */
   fielding?: string | null;
-  /** Sequence number of the play within the game. `Int64` */
+  /** Sequence number of the play within the game. It can skip numbers (2019-2023, most often in 2021-2023), because rows that only gave an inning's totals are left out, so don't use it to count plays. `Int64` */
   play_number?: number | bigint | null;
   /** `Int64` */
   score_away?: number | bigint | null;
@@ -939,7 +939,7 @@ export interface LoadNcaaBaseballTeamStatsRow {
 export interface LoadNcaaBaseballPlayerStatsRow {
   /** NCAA contest identifier for the game the row belongs to, the same id as `game_key`. `String` (an id) */
   contest_id?: string | null;
-  /** Unique ESPN team identifier. `String` (an id) */
+  /** stats.ncaa.org id of the team that season, as in load_ncaa_baseball_rosters() (which lacks some lower-division opponents); null for an opponent outside the NCAA. `String` (an id) */
   team_id?: string | null;
   /** Jersey number. `String` */
   number?: string | null;
@@ -1055,6 +1055,10 @@ export interface LoadNcaaBaseballPlayerStatsRow {
   sbapct?: string | null;
   /** Season year. `Int64` */
   season?: number | bigint | null;
+  /** School name as the box page writes it. `String` */
+  team?: string | null;
+  /** stats.ncaa.org id of the player that season, as in load_ncaa_baseball_rosters(); null on a team's total row, where name is the school. `String` (an id) */
+  player_id?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

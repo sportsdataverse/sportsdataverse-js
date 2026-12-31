@@ -46,7 +46,7 @@
 # A family with an overlay/<family>.yaml gets it merged on top.
 source:
   repo: sportsdataverse/sportsdataverse-py
-  ref: 22e0d82e802a3c459563a4f01de827145c26b249
+  ref: b388f4e6089851333772a596040aade81434f306
 
 # Copied verbatim (no transform, not generated here).
 # espn_rename_map.yaml: sdv-py's curated ESPN renames, read by generate.mjs.
@@ -343,6 +343,10 @@ families:
     # (parse_pff_report / parse_pff_player_detail / parse_pff_v2_table), so py's
     # returns schemas describe the JS output. Runtime: src/core/pff_api_runtime.ts.
     schema_compatible: true
+    # Both languages return several tables here ({name: rows}); py's schemas
+    # (native/pff/franchise_groups, native/pff/rushing_direction_stats) describe one
+    # of them, so no returns table is shown until sdv-py ships a `kind: frames` one.
+    schema_incompatible: [team_list, facet_rushing_direction]
   kenpom:
     # src/parsers/kenpom.ts: faithful port of sdv-py's parse_kenpom_page (+ the
     # pandas.read_html header rules of _html_tables.py). py ships no returns

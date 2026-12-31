@@ -9,16 +9,27 @@ import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
   AsaGamesRow,
+  AsaGamesXgoalsRow,
+  AsaGoalkeepersGoalsAddedTables,
+  AsaGoalkeepersGoalsAddedSummaryRow,
+  AsaGoalkeepersGoalsAddedActionsRow,
+  AsaGoalkeepersXgoalsRow,
+  AsaManagersRow,
   AsaPlayersRow,
   AsaPlayersGoalsAddedTables,
   AsaPlayersGoalsAddedSummaryRow,
   AsaPlayersGoalsAddedActionsRow,
   AsaPlayersSalariesRow,
   AsaPlayersXgoalsRow,
+  AsaPlayersXpassRow,
+  AsaRefereesRow,
+  AsaStadiaRow,
   AsaTeamsRow,
   AsaTeamsGoalsAddedTables,
   AsaTeamsGoalsAddedSummaryRow,
   AsaTeamsGoalsAddedActionsRow,
+  AsaTeamsXgoalsRow,
+  AsaTeamsXpassRow,
 } from "../rows/asa.js";
 import type {
   AsaGamesParams,
@@ -141,11 +152,11 @@ const GAMES_XGOALS_DEF: WrapperDef = {
  * @param params.start_date - `number | string` — Lower date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaGamesXgoalsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaGamesXgoals({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaGamesXgoals: Wrapper<Row[], AsaGamesXgoalsParams> = (params: WrapperParams = {}) => callFlat(GAMES_XGOALS_DEF, params);
+export const asaGamesXgoals: Wrapper<AsaGamesXgoalsRow[], AsaGamesXgoalsParams> = (params: WrapperParams = {}) => callFlat(GAMES_XGOALS_DEF, params);
 /** snake_case alias of {@link asaGamesXgoals} (py/R parity). */
 export const asa_games_xgoals = asaGamesXgoals;
 
@@ -220,11 +231,11 @@ const GOALKEEPERS_GOALS_ADDED_DEF: WrapperDef = {
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `summary`, `actions`. Default: `summary`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaGoalkeepersGoalsAddedSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaGoalkeepersGoalsAdded({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaGoalkeepersGoalsAdded: SectionedWrapper<Row[], {}, AsaGoalkeepersGoalsAddedParams> = (params: WrapperParams = {}) => callFlat(GOALKEEPERS_GOALS_ADDED_DEF, params);
+export const asaGoalkeepersGoalsAdded: SectionedWrapper<AsaGoalkeepersGoalsAddedSummaryRow[], AsaGoalkeepersGoalsAddedTables, AsaGoalkeepersGoalsAddedParams> = (params: WrapperParams = {}) => callFlat(GOALKEEPERS_GOALS_ADDED_DEF, params);
 /** snake_case alias of {@link asaGoalkeepersGoalsAdded} (py/R parity). */
 export const asa_goalkeepers_goals_added = asaGoalkeepersGoalsAdded;
 
@@ -298,11 +309,11 @@ const GOALKEEPERS_XGOALS_DEF: WrapperDef = {
  * @param params.start_date - `number | string` — Lower date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaGoalkeepersXgoalsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaGoalkeepersXgoals({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaGoalkeepersXgoals: Wrapper<Row[], AsaGoalkeepersXgoalsParams> = (params: WrapperParams = {}) => callFlat(GOALKEEPERS_XGOALS_DEF, params);
+export const asaGoalkeepersXgoals: Wrapper<AsaGoalkeepersXgoalsRow[], AsaGoalkeepersXgoalsParams> = (params: WrapperParams = {}) => callFlat(GOALKEEPERS_XGOALS_DEF, params);
 /** snake_case alias of {@link asaGoalkeepersXgoals} (py/R parity). */
 export const asa_goalkeepers_xgoals = asaGoalkeepersXgoals;
 
@@ -330,11 +341,11 @@ const MANAGERS_DEF: WrapperDef = {
  *
  * @param params.league_slug - `number | string` — ASA league slug: `mls` (2013+), `nwsl` (2016+), `uslc` (2017+), `usl1` (2019+), `mlsnp` (2022+), `nasl` (2017 only) or `usls`. A season before the league floor returns an empty frame. USL Super League seasons use split-year labels (`season_name="2024-25"`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaManagersRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaManagers({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaManagers: Wrapper<Row[], AsaManagersParams> = (params: WrapperParams = {}) => callFlat(MANAGERS_DEF, params);
+export const asaManagers: Wrapper<AsaManagersRow[], AsaManagersParams> = (params: WrapperParams = {}) => callFlat(MANAGERS_DEF, params);
 /** snake_case alias of {@link asaManagers} (py/R parity). */
 export const asa_managers = asaManagers;
 
@@ -675,11 +686,11 @@ const PLAYERS_XPASS_DEF: WrapperDef = {
  * @param params.start_date - `number | string` — Lower date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaPlayersXpassRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaPlayersXpass({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaPlayersXpass: Wrapper<Row[], AsaPlayersXpassParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_XPASS_DEF, params);
+export const asaPlayersXpass: Wrapper<AsaPlayersXpassRow[], AsaPlayersXpassParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_XPASS_DEF, params);
 /** snake_case alias of {@link asaPlayersXpass} (py/R parity). */
 export const asa_players_xpass = asaPlayersXpass;
 
@@ -707,11 +718,11 @@ const REFEREES_DEF: WrapperDef = {
  *
  * @param params.league_slug - `number | string` — ASA league slug: `mls` (2013+), `nwsl` (2016+), `uslc` (2017+), `usl1` (2019+), `mlsnp` (2022+), `nasl` (2017 only) or `usls`. A season before the league floor returns an empty frame. USL Super League seasons use split-year labels (`season_name="2024-25"`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaRefereesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaReferees({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaReferees: Wrapper<Row[], AsaRefereesParams> = (params: WrapperParams = {}) => callFlat(REFEREES_DEF, params);
+export const asaReferees: Wrapper<AsaRefereesRow[], AsaRefereesParams> = (params: WrapperParams = {}) => callFlat(REFEREES_DEF, params);
 /** snake_case alias of {@link asaReferees} (py/R parity). */
 export const asa_referees = asaReferees;
 
@@ -739,11 +750,11 @@ const STADIA_DEF: WrapperDef = {
  *
  * @param params.league_slug - `number | string` — ASA league slug: `mls` (2013+), `nwsl` (2016+), `uslc` (2017+), `usl1` (2019+), `mlsnp` (2022+), `nasl` (2017 only) or `usls`. A season before the league floor returns an empty frame. USL Super League seasons use split-year labels (`season_name="2024-25"`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaStadiaRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaStadia({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaStadia: Wrapper<Row[], AsaStadiaParams> = (params: WrapperParams = {}) => callFlat(STADIA_DEF, params);
+export const asaStadia: Wrapper<AsaStadiaRow[], AsaStadiaParams> = (params: WrapperParams = {}) => callFlat(STADIA_DEF, params);
 /** snake_case alias of {@link asaStadia} (py/R parity). */
 export const asa_stadia = asaStadia;
 
@@ -928,11 +939,11 @@ const TEAMS_XGOALS_DEF: WrapperDef = {
  * @param params.start_date - `number | string` — Lower date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaTeamsXgoalsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaTeamsXgoals({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaTeamsXgoals: Wrapper<Row[], AsaTeamsXgoalsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_XGOALS_DEF, params);
+export const asaTeamsXgoals: Wrapper<AsaTeamsXgoalsRow[], AsaTeamsXgoalsParams> = (params: WrapperParams = {}) => callFlat(TEAMS_XGOALS_DEF, params);
 /** snake_case alias of {@link asaTeamsXgoals} (py/R parity). */
 export const asa_teams_xgoals = asaTeamsXgoals;
 
@@ -1006,10 +1017,10 @@ const TEAMS_XPASS_DEF: WrapperDef = {
  * @param params.start_date - `number | string` — Lower date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaTeamsXpassRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaTeamsXpass({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaTeamsXpass: Wrapper<Row[], AsaTeamsXpassParams> = (params: WrapperParams = {}) => callFlat(TEAMS_XPASS_DEF, params);
+export const asaTeamsXpass: Wrapper<AsaTeamsXpassRow[], AsaTeamsXpassParams> = (params: WrapperParams = {}) => callFlat(TEAMS_XPASS_DEF, params);
 /** snake_case alias of {@link asaTeamsXpass} (py/R parity). */
 export const asa_teams_xpass = asaTeamsXpass;

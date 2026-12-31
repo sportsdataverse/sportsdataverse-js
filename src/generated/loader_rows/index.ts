@@ -74,6 +74,7 @@ export type {
   LoadNcaaMfbScheduleRow,
   LoadNcaaMfbRostersRow,
   LoadNcaaMfbTeamsRow,
+  LoadNcaaMfbPlayerCrosswalkRow,
   LoadNcaaMfbTeamStatsRow,
   LoadNcaaMfbPlayerStatsRow,
   LoadNcaaMfbPlayerDefenseRow,
@@ -335,6 +336,8 @@ export type {
   LoadNbaTransactionsRow,
   LoadNbaStatsGameRotationsRow,
   LoadNbaStatsGameHustleRow,
+  LoadNbaStatsL2mRow,
+  LoadNbaStatsRefereeAssignmentsRow,
   LoadNbaTimeoutHabitsTeamRow,
   LoadNbaTimeoutHabitsCoachRow,
   LoadNbaGameStintsRow,
@@ -511,6 +514,9 @@ export type {
   LoadPwhlSkaterBoxscoresRow,
   LoadPwhlTeamBoxscoresRow,
   LoadPwhlThreeStarsRow,
+  LoadPwhlTeamRatingsRow,
+  LoadPwhlGamePredictionsRow,
+  LoadPwhlUpcomingPredictionsRow,
 } from "./pwhl.js";
 
 export type {

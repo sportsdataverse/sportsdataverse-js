@@ -10,6 +10,7 @@ sidebar_position: 50
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
 - **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
+- **Two college football loader row types change seven columns** — TypeScript only. `LoadCfbPlayerBoxRow` no longer lists `stat_1` to `stat_5`; in `LoadCfbPbpRRow`, `pass_breakup_player` is text and `pass_breakup_stat` a number (both were `boolean`). ([changelog](/CHANGELOG#two-college-football-loader-row-types-change-seven-columns))
 
 :::
 
@@ -931,7 +932,7 @@ const rows = await sdv.mlb.loadMlbCommandPlus({ seasons: 2024 });
 Release: [ncaa_baseball_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_pbp/ncaa_baseball_pbp_{season}.parquet`
 
 :::caution[Coverage]
-All seasons were classified again from the play text on 2026-12-23. That was before a fix to scoring_runners and runs_scored in a few hundred plays. The 1,687 games with no play text (1,641 in 2019, 46 in 2017) have one row each and no plays. In 2023, more than 1,000 games appear twice, under two contest_id values. To parse them again with the installed version, pass one game's rows at a time to decompose_college_baseball_plays: it judges the page's tense from the whole list.
+All seasons were parsed again from the play text on 2026-12-30. The 1,687 games with no play text (1,641 in 2019, 46 in 2017) have one row each and no plays. A few games still appear twice, under two contest_id values (for example 2390888 and g5413714 in 2023). To parse the plays again with the installed version, pass one game's rows at a time to decompose_college_baseball_plays: it judges the page's tense from the whole list.
 :::
 
 | option | type | required | description |
@@ -958,7 +959,7 @@ const rows = await sdv.mlb.loadNcaaBaseballPbp({ seasons: 2023, columns: ['conte
 | `inning_top_bot` | `string` | Half of the inning in which the play occurred: `top` or `bot` (bottom). |
 | `batting` | `string` | Name of the team at bat on the play. |
 | `fielding` | `string` | Name of the team in the field on the play. |
-| `play_number` | `number \| bigint` | Sequence number of the play within the game. |
+| `play_number` | `number \| bigint` | Sequence number of the play within the game. It can skip numbers (2019-2023, most often in 2021-2023), because rows that only gave an inning's totals are left out, so don't use it to count plays. |
 | `score_away` | `number \| bigint` |  |
 | `score_home` | `number \| bigint` |  |
 | `batter` | `string` | MLBAM player id of the batter. |
@@ -1199,7 +1200,7 @@ const rows = await sdv.mlb.loadNcaaBaseballPlayerStats({ seasons: 2025 });
 | col_name | type | description |
 |---|---|---|
 | `contest_id` | `string` | NCAA contest identifier for the game the row belongs to, the same id as `game_key`. |
-| `team_id` | `string` | Unique ESPN team identifier. |
+| `team_id` | `string` | stats.ncaa.org id of the team that season, as in load_ncaa_baseball_rosters() (which lacks some lower-division opponents); null for an opponent outside the NCAA. |
 | `number` | `string` | Jersey number. |
 | `name` | `string` | Display name. |
 | `position` | `string` | Position the NCAA baseball feed reports for the player. |
@@ -1257,6 +1258,8 @@ const rows = await sdv.mlb.loadNcaaBaseballPlayerStats({ seasons: 2025 });
 | `tp` | `string` | Triple plays the player took part in. |
 | `sbapct` | `string` | Stolen-base success rate allowed by the catcher, as a PROPORTION on 0-1 (e.g. 0.625), not a percentage. |
 | `season` | `number \| bigint` | Season year. |
+| `team` | `string` | School name as the box page writes it. |
+| `player_id` | `string` | stats.ncaa.org id of the player that season, as in load_ncaa_baseball_rosters(); null on a team's total row, where name is the school. |
 
 ## `loadNcaaBaseballPlayerBattingFromPbp`
 

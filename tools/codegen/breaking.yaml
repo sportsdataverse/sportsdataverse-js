@@ -377,6 +377,18 @@ entries:
       TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry.
     changelog_anchor: two-college-play-by-play-row-types-lose-seven-columns
   - version: "5.0.0"
+    surface: loaders
+    title: "Two college football loader row types change seven columns"
+    note: >-
+      TypeScript only. `LoadCfbPlayerBoxRow` no longer lists `stat_1` to `stat_5`; in `LoadCfbPbpRRow`, `pass_breakup_player` is text and `pass_breakup_stat` a number (both were `boolean`).
+    changelog_anchor: two-college-football-loader-row-types-change-seven-columns
+  - version: "5.0.0"
+    surface: [flat:nba_stats, flat:wnba_stats]
+    title: "NBA and WNBA Stats calls reject a `GameID` that is not a whole number"
+    note: >-
+      Anything but a whole number of up to ten digits, or a `GameID` given twice, rejects with `InvalidParameterError` before the request (sdv-py #2263); it used to be padded and sent. A blank one is still sent blank.
+    changelog_anchor: nba-and-wnba-stats-calls-reject-a-gameid-that-is-not-a-whole-number
+  - version: "5.0.0"
     surface: flat:sports247_site_pages
     title: "247Sports site pages parsed: jerseys, colors and postal codes are text"
     note: >-

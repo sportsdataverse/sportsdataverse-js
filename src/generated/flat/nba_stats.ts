@@ -276,6 +276,7 @@ import type {
   NbaStatsPlayergamelogsRow,
   NbaStatsPlayergamestreakfinderRow,
   NbaStatsPlayerindexRow,
+  NbaStatsPlayernextngamesRow,
   NbaStatsPlayerprofilev2Tables,
   NbaStatsPlayerprofilev2SeasonTotalsRegularSeasonRow,
   NbaStatsPlayerprofilev2CareerTotalsRegularSeasonRow,
@@ -11483,11 +11484,11 @@ const PLAYERNEXTNGAMES_DEF: WrapperDef = {
  * @param params.season_type_all_star - `number | string` — Season type, a label: `Regular Season`, `Pre Season`, `Playoffs`, `PlayIn` or `All Star` (each endpoint takes a subset). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` / `PlayIn` roll over in May (NBA, G League), `All Star` in March (NBA); default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaStatsPlayernextngamesRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nba.nbaStatsPlayernextngames({});
  * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
  */
-export const nbaStatsPlayernextngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsPlayernextngamesParams> = (params: WrapperParams = {}) => callFlat(PLAYERNEXTNGAMES_DEF, params);
+export const nbaStatsPlayernextngames: SectionedWrapper<NbaStatsPlayernextngamesRow[] | ParsedTables, {}, NbaStatsPlayernextngamesParams> = (params: WrapperParams = {}) => callFlat(PLAYERNEXTNGAMES_DEF, params);
 /** snake_case alias of {@link nbaStatsPlayernextngames} (py/R parity). */
 export const nba_stats_playernextngames = nbaStatsPlayernextngames;
 

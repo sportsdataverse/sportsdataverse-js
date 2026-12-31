@@ -3829,6 +3829,8 @@ load_cfb_passing:
   type: Float64
 - name: dropbacks
   type: Float64
+- name: yards_per_att
+  type: Float64
 - name: sack_adj_yards
   type: Float64
 - name: yardsdropback
@@ -5490,7 +5492,7 @@ load_cfb_pbp_r:
 - name: completed
   type: Boolean
 - name: home_team_id
-  type: Int32
+  type: Int64
 - name: home_team
   type: String
 - name: home_team_division
@@ -5500,7 +5502,7 @@ load_cfb_pbp_r:
 - name: home_team_pregame_elo
   type: Int32
 - name: away_team_id
-  type: Int32
+  type: Int64
 - name: away_team
   type: String
 - name: away_team_division
@@ -5932,9 +5934,9 @@ load_cfb_pbp_r:
 - name: pass_breakup_player_id
   type: Float64
 - name: pass_breakup_player
-  type: Boolean
+  type: String
 - name: pass_breakup_stat
-  type: Boolean
+  type: Int32
 - name: field_goal_attempt_player_id
   type: String
 - name: field_goal_attempt_player
@@ -6245,16 +6247,6 @@ load_cfb_player_aliases:
 - name: evidence
   type: String
 load_cfb_player_box:
-- name: stat_1
-  type: String
-- name: stat_2
-  type: String
-- name: stat_3
-  type: String
-- name: stat_4
-  type: String
-- name: stat_5
-  type: String
 - name: category
   type: String
 - name: athlete_id
@@ -6647,6 +6639,8 @@ load_cfb_receiving:
 - name: yardsgame
   type: Float64
 - name: catchpct
+  type: Float64
+- name: yards_per_catch
   type: Float64
 - name: dispersion_games
   type: Int64
@@ -20996,6 +20990,10 @@ load_ncaa_baseball_player_stats:
   type: String
 - name: season
   type: Int64
+- name: team
+  type: String
+- name: player_id
+  type: String
 load_ncaa_baseball_rosters:
 - name: team_id
   type: String
@@ -23063,6 +23061,29 @@ load_ncaa_mfb_pbp_cfbfastr:
   type: Float64
 - name: away_wp_after
   type: Float64
+load_ncaa_mfb_player_crosswalk:
+- name: ncaa_team_id
+  type: String
+- name: team_name
+  type: String
+- name: ncaa_player_id
+  type: String
+- name: player_name
+  type: String
+- name: jersey
+  type: String
+- name: position
+  type: String
+- name: espn_team_id
+  type: Int64
+- name: espn_athlete_id
+  type: Int64
+- name: match_method
+  type: String
+- name: unmatched_reason
+  type: String
+- name: season
+  type: Int64
 load_ncaa_mfb_player_defense:
 - name: contest_id
   type: String
@@ -33759,6 +33780,10 @@ load_pwhl_pbp:
   type: String
 - name: goalie_out_last
   type: String
+- name: home_win_prob
+  type: Float64
+- name: away_win_prob
+  type: Float64
 load_pwhl_penalty_summary:
 - name: game_id
   type: Int64
@@ -39080,6 +39105,10 @@ load_cfb_adv_player_usage:
   type: Int64
 - name: rz_touchdowns
   type: Int64
+- name: air_yards
+  type: Float64
+- name: air_yards_targets
+  type: Int64
 - name: so_rushes
   type: Int64
 - name: so_targets
@@ -39106,6 +39135,8 @@ load_cfb_adv_player_usage:
   type: Float64
 - name: epa_per_target
   type: Float64
+- name: adot
+  type: Float64
 - name: rz_touchdown_rate
   type: Float64
 - name: so_touchdown_rate
@@ -39120,11 +39151,19 @@ load_cfb_adv_player_usage:
   type: Int64
 - name: team_touches
   type: Int64
+- name: team_rz_touches
+  type: Int64
+- name: team_rz_targets
+  type: Int64
 - name: target_share
   type: Float64
 - name: first_down_share
   type: Float64
 - name: touch_share
+  type: Float64
+- name: rz_touch_share
+  type: Float64
+- name: rz_target_share
   type: Float64
 - name: player_id
   type: Int64
@@ -39210,6 +39249,10 @@ load_cfb_adv_position_group_usage:
   type: Int64
 - name: rz_touchdowns
   type: Int64
+- name: air_yards
+  type: Float64
+- name: air_yards_targets
+  type: Int64
 - name: so_rushes
   type: Int64
 - name: so_targets
@@ -39236,6 +39279,8 @@ load_cfb_adv_position_group_usage:
   type: Float64
 - name: epa_per_target
   type: Float64
+- name: adot
+  type: Float64
 - name: rz_touchdown_rate
   type: Float64
 - name: so_touchdown_rate
@@ -39250,11 +39295,19 @@ load_cfb_adv_position_group_usage:
   type: Int64
 - name: team_touches
   type: Int64
+- name: team_rz_touches
+  type: Int64
+- name: team_rz_targets
+  type: Int64
 - name: target_share
   type: Float64
 - name: first_down_share
   type: Float64
 - name: touch_share
+  type: Float64
+- name: rz_touch_share
+  type: Float64
+- name: rz_target_share
   type: Float64
 - name: game_id
   type: Int64
@@ -39569,6 +39622,8 @@ load_cfb_adv_team_usage:
   type: Int64
 - name: completions
   type: Int64
+- name: touches
+  type: Int64
 - name: first_downs
   type: Int64
 - name: touchdowns
@@ -39597,6 +39652,8 @@ load_cfb_adv_team_usage:
   type: Int64
 - name: rz_rushes
   type: Int64
+- name: rz_touches
+  type: Int64
 - name: rz_trips
   type: Int64
 - name: rz_points
@@ -39620,6 +39677,8 @@ load_cfb_adv_team_usage:
 - name: so_targets
   type: Int64
 - name: so_rushes
+  type: Int64
+- name: so_touches
   type: Int64
 - name: so_trips
   type: Int64
@@ -53106,3 +53165,186 @@ load_wbb_assistant_coaches:
   type: String
 - name: license
   type: String
+load_nba_stats_l2m:
+- name: season
+  type: Int64
+- name: season_type_id
+  type: String
+- name: game_id
+  type: String
+- name: game_date
+  type: Date
+- name: home_team_id
+  type: Int64
+- name: away_team_id
+  type: Int64
+- name: home_team_abbr
+  type: String
+- name: away_team_abbr
+  type: String
+- name: home_score
+  type: Int64
+- name: away_score
+  type: Int64
+- name: play_num
+  type: Int64
+- name: period
+  type: Int64
+- name: period_name
+  type: String
+- name: pc_time
+  type: String
+- name: seconds_remaining
+  type: Float64
+- name: call_type
+  type: String
+- name: call
+  type: String
+- name: type
+  type: String
+- name: committing
+  type: String
+- name: committing_player_id
+  type: Int64
+- name: disadvantaged
+  type: String
+- name: disadvantaged_player_id
+  type: Int64
+- name: decision
+  type: String
+- name: decision_raw
+  type: String
+- name: comment
+  type: String
+- name: difficulty
+  type: String
+- name: video_event_id
+  type: String
+- name: pos_id
+  type: Int64
+- name: pos_start
+  type: String
+- name: pos_end
+  type: String
+- name: pos_team_id
+  type: Int64
+- name: l2m_comments
+  type: String
+load_nba_stats_referee_assignments:
+- name: season
+  type: Int64
+- name: season_type_id
+  type: String
+- name: game_id
+  type: String
+- name: game_date
+  type: Date
+- name: home_team_id
+  type: Int64
+- name: away_team_id
+  type: Int64
+- name: home_team_abbr
+  type: String
+- name: away_team_abbr
+  type: String
+- name: crew_position
+  type: Int64
+- name: official_id
+  type: Int64
+- name: official_name
+  type: String
+- name: jersey_num
+  type: String
+load_pwhl_team_ratings:
+- name: season
+  type: Int64
+- name: as_of_date
+  type: Date
+- name: team
+  type: String
+- name: adj_xgf
+  type: Float64
+- name: adj_xga
+  type: Float64
+- name: adj_xg_net
+  type: Float64
+- name: adj_gf
+  type: Float64
+- name: adj_ga
+  type: Float64
+- name: games
+  type: Int64
+- name: off_rank
+  type: Int64
+- name: def_rank
+  type: Int64
+- name: net_rank
+  type: Int64
+- name: net_z
+  type: Float64
+load_pwhl_game_predictions:
+- name: season
+  type: Int64
+- name: game_id
+  type: Int64
+- name: game_date
+  type: Date
+- name: as_of_date
+  type: Date
+- name: home_team
+  type: String
+- name: away_team
+  type: String
+- name: neutral_site
+  type: Boolean
+- name: exp_margin
+  type: Float64
+- name: home_win_prob
+  type: Float64
+- name: exp_total
+  type: Float64
+- name: market_edge
+  type: Float64
+- name: home_reg_win_prob
+  type: Float64
+- name: reg_tie_prob
+  type: Float64
+- name: away_reg_win_prob
+  type: Float64
+- name: exp_home_reg_goals
+  type: Float64
+- name: exp_away_reg_goals
+  type: Float64
+load_pwhl_upcoming_predictions:
+- name: season
+  type: Int64
+- name: game_id
+  type: Int64
+- name: game_date
+  type: Date
+- name: as_of_date
+  type: Date
+- name: home_team
+  type: String
+- name: away_team
+  type: String
+- name: neutral_site
+  type: Boolean
+- name: exp_margin
+  type: Float64
+- name: home_win_prob
+  type: Float64
+- name: exp_total
+  type: Float64
+- name: market_edge
+  type: Float64
+- name: home_reg_win_prob
+  type: Float64
+- name: reg_tie_prob
+  type: Float64
+- name: away_reg_win_prob
+  type: Float64
+- name: exp_home_reg_goals
+  type: Float64
+- name: exp_away_reg_goals
+  type: Float64

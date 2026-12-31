@@ -1,0 +1,84 @@
+{
+  "kicking_summary": {
+    "subject": {
+      "eligible": "kickoffs",
+      "grade_keys": [
+        "kickoff_kicker"
+      ],
+      "league_id": 1,
+      "player_id": 82583,
+      "roster": "special",
+      "season": 2022,
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    },
+    "week_totals": [
+      {
+        "attempts": 6,
+        "attempts_with_hangtime": 5,
+        "average_distance": 69.7,
+        "average_hangtime": 4.1,
+        "average_starting_field_position": 24.3,
+        "average_yards_per_return": 1,
+        "fair_catches": 0,
+        "franchise_id": 7,
+        "grades_kickoff_kicker": 60,
+        "kicked_yards": 418,
+        "kicks_returned": 1,
+        "league_id": 1,
+        "onside_kicks": 0,
+        "percent_returned": 16.7,
+        "player_game_count": 1,
+        "return_yards": 1,
+        "season": 2022,
+        "season_id": 2022,
+        "team_name": "CIN",
+        "total_hangtime": 20.48,
+        "touchbacks": 5
+      }
+    ],
+    "weeks": [
+      {
+        "attempts": 6,
+        "attempts_with_hangtime": 5,
+        "average_distance": 69.7,
+        "average_hangtime": 4.1,
+        "average_starting_field_position": 24.3,
+        "average_yards_per_return": 1,
+        "away_franchise_id": 25,
+        "away_team_name": "PIT",
+        "fair_catches": 0,
+        "game": {
+          "away_franchise_id": 25,
+          "away_team_name": "PIT",
+          "game_id": 23108,
+          "home_franchise_id": 7,
+          "home_team_name": "CIN",
+          "player_franchise_id": 7,
+          "position": "K",
+          "status": "P",
+          "week": 1
+        },
+        "game_id": 23108,
+        "grades_kickoff_kicker": 60,
+        "home_franchise_id": 7,
+        "home_team_name": "CIN",
+        "jersey_number": "02",
+        "kicked_yards": 418,
+        "kicks_returned": 1,
+        "onside_kicks": 0,
+        "percent_returned": 16.7,
+        "player_franchise_id": 7,
+        "player_id": 82583,
+        "position": "K",
+        "return_yards": 1,
+        "status": "P",
+        "total_hangtime": 20.48,
+        "touchbacks": 5,
+        "week": 1
+      }
+    ]
+  }
+}

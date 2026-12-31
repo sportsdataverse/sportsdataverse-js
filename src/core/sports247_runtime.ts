@@ -1,7 +1,7 @@
 // 247Sports runtime for the vendored `sports247` (Recruit Database, RDB) and
 // `sports247_site_pages` (247sports.com `*.json` page models) flat families.
 // Port of sdv-py `sportsdataverse/cfb/sports247_runtime.py` +
-// `sports247_site_pages_runtime.py` (pin 719de79).
+// `sports247_site_pages_runtime.py` (pin b388f4e6).
 //
 // * Browser-TLS impersonation — the Fastly edge fingerprint-blocks plain HTTP
 //   clients on both hosts (0-byte 403), so both families default to the
@@ -15,7 +15,8 @@
 // * `sports247_site_pages` is auth-free; its `.json` URLs are sent verbatim.
 //
 // As in sdv-py, a failed mint falls back to an unauthenticated request (one
-// warning per process). Delta by the JS core contract: a failed fetch raises
+// warning per process), except on the ten routes known to need the guest
+// session, which fail before they are called. Delta by the JS core contract: a failed fetch raises
 // NoDataError / AssetFetchError instead of returning `{}`.
 //
 // Importing this module registers both families' defaults (transport, auth,
@@ -24,7 +25,7 @@
 
 import { tokenAuth, type AuthContext, type AuthProvider } from "./auth.js";
 import { DEFAULT_RETRY_STATUSES, registerFamilyDefaults, resolveFamily } from "./config.js";
-import { AssetFetchError, SdvError } from "./errors.js";
+import { AssetFetchError, InvalidParameterError, NoDataError, SdvError } from "./errors.js";
 import { jwtExp } from "./nfl_auth.js";
 import { request } from "./request.js";
 import { createImpersonatingTransport, headerValue, mergeHeaders, type TransportResponse } from "./transport.js";
@@ -53,8 +54,8 @@ export const SPORTS247_HEADERS: Readonly<Record<string, string>> = {
 /** The `JWT` cookie value from a (newline-joined) `set-cookie` header, if any. */
 export function guestJwtFromSetCookie(setCookie: string | undefined): string | undefined {
   for (const line of (setCookie ?? "").split("\n")) {
-    const m = /^\s*JWT=([^;]*)/.exec(line);
-    if (m && m[1]) return m[1];
+    const token = /^\s*JWT=([^;]*)/.exec(line)?.[1];
+    if (token && !/\s/.test(token)) return token;
   }
   return undefined;
 }
@@ -115,6 +116,22 @@ async function mintWithCooldown(ctx: AuthContext): Promise<{ token: string; expi
   }
 }
 
+/** The wrapped RDB routes known to need the guest session (sdv-py `_GUEST_ROUTES`), by last path segment. */
+const GUEST_ROUTES = new Set([
+  "recruits",
+  "transfers",
+  "coaches",
+  "transferPortalPlayerfeed",
+  "compositeTeamRankingFeed",
+  "transferPortalOnlyTeamFeed",
+  "currentTargetPredictions",
+  "year",
+  "autocomplete",
+  "positions",
+]);
+const needsGuestSession = (url: string): boolean =>
+  GUEST_ROUTES.has(url.split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() ?? "");
+
 let tokens = tokenAuth({ mint: mintWithCooldown });
 let warnedMintFailure = false;
 
@@ -123,8 +140,7 @@ let warnedMintFailure = false;
  * sdv-py, a failed mint does not fail the call: the request goes out WITHOUT a
  * token (public routes still answer) and one warning per process names the
  * failure; the mint is not re-tried for a minute. A route that needs the token
- * then fails loudly — its 401 triggers one refresh, whose failed mint throws —
- * or with a 403 AssetFetchError.
+ * ({@link GUEST_ROUTES}) throws AssetFetchError without being called.
  */
 export const sports247Auth: AuthProvider = {
   async apply(req, ctx) {
@@ -132,6 +148,9 @@ export const sports247Auth: AuthProvider = {
       return await tokens.apply(req, ctx);
     } catch (err) {
       if (!(err instanceof AssetFetchError)) throw err;
+      if (needsGuestSession(req.url)) {
+        throw new AssetFetchError(`${ctx.family}: 247Sports guest session unavailable (${err.message})`, { url: req.url });
+      }
       if (!warnedMintFailure) {
         warnedMintFailure = true;
         process.emitWarning(
@@ -155,13 +174,33 @@ export function sports247ClearTokenCache(): void {
 }
 
 /**
+ * `err` without the response body or network error it may quote (sdv-py `_send`, `_read_reply`):
+ * either can echo the session token unlabelled, where no redaction would find it. A failed mint
+ * (another URL) and a status whose message quotes no body pass through; a "not found" sent
+ * inside an HTTP 200 body stays a `NoDataError`, without the body's own words.
+ */
+function withoutReply(err: unknown, url: string): unknown {
+  if (!(err instanceof SdvError)) return err;
+  const { url: at, status } = err as AssetFetchError | NoDataError;
+  if (at !== url) return err;
+  if (status === undefined) {
+    return err.cause === undefined ? err : new AssetFetchError("sports247: 247Sports request failed during transport", { url });
+  }
+  const what = `sports247: 247Sports returned an invalid response (HTTP ${status})`;
+  if (err instanceof InvalidParameterError) return new InvalidParameterError(what, { url, status });
+  if (status >= 300) return err;
+  return err instanceof NoDataError ? new NoDataError(what, { url, status }) : new AssetFetchError(what, { url, status });
+}
+
+/**
  * GET an ipa.247sports.com RDB route (flat-dispatch getter). Adds the browser
  * headers (caller `headers` win) and the trailing slash the RDB 301s without.
  * As sdv-py does, a 403 re-mints the guest JWT once and retries (an expired or
  * revoked guest token can answer 403, not only 401) — unless the caller sent
  * its own `Authorization` or replaced this family's auth.
  *
- * @throws NoDataError on 404; AssetFetchError on any other failed fetch or mint.
+ * @throws NoDataError on 404; InvalidParameterError on 400 / 422; AssetFetchError on any other
+ *   failed fetch or mint. The last two never quote the response: it can echo the session.
  */
 export async function sports247Get(
   url: string,
@@ -173,8 +212,9 @@ export async function sports247Get(
     query: config.params,
     headers: mergeHeaders(SPORTS247_HEADERS, config.headers),
   };
+  const send = () => request("sports247", req).catch((err) => { throw withoutReply(err, req.url); });
   try {
-    return await request("sports247", req);
+    return await send();
   } catch (err) {
     if (!(err instanceof AssetFetchError) || err.status !== 403) throw err;
     const { auth, transport } = resolveFamily("sports247");
@@ -184,7 +224,7 @@ export async function sports247Get(
     } catch {
       throw err; // no fresh token to try: the 403 is the answer
     }
-    return request("sports247", req);
+    return send();
   }
 }
 

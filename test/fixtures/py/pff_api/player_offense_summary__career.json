@@ -1,0 +1,110 @@
+{
+  "offense_summary": {
+    "career": {
+      "declined_penalties": 0,
+      "penalties": 3,
+      "player_id": 28022,
+      "snap_counts_pass": 252,
+      "snap_counts_pass_block": 0,
+      "snap_counts_pass_route": 0,
+      "snap_counts_run": 7,
+      "snap_counts_run_block": 133,
+      "snap_counts_total": 392,
+      "snap_counts_total_pass": 252,
+      "snap_counts_total_run": 140
+    },
+    "seasons": [
+      {
+        "declined_penalties": 0,
+        "franchise_id": [
+          7
+        ],
+        "grades_hands_fumble": 77.4,
+        "grades_offense": 75.6,
+        "grades_offense_penalty": 78.3,
+        "grades_pass": 78.7,
+        "grades_run": 48.1,
+        "grades_run_block": 60,
+        "penalties": 1,
+        "season": 2025,
+        "season_id": 2025,
+        "snap_counts_pass": 30,
+        "snap_counts_pass_block": 0,
+        "snap_counts_pass_route": 0,
+        "snap_counts_run": 0,
+        "snap_counts_run_block": 22,
+        "snap_counts_total": 52,
+        "snap_counts_total_pass": 30,
+        "snap_counts_total_run": 22
+      },
+      {
+        "declined_penalties": 0,
+        "franchise_id": [
+          7
+        ],
+        "grades_hands_fumble": 28.1,
+        "grades_offense": 62.9,
+        "grades_offense_penalty": 78,
+        "grades_pass": 67.2,
+        "grades_run": 49.4,
+        "grades_run_block": 60,
+        "penalties": 0,
+        "season": 2024,
+        "season_id": 2024,
+        "snap_counts_pass": 38,
+        "snap_counts_pass_block": 0,
+        "snap_counts_pass_route": 0,
+        "snap_counts_run": 1,
+        "snap_counts_run_block": 12,
+        "snap_counts_total": 51,
+        "snap_counts_total_pass": 38,
+        "snap_counts_total_run": 13
+      },
+      {
+        "declined_penalties": 0,
+        "franchise_id": [
+          7
+        ],
+        "grades_hands_fumble": 78.5,
+        "grades_offense": 43,
+        "grades_offense_penalty": 0,
+        "grades_pass": 45.2,
+        "grades_run": 60,
+        "grades_run_block": 60,
+        "penalties": 1,
+        "season": 2023,
+        "season_id": 2023,
+        "snap_counts_pass": 35,
+        "snap_counts_pass_block": 0,
+        "snap_counts_pass_route": 0,
+        "snap_counts_run": 1,
+        "snap_counts_run_block": 16,
+        "snap_counts_total": 52,
+        "snap_counts_total_pass": 35,
+        "snap_counts_total_run": 17
+      }
+    ],
+    "subject": {
+      "eligible": "offense",
+      "grade_keys": [
+        "offense",
+        "offense_penalty",
+        "hands_fumble",
+        "screen_block",
+        "run",
+        "pass_block",
+        "run_block",
+        "pass_route",
+        "pass",
+        "snap"
+      ],
+      "league_id": 1,
+      "player_id": 28022,
+      "roster": "offense",
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    }
+  }
+}

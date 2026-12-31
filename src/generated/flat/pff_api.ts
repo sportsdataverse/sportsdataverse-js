@@ -8,6 +8,51 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  PffCoverageSummaryRow,
+  PffCoverageSchemeRow,
+  PffPassRushSummaryRow,
+  PffRunDefenseSummaryRow,
+  PffDefenseSummaryRow,
+  PffFieldGoalSummaryRow,
+  PffKickingSummaryRow,
+  PffBlockingSummaryRow,
+  PffPassBlockingRow,
+  PffRunBlockingRow,
+  PffPassingAllowedPressureRow,
+  PffPassingDepthRow,
+  PffPuntingSummaryRow,
+  PffReceivingConceptRow,
+  PffReceivingDepthRow,
+  PffReceivingSchemeRow,
+  PffReceivingSummaryRow,
+  PffRushingSummaryRow,
+  PffApiPlayerDefenseSummaryRow,
+  PffApiPlayerFieldGoalSummaryRow,
+  PffApiPlayerKickoffSummaryRow,
+  PffApiPlayerOffenseBlockingRow,
+  PffApiPlayerOffensePassBlockingRow,
+  PffApiPlayerOffenseRunBlockingRow,
+  PffApiPlayerPassingSummaryRow,
+  PffApiPlayerPositionPivotRow,
+  PffApiPlayerPuntingSummaryRow,
+  PffApiPlayerReceivingSummaryRow,
+  PffApiPlayerRushingDirectionRow,
+  PffApiPlayerRushingSummaryRow,
+  PffApiPlayerSeasonsRow,
+  PffApiPlayerSnapsSummaryRow,
+  PffGamesRow,
+  PffLeaguesRow,
+  PffPlayersRow,
+  PffPrpsRow,
+  PffSlotCoveragesRow,
+  PffPbesRow,
+  PffApiTeamDirectoryRow,
+  PffTeamOverviewRow,
+  PffApiTeamRosterRow,
+  PffApiTeamRushingDirectionRow,
+  PffApiTeamSummaryRow,
+} from "../rows/pff_api.js";
+import type {
   PffApiFacetDefenseCoverageMatchupParams,
   PffApiFacetDefenseCoverageParams,
   PffApiFacetDefenseCoverageSchemeParams,
@@ -133,11 +178,11 @@ const FACET_DEFENSE_COVERAGE_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffCoverageSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetDefenseCoverage({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetDefenseCoverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_COVERAGE_DEF, params);
+export const pffApiFacetDefenseCoverage: SectionedWrapper<PffCoverageSummaryRow[], {}, PffApiFacetDefenseCoverageParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_COVERAGE_DEF, params);
 /** snake_case alias of {@link pffApiFacetDefenseCoverage} (py/R parity). */
 export const pff_api_facet_defense_coverage = pffApiFacetDefenseCoverage;
 
@@ -259,11 +304,11 @@ const FACET_DEFENSE_COVERAGE_SCHEME_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffCoverageSchemeRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetDefenseCoverageScheme({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetDefenseCoverageScheme: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseCoverageSchemeParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_COVERAGE_SCHEME_DEF, params);
+export const pffApiFacetDefenseCoverageScheme: SectionedWrapper<PffCoverageSchemeRow[], {}, PffApiFacetDefenseCoverageSchemeParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_COVERAGE_SCHEME_DEF, params);
 /** snake_case alias of {@link pffApiFacetDefenseCoverageScheme} (py/R parity). */
 export const pff_api_facet_defense_coverage_scheme = pffApiFacetDefenseCoverageScheme;
 
@@ -322,11 +367,11 @@ const FACET_DEFENSE_PASS_RUSH_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPassRushSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetDefensePassRush({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetDefensePassRush: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefensePassRushParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_PASS_RUSH_DEF, params);
+export const pffApiFacetDefensePassRush: SectionedWrapper<PffPassRushSummaryRow[], {}, PffApiFacetDefensePassRushParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_PASS_RUSH_DEF, params);
 /** snake_case alias of {@link pffApiFacetDefensePassRush} (py/R parity). */
 export const pff_api_facet_defense_pass_rush = pffApiFacetDefensePassRush;
 
@@ -385,11 +430,11 @@ const FACET_DEFENSE_RUN_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffRunDefenseSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetDefenseRun({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetDefenseRun: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseRunParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_RUN_DEF, params);
+export const pffApiFacetDefenseRun: SectionedWrapper<PffRunDefenseSummaryRow[], {}, PffApiFacetDefenseRunParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_RUN_DEF, params);
 /** snake_case alias of {@link pffApiFacetDefenseRun} (py/R parity). */
 export const pff_api_facet_defense_run = pffApiFacetDefenseRun;
 
@@ -448,11 +493,11 @@ const FACET_DEFENSE_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffDefenseSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetDefenseSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetDefenseSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetDefenseSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_SUMMARY_DEF, params);
+export const pffApiFacetDefenseSummary: SectionedWrapper<PffDefenseSummaryRow[], {}, PffApiFacetDefenseSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_DEFENSE_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiFacetDefenseSummary} (py/R parity). */
 export const pff_api_facet_defense_summary = pffApiFacetDefenseSummary;
 
@@ -511,11 +556,11 @@ const FACET_FIELD_GOAL_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffFieldGoalSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetFieldGoalSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetFieldGoalSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetFieldGoalSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_FIELD_GOAL_SUMMARY_DEF, params);
+export const pffApiFacetFieldGoalSummary: SectionedWrapper<PffFieldGoalSummaryRow[], {}, PffApiFacetFieldGoalSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_FIELD_GOAL_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiFacetFieldGoalSummary} (py/R parity). */
 export const pff_api_facet_field_goal_summary = pffApiFacetFieldGoalSummary;
 
@@ -574,11 +619,11 @@ const FACET_KICKOFF_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffKickingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetKickoffSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetKickoffSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetKickoffSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_KICKOFF_SUMMARY_DEF, params);
+export const pffApiFacetKickoffSummary: SectionedWrapper<PffKickingSummaryRow[], {}, PffApiFacetKickoffSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_KICKOFF_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiFacetKickoffSummary} (py/R parity). */
 export const pff_api_facet_kickoff_summary = pffApiFacetKickoffSummary;
 
@@ -637,11 +682,11 @@ const FACET_OFFENSE_BLOCKING_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffBlockingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetOffenseBlocking({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetOffenseBlocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseBlockingParams> = (params: WrapperParams = {}) => callFlat(FACET_OFFENSE_BLOCKING_DEF, params);
+export const pffApiFacetOffenseBlocking: SectionedWrapper<PffBlockingSummaryRow[], {}, PffApiFacetOffenseBlockingParams> = (params: WrapperParams = {}) => callFlat(FACET_OFFENSE_BLOCKING_DEF, params);
 /** snake_case alias of {@link pffApiFacetOffenseBlocking} (py/R parity). */
 export const pff_api_facet_offense_blocking = pffApiFacetOffenseBlocking;
 
@@ -700,11 +745,11 @@ const FACET_OFFENSE_PASS_BLOCKING_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPassBlockingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetOffensePassBlocking({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetOffensePassBlocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffensePassBlockingParams> = (params: WrapperParams = {}) => callFlat(FACET_OFFENSE_PASS_BLOCKING_DEF, params);
+export const pffApiFacetOffensePassBlocking: SectionedWrapper<PffPassBlockingRow[], {}, PffApiFacetOffensePassBlockingParams> = (params: WrapperParams = {}) => callFlat(FACET_OFFENSE_PASS_BLOCKING_DEF, params);
 /** snake_case alias of {@link pffApiFacetOffensePassBlocking} (py/R parity). */
 export const pff_api_facet_offense_pass_blocking = pffApiFacetOffensePassBlocking;
 
@@ -763,11 +808,11 @@ const FACET_OFFENSE_RUN_BLOCKING_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffRunBlockingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetOffenseRunBlocking({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetOffenseRunBlocking: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetOffenseRunBlockingParams> = (params: WrapperParams = {}) => callFlat(FACET_OFFENSE_RUN_BLOCKING_DEF, params);
+export const pffApiFacetOffenseRunBlocking: SectionedWrapper<PffRunBlockingRow[], {}, PffApiFacetOffenseRunBlockingParams> = (params: WrapperParams = {}) => callFlat(FACET_OFFENSE_RUN_BLOCKING_DEF, params);
 /** snake_case alias of {@link pffApiFacetOffenseRunBlocking} (py/R parity). */
 export const pff_api_facet_offense_run_blocking = pffApiFacetOffenseRunBlocking;
 
@@ -889,11 +934,11 @@ const FACET_PASSING_ALLOWED_PRESSURE_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPassingAllowedPressureRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetPassingAllowedPressure({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetPassingAllowedPressure: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingAllowedPressureParams> = (params: WrapperParams = {}) => callFlat(FACET_PASSING_ALLOWED_PRESSURE_DEF, params);
+export const pffApiFacetPassingAllowedPressure: SectionedWrapper<PffPassingAllowedPressureRow[], {}, PffApiFacetPassingAllowedPressureParams> = (params: WrapperParams = {}) => callFlat(FACET_PASSING_ALLOWED_PRESSURE_DEF, params);
 /** snake_case alias of {@link pffApiFacetPassingAllowedPressure} (py/R parity). */
 export const pff_api_facet_passing_allowed_pressure = pffApiFacetPassingAllowedPressure;
 
@@ -1015,11 +1060,11 @@ const FACET_PASSING_DEPTH_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPassingDepthRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetPassingDepth({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetPassingDepth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPassingDepthParams> = (params: WrapperParams = {}) => callFlat(FACET_PASSING_DEPTH_DEF, params);
+export const pffApiFacetPassingDepth: SectionedWrapper<PffPassingDepthRow[], {}, PffApiFacetPassingDepthParams> = (params: WrapperParams = {}) => callFlat(FACET_PASSING_DEPTH_DEF, params);
 /** snake_case alias of {@link pffApiFacetPassingDepth} (py/R parity). */
 export const pff_api_facet_passing_depth = pffApiFacetPassingDepth;
 
@@ -1267,11 +1312,11 @@ const FACET_PUNTING_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPuntingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetPuntingSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetPuntingSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetPuntingSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_PUNTING_SUMMARY_DEF, params);
+export const pffApiFacetPuntingSummary: SectionedWrapper<PffPuntingSummaryRow[], {}, PffApiFacetPuntingSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_PUNTING_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiFacetPuntingSummary} (py/R parity). */
 export const pff_api_facet_punting_summary = pffApiFacetPuntingSummary;
 
@@ -1330,11 +1375,11 @@ const FACET_RECEIVING_CONCEPT_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffReceivingConceptRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetReceivingConcept({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetReceivingConcept: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingConceptParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_CONCEPT_DEF, params);
+export const pffApiFacetReceivingConcept: SectionedWrapper<PffReceivingConceptRow[], {}, PffApiFacetReceivingConceptParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_CONCEPT_DEF, params);
 /** snake_case alias of {@link pffApiFacetReceivingConcept} (py/R parity). */
 export const pff_api_facet_receiving_concept = pffApiFacetReceivingConcept;
 
@@ -1456,11 +1501,11 @@ const FACET_RECEIVING_DEPTH_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffReceivingDepthRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetReceivingDepth({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetReceivingDepth: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingDepthParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_DEPTH_DEF, params);
+export const pffApiFacetReceivingDepth: SectionedWrapper<PffReceivingDepthRow[], {}, PffApiFacetReceivingDepthParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_DEPTH_DEF, params);
 /** snake_case alias of {@link pffApiFacetReceivingDepth} (py/R parity). */
 export const pff_api_facet_receiving_depth = pffApiFacetReceivingDepth;
 
@@ -1519,11 +1564,11 @@ const FACET_RECEIVING_SCHEME_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffReceivingSchemeRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetReceivingScheme({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetReceivingScheme: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingSchemeParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_SCHEME_DEF, params);
+export const pffApiFacetReceivingScheme: SectionedWrapper<PffReceivingSchemeRow[], {}, PffApiFacetReceivingSchemeParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_SCHEME_DEF, params);
 /** snake_case alias of {@link pffApiFacetReceivingScheme} (py/R parity). */
 export const pff_api_facet_receiving_scheme = pffApiFacetReceivingScheme;
 
@@ -1582,11 +1627,11 @@ const FACET_RECEIVING_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffReceivingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetReceivingSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetReceivingSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetReceivingSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_SUMMARY_DEF, params);
+export const pffApiFacetReceivingSummary: SectionedWrapper<PffReceivingSummaryRow[], {}, PffApiFacetReceivingSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_RECEIVING_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiFacetReceivingSummary} (py/R parity). */
 export const pff_api_facet_receiving_summary = pffApiFacetReceivingSummary;
 
@@ -1688,7 +1733,6 @@ const FACET_RUSHING_DIRECTION_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_pff_report",
-  "returnsSchema": "native/pff/rushing_direction_stats",
   "auth": true
 };
 
@@ -1771,11 +1815,11 @@ const FACET_RUSHING_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffRushingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiFacetRushingSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiFacetRushingSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiFacetRushingSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_RUSHING_SUMMARY_DEF, params);
+export const pffApiFacetRushingSummary: SectionedWrapper<PffRushingSummaryRow[], {}, PffApiFacetRushingSummaryParams> = (params: WrapperParams = {}) => callFlat(FACET_RUSHING_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiFacetRushingSummary} (py/R parity). */
 export const pff_api_facet_rushing_summary = pffApiFacetRushingSummary;
 
@@ -1892,11 +1936,11 @@ const PLAYER_DEFENSE_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerDefenseSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerDefenseSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerDefenseSummary: SectionedWrapper<Row[], {}, PffApiPlayerDefenseSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEFENSE_SUMMARY_DEF, params);
+export const pffApiPlayerDefenseSummary: SectionedWrapper<PffApiPlayerDefenseSummaryRow[], { weeks: PffApiPlayerDefenseSummaryRow[] }, PffApiPlayerDefenseSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEFENSE_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerDefenseSummary} (py/R parity). */
 export const pff_api_player_defense_summary = pffApiPlayerDefenseSummary;
 
@@ -1950,11 +1994,11 @@ const PLAYER_FIELD_GOAL_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerFieldGoalSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerFieldGoalSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerFieldGoalSummary: SectionedWrapper<Row[], {}, PffApiPlayerFieldGoalSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_FIELD_GOAL_SUMMARY_DEF, params);
+export const pffApiPlayerFieldGoalSummary: SectionedWrapper<PffApiPlayerFieldGoalSummaryRow[], { weeks: PffApiPlayerFieldGoalSummaryRow[] }, PffApiPlayerFieldGoalSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_FIELD_GOAL_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerFieldGoalSummary} (py/R parity). */
 export const pff_api_player_field_goal_summary = pffApiPlayerFieldGoalSummary;
 
@@ -2008,11 +2052,11 @@ const PLAYER_KICKOFF_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerKickoffSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerKickoffSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerKickoffSummary: SectionedWrapper<Row[], {}, PffApiPlayerKickoffSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_KICKOFF_SUMMARY_DEF, params);
+export const pffApiPlayerKickoffSummary: SectionedWrapper<PffApiPlayerKickoffSummaryRow[], { weeks: PffApiPlayerKickoffSummaryRow[] }, PffApiPlayerKickoffSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_KICKOFF_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerKickoffSummary} (py/R parity). */
 export const pff_api_player_kickoff_summary = pffApiPlayerKickoffSummary;
 
@@ -2066,11 +2110,11 @@ const PLAYER_OFFENSE_BLOCKING_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerOffenseBlockingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerOffenseBlocking({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerOffenseBlocking: SectionedWrapper<Row[], {}, PffApiPlayerOffenseBlockingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_OFFENSE_BLOCKING_DEF, params);
+export const pffApiPlayerOffenseBlocking: SectionedWrapper<PffApiPlayerOffenseBlockingRow[], { weeks: PffApiPlayerOffenseBlockingRow[] }, PffApiPlayerOffenseBlockingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_OFFENSE_BLOCKING_DEF, params);
 /** snake_case alias of {@link pffApiPlayerOffenseBlocking} (py/R parity). */
 export const pff_api_player_offense_blocking = pffApiPlayerOffenseBlocking;
 
@@ -2124,11 +2168,11 @@ const PLAYER_OFFENSE_PASS_BLOCKING_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerOffensePassBlockingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerOffensePassBlocking({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerOffensePassBlocking: SectionedWrapper<Row[], {}, PffApiPlayerOffensePassBlockingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_OFFENSE_PASS_BLOCKING_DEF, params);
+export const pffApiPlayerOffensePassBlocking: SectionedWrapper<PffApiPlayerOffensePassBlockingRow[], { weeks: PffApiPlayerOffensePassBlockingRow[] }, PffApiPlayerOffensePassBlockingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_OFFENSE_PASS_BLOCKING_DEF, params);
 /** snake_case alias of {@link pffApiPlayerOffensePassBlocking} (py/R parity). */
 export const pff_api_player_offense_pass_blocking = pffApiPlayerOffensePassBlocking;
 
@@ -2182,11 +2226,11 @@ const PLAYER_OFFENSE_RUN_BLOCKING_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerOffenseRunBlockingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerOffenseRunBlocking({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerOffenseRunBlocking: SectionedWrapper<Row[], {}, PffApiPlayerOffenseRunBlockingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_OFFENSE_RUN_BLOCKING_DEF, params);
+export const pffApiPlayerOffenseRunBlocking: SectionedWrapper<PffApiPlayerOffenseRunBlockingRow[], { weeks: PffApiPlayerOffenseRunBlockingRow[] }, PffApiPlayerOffenseRunBlockingParams> = (params: WrapperParams = {}) => callFlat(PLAYER_OFFENSE_RUN_BLOCKING_DEF, params);
 /** snake_case alias of {@link pffApiPlayerOffenseRunBlocking} (py/R parity). */
 export const pff_api_player_offense_run_blocking = pffApiPlayerOffenseRunBlocking;
 
@@ -2472,11 +2516,11 @@ const PLAYER_PASSING_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerPassingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerPassingSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerPassingSummary: SectionedWrapper<Row[], {}, PffApiPlayerPassingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_PASSING_SUMMARY_DEF, params);
+export const pffApiPlayerPassingSummary: SectionedWrapper<PffApiPlayerPassingSummaryRow[], { weeks: PffApiPlayerPassingSummaryRow[] }, PffApiPlayerPassingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_PASSING_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerPassingSummary} (py/R parity). */
 export const pff_api_player_passing_summary = pffApiPlayerPassingSummary;
 
@@ -2525,11 +2569,11 @@ const PLAYER_POSITION_PIVOT_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerPositionPivotRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerPositionPivot({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerPositionPivot: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerPositionPivotParams> = (params: WrapperParams = {}) => callFlat(PLAYER_POSITION_PIVOT_DEF, params);
+export const pffApiPlayerPositionPivot: SectionedWrapper<PffApiPlayerPositionPivotRow[], {}, PffApiPlayerPositionPivotParams> = (params: WrapperParams = {}) => callFlat(PLAYER_POSITION_PIVOT_DEF, params);
 /** snake_case alias of {@link pffApiPlayerPositionPivot} (py/R parity). */
 export const pff_api_player_position_pivot = pffApiPlayerPositionPivot;
 
@@ -2583,11 +2627,11 @@ const PLAYER_PUNTING_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerPuntingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerPuntingSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerPuntingSummary: SectionedWrapper<Row[], {}, PffApiPlayerPuntingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_PUNTING_SUMMARY_DEF, params);
+export const pffApiPlayerPuntingSummary: SectionedWrapper<PffApiPlayerPuntingSummaryRow[], { weeks: PffApiPlayerPuntingSummaryRow[] }, PffApiPlayerPuntingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_PUNTING_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerPuntingSummary} (py/R parity). */
 export const pff_api_player_punting_summary = pffApiPlayerPuntingSummary;
 
@@ -2699,11 +2743,11 @@ const PLAYER_RECEIVING_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerReceivingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerReceivingSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerReceivingSummary: SectionedWrapper<Row[], {}, PffApiPlayerReceivingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RECEIVING_SUMMARY_DEF, params);
+export const pffApiPlayerReceivingSummary: SectionedWrapper<PffApiPlayerReceivingSummaryRow[], { weeks: PffApiPlayerReceivingSummaryRow[] }, PffApiPlayerReceivingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RECEIVING_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerReceivingSummary} (py/R parity). */
 export const pff_api_player_receiving_summary = pffApiPlayerReceivingSummary;
 
@@ -2815,11 +2859,11 @@ const PLAYER_RUSHING_DIRECTION_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerRushingDirectionRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerRushingDirection({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerRushingDirection: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerRushingDirectionParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RUSHING_DIRECTION_DEF, params);
+export const pffApiPlayerRushingDirection: SectionedWrapper<PffApiPlayerRushingDirectionRow[], {}, PffApiPlayerRushingDirectionParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RUSHING_DIRECTION_DEF, params);
 /** snake_case alias of {@link pffApiPlayerRushingDirection} (py/R parity). */
 export const pff_api_player_rushing_direction = pffApiPlayerRushingDirection;
 
@@ -2873,11 +2917,11 @@ const PLAYER_RUSHING_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `weeks`, `career`. Default: `weeks`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerRushingSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerRushingSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerRushingSummary: SectionedWrapper<Row[], {}, PffApiPlayerRushingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RUSHING_SUMMARY_DEF, params);
+export const pffApiPlayerRushingSummary: SectionedWrapper<PffApiPlayerRushingSummaryRow[], { weeks: PffApiPlayerRushingSummaryRow[] }, PffApiPlayerRushingSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_RUSHING_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerRushingSummary} (py/R parity). */
 export const pff_api_player_rushing_summary = pffApiPlayerRushingSummary;
 
@@ -2926,11 +2970,11 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerSeasonsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerSeasons({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerSeasons: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
+export const pffApiPlayerSeasons: SectionedWrapper<PffApiPlayerSeasonsRow[], {}, PffApiPlayerSeasonsParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEASONS_DEF, params);
 /** snake_case alias of {@link pffApiPlayerSeasons} (py/R parity). */
 export const pff_api_player_seasons = pffApiPlayerSeasons;
 
@@ -2979,11 +3023,11 @@ const PLAYER_SNAPS_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiPlayerSnapsSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiPlayerSnapsSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiPlayerSnapsSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiPlayerSnapsSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SNAPS_SUMMARY_DEF, params);
+export const pffApiPlayerSnapsSummary: SectionedWrapper<PffApiPlayerSnapsSummaryRow[], {}, PffApiPlayerSnapsSummaryParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SNAPS_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiPlayerSnapsSummary} (py/R parity). */
 export const pff_api_player_snaps_summary = pffApiPlayerSnapsSummary;
 
@@ -3152,11 +3196,11 @@ const REF_GAMES_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffGamesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiRefGames({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiRefGames: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefGamesParams> = (params: WrapperParams = {}) => callFlat(REF_GAMES_DEF, params);
+export const pffApiRefGames: SectionedWrapper<PffGamesRow[], {}, PffApiRefGamesParams> = (params: WrapperParams = {}) => callFlat(REF_GAMES_DEF, params);
 /** snake_case alias of {@link pffApiRefGames} (py/R parity). */
 export const pff_api_ref_games = pffApiRefGames;
 
@@ -3184,11 +3228,11 @@ const REF_LEAGUES_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffLeaguesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiRefLeagues({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiRefLeagues: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefLeaguesParams> = (params: WrapperParams = {}) => callFlat(REF_LEAGUES_DEF, params);
+export const pffApiRefLeagues: SectionedWrapper<PffLeaguesRow[], {}, PffApiRefLeaguesParams> = (params: WrapperParams = {}) => callFlat(REF_LEAGUES_DEF, params);
 /** snake_case alias of {@link pffApiRefLeagues} (py/R parity). */
 export const pff_api_ref_leagues = pffApiRefLeagues;
 
@@ -3232,11 +3276,11 @@ const REF_PLAYERS_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPlayersRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiRefPlayers({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiRefPlayers: SectionedWrapper<Row[] | ParsedTables, {}, PffApiRefPlayersParams> = (params: WrapperParams = {}) => callFlat(REF_PLAYERS_DEF, params);
+export const pffApiRefPlayers: SectionedWrapper<PffPlayersRow[], {}, PffApiRefPlayersParams> = (params: WrapperParams = {}) => callFlat(REF_PLAYERS_DEF, params);
 /** snake_case alias of {@link pffApiRefPlayers} (py/R parity). */
 export const pff_api_ref_players = pffApiRefPlayers;
 
@@ -3280,11 +3324,11 @@ const SIGNATURE_DEFENSE_OUTSIDE_PASS_RUSH_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPrpsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiSignatureDefenseOutsidePassRush({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiSignatureDefenseOutsidePassRush: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignatureDefenseOutsidePassRushParams> = (params: WrapperParams = {}) => callFlat(SIGNATURE_DEFENSE_OUTSIDE_PASS_RUSH_DEF, params);
+export const pffApiSignatureDefenseOutsidePassRush: SectionedWrapper<PffPrpsRow[], {}, PffApiSignatureDefenseOutsidePassRushParams> = (params: WrapperParams = {}) => callFlat(SIGNATURE_DEFENSE_OUTSIDE_PASS_RUSH_DEF, params);
 /** snake_case alias of {@link pffApiSignatureDefenseOutsidePassRush} (py/R parity). */
 export const pff_api_signature_defense_outside_pass_rush = pffApiSignatureDefenseOutsidePassRush;
 
@@ -3328,11 +3372,11 @@ const SIGNATURE_DEFENSE_SLOT_COVERAGE_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffSlotCoveragesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiSignatureDefenseSlotCoverage({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiSignatureDefenseSlotCoverage: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignatureDefenseSlotCoverageParams> = (params: WrapperParams = {}) => callFlat(SIGNATURE_DEFENSE_SLOT_COVERAGE_DEF, params);
+export const pffApiSignatureDefenseSlotCoverage: SectionedWrapper<PffSlotCoveragesRow[], {}, PffApiSignatureDefenseSlotCoverageParams> = (params: WrapperParams = {}) => callFlat(SIGNATURE_DEFENSE_SLOT_COVERAGE_DEF, params);
 /** snake_case alias of {@link pffApiSignatureDefenseSlotCoverage} (py/R parity). */
 export const pff_api_signature_defense_slot_coverage = pffApiSignatureDefenseSlotCoverage;
 
@@ -3376,11 +3420,11 @@ const SIGNATURE_PASS_BLOCKING_EFFICIENCY_LINE_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffPbesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiSignaturePassBlockingEfficiencyLine({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiSignaturePassBlockingEfficiencyLine: SectionedWrapper<Row[] | ParsedTables, {}, PffApiSignaturePassBlockingEfficiencyLineParams> = (params: WrapperParams = {}) => callFlat(SIGNATURE_PASS_BLOCKING_EFFICIENCY_LINE_DEF, params);
+export const pffApiSignaturePassBlockingEfficiencyLine: SectionedWrapper<PffPbesRow[], {}, PffApiSignaturePassBlockingEfficiencyLineParams> = (params: WrapperParams = {}) => callFlat(SIGNATURE_PASS_BLOCKING_EFFICIENCY_LINE_DEF, params);
 /** snake_case alias of {@link pffApiSignaturePassBlockingEfficiencyLine} (py/R parity). */
 export const pff_api_signature_pass_blocking_efficiency_line = pffApiSignaturePassBlockingEfficiencyLine;
 
@@ -3467,11 +3511,11 @@ const TEAM_DIRECTORY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `rows`, `teamTotals`. Default: `rows`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiTeamDirectoryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiTeamDirectory({ league: '…' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiTeamDirectory: SectionedWrapper<Row[], {}, PffApiTeamDirectoryParams> = (params: WrapperParams = {}) => callFlat(TEAM_DIRECTORY_DEF, params);
+export const pffApiTeamDirectory: SectionedWrapper<PffApiTeamDirectoryRow[], { rows: PffApiTeamDirectoryRow[] }, PffApiTeamDirectoryParams> = (params: WrapperParams = {}) => callFlat(TEAM_DIRECTORY_DEF, params);
 /** snake_case alias of {@link pffApiTeamDirectory} (py/R parity). */
 export const pff_api_team_directory = pffApiTeamDirectory;
 
@@ -3559,7 +3603,6 @@ const TEAM_LIST_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_pff_report",
-  "returnsSchema": "native/pff/franchise_groups",
   "auth": true
 };
 
@@ -3630,11 +3673,11 @@ const TEAM_OVERVIEW_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffTeamOverviewRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiTeamOverview({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiTeamOverview: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamOverviewParams> = (params: WrapperParams = {}) => callFlat(TEAM_OVERVIEW_DEF, params);
+export const pffApiTeamOverview: SectionedWrapper<PffTeamOverviewRow[], {}, PffApiTeamOverviewParams> = (params: WrapperParams = {}) => callFlat(TEAM_OVERVIEW_DEF, params);
 /** snake_case alias of {@link pffApiTeamOverview} (py/R parity). */
 export const pff_api_team_overview = pffApiTeamOverview;
 
@@ -3743,11 +3786,11 @@ const TEAM_ROSTER_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `rows`, `teamTotals`. Default: `rows`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiTeamRosterRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiTeamRoster({ league: '…', team: '…' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiTeamRoster: SectionedWrapper<Row[], {}, PffApiTeamRosterParams> = (params: WrapperParams = {}) => callFlat(TEAM_ROSTER_DEF, params);
+export const pffApiTeamRoster: SectionedWrapper<PffApiTeamRosterRow[], { rows: PffApiTeamRosterRow[] }, PffApiTeamRosterParams> = (params: WrapperParams = {}) => callFlat(TEAM_ROSTER_DEF, params);
 /** snake_case alias of {@link pffApiTeamRoster} (py/R parity). */
 export const pff_api_team_roster = pffApiTeamRoster;
 
@@ -3795,11 +3838,11 @@ const TEAM_RUSHING_DIRECTION_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `rows`, `teamTotals`. Default: `rows`; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiTeamRushingDirectionRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiTeamRushingDirection({ league: '…', team: '…' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiTeamRushingDirection: SectionedWrapper<Row[], {}, PffApiTeamRushingDirectionParams> = (params: WrapperParams = {}) => callFlat(TEAM_RUSHING_DIRECTION_DEF, params);
+export const pffApiTeamRushingDirection: SectionedWrapper<PffApiTeamRushingDirectionRow[], { rows: PffApiTeamRushingDirectionRow[] }, PffApiTeamRushingDirectionParams> = (params: WrapperParams = {}) => callFlat(TEAM_RUSHING_DIRECTION_DEF, params);
 /** snake_case alias of {@link pffApiTeamRushingDirection} (py/R parity). */
 export const pff_api_team_rushing_direction = pffApiTeamRushingDirection;
 
@@ -3958,11 +4001,11 @@ const TEAM_SUMMARY_DEF: WrapperDef = {
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a key of the default dict (a matrix report's `defenders` / `receivers` / `versus`; `/v1/teams`' `franchise_groups` / `games` / `teams`), or a single report's own key (e.g. `passing_summary`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<PffApiTeamSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.pffApiTeamSummary({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--pff-developer-api
  */
-export const pffApiTeamSummary: SectionedWrapper<Row[] | ParsedTables, {}, PffApiTeamSummaryParams> = (params: WrapperParams = {}) => callFlat(TEAM_SUMMARY_DEF, params);
+export const pffApiTeamSummary: SectionedWrapper<PffApiTeamSummaryRow[], {}, PffApiTeamSummaryParams> = (params: WrapperParams = {}) => callFlat(TEAM_SUMMARY_DEF, params);
 /** snake_case alias of {@link pffApiTeamSummary} (py/R parity). */
 export const pff_api_team_summary = pffApiTeamSummary;
 

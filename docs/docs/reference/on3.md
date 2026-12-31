@@ -191,7 +191,7 @@ Flat (non-ESPN) wrappers for the On3 public Recruit Database (RDB). Host: `https
 | `default_sport_is_rankable` | logical | Whether On3 ranks recruits in the coach's primary sport. |
 | `default_sport_is_industry_rankable` | logical | Whether the coach's primary sport has an On3 industry ranking. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `On3CoachesHistoryRow` (exported from the package root).
 
 ### Returns — `on3_coaches_profile` / `on3CoachesProfile`
 

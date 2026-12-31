@@ -172,6 +172,8 @@ describe('error vocabulary: status x family matrix through request()', () => {
         ['HTML 200 (the outage page)', { status: 200, ct: 'text/html', body: HTML }, { error: 'AssetFetchError' }],
         ['empty 200 (the block page)', { status: 200, ct: 'text/html' }, { error: 'AssetFetchError' }],
         ['JSON-labelled HTML', { status: 200, body: HTML }, { error: 'AssetFetchError' }],
+        ['HTML behind a byte order mark, decoded as Latin-1', { status: 200, ct: 'text/csv', body: `\u00ef\u00bb\u00bf\n${HTML}` }, { error: 'AssetFetchError' }],
+        ['a JSON scalar', { status: 200, body: '42' }, { error: 'AssetFetchError' }],
       ],
     },
     statcast: {
@@ -185,6 +187,8 @@ describe('error vocabulary: status x family matrix through request()', () => {
         ['HTML 200 (Savant\'s error page)', { status: 200, ct: 'text/html', body: HTML }, { error: 'AssetFetchError' }],
         ['empty 200', { status: 200, ct: 'text/csv' }, { error: 'AssetFetchError' }],
         ['JSON-labelled HTML', { status: 200, body: HTML }, { error: 'AssetFetchError' }],
+        ['HTML behind a byte order mark, decoded as Latin-1', { status: 200, ct: 'text/csv', body: `\u00ef\u00bb\u00bf\n${HTML}` }, { error: 'AssetFetchError' }],
+        ['a JSON scalar', { status: 200, body: '42' }, { error: 'AssetFetchError' }],
       ],
     },
   };

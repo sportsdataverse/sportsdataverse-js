@@ -49,6 +49,7 @@ import type {
   NhlRecordsHofPlayersRow,
   NhlRecordsHofPlayersByOfficeRow,
   NhlRecordsHomeTeamRecordRow,
+  NhlRecordsSkaterCareerStatsRow,
 } from "../rows/nhl_records.js";
 import type {
   NhlRecordsAllTimeRecordVsFranchiseParams,
@@ -1351,10 +1352,10 @@ const SKATER_CAREER_STATS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlRecordsSkaterCareerStatsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlRecordsSkaterCareerStats({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-records
  */
-export const nhlRecordsSkaterCareerStats: Wrapper<Row[], NhlRecordsSkaterCareerStatsParams> = (params: WrapperParams = {}) => callFlat(SKATER_CAREER_STATS_DEF, params);
+export const nhlRecordsSkaterCareerStats: Wrapper<NhlRecordsSkaterCareerStatsRow[], NhlRecordsSkaterCareerStatsParams> = (params: WrapperParams = {}) => callFlat(SKATER_CAREER_STATS_DEF, params);
 /** snake_case alias of {@link nhlRecordsSkaterCareerStats} (py/R parity). */
 export const nhl_records_skater_career_stats = nhlRecordsSkaterCareerStats;

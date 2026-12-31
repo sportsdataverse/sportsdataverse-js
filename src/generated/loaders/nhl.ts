@@ -1155,7 +1155,7 @@ const LOAD_NHL_UNIT_RATINGS: ReleaseLoaderDef = {"fn":"load_nhl_unit_ratings","u
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_unit_ratings
  *
- * Note: One row per forward line or defense pair, team and season with at least 20 minutes together at 5v5: ice time, expected goals for and against, and a rating shrunk toward the team's average. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ * Note: One row per forward line or defense pair, team and season with at least 20 minutes together at 5v5: ice time, expected goals for and against, and a rating shrunk toward the average of the team's units of the same type (its forward lines or its defense pairs). Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).

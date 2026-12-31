@@ -1,17 +1,18 @@
 {
-  "_doc": "Parser-parity coverage of the vendored py returns tables, written by test/parsers/parity.test.js (SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden (parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no declaration). verified = documented endpoints checked on a real sdv-py capture; generated row types are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a request parameter picks) is always unverified: a capture records no request parameter to pick it by.",
-  "source_ref": "22e0d82e802a3c459563a4f01de827145c26b249",
+  "_doc": "Parser-parity coverage of the vendored py returns tables, written by test/parsers/parity.test.js (SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden (parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no declaration). verified = documented endpoints checked on real sdv-py captures that show exactly its columns; partial = equal to sdv-py on a real capture, but the table is not checked in full: its absent_columns are in no capture, or the capture has undocumented_columns the table leaves out; unverified = no capture here. Generated row types are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a request parameter picks) is always unverified: a capture records no request parameter to pick it by.",
+  "source_ref": "b388f4e6089851333772a596040aade81434f306",
   "totals": {
     "py_tables": 1157,
-    "documented": 665,
+    "documented": 663,
     "no_schema": 68,
-    "incompatible": 211,
+    "incompatible": 213,
     "overridden": 26,
     "overlay_schema": 0,
     "undeclared": 187,
-    "verified": 472,
-    "unverified": 193,
-    "unexercised_columns": 1869
+    "verified": 610,
+    "partial": 35,
+    "unverified": 18,
+    "unexercised_columns": 2000
   },
   "families": {
     "asa": {
@@ -22,12 +23,33 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 7,
-      "unverified": 9,
+      "verified": 16,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
         "games": {
           "columns": 17,
           "exercised": 17,
+          "unexercised_columns": []
+        },
+        "games_xgoals": {
+          "columns": 16,
+          "exercised": 16,
+          "unexercised_columns": []
+        },
+        "goalkeepers_goals_added": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "goalkeepers_xgoals": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "managers": {
+          "columns": 3,
+          "exercised": 3,
           "unexercised_columns": []
         },
         "players": {
@@ -50,6 +72,21 @@
           "exercised": 18,
           "unexercised_columns": []
         },
+        "players_xpass": {
+          "columns": 13,
+          "exercised": 13,
+          "unexercised_columns": []
+        },
+        "referees": {
+          "columns": 4,
+          "exercised": 4,
+          "unexercised_columns": []
+        },
+        "stadia": {
+          "columns": 15,
+          "exercised": 15,
+          "unexercised_columns": []
+        },
         "teams": {
           "columns": 4,
           "exercised": 4,
@@ -59,8 +96,19 @@
           "columns": 9,
           "exercised": 9,
           "unexercised_columns": []
+        },
+        "teams_xgoals": {
+          "columns": 13,
+          "exercised": 13,
+          "unexercised_columns": []
+        },
+        "teams_xpass": {
+          "columns": 16,
+          "exercised": 16,
+          "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "bart_wbb": {
       "py_tables": 1,
@@ -71,8 +119,10 @@
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "cbs": {
       "py_tables": 82,
@@ -83,8 +133,10 @@
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "espn_cdn": {
       "py_tables": 5,
@@ -95,8 +147,10 @@
       "overlay_schema": 0,
       "undeclared": 5,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "espn_core_v2": {
       "py_tables": 109,
@@ -107,8 +161,10 @@
       "overlay_schema": 0,
       "undeclared": 108,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "espn_fitt_v3": {
       "py_tables": 1,
@@ -119,8 +175,10 @@
       "overlay_schema": 0,
       "undeclared": 1,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "espn_site_v2": {
       "py_tables": 26,
@@ -131,8 +189,10 @@
       "overlay_schema": 0,
       "undeclared": 26,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "espn_web_v3": {
       "py_tables": 7,
@@ -143,8 +203,10 @@
       "overlay_schema": 0,
       "undeclared": 7,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "fox": {
       "py_tables": 33,
@@ -155,8 +217,10 @@
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "kenpom": {
       "py_tables": 30,
@@ -167,8 +231,10 @@
       "overlay_schema": 0,
       "undeclared": 30,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "mlb": {
       "py_tables": 64,
@@ -179,6 +245,7 @@
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 51,
+      "partial": 0,
       "unverified": 0,
       "verified_endpoints": {
         "all_star_ballot": {
@@ -450,7 +517,8 @@
           "exercised": 64,
           "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "mlb_statcast": {
       "py_tables": 39,
@@ -460,12 +528,121 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 3,
-      "unverified": 34,
+      "verified": 37,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
+        "leaderboard_active_spin": {
+          "columns": 12,
+          "exercised": 8,
+          "unexercised_columns": [
+            "active_spin_fourseam",
+            "active_spin_changeup",
+            "active_spin_splitter",
+            "active_spin_slurve"
+          ]
+        },
+        "leaderboard_arm_angles": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "leaderboard_arm_strength": {
+          "columns": 26,
+          "exercised": 21,
+          "unexercised_columns": [
+            "team_name",
+            "arm_3b",
+            "arm_ss",
+            "arm_lf",
+            "arm_cf"
+          ]
+        },
+        "leaderboard_baserunning": {
+          "columns": 21,
+          "exercised": 21,
+          "unexercised_columns": []
+        },
+        "leaderboard_baserunning_run_value": {
+          "columns": 18,
+          "exercised": 18,
+          "unexercised_columns": []
+        },
+        "leaderboard_basestealing_run_value": {
+          "columns": 24,
+          "exercised": 24,
+          "unexercised_columns": []
+        },
+        "leaderboard_bat_tracking": {
+          "columns": 18,
+          "exercised": 18,
+          "unexercised_columns": []
+        },
+        "leaderboard_batted_ball": {
+          "columns": 18,
+          "exercised": 18,
+          "unexercised_columns": []
+        },
+        "leaderboard_catch_probability": {
+          "columns": 18,
+          "exercised": 18,
+          "unexercised_columns": []
+        },
+        "leaderboard_catcher_blocking": {
+          "columns": 17,
+          "exercised": 16,
+          "unexercised_columns": [
+            "end_year"
+          ]
+        },
+        "leaderboard_catcher_framing": {
+          "columns": 21,
+          "exercised": 21,
+          "unexercised_columns": []
+        },
+        "leaderboard_catcher_throwing": {
+          "columns": 23,
+          "exercised": 23,
+          "unexercised_columns": []
+        },
+        "leaderboard_custom": {
+          "columns": 3,
+          "exercised": 3,
+          "unexercised_columns": []
+        },
+        "leaderboard_exit_velocity_barrels": {
+          "columns": 18,
+          "exercised": 18,
+          "unexercised_columns": []
+        },
+        "leaderboard_expected_stats": {
+          "columns": 14,
+          "exercised": 14,
+          "unexercised_columns": []
+        },
         "leaderboard_fielding_run_value": {
           "columns": 27,
           "exercised": 27,
+          "unexercised_columns": []
+        },
+        "leaderboard_home_runs": {
+          "columns": 13,
+          "exercised": 13,
+          "unexercised_columns": []
+        },
+        "leaderboard_outfield_directional_oaa": {
+          "columns": 12,
+          "exercised": 12,
+          "unexercised_columns": []
+        },
+        "leaderboard_outfield_jump": {
+          "columns": 12,
+          "exercised": 12,
+          "unexercised_columns": []
+        },
+        "leaderboard_outs_above_average": {
+          "columns": 16,
+          "exercised": 16,
           "unexercised_columns": []
         },
         "leaderboard_park_factors": {
@@ -473,12 +650,90 @@
           "exercised": 30,
           "unexercised_columns": []
         },
+        "leaderboard_percentile_rankings": {
+          "columns": 23,
+          "exercised": 23,
+          "unexercised_columns": []
+        },
+        "leaderboard_pitch_arsenal_stats": {
+          "columns": 20,
+          "exercised": 20,
+          "unexercised_columns": []
+        },
+        "leaderboard_pitch_arsenals": {
+          "columns": 12,
+          "exercised": 11,
+          "unexercised_columns": [
+            "kn_avg_speed"
+          ]
+        },
+        "leaderboard_pitch_movement": {
+          "columns": 24,
+          "exercised": 24,
+          "unexercised_columns": []
+        },
+        "leaderboard_pitch_tempo": {
+          "columns": 13,
+          "exercised": 13,
+          "unexercised_columns": []
+        },
+        "leaderboard_pitcher_running_game": {
+          "columns": 25,
+          "exercised": 25,
+          "unexercised_columns": []
+        },
+        "leaderboard_poptime": {
+          "columns": 14,
+          "exercised": 14,
+          "unexercised_columns": []
+        },
+        "leaderboard_running_splits": {
+          "columns": 26,
+          "exercised": 26,
+          "unexercised_columns": []
+        },
+        "leaderboard_spin_direction": {
+          "columns": 29,
+          "exercised": 29,
+          "unexercised_columns": []
+        },
+        "leaderboard_sprint_speed": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "leaderboard_swing_path": {
+          "columns": 13,
+          "exercised": 13,
+          "unexercised_columns": []
+        },
+        "leaderboard_swing_take": {
+          "columns": 11,
+          "exercised": 11,
+          "unexercised_columns": []
+        },
+        "leaderboard_swing_timing": {
+          "columns": 26,
+          "exercised": 26,
+          "unexercised_columns": []
+        },
+        "leaderboard_timer_infractions": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "leaderboard_year_to_year": {
+          "columns": 25,
+          "exercised": 25,
+          "unexercised_columns": []
+        },
         "schedule": {
           "columns": 211,
           "exercised": 211,
           "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "mls_api": {
       "py_tables": 14,
@@ -488,8 +743,9 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 11,
-      "unverified": 3,
+      "verified": 14,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
         "club": {
           "columns": 36,
@@ -504,6 +760,11 @@
         "competitions": {
           "columns": 5,
           "exercised": 5,
+          "unexercised_columns": []
+        },
+        "content_season": {
+          "columns": 34,
+          "exercised": 34,
           "unexercised_columns": []
         },
         "content_seasons": {
@@ -542,9 +803,19 @@
           "exercised": 24,
           "unexercised_columns": []
         },
+        "sportapi_clubs_by_sportec_ids": {
+          "columns": 12,
+          "exercised": 12,
+          "unexercised_columns": []
+        },
         "sportapi_match": {
           "columns": 78,
           "exercised": 78,
+          "unexercised_columns": []
+        },
+        "sportapi_matches_by_sportec_ids": {
+          "columns": 79,
+          "exercised": 79,
           "unexercised_columns": []
         },
         "standings": {
@@ -552,7 +823,8 @@
           "exercised": 37,
           "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "nba_stats": {
       "py_tables": 136,
@@ -562,8 +834,9 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 134,
-      "unverified": 1,
+      "verified": 135,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -1509,6 +1782,11 @@
           "exercised": 26,
           "unexercised_columns": []
         },
+        "playernextngames": {
+          "columns": 13,
+          "exercised": 13,
+          "unexercised_columns": []
+        },
         "playerprofilev2": {
           "columns": 343,
           "exercised": 280,
@@ -2099,7 +2377,8 @@
           "exercised": 46,
           "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "nfl_api": {
       "py_tables": 15,
@@ -2109,9 +2388,85 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 0,
-      "unverified": 11,
-      "verified_endpoints": {}
+      "verified": 11,
+      "partial": 0,
+      "unverified": 0,
+      "verified_endpoints": {
+        "combine_profiles": {
+          "columns": 56,
+          "exercised": 46,
+          "unexercised_columns": [
+            "bench_press",
+            "broad_jump",
+            "forty_yard_dash",
+            "pro_forty_yard_dash",
+            "sixty_yard_shuttle",
+            "size_score",
+            "ten_yard_split",
+            "three_cone_drill",
+            "twenty_yard_shuttle",
+            "vertical_jump"
+          ]
+        },
+        "draft_picks": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "game_summaries": {
+          "columns": 34,
+          "exercised": 34,
+          "unexercised_columns": []
+        },
+        "injuries": {
+          "columns": 19,
+          "exercised": 19,
+          "unexercised_columns": []
+        },
+        "rosters": {
+          "columns": 14,
+          "exercised": 14,
+          "unexercised_columns": []
+        },
+        "standings": {
+          "columns": 53,
+          "exercised": 53,
+          "unexercised_columns": []
+        },
+        "team": {
+          "columns": 15,
+          "exercised": 14,
+          "unexercised_columns": [
+            "bio"
+          ]
+        },
+        "teams_history": {
+          "columns": 13,
+          "exercised": 13,
+          "unexercised_columns": []
+        },
+        "weekly_game_details": {
+          "columns": 77,
+          "exercised": 73,
+          "unexercised_columns": [
+            "replays",
+            "tagged_videos",
+            "away_team_standings",
+            "home_team_standings"
+          ]
+        },
+        "weeks": {
+          "columns": 7,
+          "exercised": 7,
+          "unexercised_columns": []
+        },
+        "weeks_by_date": {
+          "columns": 7,
+          "exercised": 7,
+          "unexercised_columns": []
+        }
+      },
+      "partial_endpoints": {}
     },
     "nfl_pro": {
       "py_tables": 16,
@@ -2121,9 +2476,27 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 0,
-      "unverified": 16,
-      "verified_endpoints": {}
+      "verified": 3,
+      "partial": 0,
+      "unverified": 13,
+      "verified_endpoints": {
+        "fantasy_game": {
+          "columns": 198,
+          "exercised": 198,
+          "unexercised_columns": []
+        },
+        "players_offense_passing_season": {
+          "columns": 57,
+          "exercised": 57,
+          "unexercised_columns": []
+        },
+        "team_offense_overview_season": {
+          "columns": 29,
+          "exercised": 29,
+          "unexercised_columns": []
+        }
+      },
+      "partial_endpoints": {}
     },
     "nhl_api_web": {
       "py_tables": 38,
@@ -2134,6 +2507,7 @@
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 31,
+      "partial": 0,
       "unverified": 0,
       "verified_endpoints": {
         "boxscore": {
@@ -2291,7 +2665,8 @@
           "exercised": 10,
           "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "nhl_edge": {
       "py_tables": 35,
@@ -2301,8 +2676,9 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 2,
-      "verified": 21,
-      "unverified": 12,
+      "verified": 33,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
         "cat_goalie_detail": {
           "columns": 38,
@@ -2319,6 +2695,11 @@
           "exercised": 13,
           "unexercised_columns": []
         },
+        "goalie_5v5_top_10": {
+          "columns": 22,
+          "exercised": 22,
+          "unexercised_columns": []
+        },
         "goalie_comparison": {
           "columns": 34,
           "exercised": 34,
@@ -2327,6 +2708,11 @@
         "goalie_detail": {
           "columns": 38,
           "exercised": 38,
+          "unexercised_columns": []
+        },
+        "goalie_edge_save_pctg_top_10": {
+          "columns": 22,
+          "exercised": 22,
           "unexercised_columns": []
         },
         "goalie_landing": {
@@ -2344,6 +2730,11 @@
           "exercised": 9,
           "unexercised_columns": []
         },
+        "goalie_shot_location_top_10": {
+          "columns": 22,
+          "exercised": 22,
+          "unexercised_columns": []
+        },
         "skater_comparison": {
           "columns": 105,
           "exercised": 105,
@@ -2352,6 +2743,11 @@
         "skater_detail": {
           "columns": 96,
           "exercised": 96,
+          "unexercised_columns": []
+        },
+        "skater_distance_top_10": {
+          "columns": 46,
+          "exercised": 46,
           "unexercised_columns": []
         },
         "skater_landing": {
@@ -2364,9 +2760,19 @@
           "exercised": 7,
           "unexercised_columns": []
         },
+        "skater_shot_location_top_10": {
+          "columns": 17,
+          "exercised": 17,
+          "unexercised_columns": []
+        },
         "skater_shot_speed_detail": {
           "columns": 36,
           "exercised": 36,
+          "unexercised_columns": []
+        },
+        "skater_shot_speed_top_10": {
+          "columns": 34,
+          "exercised": 34,
           "unexercised_columns": []
         },
         "skater_skating_distance_detail": {
@@ -2379,9 +2785,19 @@
           "exercised": 28,
           "unexercised_columns": []
         },
+        "skater_speed_top_10": {
+          "columns": 33,
+          "exercised": 33,
+          "unexercised_columns": []
+        },
         "skater_zone_time": {
           "columns": 10,
           "exercised": 10,
+          "unexercised_columns": []
+        },
+        "skater_zone_time_top_10": {
+          "columns": 16,
+          "exercised": 16,
           "unexercised_columns": []
         },
         "team_detail": {
@@ -2399,17 +2815,38 @@
           "exercised": 7,
           "unexercised_columns": []
         },
+        "team_shot_location_top_10": {
+          "columns": 12,
+          "exercised": 12,
+          "unexercised_columns": []
+        },
         "team_shot_speed_detail": {
           "columns": 2,
           "exercised": 2,
+          "unexercised_columns": []
+        },
+        "team_skating_distance_top_10": {
+          "columns": 36,
+          "exercised": 36,
+          "unexercised_columns": []
+        },
+        "team_skating_speed_top_10": {
+          "columns": 28,
+          "exercised": 28,
           "unexercised_columns": []
         },
         "team_zone_time_details": {
           "columns": 10,
           "exercised": 10,
           "unexercised_columns": []
+        },
+        "team_zone_time_top_10": {
+          "columns": 11,
+          "exercised": 11,
+          "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "nhl_records": {
       "py_tables": 44,
@@ -2419,8 +2856,9 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 41,
-      "unverified": 1,
+      "verified": 42,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
         "all_time_record_vs_franchise": {
           "columns": 37,
@@ -2717,8 +3155,14 @@
           "columns": 17,
           "exercised": 17,
           "unexercised_columns": []
+        },
+        "skater_career_stats": {
+          "columns": 27,
+          "exercised": 27,
+          "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "nhl_stats_rest": {
       "py_tables": 21,
@@ -2729,6 +3173,7 @@
       "overlay_schema": 0,
       "undeclared": 4,
       "verified": 16,
+      "partial": 0,
       "unverified": 0,
       "verified_endpoints": {
         "country": {
@@ -2820,7 +3265,8 @@
             "ties"
           ]
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "nwsl_api": {
       "py_tables": 9,
@@ -2830,8 +3276,9 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 6,
-      "unverified": 2,
+      "verified": 7,
+      "partial": 1,
+      "unverified": 0,
       "verified_endpoints": {
         "competitions": {
           "columns": 6,
@@ -2844,6 +3291,16 @@
           "unexercised_columns": [
             "players.average_x_position",
             "players.average_y_position"
+          ]
+        },
+        "matchdays": {
+          "columns": 14,
+          "exercised": 10,
+          "unexercised_columns": [
+            "round_id",
+            "index",
+            "match_set_format_id",
+            "type"
           ]
         },
         "player_stats": {
@@ -2893,6 +3350,20 @@
           "exercised": 35,
           "unexercised_columns": []
         }
+      },
+      "partial_endpoints": {
+        "stages": {
+          "columns": 2,
+          "exercised": 2,
+          "unexercised_columns": [],
+          "absent_columns": [],
+          "undocumented_columns": [
+            "start_date",
+            "end_date",
+            "vertical",
+            "horizontal"
+          ]
+        }
       }
     },
     "on3": {
@@ -2903,9 +3374,28 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 23,
-      "unverified": 1,
+      "verified": 24,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
+        "coaches_history": {
+          "columns": 64,
+          "exercised": 52,
+          "unexercised_columns": [
+            "organization_known_as",
+            "organization_default_asset_domain_override",
+            "organization_default_asset_source_override",
+            "organization_default_asset_description",
+            "organization_default_asset_caption",
+            "organization_default_asset_category",
+            "organization_default_asset_alt_text",
+            "organization_default_asset_thumbnail",
+            "organization_default_asset_credit_line",
+            "organization_default_asset_provenance",
+            "organization_default_asset_rights_expires_utc",
+            "organization_site_keys"
+          ]
+        },
         "collective_groups": {
           "columns": 94,
           "exercised": 65,
@@ -3282,19 +3772,1530 @@
             "organization_asset_thumbnail"
           ]
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "pff_api": {
       "py_tables": 68,
-      "documented": 67,
+      "documented": 65,
       "no_schema": 0,
-      "incompatible": 0,
+      "incompatible": 2,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 1,
-      "verified": 0,
-      "unverified": 67,
-      "verified_endpoints": {}
+      "verified": 43,
+      "partial": 17,
+      "unverified": 5,
+      "verified_endpoints": {
+        "facet_defense_coverage": {
+          "columns": 44,
+          "exercised": 44,
+          "unexercised_columns": []
+        },
+        "facet_defense_coverage_scheme": {
+          "columns": 69,
+          "exercised": 69,
+          "unexercised_columns": []
+        },
+        "facet_defense_pass_rush": {
+          "columns": 38,
+          "exercised": 38,
+          "unexercised_columns": []
+        },
+        "facet_defense_run": {
+          "columns": 28,
+          "exercised": 28,
+          "unexercised_columns": []
+        },
+        "facet_defense_summary": {
+          "columns": 59,
+          "exercised": 59,
+          "unexercised_columns": []
+        },
+        "facet_field_goal_summary": {
+          "columns": 34,
+          "exercised": 31,
+          "unexercised_columns": [
+            "thirty_percent",
+            "one_percent",
+            "forty_percent"
+          ]
+        },
+        "facet_kickoff_summary": {
+          "columns": 27,
+          "exercised": 27,
+          "unexercised_columns": []
+        },
+        "facet_offense_blocking": {
+          "columns": 35,
+          "exercised": 35,
+          "unexercised_columns": []
+        },
+        "facet_offense_pass_blocking": {
+          "columns": 34,
+          "exercised": 34,
+          "unexercised_columns": []
+        },
+        "facet_offense_run_blocking": {
+          "columns": 26,
+          "exercised": 26,
+          "unexercised_columns": []
+        },
+        "facet_passing_allowed_pressure": {
+          "columns": 36,
+          "exercised": 36,
+          "unexercised_columns": []
+        },
+        "facet_passing_depth": {
+          "columns": 558,
+          "exercised": 550,
+          "unexercised_columns": [
+            "left_deep_drop_rate",
+            "left_short_pressure_to_sack_rate",
+            "right_deep_drop_rate",
+            "right_deep_pressure_to_sack_rate",
+            "left_medium_pressure_to_sack_rate",
+            "left_behind_los_pressure_to_sack_rate",
+            "center_behind_los_pressure_to_sack_rate",
+            "center_deep_pressure_to_sack_rate"
+          ]
+        },
+        "facet_punting_summary": {
+          "columns": 33,
+          "exercised": 33,
+          "unexercised_columns": []
+        },
+        "facet_receiving_concept": {
+          "columns": 75,
+          "exercised": 74,
+          "unexercised_columns": [
+            "screen_contested_catch_rate"
+          ]
+        },
+        "facet_receiving_depth": {
+          "columns": 509,
+          "exercised": 488,
+          "unexercised_columns": [
+            "left_deep_contested_catch_rate",
+            "right_medium_contested_catch_rate",
+            "left_deep_drop_rate",
+            "right_short_contested_catch_rate",
+            "right_deep_yards_per_reception",
+            "right_deep_grades_hands_drop",
+            "left_deep_caught_percent",
+            "right_behind_los_contested_catch_rate",
+            "right_deep_drop_rate",
+            "center_behind_los_contested_catch_rate",
+            "center_medium_contested_catch_rate",
+            "left_deep_avg_depth_of_target",
+            "left_behind_los_contested_catch_rate",
+            "right_deep_yards_after_catch_per_reception",
+            "left_deep_yards_per_reception",
+            "left_short_contested_catch_rate",
+            "left_deep_yards_after_catch_per_reception",
+            "right_deep_contested_catch_rate",
+            "left_deep_grades_hands_drop",
+            "behind_los_contested_catch_rate",
+            "left_deep_grades_pass_route"
+          ]
+        },
+        "facet_receiving_scheme": {
+          "columns": 75,
+          "exercised": 74,
+          "unexercised_columns": [
+            "zone_contested_catch_rate"
+          ]
+        },
+        "facet_receiving_summary": {
+          "columns": 51,
+          "exercised": 51,
+          "unexercised_columns": []
+        },
+        "facet_rushing_summary": {
+          "columns": 51,
+          "exercised": 51,
+          "unexercised_columns": []
+        },
+        "player_defense_summary": {
+          "columns": 71,
+          "exercised": 71,
+          "unexercised_columns": []
+        },
+        "player_field_goal_summary": {
+          "columns": 44,
+          "exercised": 43,
+          "unexercised_columns": [
+            "one_percent"
+          ]
+        },
+        "player_kickoff_summary": {
+          "columns": 37,
+          "exercised": 37,
+          "unexercised_columns": []
+        },
+        "player_offense_blocking": {
+          "columns": 48,
+          "exercised": 48,
+          "unexercised_columns": []
+        },
+        "player_offense_pass_blocking": {
+          "columns": 47,
+          "exercised": 47,
+          "unexercised_columns": []
+        },
+        "player_offense_run_blocking": {
+          "columns": 36,
+          "exercised": 36,
+          "unexercised_columns": []
+        },
+        "player_passing_summary": {
+          "columns": 65,
+          "exercised": 65,
+          "unexercised_columns": []
+        },
+        "player_position_pivot": {
+          "columns": 3,
+          "exercised": 3,
+          "unexercised_columns": []
+        },
+        "player_punting_summary": {
+          "columns": 43,
+          "exercised": 43,
+          "unexercised_columns": []
+        },
+        "player_receiving_summary": {
+          "columns": 65,
+          "exercised": 65,
+          "unexercised_columns": []
+        },
+        "player_rushing_direction": {
+          "columns": 15,
+          "exercised": 15,
+          "unexercised_columns": []
+        },
+        "player_rushing_summary": {
+          "columns": 61,
+          "exercised": 61,
+          "unexercised_columns": []
+        },
+        "player_seasons": {
+          "columns": 1,
+          "exercised": 1,
+          "unexercised_columns": []
+        },
+        "player_snaps_summary": {
+          "columns": 23,
+          "exercised": 23,
+          "unexercised_columns": []
+        },
+        "ref_games": {
+          "columns": 14,
+          "exercised": 14,
+          "unexercised_columns": []
+        },
+        "ref_leagues": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "ref_players": {
+          "columns": 14,
+          "exercised": 12,
+          "unexercised_columns": [
+            "current_class",
+            "speed"
+          ]
+        },
+        "signature_defense_outside_pass_rush": {
+          "columns": 44,
+          "exercised": 43,
+          "unexercised_columns": [
+            "lhs_prp"
+          ]
+        },
+        "signature_defense_slot_coverage": {
+          "columns": 21,
+          "exercised": 20,
+          "unexercised_columns": [
+            "coverage_snaps_per_reception"
+          ]
+        },
+        "signature_pass_blocking_efficiency_line": {
+          "columns": 11,
+          "exercised": 11,
+          "unexercised_columns": []
+        },
+        "team_directory": {
+          "columns": 9,
+          "exercised": 9,
+          "unexercised_columns": []
+        },
+        "team_overview": {
+          "columns": 21,
+          "exercised": 21,
+          "unexercised_columns": []
+        },
+        "team_roster": {
+          "columns": 17,
+          "exercised": 17,
+          "unexercised_columns": []
+        },
+        "team_rushing_direction": {
+          "columns": 15,
+          "exercised": 15,
+          "unexercised_columns": []
+        },
+        "team_summary": {
+          "columns": 24,
+          "exercised": 24,
+          "unexercised_columns": []
+        }
+      },
+      "partial_endpoints": {
+        "facet_defense_coverage_matchup": {
+          "columns": 75,
+          "exercised": 56,
+          "unexercised_columns": [
+            "defenders.grades_offense",
+            "defenders.grades_offense_penalty",
+            "defenders.grades_run_block",
+            "defenders.grades_pass_block",
+            "defenders.grades_hands_drop",
+            "defenders.grades_hands_fumble",
+            "defenders.grades_pass_route",
+            "defenders.grades_pass",
+            "defenders.grades_run",
+            "receivers.grades_screen_block",
+            "receivers.grades_pass",
+            "receivers.grades_defense",
+            "receivers.grades_defense_penalty",
+            "receivers.grades_pass_rush_defense",
+            "receivers.grades_run_defense",
+            "receivers.grades_coverage_defense",
+            "receivers.grades_overall_tackle",
+            "receivers.grades_tackle",
+            "receivers.grades_snap"
+          ],
+          "absent_columns": [
+            "defenders.grades_offense",
+            "defenders.grades_offense_penalty",
+            "defenders.grades_run_block",
+            "defenders.grades_pass_block",
+            "defenders.grades_hands_drop",
+            "defenders.grades_hands_fumble",
+            "defenders.grades_pass_route",
+            "defenders.grades_pass",
+            "defenders.grades_run",
+            "receivers.grades_screen_block",
+            "receivers.grades_pass",
+            "receivers.grades_defense",
+            "receivers.grades_defense_penalty",
+            "receivers.grades_pass_rush_defense",
+            "receivers.grades_run_defense",
+            "receivers.grades_coverage_defense",
+            "receivers.grades_overall_tackle",
+            "receivers.grades_tackle",
+            "receivers.grades_snap"
+          ],
+          "undocumented_columns": []
+        },
+        "facet_offense_summary": {
+          "columns": 28,
+          "exercised": 26,
+          "unexercised_columns": [
+            "grades_pass",
+            "grades_run"
+          ],
+          "absent_columns": [
+            "grades_pass",
+            "grades_run"
+          ],
+          "undocumented_columns": []
+        },
+        "facet_passing_concept": {
+          "columns": 215,
+          "exercised": 166,
+          "unexercised_columns": [
+            "pa_grades_run",
+            "screen_pressure_to_sack_rate",
+            "screen_grades_run_block",
+            "no_screen_grades_pass_route",
+            "screen_grades_pass_route",
+            "npa_grades_pass_route",
+            "pa_grades_run_block",
+            "pa_grades_pass_route",
+            "screen_grades_run",
+            "screen_grades_hands_drop",
+            "screen_grades_pass_block",
+            "no_screen_grades_pass_block",
+            "pa_grades_hands_drop",
+            "npa_grades_pass_block",
+            "pa_grades_pass_block",
+            "npa_grades_hands_drop",
+            "no_screen_grades_hands_drop",
+            "pa_grades_screen_block",
+            "screen_grades_screen_block",
+            "no_screen_grades_screen_block",
+            "npa_grades_screen_block",
+            "pa_grades_defense_penalty",
+            "npa_grades_defense_penalty",
+            "npa_grades_coverage_defense",
+            "pa_grades_defense",
+            "screen_grades_coverage_defense",
+            "npa_grades_defense",
+            "screen_grades_defense",
+            "screen_grades_defense_penalty",
+            "no_screen_grades_defense",
+            "pa_grades_coverage_defense",
+            "no_screen_grades_defense_penalty",
+            "no_screen_grades_coverage_defense",
+            "no_screen_grades_overall_tackle",
+            "pa_grades_overall_tackle",
+            "pa_grades_tackle",
+            "pa_grades_pass_rush_defense",
+            "screen_grades_run_defense",
+            "pa_grades_run_defense",
+            "npa_grades_overall_tackle",
+            "no_screen_grades_pass_rush_defense",
+            "npa_grades_tackle",
+            "screen_grades_tackle",
+            "no_screen_grades_tackle",
+            "npa_grades_pass_rush_defense",
+            "no_screen_grades_run_defense",
+            "screen_grades_overall_tackle",
+            "npa_grades_run_defense",
+            "screen_grades_pass_rush_defense"
+          ],
+          "absent_columns": [
+            "no_screen_grades_pass_route",
+            "screen_grades_pass_route",
+            "npa_grades_pass_route",
+            "pa_grades_pass_route",
+            "screen_grades_hands_drop",
+            "screen_grades_pass_block",
+            "no_screen_grades_pass_block",
+            "pa_grades_hands_drop",
+            "npa_grades_pass_block",
+            "pa_grades_pass_block",
+            "npa_grades_hands_drop",
+            "no_screen_grades_hands_drop",
+            "pa_grades_screen_block",
+            "screen_grades_screen_block",
+            "no_screen_grades_screen_block",
+            "npa_grades_screen_block",
+            "pa_grades_defense_penalty",
+            "npa_grades_defense_penalty",
+            "npa_grades_coverage_defense",
+            "pa_grades_defense",
+            "screen_grades_coverage_defense",
+            "npa_grades_defense",
+            "screen_grades_defense",
+            "screen_grades_defense_penalty",
+            "no_screen_grades_defense",
+            "pa_grades_coverage_defense",
+            "no_screen_grades_defense_penalty",
+            "no_screen_grades_coverage_defense",
+            "no_screen_grades_overall_tackle",
+            "pa_grades_overall_tackle",
+            "pa_grades_tackle",
+            "pa_grades_pass_rush_defense",
+            "screen_grades_run_defense",
+            "pa_grades_run_defense",
+            "npa_grades_overall_tackle",
+            "no_screen_grades_pass_rush_defense",
+            "npa_grades_tackle",
+            "screen_grades_tackle",
+            "no_screen_grades_tackle",
+            "npa_grades_pass_rush_defense",
+            "no_screen_grades_run_defense",
+            "screen_grades_overall_tackle",
+            "npa_grades_run_defense",
+            "screen_grades_pass_rush_defense"
+          ],
+          "undocumented_columns": []
+        },
+        "facet_passing_detail": {
+          "columns": 948,
+          "exercised": 886,
+          "unexercised_columns": [
+            "pa_grades_run",
+            "screen_pressure_to_sack_rate",
+            "left_deep_drop_rate",
+            "left_short_pressure_to_sack_rate",
+            "right_deep_drop_rate",
+            "screen_grades_run_block",
+            "right_deep_pressure_to_sack_rate",
+            "left_medium_pressure_to_sack_rate",
+            "left_behind_los_pressure_to_sack_rate",
+            "center_behind_los_pressure_to_sack_rate",
+            "pa_grades_run_block",
+            "screen_grades_run",
+            "no_pressure_pressure_to_sack_rate",
+            "center_deep_pressure_to_sack_rate",
+            "no_blitz_grades_pass_block",
+            "screen_grades_hands_drop",
+            "screen_grades_pass_block",
+            "no_screen_grades_pass_block",
+            "pressure_grades_pass_route",
+            "no_screen_grades_pass_route",
+            "pa_grades_hands_drop",
+            "blitz_grades_pass_block",
+            "screen_grades_pass_route",
+            "no_pressure_grades_pass_block",
+            "npa_grades_pass_block",
+            "pressure_grades_pass_block",
+            "pa_grades_pass_block",
+            "no_pressure_grades_hands_drop",
+            "npa_grades_pass_route",
+            "npa_grades_hands_drop",
+            "pa_grades_pass_route",
+            "blitz_grades_hands_drop",
+            "blitz_grades_pass_route",
+            "no_screen_grades_hands_drop",
+            "no_pressure_grades_pass_route",
+            "no_blitz_grades_pass_route",
+            "pressure_grades_hands_drop",
+            "no_blitz_grades_hands_drop",
+            "pa_grades_screen_block",
+            "blitz_grades_run_block",
+            "screen_grades_screen_block",
+            "no_pressure_grades_run_block",
+            "no_screen_grades_screen_block",
+            "no_blitz_grades_run_block",
+            "blitz_grades_screen_block",
+            "pressure_grades_screen_block",
+            "no_blitz_grades_screen_block",
+            "npa_grades_screen_block",
+            "pressure_grades_run_block",
+            "no_pressure_grades_screen_block",
+            "pa_grades_defense_penalty",
+            "screen_grades_run_defense",
+            "npa_grades_defense_penalty",
+            "pa_grades_run_defense",
+            "pa_grades_defense",
+            "npa_grades_defense",
+            "screen_grades_defense",
+            "screen_grades_defense_penalty",
+            "no_screen_grades_run_defense",
+            "no_screen_grades_defense",
+            "no_screen_grades_defense_penalty",
+            "npa_grades_run_defense"
+          ],
+          "absent_columns": [
+            "no_blitz_grades_pass_block",
+            "screen_grades_hands_drop",
+            "screen_grades_pass_block",
+            "no_screen_grades_pass_block",
+            "pressure_grades_pass_route",
+            "no_screen_grades_pass_route",
+            "pa_grades_hands_drop",
+            "blitz_grades_pass_block",
+            "screen_grades_pass_route",
+            "no_pressure_grades_pass_block",
+            "npa_grades_pass_block",
+            "pressure_grades_pass_block",
+            "pa_grades_pass_block",
+            "no_pressure_grades_hands_drop",
+            "npa_grades_pass_route",
+            "npa_grades_hands_drop",
+            "pa_grades_pass_route",
+            "blitz_grades_hands_drop",
+            "blitz_grades_pass_route",
+            "no_screen_grades_hands_drop",
+            "no_pressure_grades_pass_route",
+            "no_blitz_grades_pass_route",
+            "pressure_grades_hands_drop",
+            "no_blitz_grades_hands_drop",
+            "pa_grades_screen_block",
+            "blitz_grades_run_block",
+            "screen_grades_screen_block",
+            "no_pressure_grades_run_block",
+            "no_screen_grades_screen_block",
+            "no_blitz_grades_run_block",
+            "blitz_grades_screen_block",
+            "pressure_grades_screen_block",
+            "no_blitz_grades_screen_block",
+            "npa_grades_screen_block",
+            "pressure_grades_run_block",
+            "no_pressure_grades_screen_block",
+            "pa_grades_defense_penalty",
+            "screen_grades_run_defense",
+            "npa_grades_defense_penalty",
+            "pa_grades_run_defense",
+            "pa_grades_defense",
+            "npa_grades_defense",
+            "screen_grades_defense",
+            "screen_grades_defense_penalty",
+            "no_screen_grades_run_defense",
+            "no_screen_grades_defense",
+            "no_screen_grades_defense_penalty",
+            "npa_grades_run_defense"
+          ],
+          "undocumented_columns": []
+        },
+        "facet_passing_pressure": {
+          "columns": 213,
+          "exercised": 168,
+          "unexercised_columns": [
+            "pressure_grades_pass_route",
+            "blitz_grades_pass_route",
+            "no_pressure_grades_pass_route",
+            "no_pressure_pressure_to_sack_rate",
+            "no_blitz_grades_pass_route",
+            "no_blitz_grades_pass_block",
+            "blitz_grades_pass_block",
+            "no_pressure_grades_pass_block",
+            "pressure_grades_pass_block",
+            "no_pressure_grades_hands_drop",
+            "blitz_grades_hands_drop",
+            "pressure_grades_hands_drop",
+            "no_blitz_grades_hands_drop",
+            "blitz_grades_run_block",
+            "no_pressure_grades_run_block",
+            "no_blitz_grades_run_block",
+            "blitz_grades_screen_block",
+            "pressure_grades_screen_block",
+            "no_blitz_grades_screen_block",
+            "pressure_grades_run_block",
+            "no_pressure_grades_screen_block",
+            "pressure_grades_coverage_defense",
+            "pressure_grades_defense",
+            "no_blitz_grades_defense",
+            "no_blitz_grades_defense_penalty",
+            "blitz_grades_coverage_defense",
+            "no_pressure_grades_defense",
+            "no_pressure_grades_defense_penalty",
+            "no_blitz_grades_coverage_defense",
+            "blitz_grades_defense",
+            "blitz_grades_defense_penalty",
+            "no_pressure_grades_coverage_defense",
+            "pressure_grades_defense_penalty",
+            "pressure_grades_pass_rush_defense",
+            "blitz_grades_pass_rush_defense",
+            "no_pressure_grades_tackle",
+            "blitz_grades_tackle",
+            "blitz_grades_overall_tackle",
+            "no_pressure_grades_pass_rush_defense",
+            "pressure_grades_overall_tackle",
+            "no_blitz_grades_overall_tackle",
+            "pressure_grades_tackle",
+            "no_blitz_grades_pass_rush_defense",
+            "no_pressure_grades_overall_tackle",
+            "no_blitz_grades_tackle"
+          ],
+          "absent_columns": [
+            "pressure_grades_pass_route",
+            "blitz_grades_pass_route",
+            "no_pressure_grades_pass_route",
+            "no_blitz_grades_pass_route",
+            "no_blitz_grades_pass_block",
+            "blitz_grades_pass_block",
+            "no_pressure_grades_pass_block",
+            "pressure_grades_pass_block",
+            "no_pressure_grades_hands_drop",
+            "blitz_grades_hands_drop",
+            "pressure_grades_hands_drop",
+            "no_blitz_grades_hands_drop",
+            "blitz_grades_run_block",
+            "no_pressure_grades_run_block",
+            "no_blitz_grades_run_block",
+            "blitz_grades_screen_block",
+            "pressure_grades_screen_block",
+            "no_blitz_grades_screen_block",
+            "pressure_grades_run_block",
+            "no_pressure_grades_screen_block",
+            "pressure_grades_coverage_defense",
+            "pressure_grades_defense",
+            "no_blitz_grades_defense",
+            "no_blitz_grades_defense_penalty",
+            "blitz_grades_coverage_defense",
+            "no_pressure_grades_defense",
+            "no_pressure_grades_defense_penalty",
+            "no_blitz_grades_coverage_defense",
+            "blitz_grades_defense",
+            "blitz_grades_defense_penalty",
+            "no_pressure_grades_coverage_defense",
+            "pressure_grades_defense_penalty",
+            "pressure_grades_pass_rush_defense",
+            "blitz_grades_pass_rush_defense",
+            "no_pressure_grades_tackle",
+            "blitz_grades_tackle",
+            "blitz_grades_overall_tackle",
+            "no_pressure_grades_pass_rush_defense",
+            "pressure_grades_overall_tackle",
+            "no_blitz_grades_overall_tackle",
+            "pressure_grades_tackle",
+            "no_blitz_grades_pass_rush_defense",
+            "no_pressure_grades_overall_tackle",
+            "no_blitz_grades_tackle"
+          ],
+          "undocumented_columns": []
+        },
+        "facet_passing_summary": {
+          "columns": 48,
+          "exercised": 43,
+          "unexercised_columns": [
+            "draft_season",
+            "team_name",
+            "player_game_count",
+            "eligible_season",
+            "team"
+          ],
+          "absent_columns": [
+            "draft_season",
+            "team_name",
+            "player_game_count",
+            "eligible_season",
+            "team"
+          ],
+          "undocumented_columns": [
+            "status"
+          ]
+        },
+        "facet_receiving_coverage": {
+          "columns": 75,
+          "exercised": 56,
+          "unexercised_columns": [
+            "defenders.grades_offense",
+            "defenders.grades_offense_penalty",
+            "defenders.grades_run_block",
+            "defenders.grades_pass_block",
+            "defenders.grades_hands_drop",
+            "defenders.grades_hands_fumble",
+            "defenders.grades_pass_route",
+            "defenders.grades_pass",
+            "defenders.grades_run",
+            "receivers.grades_screen_block",
+            "receivers.grades_pass",
+            "receivers.grades_defense",
+            "receivers.grades_defense_penalty",
+            "receivers.grades_pass_rush_defense",
+            "receivers.grades_run_defense",
+            "receivers.grades_coverage_defense",
+            "receivers.grades_overall_tackle",
+            "receivers.grades_tackle",
+            "receivers.grades_snap"
+          ],
+          "absent_columns": [
+            "defenders.grades_offense",
+            "defenders.grades_offense_penalty",
+            "defenders.grades_run_block",
+            "defenders.grades_pass_block",
+            "defenders.grades_hands_drop",
+            "defenders.grades_hands_fumble",
+            "defenders.grades_pass_route",
+            "defenders.grades_pass",
+            "defenders.grades_run",
+            "receivers.grades_screen_block",
+            "receivers.grades_pass",
+            "receivers.grades_defense",
+            "receivers.grades_defense_penalty",
+            "receivers.grades_pass_rush_defense",
+            "receivers.grades_run_defense",
+            "receivers.grades_coverage_defense",
+            "receivers.grades_overall_tackle",
+            "receivers.grades_tackle",
+            "receivers.grades_snap"
+          ],
+          "undocumented_columns": []
+        },
+        "facet_return_summary": {
+          "columns": 30,
+          "exercised": 28,
+          "unexercised_columns": [
+            "grades_kick_return",
+            "kickoff_ypa"
+          ],
+          "absent_columns": [
+            "grades_kick_return"
+          ],
+          "undocumented_columns": []
+        },
+        "facet_special_summary": {
+          "columns": 31,
+          "exercised": 26,
+          "unexercised_columns": [
+            "grades_fgep_kicker",
+            "grades_kickoff_kicker",
+            "grades_fgep_defense",
+            "grades_kick_return",
+            "grades_punt_return"
+          ],
+          "absent_columns": [
+            "grades_fgep_kicker",
+            "grades_kickoff_kicker",
+            "grades_fgep_defense",
+            "grades_kick_return",
+            "grades_punt_return"
+          ],
+          "undocumented_columns": []
+        },
+        "player_offense_summary": {
+          "columns": 39,
+          "exercised": 38,
+          "unexercised_columns": [
+            "grades_pass_route"
+          ],
+          "absent_columns": [
+            "grades_pass_route"
+          ],
+          "undocumented_columns": []
+        },
+        "player_passing_concept": {
+          "columns": 215,
+          "exercised": 157,
+          "unexercised_columns": [
+            "pa_grades_run",
+            "screen_pressure_to_sack_rate",
+            "draft_season",
+            "screen_grades_run_block",
+            "jersey_number",
+            "no_screen_grades_pass_route",
+            "player_game_count",
+            "eligible_season",
+            "screen_grades_pass_route",
+            "penalties",
+            "team",
+            "declined_penalties",
+            "npa_grades_pass_route",
+            "pa_grades_run_block",
+            "position",
+            "pa_grades_pass_route",
+            "screen_grades_run",
+            "player",
+            "screen_grades_hands_drop",
+            "screen_grades_pass_block",
+            "no_screen_grades_pass_block",
+            "pa_grades_hands_drop",
+            "npa_grades_pass_block",
+            "pa_grades_pass_block",
+            "npa_grades_hands_drop",
+            "no_screen_grades_hands_drop",
+            "pa_grades_screen_block",
+            "screen_grades_screen_block",
+            "no_screen_grades_screen_block",
+            "npa_grades_screen_block",
+            "pa_grades_defense_penalty",
+            "npa_grades_defense_penalty",
+            "npa_grades_coverage_defense",
+            "pa_grades_defense",
+            "screen_grades_coverage_defense",
+            "npa_grades_defense",
+            "screen_grades_defense",
+            "screen_grades_defense_penalty",
+            "no_screen_grades_defense",
+            "pa_grades_coverage_defense",
+            "no_screen_grades_defense_penalty",
+            "no_screen_grades_coverage_defense",
+            "no_screen_grades_overall_tackle",
+            "pa_grades_overall_tackle",
+            "pa_grades_tackle",
+            "pa_grades_pass_rush_defense",
+            "screen_grades_run_defense",
+            "pa_grades_run_defense",
+            "npa_grades_overall_tackle",
+            "no_screen_grades_pass_rush_defense",
+            "npa_grades_tackle",
+            "screen_grades_tackle",
+            "no_screen_grades_tackle",
+            "npa_grades_pass_rush_defense",
+            "no_screen_grades_run_defense",
+            "screen_grades_overall_tackle",
+            "npa_grades_run_defense",
+            "screen_grades_pass_rush_defense"
+          ],
+          "absent_columns": [
+            "draft_season",
+            "jersey_number",
+            "no_screen_grades_pass_route",
+            "player_game_count",
+            "eligible_season",
+            "screen_grades_pass_route",
+            "penalties",
+            "team",
+            "declined_penalties",
+            "npa_grades_pass_route",
+            "position",
+            "pa_grades_pass_route",
+            "player",
+            "screen_grades_hands_drop",
+            "screen_grades_pass_block",
+            "no_screen_grades_pass_block",
+            "pa_grades_hands_drop",
+            "npa_grades_pass_block",
+            "pa_grades_pass_block",
+            "npa_grades_hands_drop",
+            "no_screen_grades_hands_drop",
+            "pa_grades_screen_block",
+            "screen_grades_screen_block",
+            "no_screen_grades_screen_block",
+            "npa_grades_screen_block",
+            "pa_grades_defense_penalty",
+            "npa_grades_defense_penalty",
+            "npa_grades_coverage_defense",
+            "pa_grades_defense",
+            "screen_grades_coverage_defense",
+            "npa_grades_defense",
+            "screen_grades_defense",
+            "screen_grades_defense_penalty",
+            "no_screen_grades_defense",
+            "pa_grades_coverage_defense",
+            "no_screen_grades_defense_penalty",
+            "no_screen_grades_coverage_defense",
+            "no_screen_grades_overall_tackle",
+            "pa_grades_overall_tackle",
+            "pa_grades_tackle",
+            "pa_grades_pass_rush_defense",
+            "screen_grades_run_defense",
+            "pa_grades_run_defense",
+            "npa_grades_overall_tackle",
+            "no_screen_grades_pass_rush_defense",
+            "npa_grades_tackle",
+            "screen_grades_tackle",
+            "no_screen_grades_tackle",
+            "npa_grades_pass_rush_defense",
+            "no_screen_grades_run_defense",
+            "screen_grades_overall_tackle",
+            "npa_grades_run_defense",
+            "screen_grades_pass_rush_defense"
+          ],
+          "undocumented_columns": [
+            "grades_offense",
+            "no_screen_positive_epa_plays",
+            "twp_rate",
+            "screen_all_attempts",
+            "btt_rate",
+            "screen_plays_with_epa",
+            "spikes",
+            "npa_ttt_total_time",
+            "all_attempts",
+            "thrown_aways",
+            "npa_all_attempts",
+            "all_dropbacks",
+            "grades_pass",
+            "ttt_total_time",
+            "hit_as_threw",
+            "first_downs",
+            "pa_all_dropbacks",
+            "sack_percent",
+            "pa_ttt_total_time",
+            "bats",
+            "npa_plays_with_epa",
+            "sacks",
+            "no_screen_plays_with_epa",
+            "pa_positive_epa_plays",
+            "completions",
+            "yards",
+            "accuracy_percent",
+            "scrambles",
+            "interceptions",
+            "positive_epa_plays",
+            "drop_rate",
+            "grades_run",
+            "qb_rating",
+            "screen_positive_epa_plays",
+            "completion_percent",
+            "no_screen_all_attempts",
+            "plays_with_epa",
+            "attempts",
+            "pa_plays_with_epa",
+            "passing_snaps",
+            "pressure_to_sack_rate",
+            "ypa",
+            "drops",
+            "grades_hands_fumble",
+            "avg_time_to_throw",
+            "big_time_throws",
+            "screen_ttt_total_time",
+            "screen_all_dropbacks",
+            "npa_all_dropbacks",
+            "positive_epa_percent",
+            "npa_positive_epa_plays",
+            "avg_depth_of_target",
+            "turnover_worthy_plays",
+            "epa",
+            "aimed_passes",
+            "pa_all_attempts",
+            "no_screen_ttt_total_time",
+            "touchdowns",
+            "no_screen_all_dropbacks",
+            "def_gen_pressures"
+          ]
+        },
+        "player_passing_depth": {
+          "columns": 558,
+          "exercised": 539,
+          "unexercised_columns": [
+            "left_deep_drop_rate",
+            "draft_season",
+            "left_short_pressure_to_sack_rate",
+            "right_deep_drop_rate",
+            "jersey_number",
+            "base_dropbacks",
+            "player_game_count",
+            "eligible_season",
+            "right_deep_pressure_to_sack_rate",
+            "penalties",
+            "team",
+            "left_medium_pressure_to_sack_rate",
+            "declined_penalties",
+            "left_behind_los_pressure_to_sack_rate",
+            "center_behind_los_pressure_to_sack_rate",
+            "position",
+            "base_attempts",
+            "player",
+            "center_deep_pressure_to_sack_rate"
+          ],
+          "absent_columns": [
+            "draft_season",
+            "jersey_number",
+            "base_dropbacks",
+            "player_game_count",
+            "eligible_season",
+            "penalties",
+            "team",
+            "declined_penalties",
+            "position",
+            "base_attempts",
+            "player"
+          ],
+          "undocumented_columns": [
+            "center_short_all_dropbacks",
+            "grades_offense",
+            "left_short_all_dropbacks",
+            "center_behind_los_ttt_total_time",
+            "twp_rate",
+            "right_behind_los_all_dropbacks",
+            "btt_rate",
+            "spikes",
+            "dropbacks",
+            "left_deep_all_attempts",
+            "right_short_ttt_total_time",
+            "all_attempts",
+            "left_behind_los_positive_epa_plays",
+            "behind_los_positive_epa_plays",
+            "thrown_aways",
+            "center_behind_los_all_dropbacks",
+            "left_medium_ttt_total_time",
+            "medium_ttt_total_time",
+            "right_short_all_attempts",
+            "all_dropbacks",
+            "left_short_ttt_total_time",
+            "grades_pass",
+            "ttt_total_time",
+            "hit_as_threw",
+            "deep_all_dropbacks",
+            "right_medium_positive_epa_plays",
+            "first_downs",
+            "center_medium_all_dropbacks",
+            "left_deep_all_dropbacks",
+            "left_deep_ttt_total_time",
+            "left_behind_los_ttt_total_time",
+            "sack_percent",
+            "center_behind_los_positive_epa_plays",
+            "bats",
+            "center_medium_plays_with_epa",
+            "behind_los_all_attempts",
+            "left_short_positive_epa_plays",
+            "right_behind_los_positive_epa_plays",
+            "left_medium_all_attempts",
+            "behind_los_ttt_total_time",
+            "center_short_ttt_total_time",
+            "sacks",
+            "center_short_plays_with_epa",
+            "right_deep_all_attempts",
+            "left_behind_los_all_attempts",
+            "completions",
+            "left_deep_plays_with_epa",
+            "yards",
+            "accuracy_percent",
+            "scrambles",
+            "center_medium_positive_epa_plays",
+            "interceptions",
+            "positive_epa_plays",
+            "drop_rate",
+            "grades_run",
+            "center_deep_plays_with_epa",
+            "left_short_plays_with_epa",
+            "short_plays_with_epa",
+            "short_all_attempts",
+            "behind_los_all_dropbacks",
+            "deep_positive_epa_plays",
+            "qb_rating",
+            "completion_percent",
+            "right_behind_los_all_attempts",
+            "plays_with_epa",
+            "center_deep_positive_epa_plays",
+            "center_deep_ttt_total_time",
+            "left_medium_plays_with_epa",
+            "medium_all_dropbacks",
+            "attempts",
+            "short_positive_epa_plays",
+            "right_medium_all_dropbacks",
+            "deep_plays_with_epa",
+            "right_medium_ttt_total_time",
+            "center_short_positive_epa_plays",
+            "short_all_dropbacks",
+            "center_behind_los_all_attempts",
+            "right_short_plays_with_epa",
+            "center_deep_all_attempts",
+            "right_behind_los_ttt_total_time",
+            "passing_snaps",
+            "pressure_to_sack_rate",
+            "ypa",
+            "drops",
+            "medium_positive_epa_plays",
+            "left_deep_positive_epa_plays",
+            "grades_hands_fumble",
+            "avg_time_to_throw",
+            "center_medium_all_attempts",
+            "right_medium_plays_with_epa",
+            "big_time_throws",
+            "right_deep_ttt_total_time",
+            "center_medium_ttt_total_time",
+            "center_short_all_attempts",
+            "medium_all_attempts",
+            "left_short_all_attempts",
+            "deep_all_attempts",
+            "short_ttt_total_time",
+            "right_behind_los_plays_with_epa",
+            "right_short_all_dropbacks",
+            "positive_epa_percent",
+            "medium_plays_with_epa",
+            "behind_los_plays_with_epa",
+            "left_behind_los_plays_with_epa",
+            "deep_ttt_total_time",
+            "avg_depth_of_target",
+            "left_medium_positive_epa_plays",
+            "turnover_worthy_plays",
+            "epa",
+            "aimed_passes",
+            "center_behind_los_plays_with_epa",
+            "right_deep_positive_epa_plays",
+            "right_deep_all_dropbacks",
+            "right_short_positive_epa_plays",
+            "left_medium_all_dropbacks",
+            "left_behind_los_all_dropbacks",
+            "touchdowns",
+            "right_deep_plays_with_epa",
+            "right_medium_all_attempts",
+            "def_gen_pressures",
+            "center_deep_all_dropbacks"
+          ]
+        },
+        "player_passing_pressure": {
+          "columns": 213,
+          "exercised": 158,
+          "unexercised_columns": [
+            "draft_season",
+            "jersey_number",
+            "pressure_grades_pass_route",
+            "base_dropbacks",
+            "player_game_count",
+            "eligible_season",
+            "penalties",
+            "team",
+            "declined_penalties",
+            "position",
+            "blitz_grades_pass_route",
+            "no_pressure_grades_pass_route",
+            "player",
+            "no_pressure_pressure_to_sack_rate",
+            "no_blitz_grades_pass_route",
+            "no_blitz_grades_pass_block",
+            "blitz_grades_pass_block",
+            "no_pressure_grades_pass_block",
+            "pressure_grades_pass_block",
+            "no_pressure_grades_hands_drop",
+            "blitz_grades_hands_drop",
+            "pressure_grades_hands_drop",
+            "no_blitz_grades_hands_drop",
+            "blitz_grades_run_block",
+            "no_pressure_grades_run_block",
+            "no_blitz_grades_run_block",
+            "blitz_grades_screen_block",
+            "pressure_grades_screen_block",
+            "no_blitz_grades_screen_block",
+            "pressure_grades_run_block",
+            "no_pressure_grades_screen_block",
+            "pressure_grades_coverage_defense",
+            "pressure_grades_defense",
+            "no_blitz_grades_defense",
+            "no_blitz_grades_defense_penalty",
+            "blitz_grades_coverage_defense",
+            "no_pressure_grades_defense",
+            "no_pressure_grades_defense_penalty",
+            "no_blitz_grades_coverage_defense",
+            "blitz_grades_defense",
+            "blitz_grades_defense_penalty",
+            "no_pressure_grades_coverage_defense",
+            "pressure_grades_defense_penalty",
+            "pressure_grades_pass_rush_defense",
+            "blitz_grades_pass_rush_defense",
+            "no_pressure_grades_tackle",
+            "blitz_grades_tackle",
+            "blitz_grades_overall_tackle",
+            "no_pressure_grades_pass_rush_defense",
+            "pressure_grades_overall_tackle",
+            "no_blitz_grades_overall_tackle",
+            "pressure_grades_tackle",
+            "no_blitz_grades_pass_rush_defense",
+            "no_pressure_grades_overall_tackle",
+            "no_blitz_grades_tackle"
+          ],
+          "absent_columns": [
+            "draft_season",
+            "jersey_number",
+            "pressure_grades_pass_route",
+            "base_dropbacks",
+            "player_game_count",
+            "eligible_season",
+            "penalties",
+            "team",
+            "declined_penalties",
+            "position",
+            "blitz_grades_pass_route",
+            "no_pressure_grades_pass_route",
+            "player",
+            "no_blitz_grades_pass_route",
+            "no_blitz_grades_pass_block",
+            "blitz_grades_pass_block",
+            "no_pressure_grades_pass_block",
+            "pressure_grades_pass_block",
+            "no_pressure_grades_hands_drop",
+            "blitz_grades_hands_drop",
+            "pressure_grades_hands_drop",
+            "no_blitz_grades_hands_drop",
+            "blitz_grades_run_block",
+            "no_pressure_grades_run_block",
+            "no_blitz_grades_run_block",
+            "blitz_grades_screen_block",
+            "pressure_grades_screen_block",
+            "no_blitz_grades_screen_block",
+            "pressure_grades_run_block",
+            "no_pressure_grades_screen_block",
+            "pressure_grades_coverage_defense",
+            "pressure_grades_defense",
+            "no_blitz_grades_defense",
+            "no_blitz_grades_defense_penalty",
+            "blitz_grades_coverage_defense",
+            "no_pressure_grades_defense",
+            "no_pressure_grades_defense_penalty",
+            "no_blitz_grades_coverage_defense",
+            "blitz_grades_defense",
+            "blitz_grades_defense_penalty",
+            "no_pressure_grades_coverage_defense",
+            "pressure_grades_defense_penalty",
+            "pressure_grades_pass_rush_defense",
+            "blitz_grades_pass_rush_defense",
+            "no_pressure_grades_tackle",
+            "blitz_grades_tackle",
+            "blitz_grades_overall_tackle",
+            "no_pressure_grades_pass_rush_defense",
+            "pressure_grades_overall_tackle",
+            "no_blitz_grades_overall_tackle",
+            "pressure_grades_tackle",
+            "no_blitz_grades_pass_rush_defense",
+            "no_pressure_grades_overall_tackle",
+            "no_blitz_grades_tackle"
+          ],
+          "undocumented_columns": [
+            "pressure_plays_with_epa",
+            "twp_rate",
+            "btt_rate",
+            "no_pressure_plays_with_epa",
+            "spikes",
+            "dropbacks",
+            "all_attempts",
+            "no_pressure_ttt_total_time",
+            "thrown_aways",
+            "blitz_all_dropbacks",
+            "pressure_all_dropbacks",
+            "all_dropbacks",
+            "ttt_total_time",
+            "hit_as_threw",
+            "first_downs",
+            "sack_percent",
+            "bats",
+            "no_blitz_ttt_total_time",
+            "sacks",
+            "blitz_ttt_total_time",
+            "completions",
+            "blitz_positive_epa_plays",
+            "no_blitz_positive_epa_plays",
+            "yards",
+            "pressure_all_attempts",
+            "accuracy_percent",
+            "no_blitz_all_attempts",
+            "scrambles",
+            "interceptions",
+            "positive_epa_plays",
+            "drop_rate",
+            "no_blitz_plays_with_epa",
+            "blitz_all_attempts",
+            "qb_rating",
+            "completion_percent",
+            "no_pressure_positive_epa_plays",
+            "plays_with_epa",
+            "attempts",
+            "no_pressure_all_dropbacks",
+            "passing_snaps",
+            "pressure_to_sack_rate",
+            "ypa",
+            "drops",
+            "avg_time_to_throw",
+            "big_time_throws",
+            "positive_epa_percent",
+            "no_pressure_all_attempts",
+            "pressure_positive_epa_plays",
+            "no_blitz_all_dropbacks",
+            "blitz_plays_with_epa",
+            "pressure_ttt_total_time",
+            "avg_depth_of_target",
+            "turnover_worthy_plays",
+            "epa",
+            "aimed_passes",
+            "touchdowns",
+            "def_gen_pressures"
+          ]
+        },
+        "player_receiving_depth": {
+          "columns": 509,
+          "exercised": 445,
+          "unexercised_columns": [
+            "left_deep_contested_catch_rate",
+            "right_medium_contested_catch_rate",
+            "deep_contested_catch_rate",
+            "center_deep_avg_depth_of_target",
+            "left_deep_drop_rate",
+            "left_short_yards_per_reception",
+            "center_deep_drop_rate",
+            "right_short_contested_catch_rate",
+            "draft_season",
+            "left_short_yards_after_catch_per_reception",
+            "right_deep_yards_per_reception",
+            "center_deep_contested_catch_rate",
+            "right_deep_grades_hands_drop",
+            "deep_yards_after_catch_per_reception",
+            "deep_grades_hands_drop",
+            "center_behind_los_avg_depth_of_target",
+            "left_deep_caught_percent",
+            "right_behind_los_contested_catch_rate",
+            "right_deep_drop_rate",
+            "left_behind_los_drop_rate",
+            "short_contested_catch_rate",
+            "jersey_number",
+            "deep_yards_per_reception",
+            "center_behind_los_grades_pass_route",
+            "left_behind_los_avg_depth_of_target",
+            "left_behind_los_grades_pass_route",
+            "center_behind_los_yards_per_reception",
+            "player_game_count",
+            "eligible_season",
+            "center_deep_yards_after_catch_per_reception",
+            "center_behind_los_contested_catch_rate",
+            "left_behind_los_grades_hands_drop",
+            "center_medium_contested_catch_rate",
+            "base_targets",
+            "left_deep_avg_depth_of_target",
+            "penalties",
+            "left_behind_los_contested_catch_rate",
+            "center_deep_yards_per_reception",
+            "right_deep_yards_after_catch_per_reception",
+            "center_deep_grades_hands_drop",
+            "team",
+            "deep_drop_rate",
+            "left_deep_yards_per_reception",
+            "declined_penalties",
+            "left_short_contested_catch_rate",
+            "left_deep_yards_after_catch_per_reception",
+            "left_short_grades_hands_drop",
+            "center_deep_caught_percent",
+            "position",
+            "center_behind_los_grades_hands_drop",
+            "player",
+            "center_behind_los_caught_percent",
+            "left_short_drop_rate",
+            "right_deep_contested_catch_rate",
+            "left_deep_grades_hands_drop",
+            "left_behind_los_yards_per_reception",
+            "left_behind_los_caught_percent",
+            "behind_los_contested_catch_rate",
+            "left_behind_los_yards_after_catch_per_reception",
+            "center_deep_grades_pass_route",
+            "center_behind_los_drop_rate",
+            "left_deep_grades_pass_route",
+            "center_short_contested_catch_rate",
+            "center_behind_los_yards_after_catch_per_reception"
+          ],
+          "absent_columns": [
+            "draft_season",
+            "jersey_number",
+            "player_game_count",
+            "eligible_season",
+            "base_targets",
+            "penalties",
+            "team",
+            "declined_penalties",
+            "position",
+            "player"
+          ],
+          "undocumented_columns": [
+            "targets",
+            "grades_offense",
+            "yards_after_catch_per_reception",
+            "grades_pass_route",
+            "left_behind_los_positive_epa_plays",
+            "behind_los_positive_epa_plays",
+            "yprr",
+            "wide_snaps",
+            "fumbles",
+            "right_medium_positive_epa_plays",
+            "first_downs",
+            "inline_snaps",
+            "center_behind_los_positive_epa_plays",
+            "center_medium_plays_with_epa",
+            "left_short_positive_epa_plays",
+            "right_behind_los_positive_epa_plays",
+            "contested_targets",
+            "center_short_plays_with_epa",
+            "inline_rate",
+            "contested_catch_rate",
+            "left_deep_plays_with_epa",
+            "yards",
+            "receptions",
+            "targeted_qb_rating",
+            "center_medium_positive_epa_plays",
+            "interceptions",
+            "caught_percent",
+            "positive_epa_plays",
+            "drop_rate",
+            "grades_hands_drop",
+            "center_deep_plays_with_epa",
+            "left_short_plays_with_epa",
+            "short_plays_with_epa",
+            "deep_positive_epa_plays",
+            "slot_rate",
+            "plays_with_epa",
+            "slot_snaps",
+            "center_deep_positive_epa_plays",
+            "left_medium_plays_with_epa",
+            "short_positive_epa_plays",
+            "deep_plays_with_epa",
+            "wide_rate",
+            "center_short_positive_epa_plays",
+            "right_short_plays_with_epa",
+            "pass_block_rate",
+            "route_rate",
+            "drops",
+            "medium_positive_epa_plays",
+            "left_deep_positive_epa_plays",
+            "grades_hands_fumble",
+            "longest",
+            "right_medium_plays_with_epa",
+            "pass_blocks",
+            "routes",
+            "pass_plays",
+            "yards_per_reception",
+            "targets_percent",
+            "right_behind_los_plays_with_epa",
+            "positive_epa_percent",
+            "medium_plays_with_epa",
+            "contested_receptions",
+            "yards_after_catch",
+            "behind_los_plays_with_epa",
+            "left_behind_los_plays_with_epa",
+            "avg_depth_of_target",
+            "left_medium_positive_epa_plays",
+            "epa",
+            "avoided_tackles",
+            "center_behind_los_plays_with_epa",
+            "right_deep_positive_epa_plays",
+            "right_short_positive_epa_plays",
+            "touchdowns",
+            "right_deep_plays_with_epa"
+          ]
+        },
+        "player_return_summary": {
+          "columns": 42,
+          "exercised": 40,
+          "unexercised_columns": [
+            "kickoff_ypa",
+            "grades_kick_return"
+          ],
+          "absent_columns": [
+            "grades_kick_return"
+          ],
+          "undocumented_columns": []
+        },
+        "player_special_summary": {
+          "columns": 37,
+          "exercised": 36,
+          "unexercised_columns": [
+            "grades_fgep_defense"
+          ],
+          "absent_columns": [
+            "grades_fgep_defense"
+          ],
+          "undocumented_columns": []
+        },
+        "signature_passing_time_in_pocket": {
+          "columns": 115,
+          "exercised": 90,
+          "unexercised_columns": [
+            "more_grades_pass_route",
+            "less_grades_pass_route",
+            "less_grades_run",
+            "less_grades_run_block",
+            "more_grades_run_block",
+            "more_grades_hands_drop",
+            "less_grades_hands_drop",
+            "less_grades_pass_block",
+            "more_grades_pass_block",
+            "less_grades_screen_block",
+            "more_grades_screen_block",
+            "less_grades_defense_penalty",
+            "less_grades_coverage_defense",
+            "more_grades_defense_penalty",
+            "more_grades_defense",
+            "more_grades_coverage_defense",
+            "less_grades_defense",
+            "less_grades_overall_tackle",
+            "more_grades_pass_rush_defense",
+            "more_grades_run_defense",
+            "more_grades_tackle",
+            "less_grades_pass_rush_defense",
+            "less_grades_tackle",
+            "more_grades_overall_tackle",
+            "less_grades_run_defense"
+          ],
+          "absent_columns": [
+            "more_grades_pass_route",
+            "less_grades_pass_route",
+            "more_grades_hands_drop",
+            "less_grades_hands_drop",
+            "less_grades_pass_block",
+            "more_grades_pass_block",
+            "less_grades_screen_block",
+            "more_grades_screen_block",
+            "less_grades_defense_penalty",
+            "less_grades_coverage_defense",
+            "more_grades_defense_penalty",
+            "more_grades_defense",
+            "more_grades_coverage_defense",
+            "less_grades_defense",
+            "less_grades_overall_tackle",
+            "more_grades_pass_rush_defense",
+            "more_grades_run_defense",
+            "more_grades_tackle",
+            "less_grades_pass_rush_defense",
+            "less_grades_tackle",
+            "more_grades_overall_tackle",
+            "less_grades_run_defense"
+          ],
+          "undocumented_columns": []
+        }
+      }
     },
     "sports247": {
       "py_tables": 12,
@@ -3305,6 +5306,7 @@
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 12,
+      "partial": 0,
       "unverified": 0,
       "verified_endpoints": {
         "coaches": {
@@ -3379,7 +5381,8 @@
           "exercised": 39,
           "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "sports247_site_pages": {
       "py_tables": 35,
@@ -3389,9 +5392,499 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 0,
-      "unverified": 35,
-      "verified_endpoints": {}
+      "verified": 18,
+      "partial": 17,
+      "unverified": 0,
+      "verified_endpoints": {
+        "coach": {
+          "columns": 15,
+          "exercised": 13,
+          "unexercised_columns": [
+            "hero_asset",
+            "quote_asset"
+          ]
+        },
+        "coach_hometown": {
+          "columns": 11,
+          "exercised": 11,
+          "unexercised_columns": []
+        },
+        "coach_ranking": {
+          "columns": 39,
+          "exercised": 38,
+          "unexercised_columns": [
+            "recruitment"
+          ]
+        },
+        "event": {
+          "columns": 9,
+          "exercised": 9,
+          "unexercised_columns": []
+        },
+        "institution_list": {
+          "columns": 22,
+          "exercised": 21,
+          "unexercised_columns": [
+            "site"
+          ]
+        },
+        "institution_location": {
+          "columns": 11,
+          "exercised": 11,
+          "unexercised_columns": []
+        },
+        "institution_timeline_events": {
+          "columns": 5,
+          "exercised": 5,
+          "unexercised_columns": []
+        },
+        "league_draft_picks": {
+          "columns": 18,
+          "exercised": 17,
+          "unexercised_columns": [
+            "traded_from_team"
+          ]
+        },
+        "page_feeds": {
+          "columns": 5,
+          "exercised": 5,
+          "unexercised_columns": []
+        },
+        "player": {
+          "columns": 37,
+          "exercised": 32,
+          "unexercised_columns": [
+            "mobile_phone_contact",
+            "primary_recruitment",
+            "hero_asset",
+            "quote_asset",
+            "user"
+          ]
+        },
+        "player_institution_evaluation": {
+          "columns": 10,
+          "exercised": 9,
+          "unexercised_columns": [
+            "event"
+          ]
+        },
+        "player_search": {
+          "columns": 37,
+          "exercised": 25,
+          "unexercised_columns": [
+            "birthdate",
+            "modified_user",
+            "twitter_contact",
+            "mobile_phone_contact",
+            "hero_asset",
+            "quote_asset",
+            "user",
+            "college_stat_player",
+            "rating",
+            "national_rank",
+            "position_rank",
+            "state_rank"
+          ]
+        },
+        "playersport_institution": {
+          "columns": 30,
+          "exercised": 26,
+          "unexercised_columns": [
+            "agent",
+            "transfer_institution",
+            "transfer_season",
+            "hero_asset"
+          ]
+        },
+        "recruit_interest": {
+          "columns": 28,
+          "exercised": 19,
+          "unexercised_columns": [
+            "primary_coach",
+            "secondary_coach",
+            "keeper_coach",
+            "official_visit",
+            "second_official_visit",
+            "soft_commit",
+            "enrollment_date",
+            "decommit",
+            "offer"
+          ]
+        },
+        "season_current_expert_predictions": {
+          "columns": 13,
+          "exercised": 12,
+          "unexercised_columns": [
+            "parent"
+          ]
+        },
+        "season_recruit_interest_events": {
+          "columns": 7,
+          "exercised": 7,
+          "unexercised_columns": []
+        },
+        "season_recruit_interests": {
+          "columns": 28,
+          "exercised": 22,
+          "unexercised_columns": [
+            "secondary_coach",
+            "keeper_coach",
+            "second_official_visit",
+            "soft_commit",
+            "decommit",
+            "offer"
+          ]
+        },
+        "season_recruits": {
+          "columns": 59,
+          "exercised": 52,
+          "unexercised_columns": [
+            "player_scout_evaluation",
+            "player_mobile_phone_contact",
+            "player_primary_recruitment",
+            "player_hero_asset",
+            "player_quote_asset",
+            "player_user",
+            "player_pro_stat_player"
+          ]
+        }
+      },
+      "partial_endpoints": {
+        "coach_alma_mater": {
+          "columns": 22,
+          "exercised": 17,
+          "unexercised_columns": [
+            "latitude",
+            "longitude",
+            "address",
+            "telephone",
+            "website"
+          ],
+          "absent_columns": [
+            "address",
+            "telephone",
+            "website"
+          ],
+          "undocumented_columns": []
+        },
+        "coach_rankings": {
+          "columns": 39,
+          "exercised": 35,
+          "unexercised_columns": [
+            "recruitment",
+            "scout_overall_rank",
+            "scout_division_rank",
+            "scout_conference_rank"
+          ],
+          "absent_columns": [
+            "scout_overall_rank",
+            "scout_division_rank",
+            "scout_conference_rank"
+          ],
+          "undocumented_columns": []
+        },
+        "institution": {
+          "columns": 22,
+          "exercised": 17,
+          "unexercised_columns": [
+            "latitude",
+            "longitude",
+            "address",
+            "telephone",
+            "website"
+          ],
+          "absent_columns": [
+            "address",
+            "telephone",
+            "website"
+          ],
+          "undocumented_columns": []
+        },
+        "league_institutions": {
+          "columns": 22,
+          "exercised": 17,
+          "unexercised_columns": [
+            "latitude",
+            "longitude",
+            "address",
+            "telephone",
+            "website"
+          ],
+          "absent_columns": [
+            "address",
+            "telephone",
+            "website"
+          ],
+          "undocumented_columns": []
+        },
+        "player_current_institution": {
+          "columns": 30,
+          "exercised": 21,
+          "unexercised_columns": [
+            "agent",
+            "end_year",
+            "end_date",
+            "transfer_institution",
+            "transfer_season",
+            "lead_expert",
+            "player_institution_evaluation",
+            "hero_asset",
+            "primary_recruitment"
+          ],
+          "absent_columns": [
+            "end_year",
+            "end_date"
+          ],
+          "undocumented_columns": []
+        },
+        "player_high_school": {
+          "columns": 30,
+          "exercised": 24,
+          "unexercised_columns": [
+            "agent",
+            "transfer_institution",
+            "transfer_season",
+            "hero_asset",
+            "start_year",
+            "start_date"
+          ],
+          "absent_columns": [
+            "start_year",
+            "start_date"
+          ],
+          "undocumented_columns": []
+        },
+        "player_institution": {
+          "columns": 30,
+          "exercised": 24,
+          "unexercised_columns": [
+            "agent",
+            "transfer_institution",
+            "transfer_season",
+            "hero_asset",
+            "start_year",
+            "start_date"
+          ],
+          "absent_columns": [
+            "start_year",
+            "start_date"
+          ],
+          "undocumented_columns": []
+        },
+        "player_primary_sport": {
+          "columns": 37,
+          "exercised": 17,
+          "unexercised_columns": [
+            "rating",
+            "local_index",
+            "rivals_grade",
+            "rivals_rank",
+            "rivals_index",
+            "espn_grade",
+            "espn_rank",
+            "espn_index",
+            "composite_rating",
+            "average_rank",
+            "previous_recruitment",
+            "recruitment",
+            "primary_institution_prediction",
+            "secondary_institution_prediction",
+            "primary_institution_prediction_percentage",
+            "current_player_sport_year",
+            "unpublished_player_sport_ranking",
+            "current_player_sport_ranking",
+            "secondary_institution_prediction_percentage",
+            "jersey"
+          ],
+          "absent_columns": [
+            "rating",
+            "local_index",
+            "rivals_grade",
+            "rivals_rank",
+            "rivals_index",
+            "espn_grade",
+            "espn_rank",
+            "espn_index",
+            "composite_rating",
+            "average_rank",
+            "primary_institution_prediction_percentage",
+            "secondary_institution_prediction_percentage",
+            "jersey"
+          ],
+          "undocumented_columns": []
+        },
+        "playersport": {
+          "columns": 37,
+          "exercised": 33,
+          "unexercised_columns": [
+            "previous_recruitment",
+            "secondary_institution_prediction",
+            "secondary_institution_prediction_percentage",
+            "jersey"
+          ],
+          "absent_columns": [
+            "secondary_institution_prediction_percentage",
+            "jersey"
+          ],
+          "undocumented_columns": []
+        },
+        "playersport_rank_history": {
+          "columns": 28,
+          "exercised": 22,
+          "unexercised_columns": [
+            "region",
+            "composite_rating",
+            "composite_overall_rank",
+            "composite_group_rank",
+            "composite_position_rank",
+            "composite_state_rank"
+          ],
+          "absent_columns": [
+            "composite_rating",
+            "composite_overall_rank",
+            "composite_group_rank",
+            "composite_position_rank",
+            "composite_state_rank"
+          ],
+          "undocumented_columns": []
+        },
+        "position_rankings": {
+          "columns": 28,
+          "exercised": 25,
+          "unexercised_columns": [
+            "committed_institution",
+            "position_group_rank",
+            "region_rank"
+          ],
+          "absent_columns": [
+            "position_group_rank",
+            "region_rank"
+          ],
+          "undocumented_columns": []
+        },
+        "recruitment_final_choice": {
+          "columns": 37,
+          "exercised": 20,
+          "unexercised_columns": [
+            "rating",
+            "local_index",
+            "rivals_grade",
+            "rivals_rank",
+            "rivals_index",
+            "espn_grade",
+            "espn_rank",
+            "espn_index",
+            "composite_rating",
+            "average_rank",
+            "recruitment",
+            "primary_institution_prediction",
+            "secondary_institution_prediction",
+            "primary_institution_prediction_percentage",
+            "unpublished_player_sport_ranking",
+            "current_player_sport_ranking",
+            "secondary_institution_prediction_percentage"
+          ],
+          "absent_columns": [
+            "rating",
+            "local_index",
+            "rivals_grade",
+            "rivals_rank",
+            "rivals_index",
+            "espn_grade",
+            "espn_rank",
+            "espn_index",
+            "composite_rating",
+            "average_rank",
+            "primary_institution_prediction_percentage",
+            "secondary_institution_prediction_percentage"
+          ],
+          "undocumented_columns": []
+        },
+        "recruitment_institution": {
+          "columns": 22,
+          "exercised": 13,
+          "unexercised_columns": [
+            "mascot",
+            "abbreviation",
+            "primary_color",
+            "secondary_color",
+            "site",
+            "default_asset",
+            "alternate_asset",
+            "light_asset",
+            "website"
+          ],
+          "absent_columns": [
+            "mascot",
+            "abbreviation",
+            "primary_color",
+            "secondary_color",
+            "website"
+          ],
+          "undocumented_columns": []
+        },
+        "recruitment_interests": {
+          "columns": 22,
+          "exercised": 17,
+          "unexercised_columns": [
+            "latitude",
+            "longitude",
+            "address",
+            "telephone",
+            "website"
+          ],
+          "absent_columns": [
+            "address",
+            "telephone",
+            "website"
+          ],
+          "undocumented_columns": []
+        },
+        "recruitment_offers": {
+          "columns": 22,
+          "exercised": 17,
+          "unexercised_columns": [
+            "latitude",
+            "longitude",
+            "address",
+            "telephone",
+            "website"
+          ],
+          "absent_columns": [
+            "address",
+            "telephone",
+            "website"
+          ],
+          "undocumented_columns": []
+        },
+        "recruitment_player_sport": {
+          "columns": 37,
+          "exercised": 35,
+          "unexercised_columns": [
+            "previous_recruitment",
+            "jersey"
+          ],
+          "absent_columns": [
+            "jersey"
+          ],
+          "undocumented_columns": []
+        },
+        "season_roster_embed": {
+          "columns": 37,
+          "exercised": 33,
+          "unexercised_columns": [
+            "previous_recruitment",
+            "secondary_institution_prediction",
+            "secondary_institution_prediction_percentage",
+            "jersey"
+          ],
+          "absent_columns": [
+            "secondary_institution_prediction_percentage",
+            "jersey"
+          ],
+          "undocumented_columns": []
+        }
+      }
     },
     "torvik": {
       "py_tables": 5,
@@ -3402,8 +5895,10 @@
       "overlay_schema": 0,
       "undeclared": 3,
       "verified": 0,
+      "partial": 0,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {},
+      "partial_endpoints": {}
     },
     "wnba_stats": {
       "py_tables": 113,
@@ -3413,8 +5908,9 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 112,
-      "unverified": 1,
+      "verified": 113,
+      "partial": 0,
+      "unverified": 0,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -3861,6 +6357,11 @@
         "playbyplayv2": {
           "columns": 35,
           "exercised": 35,
+          "unexercised_columns": []
+        },
+        "playbyplayv3": {
+          "columns": 24,
+          "exercised": 24,
           "unexercised_columns": []
         },
         "playerawards": {
@@ -4610,7 +7111,8 @@
           "exercised": 14,
           "unexercised_columns": []
         }
-      }
+      },
+      "partial_endpoints": {}
     },
     "yahoo": {
       "py_tables": 105,
@@ -4621,6 +7123,7 @@
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 4,
+      "partial": 0,
       "unverified": 0,
       "verified_endpoints": {
         "playbook_league_odds": {
@@ -4680,7 +7183,8 @@
             "player_2_set_5_tiebreak"
           ]
         }
-      }
+      },
+      "partial_endpoints": {}
     }
   }
 }

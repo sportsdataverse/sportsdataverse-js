@@ -1697,7 +1697,7 @@ loaders:
   # id_play is a double in the older files and text once a season is rebuilt with exact ids; stacked as they
   # are, the doubles would print as "4.016355341018499e+17"
   season_hook: sportsdataverse.cfb._play_ids:_id_play_int64
-  id_int64: [id_play]
+  id_int64: [id_play, home_team_id, away_team_id]
   example_args:
     seasons: 2024
 - fn: load_mbb_player_crosswalk
@@ -1949,7 +1949,7 @@ loaders:
   url: ncaa_baseball_pbp/ncaa_baseball_pbp_{season}.parquet
   tag: ncaa_baseball_pbp
   min_season: 2012
-  notes: "All seasons were classified again from the play text on 2026-12-23. That was before a fix to scoring_runners and runs_scored in a few hundred plays. The 1,687 games with no play text (1,641 in 2019, 46 in 2017) have one row each and no plays. In 2023, more than 1,000 games appear twice, under two contest_id values. To parse them again with the installed version, pass one game's rows at a time to decompose_college_baseball_plays: it judges the page's tense from the whole list."
+  notes: "All seasons were parsed again from the play text on 2026-12-30. The 1,687 games with no play text (1,641 in 2019, 46 in 2017) have one row each and no plays. A few games still appear twice, under two contest_id values (for example 2390888 and g5413714 in 2023). To parse the plays again with the installed version, pass one game's rows at a time to decompose_college_baseball_plays: it judges the page's tense from the whole list."
   example_args:
     seasons: 2023
 - fn: load_ncaa_baseball_schedule
@@ -3134,6 +3134,15 @@ loaders:
   notes: "No conference column: for conference membership by season use load_cfb_team_group_seasons (the cfb_groups release)."
   example_args:
     seasons: 2024
+- fn: load_ncaa_mfb_player_crosswalk
+  league: cfb
+  base: sdv_releases
+  url: ncaa_mfb_player_crosswalk/ncaa_mfb_player_crosswalk_{season}.parquet
+  tag: ncaa_mfb_player_crosswalk
+  min_season: 2013
+  notes: "One row per player on a stats.ncaa.org roster. A player no ESPN roster has keeps an empty espn_athlete_id, and unmatched_reason says why."
+  example_args:
+    seasons: 2024
 - fn: load_ncaa_mfb_team_stats
   league: cfb
   base: sdv_releases
@@ -4182,9 +4191,8 @@ loaders:
   example_args:
     seasons: 2026
   notes: 'One row per (game, team, athlete, ESPN stat category): sportsdataverse/nfl-data turns each boxscore.players category''s keys into columns, so only that category''s columns are filled and every
-    stat is ESPN''s display string (cast before arithmetic). A passing row ESPN served without a QBR value (all 249 2026 preseason passing rows, plus 4 regular-season ones) lands in stat_1-stat_7 with the
-    named passing columns null; the 2020 and 2022-2025 assets have no stat_* columns, so a multi-season read null-fills them, while in 2002-2005 every passing row lands in stat_1-stat_7 and the named passing
-    columns are absent. Published 2002-2026 (season = START year; 2026 includes preseason games). A season with no asset raises NoDataError.'
+    stat is ESPN''s display string (cast before arithmetic). A passing row ESPN served without a QBR value fills the named passing columns except adjQBR (QBRating is also null on most 2013 passing rows) and repeats ESPN''s seven values in stat_1-stat_7. In 2002-2005 every passing row is like this, in 2006-2019 and 2021 only 6 to 23 a season,
+    and in 2026 all 249 preseason passing rows plus 4 regular-season ones so far. The 2020 and 2022-2025 assets have no stat_* columns, so a multi-season read null-fills them. Published 2002-2026 (season = START year; 2026 includes preseason games). A season with no asset raises NoDataError.'
 - fn: load_nfl_espn_depth_charts
   league: nfl
   base: sdv_releases
@@ -4984,13 +4992,13 @@ loaders:
   base: sdv_releases
   url: cfb_matchup_line/cfb_matchup_line_{season}.parquet
   tag: cfb_matchup_line
-  min_season: 2015
+  min_season: 2004
   example_args:
     seasons: 2025
   notes: 'One row per game between two FBS teams, wide: both teams'' form before the game (the load_cfb_matchup_features blocks), last season''s full-season figures (prev_), coaches, talent and returning
     production, pace, betting lines, weather, venue and opponent Elo. Bowl games are left out, College Football Playoff games kept. Two cautions for a pregame model: the quarterback columns name the season''s
     actual main quarterback, known only afterwards, and team and venue details are the current ones for each school. The EPA columns are SportsDataverse''s own, on one model for every season; files published
-    before December 25, 2026 held CollegeFootballData''s ppa on another scale. Published 2015-2026.'
+    before December 25, 2026 held CollegeFootballData''s ppa on another scale. Published 2004-2026; 2004 has no season before it, so its prev_ columns are null.'
 - fn: load_nhl_edge_skater_season
   league: nhl
   base: sdv_releases
@@ -5426,7 +5434,7 @@ loaders:
   min_season: 2010
   example_args:
     seasons: 2026
-  notes: 'One row per forward line or defense pair, team and season with at least 20 minutes together at 5v5: ice time, expected goals for and against, and a rating shrunk toward the team''s average. Built by fastRhockey-nhl-data from the NHL''s play-by-play and shift charts. season is the END year, 2010 on.'
+  notes: 'One row per forward line or defense pair, team and season with at least 20 minutes together at 5v5: ice time, expected goals for and against, and a rating shrunk toward the average of the team''s units of the same type (its forward lines or its defense pairs). Built by fastRhockey-nhl-data from the NHL''s play-by-play and shift charts. season is the END year, 2010 on.'
 - fn: load_nhl_total_goals_distribution
   league: nhl
   base: sdv_releases
@@ -5526,6 +5534,24 @@ loaders:
   example_args:
     seasons: 2025
   notes: 'One row per player and game from stats.nba.com''s hustle box score: contested shots, deflections, screen assists, loose balls and box outs. 2015-16 is published for the playoffs only, when tracking began, and box outs start in 2017-18. Files carry the season''s END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data.'
+- fn: load_nba_stats_l2m
+  league: nba
+  base: sdv_releases
+  url: nba_stats_l2m/l2m_{season + 1}.parquet
+  tag: nba_stats_l2m
+  min_season: 2018
+  example_args:
+    seasons: 2025
+  notes: 'One row per play the NBA reviewed in a Last Two Minute report, with its grade in decision: CC (correct call), CNC (correct non-call), IC (incorrect call) or INC (incorrect non-call). Regular season, playoffs and play-in. Player ids are matched to the game''s box score by name, and null for a team or a coach. Earlier reports are PDFs and are not included. Files carry the season''s END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data from official.nba.com.'
+- fn: load_nba_stats_referee_assignments
+  league: nba
+  base: sdv_releases
+  url: nba_stats_referee_assignments/referee_assignments_{season + 1}.parquet
+  tag: nba_stats_referee_assignments
+  min_season: 2015
+  example_args:
+    seasons: 2025
+  notes: 'One row per official per game: the crew the NBA announced that morning, from December 2, 2015 on. A late change can differ from load_nba_stats_officials, which has the officials of the box score. Match the two by official_id first and then by name. The 12 games of April 3, 2019 are missing at the source. Files carry the season''s END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data from official.nba.com.'
 - fn: load_nba_timeout_habits_team
   league: nba
   base: sdv_releases
@@ -5723,3 +5749,30 @@ loaders:
   example_args:
     seasons: 2026
   notes: 'One row per player and game: the team''s points and possessions with the player on the floor and off it. Built from stats.nba.com''s play-by-play by hoopR-nba-stats-data. season is the END year, so 2026 is 2025-26.'
+- fn: load_pwhl_team_ratings
+  league: pwhl
+  base: sdv_releases
+  url: pwhl_team_ratings/pwhl_team_ratings_{season}.parquet
+  tag: pwhl_team_ratings
+  min_season: 2024
+  example_args:
+    seasons: 2026
+  notes: 'One row per team and game date: opponent-adjusted expected goals and goals for and against, from the games played before that day, with ranks. Filter to one as_of_date for a table of the league. A season''s first game date has no rows. Built by fastRhockey-pwhl-data from the league''s play-by-play. season is the END year, 2024 on.'
+- fn: load_pwhl_game_predictions
+  league: pwhl
+  base: sdv_releases
+  url: pwhl_game_predictions/pwhl_game_predictions_{season}.parquet
+  tag: pwhl_game_predictions
+  min_season: 2024
+  example_args:
+    seasons: 2026
+  notes: 'One row per game already played: its pregame expected goals, win and regulation-tie probabilities from the two teams'' ratings on that day. The first game date of a season has no rows, and a team''s first game is null. load_pwhl_upcoming_predictions has the games still to come. Built by fastRhockey-pwhl-data from the league''s play-by-play. season is the END year, 2024 on.'
+- fn: load_pwhl_upcoming_predictions
+  league: pwhl
+  base: sdv_releases
+  url: pwhl_upcoming_predictions/pwhl_upcoming_predictions_{season}.parquet
+  tag: pwhl_upcoming_predictions
+  min_season: 2027
+  example_args:
+    seasons: 2027
+  notes: 'One row per game of the season still to be played: expected goals, win and regulation-tie probabilities from the two teams'' ratings on as_of_date, the day the file was built. Rebuilt after each daily PWHL build; a game leaves the table once it is played and is then in load_pwhl_game_predictions, except the games of the season''s first game date, which that table leaves out. Not a full schedule: a postponed game is missing until it has a new date. When the season is over the file has no rows. The forecasts are not kept, so yesterday''s are gone. season is the END year, 2027 on. Built by fastRhockey-pwhl-data with pwhl_upcoming_predictions.'

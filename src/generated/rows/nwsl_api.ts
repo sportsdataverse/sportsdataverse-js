@@ -154,6 +154,40 @@ export interface NwslApiMatchLineupsTables {
 }
 
 /**
+ * One row of `sdv.nwsl.nwsl_matchdays({ parsed: true })` (returns schema `native/nwsl_api/matchdays`, verified on a real sdv-py capture).
+ */
+export interface NwslApiMatchdaysRow {
+  /** Composite match-day (match set) id. Schema `character` (an id). */
+  match_set_id?: string | null;
+  /** Underlying StatsPerform/Opta provider id (e.g. `opta:...`). Schema `character` (an id). */
+  provider_id?: string | null;
+  /** Name of the match day, e.g. Matchday 1. Schema `character`. */
+  name?: string | null;
+  /** Composite Season id (Utf8 join key). Schema `character` (an id). */
+  season_id?: string | null;
+  /** Composite Competition id (Utf8 join key). Schema `character` (an id). */
+  competition_id?: string | null;
+  /** Composite id of the round. Schema `character` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  round_id?: unknown;
+  /** Composite Stage id (`nwsl::Football_Stage::{hex}`). Schema `character` (an id). */
+  stage_id?: string | null;
+  /** Ordinal position of the match day within the season. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  index?: unknown;
+  /** Short name of the match day, e.g. MD 1. Schema `character`. */
+  short_name?: string | null;
+  /** Identifier of the match-day format. Schema `character` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  match_set_format_id?: unknown;
+  /** Type discriminator for the record. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  type?: unknown;
+  /** Season window start (ISO-8601 UTC). Schema `character`. */
+  start_date_utc?: string | null;
+  /** Season window end (ISO-8601 UTC). Schema `character`. */
+  end_date_utc?: string | null;
+  /** Status of the match day (scheduled, in progress, completed). Schema `character`. */
+  matchday_status?: string | null;
+}
+
+/**
  * One row of `sdv.nwsl.nwsl_player_stats({ parsed: true })` (returns schema `native/nwsl_api/player_stats`, verified on a real sdv-py capture).
  */
 export interface NwslApiPlayerStatsRow {

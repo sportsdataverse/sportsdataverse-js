@@ -1,0 +1,43 @@
+{
+  "pbes": [
+    {
+      "attempts": 36,
+      "franchise_id": 2,
+      "hits_allowed": 0,
+      "hurries_allowed": 2,
+      "pass_snaps": 36,
+      "pbe": 97.2,
+      "player_game_count": 1,
+      "pressures_allowed": 2,
+      "sacks_allowed": 0,
+      "season_id": 2022,
+      "team_name": "ATL"
+    },
+    {
+      "attempts": 40,
+      "franchise_id": 25,
+      "hits_allowed": 3,
+      "hurries_allowed": 1,
+      "pass_snaps": 40,
+      "pbe": 95,
+      "player_game_count": 1,
+      "pressures_allowed": 4,
+      "sacks_allowed": 0,
+      "season_id": 2022,
+      "team_name": "PIT"
+    },
+    {
+      "attempts": 34,
+      "franchise_id": 31,
+      "hits_allowed": 2,
+      "hurries_allowed": 2,
+      "pass_snaps": 34,
+      "pbe": 94.1,
+      "player_game_count": 1,
+      "pressures_allowed": 4,
+      "sacks_allowed": 0,
+      "season_id": 2022,
+      "team_name": "TEN"
+    }
+  ]
+}

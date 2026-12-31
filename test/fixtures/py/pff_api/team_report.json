@@ -1,0 +1,249 @@
+{
+  "league": "nfl",
+  "season": 2022,
+  "weekGroup": "REG",
+  "week": null,
+  "weekTo": null,
+  "team": {
+    "franchiseId": 7,
+    "slug": "cincinnati-bengals",
+    "abbreviation": "CIN",
+    "name": "Cincinnati Bengals"
+  },
+  "report": "offense",
+  "section": "offense",
+  "columns": [
+    {
+      "key": "playerId",
+      "label": "Player id",
+      "type": "integer"
+    },
+    {
+      "key": "player",
+      "label": "Player",
+      "type": "string"
+    },
+    {
+      "key": "position",
+      "label": "Pos",
+      "type": "string"
+    },
+    {
+      "key": "declinedPenalties",
+      "label": "Declined penalties",
+      "type": "integer"
+    },
+    {
+      "key": "draftSeason",
+      "label": "Draft season",
+      "type": "integer"
+    },
+    {
+      "key": "eligibleSeason",
+      "label": "Eligible season",
+      "type": "integer"
+    },
+    {
+      "key": "franchiseId",
+      "label": "Franchise id",
+      "type": "integer"
+    },
+    {
+      "key": "gradesOffense",
+      "label": "Grades offense",
+      "type": "number"
+    },
+    {
+      "key": "gradesOffensePenalty",
+      "label": "Grades offense penalty",
+      "type": "number"
+    },
+    {
+      "key": "gradesPassBlock",
+      "label": "Grades pass block",
+      "type": "number"
+    },
+    {
+      "key": "gradesRunBlock",
+      "label": "Grades run block",
+      "type": "number"
+    },
+    {
+      "key": "jerseyNumber",
+      "label": "Jersey number",
+      "type": "string"
+    },
+    {
+      "key": "penalties",
+      "label": "Penalties",
+      "type": "integer"
+    },
+    {
+      "key": "playerGameCount",
+      "label": "Player game count",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsPass",
+      "label": "Snap counts pass",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsPassBlock",
+      "label": "Snap counts pass block",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsPassRoute",
+      "label": "Snap counts pass route",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsRun",
+      "label": "Snap counts run",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsRunBlock",
+      "label": "Snap counts run block",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsTotal",
+      "label": "Snap counts total",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsTotalPass",
+      "label": "Snap counts total pass",
+      "type": "integer"
+    },
+    {
+      "key": "snapCountsTotalRun",
+      "label": "Snap counts total run",
+      "type": "integer"
+    },
+    {
+      "key": "team",
+      "label": "Team",
+      "type": "string"
+    },
+    {
+      "key": "teamName",
+      "label": "Team name",
+      "type": "string"
+    },
+    {
+      "key": "gradesHandsFumble",
+      "label": "Grades hands fumble",
+      "type": "number"
+    },
+    {
+      "key": "gradesPass",
+      "label": "Grades pass",
+      "type": "number"
+    },
+    {
+      "key": "gradesPassRoute",
+      "label": "Grades pass route",
+      "type": "number"
+    },
+    {
+      "key": "gradesRun",
+      "label": "Grades run",
+      "type": "number"
+    }
+  ],
+  "rows": [
+    {
+      "playerId": 9719,
+      "player": "La'el Collins",
+      "position": "T",
+      "declinedPenalties": 2,
+      "draftSeason": 2015,
+      "eligibleSeason": 2015,
+      "franchiseId": 7,
+      "gradesOffense": 57.9,
+      "gradesOffensePenalty": 69.3,
+      "gradesPassBlock": 44.2,
+      "gradesRunBlock": 73.5,
+      "jerseyNumber": "71",
+      "penalties": 8,
+      "playerGameCount": 15,
+      "snapCountsPass": 0,
+      "snapCountsPassBlock": 618,
+      "snapCountsPassRoute": 0,
+      "snapCountsRun": 0,
+      "snapCountsRunBlock": 333,
+      "snapCountsTotal": 951,
+      "snapCountsTotalPass": 618,
+      "snapCountsTotalRun": 333,
+      "team": "CIN",
+      "teamName": "CIN",
+      "gradesHandsFumble": null,
+      "gradesPass": null,
+      "gradesPassRoute": null,
+      "gradesRun": null
+    },
+    {
+      "playerId": 10689,
+      "player": "Tyler Boyd",
+      "position": "WR",
+      "declinedPenalties": 0,
+      "draftSeason": 2016,
+      "eligibleSeason": 2016,
+      "franchiseId": 7,
+      "gradesOffense": 71.1,
+      "gradesOffensePenalty": 88.5,
+      "gradesPassBlock": 54.6,
+      "gradesRunBlock": 51.7,
+      "jerseyNumber": "83",
+      "penalties": 0,
+      "playerGameCount": 16,
+      "snapCountsPass": 2,
+      "snapCountsPassBlock": 4,
+      "snapCountsPassRoute": 596,
+      "snapCountsRun": 0,
+      "snapCountsRunBlock": 196,
+      "snapCountsTotal": 798,
+      "snapCountsTotalPass": 602,
+      "snapCountsTotalRun": 196,
+      "team": "CIN",
+      "teamName": "CIN",
+      "gradesHandsFumble": 80.7,
+      "gradesPass": 71.4,
+      "gradesPassRoute": 70.8,
+      "gradesRun": null
+    },
+    {
+      "playerId": 10835,
+      "player": "Brandon Allen",
+      "position": "QB",
+      "declinedPenalties": 0,
+      "draftSeason": 2016,
+      "eligibleSeason": 2016,
+      "franchiseId": 7,
+      "gradesOffense": 74.9,
+      "gradesOffensePenalty": 73.9,
+      "gradesPassBlock": null,
+      "gradesRunBlock": 60,
+      "jerseyNumber": "08",
+      "penalties": 0,
+      "playerGameCount": 1,
+      "snapCountsPass": 4,
+      "snapCountsPassBlock": 0,
+      "snapCountsPassRoute": 0,
+      "snapCountsRun": 3,
+      "snapCountsRunBlock": 9,
+      "snapCountsTotal": 16,
+      "snapCountsTotalPass": 4,
+      "snapCountsTotalRun": 12,
+      "team": "CIN",
+      "teamName": "CIN",
+      "gradesHandsFumble": 70.5,
+      "gradesPass": 70.1,
+      "gradesPassRoute": null,
+      "gradesRun": 65.7
+    }
+  ]
+}

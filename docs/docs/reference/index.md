@@ -10,6 +10,7 @@ sidebar_position: 0
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
 - **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
+- **Two college football loader row types change seven columns** — TypeScript only. `LoadCfbPlayerBoxRow` no longer lists `stat_1` to `stat_5`; in `LoadCfbPbpRRow`, `pass_breakup_player` is text and `pass_breakup_stat` a number (both were `boolean`). ([changelog](/CHANGELOG#two-college-football-loader-row-types-change-seven-columns))
 
 :::
 
@@ -127,13 +128,13 @@ Since v4 every wrapper carries sdv-py's name (`athlete` → `player`, `event` �
 
 | Namespace | loaders |
 |---|---:|
-| [cfb](../cfb/reference/loaders.md) | 104 |
+| [cfb](../cfb/reference/loaders.md) | 105 |
 | [mbb](../mbb/reference/loaders.md) | 55 |
 | [mlb](../mlb/reference/loaders.md) | 80 |
-| [nba](../nba/reference/loaders.md) | 90 |
+| [nba](../nba/reference/loaders.md) | 92 |
 | [nfl](../nfl/reference/loaders.md) | 84 |
 | [nhl](../nhl/reference/loaders.md) | 57 |
-| [pwhl](../pwhl/reference/loaders.md) | 21 |
+| [pwhl](../pwhl/reference/loaders.md) | 24 |
 | [soccer](../soccer/reference/loaders.md) | 8 |
 | [venues](../venues/reference/loaders.md) | 2 |
 | [wbb](../wbb/reference/loaders.md) | 53 |

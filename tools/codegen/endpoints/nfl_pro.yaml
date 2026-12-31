@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@22e0d82e802a3c459563a4f01de827145c26b249
+# VENDORED from sportsdataverse/sportsdataverse-py@b388f4e6089851333772a596040aade81434f306
 # tools/codegen/endpoints/nflpro.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/nfl_pro.yaml; shared changes land in sdv-py first.
@@ -22,6 +22,7 @@ docstring:
   headers_doc: >-
     optional pre-minted auth headers dict from ``nflpro_headers_gen()`` to reuse across calls (obtaining a token costs a browser login). A token is resolved when omitted; note an anonymous/client-credentials token is NOT usable here -- every ``/api/secured/*`` route 401s without an active NFL+ plan.
   example_import: true
+  example_import_from: sportsdataverse.nfl.nflpro
   raises:
   - 'NFLProAuthError: No user-bound NFL Pro token could be resolved (pass ``token=`` or ``email=``/``password=``, or set ``NFLPRO_TOKEN``, or ``NFLPRO_EMAIL``/``NFLPRO_PW``), or the resolved token carries no active NFL_PLUS_* plan, or pro.nfl.com answered 401 / 403 (an ``AssetFetchError``).'
   - 'ValueError: pro.nfl.com answered 400 / 422, or ignored ``offset``.'

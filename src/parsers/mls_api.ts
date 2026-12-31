@@ -14,6 +14,7 @@
 //
 // Ids are opaque Sportec strings (`MLS-COM/SEA/MAT/CLU/OBJ-*`) pinned to strings.
 
+import { objectRows, withoutEmptyRecords } from "./_normalize.js";
 import { isPlainObject, pickSection, rowsToFrame, type Row } from "./_frames.js";
 
 const OPTS = { ids: true, dropNull: true } as const;
@@ -33,7 +34,7 @@ function rowsKey(raw: Record<string, any>): any[] | undefined {
 /** Parse a list-shaped MLS payload (bare array or a single-rows-key envelope). */
 export function parse_mls_api(raw: any): Row[] {
   let rows: any[] = [];
-  if (Array.isArray(raw)) rows = raw;
+  if (Array.isArray(raw)) rows = withoutEmptyRecords(raw);
   else if (isPlainObject(raw) && Object.keys(raw).length) rows = rowsKey(raw) ?? [raw];
   return rowsToFrame(rows, OPTS);
 }
@@ -41,7 +42,7 @@ export function parse_mls_api(raw: any): Row[] {
 /** Parse a single-record MLS payload into a one-row frame (nested arrays are attributes, not rows). */
 export function parse_mls_entity(raw: any): Row[] {
   let rows: any[] = [];
-  if (Array.isArray(raw)) rows = raw;
+  if (Array.isArray(raw)) rows = withoutEmptyRecords(objectRows(raw) ?? []);
   else if (isPlainObject(raw) && Object.keys(raw).length) rows = [raw];
   return rowsToFrame(rows, OPTS);
 }
@@ -49,7 +50,7 @@ export function parse_mls_entity(raw: any): Row[] {
 /** Both frames of a standings body: `tables` (one row per table) and `entries` (one per ranked club). */
 export function parse_mls_standings_tables(raw: any): { tables: Row[]; entries: Row[] } {
   const rawTables = isPlainObject(raw) ? raw.tables : Array.isArray(raw) ? raw : null;
-  const tables = (Array.isArray(rawTables) ? rawTables : []).filter(isPlainObject);
+  const tables = objectRows(rawTables) ?? [];
   const meta = tables.map(({ entries: _entries, ...rest }) => rest);
   const entries: Record<string, any>[] = [];
   for (const table of tables) {
@@ -57,9 +58,7 @@ export function parse_mls_standings_tables(raw: any): { tables: Row[]; entries: 
     for (const k of ["competition_id", "season_id", "group", "category", "type"]) {
       if (k in table) keys[k] = table[k];
     }
-    for (const entry of Array.isArray(table.entries) ? table.entries : []) {
-      if (isPlainObject(entry)) entries.push({ ...keys, ...entry });
-    }
+    for (const entry of objectRows(table.entries) ?? []) entries.push({ ...keys, ...entry });
   }
   return { tables: rowsToFrame(meta, OPTS), entries: rowsToFrame(entries, OPTS) };
 }
@@ -95,25 +94,20 @@ export function parse_mls_match_tables(raw: any): MatchTables {
       if (!Array.isArray(v) && !isPlainObject(v)) scalars[k] = v;
     }
     teams.push({ side, ...scalars });
-    const keys = { side, team_id: block.team_id, team_name: block.team_name };
-    for (const person of Array.isArray(block.players) ? block.players : []) {
-      if (isPlainObject(person)) players.push({ ...keys, ...person });
-    }
+    const keys = { side, team_id: scalars.team_id, team_name: scalars.team_name };
+    for (const person of objectRows(block.players) ?? []) players.push({ ...keys, ...person });
     for (const group of ["trainer_staff", "official_staff"]) {
-      for (const person of Array.isArray(block[group]) ? block[group] : []) {
-        if (isPlainObject(person)) staff.push({ ...keys, staff_group: group, ...person });
-      }
+      for (const person of objectRows(block[group]) ?? []) staff.push({ ...keys, staff_group: group, ...person });
     }
   }
-  const objs = (v: any): any[] => (Array.isArray(v) ? v.filter(isPlainObject) : []);
   const blocks: Record<(typeof MATCH_TABLES)[number], any[]> = {
     match_information: isPlainObject(match.match_information) ? [match.match_information] : [],
     environment: isPlainObject(match.environment) ? [match.environment] : [],
     teams,
     players,
     staff,
-    referees: objs(match.referees),
-    last_matches: objs(match.last_matches),
+    referees: objectRows(match.referees) ?? [],
+    last_matches: objectRows(match.last_matches) ?? [],
   };
   const out = {} as MatchTables;
   for (const name of MATCH_TABLES) out[name] = rowsToFrame(blocks[name], OPTS);

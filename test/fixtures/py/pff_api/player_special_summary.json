@@ -1,0 +1,91 @@
+{
+  "special_teams_summary": {
+    "subject": {
+      "eligible": "special",
+      "grade_keys": [
+        "kickoff_kicker",
+        "kickoff_coverage",
+        "fgep_offense",
+        "long_snap",
+        "punt_coverage",
+        "punt_return_blocking",
+        "misc_st",
+        "fgep_defense",
+        "special_teams_penalty",
+        "fgep_kicker"
+      ],
+      "league_id": 1,
+      "player_id": 7279,
+      "roster": "special",
+      "season": 2022,
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    },
+    "week_totals": [
+      {
+        "assists": 0,
+        "declined_penalties": 0,
+        "franchise_id": 7,
+        "grades_misc_st": 65.5,
+        "grades_special_teams_penalty": 67,
+        "league_id": 1,
+        "missed_tackles": 0,
+        "penalties": 0,
+        "player_game_count": 1,
+        "pu_def_rush": 1,
+        "season": 2022,
+        "season_id": 2022,
+        "snap_counts_field_goal": 0,
+        "snap_counts_field_goal_blocking": 0,
+        "snap_counts_kickoff": 6,
+        "snap_counts_kickoff_return": 5,
+        "snap_counts_punt_coverage": 3,
+        "snap_counts_punt_return": 7,
+        "tackles": 0,
+        "team_name": "CIN"
+      }
+    ],
+    "weeks": [
+      {
+        "assists": 0,
+        "away_franchise_id": 25,
+        "away_team_name": "PIT",
+        "declined_penalties": 0,
+        "game": {
+          "away_franchise_id": 25,
+          "away_team_name": "PIT",
+          "game_id": 23108,
+          "home_franchise_id": 7,
+          "home_team_name": "CIN",
+          "player_franchise_id": 7,
+          "position": "ST",
+          "status": "P",
+          "week": 1
+        },
+        "game_id": 23108,
+        "grades_misc_st": 65.5,
+        "grades_special_teams_penalty": 67,
+        "home_franchise_id": 7,
+        "home_team_name": "CIN",
+        "jersey_number": "31",
+        "missed_tackles": 0,
+        "penalties": 0,
+        "player_franchise_id": 7,
+        "player_id": 7279,
+        "position": "ST",
+        "pu_def_rush": 1,
+        "snap_counts_field_goal": 0,
+        "snap_counts_field_goal_blocking": 0,
+        "snap_counts_kickoff": 6,
+        "snap_counts_kickoff_return": 5,
+        "snap_counts_punt_coverage": 3,
+        "snap_counts_punt_return": 7,
+        "status": "P",
+        "tackles": 0,
+        "week": 1
+      }
+    ]
+  }
+}

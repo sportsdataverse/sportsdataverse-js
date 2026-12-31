@@ -1,0 +1,42 @@
+{
+  "passing_allowed_pressure": [
+    {
+      "te_percent": 0,
+      "draft_season": 2020,
+      "pressures_lt": 7,
+      "pressures_rg": 3,
+      "team_name": "CIN",
+      "lt_percent": 41.2,
+      "jersey_number": "09",
+      "hits_allowed": 0,
+      "pressures_lg": 8,
+      "player_game_count": 1,
+      "eligible_season": 2020,
+      "hurries_allowed": 0,
+      "self_percent": 5.9,
+      "pressures_rt": 1,
+      "pressures_allowed": 1,
+      "pressures_ol_te": 16,
+      "pressures_ce": 0,
+      "penalties": 0,
+      "sacks_allowed": 1,
+      "ol_te_percent": 94.1,
+      "allowed_pressure_dropbacks": 17,
+      "pressures_other": 0,
+      "team": "CIN",
+      "declined_penalties": 0,
+      "ce_percent": 0,
+      "position": "QB",
+      "pressures_te": 0,
+      "pressures_self": 1,
+      "lg_percent": 47.1,
+      "player": "Joe Burrow",
+      "rt_percent": 5.9,
+      "franchise_id": 7,
+      "other_percent": 0,
+      "pressures_off": 17,
+      "rg_percent": 17.6,
+      "player_id": 28022
+    }
+  ]
+}

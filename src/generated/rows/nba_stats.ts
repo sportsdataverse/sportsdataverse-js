@@ -15231,6 +15231,38 @@ export interface NbaStatsPlayerindexRow {
 }
 
 /**
+ * One row of `sdv.nba.nba_stats_playernextngames({ parsed: true })` (returns schema `native/nba_stats/playernextngames`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsPlayernextngamesRow {
+  /** Unique game identifier. Schema `character` (an id). */
+  game_id?: string | null;
+  /** Scheduled date as text, e.g. 'DEC 27, 2026'. Schema `character`. */
+  game_date?: string | null;
+  /** Unique identifier for the home team. Schema `integer` (an id). */
+  home_team_id?: string | null;
+  /** Unique identifier for visitor team. Schema `integer` (an id). */
+  visitor_team_id?: string | null;
+  /** Home team's city, without the nickname (e.g. 'Cleveland'). Schema `character`. */
+  home_team_name?: string | null;
+  /** Visiting team's city, without the nickname (e.g. 'Washington'). Schema `character`. */
+  visitor_team_name?: string | null;
+  /** Home team's three-letter tricode (e.g. 'LAL'). Schema `character`. */
+  home_team_abbreviation?: string | null;
+  /** Abbreviation of the visiting team in the upcoming game. Schema `character`. */
+  visitor_team_abbreviation?: string | null;
+  /** Home team's nickname (e.g. 'Lakers'). Schema `character`. */
+  home_team_nickname?: string | null;
+  /** Nickname of the visiting team in the upcoming game. Schema `character`. */
+  visitor_team_nickname?: string | null;
+  /** Game start time. Schema `character`. */
+  game_time?: string | null;
+  /** Home team's win-loss record at the time of the request, the same on every row of a team. Schema `character`. */
+  home_wl?: string | null;
+  /** Visiting team's win-loss record at the time of the request, the same on every row of a team. Schema `character`. */
+  visitor_wl?: string | null;
+}
+
+/**
  * One row of the `SeasonTotalsRegularSeason` table of `sdv.nba.nba_stats_playerprofilev2({ parsed: true })` (returns schema `native/nba_stats/playerprofilev2`, verified on a real sdv-py capture).
  */
 export interface NbaStatsPlayerprofilev2SeasonTotalsRegularSeasonRow {

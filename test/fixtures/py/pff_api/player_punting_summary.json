@@ -1,0 +1,96 @@
+{
+  "punting_summary": {
+    "subject": {
+      "eligible": "punts",
+      "grade_keys": [
+        "punter"
+      ],
+      "league_id": 1,
+      "player_id": 5066,
+      "roster": "special",
+      "season": 2022,
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    },
+    "week_totals": [
+      {
+        "attempts": 3,
+        "attempts_with_hangtime": 3,
+        "average_hangtime": 4.48,
+        "average_net_yards": 39.33,
+        "average_yards_per_attempt": 52.67,
+        "average_yards_per_return": 20,
+        "blocks": 0,
+        "downeds": 0,
+        "fair_catches": 1,
+        "franchise_id": 7,
+        "grades_punter": 63,
+        "inside_twenties": 1,
+        "league_id": 1,
+        "long": 58,
+        "out_of_bounds": 0,
+        "percent_returned": 33.3,
+        "player_game_count": 1,
+        "return_yards": 20,
+        "returns": 1,
+        "season": 2022,
+        "season_id": 2022,
+        "snaps": 3,
+        "team_name": "CIN",
+        "total_hangtime": 13.44,
+        "total_net_yards": 118,
+        "touchbacks": 1,
+        "yards": 158
+      }
+    ],
+    "weeks": [
+      {
+        "game": {
+          "away_franchise_id": 25,
+          "away_team_name": "PIT",
+          "game_id": 23108,
+          "home_franchise_id": 7,
+          "home_team_name": "CIN",
+          "player_franchise_id": 7,
+          "position": "P",
+          "status": "P",
+          "week": 1
+        },
+        "game_id": 23108,
+        "touchbacks": 1,
+        "attempts_with_hangtime": 3,
+        "percent_returned": 33.3,
+        "week": 1,
+        "status": "P",
+        "fair_catches": 1,
+        "jersey_number": "10",
+        "away_team_name": "PIT",
+        "average_net_yards": 39.33,
+        "yards": 158,
+        "player_franchise_id": 7,
+        "average_hangtime": 4.48,
+        "total_net_yards": 118,
+        "attempts": 3,
+        "inside_twenties": 1,
+        "out_of_bounds": 0,
+        "average_yards_per_return": 20,
+        "total_hangtime": 13.44,
+        "returns": 1,
+        "position": "P",
+        "long": 58,
+        "away_franchise_id": 25,
+        "blocks": 0,
+        "average_yards_per_attempt": 52.67,
+        "grades_punter": 63,
+        "home_franchise_id": 7,
+        "home_team_name": "CIN",
+        "return_yards": 20,
+        "downeds": 0,
+        "player_id": 5066,
+        "snaps": 3
+      }
+    ]
+  }
+}

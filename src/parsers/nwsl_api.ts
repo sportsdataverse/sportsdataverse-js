@@ -14,6 +14,7 @@
 // schema documents by default (`teams` / `staff` via `section`); the three-frame form
 // is exported as `parse_nwsl_lineups_tables`.
 
+import { objectRows, withParentFields } from "./_normalize.js";
 import { isPlainObject, pickSection, pyJson, pyUnderscore, rowsToFrame, type Row } from "./_frames.js";
 
 const OPTS = { ids: true, dropNull: true } as const;
@@ -40,10 +41,6 @@ function envelopeRows(raw: any): any[] {
   return [];
 }
 
-/** The `stats[]` cells of one entity row. */
-const statCells = (row: Record<string, any>): Record<string, any>[] =>
-  (Array.isArray(row.stats) ? row.stats : []).filter(isPlainObject);
-
 const withoutStats = ({ stats: _stats, ...rest }: Record<string, any>): Record<string, any> => rest;
 
 /** A stat value as one cell: arrays / objects JSON-encoded, scalars untouched. */
@@ -58,12 +55,12 @@ export function parse_nwsl_sdp(raw: any): Row[] {
 export function parse_nwsl_standings(raw: any): Row[] {
   const splits = isPlainObject(raw) ? raw.standings : raw;
   const rows: Record<string, any>[] = [];
-  for (const split of Array.isArray(splits) ? splits : []) {
-    if (!isPlainObject(split)) continue;
-    for (const club of Array.isArray(split.teams) ? split.teams : []) {
-      if (!isPlainObject(club)) continue;
+  for (const split of objectRows(splits) ?? []) {
+    for (const club of objectRows(split.teams) ?? []) {
+      const cells = objectRows(club.stats);
+      if (cells === null) continue; // unreadable stats: no row, rather than one with every stat blank
       const row: Record<string, any> = { split_type: split.type, ...withoutStats(club) };
-      for (const cell of statCells(club)) {
+      for (const cell of cells) {
         if (cell.statsId) row[pyUnderscore(String(cell.statsId))] = scalar(cell.statsValue);
       }
       rows.push(row);
@@ -75,10 +72,9 @@ export function parse_nwsl_standings(raw: any): Row[] {
 /** Parse an NWSL player / team stats leaderboard into a long frame (`stats_value` is a string). */
 export function parse_nwsl_stats(raw: any): Row[] {
   const rows: Record<string, any>[] = [];
-  for (const entity of envelopeRows(raw)) {
-    if (!isPlainObject(entity)) continue;
+  for (const entity of objectRows(envelopeRows(raw)) ?? []) {
     const identity = withoutStats(entity);
-    for (const cell of statCells(entity)) {
+    for (const cell of objectRows(entity.stats) ?? []) {
       rows.push({ ...identity, ...cell, statsValue: scalar(cell.statsValue) });
     }
   }
@@ -89,6 +85,9 @@ export function parse_nwsl_stats(raw: any): Row[] {
     return r;
   });
 }
+
+// The lists of people in a lineups side: never a column of `teams`, even when null.
+const PERSON_LISTS = new Set(["fielded", "benched", "staff"]);
 
 /** The three frames of a match-lineups body: `teams`, `players` (fielded + benched) and `staff`. */
 export function parse_nwsl_lineups_tables(raw: any): { teams: Row[]; players: Row[]; staff: Row[] } {
@@ -102,18 +101,15 @@ export function parse_nwsl_lineups_tables(raw: any): { teams: Row[]; players: Ro
     if (!isPlainObject(block)) continue;
     const scalars: Record<string, any> = {};
     for (const [k, v] of Object.entries(block)) {
-      if (!Array.isArray(v) && !isPlainObject(v)) scalars[k] = v;
+      if (!Array.isArray(v) && !isPlainObject(v) && !PERSON_LISTS.has(k)) scalars[k] = v;
     }
-    teams.push({ matchId, side, ...scalars });
-    const keys = { matchId, side, teamId: block.teamId };
+    const context = { matchId, side };
+    teams.push(withParentFields(context, scalars));
+    const keys = { ...context, teamId: block.teamId };
     for (const selection of ["fielded", "benched"]) {
-      for (const person of Array.isArray(block[selection]) ? block[selection] : []) {
-        if (isPlainObject(person)) players.push({ ...keys, selection, ...person });
-      }
+      for (const person of objectRows(block[selection]) ?? []) players.push(withParentFields({ ...keys, selection }, person));
     }
-    for (const person of Array.isArray(block.staff) ? block.staff : []) {
-      if (isPlainObject(person)) staff.push({ ...keys, ...person });
-    }
+    for (const person of objectRows(block.staff) ?? []) staff.push(withParentFields(keys, person));
   }
   return {
     teams: rowsToFrame(teams, OPTS),

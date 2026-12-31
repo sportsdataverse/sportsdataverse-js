@@ -9,6 +9,7 @@
 // frame sdv-py's returns schema documents) and `section: "actions"` the long per-action
 // frame; `parse_asa_goals_added_tables` returns both.
 
+import { withParentFields, withoutEmptyRecords } from "./_normalize.js";
 import { asRows, isPlainObject, pickSection, rowsToFrame, type Row } from "./_frames.js";
 
 const OPTS = { ids: true, dropNull: true } as const;
@@ -19,19 +20,19 @@ const GOALS_ADDED_KEYS = ["player_id", "team_id", "general_position", "minutes_p
 
 /** Parse a flat ASA array (every route except `goals-added`) into one row per record. */
 export function parse_asa(raw: any): Row[] {
-  return rowsToFrame(asRows(raw), OPTS);
+  return rowsToFrame(withoutEmptyRecords(asRows(raw)), OPTS);
 }
 
 /** Both frames of an ASA `goals-added` body: `summary` (one row per entity) and `actions` (one per entity per action type). */
 export function parse_asa_goals_added_tables(raw: any): { summary: Row[]; actions: Row[] } {
-  const rows = asRows(raw).filter(isPlainObject);
+  const rows = withoutEmptyRecords(asRows(raw)).filter(isPlainObject);
   const summary = rows.map(({ data: _data, ...rest }) => rest);
   const actions: Record<string, any>[] = [];
   for (const row of rows) {
     const keys: Record<string, any> = {};
     for (const k of GOALS_ADDED_KEYS) if (k in row) keys[k] = row[k];
     for (const action of Array.isArray(row.data) ? row.data : []) {
-      if (isPlainObject(action)) actions.push({ ...keys, ...action });
+      if (isPlainObject(action)) actions.push(withParentFields(keys, action));
     }
   }
   return { summary: rowsToFrame(summary, OPTS), actions: rowsToFrame(actions, OPTS) };

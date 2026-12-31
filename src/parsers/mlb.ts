@@ -14,7 +14,7 @@
 // stats[].splits[], the boxscore players-by-id dict, etc.).
 
 import { parse_mlb_pbp } from "./mlb_pbp.js";
-import { normalize } from "./_normalize.js";
+import { normalizeRecords } from "./_normalize.js";
 import type { ParserRow } from "../core/types.js";
 
 /** Is `v` a plain object (not null, not an array)? */
@@ -63,7 +63,7 @@ export function parse_mlb_list(raw: any): ParserRow[] {
   for (const key of LIST_KEYS) {
     const candidate = raw[key];
     if (Array.isArray(candidate) && candidate.length > 0 && isPlainObject(candidate[0])) {
-      return normalize(candidate);
+      return normalizeRecords(candidate);
     }
   }
   return [];
@@ -71,7 +71,7 @@ export function parse_mlb_list(raw: any): ParserRow[] {
 
 /** Parse `mlb_teams()` into one row per team (from `teams[]`). */
 export function parse_mlb_teams(raw: any): ParserRow[] {
-  return normalize(raw?.teams ?? []);
+  return normalizeRecords(raw?.teams ?? []);
 }
 
 /**
@@ -84,10 +84,12 @@ export function parse_mlb_teams(raw: any): ParserRow[] {
 export function parse_mlb_schedule(raw: any): ParserRow[] {
   const dates = raw?.dates;
   if (!Array.isArray(dates) || dates.length === 0) return [];
-  const rows = dates.flatMap((d: any) =>
-    (d?.games ?? []).map((g: any) => ({ schedule_date: d?.date, ...g }))
+  const rows = objects(dates).flatMap((d) =>
+    objects(d.games)
+      .filter((g) => Object.keys(g).length > 0)
+      .map((g) => ({ schedule_date: d.date, ...g }))
   );
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -98,7 +100,7 @@ export function parse_mlb_schedule(raw: any): ParserRow[] {
  * `position_abbreviation`, `status_code`, etc.
  */
 export function parse_mlb_team_roster(raw: any): ParserRow[] {
-  return normalize(raw?.roster ?? []);
+  return normalizeRecords(raw?.roster ?? []);
 }
 
 /**
@@ -131,7 +133,7 @@ export function parse_mlb_standings(raw: any): ParserRow[] {
       rows.push({ ...base, ...(teamRow ?? {}) });
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -158,7 +160,7 @@ export function parse_mlb_person_stats(raw: any): ParserRow[] {
       rows.push({ ...base, ...(split ?? {}) });
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -182,7 +184,7 @@ export function parse_mlb_boxscore(raw: any): ParserRow[] {
       rows.push({ ...base, ...((player as Record<string, any>) ?? {}) });
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -194,7 +196,7 @@ export function parse_mlb_boxscore(raw: any): ParserRow[] {
  */
 export function parse_mlb_linescore(raw: any): ParserRow[] {
   if (!isPlainObject(raw)) return [];
-  return normalize(raw.innings ?? []);
+  return normalizeRecords(raw.innings ?? []);
 }
 
 /**
@@ -206,7 +208,7 @@ export function parse_mlb_linescore(raw: any): ParserRow[] {
  */
 export function parse_mlb_play_by_play(raw: any): ParserRow[] {
   if (!isPlainObject(raw)) return [];
-  return normalize(raw.allPlays ?? []);
+  return normalizeRecords(raw.allPlays ?? []);
 }
 
 /**
@@ -218,7 +220,7 @@ export function parse_mlb_play_by_play(raw: any): ParserRow[] {
  */
 export function parse_mlb_win_probability(raw: any): ParserRow[] {
   if (!Array.isArray(raw)) return [];
-  return normalize(raw);
+  return normalizeRecords(raw);
 }
 
 /**
@@ -232,7 +234,7 @@ export function parse_mlb_win_probability(raw: any): ParserRow[] {
 export function parse_mlb_draft_latest(raw: any): ParserRow[] {
   if (!isPlainObject(raw) || Object.keys(raw).length === 0) return [];
   const { copyright, ...row } = raw;
-  return normalize([row]);
+  return normalizeRecords([row]);
 }
 
 /** The plain objects of an array; `[]` for anything else. */
@@ -246,7 +248,7 @@ const objects = (v: unknown): Record<string, any>[] => (Array.isArray(v) ? v.fil
  */
 export function parse_mlb_draft(raw: unknown): ParserRow[] {
   const drafts = isPlainObject(raw) ? (raw as Record<string, any>).drafts : undefined;
-  return normalize(objects(drafts?.rounds).flatMap((round) => objects(round.picks)));
+  return normalizeRecords(objects(drafts?.rounds).flatMap((round) => objects(round.picks)));
 }
 
 /**
@@ -257,7 +259,7 @@ export function parse_mlb_draft(raw: unknown): ParserRow[] {
  */
 export function parse_mlb_game_content(raw: unknown): ParserRow[] {
   const media = isPlainObject(raw) ? (raw as Record<string, any>).media : undefined;
-  return normalize(
+  return normalizeRecords(
     objects(media?.epg).flatMap((group) => objects(group.items).map((item) => ({ epg_title: group.title ?? null, ...item })))
   );
 }
@@ -272,7 +274,7 @@ export function parse_mlb_game_context_metrics(raw: unknown): ParserRow[] {
   const { copyright, game, ...rest } = raw as Record<string, any>;
   const chances = Object.entries(rest).filter(([, v]) => !(isPlainObject(v) && Object.keys(v).length === 0));
   const row = { ...(isPlainObject(game) ? game : {}), ...Object.fromEntries(chances) };
-  return Object.keys(row).length ? normalize([row]) : [];
+  return Object.keys(row).length ? normalizeRecords([row]) : [];
 }
 
 /**
@@ -281,7 +283,7 @@ export function parse_mlb_game_context_metrics(raw: unknown): ParserRow[] {
  * The endpoint answers with a bare JSON list, whose fields depend on the list.
  */
 export function parse_mlb_meta(raw: unknown): ParserRow[] {
-  return normalize(objects(raw));
+  return normalizeRecords(objects(raw));
 }
 
 /**
@@ -293,7 +295,7 @@ export function parse_mlb_meta(raw: unknown): ParserRow[] {
  */
 export function parse_mlb_timecodes(raw: any): ParserRow[] {
   if (!Array.isArray(raw) || raw.length === 0) return [];
-  return normalize(raw.map((t: any) => ({ timecode: t })));
+  return normalizeRecords(raw.map((t: any) => ({ timecode: t })));
 }
 
 /**

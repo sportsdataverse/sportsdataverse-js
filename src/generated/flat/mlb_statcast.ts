@@ -8,8 +8,42 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  MlbStatcastLeaderboardActiveSpinRow,
+  MlbStatcastLeaderboardArmAnglesRow,
+  MlbStatcastLeaderboardArmStrengthRow,
+  MlbStatcastLeaderboardBaserunningRow,
+  MlbStatcastLeaderboardBaserunningRunValueRow,
+  MlbStatcastLeaderboardBasestealingRunValueRow,
+  MlbStatcastLeaderboardBatTrackingRow,
+  MlbStatcastLeaderboardBattedBallRow,
+  MlbStatcastLeaderboardCatchProbabilityRow,
+  MlbStatcastLeaderboardCatcherBlockingRow,
+  MlbStatcastLeaderboardCatcherFramingRow,
+  MlbStatcastLeaderboardCatcherThrowingRow,
+  MlbStatcastLeaderboardCustomRow,
+  MlbStatcastLeaderboardExitVelocityBarrelsRow,
+  MlbStatcastLeaderboardExpectedStatsRow,
   MlbStatcastLeaderboardFieldingRunValueRow,
+  MlbStatcastLeaderboardHomeRunsRow,
+  MlbStatcastLeaderboardOutfieldDirectionalOaaRow,
+  MlbStatcastLeaderboardOutfieldJumpRow,
+  MlbStatcastLeaderboardOutsAboveAverageRow,
   MlbStatcastLeaderboardParkFactorsRow,
+  MlbStatcastLeaderboardPercentileRankingsRow,
+  MlbStatcastLeaderboardPitchArsenalStatsRow,
+  MlbStatcastLeaderboardPitchArsenalsRow,
+  MlbStatcastLeaderboardPitchMovementRow,
+  MlbStatcastLeaderboardPitchTempoRow,
+  MlbStatcastLeaderboardPitcherRunningGameRow,
+  MlbStatcastLeaderboardPoptimeRow,
+  MlbStatcastLeaderboardRunningSplitsRow,
+  MlbStatcastLeaderboardSpinDirectionRow,
+  MlbStatcastLeaderboardSprintSpeedRow,
+  MlbStatcastLeaderboardSwingPathRow,
+  MlbStatcastLeaderboardSwingTakeRow,
+  MlbStatcastLeaderboardSwingTimingRow,
+  MlbStatcastLeaderboardTimerInfractionsRow,
+  MlbStatcastLeaderboardYearToYearRow,
   MlbStatcastScheduleRow,
 } from "../rows/mlb_statcast.js";
 import type {
@@ -132,11 +166,11 @@ const LEADERBOARD_ACTIVE_SPIN_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardActiveSpinRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardActiveSpin({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardActiveSpin: Wrapper<Row[], MlbStatcastLeaderboardActiveSpinParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_ACTIVE_SPIN_DEF, params);
+export const mlbStatcastLeaderboardActiveSpin: Wrapper<MlbStatcastLeaderboardActiveSpinRow[], MlbStatcastLeaderboardActiveSpinParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_ACTIVE_SPIN_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardActiveSpin} (py/R parity). */
 export const mlb_statcast_leaderboard_active_spin = mlbStatcastLeaderboardActiveSpin;
 
@@ -181,11 +215,11 @@ const LEADERBOARD_ARM_ANGLES_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardArmAnglesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardArmAngles({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardArmAngles: Wrapper<Row[], MlbStatcastLeaderboardArmAnglesParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_ARM_ANGLES_DEF, params);
+export const mlbStatcastLeaderboardArmAngles: Wrapper<MlbStatcastLeaderboardArmAnglesRow[], MlbStatcastLeaderboardArmAnglesParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_ARM_ANGLES_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardArmAngles} (py/R parity). */
 export const mlb_statcast_leaderboard_arm_angles = mlbStatcastLeaderboardArmAngles;
 
@@ -230,11 +264,11 @@ const LEADERBOARD_ARM_STRENGTH_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardArmStrengthRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardArmStrength({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardArmStrength: Wrapper<Row[], MlbStatcastLeaderboardArmStrengthParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_ARM_STRENGTH_DEF, params);
+export const mlbStatcastLeaderboardArmStrength: Wrapper<MlbStatcastLeaderboardArmStrengthRow[], MlbStatcastLeaderboardArmStrengthParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_ARM_STRENGTH_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardArmStrength} (py/R parity). */
 export const mlb_statcast_leaderboard_arm_strength = mlbStatcastLeaderboardArmStrength;
 
@@ -279,11 +313,11 @@ const LEADERBOARD_BASERUNNING_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardBaserunningRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardBaserunning({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardBaserunning: Wrapper<Row[], MlbStatcastLeaderboardBaserunningParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BASERUNNING_DEF, params);
+export const mlbStatcastLeaderboardBaserunning: Wrapper<MlbStatcastLeaderboardBaserunningRow[], MlbStatcastLeaderboardBaserunningParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BASERUNNING_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardBaserunning} (py/R parity). */
 export const mlb_statcast_leaderboard_baserunning = mlbStatcastLeaderboardBaserunning;
 
@@ -328,11 +362,11 @@ const LEADERBOARD_BASERUNNING_RUN_VALUE_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardBaserunningRunValueRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardBaserunningRunValue({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardBaserunningRunValue: Wrapper<Row[], MlbStatcastLeaderboardBaserunningRunValueParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BASERUNNING_RUN_VALUE_DEF, params);
+export const mlbStatcastLeaderboardBaserunningRunValue: Wrapper<MlbStatcastLeaderboardBaserunningRunValueRow[], MlbStatcastLeaderboardBaserunningRunValueParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BASERUNNING_RUN_VALUE_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardBaserunningRunValue} (py/R parity). */
 export const mlb_statcast_leaderboard_baserunning_run_value = mlbStatcastLeaderboardBaserunningRunValue;
 
@@ -377,11 +411,11 @@ const LEADERBOARD_BASESTEALING_RUN_VALUE_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardBasestealingRunValueRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardBasestealingRunValue({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardBasestealingRunValue: Wrapper<Row[], MlbStatcastLeaderboardBasestealingRunValueParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BASESTEALING_RUN_VALUE_DEF, params);
+export const mlbStatcastLeaderboardBasestealingRunValue: Wrapper<MlbStatcastLeaderboardBasestealingRunValueRow[], MlbStatcastLeaderboardBasestealingRunValueParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BASESTEALING_RUN_VALUE_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardBasestealingRunValue} (py/R parity). */
 export const mlb_statcast_leaderboard_basestealing_run_value = mlbStatcastLeaderboardBasestealingRunValue;
 
@@ -426,11 +460,11 @@ const LEADERBOARD_BAT_TRACKING_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardBatTrackingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardBatTracking({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardBatTracking: Wrapper<Row[], MlbStatcastLeaderboardBatTrackingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BAT_TRACKING_DEF, params);
+export const mlbStatcastLeaderboardBatTracking: Wrapper<MlbStatcastLeaderboardBatTrackingRow[], MlbStatcastLeaderboardBatTrackingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BAT_TRACKING_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardBatTracking} (py/R parity). */
 export const mlb_statcast_leaderboard_bat_tracking = mlbStatcastLeaderboardBatTracking;
 
@@ -475,11 +509,11 @@ const LEADERBOARD_BATTED_BALL_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardBattedBallRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardBattedBall({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardBattedBall: Wrapper<Row[], MlbStatcastLeaderboardBattedBallParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BATTED_BALL_DEF, params);
+export const mlbStatcastLeaderboardBattedBall: Wrapper<MlbStatcastLeaderboardBattedBallRow[], MlbStatcastLeaderboardBattedBallParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_BATTED_BALL_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardBattedBall} (py/R parity). */
 export const mlb_statcast_leaderboard_batted_ball = mlbStatcastLeaderboardBattedBall;
 
@@ -524,11 +558,11 @@ const LEADERBOARD_CATCH_PROBABILITY_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardCatchProbabilityRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardCatchProbability({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardCatchProbability: Wrapper<Row[], MlbStatcastLeaderboardCatchProbabilityParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCH_PROBABILITY_DEF, params);
+export const mlbStatcastLeaderboardCatchProbability: Wrapper<MlbStatcastLeaderboardCatchProbabilityRow[], MlbStatcastLeaderboardCatchProbabilityParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCH_PROBABILITY_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardCatchProbability} (py/R parity). */
 export const mlb_statcast_leaderboard_catch_probability = mlbStatcastLeaderboardCatchProbability;
 
@@ -573,11 +607,11 @@ const LEADERBOARD_CATCHER_BLOCKING_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardCatcherBlockingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardCatcherBlocking({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardCatcherBlocking: Wrapper<Row[], MlbStatcastLeaderboardCatcherBlockingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCHER_BLOCKING_DEF, params);
+export const mlbStatcastLeaderboardCatcherBlocking: Wrapper<MlbStatcastLeaderboardCatcherBlockingRow[], MlbStatcastLeaderboardCatcherBlockingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCHER_BLOCKING_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardCatcherBlocking} (py/R parity). */
 export const mlb_statcast_leaderboard_catcher_blocking = mlbStatcastLeaderboardCatcherBlocking;
 
@@ -622,11 +656,11 @@ const LEADERBOARD_CATCHER_FRAMING_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardCatcherFramingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardCatcherFraming({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardCatcherFraming: Wrapper<Row[], MlbStatcastLeaderboardCatcherFramingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCHER_FRAMING_DEF, params);
+export const mlbStatcastLeaderboardCatcherFraming: Wrapper<MlbStatcastLeaderboardCatcherFramingRow[], MlbStatcastLeaderboardCatcherFramingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCHER_FRAMING_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardCatcherFraming} (py/R parity). */
 export const mlb_statcast_leaderboard_catcher_framing = mlbStatcastLeaderboardCatcherFraming;
 
@@ -719,11 +753,11 @@ const LEADERBOARD_CATCHER_THROWING_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardCatcherThrowingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardCatcherThrowing({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardCatcherThrowing: Wrapper<Row[], MlbStatcastLeaderboardCatcherThrowingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCHER_THROWING_DEF, params);
+export const mlbStatcastLeaderboardCatcherThrowing: Wrapper<MlbStatcastLeaderboardCatcherThrowingRow[], MlbStatcastLeaderboardCatcherThrowingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CATCHER_THROWING_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardCatcherThrowing} (py/R parity). */
 export const mlb_statcast_leaderboard_catcher_throwing = mlbStatcastLeaderboardCatcherThrowing;
 
@@ -788,11 +822,11 @@ const LEADERBOARD_CUSTOM_DEF: WrapperDef = {
  * @param params.sort_dir - `number | string` — the `sortDir` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardCustomRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardCustom({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardCustom: Wrapper<Row[], MlbStatcastLeaderboardCustomParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CUSTOM_DEF, params);
+export const mlbStatcastLeaderboardCustom: Wrapper<MlbStatcastLeaderboardCustomRow[], MlbStatcastLeaderboardCustomParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_CUSTOM_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardCustom} (py/R parity). */
 export const mlb_statcast_leaderboard_custom = mlbStatcastLeaderboardCustom;
 
@@ -837,11 +871,11 @@ const LEADERBOARD_EXIT_VELOCITY_BARRELS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardExitVelocityBarrelsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardExitVelocityBarrels({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardExitVelocityBarrels: Wrapper<Row[], MlbStatcastLeaderboardExitVelocityBarrelsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_EXIT_VELOCITY_BARRELS_DEF, params);
+export const mlbStatcastLeaderboardExitVelocityBarrels: Wrapper<MlbStatcastLeaderboardExitVelocityBarrelsRow[], MlbStatcastLeaderboardExitVelocityBarrelsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_EXIT_VELOCITY_BARRELS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardExitVelocityBarrels} (py/R parity). */
 export const mlb_statcast_leaderboard_exit_velocity_barrels = mlbStatcastLeaderboardExitVelocityBarrels;
 
@@ -886,11 +920,11 @@ const LEADERBOARD_EXPECTED_STATS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardExpectedStatsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardExpectedStats({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardExpectedStats: Wrapper<Row[], MlbStatcastLeaderboardExpectedStatsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_EXPECTED_STATS_DEF, params);
+export const mlbStatcastLeaderboardExpectedStats: Wrapper<MlbStatcastLeaderboardExpectedStatsRow[], MlbStatcastLeaderboardExpectedStatsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_EXPECTED_STATS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardExpectedStats} (py/R parity). */
 export const mlb_statcast_leaderboard_expected_stats = mlbStatcastLeaderboardExpectedStats;
 
@@ -978,11 +1012,11 @@ const LEADERBOARD_HOME_RUNS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardHomeRunsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardHomeRuns({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardHomeRuns: Wrapper<Row[], MlbStatcastLeaderboardHomeRunsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_HOME_RUNS_DEF, params);
+export const mlbStatcastLeaderboardHomeRuns: Wrapper<MlbStatcastLeaderboardHomeRunsRow[], MlbStatcastLeaderboardHomeRunsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_HOME_RUNS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardHomeRuns} (py/R parity). */
 export const mlb_statcast_leaderboard_home_runs = mlbStatcastLeaderboardHomeRuns;
 
@@ -1027,11 +1061,11 @@ const LEADERBOARD_OUTFIELD_DIRECTIONAL_OAA_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardOutfieldDirectionalOaaRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardOutfieldDirectionalOaa({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardOutfieldDirectionalOaa: Wrapper<Row[], MlbStatcastLeaderboardOutfieldDirectionalOaaParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_OUTFIELD_DIRECTIONAL_OAA_DEF, params);
+export const mlbStatcastLeaderboardOutfieldDirectionalOaa: Wrapper<MlbStatcastLeaderboardOutfieldDirectionalOaaRow[], MlbStatcastLeaderboardOutfieldDirectionalOaaParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_OUTFIELD_DIRECTIONAL_OAA_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardOutfieldDirectionalOaa} (py/R parity). */
 export const mlb_statcast_leaderboard_outfield_directional_oaa = mlbStatcastLeaderboardOutfieldDirectionalOaa;
 
@@ -1076,11 +1110,11 @@ const LEADERBOARD_OUTFIELD_JUMP_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardOutfieldJumpRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardOutfieldJump({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardOutfieldJump: Wrapper<Row[], MlbStatcastLeaderboardOutfieldJumpParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_OUTFIELD_JUMP_DEF, params);
+export const mlbStatcastLeaderboardOutfieldJump: Wrapper<MlbStatcastLeaderboardOutfieldJumpRow[], MlbStatcastLeaderboardOutfieldJumpParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_OUTFIELD_JUMP_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardOutfieldJump} (py/R parity). */
 export const mlb_statcast_leaderboard_outfield_jump = mlbStatcastLeaderboardOutfieldJump;
 
@@ -1125,11 +1159,11 @@ const LEADERBOARD_OUTS_ABOVE_AVERAGE_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardOutsAboveAverageRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardOutsAboveAverage({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardOutsAboveAverage: Wrapper<Row[], MlbStatcastLeaderboardOutsAboveAverageParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_OUTS_ABOVE_AVERAGE_DEF, params);
+export const mlbStatcastLeaderboardOutsAboveAverage: Wrapper<MlbStatcastLeaderboardOutsAboveAverageRow[], MlbStatcastLeaderboardOutsAboveAverageParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_OUTS_ABOVE_AVERAGE_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardOutsAboveAverage} (py/R parity). */
 export const mlb_statcast_leaderboard_outs_above_average = mlbStatcastLeaderboardOutsAboveAverage;
 
@@ -1217,11 +1251,11 @@ const LEADERBOARD_PERCENTILE_RANKINGS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardPercentileRankingsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardPercentileRankings({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardPercentileRankings: Wrapper<Row[], MlbStatcastLeaderboardPercentileRankingsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PERCENTILE_RANKINGS_DEF, params);
+export const mlbStatcastLeaderboardPercentileRankings: Wrapper<MlbStatcastLeaderboardPercentileRankingsRow[], MlbStatcastLeaderboardPercentileRankingsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PERCENTILE_RANKINGS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardPercentileRankings} (py/R parity). */
 export const mlb_statcast_leaderboard_percentile_rankings = mlbStatcastLeaderboardPercentileRankings;
 
@@ -1266,11 +1300,11 @@ const LEADERBOARD_PITCH_ARSENAL_STATS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardPitchArsenalStatsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardPitchArsenalStats({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardPitchArsenalStats: Wrapper<Row[], MlbStatcastLeaderboardPitchArsenalStatsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_ARSENAL_STATS_DEF, params);
+export const mlbStatcastLeaderboardPitchArsenalStats: Wrapper<MlbStatcastLeaderboardPitchArsenalStatsRow[], MlbStatcastLeaderboardPitchArsenalStatsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_ARSENAL_STATS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardPitchArsenalStats} (py/R parity). */
 export const mlb_statcast_leaderboard_pitch_arsenal_stats = mlbStatcastLeaderboardPitchArsenalStats;
 
@@ -1315,11 +1349,11 @@ const LEADERBOARD_PITCH_ARSENALS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardPitchArsenalsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardPitchArsenals({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardPitchArsenals: Wrapper<Row[], MlbStatcastLeaderboardPitchArsenalsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_ARSENALS_DEF, params);
+export const mlbStatcastLeaderboardPitchArsenals: Wrapper<MlbStatcastLeaderboardPitchArsenalsRow[], MlbStatcastLeaderboardPitchArsenalsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_ARSENALS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardPitchArsenals} (py/R parity). */
 export const mlb_statcast_leaderboard_pitch_arsenals = mlbStatcastLeaderboardPitchArsenals;
 
@@ -1364,11 +1398,11 @@ const LEADERBOARD_PITCH_MOVEMENT_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardPitchMovementRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardPitchMovement({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardPitchMovement: Wrapper<Row[], MlbStatcastLeaderboardPitchMovementParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_MOVEMENT_DEF, params);
+export const mlbStatcastLeaderboardPitchMovement: Wrapper<MlbStatcastLeaderboardPitchMovementRow[], MlbStatcastLeaderboardPitchMovementParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_MOVEMENT_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardPitchMovement} (py/R parity). */
 export const mlb_statcast_leaderboard_pitch_movement = mlbStatcastLeaderboardPitchMovement;
 
@@ -1413,11 +1447,11 @@ const LEADERBOARD_PITCH_TEMPO_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardPitchTempoRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardPitchTempo({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardPitchTempo: Wrapper<Row[], MlbStatcastLeaderboardPitchTempoParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_TEMPO_DEF, params);
+export const mlbStatcastLeaderboardPitchTempo: Wrapper<MlbStatcastLeaderboardPitchTempoRow[], MlbStatcastLeaderboardPitchTempoParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCH_TEMPO_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardPitchTempo} (py/R parity). */
 export const mlb_statcast_leaderboard_pitch_tempo = mlbStatcastLeaderboardPitchTempo;
 
@@ -1462,11 +1496,11 @@ const LEADERBOARD_PITCHER_RUNNING_GAME_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardPitcherRunningGameRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardPitcherRunningGame({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardPitcherRunningGame: Wrapper<Row[], MlbStatcastLeaderboardPitcherRunningGameParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCHER_RUNNING_GAME_DEF, params);
+export const mlbStatcastLeaderboardPitcherRunningGame: Wrapper<MlbStatcastLeaderboardPitcherRunningGameRow[], MlbStatcastLeaderboardPitcherRunningGameParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_PITCHER_RUNNING_GAME_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardPitcherRunningGame} (py/R parity). */
 export const mlb_statcast_leaderboard_pitcher_running_game = mlbStatcastLeaderboardPitcherRunningGame;
 
@@ -1511,11 +1545,11 @@ const LEADERBOARD_POPTIME_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardPoptimeRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardPoptime({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardPoptime: Wrapper<Row[], MlbStatcastLeaderboardPoptimeParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_POPTIME_DEF, params);
+export const mlbStatcastLeaderboardPoptime: Wrapper<MlbStatcastLeaderboardPoptimeRow[], MlbStatcastLeaderboardPoptimeParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_POPTIME_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardPoptime} (py/R parity). */
 export const mlb_statcast_leaderboard_poptime = mlbStatcastLeaderboardPoptime;
 
@@ -1560,11 +1594,11 @@ const LEADERBOARD_RUNNING_SPLITS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardRunningSplitsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardRunningSplits({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardRunningSplits: Wrapper<Row[], MlbStatcastLeaderboardRunningSplitsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_RUNNING_SPLITS_DEF, params);
+export const mlbStatcastLeaderboardRunningSplits: Wrapper<MlbStatcastLeaderboardRunningSplitsRow[], MlbStatcastLeaderboardRunningSplitsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_RUNNING_SPLITS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardRunningSplits} (py/R parity). */
 export const mlb_statcast_leaderboard_running_splits = mlbStatcastLeaderboardRunningSplits;
 
@@ -1609,11 +1643,11 @@ const LEADERBOARD_SPIN_DIRECTION_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardSpinDirectionRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardSpinDirection({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardSpinDirection: Wrapper<Row[], MlbStatcastLeaderboardSpinDirectionParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SPIN_DIRECTION_DEF, params);
+export const mlbStatcastLeaderboardSpinDirection: Wrapper<MlbStatcastLeaderboardSpinDirectionRow[], MlbStatcastLeaderboardSpinDirectionParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SPIN_DIRECTION_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardSpinDirection} (py/R parity). */
 export const mlb_statcast_leaderboard_spin_direction = mlbStatcastLeaderboardSpinDirection;
 
@@ -1658,11 +1692,11 @@ const LEADERBOARD_SPRINT_SPEED_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardSprintSpeedRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardSprintSpeed({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardSprintSpeed: Wrapper<Row[], MlbStatcastLeaderboardSprintSpeedParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SPRINT_SPEED_DEF, params);
+export const mlbStatcastLeaderboardSprintSpeed: Wrapper<MlbStatcastLeaderboardSprintSpeedRow[], MlbStatcastLeaderboardSprintSpeedParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SPRINT_SPEED_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardSprintSpeed} (py/R parity). */
 export const mlb_statcast_leaderboard_sprint_speed = mlbStatcastLeaderboardSprintSpeed;
 
@@ -1707,11 +1741,11 @@ const LEADERBOARD_SWING_PATH_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardSwingPathRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardSwingPath({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardSwingPath: Wrapper<Row[], MlbStatcastLeaderboardSwingPathParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SWING_PATH_DEF, params);
+export const mlbStatcastLeaderboardSwingPath: Wrapper<MlbStatcastLeaderboardSwingPathRow[], MlbStatcastLeaderboardSwingPathParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SWING_PATH_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardSwingPath} (py/R parity). */
 export const mlb_statcast_leaderboard_swing_path = mlbStatcastLeaderboardSwingPath;
 
@@ -1756,11 +1790,11 @@ const LEADERBOARD_SWING_TAKE_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardSwingTakeRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardSwingTake({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardSwingTake: Wrapper<Row[], MlbStatcastLeaderboardSwingTakeParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SWING_TAKE_DEF, params);
+export const mlbStatcastLeaderboardSwingTake: Wrapper<MlbStatcastLeaderboardSwingTakeRow[], MlbStatcastLeaderboardSwingTakeParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SWING_TAKE_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardSwingTake} (py/R parity). */
 export const mlb_statcast_leaderboard_swing_take = mlbStatcastLeaderboardSwingTake;
 
@@ -1805,11 +1839,11 @@ const LEADERBOARD_SWING_TIMING_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardSwingTimingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardSwingTiming({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardSwingTiming: Wrapper<Row[], MlbStatcastLeaderboardSwingTimingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SWING_TIMING_DEF, params);
+export const mlbStatcastLeaderboardSwingTiming: Wrapper<MlbStatcastLeaderboardSwingTimingRow[], MlbStatcastLeaderboardSwingTimingParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_SWING_TIMING_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardSwingTiming} (py/R parity). */
 export const mlb_statcast_leaderboard_swing_timing = mlbStatcastLeaderboardSwingTiming;
 
@@ -1854,11 +1888,11 @@ const LEADERBOARD_TIMER_INFRACTIONS_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardTimerInfractionsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardTimerInfractions({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardTimerInfractions: Wrapper<Row[], MlbStatcastLeaderboardTimerInfractionsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_TIMER_INFRACTIONS_DEF, params);
+export const mlbStatcastLeaderboardTimerInfractions: Wrapper<MlbStatcastLeaderboardTimerInfractionsRow[], MlbStatcastLeaderboardTimerInfractionsParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_TIMER_INFRACTIONS_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardTimerInfractions} (py/R parity). */
 export const mlb_statcast_leaderboard_timer_infractions = mlbStatcastLeaderboardTimerInfractions;
 
@@ -1903,11 +1937,11 @@ const LEADERBOARD_YEAR_TO_YEAR_DEF: WrapperDef = {
  * @param params.team - `number | string` — the `team` query parameter.
  * @param params.csv - `boolean` — the `csv` query parameter; default `true`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastLeaderboardYearToYearRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastLeaderboardYearToYear({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastLeaderboardYearToYear: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_YEAR_TO_YEAR_DEF, params);
+export const mlbStatcastLeaderboardYearToYear: Wrapper<MlbStatcastLeaderboardYearToYearRow[], MlbStatcastLeaderboardYearToYearParams> = (params: WrapperParams = {}) => callFlat(LEADERBOARD_YEAR_TO_YEAR_DEF, params);
 /** snake_case alias of {@link mlbStatcastLeaderboardYearToYear} (py/R parity). */
 export const mlb_statcast_leaderboard_year_to_year = mlbStatcastLeaderboardYearToYear;
 

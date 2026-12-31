@@ -8,6 +8,26 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  Sports247SitePagesSports247SitePagesCoachRow,
+  Sports247SitePagesCoachHometownRow,
+  Sports247SitePagesSports247SitePagesCoachRankingRow,
+  Sports247SitePagesSports247SitePagesEventRow,
+  Sports247SitePagesSports247SitePagesInstitutionRow,
+  Sports247SitePagesInstitutionLocationRow,
+  Sports247SitePagesSports247SitePagesTimelineEventRow,
+  Sports247SitePagesSports247SitePagesDraftPickRow,
+  Sports247SitePagesSports247SitePagesFeedRow,
+  Sports247SitePagesPlayerRow,
+  Sports247SitePagesSports247SitePagesPlayerInstitutionEvaluationRow,
+  Sports247SitePagesPlayerSearchRow,
+  Sports247SitePagesSports247SitePagesPlayerInstitutionRow,
+  Sports247SitePagesRecruitInterestRow,
+  Sports247SitePagesSports247SitePagesPlayerInstitutionPredictionRow,
+  Sports247SitePagesSports247SitePagesRecruitInterestEventRow,
+  Sports247SitePagesSeasonRecruitInterestsRow,
+  Sports247SitePagesSports247SitePagesRecruitRow,
+} from "../rows/sports247_site_pages.js";
+import type {
   Sports247SitePagesCoachAlmaMaterParams,
   Sports247SitePagesCoachHometownParams,
   Sports247SitePagesCoachParams,
@@ -69,11 +89,11 @@ const COACH_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesCoachRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesCoach({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesCoach: Wrapper<Row[], Sports247SitePagesCoachParams> = (params: WrapperParams = {}) => callFlat(COACH_DEF, params);
+export const sports247SitePagesCoach: Wrapper<Sports247SitePagesSports247SitePagesCoachRow[], Sports247SitePagesCoachParams> = (params: WrapperParams = {}) => callFlat(COACH_DEF, params);
 /** snake_case alias of {@link sports247SitePagesCoach} (py/R parity). */
 export const sports247_site_pages_coach = sports247SitePagesCoach;
 
@@ -133,11 +153,11 @@ const COACH_HOMETOWN_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesCoachHometownRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesCoachHometown({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesCoachHometown: Wrapper<Row[], Sports247SitePagesCoachHometownParams> = (params: WrapperParams = {}) => callFlat(COACH_HOMETOWN_DEF, params);
+export const sports247SitePagesCoachHometown: Wrapper<Sports247SitePagesCoachHometownRow[], Sports247SitePagesCoachHometownParams> = (params: WrapperParams = {}) => callFlat(COACH_HOMETOWN_DEF, params);
 /** snake_case alias of {@link sports247SitePagesCoachHometown} (py/R parity). */
 export const sports247_site_pages_coach_hometown = sports247SitePagesCoachHometown;
 
@@ -165,11 +185,11 @@ const COACH_RANKING_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesCoachRankingRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesCoachRanking({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesCoachRanking: Wrapper<Row[], Sports247SitePagesCoachRankingParams> = (params: WrapperParams = {}) => callFlat(COACH_RANKING_DEF, params);
+export const sports247SitePagesCoachRanking: Wrapper<Sports247SitePagesSports247SitePagesCoachRankingRow[], Sports247SitePagesCoachRankingParams> = (params: WrapperParams = {}) => callFlat(COACH_RANKING_DEF, params);
 /** snake_case alias of {@link sports247SitePagesCoachRanking} (py/R parity). */
 export const sports247_site_pages_coach_ranking = sports247SitePagesCoachRanking;
 
@@ -229,11 +249,11 @@ const EVENT_DEF: WrapperDef = {
  *
  * @param params.slug - `number | string` — the `{slug}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesEventRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesEvent({ slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesEvent: Wrapper<Row[], Sports247SitePagesEventParams> = (params: WrapperParams = {}) => callFlat(EVENT_DEF, params);
+export const sports247SitePagesEvent: Wrapper<Sports247SitePagesSports247SitePagesEventRow[], Sports247SitePagesEventParams> = (params: WrapperParams = {}) => callFlat(EVENT_DEF, params);
 /** snake_case alias of {@link sports247SitePagesEvent} (py/R parity). */
 export const sports247_site_pages_event = sports247SitePagesEvent;
 
@@ -294,11 +314,11 @@ const INSTITUTION_LIST_DEF: WrapperDef = {
  *
  * @param params.items - `number | string` — the `items` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesInstitutionRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesInstitutionList({});
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesInstitutionList: Wrapper<Row[], Sports247SitePagesInstitutionListParams> = (params: WrapperParams = {}) => callFlat(INSTITUTION_LIST_DEF, params);
+export const sports247SitePagesInstitutionList: Wrapper<Sports247SitePagesSports247SitePagesInstitutionRow[], Sports247SitePagesInstitutionListParams> = (params: WrapperParams = {}) => callFlat(INSTITUTION_LIST_DEF, params);
 /** snake_case alias of {@link sports247SitePagesInstitutionList} (py/R parity). */
 export const sports247_site_pages_institution_list = sports247SitePagesInstitutionList;
 
@@ -326,11 +346,11 @@ const INSTITUTION_LOCATION_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesInstitutionLocationRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesInstitutionLocation({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesInstitutionLocation: Wrapper<Row[], Sports247SitePagesInstitutionLocationParams> = (params: WrapperParams = {}) => callFlat(INSTITUTION_LOCATION_DEF, params);
+export const sports247SitePagesInstitutionLocation: Wrapper<Sports247SitePagesInstitutionLocationRow[], Sports247SitePagesInstitutionLocationParams> = (params: WrapperParams = {}) => callFlat(INSTITUTION_LOCATION_DEF, params);
 /** snake_case alias of {@link sports247SitePagesInstitutionLocation} (py/R parity). */
 export const sports247_site_pages_institution_location = sports247SitePagesInstitutionLocation;
 
@@ -362,11 +382,11 @@ const INSTITUTION_TIMELINE_EVENTS_DEF: WrapperDef = {
  * @param params.school_slug - `number | string` — the `{school_slug}` path segment.
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesTimelineEventRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesInstitutionTimelineEvents({ school_slug: '…', key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesInstitutionTimelineEvents: Wrapper<Row[], Sports247SitePagesInstitutionTimelineEventsParams> = (params: WrapperParams = {}) => callFlat(INSTITUTION_TIMELINE_EVENTS_DEF, params);
+export const sports247SitePagesInstitutionTimelineEvents: Wrapper<Sports247SitePagesSports247SitePagesTimelineEventRow[], Sports247SitePagesInstitutionTimelineEventsParams> = (params: WrapperParams = {}) => callFlat(INSTITUTION_TIMELINE_EVENTS_DEF, params);
 /** snake_case alias of {@link sports247SitePagesInstitutionTimelineEvents} (py/R parity). */
 export const sports247_site_pages_institution_timeline_events = sports247SitePagesInstitutionTimelineEvents;
 
@@ -405,11 +425,11 @@ const LEAGUE_DRAFT_PICKS_DEF: WrapperDef = {
  * @param params.year - `number | string` — the `year` query parameter.
  * @param params.round - `number | string` — the `round` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesDraftPickRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesLeagueDraftPicks({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesLeagueDraftPicks: Wrapper<Row[], Sports247SitePagesLeagueDraftPicksParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_DRAFT_PICKS_DEF, params);
+export const sports247SitePagesLeagueDraftPicks: Wrapper<Sports247SitePagesSports247SitePagesDraftPickRow[], Sports247SitePagesLeagueDraftPicksParams> = (params: WrapperParams = {}) => callFlat(LEAGUE_DRAFT_PICKS_DEF, params);
 /** snake_case alias of {@link sports247SitePagesLeagueDraftPicks} (py/R parity). */
 export const sports247_site_pages_league_draft_picks = sports247SitePagesLeagueDraftPicks;
 
@@ -475,11 +495,11 @@ const PAGE_FEEDS_DEF: WrapperDef = {
  *
  * @param params.page_id - `number | string` — the `{page_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesFeedRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesPageFeeds({ page_id: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesPageFeeds: Wrapper<Row[], Sports247SitePagesPageFeedsParams> = (params: WrapperParams = {}) => callFlat(PAGE_FEEDS_DEF, params);
+export const sports247SitePagesPageFeeds: Wrapper<Sports247SitePagesSports247SitePagesFeedRow[], Sports247SitePagesPageFeedsParams> = (params: WrapperParams = {}) => callFlat(PAGE_FEEDS_DEF, params);
 /** snake_case alias of {@link sports247SitePagesPageFeeds} (py/R parity). */
 export const sports247_site_pages_page_feeds = sports247SitePagesPageFeeds;
 
@@ -507,11 +527,11 @@ const PLAYER_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesPlayerRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesPlayer({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesPlayer: Wrapper<Row[], Sports247SitePagesPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
+export const sports247SitePagesPlayer: Wrapper<Sports247SitePagesPlayerRow[], Sports247SitePagesPlayerParams> = (params: WrapperParams = {}) => callFlat(PLAYER_DEF, params);
 /** snake_case alias of {@link sports247SitePagesPlayer} (py/R parity). */
 export const sports247_site_pages_player = sports247SitePagesPlayer;
 
@@ -635,11 +655,11 @@ const PLAYER_INSTITUTION_EVALUATION_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesPlayerInstitutionEvaluationRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesPlayerInstitutionEvaluation({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesPlayerInstitutionEvaluation: Wrapper<Row[], Sports247SitePagesPlayerInstitutionEvaluationParams> = (params: WrapperParams = {}) => callFlat(PLAYER_INSTITUTION_EVALUATION_DEF, params);
+export const sports247SitePagesPlayerInstitutionEvaluation: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionEvaluationRow[], Sports247SitePagesPlayerInstitutionEvaluationParams> = (params: WrapperParams = {}) => callFlat(PLAYER_INSTITUTION_EVALUATION_DEF, params);
 /** snake_case alias of {@link sports247SitePagesPlayerInstitutionEvaluation} (py/R parity). */
 export const sports247_site_pages_player_institution_evaluation = sports247SitePagesPlayerInstitutionEvaluation;
 
@@ -705,11 +725,11 @@ const PLAYER_SEARCH_DEF: WrapperDef = {
  * @param params.first_name - `number | string` — the `FirstName` query parameter.
  * @param params.last_name - `number | string` — the `LastName` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesPlayerSearchRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesPlayerSearch({});
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesPlayerSearch: Wrapper<Row[], Sports247SitePagesPlayerSearchParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEARCH_DEF, params);
+export const sports247SitePagesPlayerSearch: Wrapper<Sports247SitePagesPlayerSearchRow[], Sports247SitePagesPlayerSearchParams> = (params: WrapperParams = {}) => callFlat(PLAYER_SEARCH_DEF, params);
 /** snake_case alias of {@link sports247SitePagesPlayerSearch} (py/R parity). */
 export const sports247_site_pages_player_search = sports247SitePagesPlayerSearch;
 
@@ -769,11 +789,11 @@ const PLAYERSPORT_INSTITUTION_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesPlayerInstitutionRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesPlayersportInstitution({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesPlayersportInstitution: Wrapper<Row[], Sports247SitePagesPlayersportInstitutionParams> = (params: WrapperParams = {}) => callFlat(PLAYERSPORT_INSTITUTION_DEF, params);
+export const sports247SitePagesPlayersportInstitution: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionRow[], Sports247SitePagesPlayersportInstitutionParams> = (params: WrapperParams = {}) => callFlat(PLAYERSPORT_INSTITUTION_DEF, params);
 /** snake_case alias of {@link sports247SitePagesPlayersportInstitution} (py/R parity). */
 export const sports247_site_pages_playersport_institution = sports247SitePagesPlayersportInstitution;
 
@@ -865,11 +885,11 @@ const RECRUIT_INTEREST_DEF: WrapperDef = {
  *
  * @param params.key - `number | string` — the `{key}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesRecruitInterestRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesRecruitInterest({ key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesRecruitInterest: Wrapper<Row[], Sports247SitePagesRecruitInterestParams> = (params: WrapperParams = {}) => callFlat(RECRUIT_INTEREST_DEF, params);
+export const sports247SitePagesRecruitInterest: Wrapper<Sports247SitePagesRecruitInterestRow[], Sports247SitePagesRecruitInterestParams> = (params: WrapperParams = {}) => callFlat(RECRUIT_INTEREST_DEF, params);
 /** snake_case alias of {@link sports247SitePagesRecruitInterest} (py/R parity). */
 export const sports247_site_pages_recruit_interest = sports247SitePagesRecruitInterest;
 
@@ -1057,11 +1077,11 @@ const SEASON_CURRENT_EXPERT_PREDICTIONS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season path segment in `{year}-{Sport}` form, e.g. `2026-Football`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesPlayerInstitutionPredictionRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesSeasonCurrentExpertPredictions({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesSeasonCurrentExpertPredictions: Wrapper<Row[], Sports247SitePagesSeasonCurrentExpertPredictionsParams> = (params: WrapperParams = {}) => callFlat(SEASON_CURRENT_EXPERT_PREDICTIONS_DEF, params);
+export const sports247SitePagesSeasonCurrentExpertPredictions: Wrapper<Sports247SitePagesSports247SitePagesPlayerInstitutionPredictionRow[], Sports247SitePagesSeasonCurrentExpertPredictionsParams> = (params: WrapperParams = {}) => callFlat(SEASON_CURRENT_EXPERT_PREDICTIONS_DEF, params);
 /** snake_case alias of {@link sports247SitePagesSeasonCurrentExpertPredictions} (py/R parity). */
 export const sports247_site_pages_season_current_expert_predictions = sports247SitePagesSeasonCurrentExpertPredictions;
 
@@ -1089,11 +1109,11 @@ const SEASON_RECRUIT_INTEREST_EVENTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season path segment in `{year}-{Sport}` form, e.g. `2026-Football`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesRecruitInterestEventRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesSeasonRecruitInterestEvents({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesSeasonRecruitInterestEvents: Wrapper<Row[], Sports247SitePagesSeasonRecruitInterestEventsParams> = (params: WrapperParams = {}) => callFlat(SEASON_RECRUIT_INTEREST_EVENTS_DEF, params);
+export const sports247SitePagesSeasonRecruitInterestEvents: Wrapper<Sports247SitePagesSports247SitePagesRecruitInterestEventRow[], Sports247SitePagesSeasonRecruitInterestEventsParams> = (params: WrapperParams = {}) => callFlat(SEASON_RECRUIT_INTEREST_EVENTS_DEF, params);
 /** snake_case alias of {@link sports247SitePagesSeasonRecruitInterestEvents} (py/R parity). */
 export const sports247_site_pages_season_recruit_interest_events = sports247SitePagesSeasonRecruitInterestEvents;
 
@@ -1121,11 +1141,11 @@ const SEASON_RECRUIT_INTERESTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season path segment in `{year}-{Sport}` form, e.g. `2026-Football`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSeasonRecruitInterestsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesSeasonRecruitInterests({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesSeasonRecruitInterests: Wrapper<Row[], Sports247SitePagesSeasonRecruitInterestsParams> = (params: WrapperParams = {}) => callFlat(SEASON_RECRUIT_INTERESTS_DEF, params);
+export const sports247SitePagesSeasonRecruitInterests: Wrapper<Sports247SitePagesSeasonRecruitInterestsRow[], Sports247SitePagesSeasonRecruitInterestsParams> = (params: WrapperParams = {}) => callFlat(SEASON_RECRUIT_INTERESTS_DEF, params);
 /** snake_case alias of {@link sports247SitePagesSeasonRecruitInterests} (py/R parity). */
 export const sports247_site_pages_season_recruit_interests = sports247SitePagesSeasonRecruitInterests;
 
@@ -1174,11 +1194,11 @@ const SEASON_RECRUITS_DEF: WrapperDef = {
  * @param params.player_full_name - `number | string` — the `Player.FullName` query parameter.
  * @param params.institution - `number | string` — the `Institution` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<Sports247SitePagesSports247SitePagesRecruitRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.sports247.sports247SitePagesSeasonRecruits({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/sports247#native-api--247sports-site-pages
  */
-export const sports247SitePagesSeasonRecruits: Wrapper<Row[], Sports247SitePagesSeasonRecruitsParams> = (params: WrapperParams = {}) => callFlat(SEASON_RECRUITS_DEF, params);
+export const sports247SitePagesSeasonRecruits: Wrapper<Sports247SitePagesSports247SitePagesRecruitRow[], Sports247SitePagesSeasonRecruitsParams> = (params: WrapperParams = {}) => callFlat(SEASON_RECRUITS_DEF, params);
 /** snake_case alias of {@link sports247SitePagesSeasonRecruits} (py/R parity). */
 export const sports247_site_pages_season_recruits = sports247SitePagesSeasonRecruits;
 

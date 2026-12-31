@@ -6,7 +6,7 @@
     "espnLeagues": 52,
     "flatWrappers": 1081,
     "flatFamilies": 27,
-    "loaders": 612
+    "loaders": 618
   },
   "sources": [
     {
@@ -141,7 +141,7 @@
       "auth": "impersonation",
       "ownership": "vendored",
       "parity": {
-        "verified": 134,
+        "verified": 135,
         "total": 135
       },
       "descriptionFill": {
@@ -174,7 +174,7 @@
       "auth": "impersonation",
       "ownership": "vendored",
       "parity": {
-        "verified": 112,
+        "verified": 113,
         "total": 113
       },
       "descriptionFill": {
@@ -239,7 +239,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 3,
+        "verified": 37,
         "total": 37
       },
       "descriptionFill": {
@@ -293,7 +293,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 109,
+        "verified": 122,
         "total": 122
       },
       "descriptionFill": {
@@ -326,7 +326,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -359,7 +359,7 @@
       "auth": "subscription",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 3,
         "total": 16
       },
       "descriptionFill": {
@@ -391,12 +391,12 @@
       "auth": "subscription",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
-        "total": 67
+        "verified": 43,
+        "total": 65
       },
       "descriptionFill": {
-        "filled": 8009,
-        "total": 8009
+        "filled": 7994,
+        "total": 7994
       },
       "docsPath": "/docs/nfl/reference/native"
     },
@@ -482,7 +482,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 23,
+        "verified": 24,
         "total": 24
       },
       "descriptionFill": {
@@ -519,7 +519,7 @@
       "auth": "impersonation",
       "ownership": "vendored",
       "parity": {
-        "verified": 12,
+        "verified": 30,
         "total": 47
       },
       "descriptionFill": {
@@ -697,7 +697,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 7,
+        "verified": 16,
         "total": 16
       },
       "descriptionFill": {
@@ -729,7 +729,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 11,
+        "verified": 14,
         "total": 14
       },
       "descriptionFill": {
@@ -761,7 +761,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 6,
+        "verified": 7,
         "total": 8
       },
       "descriptionFill": {
@@ -808,7 +808,7 @@
           "api": "loaders:cfb",
           "label": "sdv.cfb loaders",
           "host": "github.com",
-          "count": 104,
+          "count": 105,
           "ownership": "loaders"
         },
         {
@@ -829,7 +829,7 @@
           "api": "loaders:nba",
           "label": "sdv.nba loaders",
           "host": "github.com",
-          "count": 90,
+          "count": 92,
           "ownership": "loaders"
         },
         {
@@ -850,7 +850,7 @@
           "api": "loaders:pwhl",
           "label": "sdv.pwhl loaders",
           "host": "github.com",
-          "count": 21,
+          "count": 24,
           "ownership": "loaders"
         },
         {
@@ -908,13 +908,13 @@
         "wbb",
         "wnba"
       ],
-      "wrapperCount": 612,
+      "wrapperCount": 618,
       "auth": "none",
       "ownership": "loaders",
       "parity": null,
       "descriptionFill": {
-        "filled": 26182,
-        "total": 26248
+        "filled": 26300,
+        "total": 26366
       },
       "docsPath": "/docs/reference/#dataset-loaders",
       "note": "Pre-built parquet datasets (`load*`) published as GitHub release assets."

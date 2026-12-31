@@ -297,8 +297,9 @@ function canonicalHeaders(headers: string[]): string[] {
 }
 
 function toRows(rs: ResultSet): Row[] {
-  const headers = canonicalHeaders(flattenHeaders(rs.headers).map((h) => underscore(String(h))));
+  const headers = canonicalHeaders(flattenHeaders(rs.headers).map((h: unknown, i) => underscore(h === null || h === undefined || !String(h).trim() ? `column_${i + 1}` : String(h))));
   if (!headers.length) return [];
+  if (new Set(headers).size !== headers.length) return []; // two headers of one name: no column is sure, as py
   const rows = Array.isArray(rs.rowSet) ? rs.rowSet : [];
   const out: Row[] = [];
   for (const r of rows) {

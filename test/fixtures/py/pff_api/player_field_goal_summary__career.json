@@ -1,0 +1,130 @@
+{
+  "field_goal_summary": {
+    "career": {
+      "fifty_attempts": 4,
+      "fifty_made": 3,
+      "fifty_percent": 75,
+      "forty_attempts": 1,
+      "forty_made": 1,
+      "forty_percent": 100,
+      "one_attempts": 0,
+      "one_made": 0,
+      "one_percent": null,
+      "pat_attempts": 7,
+      "pat_made": 6,
+      "pat_percent": 85.7,
+      "player_id": 82583,
+      "thirty_attempts": 2,
+      "thirty_made": 2,
+      "thirty_percent": 100,
+      "total_attempts": 9,
+      "total_made": 7,
+      "total_percent": 77.8,
+      "twenty_attempts": 2,
+      "twenty_made": 1,
+      "twenty_percent": 50
+    },
+    "seasons": [
+      {
+        "fifty_attempts": 0,
+        "fifty_made": 0,
+        "fifty_percent": null,
+        "forty_attempts": 0,
+        "forty_made": 0,
+        "forty_percent": null,
+        "franchise_id": [
+          7
+        ],
+        "grades_fgep_kicker": 63.7,
+        "one_attempts": 0,
+        "one_made": 0,
+        "one_percent": null,
+        "pat_attempts": 2,
+        "pat_made": 2,
+        "pat_percent": 100,
+        "season": 2025,
+        "season_id": 2025,
+        "thirty_attempts": 1,
+        "thirty_made": 1,
+        "thirty_percent": 100,
+        "total_attempts": 1,
+        "total_made": 1,
+        "total_percent": 100,
+        "twenty_attempts": 0,
+        "twenty_made": 0,
+        "twenty_percent": null
+      },
+      {
+        "fifty_attempts": 1,
+        "fifty_made": 1,
+        "fifty_percent": 100,
+        "forty_attempts": 0,
+        "forty_made": 0,
+        "forty_percent": null,
+        "franchise_id": [
+          7
+        ],
+        "grades_fgep_kicker": 66.9,
+        "one_attempts": 0,
+        "one_made": 0,
+        "one_percent": null,
+        "pat_attempts": 1,
+        "pat_made": 1,
+        "pat_percent": 100,
+        "season": 2024,
+        "season_id": 2024,
+        "thirty_attempts": 0,
+        "thirty_made": 0,
+        "thirty_percent": null,
+        "total_attempts": 1,
+        "total_made": 1,
+        "total_percent": 100,
+        "twenty_attempts": 0,
+        "twenty_made": 0,
+        "twenty_percent": null
+      },
+      {
+        "fifty_attempts": 1,
+        "fifty_made": 0,
+        "fifty_percent": 0,
+        "forty_attempts": 1,
+        "forty_made": 1,
+        "forty_percent": 100,
+        "franchise_id": [
+          7
+        ],
+        "grades_fgep_kicker": 50.6,
+        "one_attempts": 0,
+        "one_made": 0,
+        "one_percent": null,
+        "pat_attempts": 0,
+        "pat_made": 0,
+        "pat_percent": null,
+        "season": 2023,
+        "season_id": 2023,
+        "thirty_attempts": 0,
+        "thirty_made": 0,
+        "thirty_percent": null,
+        "total_attempts": 2,
+        "total_made": 1,
+        "total_percent": 50,
+        "twenty_attempts": 0,
+        "twenty_made": 0,
+        "twenty_percent": null
+      }
+    ],
+    "subject": {
+      "eligible": "field_goals",
+      "grade_keys": [
+        "fgep_kicker"
+      ],
+      "league_id": 1,
+      "player_id": 82583,
+      "roster": "special",
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    }
+  }
+}

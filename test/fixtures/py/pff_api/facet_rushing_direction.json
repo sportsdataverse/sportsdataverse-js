@@ -1,0 +1,189 @@
+{
+  "rushing_direction_stats": [
+    {
+      "directions": [
+        {
+          "attempts": 8,
+          "direction": "MR",
+          "explosive": 0,
+          "first_downs": 0,
+          "franchise_id": 7,
+          "fumbles": 0,
+          "long": 5,
+          "missed_tackles": 0,
+          "player_id": 11803,
+          "touchdowns": 0,
+          "yards": 10,
+          "yards_after_contact": 12,
+          "yco_attempt": 1.5,
+          "ypa": 1.3
+        },
+        {
+          "attempts": 7,
+          "direction": "RG",
+          "explosive": 1,
+          "first_downs": 1,
+          "franchise_id": 7,
+          "fumbles": 0,
+          "long": 31,
+          "missed_tackles": 2,
+          "player_id": 11803,
+          "touchdowns": 0,
+          "yards": 50,
+          "yards_after_contact": 19,
+          "yco_attempt": 2.71,
+          "ypa": 7.1
+        },
+        {
+          "attempts": 4,
+          "direction": "LT",
+          "explosive": 0,
+          "first_downs": 0,
+          "franchise_id": 7,
+          "fumbles": 0,
+          "long": 3,
+          "missed_tackles": 1,
+          "player_id": 11803,
+          "touchdowns": 0,
+          "yards": 8,
+          "yards_after_contact": 7,
+          "yco_attempt": 1.75,
+          "ypa": 2
+        }
+      ],
+      "draft_season": 2017,
+      "eligible_season": 2017,
+      "franchise_id": 7,
+      "jersey_number": "28",
+      "player": "Joe Mixon",
+      "player_id": 11803,
+      "position": "HB",
+      "team": "CIN",
+      "team_name": "CIN",
+      "total_attempts": 27
+    },
+    {
+      "directions": [
+        {
+          "attempts": 1,
+          "direction": "MR",
+          "explosive": 0,
+          "first_downs": 0,
+          "franchise_id": 7,
+          "fumbles": 0,
+          "long": 4,
+          "missed_tackles": 0,
+          "player_id": 11869,
+          "touchdowns": 0,
+          "yards": 4,
+          "yards_after_contact": 3,
+          "yco_attempt": 3,
+          "ypa": 4
+        }
+      ],
+      "draft_season": 2017,
+      "eligible_season": 2017,
+      "franchise_id": 7,
+      "jersey_number": "34",
+      "player": "Samaje Perine",
+      "player_id": 11869,
+      "position": "HB",
+      "team": "CIN",
+      "team_name": "CIN",
+      "total_attempts": 1
+    },
+    {
+      "directions": [
+        {
+          "attempts": 5,
+          "direction": "QBSc",
+          "explosive": 1,
+          "first_downs": 2,
+          "franchise_id": 7,
+          "fumbles": 0,
+          "long": 23,
+          "missed_tackles": 0,
+          "player_id": 28022,
+          "touchdowns": 0,
+          "yards": 45,
+          "yards_after_contact": 12,
+          "yco_attempt": 2.4,
+          "ypa": 9
+        },
+        {
+          "attempts": 1,
+          "direction": "QBSn",
+          "explosive": 0,
+          "first_downs": 1,
+          "franchise_id": 7,
+          "fumbles": 0,
+          "long": 2,
+          "missed_tackles": 0,
+          "player_id": 28022,
+          "touchdowns": 0,
+          "yards": 2,
+          "yards_after_contact": 0,
+          "yco_attempt": 0,
+          "ypa": 2
+        }
+      ],
+      "draft_season": 2020,
+      "eligible_season": 2020,
+      "franchise_id": 7,
+      "jersey_number": "09",
+      "player": "Joe Burrow",
+      "player_id": 28022,
+      "position": "QB",
+      "team": "CIN",
+      "team_name": "CIN",
+      "total_attempts": 6
+    }
+  ],
+  "team_direction_stats": [
+    {
+      "attempts": 3,
+      "direction": "LG",
+      "explosive": 0,
+      "first_downs": 0,
+      "franchise_id": 7,
+      "fumbles": 0,
+      "long": 5,
+      "missed_tackles": 0,
+      "touchdowns": 0,
+      "yards": 5,
+      "yards_after_contact": 4,
+      "yco_attempt": 1.33,
+      "ypa": 1.7
+    },
+    {
+      "attempts": 4,
+      "direction": "LT",
+      "explosive": 0,
+      "first_downs": 0,
+      "franchise_id": 7,
+      "fumbles": 0,
+      "long": 3,
+      "missed_tackles": 1,
+      "touchdowns": 0,
+      "yards": 8,
+      "yards_after_contact": 7,
+      "yco_attempt": 1.75,
+      "ypa": 2
+    },
+    {
+      "attempts": 2,
+      "direction": "ML",
+      "explosive": 0,
+      "first_downs": 0,
+      "franchise_id": 7,
+      "fumbles": 0,
+      "long": 0,
+      "missed_tackles": 0,
+      "touchdowns": 0,
+      "yards": -2,
+      "yards_after_contact": 1,
+      "yco_attempt": 0.5,
+      "ypa": -1
+    }
+  ]
+}
