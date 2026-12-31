@@ -151,7 +151,8 @@ jobs:
             echo
             echo "A failure usually means sdv-py added a parser name or endpoint that needs a"
             echo "\`tools/codegen/vendor.yaml\` mapping or an \`overlay/\` entry, or a whole new source"
-            echo "(port it, or list it under \`not_ported:\` with the reason). PRs opened by"
+            echo "(port it, or list it under \`not_ported:\` with the reason). A new translated function"
+            echo "needs a record: \`tools/parity/translated/oracle.py --find <family>\`. PRs opened by"
             echo "GITHUB_TOKEN start no pull_request run, so CI was dispatched on the branch"
             echo "(`workflow_dispatch`): its checks attach to the branch head."
             echo

@@ -1,5 +1,5 @@
 /** sportsdataverse-py's `errors` module as the generated code calls it, on this package's own error classes. */
-import { AssetFetchError as CoreAssetFetchError, NoDataError as CoreNoDataError, SdvError } from '../core/errors.js';
+import { AssetFetchError as CoreAssetFetchError, NoDataError as CoreNoDataError, SdvError, redactSecrets } from '../core/errors.js';
 import { type Fn, PyTuple, UserWarning, funcName, isDict, len, m, named, sig, sigOf, str } from './core.js';
 
 /** Generated code passes Python's `*args` as one array. */
@@ -7,7 +7,7 @@ const text = (args: unknown[]): string => (args.length === 1 && Array.isArray(ar
 /** Python's `NoDataError`: also what `except NoDataError` catches when this package's own transport raised it. */
 export class NoDataError extends CoreNoDataError {
   constructor(...args: unknown[]) {
-    super(_redact_secrets(text(args)) as string, { url: '' });
+    super(redactSecrets(_redact_secrets(text(args)) as string), { url: '' });
     this.name = new.target.name;
   }
   static [Symbol.hasInstance](e: unknown): boolean {
@@ -18,7 +18,7 @@ named(NoDataError, 'NoDataError');
 export { NoDataError as NoESPNDataError };
 export class AssetFetchError extends CoreAssetFetchError {
   constructor(...args: unknown[]) {
-    super(_redact_secrets(text(args)) as string, { url: '' });
+    super(redactSecrets(_redact_secrets(text(args)) as string), { url: '' });
     this.name = new.target.name;
   }
   static [Symbol.hasInstance](e: unknown): boolean {

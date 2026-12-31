@@ -252,10 +252,11 @@ drift gate (`npm run codegen:check`) in CI. Five surfaces, each documented under
 - **ESPN, vendored** — sdv-py's `espn_*.yaml` (copied at a pinned commit by `npm run vendor`,
   hash-locked) → `src/generated/espn/<league>.ts`, 148 endpoints × 52 leagues.
 - **Native families, vendored** — sdv-py's `<family>.yaml` + returns schemas → `src/generated/flat/*.ts`
-  (119 families). For 98 of them sdv-py's own request code and parsers are translated to TypeScript too
+  (119 families). For 95 of them, and the three `*_comps` families below, sdv-py's own request code and parsers are translated to TypeScript too
   (`tools/transpile/py2ts.py` → `src/generated/py/`, on the runtime in `src/py/`), and compared with Python
-  on recorded responses; the parsers of the other 21 are ported by hand.
-- **Native families, JS-owned** — `tools/codegen/endpoints/{hockeytech,odds_api,yahoo_scores,recruiting}.yaml`, edited here.
+  on recorded responses; the parsers of the other 24 are ported by hand.
+- **Native families, JS-owned** — `tools/codegen/endpoints/{hockeytech,odds_api,yahoo_scores,recruiting}.yaml`, edited here;
+  `{fiba,genius,atrium}_comps.yaml` (the 254 competition names) are written by `tools/codegen/competitions.mjs`.
 - **Dataset loaders** — sdv-py's `releases.yaml` + `loader_schemas.yaml` → `src/generated/loaders/*.ts` + `Load<Name>Row` types.
 - **Hand-written** — `src/` (parsers, analytics, odds, models, producers, discovery, HTTP core),
   catalogued by `tools/codegen/utilities.yaml`.

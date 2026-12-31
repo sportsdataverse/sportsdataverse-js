@@ -38,7 +38,7 @@ await sdv.ausl.auslSchedule({ season: 2026, parsed: true });
 
 ## Native API — AUSL site
 
-Flat (non-ESPN) wrappers for [AUSL site](https://theausl.com). Host: `https://theausl.com`. Each method is exposed under BOTH its snake_case name `ausl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.ausl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The terms bar robots (runtime only).
+Flat (non-ESPN) wrappers for [AUSL site](https://theausl.com). Host: `https://theausl.com`. Each method is exposed under BOTH its snake_case name `ausl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.ausl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The site's terms do not allow automated collection; read them before you call these in bulk.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

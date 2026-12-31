@@ -396,11 +396,11 @@ const PLAYER_STATS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.khl.ru/rest/stat/players/`
  *
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). Leave it out for the site's current season.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.position - `number | string` — Position group: goalies, defenses, forwards, skaters or all. None = the site's default. goalies fetches every page and returns one list sorted by games played, then wins (both descending), then name; page is ignored for it. A partial list raises AssetFetchError.
- * @param params.club - `number | string` — Club slug (khl_stat_filters, filter clubs_full) or all. None = every club.
+ * @param params.position - `number | string` — Position group: goalies, defenses, forwards, skaters or all. Leave it out for the site's default. goalies fetches every page and returns one list sorted by games played, then wins (both descending), then name; page is ignored for it. A partial list raises AssetFetchError.
+ * @param params.club - `number | string` — Club slug (khl_stat_filters, filter clubs_full) or all. Leave it out for every club.
  * @param params.page - `number | string` — 1-based page (skaters); ignored for goalies. Loop until a page comes back shorter than per_page; default `1`.
  * @param params.per_page - `number | string` — Rows per page: 12, 20, 24 or 36. Keep 20: the site computes page counts and ranks for 20; default `20`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
@@ -525,7 +525,7 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.khl.ru/rest/calendar/list/`
  *
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). Leave it out for the site's current season.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
@@ -618,7 +618,7 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.khl.ru/rest/standings/regular/`
  *
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). Leave it out for the site's current season.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -662,7 +662,7 @@ const STAT_FILTERS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.khl.ru/rest/filters/statplayers/`
  *
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). Leave it out for the site's current season.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.

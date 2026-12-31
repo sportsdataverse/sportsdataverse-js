@@ -257,6 +257,19 @@ def endpoints(family, root):
         yield {**ep, "parse": parsers[ep["parser"]]}, getattr(wrappers, min(named, key=len))
 
 
+# What a page carries besides its data and must not be kept: a person's address, a server's folder, the site's own keys.
+_PERSON = re.compile(r"[\w.%+-]+(?=@geniussports\.com)")
+_FOLDER = re.compile(r"(?<=/home/)[\w.-]+(?=/src/)")
+_CONFIG = re.compile(r"(?<=__R2D2_CONFIGURATION__ = )\{.*?\}")
+_VALUE = re.compile(r'(\\+":\\+")([^"\\]*)')
+
+
+def redacted(text: str) -> str:
+    """The JSON text of a fixture without them; a page's lengths stay, because its data names some."""
+    text = _FOLDER.sub("REDACTED", _PERSON.sub("REDACTED", text))
+    return _CONFIG.sub(lambda m: _VALUE.sub(lambda v: v[1] + "X" * len(v[2]), m[0]), text)
+
+
 def shared(records):
     """The records with every long body and value that several of them hold written once."""
     kept, seen = [], {}
@@ -431,7 +444,7 @@ def main():
         path = OUT / f"{family}.json.gz"
         if opt.live:
             made = asked_now(family, endpoints(family, root), opt.live)
-            path.write_bytes(gzip.compress(json.dumps(shared(made), ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+            path.write_bytes(gzip.compress(redacted(json.dumps(shared(made), ensure_ascii=False, separators=(",", ":"))).encode(), 9, mtime=0))
             continue
         have = {r["fn"]: r for r in unshared(json.loads(gzip.decompress(path.read_bytes())))} if path.exists() else {}
         finder = Finder(family, root, recorded, opt.seconds) if opt.find is not None else None
@@ -447,7 +460,7 @@ def main():
                 out.append(made)
             else:
                 missing.append(fn.__name__)
-        data = json.dumps(shared(out) if family.endswith("_comps") else out, ensure_ascii=False, separators=(",", ":")).encode()
+        data = redacted(json.dumps(shared(out) if family.endswith("_comps") else out, ensure_ascii=False, separators=(",", ":"))).encode()
         path.write_bytes(gzip.compress(data, 9, mtime=0))
         print(f"{family}: {len(out)}" + (f", no answer for {' '.join(missing)}" if missing else ""), flush=True)
 

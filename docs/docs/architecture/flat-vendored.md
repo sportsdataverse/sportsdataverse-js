@@ -141,12 +141,12 @@ sdv-py pin: [`b388f4e60898`](https://github.com/sportsdataverse/sportsdataverse-
 | `cba` | 27 |
 <!-- /gen:status -->
 
-**Translated families:** for 98 of these, listed in `tools/transpile/modules.json`, the code behind
+**Translated families:** for 95 of these and the three `*_comps` families, listed in `tools/transpile/modules.json`, the code behind
 the wrapper is not a hand port. `tools/transpile/py2ts.py` translates sdv-py's own request code and
 parsers into `src/generated/py/*.ts`, on a runtime that behaves like Python (`src/py/`). One recorded
 Python call per function (its requests, body, table, and what it does with a broken answer) is the
 test: `test/translated.test.js` compares, and `npm run transpile:check` fails when a translated file
-is edited or stale. sdv-py sources that are not here are listed with the reason in `vendor.yaml`
+is edited or stale. sdv-py endpoint files that are not here are listed with the reason in `vendor.yaml`
 (`not_ported:`).
 
 **Generator step:** `generate.mjs` loads each `tools/codegen/endpoints/<family>.yaml`, applies

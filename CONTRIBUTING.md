@@ -94,7 +94,7 @@ Three kinds of callables:
   CBS / Fox / Yahoo ×2 / HockeyTech / BartTorvik men's + women's / On3 / ASA) on
   standalone `sdv.<provider>.*` namespaces. `npm run codegen` prints the current
   counts.
-- **Translated families**: 98 of those are not ported by hand. `tools/transpile/py2ts.py`
+- **Translated families**: 98 of those (the three `*_comps` included) are not ported by hand. `tools/transpile/py2ts.py`
   turns sdv-py's own request code and parsers into TypeScript (`src/generated/py/`), on a
   runtime that behaves like Python (`src/py/`). `tools/transpile/modules.json` lists them.
   Never edit `src/generated/py/`: change sdv-py, the translator or `src/py/`, then run

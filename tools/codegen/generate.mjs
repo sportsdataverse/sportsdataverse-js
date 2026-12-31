@@ -1069,7 +1069,7 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   const ts = paramTsType(y?.type, `${specKey}.${p.name}`);
   const bits = [];
   const known = specKey.startsWith("espn.") ? ESPN_PARAM_DOC[p.name] : undefined;
-  if (p.leagueDoc ?? y?.description) bits.push(yamlDoc((p.leagueDoc ?? y.description).replace(/(?:``)?return_parsed=False(?:``)?/g, "without `parsed`")).replace(/\.$/, ""));
+  if (p.leagueDoc ?? y?.description) bits.push(yamlDoc((p.leagueDoc ?? y.description).replace(/(?:``)?return_parsed=False(?:``)?/g, "without `parsed`").replace(/\bNone = /g, "Leave it out for ")).replace(/\.$/, ""));
   else if (known) bits.push(known);
   else if (kind === "path") bits.push(`the \`{${p.name}}\` path segment`);
   else bits.push(`the \`${p.queryKey || p.name}\`${apiLabel ? ` ${apiLabel}` : ""} query parameter`);

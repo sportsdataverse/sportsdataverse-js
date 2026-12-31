@@ -2,12 +2,13 @@
  * One call of a family translated from sportsdataverse-py: this package's parameter object in, the
  * decoded body or this package's row objects out, and its error classes for Python's.
  */
-import { InvalidParameterError, SdvError, redactSecrets } from '../core/errors.js';
+import { warnOnce } from '../core/deprecation.js';
+import { AssetFetchError, InvalidParameterError, SdvError, redactSecrets } from '../core/errors.js';
 import { idColumnsToStrings } from '../core/int64.js';
 import type { WrapperDef } from '../core/types.js';
-import { type Fn, Kw, PyException, PySet, ValueError, callf, entries, isDict, list, sigOf, str, typeName } from './core.js';
+import { type Fn, Kw, OSError, PyException, PySet, TypeError, ValueError, callf, entries, isDict, list, sigOf, str, typeName } from './core.js';
 import { DateOnly, DateTime, Time } from './datetime.js';
-import { drive } from './http.js';
+import { at, drive } from './http.js';
 import { json } from './lib.js';
 import { DataFrame } from './polars.js';
 
@@ -52,11 +53,14 @@ function tables(parsed: unknown): Record<string, unknown>[] | Record<string, Rec
 }
 /** Python takes a proxy from an environment variable; here it is the transport's. */
 const PROXY_ADVICE = /set [A-Z_]+_PROXY to an http\(s\) proxy URL/;
-function translated(e: unknown, name: string): unknown {
+function translated(e: unknown, name: string, asked = true): unknown {
   if (e instanceof SdvError && PROXY_ADVICE.test(e.message)) e.message = e.message.replace(PROXY_ADVICE, 'send it through a proxy with configure({ transport })');
   if (e instanceof SdvError || !(e instanceof PyException)) return e;
   const text = redactSecrets(`${name}: ${str(e)}`);
-  if (e instanceof ValueError) return new InvalidParameterError(text, { url: '', cause: e });
+  const from = at.get(e) ?? { url: '' };
+  if (e instanceof OSError) return new AssetFetchError(text, { ...from, cause: e });
+  // before any request, a TypeError is an argument the function does not take
+  if (e instanceof ValueError || (!asked && e instanceof TypeError)) return new InvalidParameterError(text, { ...from, cause: e });
   return new SdvError(redactSecrets(`${name}: ${typeName(e)}: ${str(e)}`), { cause: e });
 }
 const snake = (s: string): string => s.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
@@ -77,12 +81,16 @@ export async function callPy(family: PyFamily, def: WrapperDef, params: Record<s
   }
   for (const p of (family.calls.$required as Record<string, string[]>)[name] ?? []) if (args[p] === undefined || args[p] === null) throw new InvalidParameterError(`${name}: missing required parameter '${p}'`, { url: '' });
   if (Object.keys(query).length) args.params = query;
-  if (params.headers) args.headers = params.headers;
+  const headers = params.headers as Record<string, string> | undefined;
+  if (headers && own.has('headers')) args.headers = headers;
+  const log: string[] = [];
   let raw: unknown;
   try {
-    raw = await drive(def.api as string, () => callf(fn, [], new Kw(args)));
+    raw = await drive(def.api as string, () => callf(fn, [], new Kw(args)), { headers, log });
   } catch (e) {
-    throw translated(e, name);
+    throw translated(e, name, log.length > 0);
+  } finally {
+    for (const k of Object.keys(query)) if (log.length && !log.some((x) => x.includes(k))) warnOnce(`param:${name}.${k}`, `${name}() has no argument '${k}'; it was not sent`, { code: 'SDV_UNKNOWN_PARAM' });
   }
   if (!params.parsed) return plain(raw);
   return parsePy(family, def, raw, own.has('section') ? undefined : (params.section as string | undefined));

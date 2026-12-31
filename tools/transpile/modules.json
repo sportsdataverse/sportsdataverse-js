@@ -36,7 +36,7 @@
       "label": "MyFantasyLeague API",
       "home": "https://www.myfantasyleague.com",
       "source": "myfantasyleague",
-      "note": "None for public leagues (no harvesting of leagues or users)"
+      "note": "No key for public leagues; do not harvest leagues or users"
     },
     "fleaflicker": {
       "parsers": "providers.fleaflicker.fleaflicker_parsers",
@@ -52,11 +52,11 @@
       "runtime": "nfl.nfl_ngs_trends_runtime",
       "wrappers": "nfl.nfl_ngs_trends",
       "namespace": "nfl",
-      "label": "NFL.com Shield API",
+      "label": "NFL.com team trends",
       "home": "https://api.nfl.com",
       "source": "nfl_com",
       "sport": "football",
-      "note": "WEB_DESKTOP bearer token"
+      "note": "The site's own anonymous token, fetched for you"
     },
     "uefa": {
       "parsers": "soccer.uefa_parsers",
@@ -108,7 +108,7 @@
       "home": "https://api.jolpi.ca/ergast/f1",
       "source": "jolpica",
       "sport": "racing",
-      "note": "CC BY-NC-SA 4.0; 4 req/s burst, 500 req/hour"
+      "note": "CC BY-NC-SA 4.0 (credit, no commercial use); at most 4 requests a second and 500 an hour"
     },
     "polymarket": {
       "parsers": "odds.polymarket_parsers",
@@ -343,7 +343,7 @@
       "home": "https://openf1.org",
       "source": "openf1",
       "sport": "racing",
-      "note": "None for sessions that are over (CC BY-NC-SA 4.0: credit, no commercial use)"
+      "note": "No key for sessions that are over; CC BY-NC-SA 4.0 (credit, no commercial use)"
     },
     "ufc": {
       "parsers": "mma.ufc_parsers",
@@ -387,7 +387,7 @@
       "home": "https://www.sumo-api.com",
       "source": "sumo_api",
       "sport": "sumo",
-      "note": "Show a credit with the link"
+      "note": "Credit Sumo-API with a link"
     },
     "world_rugby": {
       "parsers": "rugby.world_rugby_parsers",
@@ -462,7 +462,7 @@
       "home": "https://www.lovb.com",
       "source": "lovb",
       "sport": "volleyball",
-      "note": "The terms bar robots (runtime only)"
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk"
     },
     "mlv": {
       "parsers": "volleyball.mlv_parsers",
@@ -473,7 +473,7 @@
       "home": "https://mlvb.com",
       "source": "mlv",
       "sport": "volleyball",
-      "note": "The terms bar robots (runtime only)"
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk"
     },
     "ncaa_gql": {
       "parsers": "providers.ncaa_gql.ncaa_gql_parsers",
@@ -560,7 +560,7 @@
       "home": "https://theausl.com",
       "source": "ausl",
       "sport": "baseball",
-      "note": "The terms bar robots (runtime only)"
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk"
     },
     "unrivaled": {
       "parsers": "basketball.unrivaled.unrivaled_parsers",
@@ -614,7 +614,7 @@
       "home": "https://www.worldaquatics.com",
       "source": "world_aquatics",
       "sport": "aquatics",
-      "note": "The terms bar robots (runtime only)"
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk"
     },
     "sihf_api_web": {
       "parsers": "hockey.sihf.sihf_api_web_parsers",
@@ -730,6 +730,7 @@
       "parsers": "hockey.khl.khl_rest_parsers",
       "runtime": "hockey.khl.khl_runtime",
       "wrappers": "hockey.khl.khl_rest",
+      "auth": "impersonation",
       "note": "Needs the optional package `impit` (`npm install impit`): khl.ru refuses clients whose TLS handshake is not a browser's",
       "namespace": "khl",
       "label": "KHL (site REST + webcaster API)",

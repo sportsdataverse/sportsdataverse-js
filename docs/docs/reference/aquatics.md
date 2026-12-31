@@ -38,7 +38,7 @@ await sdv.aquatics.worldAquaticsSchedule({ competition_id: 4725, parsed: true })
 
 ## Native API — World Aquatics site API
 
-Flat (non-ESPN) wrappers for [World Aquatics site API](https://www.worldaquatics.com). Host: `https://api.worldaquatics.com`. Each method is exposed under BOTH its snake_case name `world_aquatics_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.aquatics`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The terms bar robots (runtime only).
+Flat (non-ESPN) wrappers for [World Aquatics site API](https://www.worldaquatics.com). Host: `https://api.worldaquatics.com`. Each method is exposed under BOTH its snake_case name `world_aquatics_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.aquatics`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The site's terms do not allow automated collection; read them before you call these in bulk.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

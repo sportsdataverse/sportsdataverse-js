@@ -260,7 +260,7 @@ pinned sdv-py commit:
 
 ### Translated families (sdv-py's own code as TypeScript)
 
-98 of the vendored flat families are not ported by hand. `tools/transpile/py2ts.py` turns
+98 flat families (95 vendored ones and the three `*_comps`) are not ported by hand. `tools/transpile/py2ts.py` turns
 sdv-py's request code, parsers and wrapper modules into `src/generated/py/*.ts`, which run on
 `src/py/`, a runtime that behaves like Python (truthiness, `str()`, slices, `re`, `datetime`,
 `json`, `lxml` / `bs4`, `requests` sessions, the parts of polars the parsers use).
@@ -269,8 +269,11 @@ sdv-py's request code, parsers and wrapper modules into `src/generated/py/*.ts`,
   (credit lines, terms; shown on the reference page as "Access and credit"), the modules written
   by hand (`hand`) and the single functions that are (`override`, `src/py/overrides.ts`). A Python
   construct the translator does not know is an error, never a guess.
-- `not_ported:` in `vendor.yaml` lists the sdv-py sources JS does not have, each with its reason;
-  the vendor step fails on a new sdv-py source that is in neither list.
+- `not_ported:` in `vendor.yaml` lists the sdv-py endpoint files JS does not have, each with its
+  reason; `npm run vendor:check` fails on a new one that is in neither list. sdv-py's hand-written
+  readers (Basketball-Reference, stats.ncaa.org, …) have no endpoint file and are not tracked.
+- A new or changed translated function needs a record: `oracle.py --find <family>` from the sdv-py
+  checkout. `test/translated.test.js` fails on a function that has none.
 - `tools/codegen/competitions.mjs` writes the 254 basketball competition names (`fiba_wc_schedule`,
   `wbbl_pbp`, `lnb_standings`, …) from sdv-py's registry; `test/competitions.test.js` holds them to it.
 - **Never edit `src/generated/py/`.** Fix sdv-py, `py2ts.py` or `src/py/`, then `npm run transpile`.

@@ -12639,9 +12639,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
-## Native API — NFL.com Shield API
+## Native API — NFL.com team trends
 
-Flat (non-ESPN) wrappers for [NFL.com Shield API](https://api.nfl.com). Host: `https://api.nfl.com`. Each method is exposed under BOTH its snake_case name `nfl_ngs_trends_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.nfl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** WEB_DESKTOP bearer token.
+Flat (non-ESPN) wrappers for [NFL.com team trends](https://api.nfl.com). Host: `https://api.nfl.com`. Each method is exposed under BOTH its snake_case name `nfl_ngs_trends_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.nfl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The site's own anonymous token, fetched for you.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

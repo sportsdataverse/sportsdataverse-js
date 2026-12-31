@@ -894,7 +894,7 @@
         "total": 272
       },
       "docsPath": "/docs/reference/mfl",
-      "note": "None for public leagues (no harvesting of leagues or users)."
+      "note": "No key for public leagues; do not harvest leagues or users."
     },
     {
       "id": "fleaflicker",
@@ -928,12 +928,12 @@
     },
     {
       "id": "nfl_com",
-      "label": "NFL.com Shield API",
+      "label": "NFL.com team trends",
       "host": "api.nfl.com",
       "families": [
         {
           "api": "nfl_ngs_trends",
-          "label": "NFL.com Shield API",
+          "label": "NFL.com team trends",
           "host": "api.nfl.com",
           "count": 13,
           "ownership": "vendored"
@@ -957,7 +957,7 @@
         "total": 283
       },
       "docsPath": "/docs/nfl/reference/native",
-      "note": "WEB_DESKTOP bearer token."
+      "note": "The site's own anonymous token, fetched for you."
     },
     {
       "id": "uefa",
@@ -1117,7 +1117,7 @@
         "total": 246
       },
       "docsPath": "/docs/reference/f1",
-      "note": "CC BY-NC-SA 4.0; 4 req/s burst, 500 req/hour."
+      "note": "CC BY-NC-SA 4.0 (credit, no commercial use); at most 4 requests a second and 500 an hour."
     },
     {
       "id": "polymarket",
@@ -1738,7 +1738,7 @@
         "total": 172
       },
       "docsPath": "/docs/reference/f1",
-      "note": "None for sessions that are over (CC BY-NC-SA 4.0: credit, no commercial use)."
+      "note": "No key for sessions that are over; CC BY-NC-SA 4.0 (credit, no commercial use)."
     },
     {
       "id": "ufc",
@@ -1864,7 +1864,7 @@
         "total": 127
       },
       "docsPath": "/docs/reference/sumo",
-      "note": "Show a credit with the link."
+      "note": "Credit Sumo-API with a link."
     },
     {
       "id": "world_rugby",
@@ -2092,7 +2092,7 @@
         "total": 286
       },
       "docsPath": "/docs/volleyball/reference/native",
-      "note": "The terms bar robots (runtime only)."
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk."
     },
     {
       "id": "mlv",
@@ -2125,7 +2125,7 @@
         "total": 193
       },
       "docsPath": "/docs/volleyball/reference/native",
-      "note": "The terms bar robots (runtime only)."
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk."
     },
     {
       "id": "ncaa_gql",
@@ -2383,7 +2383,7 @@
         "total": 116
       },
       "docsPath": "/docs/reference/ausl",
-      "note": "The terms bar robots (runtime only)."
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk."
     },
     {
       "id": "unrivaled",
@@ -2541,7 +2541,7 @@
         "total": 230
       },
       "docsPath": "/docs/reference/aquatics",
-      "note": "The terms bar robots (runtime only)."
+      "note": "The site's terms do not allow automated collection; read them before you call these in bulk."
     },
     {
       "id": "sihf",
@@ -2832,7 +2832,7 @@
         "khl"
       ],
       "wrapperCount": 23,
-      "auth": "none",
+      "auth": "impersonation",
       "ownership": "vendored",
       "parity": {
         "verified": 23,

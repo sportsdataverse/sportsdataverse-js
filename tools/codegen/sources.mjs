@@ -40,7 +40,7 @@ const SOURCES = [
   const { families } = JSON.parse(readFileSync(new URL("../transpile/modules.json", import.meta.url), "utf8"));
   const rows = new Map();
   for (const [api, f] of Object.entries(families)) {
-    const row = rows.get(f.source) ?? { id: f.source, label: f.label, families: [], auth: "none", ...(f.note ? { note: `${f.note}.` } : {}) };
+    const row = rows.get(f.source) ?? { id: f.source, label: f.label, families: [], auth: f.auth ?? "none", ...(f.note ? { note: `${f.note}.` } : {}) };
     row.families.push(api);
     rows.set(f.source, row);
   }

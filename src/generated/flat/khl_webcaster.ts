@@ -112,7 +112,7 @@ const EVENTS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://khl.api.webcaster.pro/api/khl_mobile/events_v2.json`
  *
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). None = the current stage.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). Leave it out for the current stage.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.page - `number | string` — 1-based page of 16 games; an empty page ends the stage; default `1`.
@@ -166,7 +166,7 @@ const LEADERS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://khl.api.webcaster.pro/api/khl_mobile/leaders_v2.json`
  *
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). None = the current stage.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). Leave it out for the current stage.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
@@ -220,8 +220,8 @@ const PLAYERS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://khl.api.webcaster.pro/api/khl_mobile/players_v2.json`
  *
- * @param params.player_ids - `number | string | ReadonlyArray<number | string>` — Webcaster player id(s), not khl.ru ids. None = every player of the stage (a large body).
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). None = the current stage.
+ * @param params.player_ids - `number | string | ReadonlyArray<number | string>` — Webcaster player id(s), not khl.ru ids. Leave it out for every player of the stage (a large body).
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). Leave it out for the current stage.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
@@ -378,7 +378,7 @@ const TEAM_DEF: WrapperDef = {
  * **Endpoint:** `GET https://khl.api.webcaster.pro/api/khl_mobile/team_v2.json`
  *
  * @param params.team_id - `number | string` — Required. Webcaster team id (khl_webcaster_teams id), not the khl.ru club id.
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). None = the current stage.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). Leave it out for the current stage.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.
@@ -428,7 +428,7 @@ const TEAMS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://khl.api.webcaster.pro/api/khl_mobile/teams_v2.json`
  *
- * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). None = the current stage.
+ * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL webcaster stage id through the webcaster season table (khl_webcaster_stages). Leave it out for the current stage.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.stage_id - `number | string` — Webcaster stage id, sent as is instead of season / stage (370 = 2025-26 regular season; khl_webcaster_stages lists them). Not a khl.ru tournament id.
  * @param params.locale - `number | string` — Response language: en or ru; default `en`.

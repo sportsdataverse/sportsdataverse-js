@@ -140,7 +140,7 @@ const ATHLETE_GAME_LOG_DEF: WrapperDef = {
  *
  * @param params.athlete_uuid - `number | string` — Required. Athlete uuid.
  * @param params.master_site_instance_id - `number | string` — Site instance (shl1_shl). No effect in the drop-one probe.
- * @param params.season - `number | string` — Season END year (2026 = 2025/26); the wrapper sends the START year this route takes (season - 1). None = the player's default (shorter) log.
+ * @param params.season - `number | string` — Season END year (2026 = 2025/26); the wrapper sends the START year this route takes (season - 1). Leave it out for the player's default (shorter) log.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.shl.shlAthleteGameLog({ athlete_uuid: 'qQ9-349c7WDv6', master_site_instance_id: 'shl1_shl', season: 2026 });
@@ -382,7 +382,7 @@ const LAST_GAME_DAY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.shl.se/api/sports-v2/last-game-day`
  *
- * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
+ * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. Leave it out for the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (Grundserie), playoff (Slutspel), qualdown (relegation qualification) or playin (2023/24 on); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -448,7 +448,7 @@ const NEXT_GAME_DAY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.shl.se/api/sports-v2/next-game-day`
  *
- * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
+ * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. Leave it out for the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (Grundserie), playoff (Slutspel), qualdown (relegation qualification) or playin (2023/24 on); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.

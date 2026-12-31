@@ -27795,31 +27795,31 @@ export interface NflWrappers {
   nfl_live_player_statistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** NFL.com Shield API — live team statistics. `GET https://api.nfl.com/football/v2/stats/live/team-statistics/{game_id}` */
   nfl_live_team_statistics: Wrapper<Row[], NflLiveTeamStatisticsParams>;
-  /** NFL.com Shield API — coaches. `GET https://api.nfl.com/ngs-trends/trends/coaches` */
+  /** NFL.com team trends — coaches. `GET https://api.nfl.com/ngs-trends/trends/coaches` */
   nfl_ngs_trends_coaches: Wrapper<Row[], NflNgsTrendsCoachesParams>;
-  /** NFL.com Shield API — insights. `GET https://api.nfl.com/ngs-trends/trends/insights` */
+  /** NFL.com team trends — insights. `GET https://api.nfl.com/ngs-trends/trends/insights` */
   nfl_ngs_trends_insights: Wrapper<Row[], NflNgsTrendsInsightsParams>;
-  /** NFL.com Shield API — league changes. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  /** NFL.com team trends — league changes. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
   nfl_ngs_trends_league_changes: Wrapper<Row[], NflNgsTrendsLeagueChangesParams>;
-  /** NFL.com Shield API — league tendencies. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  /** NFL.com team trends — league tendencies. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
   nfl_ngs_trends_league_tendencies: Wrapper<Row[], NflNgsTrendsLeagueTendenciesParams>;
-  /** NFL.com Shield API — metric teams. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/season` */
+  /** NFL.com team trends — metric teams. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/season` */
   nfl_ngs_trends_metric_teams: Wrapper<Row[], NflNgsTrendsMetricTeamsParams>;
-  /** NFL.com Shield API — playoff odds. `GET https://api.nfl.com/ngs-trends/trends/playoff/season` */
+  /** NFL.com team trends — playoff odds. `GET https://api.nfl.com/ngs-trends/trends/playoff/season` */
   nfl_ngs_trends_playoff_odds: Wrapper<Row[], NflNgsTrendsPlayoffOddsParams>;
-  /** NFL.com Shield API — similar teams. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  /** NFL.com team trends — similar teams. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
   nfl_ngs_trends_similar_teams: Wrapper<Row[], NflNgsTrendsSimilarTeamsParams>;
-  /** NFL.com Shield API — team games. `GET https://api.nfl.com/ngs-trends/trends/team/summary/week` */
+  /** NFL.com team trends — team games. `GET https://api.nfl.com/ngs-trends/trends/team/summary/week` */
   nfl_ngs_trends_team_games: Wrapper<Row[], NflNgsTrendsTeamGamesParams>;
-  /** NFL.com Shield API — team metric history. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/history` */
+  /** NFL.com team trends — team metric history. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/history` */
   nfl_ngs_trends_team_metric_history: Wrapper<Row[], NflNgsTrendsTeamMetricHistoryParams>;
-  /** NFL.com Shield API — team season. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  /** NFL.com team trends — team season. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
   nfl_ngs_trends_team_season: Wrapper<Row[], NflNgsTrendsTeamSeasonParams>;
-  /** NFL.com Shield API — team tendencies. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  /** NFL.com team trends — team tendencies. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
   nfl_ngs_trends_team_tendencies: Wrapper<Row[], NflNgsTrendsTeamTendenciesParams>;
-  /** NFL.com Shield API — team timeline. `GET https://api.nfl.com/ngs-trends/trends/team/timeline/history` */
+  /** NFL.com team trends — team timeline. `GET https://api.nfl.com/ngs-trends/trends/team/timeline/history` */
   nfl_ngs_trends_team_timeline: Wrapper<Row[], NflNgsTrendsTeamTimelineParams>;
-  /** NFL.com Shield API — weekly epa. `GET https://api.nfl.com/ngs-trends/trends/teams/performance/week` */
+  /** NFL.com team trends — weekly epa. `GET https://api.nfl.com/ngs-trends/trends/teams/performance/week` */
   nfl_ngs_trends_weekly_epa: Wrapper<Row[], NflNgsTrendsWeeklyEpaParams>;
   /** NFL Pro (Next Gen Stats) — defense nearest season. `GET https://pro.nfl.com/api/secured/stats/defense/nearest/season` */
   nfl_pro_defense_nearest_season: Wrapper<Row[], NflProDefenseNearestSeasonParams>;
@@ -27913,31 +27913,31 @@ export interface NflWrappers {
   nflLivePlayerStatistics: Wrapper<Row[], NflLivePlayerStatisticsParams>;
   /** NFL.com Shield API — live team statistics. `GET https://api.nfl.com/football/v2/stats/live/team-statistics/{game_id}` */
   nflLiveTeamStatistics: Wrapper<Row[], NflLiveTeamStatisticsParams>;
-  /** NFL.com Shield API — coaches. `GET https://api.nfl.com/ngs-trends/trends/coaches` */
+  /** NFL.com team trends — coaches. `GET https://api.nfl.com/ngs-trends/trends/coaches` */
   nflNgsTrendsCoaches: Wrapper<Row[], NflNgsTrendsCoachesParams>;
-  /** NFL.com Shield API — insights. `GET https://api.nfl.com/ngs-trends/trends/insights` */
+  /** NFL.com team trends — insights. `GET https://api.nfl.com/ngs-trends/trends/insights` */
   nflNgsTrendsInsights: Wrapper<Row[], NflNgsTrendsInsightsParams>;
-  /** NFL.com Shield API — league changes. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  /** NFL.com team trends — league changes. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
   nflNgsTrendsLeagueChanges: Wrapper<Row[], NflNgsTrendsLeagueChangesParams>;
-  /** NFL.com Shield API — league tendencies. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
+  /** NFL.com team trends — league tendencies. `GET https://api.nfl.com/ngs-trends/trends/league/averages/history` */
   nflNgsTrendsLeagueTendencies: Wrapper<Row[], NflNgsTrendsLeagueTendenciesParams>;
-  /** NFL.com Shield API — metric teams. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/season` */
+  /** NFL.com team trends — metric teams. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/season` */
   nflNgsTrendsMetricTeams: Wrapper<Row[], NflNgsTrendsMetricTeamsParams>;
-  /** NFL.com Shield API — playoff odds. `GET https://api.nfl.com/ngs-trends/trends/playoff/season` */
+  /** NFL.com team trends — playoff odds. `GET https://api.nfl.com/ngs-trends/trends/playoff/season` */
   nflNgsTrendsPlayoffOdds: Wrapper<Row[], NflNgsTrendsPlayoffOddsParams>;
-  /** NFL.com Shield API — similar teams. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  /** NFL.com team trends — similar teams. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
   nflNgsTrendsSimilarTeams: Wrapper<Row[], NflNgsTrendsSimilarTeamsParams>;
-  /** NFL.com Shield API — team games. `GET https://api.nfl.com/ngs-trends/trends/team/summary/week` */
+  /** NFL.com team trends — team games. `GET https://api.nfl.com/ngs-trends/trends/team/summary/week` */
   nflNgsTrendsTeamGames: Wrapper<Row[], NflNgsTrendsTeamGamesParams>;
-  /** NFL.com Shield API — team metric history. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/history` */
+  /** NFL.com team trends — team metric history. `GET https://api.nfl.com/ngs-trends/trends/team/scatter/history` */
   nflNgsTrendsTeamMetricHistory: Wrapper<Row[], NflNgsTrendsTeamMetricHistoryParams>;
-  /** NFL.com Shield API — team season. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  /** NFL.com team trends — team season. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
   nflNgsTrendsTeamSeason: Wrapper<Row[], NflNgsTrendsTeamSeasonParams>;
-  /** NFL.com Shield API — team tendencies. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
+  /** NFL.com team trends — team tendencies. `GET https://api.nfl.com/ngs-trends/trends/team/summary/season` */
   nflNgsTrendsTeamTendencies: Wrapper<Row[], NflNgsTrendsTeamTendenciesParams>;
-  /** NFL.com Shield API — team timeline. `GET https://api.nfl.com/ngs-trends/trends/team/timeline/history` */
+  /** NFL.com team trends — team timeline. `GET https://api.nfl.com/ngs-trends/trends/team/timeline/history` */
   nflNgsTrendsTeamTimeline: Wrapper<Row[], NflNgsTrendsTeamTimelineParams>;
-  /** NFL.com Shield API — weekly epa. `GET https://api.nfl.com/ngs-trends/trends/teams/performance/week` */
+  /** NFL.com team trends — weekly epa. `GET https://api.nfl.com/ngs-trends/trends/teams/performance/week` */
   nflNgsTrendsWeeklyEpa: Wrapper<Row[], NflNgsTrendsWeeklyEpaParams>;
   /** NFL Pro (Next Gen Stats) — defense nearest season. `GET https://pro.nfl.com/api/secured/stats/defense/nearest/season` */
   nflProDefenseNearestSeason: Wrapper<Row[], NflProDefenseNearestSeasonParams>;

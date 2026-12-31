@@ -3,11 +3,13 @@
  * `curl_cffi` keep. khl.ru needs them: its first page answers 307 with the cookie that the second request must have.
  */
 import 'should';
-import { configure, resetConfig } from '../dist/index.js';
+import { inspect } from 'node:util';
+import sdv, { AssetFetchError, InvalidParameterError, configure, resetConfig } from '../dist/index.js';
 import { _timer } from '../dist/core/request.js';
 import { SessionClass, drive, resetWaits } from '../dist/py/http.js';
 import * as errors from '../dist/py/errors.js';
 import * as $ from '../dist/py/rt.js';
+import { captureWarnings } from './helpers/warnings.mjs';
 
 const answer = (status, headers = {}, body = '{}') => ({ status, headers, data: Buffer.from(body) });
 /** Answers in order; `sent` is what was asked. */
@@ -63,6 +65,28 @@ describe('sessions of the translated families', () => {
     sent.map((x) => x[2].Cookie).should.eql([undefined, 'a=1', undefined]);
   });
 
+  it('send a token or a secure cookie over https only', async () => {
+    const sent = site(answer(302, { 'set-cookie': 's=1; Secure\np=2\nx=3; Domain=com\ny=4; Domain=bank.test', location: 'http://site.test/x' }), answer(200));
+    await run(() => $.m(SessionClass(), 'get', 'https://site.test/', $.kw({ headers: $.dict_(['Authorization', 'Bearer t']) })));
+    sent[1][2].should.eql({ Cookie: 'p=2' });
+  });
+
+  it('ask again for what they stored, when the call throws it away', async () => {
+    const sent = site(answer(200, {}, '1'), answer(307), answer(200, {}, '2'), answer(200));
+    let token = null; // stored on the way, as the KHL's session is
+    const get = (path) => $.m(SessionClass(), 'get', `https://site.test/${path}`);
+    const got = await run(() => {
+      for (;;) {
+        token ??= $.attr(get('token'), 'text');
+        const r = get(`data?token=${token}`);
+        if ($.attr(r, 'status_code') === 200) return token;
+        token = null;
+      }
+    });
+    got.should.equal('2');
+    sent.map((x) => x[1].slice(18)).should.eql(['token', 'data?token=1', 'token', 'data?token=2']);
+  });
+
   it('show another host neither the cookies nor the authorization, and turn a 302 after a POST into a GET', async () => {
     const sent = site(answer(302, { 'set-cookie': 'a=1', location: 'https://other.test/x' }), answer(200));
     await run(() => $.m(SessionClass(), 'post', 'https://site.test/', $.kw({ data: $.dict_(['q', 1]), headers: $.dict_(['Authorization', 'Bearer t'], ['Accept', 'x']) })));
@@ -91,5 +115,83 @@ describe('sessions of the translated families', () => {
       return $.attr($.m(s, 'get', 'https://site.test/2'), 'status_code');
     });
     (sent[2][2].Cookie === undefined).should.be.true();
+  });
+});
+
+describe('what a caller sets applies to the translated families', () => {
+  const sleep = _timer.sleep;
+  const waits = [];
+  let now = 0;
+  beforeEach(() => {
+    resetWaits();
+    $.resetKept();
+    waits.length = 0;
+    _timer.sleep = async (ms) => void waits.push(ms);
+  });
+  afterEach(() => {
+    _timer.sleep = sleep;
+    resetConfig();
+  });
+  const transport = (sent, status, headers = {}, body = '{}') => async (r) => {
+    sent.push({ ...r, at: (now = performance.now()) });
+    return answer(status, headers, body);
+  };
+
+  it('headers of one call, also where the Python function takes none', async () => {
+    const sent = [];
+    configure({ transport: transport(sent, 200) });
+    await sdv.feb.febGameInfo({ game_id: '1', headers: { 'X-Mine': '1', 'user-agent': 'me' } }).catch(() => {});
+    sent.length.should.be.above(0);
+    for (const r of sent) Object.entries(r.headers).filter(([k]) => /^(x-mine|user-agent)$/i.test(k)).map(([, v]) => v).sort().should.eql(['1', 'me']);
+  });
+
+  it('retries: the number of requests, and no waiting for one that is not sent', async () => {
+    for (const [name, call] of [['kalshi', () => sdv.odds.kalshiEvents({})], ['fiba', () => sdv.fiba.fibaWcEditions({})], ['cebl', () => sdv.cebl.ceblStandings({ season: 2025 })]]) {
+      const sent = [];
+      configure({ retries: 0, transport: transport(sent, 429, { 'retry-after': '120' }) });
+      await call().should.be.rejectedWith(AssetFetchError);
+      new Set(sent.map((r) => r.url)).size.should.equal(sent.length, name); // no request twice
+      waits.filter((ms) => ms > 5000).should.eql([], name);
+    }
+  });
+
+  it('timeoutMs, over the one the Python code asks for', async () => {
+    const sent = [];
+    configure({ timeoutMs: 5000, transport: transport(sent, 200) });
+    await sdv.vhl.vhlStandings({ season: 2026 }).catch(() => {});
+    sent.length.should.be.above(0);
+    sent.map((r) => r.timeoutMs).should.matchEach(5000);
+  });
+
+  it('keep their distance when called at once: one MyFantasyLeague request a second', async () => {
+    _timer.sleep = sleep;
+    const sent = [];
+    configure({ transport: transport(sent, 200, {}, '{"league":{"id":"1"}}') });
+    await Promise.all([1, 2, 3].map((id) => sdv.mfl.mflLeague({ season: 2025, league_id: 10000 + id }).catch(() => {})));
+    sent.length.should.equal(3);
+    (sent[1].at - sent[0].at).should.be.above(950);
+    (sent[2].at - sent[1].at).should.be.above(950);
+  }).timeout(10000);
+
+  it('fail with this package\'s errors, which say the status and hide secrets', async () => {
+    const fails = async (status, call, body) => {
+      configure({ retries: 0, transport: transport([], status, {}, body) });
+      return call().then(() => null, (e) => e);
+    };
+    const bad = await fails(400, () => sdv.odds.kalshiEvents({}), 'no');
+    bad.should.be.instanceOf(InvalidParameterError);
+    [bad.status, bad.url].should.eql([400, 'https://api.elections.kalshi.com/trade-api/v2/events']);
+    (await fails(500, () => sdv.odds.kalshiEvents({}), '{"error":"apikey=SECRET123"}')).message.should.not.match(/SECRET123/);
+    configure({ transport: async () => { throw Object.assign(new Error('dead'), { config: { headers: { Authorization: 'Bearer SECRET123' } } }); } });
+    const dead = await sdv.golf.pgatourSchedule({ year: 2025 }).then(() => null, (e) => e);
+    dead.should.be.instanceOf(AssetFetchError);
+    inspect(dead, { depth: 10 }).should.not.match(/SECRET123/);
+  });
+
+  it('are told about an argument the function does not have', async () => {
+    configure({ transport: transport([], 200) });
+    await sdv.laliganacional.laliganacionalStandings({ sesaon: 2025 }).should.be.rejectedWith(InvalidParameterError);
+    const said = await captureWarnings(() => sdv.cebl.ceblStandings({ season: 2025, tema: 3 }).catch(() => {}));
+    JSON.stringify((said.warnings ?? said).map(String)).should.match(/cebl_standings\(\) has no argument 'tema'/);
   });
 });

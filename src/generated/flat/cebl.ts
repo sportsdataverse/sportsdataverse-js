@@ -162,8 +162,8 @@ const PLAYER_GAMELOG_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.data.cebl.ca/players/{player_id}/gamelog/`
  *
  * @param params.player_id - `number | string` — Required. CEBL player id (global across seasons and teams), e.g. 570965 (Javonte Smart); `player_id` in cebl_player_stats.
- * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. None = every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
- * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
+ * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. Leave it out for every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
+ * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). Leave it out for both.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cebl.ceblPlayerGamelog({ player_id: 570965, season: 2025 });
@@ -216,8 +216,8 @@ const PLAYER_LEADERS_DEF: WrapperDef = {
  *
  * @param params.statistics - `number | string` — Comma-separated statistic names; the frame has one block per name. Names the Stats Hub sends: POINTS, REBOUNDS, ASSISTS, BLOCKS, STEALS, TARGET_SCORES, FIELD_GOAL_PERCENTAGE, THREE_POINTS_MADE, THREE_POINT_PERCENTAGE, FREE_THROW_PERCENTAGE, FOULS, TURNOVERS, MINUTES; default `POINTS,REBOUNDS,ASSISTS,TARGET_SCORES`.
  * @param params.mode - `number | string` — TOTALS (sums over the selected games) or PER_GAME (per-game averages); the API requires one; default `PER_GAME`.
- * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. None = every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
- * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
+ * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. Leave it out for every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
+ * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). Leave it out for both.
  * @param params.team_id - `number | string` — CEBL team id (`team_id` in cebl_teams): limits the rows to that team; the rows echo it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -268,7 +268,7 @@ const PLAYER_SEASONS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — Required. CEBL player id (global across seasons and teams), e.g. 570965 (Javonte Smart); `player_id` in cebl_player_stats.
  * @param params.mode - `number | string` — TOTALS (sums over the selected games) or PER_GAME (per-game averages); the API requires one; default `PER_GAME`.
  * @param params.career_only - `boolean` — True returns the career row alone; False the per-season rows and the career row; default `false`.
- * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
+ * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). Leave it out for both.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
  * @example await sdv.cebl.ceblPlayerSeasons({ mode: 'PER_GAME', player_id: 570965 });
@@ -319,9 +319,9 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.data.cebl.ca/players/statistics/aggregated/`
  *
  * @param params.mode - `number | string` — TOTALS (sums over the selected games) or PER_GAME (per-game averages); the API requires one; default `PER_GAME`.
- * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. None = every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
- * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
- * @param params.segment - `number | string` — Game subset: HOME, AWAY, L7D (last 7 days), L5G (last 5 games), L10G (last 10 games), MAY, JUNE, JULY or AUGUST. None = all games. Values from the CEBL Stats Hub bundle.
+ * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. Leave it out for every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
+ * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). Leave it out for both.
+ * @param params.segment - `number | string` — Game subset: HOME, AWAY, L7D (last 7 days), L5G (last 5 games), L10G (last 10 games), MAY, JUNE, JULY or AUGUST. Leave it out for all games. Values from the CEBL Stats Hub bundle.
  * @param params.team_id - `number | string` — CEBL team id (`team_id` in cebl_teams): limits the rows to that team; the rows echo it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -472,9 +472,9 @@ const TEAM_STATS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.data.cebl.ca/teams/statistics/aggregated/`
  *
  * @param params.mode - `number | string` — TOTALS (sums over the selected games) or PER_GAME (per-game averages); the API requires one; default `PER_GAME`.
- * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. None = every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
- * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). None = both.
- * @param params.segment - `number | string` — Game subset: HOME, AWAY, L7D (last 7 days), L5G (last 5 games), L10G (last 10 games), MAY, JUNE, JULY or AUGUST. None = all games. Values from the CEBL Stats Hub bundle.
+ * @param params.season - `number | string` — Season: the calendar year (May to August) = the sdv END year. Leave it out for every season combined (the Stats Hub's All-Time). An unknown year answers NoDataError.
+ * @param params.competition - `number | string` — REGULAR (regular season) or FINALS (the playoffs). Leave it out for both.
+ * @param params.segment - `number | string` — Game subset: HOME, AWAY, L7D (last 7 days), L5G (last 5 games), L10G (last 10 games), MAY, JUNE, JULY or AUGUST. Leave it out for all games. Values from the CEBL Stats Hub bundle.
  * @param params.vs_team_id - `number | string` — CEBL team id of the opponent: only games against that team count.
  * @param params.vs_conference - `number | string` — EAST or WEST: only games against that conference's teams count.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.

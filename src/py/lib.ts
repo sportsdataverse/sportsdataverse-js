@@ -3,7 +3,7 @@ import { gunzipSync, inflateRawSync, inflateSync } from 'node:zlib';
 import { decodeHTML } from 'entities';
 import {
   type Fn, KeyError, Kw, NamedTuple, NotImplementedError, OSError, PyDict, PyException, PySet, PyTuple, RuntimeError, type PyType, TypeError, ValueError, bytes_, callf, cmp, dict,
-  dict_, entries, float, floatRepr, funcName, get, hash, int, isDict, isinstance, iter, list, mkType, named, named as rename, onReset, points, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, units, typeName, library, wholeNumber,
+  dict_, entries, float, floatRepr, funcName, get, hash, heldLocks, int, isDict, isinstance, iter, list, mkType, named, named as rename, onReset, points, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, units, typeName, library, wholeNumber,
 } from './core.js';
 
 const kwOf = (a: unknown[]): Record<string, unknown> => takeKw(a) ?? {};
@@ -707,7 +707,7 @@ export const contextlib = {
     return s === undefined ? g : sig(g, s);
   },
 };
-/** The code between two requests never runs twice at once here, so a lock has nothing to do. */
+/** Two calls overlap only while one waits for a request, so that is where `http.ts` makes the next one wait for the lock. */
 class Lock_ {
   acquire(): boolean {
     return true;
@@ -716,9 +716,11 @@ class Lock_ {
     return null;
   }
   __enter__(): boolean {
+    heldLocks.push(this);
     return true;
   }
   __exit__(): boolean {
+    heldLocks.pop();
     return false;
   }
 }

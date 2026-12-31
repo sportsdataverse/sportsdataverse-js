@@ -328,7 +328,7 @@ const GOALIE_SHOOTOUTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -388,7 +388,7 @@ const GOALIE_SHOTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -448,7 +448,7 @@ const GOALIE_STATS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -508,7 +508,7 @@ const GOALIE_WINS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -677,7 +677,7 @@ const PLAYER_FACEOFFS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -737,7 +737,7 @@ const PLAYER_FACEOFFS_BY_ZONE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -797,7 +797,7 @@ const PLAYER_FACEOFFS_BY_ZONE_PER_GAME_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -857,7 +857,7 @@ const PLAYER_GOALS_ASSISTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -917,7 +917,7 @@ const PLAYER_PENALTIES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -977,7 +977,7 @@ const PLAYER_SHOOTOUTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1037,7 +1037,7 @@ const PLAYER_SHOTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1097,7 +1097,7 @@ const PLAYER_STATS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1157,7 +1157,7 @@ const PLAYER_TIME_ON_ICE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1217,7 +1217,7 @@ const RESULTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase (player / goalie tables), every game (results), the regular-season table (standings).
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1282,7 +1282,7 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the regular-season table.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the regular-season table.
  * @param params.venue - `number | string` — Which games the table counts: All (the full table), Home or Away. Always sent: without it SIHF answers the away-games table (26 of the 52 National League games); default `All`.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
@@ -1343,7 +1343,7 @@ const TEAM_ATTENDANCE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1403,7 +1403,7 @@ const TEAM_FACEOFFS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1463,7 +1463,7 @@ const TEAM_FACEOFFS_BY_ZONE_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1523,7 +1523,7 @@ const TEAM_FACEOFFS_BY_ZONE_PER_GAME_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1583,7 +1583,7 @@ const TEAM_GOALS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1643,7 +1643,7 @@ const TEAM_GOALS_BY_POSITION_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1703,7 +1703,7 @@ const TEAM_PENALTIES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1763,7 +1763,7 @@ const TEAM_PENALTY_KILL_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1823,7 +1823,7 @@ const TEAM_POWER_PLAY_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1883,7 +1883,7 @@ const TEAM_SHOOTOUTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -1943,7 +1943,7 @@ const TEAM_SHOTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Required. Season by its END year (2026 = 2025-26). A season SIHF does not have raises NoDataError (the API itself silently answers another one).
  * @param params.league_id - `number | string` — SIHF league id: 1 = National League, 2 = Swiss League, 100 = MyHockey League, 3 = 1. Liga, 43 = SWHL B, 113 = U21-Elit (the body's League filter lists them). An id SIHF does not have for the season raises NoDataError; default `1`.
- * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). None = no phase filter: the season summary over every phase.
+ * @param params.phase_id - `number | string` — SIHF phase id (regular season, a playoff round, ...; the body's Phase filter lists them). Leave it out for no phase filter: the season summary over every phase.
  * @param params.language - `number | string` — Response language. Only part of the body is translated: status, position and penalty names stay German; default `en`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.

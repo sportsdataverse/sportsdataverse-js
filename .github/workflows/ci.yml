@@ -46,6 +46,17 @@ jobs:
       # without `npm run transpile` fails.
       - name: Translation drift check
         run: npm run transpile:check
+      # LOCK.json could be edited together with a file, so one Node version translates again from sdv-py at
+      # the pin (a clone outside the workspace) and compares.
+      - name: Translation drift check against sdv-py
+        if: matrix.node-version == '20.x'
+        env:
+          SDV_PY_REPO: ${{ runner.temp }}/sportsdataverse-py
+        run: |
+          git init -q "$SDV_PY_REPO"
+          git -C "$SDV_PY_REPO" fetch -q --depth 1 https://github.com/sportsdataverse/sportsdataverse-py "$(node -p 'require("./tools/transpile/LOCK.json").ref')"
+          git -C "$SDV_PY_REPO" checkout -q FETCH_HEAD
+          npm run transpile:check
       - name: Codegen drift check
         run: npm run codegen:check
       - name: Capture-derived returns schemas drift check (fox / cbs / yahoo / yahoo_scores)

@@ -16,6 +16,9 @@ const LIBRARY = Object.create(Object.prototype) as object;
 /** An object of functions that is a module or an instance to Python, never a dict. */
 export const library = <T extends object>(o: T): T => Object.setPrototypeOf(o, LIBRARY) as T;
 
+/** The locks the code being run holds, outermost first (see `http.ts`: a request sent inside one has its turn). */
+export const heldLocks: object[] = [];
+
 const resets: (() => void)[] = [];
 /** Generated modules say here how to forget what they keep between calls (a token, a kept answer). */
 export const onReset = (f: () => void): void => void resets.push(f);

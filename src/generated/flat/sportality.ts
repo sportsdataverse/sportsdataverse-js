@@ -299,7 +299,7 @@ const LAST_GAME_DAY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.basketligaen.dk/api/sports-v2/last-game-day`
  *
- * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
+ * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. Leave it out for the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (the league season) or finals (the playoffs, Slutspil); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
@@ -365,7 +365,7 @@ const NEXT_GAME_DAY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://www.basketligaen.dk/api/sports-v2/next-game-day`
  *
- * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. None = the active ssgt (these match-day views follow the current season).
+ * @param params.season - `number | string` — Season END year (2026 = 2025/26), mapped to its ssgt through layout-info. Leave it out for the active ssgt (these match-day views follow the current season).
  * @param params.game_type - `number | string` — Game type: regular (the league season) or finals (the playoffs, Slutspil); default `regular`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped); the raw response (`unknown`) otherwise.
