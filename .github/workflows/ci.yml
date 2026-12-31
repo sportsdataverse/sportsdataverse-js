@@ -40,6 +40,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run vendor:check:online
+      # src/generated/py is sdv-py's parsers and runtimes translated by
+      # tools/transpile/py2ts.py. Offline: its LOCK.json holds the pin, the
+      # translator's hash and every file's hash, so a hand edit or a pin bump
+      # without `npm run transpile` fails.
+      - name: Translation drift check
+        run: npm run transpile:check
       - name: Codegen drift check
         run: npm run codegen:check
       - name: Capture-derived returns schemas drift check (fox / cbs / yahoo / yahoo_scores)

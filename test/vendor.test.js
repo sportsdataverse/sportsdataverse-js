@@ -772,10 +772,23 @@ describe('workflows: LOCK online check + vendor-sync failure handling', () => {
     (cg.env ?? {}).should.eql({});
   });
 
+  it('CI checks the translated modules, and the sync translates before codegen and commits the LOCK', () => {
+    ci.some((s) => s.run === 'npm run transpile:check').should.be.true();
+    const at = (id) => sync.steps.findIndex((s) => s.id === id);
+    const step = sync.steps[at('transpile')];
+    at('transpile').should.be.above(at('vendor'));
+    at('codegen').should.be.above(at('transpile'));
+    sync.steps[at('codegen')].if.should.equal("steps.transpile.outcome == 'success'");
+    step.run.should.match(/npm run transpile$/m);
+    step.env.SDV_PY_REPO.should.match(/^\$\{\{ runner\.temp \}\}\//); // never inside the workspace
+    step['timeout-minutes'].should.be.above(0);
+    sync.steps[at('cpr')].with['add-paths'].should.match(/tools\/transpile\/LOCK\.json/);
+  });
+
   it('a ref/vendor/codegen failure opens or updates an issue and keeps the run red', () => {
-    for (const id of ['ref', 'vendor', 'codegen']) sync.steps.find((s) => s.id === id)['continue-on-error'].should.be.true();
+    for (const id of ['ref', 'vendor', 'transpile', 'codegen']) sync.steps.find((s) => s.id === id)['continue-on-error'].should.be.true();
     const issue = sync.steps.find((s) => s.name === 'Report sync failure');
-    for (const id of ['ref', 'vendor', 'codegen']) issue.if.should.match(new RegExp(`steps\.${id}\.outcome == 'failure'`));
+    for (const id of ['ref', 'vendor', 'transpile', 'codegen']) issue.if.should.match(new RegExp(`steps\.${id}\.outcome == 'failure'`));
     issue.if.should.match(/^always\(\)/);
     issue.run.should.match(/gh issue create/).and.match(/gh issue comment/);
     issue.run.trimEnd().split('\n').pop().should.match(/^exit 1/); // red after reporting

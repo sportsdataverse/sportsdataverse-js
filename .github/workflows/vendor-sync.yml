@@ -69,22 +69,40 @@ jobs:
         run: |
           npm run vendor -- --ref "$SHA"
           npm run vendor:check:online
+      # src/generated/py is translated from sdv-py's own parsers and runtimes, so it
+      # moves with the pin. A clone outside the workspace: its files are never committed.
+      # Python the translator does not know fails here with the file and line.
+      - name: Translate
+        id: transpile
+        if: steps.vendor.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          SHA: ${{ steps.ref.outputs.sha }}
+          SDV_PY_REPO: ${{ runner.temp }}/sportsdataverse-py
+        run: |
+          git init -q "$SDV_PY_REPO"
+          git -C "$SDV_PY_REPO" fetch -q --depth 1 https://github.com/sportsdataverse/sportsdataverse-py "$SHA"
+          git -C "$SDV_PY_REPO" checkout -q FETCH_HEAD
+          npm run transpile
       - name: Regenerate
         id: codegen
-        if: steps.vendor.outcome == 'success'
+        if: steps.transpile.outcome == 'success'
         continue-on-error: true
         run: npm run codegen
       - name: Report sync failure
-        if: always() && (steps.ref.outcome == 'failure' || steps.vendor.outcome == 'failure' || steps.codegen.outcome == 'failure')
+        if: always() && (steps.ref.outcome == 'failure' || steps.vendor.outcome == 'failure' || steps.transpile.outcome == 'failure' || steps.codegen.outcome == 'failure')
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           VENDOR_OUTCOME: ${{ steps.vendor.outcome }}
           SHA: ${{ steps.ref.outputs.sha }}
+          TRANSPILE_OUTCOME: ${{ steps.transpile.outcome }}
           CODEGEN_OUTCOME: ${{ steps.codegen.outcome }}
         run: |
           failed="resolve ref"
           [ "$VENDOR_OUTCOME" = failure ] && failed="vendor (fetch / LOCK check)"
+          [ "$TRANSPILE_OUTCOME" = failure ] && failed="translate (tools/transpile/py2ts.py)"
           [ "$CODEGEN_OUTCOME" = failure ] && failed="codegen"
           title="vendor-sync failed"
           body="The weekly vendor sync failed at: $failed. sdv-py sha: ${SHA:-not resolved}. $RUN_URL"
@@ -132,7 +150,8 @@ jobs:
             echo "**npm test:** $OUTCOME"
             echo
             echo "A failure usually means sdv-py added a parser name or endpoint that needs a"
-            echo "\`tools/codegen/vendor.yaml\` mapping or an \`overlay/\` entry. PRs opened by"
+            echo "\`tools/codegen/vendor.yaml\` mapping or an \`overlay/\` entry, or a whole new source"
+            echo "(port it, or list it under \`not_ported:\` with the reason). PRs opened by"
             echo "GITHUB_TOKEN start no pull_request run, so CI was dispatched on the branch"
             echo "(`workflow_dispatch`): its checks attach to the branch head."
             echo
@@ -161,6 +180,7 @@ jobs:
           body-path: pr-body.md
           add-paths: |
             tools/codegen/**
+            tools/transpile/LOCK.json
             src/generated/**
             docs/docs/**
             docs/src/generated/**
