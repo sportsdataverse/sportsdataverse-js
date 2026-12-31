@@ -130,7 +130,7 @@ export const _transport_errors = (url: unknown): unknown =>
   });
 export function _no_content_transport(transport: unknown = null): unknown {
   return sig((kw: unknown): unknown => {
-    const r = ((transport ?? download) as Fn)(new Kw(plain(kw)));
+    const r = callTransport(transport ?? download, new Kw(plain(kw)));
     _check_no_content(getattr(r, 'status_code', null));
     return r;
   }, '**kwargs');

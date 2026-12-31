@@ -189,6 +189,15 @@ class Node {
       this.kids.push(k);
     }
   }
+  /** Take this node out of the tree; text after it stays. */
+  cut(): void {
+    const p = this.parent;
+    if (!p) return;
+    const i = p.kids.indexOf(this);
+    p.kids.splice(i, 1);
+    if (i > 0 && typeof p.kids[i - 1] === 'string' && typeof p.kids[i] === 'string') p.kids.splice(i - 1, 2, `${p.kids[i - 1] as string}${p.kids[i] as string}`);
+    this.parent = null;
+  }
   get els(): Node[] {
     return this.kids.filter((k): k is Node => typeof k !== 'string');
   }
@@ -659,6 +668,10 @@ class El {
   getprevious(): unknown {
     return this.sib(-1);
   }
+  drop_tree(): null {
+    this.$n.cut();
+    return null;
+  }
   getchildren(): unknown[] {
     return this.$n.els.map(el);
   }
@@ -894,6 +907,14 @@ class Tag {
   find_previous_sibling(...a: unknown[]): unknown {
     const s = this.$n.parent?.els ?? [];
     return this.all(a, () => s.slice(0, s.indexOf(this.$n)).reverse(), 1)[0] ?? null;
+  }
+  extract(): unknown {
+    this.$n.cut();
+    return this;
+  }
+  decompose(): null {
+    this.$n.cut();
+    return null;
   }
   select(css: unknown): unknown[] {
     return select(this.$n, css as string).map(tagOf);

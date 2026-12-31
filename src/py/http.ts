@@ -10,9 +10,10 @@
  */
 import { resolveFamily } from '../core/config.js';
 import { _timer, retryDelayMs } from '../core/request.js';
-import { SdvError } from '../core/errors.js';
+import { SdvError, redactSecrets } from '../core/errors.js';
 import type { TransportRequest } from '../core/transport.js';
-import { type Fn, Kw, NotImplementedError, OSError, PyDict, ValueError, b_int, bind, entries, in_, isDict, library, list, pyClass, setPaused, str, t, takeKw } from './core.js';
+import { type Fn, Kw, NotImplementedError, OSError, PyDict, ValueError, b_int, bind, entries, in_, isDict, library, list, m, named, pyClass, setPaused, str, t, takeKw } from './core.js';
+import { NoDataError } from './errors.js';
 import { json as pyJson, urllib_parse } from './lib.js';
 
 // ---------------------------------------------------------------- responses
@@ -20,6 +21,7 @@ import { json as pyJson, urllib_parse } from './lib.js';
 export class RequestException extends OSError {}
 export class RequestsConnectionError extends RequestException {}
 export class Timeout extends RequestException {}
+named(RequestsConnectionError, 'ConnectionError');
 /** Headers found whatever their case. */
 export class Headers {
   private readonly m = new Map<string, [string, string]>();
@@ -170,7 +172,7 @@ async function perform(family: string, s: Send): Promise<Answer> {
         await _timer.sleep(retryDelayMs(i));
         continue;
       }
-      const err = new RequestsConnectionError(`${(e as Error).name}`);
+      const err = new RequestsConnectionError(redactSecrets((e as Error).message));
       err.__cause__ = e;
       return { error: err };
     }
@@ -271,11 +273,11 @@ export class Session {
   }
   get(url: unknown, ...a: unknown[]): unknown {
     const k = takeKw(a) ?? {};
-    return (this.request as Fn)('GET', url, new Kw({ ...(a[0] === undefined ? {} : { params: a[0] }), ...k }));
+    return m(this, 'request', 'GET', url, new Kw({ ...(a[0] === undefined ? {} : { params: a[0] }), ...k }));
   }
   post(url: unknown, ...a: unknown[]): unknown {
     const k = takeKw(a) ?? {};
-    return (this.request as Fn)('POST', url, new Kw({ ...(a[0] === undefined ? {} : { data: a[0] }), ...(a[1] === undefined ? {} : { json: a[1] }), ...k }));
+    return m(this, 'request', 'POST', url, new Kw({ ...(a[0] === undefined ? {} : { data: a[0] }), ...(a[1] === undefined ? {} : { json: a[1] }), ...k }));
   }
   close(): null {
     return null;
@@ -292,17 +294,33 @@ export const SHARED_SESSION: unknown = plain;
 const spaced = new Map<string, number>();
 /** Keep `seconds` between two requests to the host of `url`, whatever sends them. */
 export function space(url: unknown, seconds: unknown): void {
-  spaced.set(new URL(str(url)).host, Number(seconds));
+  const host = urllib_parse.urlsplit(url).netloc;
+  if (host) spaced.set(host, Number(seconds));
 }
 /** `curl_cffi`: one request; whether it looks like a browser is the family's transport's choice. */
 export const curl_cffi = {
   get: (url: unknown, ...a: unknown[]): unknown => plain.get(url, ...a),
   post: (url: unknown, ...a: unknown[]): unknown => plain.post(url, ...a),
   request: (method: unknown, url: unknown, ...a: unknown[]): unknown => plain.request(method, url, ...a),
-  Session: SessionClass,
+  Session: SessionClass as unknown as (..._a: unknown[]) => unknown,
   CurlOpt: { RESOLVE: 'RESOLVE' },
 };
 export const RETRYABLE = [403, 408, 429, 500, 502, 503, 504];
+/** A 404, or ESPN's 200 whose body says 404, is "nothing here" from every `download`. */
+function noData(resp: unknown): unknown {
+  const r = resp as Response;
+  let code = r.status_code;
+  if (code !== 404 && r.content.length <= 4096 && r.content[0] === 123) {
+    try {
+      const body = r.json();
+      if (isDict(body) && m(body, 'get', 'code') === 404) code = 404;
+    } catch {
+      // not JSON: the caller reads it
+    }
+  }
+  if (code === 404) throw new NoDataError([`No data found for ${r.url.split('?')[0]}`]);
+  return resp;
+}
 /** sportsdataverse-py's `download`: one URL, its retries, and the response whatever its status. */
 export function download(...a: unknown[]): unknown {
   const [url, params = null, headers = null, , timeout, num_retries, session = null, , , retry = RETRYABLE, data = null, json_body = null] = bind(
@@ -320,7 +338,7 @@ export function download(...a: unknown[]): unknown {
   s.$attempts = n;
   s.$retry = retry;
   try {
-    return (s.request as Fn)(data !== null || json_body !== null ? 'POST' : 'GET', url, new Kw(k));
+    return noData(m(s, 'request', data !== null || json_body !== null ? 'POST' : 'GET', url, new Kw(k)));
   } finally {
     [s.$attempts, s.$retry] = was;
   }

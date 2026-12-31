@@ -7,23 +7,25 @@ const text = (args: unknown[]): string => (args.length === 1 && Array.isArray(ar
 /** Python's `NoDataError`: also what `except NoDataError` catches when this package's own transport raised it. */
 export class NoDataError extends CoreNoDataError {
   constructor(...args: unknown[]) {
-    super(text(args), { url: '' });
+    super(_redact_secrets(text(args)) as string, { url: '' });
     this.name = new.target.name;
   }
   static [Symbol.hasInstance](e: unknown): boolean {
     return this === NoDataError ? Function.prototype[Symbol.hasInstance].call(CoreNoDataError, e) : Function.prototype[Symbol.hasInstance].call(this, e);
   }
 }
+named(NoDataError, 'NoDataError');
 export { NoDataError as NoESPNDataError };
 export class AssetFetchError extends CoreAssetFetchError {
   constructor(...args: unknown[]) {
-    super(text(args), { url: '' });
+    super(_redact_secrets(text(args)) as string, { url: '' });
     this.name = new.target.name;
   }
   static [Symbol.hasInstance](e: unknown): boolean {
     return this === AssetFetchError ? Function.prototype[Symbol.hasInstance].call(CoreAssetFetchError, e) : Function.prototype[Symbol.hasInstance].call(this, e);
   }
 }
+named(AssetFetchError, 'AssetFetchError');
 export { SdvError as SportsDataverseError };
 export class SchemaDriftWarning extends UserWarning {}
 export class EmptyResponseWarning extends UserWarning {}
@@ -47,5 +49,6 @@ export function _data_body(payload: unknown): unknown {
 /** Zero rows, never a raise, on a body that is not data. */
 export const _data_only = (parse: unknown): unknown => _normalize_payload(parse, _data_body);
 export const _dict_only = (parse: unknown): unknown => _normalize_payload(parse, (x) => (isDict(x) ? x : {}));
-export const _redact_secrets = (s: unknown): unknown => s;
+/** TheSportsDB has its key in the path. */
+export const _redact_secrets = (s: unknown): unknown => (typeof s === 'string' ? s.replace(/(\/api\/v[12]\/json\/)[^/\s?#"']+/g, '$1REDACTED') : s);
 export const _redact_exception = (_e: unknown): void => undefined;

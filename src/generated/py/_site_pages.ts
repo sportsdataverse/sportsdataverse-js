@@ -52,6 +52,7 @@ export class SitePages extends m__league_feeds.LeagueFeed {
   }
   static $sigs: Record<string, string> = { __init__: "pages,feed", throttle: "", get: "url,params,*,stamp,**kwargs" };
 }
+$.decorate(SitePages, "throttle", $.contextlib.contextmanager);
 export function next_props(keys: unknown = []): unknown {
   const read = (html: unknown): unknown => {
     let found: unknown, props: unknown;

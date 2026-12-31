@@ -1383,8 +1383,10 @@ class Emitter:
                 if v is not None:
                     self.w(f"{js(f)}: unknown = {self.e(v)};")
         sigs = {}
+        wrapped = []
         for m in methods:
             d = [ast.unparse(x) for x in m.decorator_list]
+            wrapped += [(m.name, x) for x in m.decorator_list if ast.unparse(x) not in ("staticmethod", "classmethod", "property", "cached_property", "functools.cached_property", "override")]
             static = "staticmethod" in d
             cm = "classmethod" in d
             ps, ret, gen, text = self.function(m, method=True, static=static)
@@ -1414,6 +1416,8 @@ class Emitter:
         self.in_class = outer_class
         self.ind -= 1
         self.w("}")
+        for name, x in wrapped:
+            self.w(f"$.decorate({js(s.name)}, {q(name)}, {self.e(x)});")
 
     def field_default(self, v):
         if isinstance(v, ast.Call) and ast.unparse(v.func).endswith("field"):

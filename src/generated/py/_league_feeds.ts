@@ -114,6 +114,7 @@ export class LeagueFeed extends $.Obj {
   }
   static $sigs: Record<string, string> = { __init__: "routes,headers,min_interval,retry", throttle: "", path_args: "url", get: "url,params,*,stamp,**kwargs", pages: "url,params,page_count,limit,**kwargs" };
 }
+$.decorate(LeagueFeed, "throttle", $.contextlib.contextmanager);
 const later_page$ = function* (url: unknown, page: unknown): Generator<unknown> {
   let exc: unknown;
   try {

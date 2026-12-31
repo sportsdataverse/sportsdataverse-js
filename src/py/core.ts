@@ -125,9 +125,9 @@ export class NamedTuple extends PyTuple {
     const f = (this.constructor as typeof NamedTuple).$fields;
     return dict_(...f.map((n, i) => [n, this[i]] as [unknown, unknown]));
   }
-  _replace(k?: Kw): unknown {
+  _replace(k: Kw): unknown {
     const C = this.constructor as unknown as typeof NamedTuple & (new (...a: unknown[]) => unknown);
-    return new C(...C.$fields.map((n, i) => (k && n in k.v ? k.v[n] : this[i])));
+    return new C(...C.$fields.map((n, i) => (n in k.v ? k.v[n] : this[i])));
   }
 }
 /** The base of a transpiled class with no other base. */
@@ -328,6 +328,18 @@ export function bind(sigText: string, args: unknown[], k: Obj_ | null, name = 'f
   return out;
 }
 
+/** A decorator on a method: applied to the method as the instance has it. */
+export function decorate(C: unknown, name: string, deco: unknown): void {
+  const proto = (C as { prototype: Obj_ }).prototype;
+  const own_ = proto[name] as Fn;
+  Object.defineProperty(proto, name, {
+    configurable: true,
+    writable: true,
+    value: function (this: unknown, ...a: unknown[]) {
+      return (callf(deco, [(...b: unknown[]) => own_.apply(this, b)]) as Fn)(...a);
+    },
+  });
+}
 /** {@link bind} for a call with `*` or `**` in it. */
 export const bound = (sigText: string, args: unknown[], k?: Kw): unknown[] => bind(sigText, args, k ? k.v : null);
 /** The way back: arguments in the emitter's order as Python positionals and keywords. */
@@ -1883,9 +1895,18 @@ export const BYTES: Record<string, Fn> = {
       throw new UnicodeDecodeError(`'${name}' codec can't decode the bytes`);
     }
   },
+  join: (b, it) => {
+    const parts = list(it) as Uint8Array[];
+    const out: number[] = [];
+    parts.forEach((x, i) => {
+      if (i) out.push(...(b as Uint8Array));
+      for (const n of x) out.push(n);
+    });
+    return Uint8Array.from(out);
+  },
   hex: (b) => Array.from(b as Uint8Array, (n) => n.toString(16).padStart(2, '0')).join(''),
 };
-for (const n of ['strip', 'lstrip', 'rstrip', 'split', 'startswith', 'endswith', 'find', 'index', 'count', 'replace', 'lower', 'upper', 'partition', 'splitlines', 'isdigit', 'removeprefix']) BYTES[n] = viaText(n);
+for (const n of ['strip', 'lstrip', 'rstrip', 'split', 'startswith', 'endswith', 'find', 'index', 'count', 'replace', 'lower', 'upper', 'partition', 'splitlines', 'isdigit', 'removeprefix', 'removesuffix']) BYTES[n] = viaText(n);
 
 // ---------------------------------------------------------------- with
 

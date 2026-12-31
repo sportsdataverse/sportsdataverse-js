@@ -2,7 +2,7 @@
 import { gunzipSync, inflateRawSync, inflateSync } from 'node:zlib';
 import { decodeHTML } from 'entities';
 import {
-  type Fn, KeyError, Kw, NotImplementedError, OSError, PyDict, PyException, PySet, PyTuple, RuntimeError, type PyType, TypeError, ValueError, bytes_, callf, cmp, dict,
+  type Fn, KeyError, Kw, NamedTuple, NotImplementedError, OSError, PyDict, PyException, PySet, PyTuple, RuntimeError, type PyType, TypeError, ValueError, bytes_, callf, cmp, dict,
   dict_, entries, float, floatRepr, funcName, get, hash, int, isDict, isinstance, iter, list, mkType, named, named as rename, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, typeName, library, wholeNumber,
 } from './core.js';
 
@@ -461,11 +461,8 @@ export const functools = {
 const Q = /[^A-Za-z0-9_.~-]/g;
 const enc = (s: string, safe: string): string => s.replace(/[\s\S]/gu, (c) => (safe.includes(c) ? c : c.replace(Q, (x) => Array.from(new TextEncoder().encode(x), (b) => `%${b.toString(16).toUpperCase().padStart(2, '0')}`).join(''))));
 const unq = (s: string): string => s.replace(/(?:%[0-9a-fA-F]{2})+/g, (h) => new TextDecoder().decode(Uint8Array.from(h.slice(1).split('%'), (x) => parseInt(x, 16))));
-export class SplitResult extends PyTuple {
-  constructor(items: unknown[]) {
-    super();
-    for (const x of items) this.push(x);
-  }
+export class SplitResult extends NamedTuple {
+  static override $fields = ['scheme', 'netloc', 'path', 'query', 'fragment'];
   get scheme(): string {
     return this[0] as string;
   }
@@ -495,7 +492,7 @@ export class SplitResult extends PyTuple {
   geturl(): string {
     return unsplit(this);
   }
-  _replace(k: Kw): SplitResult {
+  override _replace(k: Kw): SplitResult {
     return new SplitResult(['scheme', 'netloc', 'path', 'query', 'fragment'].map((n, i) => k.v[n] ?? this[i]));
   }
 }
@@ -733,7 +730,7 @@ export const saxutils = {
     return !x.includes('"') ? `"${x}"` : !x.includes("'") ? `'${x}'` : `"${x.replace(/"/g, '&quot;')}"`;
   },
 };
-export const http_cookiejar = { DefaultCookiePolicy: (): unknown => null };
+export const http_cookiejar = { DefaultCookiePolicy: (..._a: unknown[]): unknown => null };
 class ZlibError extends PyException {}
 /** `zlib`, and the reading half of `zipfile`. */
 export const zlib = {
