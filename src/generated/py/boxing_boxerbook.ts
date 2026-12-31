@@ -44,3 +44,5 @@ export function boxerbook_rankings(division: unknown, publisher: unknown = "boxe
   return raw;
 }
 $.sig(boxerbook_rankings, "division,publisher,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"boxerbook_boxer_search": ["query"], "boxerbook_rankings": ["division"]};

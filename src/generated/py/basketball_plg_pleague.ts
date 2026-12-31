@@ -104,3 +104,5 @@ export function pleague_player_seasons(player_page_id: unknown, kwargs: unknown 
   return raw;
 }
 $.sig(pleague_player_seasons, "player_page_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"pleague_schedule": ["season"], "pleague_game": ["gid"], "pleague_periods": ["gid"], "pleague_officials": ["gid"], "pleague_box_players": ["gid"], "pleague_box_teams": ["gid"], "pleague_pbp": ["gid"], "pleague_standings": ["season"], "pleague_stat_player": ["season", "stage_sn"], "pleague_player": ["player_page_id"], "pleague_player_seasons": ["player_page_id"]};

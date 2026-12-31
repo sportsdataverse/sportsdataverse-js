@@ -38,3 +38,5 @@ export function cibacopa_players(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(cibacopa_players, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {};

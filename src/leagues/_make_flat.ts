@@ -22,6 +22,7 @@ import { parserFor } from "../parsers/_registry.js";
 import { aliasesFor, withDeprecatedAliases } from "../core/deprecation.js";
 import { FLAT_DEPRECATED_ALIASES } from "../generated/aliases.js";
 import { MULTI_TABLE_SECTIONS } from "../parsers/_frames.js";
+import { PY_FAMILIES } from "../generated/py_families.js";
 import type { WrapperDef, WrapperFn } from "../core/types.js";
 
 /**
@@ -71,6 +72,7 @@ const GETTER_OVERRIDES: Record<string, GetterFn> = {
   // GameID, and a body check so a throttled blank / `{}` reply is a failure.
   nba_stats: nbaStatsGet,
   wnba_stats: nbaStatsGet,
+  nbagl_stats: nbaStatsGet,
 };
 
 /**
@@ -91,6 +93,12 @@ export async function callFlat(
       type: "DeprecationWarning",
       code: DEPRECATED_ENDPOINT_CODE,
     });
+  }
+  const translated = PY_FAMILIES[def.api!];
+  if (translated) {
+    // Loaded on first use: the request code and parser are sdv-py's own (src/generated/py/).
+    const [{ callPy }, family] = await Promise.all([import("../py/call.js"), translated()]);
+    return callPy(family, def, params);
   }
   const getter: GetterFn = (def.api ? GETTER_OVERRIDES[def.api] : undefined) ?? get;
   const { url, query } = resolveFlat(def, params);

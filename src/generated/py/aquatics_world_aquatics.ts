@@ -146,3 +146,5 @@ export function world_aquatics_swimming_records(gender: unknown, pool: unknown =
   return raw;
 }
 $.sig(world_aquatics_swimming_records, "gender,pool,record,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"world_aquatics_events": ["competition_id"], "world_aquatics_schedule": ["competition_id"], "world_aquatics_medals": ["competition_id"], "world_aquatics_medalists": ["competition_id"], "world_aquatics_results": ["event_id"], "world_aquatics_splits": ["event_id"], "world_aquatics_dives": ["event_id"], "world_aquatics_water_polo_matches": ["event_id"], "world_aquatics_athlete_results": ["athlete_id"], "world_aquatics_athlete_medals": ["athlete_id"], "world_aquatics_swimming_rankings": ["gender", "distance", "stroke"], "world_aquatics_open_water_rankings": ["gender"], "world_aquatics_water_polo_rankings": ["gender"], "world_aquatics_swimming_records": ["gender"]};

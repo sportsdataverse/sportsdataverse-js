@@ -92,3 +92,5 @@ export function mlv_player_match_stats(match_id: unknown = null, season_id: unkn
   return raw;
 }
 $.sig(mlv_player_match_stats, "match_id,season_id,team_id,player_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"mlv_schedule": ["season_id"], "mlv_standings": ["schedule_id"], "mlv_rosters": ["season_id"], "mlv_roster": ["roster_id"], "mlv_player_stats": ["season_id"], "mlv_team_stats": ["season_id"], "mlv_team_match_stats": ["season_id"]};

@@ -95,3 +95,5 @@ export function world_rugby_player(player_id: unknown, kwargs: unknown = $.dict_
   return raw;
 }
 $.sig(world_rugby_player, "player_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"world_rugby_matches": ["start_date", "end_date"], "world_rugby_match_lineups": ["match_id"], "world_rugby_match_timeline": ["match_id"], "world_rugby_match_stats": ["match_id"], "world_rugby_event_schedule": ["event_id"], "world_rugby_event_standings": ["event_id"], "world_rugby_event_squad": ["event_id", "team_id"], "world_rugby_player": ["player_id"]};

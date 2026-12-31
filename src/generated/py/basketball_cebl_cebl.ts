@@ -146,3 +146,5 @@ export function cebl_news(language: unknown, team_source_id: unknown = null, kwa
   return raw;
 }
 $.sig(cebl_news, "language,team_source_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"cebl_standings": ["season"], "cebl_roster": ["team_id", "season"], "cebl_games": ["season"], "cebl_player_seasons": ["player_id"], "cebl_player": ["player_id"], "cebl_player_gamelog": ["player_id"], "cebl_news": ["language"]};

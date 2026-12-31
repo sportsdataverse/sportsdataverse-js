@@ -128,3 +128,5 @@ export function polymarket_us_markets(limit: unknown = null, closed: unknown = n
   return raw;
 }
 $.sig(polymarket_us_markets, "limit,closed,active,offset,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"polymarket_gamma_market": ["id"], "polymarket_clob_book": ["token_id"], "polymarket_clob_midpoint": ["token_id"], "polymarket_clob_price": ["token_id", "side"], "polymarket_us_market_bbo": ["slug"], "polymarket_us_market_book": ["slug"], "polymarket_us_market_by_id": ["id"], "polymarket_us_market_by_slug": ["slug"], "polymarket_us_market_settlement": ["slug"]};

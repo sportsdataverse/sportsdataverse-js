@@ -110,3 +110,5 @@ export function thesportsdb_team_players(id: unknown, kwargs: unknown = $.dict_(
   return raw;
 }
 $.sig(thesportsdb_team_players, "id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"thesportsdb_event": ["id"], "thesportsdb_league": ["id"], "thesportsdb_league_next_events": ["id"], "thesportsdb_league_teams": ["league_name"], "thesportsdb_player": ["id"], "thesportsdb_player_search": ["player_name"], "thesportsdb_season_events": ["id"], "thesportsdb_table": ["league_id"], "thesportsdb_team": ["id"], "thesportsdb_team_players": ["id"]};

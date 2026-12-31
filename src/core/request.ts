@@ -13,7 +13,7 @@ import {
 } from "./transport.js";
 
 /** Families sdv-py fetches with its own transport, not `dl_utils.download` (see {@link checkJsonData}). */
-const OWN_TRANSPORT_FAMILIES = new Set(["nba_stats", "wnba_stats", "sports247", "sports247_site_pages"]);
+const OWN_TRANSPORT_FAMILIES = new Set(["nba_stats", "wnba_stats", "nbagl_stats", "sports247", "sports247_site_pages"]);
 
 /** Ceiling on an honoured `Retry-After`, in seconds (same as sdv-py). */
 const MAX_RETRY_AFTER_SECONDS = 120;

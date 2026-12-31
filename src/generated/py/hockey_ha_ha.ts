@@ -236,3 +236,5 @@ export function ha_players(team: unknown, order_by: unknown = "familyName", sear
   return raw;
 }
 $.sig(ha_players, "team,order_by,search_query,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"ha_game": ["slug"], "ha_pbp": ["statnet_game_number", "home_statnet_id", "away_statnet_id", "scheduled_date_time"], "ha_leaders": ["metric"], "ha_players": ["team"]};

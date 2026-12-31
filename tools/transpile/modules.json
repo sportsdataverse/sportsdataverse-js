@@ -12,477 +12,979 @@
     "sleeper": {
       "parsers": "nfl.sleeper_parsers",
       "runtime": "_codegen_runtime",
-      "wrappers": "nfl.sleeper"
+      "wrappers": "nfl.sleeper",
+      "namespace": "nfl",
+      "label": "Sleeper fantasy API",
+      "home": "https://api.sleeper.app",
+      "source": "sleeper",
+      "sport": "football"
     },
     "espn_fantasy": {
       "parsers": "providers.espn_fantasy.espn_fantasy_parsers",
       "runtime": "providers.espn_fantasy.espn_fantasy_runtime",
-      "wrappers": "providers.espn_fantasy.espn_fantasy"
+      "wrappers": "providers.espn_fantasy.espn_fantasy",
+      "namespace": "espn_fantasy",
+      "label": "ESPN Fantasy (public leagues)",
+      "home": "https://www.espn.com",
+      "source": "espn_fantasy"
     },
     "mfl": {
       "parsers": "providers.myfantasyleague.mfl_parsers",
       "runtime": "providers.myfantasyleague.mfl_runtime",
-      "wrappers": "providers.myfantasyleague.mfl"
+      "wrappers": "providers.myfantasyleague.mfl",
+      "namespace": "mfl",
+      "label": "MyFantasyLeague API",
+      "home": "https://www.myfantasyleague.com",
+      "source": "myfantasyleague",
+      "note": "None for public leagues (no harvesting of leagues or users)"
     },
     "fleaflicker": {
       "parsers": "providers.fleaflicker.fleaflicker_parsers",
       "runtime": "providers.fleaflicker.fleaflicker_runtime",
-      "wrappers": "providers.fleaflicker.fleaflicker"
+      "wrappers": "providers.fleaflicker.fleaflicker",
+      "namespace": "fleaflicker",
+      "label": "Fleaflicker API",
+      "home": "https://www.fleaflicker.com",
+      "source": "fleaflicker"
     },
     "nfl_ngs_trends": {
       "parsers": "nfl.nfl_ngs_trends_parsers",
       "runtime": "nfl.nfl_ngs_trends_runtime",
-      "wrappers": "nfl.nfl_ngs_trends"
+      "wrappers": "nfl.nfl_ngs_trends",
+      "namespace": "nfl",
+      "label": "NFL.com Shield API",
+      "home": "https://api.nfl.com",
+      "source": "nfl_com",
+      "sport": "football",
+      "note": "WEB_DESKTOP bearer token"
     },
     "uefa": {
       "parsers": "soccer.uefa_parsers",
       "runtime": "soccer.uefa_runtime",
-      "wrappers": "soccer.uefa"
+      "wrappers": "soccer.uefa",
+      "namespace": "soccer",
+      "label": "UEFA",
+      "home": "https://www.uefa.com",
+      "source": "uefa",
+      "sport": "soccer"
     },
     "fifa": {
       "parsers": "soccer.fifa_parsers",
       "runtime": "_codegen_runtime",
-      "wrappers": "soccer.fifa"
+      "wrappers": "soccer.fifa",
+      "namespace": "soccer",
+      "label": "FIFA",
+      "home": "https://api.fifa.com",
+      "source": "fifa",
+      "sport": "soccer"
     },
     "openligadb": {
       "parsers": "soccer.openligadb_parsers",
       "runtime": "_codegen_runtime",
-      "wrappers": "soccer.openligadb"
+      "wrappers": "soccer.openligadb",
+      "namespace": "soccer",
+      "label": "OpenLigaDB",
+      "home": "https://www.openligadb.de",
+      "source": "openligadb",
+      "sport": "soccer"
     },
     "football_data": {
       "parsers": "soccer.football_data_parsers",
       "runtime": "soccer.football_data_runtime",
-      "wrappers": "soccer.football_data"
+      "wrappers": "soccer.football_data",
+      "namespace": "soccer",
+      "label": "Football-Data.co.uk",
+      "home": "https://www.football-data.co.uk",
+      "source": "football_data",
+      "sport": "soccer",
+      "note": "CSV archive"
     },
     "f1": {
       "parsers": "f1.f1_parsers",
       "runtime": "_codegen_runtime",
-      "wrappers": "f1.f1"
+      "wrappers": "f1.f1",
+      "namespace": "f1",
+      "label": "Jolpica F1 API (Ergast-compatible)",
+      "home": "https://api.jolpi.ca/ergast/f1",
+      "source": "jolpica",
+      "sport": "racing",
+      "note": "CC BY-NC-SA 4.0; 4 req/s burst, 500 req/hour"
     },
     "polymarket": {
       "parsers": "odds.polymarket_parsers",
       "runtime": "_codegen_runtime",
-      "wrappers": "odds.polymarket"
+      "wrappers": "odds.polymarket",
+      "namespace": "odds",
+      "label": "Polymarket",
+      "home": "https://polymarket.com",
+      "source": "polymarket",
+      "note": "Read-only Gamma metadata, CLOB order-book and Polymarket US gateway routes"
     },
     "kalshi": {
       "parsers": "odds.kalshi_parsers",
       "runtime": "odds.kalshi_runtime",
-      "wrappers": "odds.kalshi"
+      "wrappers": "odds.kalshi",
+      "namespace": "odds",
+      "label": "Kalshi",
+      "home": "https://kalshi.com",
+      "source": "kalshi",
+      "note": "Keyless Trade API v2 market-data routes"
     },
     "thesportsdb": {
       "parsers": "providers.thesportsdb.thesportsdb_parsers",
       "runtime": "providers.thesportsdb.thesportsdb_runtime",
-      "wrappers": "providers.thesportsdb.thesportsdb"
+      "wrappers": "providers.thesportsdb.thesportsdb",
+      "namespace": "thesportsdb",
+      "label": "TheSportsDB",
+      "home": "https://www.thesportsdb.com",
+      "source": "thesportsdb",
+      "note": "Free test key by default; THESPORTSDB_API_KEY for your own"
     },
     "espn_content": {
       "parsers": "providers.espn_content.espn_content_parsers",
       "runtime": "_codegen_runtime",
-      "wrappers": "providers.espn_content.espn_content"
+      "wrappers": "providers.espn_content.espn_content",
+      "namespace": "espn_content",
+      "label": "ESPN content API",
+      "home": "https://www.espn.com",
+      "source": "espn_content"
     },
     "euroleague": {
       "parsers": "basketball.euroleague.euroleague_parsers",
       "runtime": "basketball.euroleague.euroleague_runtime",
-      "wrappers": "basketball.euroleague.euroleague"
+      "wrappers": "basketball.euroleague.euroleague",
+      "namespace": "euroleague",
+      "label": "EuroLeague Competition Engine",
+      "home": "https://api-live.euroleague.net",
+      "source": "euroleague",
+      "sport": "basketball"
     },
     "genius": {
       "parsers": "basketball.genius.genius_parsers",
       "runtime": "basketball.genius.genius_runtime",
-      "wrappers": "basketball.genius.genius"
+      "wrappers": "basketball.genius.genius",
+      "namespace": "genius",
+      "label": "Genius Sports LiveStats",
+      "home": "https://fibalivestats.dcd.shared.geniussports.com",
+      "source": "genius_livestats",
+      "sport": "basketball"
     },
     "atrium": {
       "parsers": "basketball.atrium.atrium_parsers",
       "runtime": "basketball.atrium.atrium_runtime",
-      "wrappers": "basketball.atrium.atrium"
+      "wrappers": "basketball.atrium.atrium",
+      "namespace": "atrium",
+      "label": "Sportradar Atrium embed API",
+      "home": "https://embed-api.eui.connect.sportradar.com",
+      "source": "atrium_embed",
+      "sport": "basketball"
     },
     "fiba_gdap": {
       "parsers": "basketball.fiba_hub.fiba_gdap_parsers",
       "runtime": "basketball.fiba_hub.fiba_runtime",
-      "wrappers": "basketball.fiba_hub.fiba_gdap"
+      "wrappers": "basketball.fiba_hub.fiba_gdap",
+      "namespace": "fiba",
+      "label": "FIBA digital API and game pages",
+      "home": "https://www.fiba.basketball",
+      "source": "fiba",
+      "sport": "basketball"
     },
     "fiba_gamepage": {
       "parsers": "basketball.fiba_hub.fiba_gamepage_parsers",
       "runtime": "basketball.fiba_hub.fiba_runtime",
-      "wrappers": "basketball.fiba_hub.fiba_gamepage"
+      "wrappers": "basketball.fiba_hub.fiba_gamepage",
+      "namespace": "fiba",
+      "label": "FIBA digital API and game pages",
+      "home": "https://www.fiba.basketball",
+      "source": "fiba",
+      "sport": "basketball"
     },
     "nbl_rosetta": {
       "parsers": "basketball.nbl_au.nbl_rosetta_parsers",
       "runtime": "basketball.nbl_au.nbl_rosetta_runtime",
-      "wrappers": "basketball.nbl_au.nbl_rosetta"
+      "wrappers": "basketball.nbl_au.nbl_rosetta",
+      "namespace": "nbl",
+      "label": "NBL Rosetta proxy (NBL, WNBL, NBL1)",
+      "home": "https://www.nbl.com.au",
+      "source": "nbl_rosetta",
+      "sport": "basketball"
     },
     "feb": {
       "parsers": "basketball.feb.feb_parsers",
       "runtime": "basketball.feb.feb_runtime",
-      "wrappers": "basketball.feb.feb"
+      "wrappers": "basketball.feb.feb",
+      "namespace": "feb",
+      "label": "Spanish FEB LiveStats + baloncestoenvivo",
+      "home": "https://baloncestoenvivo.feb.es",
+      "source": "feb",
+      "sport": "basketball"
     },
     "laliganacional": {
       "parsers": "basketball.laliganacional.laliganacional_parsers",
       "runtime": "basketball.laliganacional.laliganacional_runtime",
-      "wrappers": "basketball.laliganacional.laliganacional"
+      "wrappers": "basketball.laliganacional.laliganacional",
+      "namespace": "laliganacional",
+      "label": "Liga Nacional and Liga Femenina (Argentina)",
+      "home": "https://www.laliganacional.com.ar",
+      "source": "laliganacional",
+      "sport": "basketball"
     },
     "cibacopa": {
       "parsers": "basketball.cibacopa.cibacopa_parsers",
       "runtime": "basketball.cibacopa.cibacopa_runtime",
-      "wrappers": "basketball.cibacopa.cibacopa"
+      "wrappers": "basketball.cibacopa.cibacopa",
+      "namespace": "cibacopa",
+      "label": "CIBACOPA (Mexico, Pacific coast)",
+      "home": "https://cibacopa.mx",
+      "source": "cibacopa",
+      "sport": "basketball"
     },
     "cebl": {
       "parsers": "basketball.cebl.cebl_parsers",
       "runtime": "basketball.cebl.cebl_runtime",
-      "wrappers": "basketball.cebl.cebl"
+      "wrappers": "basketball.cebl.cebl",
+      "namespace": "cebl",
+      "label": "CEBL stats API",
+      "home": "https://www.cebl.ca",
+      "source": "cebl",
+      "sport": "basketball"
     },
     "pgatour": {
       "parsers": "golf.pgatour_parsers",
       "runtime": "golf.pgatour_runtime",
-      "wrappers": "golf.pgatour"
+      "wrappers": "golf.pgatour",
+      "namespace": "golf",
+      "label": "PGA TOUR GraphQL API",
+      "home": "https://www.pgatour.com",
+      "source": "pgatour",
+      "sport": "golf",
+      "note": "Public frontend key (read from pgatour.com on first use; $PGA_API_KEY to supply one)"
     },
     "pll": {
       "parsers": "lacrosse.pll_parsers",
       "runtime": "lacrosse.pll_runtime",
-      "wrappers": "lacrosse.pll"
+      "wrappers": "lacrosse.pll",
+      "namespace": "lacrosse",
+      "label": "Premier Lacrosse League stats API",
+      "home": "https://stats.premierlacrosseleague.com",
+      "source": "pll",
+      "sport": "lacrosse",
+      "note": "No key; the proxy answers only the stats site's own Referer, which the runtime sends"
     },
     "nascar": {
       "parsers": "racing.nascar_parsers",
       "runtime": "racing.nascar_runtime",
-      "wrappers": "racing.nascar"
+      "wrappers": "racing.nascar",
+      "namespace": "racing",
+      "label": "NASCAR results files",
+      "home": "https://www.nascar.com",
+      "source": "nascar",
+      "sport": "racing",
+      "note": "Undocumented files behind nascar.com"
     },
     "indycar": {
       "parsers": "racing.indycar_parsers",
       "runtime": "racing.indycar_runtime",
-      "wrappers": "racing.indycar"
+      "wrappers": "racing.indycar",
+      "namespace": "racing",
+      "label": "IndyCar results",
+      "home": "https://www.indycar.com/results",
+      "source": "indycar",
+      "sport": "racing",
+      "note": "Undocumented routes behind indycar.com"
     },
     "motogp": {
       "parsers": "racing.motogp_parsers",
       "runtime": "racing.motogp_runtime",
-      "wrappers": "racing.motogp"
+      "wrappers": "racing.motogp",
+      "namespace": "racing",
+      "label": "MotoGP results API",
+      "home": "https://www.motogp.com/en/gp-results",
+      "source": "motogp",
+      "sport": "racing",
+      "note": "Undocumented API behind motogp.com"
     },
     "openf1": {
       "parsers": "f1.openf1_parsers",
       "runtime": "f1.openf1_runtime",
-      "wrappers": "f1.openf1"
+      "wrappers": "f1.openf1",
+      "namespace": "f1",
+      "label": "OpenF1 API",
+      "home": "https://openf1.org",
+      "source": "openf1",
+      "sport": "racing",
+      "note": "None for sessions that are over (CC BY-NC-SA 4.0: credit, no commercial use)"
     },
     "ufc": {
       "parsers": "mma.ufc_parsers",
       "runtime": "mma.ufc_runtime",
-      "wrappers": "mma.ufc"
+      "wrappers": "mma.ufc",
+      "namespace": "mma",
+      "label": "UFC event statistics files",
+      "home": "https://www.ufc.com/events",
+      "source": "ufc",
+      "sport": "mma",
+      "note": "Undocumented files behind ufc.com"
     },
     "boxerbook": {
       "parsers": "boxing.boxerbook_parsers",
       "runtime": "boxing.boxerbook_runtime",
-      "wrappers": "boxing.boxerbook"
+      "wrappers": "boxing.boxerbook",
+      "namespace": "boxing",
+      "label": "Boxerbook API v1",
+      "home": "https://boxerbook.com",
+      "source": "boxerbook",
+      "sport": "boxing",
+      "note": "60 requests a minute, 50 a day; credit Boxerbook with a link"
     },
     "open_boxing": {
       "parsers": "boxing.open_boxing_parsers",
       "runtime": "boxing.open_boxing_runtime",
-      "wrappers": "boxing.open_boxing"
+      "wrappers": "boxing.open_boxing",
+      "namespace": "boxing",
+      "label": "Open Boxing",
+      "home": "https://openboxing.org",
+      "source": "open_boxing",
+      "sport": "boxing",
+      "note": "MIT License"
     },
     "sumo": {
       "parsers": "sumo.sumo_parsers",
       "runtime": "sumo.sumo_runtime",
-      "wrappers": "sumo.sumo"
+      "wrappers": "sumo.sumo",
+      "namespace": "sumo",
+      "label": "Sumo-API",
+      "home": "https://www.sumo-api.com",
+      "source": "sumo_api",
+      "sport": "sumo",
+      "note": "Show a credit with the link"
     },
     "world_rugby": {
       "parsers": "rugby.world_rugby_parsers",
       "runtime": "rugby.world_rugby_runtime",
-      "wrappers": "rugby.world_rugby"
+      "wrappers": "rugby.world_rugby",
+      "namespace": "rugby",
+      "label": "World Rugby API v3",
+      "home": "https://www.world.rugby",
+      "source": "world_rugby",
+      "sport": "rugby",
+      "note": "Undocumented API behind world.rugby"
     },
     "nrl": {
       "parsers": "rugby_league.nrl_parsers",
       "runtime": "rugby_league.nrl_runtime",
-      "wrappers": "rugby_league.nrl"
+      "wrappers": "rugby_league.nrl",
+      "namespace": "rugby_league",
+      "label": "NRL.com page data",
+      "home": "https://www.nrl.com/draw/",
+      "source": "nrl",
+      "sport": "rugby_league",
+      "note": "Undocumented routes behind nrl.com"
     },
     "champion_data": {
       "parsers": "providers.champion_data.champion_data_parsers",
       "runtime": "providers.champion_data.champion_data_runtime",
-      "wrappers": "providers.champion_data.champion_data"
+      "wrappers": "providers.champion_data.champion_data",
+      "namespace": "champion_data",
+      "label": "Champion Data match centres",
+      "home": "https://www.championdata.com",
+      "source": "champion_data",
+      "note": "Undocumented files behind the match centres"
     },
     "afl": {
       "parsers": "australian_football.afl_parsers",
       "runtime": "australian_football.afl_runtime",
-      "wrappers": "australian_football.afl"
+      "wrappers": "australian_football.afl",
+      "namespace": "australian_football",
+      "label": "AFL API v2",
+      "home": "https://www.afl.com.au",
+      "source": "afl",
+      "sport": "australian_football",
+      "note": "Undocumented API behind afl.com.au"
     },
     "squiggle": {
       "parsers": "australian_football.squiggle_parsers",
       "runtime": "australian_football.squiggle_runtime",
-      "wrappers": "australian_football.squiggle"
+      "wrappers": "australian_football.squiggle",
+      "namespace": "australian_football",
+      "label": "Squiggle API",
+      "home": "https://api.squiggle.com.au/",
+      "source": "squiggle",
+      "sport": "australian_football",
+      "note": "Identify yourself in the User-Agent when you call often"
     },
     "fivb": {
       "parsers": "volleyball.fivb_parsers",
       "runtime": "volleyball.fivb_runtime",
-      "wrappers": "volleyball.fivb"
+      "wrappers": "volleyball.fivb",
+      "namespace": "volleyball",
+      "label": "FIVB VIS web service",
+      "home": "https://www.fivb.org/VisSDK/VisWebService/",
+      "source": "fivb",
+      "sport": "volleyball"
     },
     "lovb": {
       "parsers": "volleyball.lovb_parsers",
       "runtime": "volleyball.lovb_runtime",
-      "wrappers": "volleyball.lovb"
+      "wrappers": "volleyball.lovb",
+      "namespace": "volleyball",
+      "label": "League One Volleyball site",
+      "home": "https://www.lovb.com",
+      "source": "lovb",
+      "sport": "volleyball",
+      "note": "The terms bar robots (runtime only)"
     },
     "mlv": {
       "parsers": "volleyball.mlv_parsers",
       "runtime": "volleyball.mlv_runtime",
-      "wrappers": "volleyball.mlv"
+      "wrappers": "volleyball.mlv",
+      "namespace": "volleyball",
+      "label": "Major League Volleyball site API",
+      "home": "https://mlvb.com",
+      "source": "mlv",
+      "sport": "volleyball",
+      "note": "The terms bar robots (runtime only)"
     },
     "ncaa_gql": {
       "parsers": "providers.ncaa_gql.ncaa_gql_parsers",
       "runtime": "providers.ncaa_gql.ncaa_gql_runtime",
-      "wrappers": "providers.ncaa_gql.ncaa_gql"
+      "wrappers": "providers.ncaa_gql.ncaa_gql",
+      "namespace": "ncaa_gql",
+      "label": "NCAA.com scoreboard GraphQL",
+      "home": "https://www.ncaa.com/scoreboard",
+      "source": "ncaa_gql",
+      "note": "Undocumented gateway behind ncaa.com"
     },
     "lpga": {
       "parsers": "golf.lpga_parsers",
       "runtime": "golf.lpga_runtime",
-      "wrappers": "golf.lpga"
+      "wrappers": "golf.lpga",
+      "namespace": "golf",
+      "label": "LPGA and Epson Tour site data",
+      "home": "https://www.lpga.com",
+      "source": "lpga",
+      "sport": "golf",
+      "note": "Undocumented routes behind lpga.com and epsontour.com"
     },
     "dpworld": {
       "parsers": "golf.dpworld_parsers",
       "runtime": "golf.dpworld_runtime",
-      "wrappers": "golf.dpworld"
+      "wrappers": "golf.dpworld",
+      "namespace": "golf",
+      "label": "DP World Tour page data",
+      "home": "https://www.europeantour.com/dpworld-tour/",
+      "source": "dpworld",
+      "sport": "golf",
+      "note": "The data its own pages carry"
     },
     "wagr": {
       "parsers": "golf.wagr_parsers",
       "runtime": "golf.wagr_runtime",
-      "wrappers": "golf.wagr"
+      "wrappers": "golf.wagr",
+      "namespace": "golf",
+      "label": "World Amateur Golf Ranking",
+      "home": "https://www.wagr.com",
+      "source": "wagr",
+      "sport": "golf",
+      "note": "Undocumented API and event pages behind wagr.com; credit The R&A and the USGA"
     },
     "let": {
       "parsers": "golf.let_parsers",
       "runtime": "golf.let_runtime",
-      "wrappers": "golf.let"
+      "wrappers": "golf.let",
+      "namespace": "golf",
+      "label": "Ladies European Tour",
+      "home": "https://ladieseuropeantour.com",
+      "source": "let",
+      "sport": "golf",
+      "note": "Undocumented data files behind ladieseuropeantour.com"
     },
     "wta": {
       "parsers": "tennis.wta_parsers",
       "runtime": "tennis.wta_runtime",
-      "wrappers": "tennis.wta"
+      "wrappers": "tennis.wta",
+      "namespace": "tennis",
+      "label": "WTA API",
+      "home": "https://www.wtatennis.com",
+      "source": "wta",
+      "sport": "tennis",
+      "note": "Undocumented API behind wtatennis.com"
     },
     "wpbl": {
       "parsers": "baseball.wpbl.wpbl_parsers",
       "runtime": "baseball.wpbl.wpbl_runtime",
-      "wrappers": "baseball.wpbl.wpbl"
+      "wrappers": "baseball.wpbl.wpbl",
+      "namespace": "wpbl",
+      "label": "Women's Pro Baseball League stats feed",
+      "home": "https://www.womensprobaseballleague.com",
+      "source": "wpbl",
+      "sport": "baseball",
+      "note": "Undocumented feed behind womensprobaseballleague.com"
     },
     "ausl": {
       "parsers": "baseball.ausl.ausl_parsers",
       "runtime": "baseball.ausl.ausl_runtime",
-      "wrappers": "baseball.ausl.ausl"
+      "wrappers": "baseball.ausl.ausl",
+      "namespace": "ausl",
+      "label": "AUSL site",
+      "home": "https://theausl.com",
+      "source": "ausl",
+      "sport": "baseball",
+      "note": "The terms bar robots (runtime only)"
     },
     "unrivaled": {
       "parsers": "basketball.unrivaled.unrivaled_parsers",
       "runtime": "basketball.unrivaled.unrivaled_runtime",
-      "wrappers": "basketball.unrivaled.unrivaled"
+      "wrappers": "basketball.unrivaled.unrivaled",
+      "namespace": "unrivaled",
+      "label": "Unrivaled page data",
+      "home": "https://www.unrivaled.basketball",
+      "source": "unrivaled",
+      "sport": "basketball",
+      "note": "The data its own pages carry"
     },
     "nll": {
       "parsers": "lacrosse.nll_parsers",
       "runtime": "lacrosse.nll_runtime",
-      "wrappers": "lacrosse.nll"
+      "wrappers": "lacrosse.nll",
+      "namespace": "lacrosse",
+      "label": "National Lacrosse League stats feed",
+      "home": "https://www.nll.com",
+      "source": "nll",
+      "sport": "lacrosse",
+      "note": "Undocumented feed behind nll.com"
     },
     "cricsheet": {
       "parsers": "cricket.cricsheet_parsers",
       "runtime": "cricket.cricsheet_runtime",
-      "wrappers": "cricket.cricsheet"
+      "wrappers": "cricket.cricsheet",
+      "namespace": "cricket",
+      "label": "Cricsheet",
+      "home": "https://cricsheet.org",
+      "source": "cricsheet",
+      "sport": "cricket",
+      "note": "Open data under ODC-BY 1.0; credit Cricsheet"
     },
     "ufa": {
       "parsers": "ultimate.ufa_parsers",
       "runtime": "ultimate.ufa_runtime",
-      "wrappers": "ultimate.ufa"
+      "wrappers": "ultimate.ufa",
+      "namespace": "ultimate",
+      "label": "UFA stats API",
+      "home": "https://docs.ufastats.com/",
+      "source": "ufa",
+      "sport": "ultimate"
     },
     "world_aquatics": {
       "parsers": "aquatics.world_aquatics_parsers",
       "runtime": "aquatics.world_aquatics_runtime",
-      "wrappers": "aquatics.world_aquatics"
+      "wrappers": "aquatics.world_aquatics",
+      "namespace": "aquatics",
+      "label": "World Aquatics site API",
+      "home": "https://www.worldaquatics.com",
+      "source": "world_aquatics",
+      "sport": "aquatics",
+      "note": "The terms bar robots (runtime only)"
     },
     "sihf_api_web": {
       "parsers": "hockey.sihf.sihf_api_web_parsers",
       "runtime": "hockey.sihf.sihf_runtime",
-      "wrappers": "hockey.sihf.sihf_api_web"
+      "wrappers": "hockey.sihf.sihf_api_web",
+      "namespace": "sihf",
+      "label": "SIHF statistics API",
+      "home": "https://data.sihf.ch",
+      "source": "sihf",
+      "sport": "hockey"
     },
     "del_esports": {
       "parsers": "hockey.esports_parsers",
       "runtime": "hockey.esports_runtime",
-      "wrappers": "hockey.del_.del_esports"
+      "wrappers": "hockey.del_.del_esports",
+      "namespace": "del",
+      "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+      "home": "https://s3.eu-west-1.amazonaws.com",
+      "source": "esports_hokejovyzapis",
+      "sport": "hockey"
     },
     "icehl_esports": {
       "parsers": "hockey.esports_parsers",
       "runtime": "hockey.esports_runtime",
-      "wrappers": "hockey.icehl.icehl_esports"
+      "wrappers": "hockey.icehl.icehl_esports",
+      "namespace": "icehl",
+      "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+      "home": "https://s3.eu-west-1.amazonaws.com",
+      "source": "esports_hokejovyzapis",
+      "sport": "hockey"
     },
     "eihl_esports": {
       "parsers": "hockey.esports_parsers",
       "runtime": "hockey.esports_runtime",
-      "wrappers": "hockey.eihl.eihl_esports"
+      "wrappers": "hockey.eihl.eihl_esports",
+      "namespace": "eihl",
+      "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+      "home": "https://s3.eu-west-1.amazonaws.com",
+      "source": "esports_hokejovyzapis",
+      "sport": "hockey"
     },
     "metal_esports": {
       "parsers": "hockey.esports_parsers",
       "runtime": "hockey.esports_runtime",
-      "wrappers": "hockey.metal.metal_esports"
+      "wrappers": "hockey.metal.metal_esports",
+      "namespace": "metal",
+      "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+      "home": "https://s3.eu-west-1.amazonaws.com",
+      "source": "esports_hokejovyzapis",
+      "sport": "hockey"
     },
     "elh": {
       "parsers": "hockey.elh.elh_parsers",
       "runtime": "hockey.elh.elh_runtime",
-      "wrappers": "hockey.elh.elh"
+      "wrappers": "hockey.elh.elh",
+      "namespace": "elh",
+      "label": "hokej.cz (Czech Extraliga)",
+      "home": "https://www.hokej.cz",
+      "source": "hokej_cz",
+      "sport": "hockey"
     },
     "liiga": {
       "parsers": "hockey.liiga.liiga_parsers",
       "runtime": "hockey.liiga.liiga_runtime",
-      "wrappers": "hockey.liiga.liiga"
+      "wrappers": "hockey.liiga.liiga",
+      "namespace": "liiga",
+      "label": "Liiga API",
+      "home": "https://liiga.fi",
+      "source": "liiga",
+      "sport": "hockey"
     },
     "shl": {
       "parsers": "hockey.shl.shl_parsers",
       "runtime": "hockey.shl.shl_runtime",
-      "wrappers": "hockey.shl.shl"
+      "wrappers": "hockey.shl.shl",
+      "namespace": "shl",
+      "label": "SHL site API",
+      "home": "https://www.shl.se",
+      "source": "shl",
+      "sport": "hockey"
     },
     "ha": {
       "parsers": "hockey.ha.ha_parsers",
       "runtime": "hockey.ha.ha_runtime",
-      "wrappers": "hockey.ha.ha"
+      "wrappers": "hockey.ha.ha",
+      "namespace": "ha",
+      "label": "HockeyAllsvenskan site API",
+      "home": "https://hockeyallsvenskan.se",
+      "source": "hockeyallsvenskan",
+      "sport": "hockey"
     },
     "nationalleague": {
       "parsers": "hockey.nl.nationalleague_parsers",
       "runtime": "hockey.nl.nationalleague_runtime",
-      "wrappers": "hockey.nl.nationalleague"
+      "wrappers": "hockey.nl.nationalleague",
+      "namespace": "nl",
+      "label": "National League app API",
+      "home": "https://www.nationalleague.ch",
+      "source": "nationalleague",
+      "sport": "hockey"
     },
     "magnus": {
       "parsers": "hockey.magnus.magnus_parsers",
       "runtime": "hockey.magnus.magnus_runtime",
-      "wrappers": "hockey.magnus.magnus"
+      "wrappers": "hockey.magnus.magnus",
+      "namespace": "magnus",
+      "label": "Ligue Magnus",
+      "home": "https://liguemagnus.com",
+      "source": "ligue_magnus",
+      "sport": "hockey"
     },
     "khl_rest": {
       "parsers": "hockey.khl.khl_rest_parsers",
       "runtime": "hockey.khl.khl_runtime",
-      "wrappers": "hockey.khl.khl_rest"
+      "wrappers": "hockey.khl.khl_rest",
+      "namespace": "khl",
+      "label": "KHL (site REST + webcaster API)",
+      "home": "https://www.khl.ru",
+      "source": "khl",
+      "sport": "hockey"
     },
     "khl_webcaster": {
       "parsers": "hockey.khl.khl_webcaster_parsers",
       "runtime": "hockey.khl.khl_webcaster_runtime",
-      "wrappers": "hockey.khl.khl_webcaster"
+      "wrappers": "hockey.khl.khl_webcaster",
+      "namespace": "khl",
+      "label": "KHL (site REST + webcaster API)",
+      "home": "https://www.khl.ru",
+      "source": "khl",
+      "sport": "hockey"
     },
     "vhl": {
       "parsers": "hockey.vhl.vhl_parsers",
       "runtime": "hockey.vhl.vhl_runtime",
-      "wrappers": "hockey.vhl.vhl"
+      "wrappers": "hockey.vhl.vhl",
+      "namespace": "vhl",
+      "label": "VHL",
+      "home": "https://www.vhlru.ru",
+      "source": "vhl",
+      "sport": "hockey"
     },
     "scb": {
       "parsers": "basketball.scb.scb_parsers",
       "runtime": "basketball.scb.scb_runtime",
-      "wrappers": "basketball.scb.scb"
+      "wrappers": "basketball.scb.scb",
+      "namespace": "scb",
+      "label": "SCB basketball API (BBL, DBBL)",
+      "home": "https://www.easycredit-bbl.de",
+      "source": "scb",
+      "sport": "basketball"
     },
     "legabasket": {
       "parsers": "basketball.lba.lba_parsers",
       "runtime": "basketball.lba.lba_runtime",
-      "wrappers": "basketball.lba.legabasket"
+      "wrappers": "basketball.lba.legabasket",
+      "namespace": "lba",
+      "label": "Lega Basket Serie A",
+      "home": "https://www.legabasket.it",
+      "source": "legabasket",
+      "sport": "basketball"
     },
     "lnp": {
       "parsers": "basketball.lnp.lnp_parsers",
       "runtime": "basketball.lnp.lnp_runtime",
-      "wrappers": "basketball.lnp.lnp"
+      "wrappers": "basketball.lnp.lnp",
+      "namespace": "lnp",
+      "label": "LNP (Italy, Serie A2)",
+      "home": "https://www.legapallacanestro.com",
+      "source": "lnp",
+      "sport": "basketball"
     },
     "acb": {
       "parsers": "basketball.acb.acb_parsers",
       "runtime": "basketball.acb.acb_runtime",
-      "wrappers": "basketball.acb.acb"
+      "wrappers": "basketball.acb.acb",
+      "namespace": "acb",
+      "label": "ACB (Liga Endesa)",
+      "home": "https://www.acb.com",
+      "source": "acb",
+      "sport": "basketball"
     },
     "ibba": {
       "parsers": "basketball.ibba.ibba_parsers",
       "runtime": "basketball.ibba.ibba_runtime",
-      "wrappers": "basketball.ibba.ibba"
+      "wrappers": "basketball.ibba.ibba",
+      "namespace": "ibba",
+      "label": "IBBA (Israeli Premier League) and Segev Stats",
+      "home": "https://basket.co.il",
+      "source": "ibba",
+      "sport": "basketball"
     },
     "ibba_segev": {
       "parsers": "basketball.ibba.ibba_segev_parsers",
       "runtime": "basketball.ibba.ibba_segev_runtime",
-      "wrappers": "basketball.ibba.ibba_segev"
+      "wrappers": "basketball.ibba.ibba_segev",
+      "namespace": "ibba",
+      "label": "IBBA (Israeli Premier League) and Segev Stats",
+      "home": "https://basket.co.il",
+      "source": "ibba",
+      "sport": "basketball"
     },
     "vtb_infobasket": {
       "parsers": "basketball.vtb.vtb_infobasket_parsers",
       "runtime": "basketball.vtb.vtb_infobasket_runtime",
-      "wrappers": "basketball.vtb.vtb_infobasket"
+      "wrappers": "basketball.vtb.vtb_infobasket",
+      "namespace": "vtb",
+      "label": "VTB United League",
+      "home": "https://www.vtb-league.com",
+      "source": "vtb",
+      "sport": "basketball"
     },
     "vtb_league": {
       "parsers": "basketball.vtb.vtb_league_parsers",
       "runtime": "basketball.vtb.vtb_league_runtime",
-      "wrappers": "basketball.vtb.vtb_league"
+      "wrappers": "basketball.vtb.vtb_league",
+      "namespace": "vtb",
+      "label": "VTB United League",
+      "home": "https://www.vtb-league.com",
+      "source": "vtb",
+      "sport": "basketball"
     },
     "kls": {
       "parsers": "basketball.kls.kls_parsers",
       "runtime": "basketball.kls.kls_runtime",
-      "wrappers": "basketball.kls.kls"
+      "wrappers": "basketball.kls.kls",
+      "namespace": "kls",
+      "label": "Košarkaška liga Srbije (Serbia)",
+      "home": "https://kss-live.com",
+      "source": "kls",
+      "sport": "basketball"
     },
     "kzs": {
       "parsers": "basketball.kzs.kzs_parsers",
       "runtime": "basketball.kzs.kzs_runtime",
-      "wrappers": "basketball.kzs.kzs"
+      "wrappers": "basketball.kzs.kzs",
+      "namespace": "kzs",
+      "label": "KZS (Basketball Federation of Slovenia)",
+      "home": "https://api.kzs.si",
+      "source": "kzs",
+      "sport": "basketball"
     },
     "lkl": {
       "parsers": "basketball.lkl.lkl_parsers",
       "runtime": "basketball.lkl.lkl_runtime",
-      "wrappers": "basketball.lkl.lkl"
+      "wrappers": "basketball.lkl.lkl",
+      "namespace": "lkl",
+      "label": "LKL (Lithuania)",
+      "home": "https://lkl.lt",
+      "source": "lkl",
+      "sport": "basketball"
     },
     "tbf": {
       "parsers": "basketball.tbf.tbf_parsers",
       "runtime": "basketball.tbf.tbf_runtime",
-      "wrappers": "basketball.tbf.tbf"
+      "wrappers": "basketball.tbf.tbf",
+      "namespace": "tbf",
+      "label": "TBF app API (BSL, TBL, KBSL)",
+      "home": "https://miniappapi.tbf.org.tr",
+      "source": "tbf",
+      "sport": "basketball"
     },
     "plk": {
       "parsers": "basketball.plk.plk_parsers",
       "runtime": "basketball.plk.plk_runtime",
-      "wrappers": "basketball.plk.plk"
+      "wrappers": "basketball.plk.plk",
+      "namespace": "plk",
+      "label": "PLK (Polish Basketball League)",
+      "home": "https://plk.pl",
+      "source": "plk",
+      "sport": "basketball"
     },
     "hunbasket": {
       "parsers": "basketball.hunbasket.hunbasket_parsers",
       "runtime": "basketball.hunbasket.hunbasket_runtime",
-      "wrappers": "basketball.hunbasket.hunbasket"
+      "wrappers": "basketball.hunbasket.hunbasket",
+      "namespace": "hunbasket",
+      "label": "Hunbasket",
+      "home": "https://hunbasket.hu",
+      "source": "hunbasket",
+      "sport": "basketball"
     },
     "proa": {
       "parsers": "basketball.proa.proa_parsers",
       "runtime": "basketball.proa.proa_runtime",
-      "wrappers": "basketball.proa.proa"
+      "wrappers": "basketball.proa.proa",
+      "namespace": "proa",
+      "label": "BARMER 2. Basketball Bundesliga ProA (Germany)",
+      "home": "https://www.2basketballbundesliga.de",
+      "source": "proa",
+      "sport": "basketball"
     },
     "aba": {
       "parsers": "basketball.aba.aba_parsers",
       "runtime": "basketball.aba.aba_runtime",
-      "wrappers": "basketball.aba.aba"
+      "wrappers": "basketball.aba.aba",
+      "namespace": "aba",
+      "label": "ABA League",
+      "home": "https://www.aba-liga.com",
+      "source": "aba_liga",
+      "sport": "basketball"
     },
     "sportpress": {
       "parsers": "basketball.bnxt.bnxt_parsers",
       "runtime": "basketball.bnxt.bnxt_runtime",
-      "wrappers": "basketball.bnxt.sportpress"
+      "wrappers": "basketball.bnxt.sportpress",
+      "namespace": "bnxt",
+      "label": "BNXT League (Sportpress)",
+      "home": "https://bnxt.sportpress.info",
+      "source": "sportpress",
+      "sport": "basketball"
     },
     "sportality": {
       "parsers": "basketball.dbl.sportality_parsers",
       "runtime": "basketball.dbl.sportality_runtime",
-      "wrappers": "basketball.dbl.sportality"
+      "wrappers": "basketball.dbl.sportality",
+      "namespace": "dbl",
+      "label": "Basketligaen (Denmark, Sportality)",
+      "home": "https://www.basketligaen.dk",
+      "source": "sportality",
+      "sport": "basketball"
     },
     "wjbl": {
       "parsers": "basketball.wjbl.wjbl_parsers",
       "runtime": "basketball.wjbl.wjbl_runtime",
-      "wrappers": "basketball.wjbl.wjbl"
+      "wrappers": "basketball.wjbl.wjbl",
+      "namespace": "wjbl",
+      "label": "W League (Japan)",
+      "home": "https://www.wjbl.org",
+      "source": "wjbl",
+      "sport": "basketball"
     },
     "kbl": {
       "parsers": "basketball.kbl.kbl_parsers",
       "runtime": "basketball.kbl.kbl_runtime",
-      "wrappers": "basketball.kbl.kbl"
+      "wrappers": "basketball.kbl.kbl",
+      "namespace": "kbl",
+      "label": "KBL (Korea)",
+      "home": "https://www.kbl.or.kr",
+      "source": "kbl",
+      "sport": "basketball"
     },
     "bleague": {
       "parsers": "basketball.bleague.bleague_parsers",
       "runtime": "basketball.bleague.bleague_runtime",
-      "wrappers": "basketball.bleague.bleague"
+      "wrappers": "basketball.bleague.bleague",
+      "namespace": "bleague",
+      "label": "B.LEAGUE (Japan)",
+      "home": "https://www.bleague.jp",
+      "source": "bleague",
+      "sport": "basketball"
     },
     "easl": {
       "parsers": "basketball.easl.easl_parsers",
       "runtime": "basketball.easl.easl_runtime",
-      "wrappers": "basketball.easl.easl"
+      "wrappers": "basketball.easl.easl",
+      "namespace": "easl",
+      "label": "EASL (third-party sync server over Sportradar DataCore)",
+      "home": "https://www.easl.basketball",
+      "source": "easl",
+      "sport": "basketball"
     },
     "tpbl": {
       "parsers": "basketball.tpbl.tpbl_parsers",
       "runtime": "basketball.tpbl.tpbl_runtime",
-      "wrappers": "basketball.tpbl.tpbl"
+      "wrappers": "basketball.tpbl.tpbl",
+      "namespace": "tpbl",
+      "label": "TPBL (Taiwan)",
+      "home": "https://tpbl.basketball",
+      "source": "tpbl",
+      "sport": "basketball"
     },
     "pleague": {
       "parsers": "basketball.plg.pleague_parsers",
       "runtime": "basketball.plg.pleague_runtime",
-      "wrappers": "basketball.plg.pleague"
+      "wrappers": "basketball.plg.pleague",
+      "namespace": "plg",
+      "label": "P. LEAGUE+ (Taiwan) and Preciser",
+      "home": "https://pleagueofficial.com",
+      "source": "pleague",
+      "sport": "basketball"
     },
     "pleague_preciser": {
       "parsers": "basketball.plg.pleague_preciser_parsers",
       "runtime": "basketball.plg.pleague_preciser_runtime",
-      "wrappers": "basketball.plg.pleague_preciser"
+      "wrappers": "basketball.plg.pleague_preciser",
+      "namespace": "plg",
+      "label": "P. LEAGUE+ (Taiwan) and Preciser",
+      "home": "https://pleagueofficial.com",
+      "source": "pleague",
+      "sport": "basketball"
     },
     "cba": {
       "parsers": "basketball.cba.cba_parsers",
       "runtime": "basketball.cba.cba_runtime",
-      "wrappers": "basketball.cba.cba"
+      "wrappers": "basketball.cba.cba",
+      "namespace": "cba",
+      "label": "CBA data API (China)",
+      "home": "https://www.cbaleague.com",
+      "source": "cba",
+      "sport": "basketball"
     }
   },
   "override": [

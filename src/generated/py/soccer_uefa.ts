@@ -65,3 +65,5 @@ export function uefa_teams(competition_id: unknown = null, season_year: unknown 
   return raw;
 }
 $.sig(uefa_teams, "competition_id,season_year,limit,offset,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"uefa_team_statistics": ["match_id"]};

@@ -83,3 +83,5 @@ export function kalshi_trades(limit: unknown = null, ticker: unknown = null, cur
   return raw;
 }
 $.sig(kalshi_trades, "limit,ticker,cursor,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"kalshi_event": ["event_ticker"], "kalshi_market": ["ticker"], "kalshi_orderbook": ["ticker"], "kalshi_series": ["series_ticker"]};

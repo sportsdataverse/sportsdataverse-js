@@ -74,3 +74,5 @@ export function afl_venues(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(afl_venues, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"afl_rounds": ["comp_season_id"], "afl_ladder": ["comp_season_id"], "afl_matches": ["comp_season_id"], "afl_teams": ["comp_season_id"], "afl_squad": ["team_id", "comp_season_id"]};

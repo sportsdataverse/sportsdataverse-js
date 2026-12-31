@@ -38,3 +38,5 @@ export function open_boxing_champions(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(open_boxing_champions, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {};

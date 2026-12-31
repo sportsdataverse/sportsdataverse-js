@@ -38,3 +38,5 @@ export function champion_data_score_flow(competition_id: unknown, match_id: unkn
   return raw;
 }
 $.sig(champion_data_score_flow, "competition_id,match_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"champion_data_fixture": ["competition_id"], "champion_data_player_stats": ["competition_id", "match_id"], "champion_data_score_flow": ["competition_id", "match_id"]};

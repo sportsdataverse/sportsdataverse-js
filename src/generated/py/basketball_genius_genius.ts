@@ -101,3 +101,5 @@ export function genius_widget_games(widget_key: unknown, kwargs: unknown = $.dic
   return raw;
 }
 $.sig(genius_widget_games, "widget_key,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"genius_game": ["match_id"], "genius_team_box": ["match_id"], "genius_player_box": ["match_id"], "genius_pbp": ["match_id"], "genius_shots": ["match_id"], "genius_competition_games": ["comp_id"], "genius_match_competition": ["org", "match_id"], "genius_competitions": ["org"], "genius_schedule": ["org", "comp_id"], "genius_schedule_embed": ["org", "comp_id"], "genius_widget_games": ["widget_key"]};

@@ -101,3 +101,5 @@ export function magnus_teams(phase_id: unknown, kwargs: unknown = $.dict_()): un
   return raw;
 }
 $.sig(magnus_teams, "phase_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"magnus_game": ["game_id"], "magnus_lineups": ["game_id"], "magnus_pbp": ["game_id"], "magnus_phases": ["season"], "magnus_round_games": ["phase_id", "round"], "magnus_rounds": ["phase_id"], "magnus_schedule": ["season"], "magnus_shootout": ["game_id"], "magnus_standings": ["phase_id"], "magnus_teams": ["phase_id"]};

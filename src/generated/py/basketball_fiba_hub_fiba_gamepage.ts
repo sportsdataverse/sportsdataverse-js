@@ -68,3 +68,5 @@ export function fiba_gamepage_shots(game_id: unknown, comp: unknown, kwargs: unk
   return raw;
 }
 $.sig(fiba_gamepage_shots, "game_id,comp,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"fiba_gamepage_box_players": ["game_id", "comp"], "fiba_gamepage_box_teams": ["game_id", "comp"], "fiba_gamepage_lineup": ["game_id", "comp"], "fiba_gamepage_pbp": ["game_id", "comp"], "fiba_gamepage_period_scores": ["game_id", "comp"], "fiba_gamepage_shots": ["game_id", "comp"]};

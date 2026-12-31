@@ -392,3 +392,5 @@ export function pgatour_university_points(season: unknown = null, week: unknown 
   return raw;
 }
 $.sig(pgatour_university_points, "season,week,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"pgatour_leaderboard": ["tournament_id"], "pgatour_scorecard": ["tournament_id", "player_id"], "pgatour_tee_times": ["tournament_id"], "pgatour_player": ["player_id"], "pgatour_stat_details": ["stat_id"], "pgatour_shot_details": ["tournament_id", "player_id", "round"], "pgatour_tournaments": ["tournament_ids"], "pgatour_past_champions": ["tournament_id"], "pgatour_hole_by_hole": ["tournament_id"], "pgatour_leaderboard_stats": ["tournament_id"], "pgatour_field": ["tournament_id"], "pgatour_past_results": ["tournament_id"], "pgatour_course_stats": ["tournament_id"], "pgatour_hole_details": ["tournament_id", "course_id", "hole"], "pgatour_scorecard_stats": ["tournament_id", "player_id"], "pgatour_player_results": ["player_id"]};

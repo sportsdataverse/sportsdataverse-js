@@ -74,3 +74,5 @@ export function plk_shots(game_id: unknown, kwargs: unknown = $.dict_()): unknow
   return raw;
 }
 $.sig(plk_shots, "game_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"plk_games": ["season"], "plk_standings": ["season"], "plk_players": ["season"], "plk_game": ["game_id"], "plk_box_players": ["game_id"], "plk_box_teams": ["game_id"], "plk_pbp": ["game_id"], "plk_shots": ["game_id"]};

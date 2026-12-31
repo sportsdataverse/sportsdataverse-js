@@ -86,3 +86,5 @@ export function motogp_live_timing(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(motogp_live_timing, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"motogp_categories": ["season_id"], "motogp_events": ["season_id"], "motogp_sessions": ["event_id", "category_id"], "motogp_session_results": ["session_id"], "motogp_grid": ["event_id", "category_id"], "motogp_standings": ["season_id", "category_id"]};

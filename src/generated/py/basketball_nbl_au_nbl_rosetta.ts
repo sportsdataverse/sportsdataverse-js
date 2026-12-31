@@ -254,3 +254,5 @@ export function nbl_rosetta_next_matches(season: unknown, org: unknown = "nbl", 
   return raw;
 }
 $.sig(nbl_rosetta_next_matches, "season,org,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"nbl_rosetta_matches": ["season"], "nbl_rosetta_match_by_id": ["match_id"], "nbl_rosetta_match": ["match_id"], "nbl_rosetta_match_player_box": ["match_id"], "nbl_rosetta_match_team_box": ["match_id"], "nbl_rosetta_match_player_period_box": ["match_id"], "nbl_rosetta_match_pbp": ["match_id"], "nbl_rosetta_standings": ["season"], "nbl_rosetta_players": ["season"], "nbl_rosetta_team_players": ["team_id", "season"], "nbl_rosetta_outcomes": ["season"], "nbl_rosetta_player_game_log": ["player_id", "season"], "nbl_rosetta_player_stats": ["player_id"], "nbl_rosetta_stats_leaders": ["season_id"], "nbl_rosetta_team_stats_leaders": ["season_id", "team_code"], "nbl_rosetta_team_stats": ["season"], "nbl_rosetta_next_match": ["season"], "nbl_rosetta_next_match_team": ["team_code", "season"], "nbl_rosetta_next_matches": ["season"]};

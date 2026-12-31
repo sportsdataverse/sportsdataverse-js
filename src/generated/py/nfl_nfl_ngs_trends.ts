@@ -131,3 +131,5 @@ export function nfl_ngs_trends_insights(season: unknown = null, team_id: unknown
   return raw;
 }
 $.sig(nfl_ngs_trends_insights, "season,team_id,headers,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"nfl_ngs_trends_metric_teams": ["metric"], "nfl_ngs_trends_team_metric_history": ["metric", "team_id"], "nfl_ngs_trends_team_season": ["team_id"], "nfl_ngs_trends_team_tendencies": ["team_id"], "nfl_ngs_trends_similar_teams": ["team_id"], "nfl_ngs_trends_team_games": ["team_id"], "nfl_ngs_trends_team_timeline": ["team_id"]};

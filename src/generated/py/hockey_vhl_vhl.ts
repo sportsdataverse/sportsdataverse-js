@@ -146,3 +146,5 @@ export function vhl_roster(team_page_id: unknown, kwargs: unknown = $.dict_()): 
   return raw;
 }
 $.sig(vhl_roster, "team_page_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"vhl_schedule": ["season"], "vhl_game_info": ["season", "game_id"], "vhl_goals": ["season", "game_id"], "vhl_penalties": ["season", "game_id"], "vhl_player_box": ["season", "game_id"], "vhl_goalie_box": ["season", "game_id"], "vhl_pbp": ["game_id", "season"], "vhl_standings": ["season"], "vhl_skater_stats": ["season"], "vhl_goalie_stats": ["season"], "vhl_player": ["player_id"], "vhl_player_career": ["player_id"], "vhl_roster": ["team_page_id"]};

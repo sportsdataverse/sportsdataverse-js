@@ -128,3 +128,5 @@ export function hunbasket_player_career(season: unknown, player_id: unknown, lea
   return raw;
 }
 $.sig(hunbasket_player_career, "season,player_id,league,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"hunbasket_stages": ["season"], "hunbasket_schedule": ["season"], "hunbasket_standings": ["season"], "hunbasket_game": ["season", "game_code"], "hunbasket_periods": ["season", "game_code"], "hunbasket_box_players": ["season", "game_code"], "hunbasket_box_teams": ["season", "game_code"], "hunbasket_pbp": ["season", "game_code"], "hunbasket_shots": ["season", "game_code"], "hunbasket_roster": ["season", "team_id"], "hunbasket_player": ["season", "player_id"], "hunbasket_player_career": ["season", "player_id"]};

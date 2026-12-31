@@ -74,3 +74,5 @@ export function lovb_roster(team: unknown, kwargs: unknown = $.dict_()): unknown
   return raw;
 }
 $.sig(lovb_roster, "team,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"lovb_schedule": ["season"], "lovb_standings": ["season"], "lovb_team_stats": ["season"], "lovb_player_stats": ["season"], "lovb_player_totals": ["season"], "lovb_player_match_stats": ["season", "match"], "lovb_team_match_stats": ["season", "match"], "lovb_roster": ["team"]};

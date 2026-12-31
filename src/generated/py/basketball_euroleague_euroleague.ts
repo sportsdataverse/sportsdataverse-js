@@ -146,3 +146,5 @@ export function euroleague_team_stats(competition_code: unknown, mode: unknown =
   return raw;
 }
 $.sig(euroleague_team_stats, "competition_code,mode,season_mode,season_code,statistic_mode,limit,offset,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"euroleague_clubs": ["competition_code", "season_code"], "euroleague_game_boxscore": ["game_code", "season_code"], "euroleague_game_header": ["game_code", "season_code"], "euroleague_game_pbp": ["game_code", "season_code"], "euroleague_game_points": ["game_code", "season_code"], "euroleague_game_report": ["competition_code", "season_code", "game_code"], "euroleague_game_stats": ["competition_code", "season_code", "game_code"], "euroleague_games": ["competition_code", "season_code"], "euroleague_people": ["competition_code", "season_code"], "euroleague_player_stats": ["competition_code"], "euroleague_rounds": ["competition_code", "season_code"], "euroleague_seasons": ["competition_code"], "euroleague_standings": ["competition_code", "season_code", "round"], "euroleague_team_stats": ["competition_code"]};

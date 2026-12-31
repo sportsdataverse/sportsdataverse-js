@@ -125,3 +125,5 @@ export function khl_webcaster_teams(season: unknown = null, stage: unknown = "re
   return raw;
 }
 $.sig(khl_webcaster_teams, "season,stage,*,stage_id,locale,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"khl_webcaster_event": ["event_id"], "khl_webcaster_team": ["team_id"]};

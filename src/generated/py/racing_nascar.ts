@@ -155,3 +155,5 @@ export function nascar_tracks(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(nascar_tracks, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"nascar_race_list": ["season"], "nascar_schedule": ["season"], "nascar_race_results": ["season", "race_id"], "nascar_stage_results": ["season", "race_id"], "nascar_cautions": ["season", "race_id"], "nascar_weekend_runs": ["season", "race_id"], "nascar_lap_times": ["season", "race_id"], "nascar_lap_notes": ["season", "race_id"], "nascar_pit_stops": ["race_id"], "nascar_live_feed": ["race_id"], "nascar_lap_averages": ["race_id"], "nascar_loop_stats": ["season", "race_id"], "nascar_driver_points": ["season"], "nascar_owner_points": ["season"], "nascar_manufacturer_points": ["season"]};

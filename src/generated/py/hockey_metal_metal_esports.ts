@@ -80,3 +80,5 @@ export function metal_game_center(match_id: unknown, kwargs: unknown = $.dict_()
   return raw;
 }
 $.sig(metal_game_center, "match_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"metal_schedule": ["season"], "metal_top_scorers": ["season"], "metal_game_info": ["match_id"], "metal_pbp": ["match_id"], "metal_player_box": ["match_id", "team_id"], "metal_goalie_box": ["match_id"], "metal_standings": ["season"], "metal_game_center": ["match_id"]};

@@ -83,3 +83,5 @@ export function nll_match_penalties(match_id: unknown, kwargs: unknown = $.dict_
   return raw;
 }
 $.sig(nll_match_penalties, "match_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"nll_match": ["match_id"], "nll_match_team_stats": ["match_id"], "nll_match_player_stats": ["match_id"], "nll_match_goals": ["match_id"], "nll_match_penalties": ["match_id"]};

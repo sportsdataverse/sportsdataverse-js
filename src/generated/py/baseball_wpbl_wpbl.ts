@@ -137,3 +137,5 @@ export function wpbl_pitches(game_id: unknown, kwargs: unknown = $.dict_()): unk
   return raw;
 }
 $.sig(wpbl_pitches, "game_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"wpbl_standings": ["season_id"], "wpbl_leaders": ["season_id"], "wpbl_roster": ["team_id"], "wpbl_player": ["player_id"], "wpbl_player_stats": ["player_id", "season_id"], "wpbl_team_stats": ["team_id", "season_id"], "wpbl_line_score": ["game_id"], "wpbl_batting": ["game_id"], "wpbl_pitching": ["game_id"], "wpbl_fielding": ["game_id"], "wpbl_play_by_play": ["game_id"], "wpbl_pitches": ["game_id"]};

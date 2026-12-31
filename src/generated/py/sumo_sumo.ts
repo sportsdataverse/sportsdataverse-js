@@ -119,3 +119,5 @@ export function sumo_shikonas(rikishi_id: unknown = null, basho_id: unknown = nu
   return raw;
 }
 $.sig(sumo_shikonas, "rikishi_id,basho_id,limit,skip,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"sumo_rikishi": ["rikishi_id"], "sumo_rikishi_stats": ["rikishi_id"], "sumo_rikishi_matches": ["rikishi_id"], "sumo_head_to_head": ["rikishi_id", "opponent_id"], "sumo_basho": ["basho_id"], "sumo_banzuke": ["basho_id", "division"], "sumo_torikumi": ["basho_id", "division", "day"], "sumo_kimarite_matches": ["kimarite"]};

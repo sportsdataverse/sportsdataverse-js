@@ -38,3 +38,5 @@ export function ufc_fight_stats(fight_id: unknown, kwargs: unknown = $.dict_()):
   return raw;
 }
 $.sig(ufc_fight_stats, "fight_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"ufc_event": ["event_id"], "ufc_fighters": ["event_id"], "ufc_scorecards": ["event_id"], "ufc_fight_stats": ["fight_id"]};

@@ -140,3 +140,5 @@ export function proa_player_games(player_id: unknown, season: unknown, kwargs: u
   return raw;
 }
 $.sig(proa_player_games, "player_id,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"proa_game": ["game_id"], "proa_periods": ["game_id"], "proa_box_players": ["game_id"], "proa_box_teams": ["game_id"], "proa_pbp": ["game_id"], "proa_shots": ["game_id"], "proa_schedule": ["season"], "proa_standings": ["season"], "proa_roster": ["team_id", "season"], "proa_team_players": ["team_id", "season"], "proa_player": ["player_id", "season"], "proa_player_games": ["player_id", "season"]};

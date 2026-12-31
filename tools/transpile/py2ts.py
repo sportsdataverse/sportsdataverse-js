@@ -1261,6 +1261,14 @@ class Emitter:
             self.flush_temps()
             self.lines += tail
         self.flush_temps()
+        if self.mod.name in self.world.wrappers:
+            need = {}
+            for f in body:
+                if isinstance(f, ast.FunctionDef) and not is_overload(f):
+                    a = f.args.posonlyargs + f.args.args
+                    need[f.name] = [x.arg for x in a[: len(a) - len(f.args.defaults)]] + [x.arg for x, d in zip(f.args.kwonlyargs, f.args.kw_defaults) if d is None]
+            self.w("/** The arguments each function cannot do without. */")
+            self.w(f"export const $required: Record<string, string[]> = {json.dumps({k: v for k, v in need.items() if v})};")
         return self.lines
 
     def flush_temps(self):

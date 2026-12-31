@@ -119,3 +119,5 @@ export function let_player_statistics(season: unknown, player_id: unknown, kwarg
   return raw;
 }
 $.sig(let_player_statistics, "season,player_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"let_schedule": ["season"], "let_players": ["season"], "let_tables": ["season"], "let_standings": ["season"], "let_statistics": ["season"], "let_prize_money": ["season", "event_id"], "let_results": ["season", "event_id"], "let_leaderboard": ["season", "event_id"], "let_hole_scores": ["season", "event_id"], "let_tee_times": ["season", "event_id"], "let_player_events": ["season", "player_id"], "let_player_standings": ["season", "player_id"], "let_player_statistics": ["season", "player_id"]};

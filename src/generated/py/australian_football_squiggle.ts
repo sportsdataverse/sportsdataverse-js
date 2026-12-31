@@ -65,3 +65,5 @@ export function squiggle_power_rankings(season: unknown, round: unknown = null, 
   return raw;
 }
 $.sig(squiggle_power_rankings, "season,round,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"squiggle_games": ["season"], "squiggle_tips": ["season"], "squiggle_standings": ["season"], "squiggle_projected_ladder": ["season"], "squiggle_power_rankings": ["season"]};

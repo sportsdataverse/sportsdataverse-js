@@ -118,3 +118,5 @@ export function del_shots(match_id: unknown, kwargs: unknown = $.dict_()): unkno
   return raw;
 }
 $.sig(del_shots, "match_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"del_schedule": ["season"], "del_team_player_stats": ["season", "team_id"], "del_top_scorers": ["season"], "del_faceoffs": ["match_id"], "del_game_info": ["match_id"], "del_pbp": ["match_id"], "del_roster": ["match_id"], "del_shifts": ["match_id"], "del_player_box": ["match_id", "team_id"], "del_goalie_box": ["match_id"], "del_standings": ["season"], "del_shots": ["match_id"]};

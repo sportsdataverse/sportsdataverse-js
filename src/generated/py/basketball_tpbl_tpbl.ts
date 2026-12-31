@@ -155,3 +155,5 @@ export function tpbl_player_games(player_id: unknown, division_id: unknown, kwar
   return raw;
 }
 $.sig(tpbl_player_games, "player_id,division_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"tpbl_divisions": ["season"], "tpbl_teams": ["season"], "tpbl_games": ["season"], "tpbl_standings": ["division_id"], "tpbl_standings_against": ["division_id"], "tpbl_game": ["game_id"], "tpbl_referees": ["game_id"], "tpbl_box_players": ["game_id"], "tpbl_box_player_periods": ["game_id"], "tpbl_box_teams": ["game_id"], "tpbl_box_team_periods": ["game_id"], "tpbl_pbp": ["game_id"], "tpbl_roster": ["division_id", "team_id"], "tpbl_team_shots": ["division_id", "team_id"], "tpbl_player_shots": ["division_id", "player_id"], "tpbl_player_games": ["player_id", "division_id"]};

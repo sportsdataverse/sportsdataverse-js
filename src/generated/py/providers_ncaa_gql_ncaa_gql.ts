@@ -74,3 +74,5 @@ export function ncaa_gql_championship(sport_url: unknown, division: unknown, yea
   return raw;
 }
 $.sig(ncaa_gql_championship, "sport_url,division,year,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"ncaa_gql_schedule_dates": ["sport_code", "division", "season"], "ncaa_gql_scoreboard": ["sport_code", "division", "season"], "ncaa_gql_game": ["contest_id"], "ncaa_gql_boxscore": ["contest_id", "sport_code"], "ncaa_gql_team_stats": ["contest_id", "sport_code"], "ncaa_gql_pbp": ["contest_id", "sport_code"], "ncaa_gql_scoring_summary": ["contest_id"], "ncaa_gql_championship": ["sport_url", "division", "year"]};

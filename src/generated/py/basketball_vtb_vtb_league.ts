@@ -29,3 +29,5 @@ export function vtb_league_matches(league_slug: unknown, season: unknown, kwargs
   return raw;
 }
 $.sig(vtb_league_matches, "league_slug,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"vtb_league_seasons": ["league_slug"], "vtb_league_matches": ["league_slug", "season"]};

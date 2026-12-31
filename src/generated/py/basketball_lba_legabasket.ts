@@ -176,3 +176,5 @@ export function lba_teams_leaderboard(board: unknown, season: unknown = null, kw
   return raw;
 }
 $.sig(lba_teams_leaderboard, "board,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"lba_calendar": ["championship_id"], "lba_game": ["game_id"], "lba_box_score": ["game_id"], "lba_team_box_score": ["game_id"], "lba_pbp": ["game_id"], "lba_pbp_legend": ["game_id"], "lba_shots": ["game_id"], "lba_standings": ["championship_id"], "lba_roster": ["team_id"], "lba_roster_coach": ["team_id"], "lba_team_players_stats": ["team_id"], "lba_player": ["player_id"], "lba_player_stats": ["player_id"], "lba_game_log": ["player_id"], "lba_teams_leaderboard": ["board"]};

@@ -101,3 +101,5 @@ export function kls_player_games(season: unknown, phase: unknown, player_id: unk
   return raw;
 }
 $.sig(kls_player_games, "season,phase,player_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"kls_schedule": ["season"], "kls_game": ["game_id"], "kls_periods": ["game_id"], "kls_box_players": ["game_id"], "kls_box_teams": ["game_id"], "kls_pbp": ["game_id"], "kls_standings": ["season"], "kls_team_games": ["season", "phase", "team_id"], "kls_player_season_stats": ["season", "phase", "team_id"], "kls_player_games": ["season", "phase", "player_id"]};

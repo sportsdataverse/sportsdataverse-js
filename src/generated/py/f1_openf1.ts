@@ -164,3 +164,5 @@ export function openf1_location(session_key: unknown, driver_number: unknown, st
   return raw;
 }
 $.sig(openf1_location, "session_key,driver_number,start,end,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"openf1_drivers": ["session_key"], "openf1_session_result": ["session_key"], "openf1_starting_grid": ["session_key"], "openf1_laps": ["session_key"], "openf1_stints": ["session_key"], "openf1_pit_stops": ["session_key"], "openf1_positions": ["session_key"], "openf1_intervals": ["session_key"], "openf1_overtakes": ["session_key"], "openf1_race_control": ["session_key"], "openf1_weather": ["session_key"], "openf1_team_radio": ["session_key"], "openf1_championship_drivers": ["session_key"], "openf1_championship_teams": ["session_key"], "openf1_car_data": ["session_key", "driver_number"], "openf1_location": ["session_key", "driver_number"]};

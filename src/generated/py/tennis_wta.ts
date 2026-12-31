@@ -137,3 +137,5 @@ export function wta_live_matches(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(wta_live_matches, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"wta_players": ["name"], "wta_player": ["player_id"], "wta_player_matches": ["player_id"], "wta_player_season": ["player_id", "year"], "wta_player_ranking_history": ["player_id"], "wta_head_to_head": ["player_id", "opponent_id"], "wta_tournaments": ["from_date", "to_date"], "wta_tournament": ["tournament_id", "year"], "wta_tournament_matches": ["tournament_id", "year"], "wta_match_score": ["tournament_id", "year", "match_id"], "wta_match_stats": ["tournament_id", "year", "match_id"], "wta_tournament_players": ["tournament_id", "year"], "wta_tournament_draw": ["tournament_id", "year"]};

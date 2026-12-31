@@ -289,3 +289,5 @@ export function scb_records_season_averages(league: unknown = "bbl", kwargs: unk
   return raw;
 }
 $.sig(scb_records_season_averages, "league,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"scb_season_players": ["season"], "scb_season_teams": ["season"], "scb_playoff_series": ["season"], "scb_playoff_games": ["season"], "scb_player_statistics": ["season"], "scb_team_statistics": ["season"], "scb_game": ["game_id"], "scb_game_players": ["game_id"], "scb_game_teams": ["game_id"], "scb_game_actions": ["game_id"], "scb_season_player": ["season_player_id"], "scb_team": ["team_id"], "scb_team_seasons": ["team_id"], "scb_records_per_game": ["season"]};

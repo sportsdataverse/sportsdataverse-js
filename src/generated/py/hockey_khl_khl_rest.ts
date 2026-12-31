@@ -228,3 +228,5 @@ export function khl_player_stats(season: unknown = null, stage: unknown = "regul
   return raw;
 }
 $.sig(khl_player_stats, "season,stage,position,club,page,headers,*,tournament_id,per_page,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"khl_roster": ["club_id"], "khl_game_header": ["game_id"], "khl_game_protocol": ["game_id"], "khl_game_info": ["game_id"], "khl_player_box": ["game_id"], "khl_pbp": ["game_id"], "khl_shots": ["game_id"], "khl_player_profile": ["player_id"], "khl_player_career": ["player_id"]};

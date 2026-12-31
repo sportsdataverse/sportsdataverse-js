@@ -101,3 +101,5 @@ export function feb_standings(group: unknown, season: unknown, phase_id: unknown
   return raw;
 }
 $.sig(feb_standings, "group,season,phase_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"feb_game_info": ["game_id"], "feb_period_scores": ["game_id"], "feb_team_stats": ["game_id"], "feb_player_box": ["game_id"], "feb_pbp": ["game_id"], "feb_shots": ["game_id"], "feb_leaders": ["game_id"], "feb_schedule": ["group", "season"], "feb_results": ["group", "season"], "feb_standings": ["group", "season"]};

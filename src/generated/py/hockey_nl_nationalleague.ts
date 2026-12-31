@@ -155,3 +155,5 @@ export function nl_team_info(team_id: unknown, kwargs: unknown = $.dict_()): unk
   return raw;
 }
 $.sig(nl_team_info, "team_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"nl_team_schedule": ["team_id"], "nl_game_overview": ["game_id"], "nl_pbp": ["game_id"], "nl_lineups": ["game_id"], "nl_player_box": ["game_id"], "nl_team_stats": ["game_id"], "nl_shots": ["game_id"], "nl_team_player_stats": ["team_id"], "nl_player_season": ["player_id"], "nl_team_info": ["team_id"]};

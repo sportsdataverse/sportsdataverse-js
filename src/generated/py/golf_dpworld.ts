@@ -38,3 +38,5 @@ export function dpworld_recent_winners(tour: unknown = "dpworld-tour", kwargs: u
   return raw;
 }
 $.sig(dpworld_recent_winners, "tour,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {};

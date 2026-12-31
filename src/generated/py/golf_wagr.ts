@@ -101,3 +101,5 @@ export function wagr_turned_pro(gender: unknown = "men", page: unknown = 1, page
   return raw;
 }
 $.sig(wagr_turned_pro, "gender,page,page_size,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"wagr_event": ["event_id"], "wagr_event_results": ["event_id"], "wagr_player": ["player_id"], "wagr_player_events": ["player_id"], "wagr_player_ranking_history": ["player_id", "first_year", "last_year"]};

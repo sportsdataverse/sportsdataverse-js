@@ -2,9 +2,49 @@
   "_generated": "tools/codegen/generate.mjs — do not edit by hand",
   "_doc": "Returns-table column descriptions filled per family after resolving each cell through tools/codegen/descriptions.mjs (schema text -> manual_column_descriptions.yaml -> r_column_descriptions.yaml). One count per table and league.",
   "families": {
+    "aba": {
+      "filled": 233,
+      "total": 233,
+      "rate": 1
+    },
+    "acb": {
+      "filled": 1134,
+      "total": 1134,
+      "rate": 1
+    },
+    "afl": {
+      "filled": 106,
+      "total": 106,
+      "rate": 1
+    },
     "asa": {
       "filled": 178,
       "total": 178,
+      "rate": 1
+    },
+    "atrium": {
+      "filled": 505,
+      "total": 505,
+      "rate": 1
+    },
+    "ausl": {
+      "filled": 116,
+      "total": 116,
+      "rate": 1
+    },
+    "bleague": {
+      "filled": 387,
+      "total": 387,
+      "rate": 1
+    },
+    "boxerbook": {
+      "filled": 67,
+      "total": 67,
+      "rate": 1
+    },
+    "cba": {
+      "filled": 645,
+      "total": 645,
       "rate": 1
     },
     "cbs": {
@@ -12,14 +52,124 @@
       "total": 186,
       "rate": 0.9946
     },
+    "cebl": {
+      "filled": 260,
+      "total": 260,
+      "rate": 1
+    },
+    "champion_data": {
+      "filled": 43,
+      "total": 43,
+      "rate": 1
+    },
+    "cibacopa": {
+      "filled": 44,
+      "total": 44,
+      "rate": 1
+    },
+    "cricsheet": {
+      "filled": 157,
+      "total": 157,
+      "rate": 1
+    },
+    "del_esports": {
+      "filled": 338,
+      "total": 338,
+      "rate": 1
+    },
+    "dpworld": {
+      "filled": 63,
+      "total": 63,
+      "rate": 1
+    },
+    "easl": {
+      "filled": 899,
+      "total": 899,
+      "rate": 1
+    },
+    "eihl_esports": {
+      "filled": 306,
+      "total": 306,
+      "rate": 1
+    },
+    "elh": {
+      "filled": 156,
+      "total": 156,
+      "rate": 1
+    },
     "espn": {
       "filled": 15315,
       "total": 17761,
       "rate": 0.8623
     },
+    "espn_content": {
+      "filled": 103,
+      "total": 105,
+      "rate": 0.981
+    },
+    "espn_fantasy": {
+      "filled": 210,
+      "total": 210,
+      "rate": 1
+    },
+    "euroleague": {
+      "filled": 644,
+      "total": 644,
+      "rate": 1
+    },
+    "f1": {
+      "filled": 246,
+      "total": 246,
+      "rate": 1
+    },
+    "feb": {
+      "filled": 233,
+      "total": 233,
+      "rate": 1
+    },
+    "fiba_gamepage": {
+      "filled": 163,
+      "total": 163,
+      "rate": 1
+    },
+    "fiba_gdap": {
+      "filled": 993,
+      "total": 993,
+      "rate": 1
+    },
+    "fifa": {
+      "filled": 352,
+      "total": 352,
+      "rate": 1
+    },
+    "fivb": {
+      "filled": 58,
+      "total": 58,
+      "rate": 1
+    },
+    "fleaflicker": {
+      "filled": 192,
+      "total": 192,
+      "rate": 1
+    },
+    "football_data": {
+      "filled": 241,
+      "total": 251,
+      "rate": 0.9602
+    },
     "fox": {
       "filled": 193,
       "total": 193,
+      "rate": 1
+    },
+    "genius": {
+      "filled": 252,
+      "total": 252,
+      "rate": 1
+    },
+    "ha": {
+      "filled": 317,
+      "total": 317,
       "rate": 1
     },
     "hockeytech": {
@@ -27,10 +177,120 @@
       "total": 589,
       "rate": 1
     },
+    "hunbasket": {
+      "filled": 250,
+      "total": 250,
+      "rate": 1
+    },
+    "ibba": {
+      "filled": 278,
+      "total": 278,
+      "rate": 1
+    },
+    "ibba_segev": {
+      "filled": 145,
+      "total": 145,
+      "rate": 1
+    },
+    "icehl_esports": {
+      "filled": 568,
+      "total": 568,
+      "rate": 1
+    },
+    "indycar": {
+      "filled": 71,
+      "total": 71,
+      "rate": 1
+    },
+    "kalshi": {
+      "filled": 139,
+      "total": 157,
+      "rate": 0.8854
+    },
+    "kbl": {
+      "filled": 516,
+      "total": 516,
+      "rate": 1
+    },
+    "khl_rest": {
+      "filled": 382,
+      "total": 384,
+      "rate": 0.9948
+    },
+    "khl_webcaster": {
+      "filled": 345,
+      "total": 356,
+      "rate": 0.9691
+    },
+    "kls": {
+      "filled": 194,
+      "total": 194,
+      "rate": 1
+    },
+    "kzs": {
+      "filled": 624,
+      "total": 624,
+      "rate": 1
+    },
+    "laliganacional": {
+      "filled": 155,
+      "total": 155,
+      "rate": 1
+    },
+    "legabasket": {
+      "filled": 625,
+      "total": 625,
+      "rate": 1
+    },
+    "let": {
+      "filled": 174,
+      "total": 174,
+      "rate": 1
+    },
+    "liiga": {
+      "filled": 766,
+      "total": 766,
+      "rate": 1
+    },
+    "lkl": {
+      "filled": 219,
+      "total": 219,
+      "rate": 1
+    },
+    "lnp": {
+      "filled": 184,
+      "total": 184,
+      "rate": 1
+    },
     "loaders": {
       "filled": 26300,
       "total": 26366,
       "rate": 0.9975
+    },
+    "lovb": {
+      "filled": 286,
+      "total": 286,
+      "rate": 1
+    },
+    "lpga": {
+      "filled": 138,
+      "total": 138,
+      "rate": 1
+    },
+    "magnus": {
+      "filled": 171,
+      "total": 171,
+      "rate": 1
+    },
+    "metal_esports": {
+      "filled": 406,
+      "total": 406,
+      "rate": 1
+    },
+    "mfl": {
+      "filled": 272,
+      "total": 272,
+      "rate": 1
     },
     "mlb": {
       "filled": 1812,
@@ -47,14 +307,54 @@
       "total": 583,
       "rate": 0.9983
     },
+    "mlv": {
+      "filled": 193,
+      "total": 193,
+      "rate": 1
+    },
+    "motogp": {
+      "filled": 123,
+      "total": 123,
+      "rate": 1
+    },
+    "nascar": {
+      "filled": 341,
+      "total": 341,
+      "rate": 1
+    },
+    "nationalleague": {
+      "filled": 1087,
+      "total": 1087,
+      "rate": 1
+    },
     "nba_stats": {
       "filled": 11032,
       "total": 11238,
       "rate": 0.9817
     },
+    "nbagl_stats": {
+      "filled": 9474,
+      "total": 9657,
+      "rate": 0.9811
+    },
+    "nbl_rosetta": {
+      "filled": 927,
+      "total": 927,
+      "rate": 1
+    },
+    "ncaa_gql": {
+      "filled": 124,
+      "total": 124,
+      "rate": 1
+    },
     "nfl_api": {
       "filled": 305,
       "total": 305,
+      "rate": 1
+    },
+    "nfl_ngs_trends": {
+      "filled": 283,
+      "total": 283,
       "rate": 1
     },
     "nfl_pro": {
@@ -82,6 +382,16 @@
       "total": 230,
       "rate": 0.9957
     },
+    "nll": {
+      "filled": 141,
+      "total": 141,
+      "rate": 1
+    },
+    "nrl": {
+      "filled": 161,
+      "total": 161,
+      "rate": 1
+    },
     "nwsl_api": {
       "filled": 295,
       "total": 298,
@@ -97,14 +407,94 @@
       "total": 1088,
       "rate": 1
     },
+    "open_boxing": {
+      "filled": 61,
+      "total": 61,
+      "rate": 1
+    },
+    "openf1": {
+      "filled": 172,
+      "total": 172,
+      "rate": 1
+    },
+    "openligadb": {
+      "filled": 131,
+      "total": 141,
+      "rate": 0.9291
+    },
     "pff_api": {
       "filled": 7994,
       "total": 7994,
       "rate": 1
     },
+    "pgatour": {
+      "filled": 365,
+      "total": 365,
+      "rate": 1
+    },
+    "pleague": {
+      "filled": 248,
+      "total": 248,
+      "rate": 1
+    },
+    "pleague_preciser": {
+      "filled": 88,
+      "total": 88,
+      "rate": 1
+    },
+    "plk": {
+      "filled": 200,
+      "total": 200,
+      "rate": 1
+    },
+    "pll": {
+      "filled": 702,
+      "total": 702,
+      "rate": 1
+    },
+    "polymarket": {
+      "filled": 350,
+      "total": 472,
+      "rate": 0.7415
+    },
+    "proa": {
+      "filled": 244,
+      "total": 244,
+      "rate": 1
+    },
     "recruiting": {
       "filled": 298,
       "total": 298,
+      "rate": 1
+    },
+    "scb": {
+      "filled": 760,
+      "total": 760,
+      "rate": 1
+    },
+    "shl": {
+      "filled": 961,
+      "total": 961,
+      "rate": 1
+    },
+    "sihf_api_web": {
+      "filled": 621,
+      "total": 621,
+      "rate": 1
+    },
+    "sleeper": {
+      "filled": 486,
+      "total": 546,
+      "rate": 0.8901
+    },
+    "sportality": {
+      "filled": 816,
+      "total": 816,
+      "rate": 1
+    },
+    "sportpress": {
+      "filled": 566,
+      "total": 566,
       "rate": 1
     },
     "sports247": {
@@ -117,15 +507,105 @@
       "total": 373,
       "rate": 0.8686
     },
+    "squiggle": {
+      "filled": 85,
+      "total": 85,
+      "rate": 1
+    },
+    "sumo": {
+      "filled": 127,
+      "total": 127,
+      "rate": 1
+    },
+    "tbf": {
+      "filled": 475,
+      "total": 475,
+      "rate": 1
+    },
+    "thesportsdb": {
+      "filled": 459,
+      "total": 486,
+      "rate": 0.9444
+    },
     "torvik": {
       "filled": 228,
       "total": 228,
+      "rate": 1
+    },
+    "tpbl": {
+      "filled": 671,
+      "total": 671,
+      "rate": 1
+    },
+    "uefa": {
+      "filled": 876,
+      "total": 886,
+      "rate": 0.9887
+    },
+    "ufa": {
+      "filled": 121,
+      "total": 121,
+      "rate": 1
+    },
+    "ufc": {
+      "filled": 135,
+      "total": 135,
+      "rate": 1
+    },
+    "unrivaled": {
+      "filled": 150,
+      "total": 150,
+      "rate": 1
+    },
+    "vhl": {
+      "filled": 292,
+      "total": 292,
+      "rate": 1
+    },
+    "vtb_infobasket": {
+      "filled": 1022,
+      "total": 1022,
+      "rate": 1
+    },
+    "vtb_league": {
+      "filled": 68,
+      "total": 68,
+      "rate": 1
+    },
+    "wagr": {
+      "filled": 111,
+      "total": 111,
+      "rate": 1
+    },
+    "wjbl": {
+      "filled": 385,
+      "total": 385,
       "rate": 1
     },
     "wnba_stats": {
       "filled": 10018,
       "total": 10209,
       "rate": 0.9813
+    },
+    "world_aquatics": {
+      "filled": 230,
+      "total": 230,
+      "rate": 1
+    },
+    "world_rugby": {
+      "filled": 144,
+      "total": 144,
+      "rate": 1
+    },
+    "wpbl": {
+      "filled": 322,
+      "total": 322,
+      "rate": 1
+    },
+    "wta": {
+      "filled": 361,
+      "total": 361,
+      "rate": 1
     },
     "yahoo": {
       "filled": 548,
@@ -139,9 +619,9 @@
     }
   },
   "totals": {
-    "filled": 83627,
-    "total": 87132,
-    "rate": 0.9598
+    "filled": 125657,
+    "total": 129617,
+    "rate": 0.9694
   },
-  "breaking_pages": 307
+  "breaking_pages": 379
 }

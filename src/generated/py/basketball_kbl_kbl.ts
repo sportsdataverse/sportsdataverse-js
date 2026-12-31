@@ -212,3 +212,5 @@ export function kbl_players(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(kbl_players, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"kbl_game": ["gmkey"], "kbl_period_scores": ["gmkey"], "kbl_pbp": ["gmkey"], "kbl_player_box": ["gmkey"], "kbl_team_box": ["gmkey"], "kbl_shots": ["gmkey"], "kbl_score_track": ["gmkey"], "kbl_game_leaders": ["gmkey"], "kbl_player_totals": ["season"], "kbl_standings": ["season"], "kbl_team_tracks": ["season"], "kbl_rounds": ["season"], "kbl_playoff_seeds": ["season"], "kbl_playoff_series": ["season"], "kbl_playoff_games": ["season"], "kbl_round_mvps": ["season"]};

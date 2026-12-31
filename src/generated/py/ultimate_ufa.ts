@@ -56,3 +56,5 @@ export function ufa_player_stats(player_id: unknown, season: unknown = null, kwa
   return raw;
 }
 $.sig(ufa_player_stats, "player_id,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"ufa_teams": ["season"], "ufa_players": ["season"], "ufa_game_events": ["game_id"], "ufa_player_game_stats": ["game_id"], "ufa_player_stats": ["player_id"]};

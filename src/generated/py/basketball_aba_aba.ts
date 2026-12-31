@@ -146,3 +146,5 @@ export function aba_player_games(player_id: unknown, season: unknown, league: un
   return raw;
 }
 $.sig(aba_player_games, "player_id,season,league,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"aba_game": ["game_no", "season"], "aba_periods": ["game_no", "season"], "aba_box_players": ["game_no", "season"], "aba_box_teams": ["game_no", "season"], "aba_pbp": ["game_no", "season"], "aba_shots": ["game_no", "season"], "aba_score_flow": ["game_no", "season"], "aba_score_difference": ["game_no", "season"], "aba_calendar": ["season"], "aba_standings": ["season"], "aba_player": ["player_id", "season"], "aba_player_games": ["player_id", "season"]};

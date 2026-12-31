@@ -92,3 +92,5 @@ export function lnp_player_seasons(player_id: unknown, kwargs: unknown = $.dict_
   return raw;
 }
 $.sig(lnp_player_seasons, "player_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"lnp_schedule": ["season"], "lnp_standings": ["season", "competition"], "lnp_game": ["season", "competition", "game_id"], "lnp_periods": ["season", "competition", "game_id"], "lnp_box_players": ["season", "competition", "game_id"], "lnp_box_teams": ["season", "competition", "game_id"], "lnp_pbp": ["season", "competition", "game_id"], "lnp_roster": ["team_id"], "lnp_player": ["player_id"], "lnp_player_seasons": ["player_id"]};

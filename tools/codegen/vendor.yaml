@@ -378,3 +378,105 @@ families:
     # tables (sdv-py #683) are attached the same way.
     parsers:
       parse_wnba_stats_result_sets: {js: parse_nba_stats_result_sets, schema_compatible: true}
+  nbagl_stats:
+    # The G League on stats.nba.com (LeagueID 20): sdv-py's parser is a re-export of the NBA one.
+    parsers:
+      parse_nbagl_stats_result_sets: {js: parse_nba_stats_result_sets, schema_compatible: true}
+  # Families whose parsers and request code are translated from sdv-py by
+  # tools/transpile/py2ts.py (tools/transpile/modules.json lists them), so the
+  # parser is Python's own and its returns schema describes it.
+  sleeper: {schema_compatible: true}
+  espn_fantasy: {schema_compatible: true}
+  mfl: {schema_compatible: true}
+  fleaflicker: {schema_compatible: true}
+  nfl_ngs_trends: {schema_compatible: true}
+  uefa: {schema_compatible: true}
+  fifa: {schema_compatible: true}
+  openligadb: {schema_compatible: true}
+  football_data: {schema_compatible: true}
+  f1: {schema_compatible: true}
+  polymarket: {schema_compatible: true}
+  kalshi: {schema_compatible: true}
+  thesportsdb: {schema_compatible: true}
+  espn_content: {schema_compatible: true}
+  euroleague: {schema_compatible: true}
+  genius: {schema_compatible: true}
+  atrium: {schema_compatible: true}
+  fiba_gdap: {schema_compatible: true}
+  fiba_gamepage: {schema_compatible: true}
+  nbl_rosetta: {schema_compatible: true}
+  feb: {schema_compatible: true}
+  laliganacional: {schema_compatible: true}
+  cibacopa: {schema_compatible: true}
+  cebl: {schema_compatible: true}
+  pgatour: {schema_compatible: true}
+  pll: {schema_compatible: true}
+  nascar: {schema_compatible: true}
+  indycar: {schema_compatible: true}
+  motogp: {schema_compatible: true}
+  openf1: {schema_compatible: true}
+  ufc: {schema_compatible: true}
+  boxerbook: {schema_compatible: true}
+  open_boxing: {schema_compatible: true}
+  sumo: {schema_compatible: true}
+  world_rugby: {schema_compatible: true}
+  nrl: {schema_compatible: true}
+  champion_data: {schema_compatible: true}
+  afl: {schema_compatible: true}
+  squiggle: {schema_compatible: true}
+  fivb: {schema_compatible: true}
+  lovb: {schema_compatible: true}
+  mlv: {schema_compatible: true}
+  ncaa_gql: {schema_compatible: true}
+  lpga: {schema_compatible: true}
+  dpworld: {schema_compatible: true}
+  wagr: {schema_compatible: true}
+  let: {schema_compatible: true}
+  wta: {schema_compatible: true}
+  wpbl: {schema_compatible: true}
+  ausl: {schema_compatible: true}
+  unrivaled: {schema_compatible: true}
+  nll: {schema_compatible: true}
+  cricsheet: {schema_compatible: true}
+  ufa: {schema_compatible: true}
+  world_aquatics: {schema_compatible: true}
+  sihf_api_web: {schema_compatible: true}
+  del_esports: {schema_compatible: true}
+  icehl_esports: {schema_compatible: true}
+  eihl_esports: {schema_compatible: true}
+  metal_esports: {schema_compatible: true}
+  elh: {schema_compatible: true}
+  liiga: {schema_compatible: true}
+  shl: {schema_compatible: true}
+  ha: {schema_compatible: true}
+  nationalleague: {schema_compatible: true}
+  magnus: {schema_compatible: true}
+  khl_rest: {schema_compatible: true}
+  khl_webcaster: {schema_compatible: true}
+  vhl: {schema_compatible: true}
+  scb: {schema_compatible: true}
+  legabasket: {schema_compatible: true}
+  lnp: {schema_compatible: true}
+  acb: {schema_compatible: true}
+  ibba: {schema_compatible: true}
+  ibba_segev: {schema_compatible: true}
+  vtb_infobasket: {schema_compatible: true}
+  vtb_league: {schema_compatible: true}
+  kls: {schema_compatible: true}
+  kzs: {schema_compatible: true}
+  lkl: {schema_compatible: true}
+  tbf: {schema_compatible: true}
+  plk: {schema_compatible: true}
+  hunbasket: {schema_compatible: true}
+  proa: {schema_compatible: true}
+  aba: {schema_compatible: true}
+  sportpress: {schema_compatible: true}
+  sportality: {schema_compatible: true}
+  wjbl: {schema_compatible: true}
+  kbl: {schema_compatible: true}
+  bleague: {schema_compatible: true}
+  easl: {schema_compatible: true}
+  tpbl: {schema_compatible: true}
+  pleague: {schema_compatible: true}
+  pleague_preciser: {schema_compatible: true}
+  cba: {schema_compatible: true}

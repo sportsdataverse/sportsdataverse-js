@@ -119,3 +119,5 @@ export function fleaflicker_players(league_id: unknown, sport: unknown = "NFL", 
   return raw;
 }
 $.sig(fleaflicker_players, "league_id,sport,sort,name,free_agents_only,offset,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"fleaflicker_standings": ["league_id"], "fleaflicker_category_standings": ["league_id"], "fleaflicker_rules": ["league_id"], "fleaflicker_roster_positions": ["league_id"], "fleaflicker_scoreboard": ["league_id"], "fleaflicker_boxscore": ["league_id", "game_id"], "fleaflicker_rosters": ["league_id"], "fleaflicker_roster": ["league_id", "team_id"], "fleaflicker_team_picks": ["league_id", "team_id"], "fleaflicker_draft_board": ["league_id"], "fleaflicker_transactions": ["league_id"], "fleaflicker_trades": ["league_id"], "fleaflicker_players": ["league_id"]};

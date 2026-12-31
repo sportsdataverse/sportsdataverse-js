@@ -74,3 +74,5 @@ export function ausl_team_fielding(season: unknown, kwargs: unknown = $.dict_())
   return raw;
 }
 $.sig(ausl_team_fielding, "season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"ausl_schedule": ["season"], "ausl_standings": ["season"], "ausl_player_batting": ["season"], "ausl_player_pitching": ["season"], "ausl_player_fielding": ["season"], "ausl_team_batting": ["season"], "ausl_team_pitching": ["season"], "ausl_team_fielding": ["season"]};

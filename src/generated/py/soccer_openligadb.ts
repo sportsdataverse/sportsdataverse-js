@@ -101,3 +101,5 @@ export function openligadb_teams(league_slug: unknown, season: unknown, kwargs: 
   return raw;
 }
 $.sig(openligadb_teams, "league_slug,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"openligadb_current_group": ["league_slug"], "openligadb_goalgetters": ["league_slug", "season"], "openligadb_group_matches": ["league_slug", "season", "group"], "openligadb_groups": ["league_slug", "season"], "openligadb_last_change_date": ["league_slug", "season", "group"], "openligadb_match": ["match_id"], "openligadb_next_match": ["league_id", "team_id"], "openligadb_season_matches": ["league_slug", "season"], "openligadb_table": ["league_slug", "season"], "openligadb_teams": ["league_slug", "season"]};

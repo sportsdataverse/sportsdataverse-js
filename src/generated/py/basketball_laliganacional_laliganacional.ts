@@ -131,3 +131,5 @@ export function laliganacional_roster(league: unknown, club_id: unknown, team_id
   return raw;
 }
 $.sig(laliganacional_roster, "league,club_id,team_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"laliganacional_schedule": ["league"], "laliganacional_game": ["league", "game_token"], "laliganacional_periods": ["league", "game_token"], "laliganacional_box_players": ["league", "game_token"], "laliganacional_box_teams": ["league", "game_token"], "laliganacional_pbp": ["league", "game_token"], "laliganacional_shots": ["league", "game_token"], "laliganacional_phases": ["league"], "laliganacional_groups": ["phase_id"], "laliganacional_standings": ["league", "phase_id", "group_id"], "laliganacional_roster": ["league", "club_id", "team_id"]};

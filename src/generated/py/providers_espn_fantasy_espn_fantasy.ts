@@ -194,3 +194,5 @@ export function espn_fantasy_seasons(game: unknown, kwargs: unknown = $.dict_())
   return raw;
 }
 $.sig(espn_fantasy_seasons, "game,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"espn_fantasy_default_scoring": ["game", "season", "league_default_id"], "espn_fantasy_league_boxscores": ["game", "season", "league_id"], "espn_fantasy_league_directory": ["game", "season"], "espn_fantasy_league_draft": ["game", "season", "league_id"], "espn_fantasy_league_matchups": ["game", "season", "league_id"], "espn_fantasy_league_rosters": ["game", "season", "league_id"], "espn_fantasy_league_scoring": ["game", "season", "league_id"], "espn_fantasy_league_teams": ["game", "season", "league_id"], "espn_fantasy_league_transactions": ["game", "season", "league_id"], "espn_fantasy_player_news": ["game", "player_id"], "espn_fantasy_player_pool": ["game", "season", "league_id"], "espn_fantasy_players": ["game", "season"], "espn_fantasy_pro_schedule": ["game", "season"], "espn_fantasy_pro_teams": ["game", "season"], "espn_fantasy_seasons": ["game"]};

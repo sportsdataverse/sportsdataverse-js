@@ -260,3 +260,5 @@ export function shl_team_upcoming_games(team_uuid: unknown, game_place: unknown 
   return raw;
 }
 $.sig(shl_team_upcoming_games, "team_uuid,game_place,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"shl_athlete_career": ["athlete_uuid"], "shl_athlete_details": ["athlete_uuid"], "shl_athlete_game_log": ["athlete_uuid"], "shl_athlete_profile": ["athlete_uuid"], "shl_athlete_seasons": ["athlete_uuid"], "shl_boxscore": ["game_uuid"], "shl_game_header": ["game_uuid"], "shl_game_overview": ["game_uuid"], "shl_game_summary": ["game_uuid"], "shl_pbp": ["game_uuid"], "shl_player_box": ["game_uuid"], "shl_player_h2h": ["ssgt_uuid", "home_team_uuid", "away_team_uuid"], "shl_post_game_team_stats": ["game_uuid", "ssgt_uuid", "home_team_uuid", "away_team_uuid"], "shl_roster": ["team_uuid"], "shl_schedule": ["season"], "shl_sites": ["ssgt_uuid"], "shl_ssgt_provider": ["ssgt_uuid"], "shl_standings": ["ssgt_uuid"], "shl_stats_info": ["module", "season"], "shl_team": ["team_uuid"], "shl_team_played_games": ["team_uuid"], "shl_team_stats": ["game_uuid"], "shl_team_upcoming_games": ["team_uuid"]};

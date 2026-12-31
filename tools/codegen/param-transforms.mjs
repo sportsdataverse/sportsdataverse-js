@@ -8,7 +8,7 @@ export const PARAM_TRANSFORMS = ["bool_str", "_bool_str", "format_nhl_season", "
 // wrapper imports it from its getter module), so py fails at generate time on any
 // other family; so does the codegen here.
 export const FAMILY_TRANSFORMS = {
-  season_latest_with_data: ["nba_stats", "wnba_stats"],
+  season_latest_with_data: ["nba_stats", "wnba_stats", "nbagl_stats"],
 };
 
 /** Return `name` if the runtime implements it for family `api`; throw otherwise. */

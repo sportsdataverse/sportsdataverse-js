@@ -1,0 +1,419 @@
+columns:
+- description: League Division
+  name: div
+  type: character
+- description: Match Date (dd/mm/yy)
+  name: date
+  type: character
+- description: Time of match kick off (from 2019-20)
+  name: time
+  type: character
+- description: Home Team
+  name: home_team
+  type: character
+- description: Away Team
+  name: away_team
+  type: character
+- description: Full Time Home Team Goals
+  name: fthg
+  type: integer
+- description: Full Time Away Team Goals
+  name: ftag
+  type: integer
+- description: Full Time Result (H=Home Win, D=Draw, A=Away Win)
+  name: ftr
+  type: character
+- description: Half Time Home Team Goals
+  name: hthg
+  type: integer
+- description: Half Time Away Team Goals
+  name: htag
+  type: integer
+- description: Half Time Result (H=Home Win, D=Draw, A=Away Win)
+  name: htr
+  type: character
+- description: Match Referee (from 2000-01, results-only files before)
+  name: referee
+  type: character
+- description: Home Team Shots (from 2000-01, results-only files before)
+  name: hs
+  type: integer
+- description: Away Team Shots (from 2000-01, results-only files before)
+  name: as
+  type: integer
+- description: Home Team Shots on Target (from 2000-01, results-only files before)
+  name: hst
+  type: integer
+- description: Away Team Shots on Target (from 2000-01, results-only files before)
+  name: ast
+  type: integer
+- description: Home Team Fouls Committed (from 2000-01, results-only files before)
+  name: hf
+  type: integer
+- description: Away Team Fouls Committed (from 2000-01, results-only files before)
+  name: af
+  type: integer
+- description: Home Team Corners (from 2000-01, results-only files before)
+  name: hc
+  type: integer
+- description: Away Team Corners (from 2000-01, results-only files before)
+  name: ac
+  type: integer
+- description: Home Team Yellow Cards (from 2000-01, results-only files before)
+  name: hy
+  type: integer
+- description: Away Team Yellow Cards (from 2000-01, results-only files before)
+  name: ay
+  type: integer
+- description: Home Team Red Cards (from 2000-01, results-only files before)
+  name: hr
+  type: integer
+- description: Away Team Red Cards (from 2000-01, results-only files before)
+  name: ar
+  type: integer
+- description: Bet365 home win odds (from 2002-03)
+  name: b365_h
+  type: numeric
+- description: Bet365 draw odds (from 2002-03)
+  name: b365_d
+  type: numeric
+- description: Bet365 away win odds (from 2002-03)
+  name: b365_a
+  type: numeric
+- description: Betfred home win odds (from 2025-26)
+  name: bfdh
+  type: numeric
+- description: Betfred draw odds (from 2025-26)
+  name: bfdd
+  type: numeric
+- description: Betfred away win odds (from 2025-26)
+  name: bfda
+  type: numeric
+- description: BetMGM home win odds
+  name: bmgmh
+  type: numeric
+- description: BetMGM draw odds
+  name: bmgmd
+  type: numeric
+- description: BetMGM away win odds
+  name: bmgma
+  type: numeric
+- description: Betvictor home win odds
+  name: bvh
+  type: numeric
+- description: Betvictor draw odds
+  name: bvd
+  type: numeric
+- description: Betvictor away win odds
+  name: bva
+  type: numeric
+- description: Bet&Win home win odds
+  name: bwh
+  type: numeric
+- description: Bet&Win draw odds
+  name: bwd
+  type: numeric
+- description: Bet&Win away win odds
+  name: bwa
+  type: numeric
+- description: Coral home win odds
+  name: clh
+  type: numeric
+- description: Coral draw odds
+  name: cld
+  type: numeric
+- description: Coral away win odds
+  name: cla
+  type: numeric
+- description: Ladbrokes home win odds
+  name: lbh
+  type: numeric
+- description: Ladbrokes draw odds
+  name: lbd
+  type: numeric
+- description: Ladbrokes away win odds
+  name: lba
+  type: numeric
+- description: Pinnacle home win odds (from 2012-13)
+  name: psh
+  type: numeric
+- description: Pinnacle draw odds (from 2012-13)
+  name: psd
+  type: numeric
+- description: Pinnacle away win odds (from 2012-13)
+  name: psa
+  type: numeric
+- description: Market maximum home win odds (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: max_h
+  type: numeric
+- description: Market maximum draw win odds (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: max_d
+  type: numeric
+- description: Market maximum away win odds (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: max_a
+  type: numeric
+- description: Market average home win odds (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: avg_h
+  type: numeric
+- description: Market average draw win odds (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: avg_d
+  type: numeric
+- description: Market average away win odds (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: avg_a
+  type: numeric
+- description: Betfair Exchange home win odds (from 2024-25)
+  name: bfeh
+  type: numeric
+- description: Betfair Exchange draw odds (from 2024-25)
+  name: bfed
+  type: numeric
+- description: Betfair Exchange away win odds (from 2024-25)
+  name: bfea
+  type: numeric
+- description: Bet365 over 2.5 goals (from 2002-03)
+  name: b365>2.5
+  type: numeric
+- description: Bet365 under 2.5 goals (from 2002-03)
+  name: b365<2.5
+  type: numeric
+- description: Pinnacle over 2.5 goals (from 2012-13)
+  name: p>2.5
+  type: numeric
+- description: Pinnacle under 2.5 goals (from 2012-13)
+  name: p<2.5
+  type: numeric
+- description: Market maximum over 2.5 goals (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: max>2.5
+  type: numeric
+- description: Market maximum under 2.5 goals (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: max<2.5
+  type: numeric
+- description: Market average over 2.5 goals (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: avg>2.5
+  type: numeric
+- description: Market average under 2.5 goals (from 2005-06, as Betbrain Bb* averages
+    until 2018-19 and under the Max/Avg names from 2019-20)
+  name: avg<2.5
+  type: numeric
+- description: ''
+  name: bfe>2.5
+  type: numeric
+- description: ''
+  name: bfe<2.5
+  type: numeric
+- description: Market size of handicap (home team) (since 2019/2020)
+  name: a_hh
+  type: numeric
+- description: Bet365 Asian handicap home team odds (from 2002-03)
+  name: b365_ahh
+  type: numeric
+- description: Bet365 Asian handicap away team odds (from 2002-03)
+  name: b365_aha
+  type: numeric
+- description: Pinnacle Asian handicap home team odds (from 2012-13)
+  name: pahh
+  type: numeric
+- description: Pinnacle Asian handicap away team odds (from 2012-13)
+  name: paha
+  type: numeric
+- description: Market maximum Asian handicap home team odds (from 2005-06, as Betbrain
+    Bb* averages until 2018-19 and under the Max/Avg names from 2019-20)
+  name: max_ahh
+  type: numeric
+- description: Market maximum Asian handicap away team odds (from 2005-06, as Betbrain
+    Bb* averages until 2018-19 and under the Max/Avg names from 2019-20)
+  name: max_aha
+  type: numeric
+- description: Market average Asian handicap home team odds (from 2005-06, as Betbrain
+    Bb* averages until 2018-19 and under the Max/Avg names from 2019-20)
+  name: avg_ahh
+  type: numeric
+- description: Market average Asian handicap away team odds (from 2005-06, as Betbrain
+    Bb* averages until 2018-19 and under the Max/Avg names from 2019-20)
+  name: avg_aha
+  type: numeric
+- description: ''
+  name: bfeahh
+  type: numeric
+- description: ''
+  name: bfeaha
+  type: numeric
+- description: Closing Bet365 home win odds (closing odds, from 2019-20)
+  name: b365_ch
+  type: numeric
+- description: Closing Bet365 draw odds (closing odds, from 2019-20)
+  name: b365_cd
+  type: numeric
+- description: Closing Bet365 away win odds (closing odds, from 2019-20)
+  name: b365_ca
+  type: numeric
+- description: Closing Betfred home win odds (closing odds, from 2019-20)
+  name: bfdch
+  type: numeric
+- description: Closing Betfred draw odds (closing odds, from 2019-20)
+  name: bfdcd
+  type: numeric
+- description: Closing Betfred away win odds (closing odds, from 2019-20)
+  name: bfdca
+  type: numeric
+- description: Closing BetMGM home win odds (closing odds, from 2019-20)
+  name: bmgmch
+  type: numeric
+- description: Closing BetMGM draw odds (closing odds, from 2019-20)
+  name: bmgmcd
+  type: numeric
+- description: Closing BetMGM away win odds (closing odds, from 2019-20)
+  name: bmgmca
+  type: numeric
+- description: Closing Betvictor home win odds (closing odds, from 2019-20)
+  name: bvch
+  type: numeric
+- description: Closing Betvictor draw odds (closing odds, from 2019-20)
+  name: bvcd
+  type: numeric
+- description: Closing Betvictor away win odds (closing odds, from 2019-20)
+  name: bvca
+  type: numeric
+- description: Closing Bet&Win home win odds (closing odds, from 2019-20)
+  name: bwch
+  type: numeric
+- description: Closing Bet&Win draw odds (closing odds, from 2019-20)
+  name: bwcd
+  type: numeric
+- description: Closing Bet&Win away win odds (closing odds, from 2019-20)
+  name: bwca
+  type: numeric
+- description: Closing Coral home win odds (closing odds, from 2019-20)
+  name: clch
+  type: numeric
+- description: Closing Coral draw odds (closing odds, from 2019-20)
+  name: clcd
+  type: numeric
+- description: Closing Coral away win odds (closing odds, from 2019-20)
+  name: clca
+  type: numeric
+- description: Closing Ladbrokes home win odds (closing odds, from 2019-20)
+  name: lbch
+  type: numeric
+- description: Closing Ladbrokes draw odds (closing odds, from 2019-20)
+  name: lbcd
+  type: numeric
+- description: Closing Ladbrokes away win odds (closing odds, from 2019-20)
+  name: lbca
+  type: numeric
+- description: Closing Pinnacle home win odds (closing odds, from 2012-13)
+  name: psch
+  type: numeric
+- description: Closing Pinnacle draw odds (closing odds, from 2012-13)
+  name: pscd
+  type: numeric
+- description: Closing Pinnacle away win odds (closing odds, from 2012-13)
+  name: psca
+  type: numeric
+- description: Closing Market maximum home win odds (closing odds, from 2019-20)
+  name: max_ch
+  type: numeric
+- description: Closing Market maximum draw win odds (closing odds, from 2019-20)
+  name: max_cd
+  type: numeric
+- description: Closing Market maximum away win odds (closing odds, from 2019-20)
+  name: max_ca
+  type: numeric
+- description: Closing Market average home win odds (closing odds, from 2019-20)
+  name: avg_ch
+  type: numeric
+- description: Closing Market average draw win odds (closing odds, from 2019-20)
+  name: avg_cd
+  type: numeric
+- description: Closing Market average away win odds (closing odds, from 2019-20)
+  name: avg_ca
+  type: numeric
+- description: Closing Betfair Exchange home win odds (closing odds, from 2019-20)
+  name: bfech
+  type: numeric
+- description: Closing Betfair Exchange draw odds (closing odds, from 2019-20)
+  name: bfecd
+  type: numeric
+- description: Closing Betfair Exchange away win odds (closing odds, from 2019-20)
+  name: bfeca
+  type: numeric
+- description: Closing Bet365 over 2.5 goals (closing odds, from 2019-20)
+  name: b365_c>2.5
+  type: numeric
+- description: Closing Bet365 under 2.5 goals (closing odds, from 2019-20)
+  name: b365_c<2.5
+  type: numeric
+- description: Closing Pinnacle over 2.5 goals (closing odds, from 2019-20)
+  name: pc>2.5
+  type: numeric
+- description: Closing Pinnacle under 2.5 goals (closing odds, from 2019-20)
+  name: pc<2.5
+  type: numeric
+- description: Closing Market maximum over 2.5 goals (closing odds, from 2019-20)
+  name: max_c>2.5
+  type: numeric
+- description: Closing Market maximum under 2.5 goals (closing odds, from 2019-20)
+  name: max_c<2.5
+  type: numeric
+- description: Closing Market average over 2.5 goals (closing odds, from 2019-20)
+  name: avg_c>2.5
+  type: numeric
+- description: Closing Market average under 2.5 goals (closing odds, from 2019-20)
+  name: avg_c<2.5
+  type: numeric
+- description: ''
+  name: bfec>2.5
+  type: numeric
+- description: ''
+  name: bfec<2.5
+  type: numeric
+- description: Closing Market size of handicap (home team) (since 2019/2020)
+  name: ah_ch
+  type: numeric
+- description: Closing Bet365 Asian handicap home team odds (closing odds, from 2019-20)
+  name: b365_cahh
+  type: numeric
+- description: Closing Bet365 Asian handicap away team odds (closing odds, from 2019-20)
+  name: b365_caha
+  type: numeric
+- description: Closing Pinnacle Asian handicap home team odds (closing odds, from
+    2019-20)
+  name: pcahh
+  type: numeric
+- description: Closing Pinnacle Asian handicap away team odds (closing odds, from
+    2019-20)
+  name: pcaha
+  type: numeric
+- description: Closing Market maximum Asian handicap home team odds (closing odds,
+    from 2019-20)
+  name: max_cahh
+  type: numeric
+- description: Closing Market maximum Asian handicap away team odds (closing odds,
+    from 2019-20)
+  name: max_caha
+  type: numeric
+- description: Closing Market average Asian handicap home team odds (closing odds,
+    from 2019-20)
+  name: avg_cahh
+  type: numeric
+- description: Closing Market average Asian handicap away team odds (closing odds,
+    from 2019-20)
+  name: avg_caha
+  type: numeric
+- description: ''
+  name: bfecahh
+  type: numeric
+- description: ''
+  name: bfecaha
+  type: numeric
+kind: dataframe
+schema: league_season

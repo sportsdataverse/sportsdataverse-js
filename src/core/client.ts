@@ -108,6 +108,7 @@ export const FLAT_HOSTS: Record<string, string> = {
   // src/core/nba_stats_runtime.ts).
   nba_stats: "https://stats.nba.com",
   wnba_stats: "https://stats.wnba.com",
+  nbagl_stats: "https://stats.nba.com",
 };
 
 /**

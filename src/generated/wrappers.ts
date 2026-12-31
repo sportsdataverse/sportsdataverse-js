@@ -45596,5 +45596,35438 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_nba_stats_result_sets",
     "returnsSchema": "native/wnba_stats/videostatus"
+  },
+  {
+    "short": "alltimeleadersgrids",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/alltimeleadersgrids",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode_simple",
+        "queryKey": "PerMode",
+        "default": "PerGame"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "topx",
+        "queryKey": "TopX",
+        "default": "10"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/alltimeleadersgrids"
+  },
+  {
+    "short": "assistleaders",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/assistleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode_simple",
+        "queryKey": "PerMode",
+        "default": "PerGame"
+      },
+      {
+        "name": "player_or_team",
+        "queryKey": "PlayerOrTeam",
+        "default": "Team"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/assistleaders"
+  },
+  {
+    "short": "assisttracker",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/assisttracker",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "college_nullable",
+        "queryKey": "College",
+        "default": null
+      },
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": null
+      },
+      {
+        "name": "country_nullable",
+        "queryKey": "Country",
+        "default": null
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": null
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": null
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": null
+      },
+      {
+        "name": "draft_pick_nullable",
+        "queryKey": "DraftPick",
+        "default": null
+      },
+      {
+        "name": "draft_year_nullable",
+        "queryKey": "DraftYear",
+        "default": null
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": null
+      },
+      {
+        "name": "height_nullable",
+        "queryKey": "Height",
+        "default": null
+      },
+      {
+        "name": "last_n_games_nullable",
+        "queryKey": "LastNGames",
+        "default": null
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": null
+      },
+      {
+        "name": "month_nullable",
+        "queryKey": "Month",
+        "default": null
+      },
+      {
+        "name": "opponent_team_id_nullable",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": null
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": null
+      },
+      {
+        "name": "per_mode_simple_nullable",
+        "queryKey": "PerMode",
+        "default": "PerGame"
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": null
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": null
+      },
+      {
+        "name": "season_nullable",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": null
+      },
+      {
+        "name": "season_type_all_star_nullable",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": null
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": null
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": null
+      },
+      {
+        "name": "weight_nullable",
+        "queryKey": "Weight",
+        "default": null
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/assisttracker"
+  },
+  {
+    "short": "boxscoreadvancedv2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoreadvancedv2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoreadvancedv2"
+  },
+  {
+    "short": "boxscoreadvancedv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoreadvancedv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoreadvancedv3"
+  },
+  {
+    "short": "boxscorefourfactorsv2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscorefourfactorsv2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscorefourfactorsv2"
+  },
+  {
+    "short": "boxscorefourfactorsv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscorefourfactorsv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscorefourfactorsv3"
+  },
+  {
+    "short": "boxscorehustlev2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscorehustlev2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscorehustlev2"
+  },
+  {
+    "short": "boxscorematchupsv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscorematchupsv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscorematchupsv3"
+  },
+  {
+    "short": "boxscoremiscv2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoremiscv2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoremiscv2"
+  },
+  {
+    "short": "boxscoremiscv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoremiscv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoremiscv3"
+  },
+  {
+    "short": "boxscoreplayertrackv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoreplayertrackv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoreplayertrackv3"
+  },
+  {
+    "short": "boxscorescoringv2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscorescoringv2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscorescoringv2"
+  },
+  {
+    "short": "boxscorescoringv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscorescoringv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscorescoringv3"
+  },
+  {
+    "short": "boxscoresummaryv2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoresummaryv2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoresummaryv2"
+  },
+  {
+    "short": "boxscoresummaryv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoresummaryv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoresummaryv3"
+  },
+  {
+    "short": "boxscoretraditionalv2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoretraditionalv2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoretraditionalv2"
+  },
+  {
+    "short": "boxscoretraditionalv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoretraditionalv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoretraditionalv3"
+  },
+  {
+    "short": "boxscoreusagev2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoreusagev2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoreusagev2"
+  },
+  {
+    "short": "boxscoreusagev3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/boxscoreusagev3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "14"
+      },
+      {
+        "name": "end_range",
+        "queryKey": "EndRange",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "range_type",
+        "queryKey": "RangeType",
+        "default": "0"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      },
+      {
+        "name": "start_range",
+        "queryKey": "StartRange",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/boxscoreusagev3"
+  },
+  {
+    "short": "commonallplayers",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/commonallplayers",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "is_only_current_season",
+        "queryKey": "IsOnlyCurrentSeason",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/commonallplayers"
+  },
+  {
+    "short": "commonplayerinfo",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/commonplayerinfo",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/commonplayerinfo"
+  },
+  {
+    "short": "commonplayoffseries",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/commonplayoffseries",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "series_id_nullable",
+        "queryKey": "SeriesID",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/commonplayoffseries"
+  },
+  {
+    "short": "commonteamroster",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/commonteamroster",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/commonteamroster"
+  },
+  {
+    "short": "commonteamyears",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/commonteamyears",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/commonteamyears"
+  },
+  {
+    "short": "cumestatsteam",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/cumestatsteam",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_ids",
+        "queryKey": "GameIDs",
+        "default": "2022500137"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709925"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/cumestatsteam"
+  },
+  {
+    "short": "draftcombinestats",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/draftcombinestats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season_all_time",
+        "queryKey": "SeasonYear",
+        "default": null,
+        "transform": "season_latest_with_data"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/draftcombinestats"
+  },
+  {
+    "short": "fantasywidget",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/fantasywidget",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "active_players",
+        "queryKey": "ActivePlayers",
+        "default": "N"
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "month_nullable",
+        "queryKey": "Month",
+        "default": ""
+      },
+      {
+        "name": "opponent_team_id_nullable",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "player_id_nullable",
+        "queryKey": "PlayerID",
+        "default": ""
+      },
+      {
+        "name": "position_nullable",
+        "queryKey": "Position",
+        "default": ""
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "todays_opponent",
+        "queryKey": "TodaysOpponent",
+        "default": "0"
+      },
+      {
+        "name": "todays_players",
+        "queryKey": "TodaysPlayers",
+        "default": "N"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/fantasywidget"
+  },
+  {
+    "short": "franchisehistory",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/franchisehistory",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/franchisehistory"
+  },
+  {
+    "short": "franchiseleaders",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/franchiseleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/franchiseleaders"
+  },
+  {
+    "short": "franchiseleaderswrank",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/franchiseleaderswrank",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/franchiseleaderswrank"
+  },
+  {
+    "short": "franchiseplayers",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/franchiseplayers",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/franchiseplayers"
+  },
+  {
+    "short": "gamerotation",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/gamerotation",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/gamerotation"
+  },
+  {
+    "short": "homepagev2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/homepagev2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_scope_detailed",
+        "queryKey": "GameScope",
+        "default": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "player_or_team",
+        "queryKey": "PlayerOrTeam",
+        "default": "Team"
+      },
+      {
+        "name": "player_scope",
+        "queryKey": "PlayerScope",
+        "default": "All Players"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "stat_type",
+        "queryKey": "StatType",
+        "default": "Traditional"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/homepagev2"
+  },
+  {
+    "short": "hustlestatsboxscore",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/hustlestatsboxscore",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/hustlestatsboxscore"
+  },
+  {
+    "short": "infographicfanduelplayer",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/infographicfanduelplayer",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/infographicfanduelplayer"
+  },
+  {
+    "short": "leaderstiles",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaderstiles",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_scope_detailed",
+        "queryKey": "GameScope",
+        "default": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "player_or_team",
+        "queryKey": "PlayerOrTeam",
+        "default": "Team"
+      },
+      {
+        "name": "player_scope",
+        "queryKey": "PlayerScope",
+        "default": "All Players"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "stat",
+        "queryKey": "Stat",
+        "default": "PTS"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaderstiles"
+  },
+  {
+    "short": "leaguedashlineups",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashlineups",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "group_quantity",
+        "queryKey": "GroupQuantity",
+        "default": "5"
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashlineups"
+  },
+  {
+    "short": "leaguedashplayerbiostats",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashplayerbiostats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "college_nullable",
+        "queryKey": "College",
+        "default": ""
+      },
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "country_nullable",
+        "queryKey": "Country",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "draft_pick_nullable",
+        "queryKey": "DraftPick",
+        "default": ""
+      },
+      {
+        "name": "draft_year_nullable",
+        "queryKey": "DraftYear",
+        "default": ""
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "height_nullable",
+        "queryKey": "Height",
+        "default": ""
+      },
+      {
+        "name": "last_n_games_nullable",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "month_nullable",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id_nullable",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "per_mode_simple",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period_nullable",
+        "queryKey": "Period",
+        "default": ""
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": ""
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": ""
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "weight_nullable",
+        "queryKey": "Weight",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashplayerbiostats"
+  },
+  {
+    "short": "leaguedashplayerclutch",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashplayerclutch",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "ahead_behind",
+        "queryKey": "AheadBehind",
+        "default": "Ahead or Behind"
+      },
+      {
+        "name": "clutch_time",
+        "queryKey": "ClutchTime",
+        "default": "Last 5 Minutes"
+      },
+      {
+        "name": "college_nullable",
+        "queryKey": "College",
+        "default": ""
+      },
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "country_nullable",
+        "queryKey": "Country",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "draft_pick_nullable",
+        "queryKey": "DraftPick",
+        "default": ""
+      },
+      {
+        "name": "draft_year_nullable",
+        "queryKey": "DraftYear",
+        "default": ""
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "height_nullable",
+        "queryKey": "Height",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": ""
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": ""
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "point_diff",
+        "queryKey": "PointDiff",
+        "default": "5"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "weight_nullable",
+        "queryKey": "Weight",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashplayerclutch"
+  },
+  {
+    "short": "leaguedashplayershotlocations",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashplayershotlocations",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "college_nullable",
+        "queryKey": "College",
+        "default": ""
+      },
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "country_nullable",
+        "queryKey": "Country",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "distance_range",
+        "queryKey": "DistanceRange",
+        "default": "By Zone"
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "draft_pick_nullable",
+        "queryKey": "DraftPick",
+        "default": ""
+      },
+      {
+        "name": "draft_year_nullable",
+        "queryKey": "DraftYear",
+        "default": ""
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "height_nullable",
+        "queryKey": "Height",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_simple",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": ""
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": ""
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "weight_nullable",
+        "queryKey": "Weight",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashplayershotlocations"
+  },
+  {
+    "short": "leaguedashplayerstats",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashplayerstats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "college_nullable",
+        "queryKey": "College",
+        "default": ""
+      },
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "country_nullable",
+        "queryKey": "Country",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "draft_pick_nullable",
+        "queryKey": "DraftPick",
+        "default": ""
+      },
+      {
+        "name": "draft_year_nullable",
+        "queryKey": "DraftYear",
+        "default": ""
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "height_nullable",
+        "queryKey": "Height",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": ""
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": ""
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "two_way_nullable",
+        "queryKey": "TwoWay",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "weight_nullable",
+        "queryKey": "Weight",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashplayerstats"
+  },
+  {
+    "short": "leaguedashteamclutch",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashteamclutch",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "ahead_behind",
+        "queryKey": "AheadBehind",
+        "default": "Ahead or Behind"
+      },
+      {
+        "name": "clutch_time",
+        "queryKey": "ClutchTime",
+        "default": "Last 5 Minutes"
+      },
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": ""
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": ""
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "point_diff",
+        "queryKey": "PointDiff",
+        "default": "5"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashteamclutch"
+  },
+  {
+    "short": "leaguedashteamshotlocations",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashteamshotlocations",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "distance_range",
+        "queryKey": "DistanceRange",
+        "default": "By Zone"
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_simple",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": ""
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": ""
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashteamshotlocations"
+  },
+  {
+    "short": "leaguedashteamstats",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguedashteamstats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "game_scope_simple_nullable",
+        "queryKey": "GameScope",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_experience_nullable",
+        "queryKey": "PlayerExperience",
+        "default": null
+      },
+      {
+        "name": "player_position_abbreviation_nullable",
+        "queryKey": "PlayerPosition",
+        "default": null
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "starter_bench_nullable",
+        "queryKey": "StarterBench",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "two_way_nullable",
+        "queryKey": "TwoWay",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguedashteamstats"
+  },
+  {
+    "short": "leaguegamelog",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguegamelog",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "counter",
+        "queryKey": "Counter",
+        "default": "0"
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "direction",
+        "queryKey": "Direction",
+        "default": "ASC"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "player_or_team_abbreviation",
+        "queryKey": "PlayerOrTeam",
+        "default": "T"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "sorter",
+        "queryKey": "Sorter",
+        "default": "DATE"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguegamelog"
+  },
+  {
+    "short": "leagueleaders",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leagueleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "active_flag_nullable",
+        "queryKey": "ActiveFlag",
+        "default": ""
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode48",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "scope",
+        "queryKey": "Scope",
+        "default": "S"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "stat_category_abbreviation",
+        "queryKey": "StatCategory",
+        "default": "PTS"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leagueleaders"
+  },
+  {
+    "short": "leaguelineupviz",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguelineupviz",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "conference_nullable",
+        "queryKey": "Conference",
+        "default": ""
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "division_simple_nullable",
+        "queryKey": "Division",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "group_quantity",
+        "queryKey": "GroupQuantity",
+        "default": "5"
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "minutes_min",
+        "queryKey": "MinutesMin",
+        "default": "10"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguelineupviz"
+  },
+  {
+    "short": "leagueplayerondetails",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leagueplayerondetails",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leagueplayerondetails"
+  },
+  {
+    "short": "leaguestandingsv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leaguestandingsv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "season_nullable",
+        "queryKey": "SeasonYear",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/leaguestandingsv3"
+  },
+  {
+    "short": "playbyplayv2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playbyplayv2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playbyplayv2"
+  },
+  {
+    "short": "playbyplayv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playbyplayv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "end_period",
+        "queryKey": "EndPeriod",
+        "default": "0"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "GameID",
+        "default": "2022500137"
+      },
+      {
+        "name": "start_period",
+        "queryKey": "StartPeriod",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playbyplayv3"
+  },
+  {
+    "short": "playercareerstats",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playercareerstats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode36",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playercareerstats"
+  },
+  {
+    "short": "playerdashboardbyclutch",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbyclutch",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbyclutch"
+  },
+  {
+    "short": "playerdashboardbygamesplits",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbygamesplits",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbygamesplits"
+  },
+  {
+    "short": "playerdashboardbygeneralsplits",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbygeneralsplits",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbygeneralsplits"
+  },
+  {
+    "short": "playerdashboardbylastngames",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbylastngames",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbylastngames"
+  },
+  {
+    "short": "playerdashboardbyopponent",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbyopponent",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbyopponent"
+  },
+  {
+    "short": "playerdashboardbyshootingsplits",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbyshootingsplits",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbyshootingsplits"
+  },
+  {
+    "short": "playerdashboardbyteamperformance",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbyteamperformance",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbyteamperformance"
+  },
+  {
+    "short": "playerdashboardbyyearoveryear",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerdashboardbyyearoveryear",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerdashboardbyyearoveryear"
+  },
+  {
+    "short": "playerestimatedmetrics",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerestimatedmetrics",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerestimatedmetrics"
+  },
+  {
+    "short": "playerfantasyprofile",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerfantasyprofile",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerfantasyprofile"
+  },
+  {
+    "short": "playerfantasyprofilebargraph",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerfantasyprofilebargraph",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_all_star_nullable",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerfantasyprofilebargraph"
+  },
+  {
+    "short": "playergamelog",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playergamelog",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playergamelog"
+  },
+  {
+    "short": "playergamelogs",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playergamelogs",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games_nullable",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_player_game_logs_nullable",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month_nullable",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "oppteamid",
+        "queryKey": "OpponentTeamID",
+        "default": null
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "per_mode_simple_nullable",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period_nullable",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id_nullable",
+        "queryKey": "PlayerID",
+        "default": ""
+      },
+      {
+        "name": "season_nullable",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_nullable",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": null
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playergamelogs"
+  },
+  {
+    "short": "playerindex",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerindex",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "active_nullable",
+        "queryKey": "Active",
+        "default": null
+      },
+      {
+        "name": "allstar_nullable",
+        "queryKey": "AllStar",
+        "default": null
+      },
+      {
+        "name": "college_nullable",
+        "queryKey": "College",
+        "default": ""
+      },
+      {
+        "name": "country_nullable",
+        "queryKey": "Country",
+        "default": ""
+      },
+      {
+        "name": "draft_pick_nullable",
+        "queryKey": "DraftPick",
+        "default": ""
+      },
+      {
+        "name": "draft_round_nullable",
+        "queryKey": "DraftRound",
+        "default": ""
+      },
+      {
+        "name": "draft_year_nullable",
+        "queryKey": "DraftYear",
+        "default": ""
+      },
+      {
+        "name": "height_nullable",
+        "queryKey": "Height",
+        "default": ""
+      },
+      {
+        "name": "historical_nullable",
+        "queryKey": "Historical",
+        "default": "1"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "weight_nullable",
+        "queryKey": "Weight",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerindex"
+  },
+  {
+    "short": "playerprofilev2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playerprofilev2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode36",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playerprofilev2"
+  },
+  {
+    "short": "playervsplayer",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playervsplayer",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "vs_player_id",
+        "queryKey": "VsPlayerID",
+        "default": "1631457"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/playervsplayer"
+  },
+  {
+    "short": "scheduleleaguev2",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/scheduleleaguev2",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/scheduleleaguev2"
+  },
+  {
+    "short": "scheduleleaguev2int",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/scheduleleaguev2int",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/scheduleleaguev2int"
+  },
+  {
+    "short": "scoreboardv3",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/scoreboardv3",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_date",
+        "queryKey": "GameDate",
+        "default": "2025-01-15"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/scoreboardv3"
+  },
+  {
+    "short": "shotchartdetail",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/shotchartdetail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "ahead_behind_nullable",
+        "queryKey": "AheadBehind",
+        "default": null
+      },
+      {
+        "name": "clutch_time_nullable",
+        "queryKey": "ClutchTime",
+        "default": null
+      },
+      {
+        "name": "context_filter_nullable",
+        "queryKey": "ContextFilter",
+        "default": null
+      },
+      {
+        "name": "context_measure_simple",
+        "queryKey": "ContextMeasure",
+        "default": "FGA"
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "end_period_nullable",
+        "queryKey": "EndPeriod",
+        "default": null
+      },
+      {
+        "name": "end_range_nullable",
+        "queryKey": "EndRange",
+        "default": null
+      },
+      {
+        "name": "game_id_nullable",
+        "queryKey": "GameID",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1642443"
+      },
+      {
+        "name": "player_position_nullable",
+        "queryKey": "PlayerPosition",
+        "default": ""
+      },
+      {
+        "name": "point_diff_nullable",
+        "queryKey": "PointDiff",
+        "default": null
+      },
+      {
+        "name": "position_nullable",
+        "queryKey": "Position",
+        "default": null
+      },
+      {
+        "name": "range_type_nullable",
+        "queryKey": "RangeType",
+        "default": null
+      },
+      {
+        "name": "rookie_year_nullable",
+        "queryKey": "RookieYear",
+        "default": ""
+      },
+      {
+        "name": "season_nullable",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "start_period_nullable",
+        "queryKey": "StartPeriod",
+        "default": null
+      },
+      {
+        "name": "start_range_nullable",
+        "queryKey": "StartRange",
+        "default": null
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/shotchartdetail"
+  },
+  {
+    "short": "shotchartleaguewide",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/shotchartleaguewide",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/shotchartleaguewide"
+  },
+  {
+    "short": "shotchartlineupdetail",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/shotchartlineupdetail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "context_filter_nullable",
+        "queryKey": "ContextFilter",
+        "default": ""
+      },
+      {
+        "name": "context_measure_detailed",
+        "queryKey": "ContextMeasure",
+        "default": "FGA"
+      },
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "group_id",
+        "queryKey": "GROUP_ID",
+        "default": null
+      },
+      {
+        "name": "game_id_nullable",
+        "queryKey": "GameID",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games_nullable",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "month_nullable",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id_nullable",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/shotchartlineupdetail"
+  },
+  {
+    "short": "teamdashboardbyclutch",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbyclutch",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbyclutch"
+  },
+  {
+    "short": "teamdashboardbygamesplits",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbygamesplits",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbygamesplits"
+  },
+  {
+    "short": "teamdashboardbygeneralsplits",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbygeneralsplits",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbygeneralsplits"
+  },
+  {
+    "short": "teamdashboardbylastngames",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbylastngames",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbylastngames"
+  },
+  {
+    "short": "teamdashboardbyopponent",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbyopponent",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbyopponent"
+  },
+  {
+    "short": "teamdashboardbyshootingsplits",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbyshootingsplits",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbyshootingsplits"
+  },
+  {
+    "short": "teamdashboardbyteamperformance",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbyteamperformance",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbyteamperformance"
+  },
+  {
+    "short": "teamdashboardbyyearoveryear",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashboardbyyearoveryear",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashboardbyyearoveryear"
+  },
+  {
+    "short": "teamdashlineups",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdashlineups",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_id_nullable",
+        "queryKey": "GameID",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "group_quantity",
+        "queryKey": "GroupQuantity",
+        "default": "5"
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdashlineups"
+  },
+  {
+    "short": "teamdetails",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamdetails",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamdetails"
+  },
+  {
+    "short": "teamestimatedmetrics",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamestimatedmetrics",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamestimatedmetrics"
+  },
+  {
+    "short": "teamgamelog",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamgamelog",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamgamelog"
+  },
+  {
+    "short": "teamgamelogs",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamgamelogs",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games_nullable",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_player_game_logs_nullable",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month_nullable",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opp_team_id_nullable",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "per_mode_simple_nullable",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period_nullable",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id_nullable",
+        "queryKey": "PlayerID",
+        "default": ""
+      },
+      {
+        "name": "season_nullable",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_nullable",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": null
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamgamelogs"
+  },
+  {
+    "short": "teaminfocommon",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teaminfocommon",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "season_nullable",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_nullable",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teaminfocommon"
+  },
+  {
+    "short": "teamplayerdashboard",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamplayerdashboard",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "po_round_nullable",
+        "queryKey": "PORound",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "shot_clock_range_nullable",
+        "queryKey": "ShotClockRange",
+        "default": ""
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamplayerdashboard"
+  },
+  {
+    "short": "teamplayeronoffdetails",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamplayeronoffdetails",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamplayeronoffdetails"
+  },
+  {
+    "short": "teamplayeronoffsummary",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamplayeronoffsummary",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamplayeronoffsummary"
+  },
+  {
+    "short": "teamvsplayer",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamvsplayer",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from_nullable",
+        "queryKey": "DateFrom",
+        "default": ""
+      },
+      {
+        "name": "date_to_nullable",
+        "queryKey": "DateTo",
+        "default": ""
+      },
+      {
+        "name": "game_segment_nullable",
+        "queryKey": "GameSegment",
+        "default": ""
+      },
+      {
+        "name": "last_n_games",
+        "queryKey": "LastNGames",
+        "default": "0"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "location_nullable",
+        "queryKey": "Location",
+        "default": ""
+      },
+      {
+        "name": "measure_type_detailed_defense",
+        "queryKey": "MeasureType",
+        "default": "Base"
+      },
+      {
+        "name": "month",
+        "queryKey": "Month",
+        "default": "0"
+      },
+      {
+        "name": "opponent_team_id",
+        "queryKey": "OpponentTeamID",
+        "default": "0"
+      },
+      {
+        "name": "outcome_nullable",
+        "queryKey": "Outcome",
+        "default": ""
+      },
+      {
+        "name": "pace_adjust",
+        "queryKey": "PaceAdjust",
+        "default": "N"
+      },
+      {
+        "name": "per_mode_detailed",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "period",
+        "queryKey": "Period",
+        "default": "0"
+      },
+      {
+        "name": "player_id_nullable",
+        "queryKey": "PlayerID",
+        "default": ""
+      },
+      {
+        "name": "plus_minus",
+        "queryKey": "PlusMinus",
+        "default": "N"
+      },
+      {
+        "name": "rank",
+        "queryKey": "Rank",
+        "default": "N"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_segment_nullable",
+        "queryKey": "SeasonSegment",
+        "default": ""
+      },
+      {
+        "name": "season_type_playoffs",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      },
+      {
+        "name": "vs_conference_nullable",
+        "queryKey": "VsConference",
+        "default": ""
+      },
+      {
+        "name": "vs_division_nullable",
+        "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "vs_player_id",
+        "queryKey": "VsPlayerID",
+        "default": "1631457"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamvsplayer"
+  },
+  {
+    "short": "teamyearbyyearstats",
+    "flat": true,
+    "api": "nbagl_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/teamyearbyyearstats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "20"
+      },
+      {
+        "name": "per_mode_simple",
+        "queryKey": "PerMode",
+        "default": "Totals"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "TeamID",
+        "default": "1612709914"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nbagl_stats/teamyearbyyearstats"
+  },
+  {
+    "short": "draft",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/draft/{draft_id}",
+    "pathParams": [
+      {
+        "name": "draft_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/draft"
+  },
+  {
+    "short": "draft_picks",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/draft/{draft_id}/picks",
+    "pathParams": [
+      {
+        "name": "draft_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/draft_picks"
+  },
+  {
+    "short": "drafts",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}/drafts",
+    "pathParams": [
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/drafts"
+  },
+  {
+    "short": "league",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}",
+    "pathParams": [
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/league"
+  },
+  {
+    "short": "matchups",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}/matchups/{week}",
+    "pathParams": [
+      {
+        "name": "league_id"
+      },
+      {
+        "name": "week"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/matchups"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/players/nfl",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/players"
+  },
+  {
+    "short": "rosters",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}/rosters",
+    "pathParams": [
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/rosters"
+  },
+  {
+    "short": "state",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/state/nfl",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/state"
+  },
+  {
+    "short": "traded_picks",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}/traded_picks",
+    "pathParams": [
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/traded_picks"
+  },
+  {
+    "short": "transactions",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}/transactions/{week}",
+    "pathParams": [
+      {
+        "name": "league_id"
+      },
+      {
+        "name": "week"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/transactions"
+  },
+  {
+    "short": "trending_adds",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/players/nfl/trending/add",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "lookback_hours",
+        "queryKey": "lookback_hours"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/trending_adds"
+  },
+  {
+    "short": "user",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/user/{username}",
+    "pathParams": [
+      {
+        "name": "username"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/user"
+  },
+  {
+    "short": "user_leagues",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/user/{user_id}/leagues/nfl/{season}",
+    "pathParams": [
+      {
+        "name": "user_id"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/user_leagues"
+  },
+  {
+    "short": "users",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}/users",
+    "pathParams": [
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/users"
+  },
+  {
+    "short": "winners_bracket",
+    "flat": true,
+    "api": "sleeper",
+    "host": "https://api.sleeper.app/v1",
+    "scope": "universal",
+    "path": "/league/{league_id}/winners_bracket",
+    "pathParams": [
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sleeper",
+    "returnsSchema": "native/sleeper/winners_bracket"
+  },
+  {
+    "short": "default_scoring",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leaguedefaults/{league_default_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_default_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "mSettings"
+    },
+    "parser": "parse_espn_fantasy_scoring",
+    "returnsSchema": "native/espn_fantasy/default_scoring"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_espn_fantasy_games",
+    "returnsSchema": "native/espn_fantasy/games"
+  },
+  {
+    "short": "league_boxscores",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "scoring_period_id",
+        "queryKey": "scoringPeriodId"
+      }
+    ],
+    "fixedParams": {
+      "view": "mBoxscore"
+    },
+    "parser": "parse_espn_fantasy_league_boxscores",
+    "returnsSchema": "native/espn_fantasy/league_boxscores"
+  },
+  {
+    "short": "league_directory",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/leaguedirectory/{league_sub_type}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_sub_type",
+        "required": false,
+        "default": "DRAFT_LOBBY"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_espn_fantasy_league_directory",
+    "returnsSchema": "native/espn_fantasy/league_directory"
+  },
+  {
+    "short": "league_draft",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "mDraftDetail"
+    },
+    "parser": "parse_espn_fantasy_league_draft",
+    "returnsSchema": "native/espn_fantasy/league_draft"
+  },
+  {
+    "short": "league_matchups",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "mMatchupScore"
+    },
+    "parser": "parse_espn_fantasy_league_matchups",
+    "returnsSchema": "native/espn_fantasy/league_matchups"
+  },
+  {
+    "short": "league_rosters",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "mRoster"
+    },
+    "parser": "parse_espn_fantasy_league_rosters",
+    "returnsSchema": "native/espn_fantasy/league_rosters"
+  },
+  {
+    "short": "league_scoring",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "mSettings"
+    },
+    "parser": "parse_espn_fantasy_scoring",
+    "returnsSchema": "native/espn_fantasy/league_scoring"
+  },
+  {
+    "short": "league_teams",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "mTeam"
+    },
+    "parser": "parse_espn_fantasy_league_teams",
+    "returnsSchema": "native/espn_fantasy/league_teams"
+  },
+  {
+    "short": "league_transactions",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "scoring_period_id",
+        "queryKey": "scoringPeriodId"
+      }
+    ],
+    "fixedParams": {
+      "view": "mTransactions2"
+    },
+    "parser": "parse_espn_fantasy_league_transactions",
+    "returnsSchema": "native/espn_fantasy/league_transactions"
+  },
+  {
+    "short": "player_news",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://site.api.espn.com/apis/fantasy/v3",
+    "scope": "universal",
+    "path": "/games/{game}/news/players",
+    "pathParams": [
+      {
+        "name": "game"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      }
+    ],
+    "parser": "parse_espn_fantasy_player_news",
+    "returnsSchema": "native/espn_fantasy/player_news"
+  },
+  {
+    "short": "player_pool",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/segments/0/leagues/{league_id}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fantasy_filter",
+        "queryKey": "X-Fantasy-Filter",
+        "default": "{\"players\":{\"limit\":50,\"sortPercOwned\":{\"sortPriority\":1,\"sortAsc\":false}}}"
+      }
+    ],
+    "fixedParams": {
+      "view": "kona_player_info"
+    },
+    "parser": "parse_espn_fantasy_player_pool",
+    "returnsSchema": "native/espn_fantasy/player_pool"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}/players",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fantasy_filter",
+        "queryKey": "X-Fantasy-Filter",
+        "default": "{\"filterActive\":{\"value\":true}}"
+      }
+    ],
+    "fixedParams": {
+      "view": "players_wl"
+    },
+    "parser": "parse_espn_fantasy_players",
+    "returnsSchema": "native/espn_fantasy/players"
+  },
+  {
+    "short": "pro_schedule",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "proTeamSchedules_wl"
+    },
+    "parser": "parse_espn_fantasy_pro_schedule",
+    "returnsSchema": "native/espn_fantasy/pro_schedule"
+  },
+  {
+    "short": "pro_teams",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons/{season}",
+    "pathParams": [
+      {
+        "name": "game"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "view": "proTeamSchedules_wl"
+    },
+    "parser": "parse_espn_fantasy_pro_teams",
+    "returnsSchema": "native/espn_fantasy/pro_teams"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "espn_fantasy",
+    "host": "https://lm-api-reads.fantasy.espn.com/apis/v3",
+    "scope": "universal",
+    "path": "/games/{game}/seasons",
+    "pathParams": [
+      {
+        "name": "game"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_espn_fantasy_seasons",
+    "returnsSchema": "native/espn_fantasy/seasons"
+  },
+  {
+    "short": "league",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "league"
+    },
+    "parser": "parse_mfl_league",
+    "returnsSchema": "native/mfl/league"
+  },
+  {
+    "short": "franchises",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "league"
+    },
+    "parser": "parse_mfl_franchises",
+    "returnsSchema": "native/mfl/franchises"
+  },
+  {
+    "short": "rules",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "rules"
+    },
+    "parser": "parse_mfl_rules",
+    "returnsSchema": "native/mfl/rules"
+  },
+  {
+    "short": "all_rules",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "allRules"
+    },
+    "parser": "parse_mfl_all_rules",
+    "returnsSchema": "native/mfl/all_rules"
+  },
+  {
+    "short": "rosters",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      },
+      {
+        "name": "franchise_id",
+        "queryKey": "FRANCHISE"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "rosters"
+    },
+    "parser": "parse_mfl_rosters",
+    "returnsSchema": "native/mfl/rosters"
+  },
+  {
+    "short": "free_agents",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "position",
+        "queryKey": "POSITION"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "freeAgents"
+    },
+    "parser": "parse_mfl_free_agents",
+    "returnsSchema": "native/mfl/free_agents"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      },
+      {
+        "name": "franchise_id",
+        "queryKey": "F"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "schedule"
+    },
+    "parser": "parse_mfl_schedule",
+    "returnsSchema": "native/mfl/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "ALL": 1,
+      "JSON": 1,
+      "TYPE": "leagueStandings"
+    },
+    "parser": "parse_mfl_standings",
+    "returnsSchema": "native/mfl/standings"
+  },
+  {
+    "short": "weekly_results",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "weeklyResults"
+    },
+    "parser": "parse_mfl_weekly_results",
+    "returnsSchema": "native/mfl/weekly_results"
+  },
+  {
+    "short": "weekly_players",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "weeklyResults"
+    },
+    "parser": "parse_mfl_weekly_players",
+    "returnsSchema": "native/mfl/weekly_players"
+  },
+  {
+    "short": "live_scoring",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "liveScoring"
+    },
+    "parser": "parse_mfl_live_scoring",
+    "returnsSchema": "native/mfl/live_scoring"
+  },
+  {
+    "short": "player_scores",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PLAYERS"
+      },
+      {
+        "name": "position",
+        "queryKey": "POSITION"
+      },
+      {
+        "name": "status",
+        "queryKey": "STATUS"
+      },
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "playerScores"
+    },
+    "parser": "parse_mfl_player_scores",
+    "returnsSchema": "native/mfl/player_scores"
+  },
+  {
+    "short": "projected_scores",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PLAYERS"
+      },
+      {
+        "name": "position",
+        "queryKey": "POSITION"
+      },
+      {
+        "name": "status",
+        "queryKey": "STATUS"
+      },
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "projectedScores"
+    },
+    "parser": "parse_mfl_projected_scores",
+    "returnsSchema": "native/mfl/projected_scores"
+  },
+  {
+    "short": "draft_results",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "draftResults"
+    },
+    "parser": "parse_mfl_draft_results",
+    "returnsSchema": "native/mfl/draft_results"
+  },
+  {
+    "short": "future_draft_picks",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "futureDraftPicks"
+    },
+    "parser": "parse_mfl_future_draft_picks",
+    "returnsSchema": "native/mfl/future_draft_picks"
+  },
+  {
+    "short": "transactions",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      },
+      {
+        "name": "transaction_type",
+        "queryKey": "TRANS_TYPE"
+      },
+      {
+        "name": "franchise_id",
+        "queryKey": "FRANCHISE"
+      },
+      {
+        "name": "days",
+        "queryKey": "DAYS"
+      },
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "transactions"
+    },
+    "parser": "parse_mfl_transactions",
+    "returnsSchema": "native/mfl/transactions"
+  },
+  {
+    "short": "trade_bait",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "INCLUDE_DRAFT_PICKS": 1,
+      "JSON": 1,
+      "TYPE": "tradeBait"
+    },
+    "parser": "parse_mfl_trade_bait",
+    "returnsSchema": "native/mfl/trade_bait"
+  },
+  {
+    "short": "player_roster_status",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "P"
+      },
+      {
+        "name": "week",
+        "queryKey": "W"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "playerRosterStatus"
+    },
+    "parser": "parse_mfl_player_roster_status",
+    "returnsSchema": "native/mfl/player_roster_status"
+  },
+  {
+    "short": "playoff_brackets",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "playoffBrackets"
+    },
+    "parser": "parse_mfl_playoff_brackets",
+    "returnsSchema": "native/mfl/playoff_brackets"
+  },
+  {
+    "short": "playoff_bracket",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      },
+      {
+        "name": "bracket_id",
+        "queryKey": "BRACKET_ID"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "playoffBracket"
+    },
+    "parser": "parse_mfl_playoff_bracket",
+    "returnsSchema": "native/mfl/playoff_bracket"
+  },
+  {
+    "short": "points_allowed",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "L"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "pointsAllowed"
+    },
+    "parser": "parse_mfl_points_allowed",
+    "returnsSchema": "native/mfl/points_allowed"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "details",
+        "queryKey": "DETAILS",
+        "default": 1
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PLAYERS"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "players"
+    },
+    "parser": "parse_mfl_players",
+    "returnsSchema": "native/mfl/players"
+  },
+  {
+    "short": "adp",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "period",
+        "queryKey": "PERIOD"
+      },
+      {
+        "name": "franchises",
+        "queryKey": "FCOUNT"
+      },
+      {
+        "name": "is_ppr",
+        "queryKey": "IS_PPR"
+      },
+      {
+        "name": "league_types",
+        "queryKey": "IS_KEEPER"
+      },
+      {
+        "name": "is_mock",
+        "queryKey": "IS_MOCK"
+      },
+      {
+        "name": "cutoff",
+        "queryKey": "CUTOFF"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "adp"
+    },
+    "parser": "parse_mfl_adp",
+    "returnsSchema": "native/mfl/adp"
+  },
+  {
+    "short": "aav",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "period",
+        "queryKey": "PERIOD"
+      },
+      {
+        "name": "is_ppr",
+        "queryKey": "IS_PPR"
+      },
+      {
+        "name": "league_types",
+        "queryKey": "IS_KEEPER"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "aav"
+    },
+    "parser": "parse_mfl_aav",
+    "returnsSchema": "native/mfl/aav"
+  },
+  {
+    "short": "top_adds",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "topAdds"
+    },
+    "parser": "parse_mfl_trend",
+    "returnsSchema": "native/mfl/top_adds"
+  },
+  {
+    "short": "top_drops",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "topDrops"
+    },
+    "parser": "parse_mfl_trend",
+    "returnsSchema": "native/mfl/top_drops"
+  },
+  {
+    "short": "top_starters",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "topStarters"
+    },
+    "parser": "parse_mfl_trend",
+    "returnsSchema": "native/mfl/top_starters"
+  },
+  {
+    "short": "top_trades",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "topTrades"
+    },
+    "parser": "parse_mfl_trend",
+    "returnsSchema": "native/mfl/top_trades"
+  },
+  {
+    "short": "top_owns",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "COUNT"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "topOwns"
+    },
+    "parser": "parse_mfl_trend",
+    "returnsSchema": "native/mfl/top_owns"
+  },
+  {
+    "short": "player_ranks",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "position",
+        "queryKey": "POS"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "playerRanks"
+    },
+    "parser": "parse_mfl_player_ranks",
+    "returnsSchema": "native/mfl/player_ranks"
+  },
+  {
+    "short": "injuries",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "week",
+        "queryKey": "W"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "injuries"
+    },
+    "parser": "parse_mfl_injuries",
+    "returnsSchema": "native/mfl/injuries"
+  },
+  {
+    "short": "nfl_schedule",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "week",
+        "queryKey": "W"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "nflSchedule"
+    },
+    "parser": "parse_mfl_nfl_schedule",
+    "returnsSchema": "native/mfl/nfl_schedule"
+  },
+  {
+    "short": "nfl_bye_weeks",
+    "flat": true,
+    "api": "mfl",
+    "host": "https://api.myfantasyleague.com",
+    "scope": "universal",
+    "path": "/{season}/export",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "week",
+        "queryKey": "W"
+      }
+    ],
+    "fixedParams": {
+      "JSON": 1,
+      "TYPE": "nflByeWeeks"
+    },
+    "parser": "parse_mfl_nfl_bye_weeks",
+    "returnsSchema": "native/mfl/nfl_bye_weeks"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueStandings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_fleaflicker_standings",
+    "returnsSchema": "native/fleaflicker/standings"
+  },
+  {
+    "short": "category_standings",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueStandings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_fleaflicker_category_standings",
+    "returnsSchema": "native/fleaflicker/category_standings"
+  },
+  {
+    "short": "rules",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueRules",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      }
+    ],
+    "parser": "parse_fleaflicker_rules",
+    "returnsSchema": "native/fleaflicker/rules"
+  },
+  {
+    "short": "roster_positions",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueRules",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      }
+    ],
+    "parser": "parse_fleaflicker_roster_positions",
+    "returnsSchema": "native/fleaflicker/roster_positions"
+  },
+  {
+    "short": "scoreboard",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueScoreboard",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "period",
+        "queryKey": "scoring_period"
+      }
+    ],
+    "parser": "parse_fleaflicker_scoreboard",
+    "returnsSchema": "native/fleaflicker/scoreboard"
+  },
+  {
+    "short": "boxscore",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueBoxscore",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "fantasy_game_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "period",
+        "queryKey": "scoring_period"
+      }
+    ],
+    "parser": "parse_fleaflicker_boxscore",
+    "returnsSchema": "native/fleaflicker/boxscore"
+  },
+  {
+    "short": "rosters",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueRosters",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "period",
+        "queryKey": "scoring_period"
+      }
+    ],
+    "fixedParams": {
+      "external_id_type": "SPORTRADAR"
+    },
+    "parser": "parse_fleaflicker_rosters",
+    "returnsSchema": "native/fleaflicker/rosters"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchRoster",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "period",
+        "queryKey": "scoring_period"
+      }
+    ],
+    "parser": "parse_fleaflicker_roster",
+    "returnsSchema": "native/fleaflicker/roster"
+  },
+  {
+    "short": "team_picks",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchTeamPicks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      }
+    ],
+    "parser": "parse_fleaflicker_team_picks",
+    "returnsSchema": "native/fleaflicker/team_picks"
+  },
+  {
+    "short": "draft_board",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueDraftBoard",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "draft_number",
+        "queryKey": "draft_number"
+      }
+    ],
+    "parser": "parse_fleaflicker_draft_board",
+    "returnsSchema": "native/fleaflicker/draft_board"
+  },
+  {
+    "short": "transactions",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchLeagueTransactions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "offset",
+        "queryKey": "result_offset"
+      }
+    ],
+    "parser": "parse_fleaflicker_transactions",
+    "returnsSchema": "native/fleaflicker/transactions"
+  },
+  {
+    "short": "trades",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchTrades",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "status",
+        "queryKey": "filter",
+        "default": "TRADES_COMPLETED"
+      },
+      {
+        "name": "offset",
+        "queryKey": "result_offset"
+      }
+    ],
+    "parser": "parse_fleaflicker_trades",
+    "returnsSchema": "native/fleaflicker/trades"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "fleaflicker",
+    "host": "https://www.fleaflicker.com",
+    "scope": "universal",
+    "path": "/api/FetchPlayerListing",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "league_id"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport",
+        "default": "NFL"
+      },
+      {
+        "name": "sort",
+        "queryKey": "sort"
+      },
+      {
+        "name": "name",
+        "queryKey": "filter.query"
+      },
+      {
+        "name": "free_agents_only",
+        "queryKey": "filter.free_agent_only"
+      },
+      {
+        "name": "offset",
+        "queryKey": "result_offset"
+      }
+    ],
+    "parser": "parse_fleaflicker_players",
+    "returnsSchema": "native/fleaflicker/players"
+  },
+  {
+    "short": "league_tendencies",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/league/averages/history",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_league_tendencies",
+    "returnsSchema": "native/nfl_ngs_trends/league_tendencies",
+    "auth": true
+  },
+  {
+    "short": "league_changes",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/league/averages/history",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_league_changes",
+    "returnsSchema": "native/nfl_ngs_trends/league_changes",
+    "auth": true
+  },
+  {
+    "short": "metric_teams",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/team/scatter/season",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "metric",
+        "queryKey": "metric"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_metric_teams",
+    "returnsSchema": "native/nfl_ngs_trends/metric_teams",
+    "auth": true
+  },
+  {
+    "short": "team_metric_history",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/team/scatter/history",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "metric",
+        "queryKey": "metric"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_team_metric_history",
+    "returnsSchema": "native/nfl_ngs_trends/team_metric_history",
+    "auth": true
+  },
+  {
+    "short": "weekly_epa",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/teams/performance/week",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "conference",
+        "queryKey": "conference"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_weekly_epa",
+    "returnsSchema": "native/nfl_ngs_trends/weekly_epa",
+    "auth": true
+  },
+  {
+    "short": "playoff_odds",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/playoff/season",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "conference",
+        "queryKey": "conference"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_playoff_odds",
+    "returnsSchema": "native/nfl_ngs_trends/playoff_odds",
+    "auth": true
+  },
+  {
+    "short": "team_season",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/team/summary/season",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_team_season",
+    "returnsSchema": "native/nfl_ngs_trends/team_season",
+    "auth": true
+  },
+  {
+    "short": "team_tendencies",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/team/summary/season",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_team_tendencies",
+    "returnsSchema": "native/nfl_ngs_trends/team_tendencies",
+    "auth": true
+  },
+  {
+    "short": "similar_teams",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/team/summary/season",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_similar_teams",
+    "returnsSchema": "native/nfl_ngs_trends/similar_teams",
+    "auth": true
+  },
+  {
+    "short": "team_games",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/team/summary/week",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_team_games",
+    "returnsSchema": "native/nfl_ngs_trends/team_games",
+    "auth": true
+  },
+  {
+    "short": "team_timeline",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/team/timeline/history",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_team_timeline",
+    "returnsSchema": "native/nfl_ngs_trends/team_timeline",
+    "auth": true
+  },
+  {
+    "short": "coaches",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/coaches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_coaches",
+    "returnsSchema": "native/nfl_ngs_trends/coaches",
+    "auth": true
+  },
+  {
+    "short": "insights",
+    "flat": true,
+    "api": "nfl_ngs_trends",
+    "host": "https://api.nfl.com",
+    "scope": "universal",
+    "path": "/ngs-trends/trends/insights",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      }
+    ],
+    "parser": "parse_nfl_ngs_trends_insights",
+    "returnsSchema": "native/nfl_ngs_trends/insights",
+    "auth": true
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "uefa",
+    "host": "https://comp.uefa.com",
+    "scope": "universal",
+    "path": "/v2/competitions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_ids",
+        "queryKey": "competitionIds"
+      }
+    ],
+    "parser": "parse_uefa",
+    "returnsSchema": "native/uefa/competitions"
+  },
+  {
+    "short": "livescore",
+    "flat": true,
+    "api": "uefa",
+    "host": "https://match.uefa.com",
+    "scope": "universal",
+    "path": "/v5/livescore",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_uefa",
+    "returnsSchema": "native/uefa/livescore"
+  },
+  {
+    "short": "matches",
+    "flat": true,
+    "api": "uefa",
+    "host": "https://match.uefa.com",
+    "scope": "universal",
+    "path": "/v5/matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season_year",
+        "queryKey": "seasonYear"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": "500"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_uefa",
+    "returnsSchema": "native/uefa/matches"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "uefa",
+    "host": "https://comp.uefa.com",
+    "scope": "universal",
+    "path": "/v2/players",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season_year",
+        "queryKey": "seasonYear"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": "500"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_uefa",
+    "returnsSchema": "native/uefa/players"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "uefa",
+    "host": "https://standings.uefa.com",
+    "scope": "universal",
+    "path": "/v1/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season_year",
+        "queryKey": "seasonYear"
+      }
+    ],
+    "parser": "parse_uefa",
+    "returnsSchema": "native/uefa/standings"
+  },
+  {
+    "short": "team_statistics",
+    "flat": true,
+    "api": "uefa",
+    "host": "https://matchstats.uefa.com",
+    "scope": "universal",
+    "path": "/v1/team-statistics/{match_id}",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_uefa",
+    "returnsSchema": "native/uefa/team_statistics"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "uefa",
+    "host": "https://comp.uefa.com",
+    "scope": "universal",
+    "path": "/v2/teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season_year",
+        "queryKey": "seasonYear"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": "500"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_uefa",
+    "returnsSchema": "native/uefa/teams"
+  },
+  {
+    "short": "calendar_matches",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/calendar/matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id_competition",
+        "queryKey": "idCompetition"
+      },
+      {
+        "name": "id_season",
+        "queryKey": "idSeason"
+      },
+      {
+        "name": "language",
+        "queryKey": "language"
+      },
+      {
+        "name": "count",
+        "queryKey": "count"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/calendar_matches"
+  },
+  {
+    "short": "competition",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/competitions/{id_competition}",
+    "pathParams": [
+      {
+        "name": "id_competition"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "language",
+        "queryKey": "language"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/competition"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/competitions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "language",
+        "queryKey": "language"
+      },
+      {
+        "name": "count",
+        "queryKey": "count"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/competitions"
+  },
+  {
+    "short": "live_football",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/live/football",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "language",
+        "queryKey": "language"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/live_football"
+  },
+  {
+    "short": "players_search",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/players/search",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "name",
+        "queryKey": "name"
+      },
+      {
+        "name": "language",
+        "queryKey": "language"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/players_search"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/seasons",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id_competition",
+        "queryKey": "idCompetition"
+      },
+      {
+        "name": "language",
+        "queryKey": "language"
+      },
+      {
+        "name": "count",
+        "queryKey": "count"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/seasons"
+  },
+  {
+    "short": "stadiums",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/stadiums",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "language",
+        "queryKey": "language"
+      },
+      {
+        "name": "count",
+        "queryKey": "count"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/stadiums"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/teams/{id_team}",
+    "pathParams": [
+      {
+        "name": "id_team"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "language",
+        "queryKey": "language"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/team"
+  },
+  {
+    "short": "teams_search",
+    "flat": true,
+    "api": "fifa",
+    "host": "https://api.fifa.com/api/v3",
+    "scope": "universal",
+    "path": "/teams/search",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "name",
+        "queryKey": "name"
+      },
+      {
+        "name": "language",
+        "queryKey": "language"
+      }
+    ],
+    "parser": "parse_fifa",
+    "returnsSchema": "native/fifa/teams_search"
+  },
+  {
+    "short": "current_group",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getcurrentgroup/{league_slug}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/current_group"
+  },
+  {
+    "short": "goalgetters",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getgoalgetters/{league_slug}/{season}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/goalgetters"
+  },
+  {
+    "short": "group_matches",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getmatchdata/{league_slug}/{season}/{group}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "group"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/group_matches"
+  },
+  {
+    "short": "groups",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getavailablegroups/{league_slug}/{season}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/groups"
+  },
+  {
+    "short": "last_change_date",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getlastchangedate/{league_slug}/{season}/{group}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "group"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/last_change_date"
+  },
+  {
+    "short": "leagues",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getavailableleagues",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/leagues"
+  },
+  {
+    "short": "match",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getmatchdata/{match_id}",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/match"
+  },
+  {
+    "short": "next_match",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getnextmatchbyleagueteam/{league_id}/{team_id}",
+    "pathParams": [
+      {
+        "name": "league_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/next_match"
+  },
+  {
+    "short": "season_matches",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getmatchdata/{league_slug}/{season}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/season_matches"
+  },
+  {
+    "short": "table",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getbltable/{league_slug}/{season}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/table"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "openligadb",
+    "host": "https://api.openligadb.de",
+    "scope": "universal",
+    "path": "/getavailableteams/{league_slug}/{season}",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_openligadb",
+    "returnsSchema": "native/openligadb/teams"
+  },
+  {
+    "short": "extra_league",
+    "flat": true,
+    "api": "football_data",
+    "host": "https://www.football-data.co.uk",
+    "scope": "universal",
+    "path": "/new/{country}.csv",
+    "pathParams": [
+      {
+        "name": "country"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_football_data",
+    "returnsSchema": "native/football_data/extra_league"
+  },
+  {
+    "short": "fixtures",
+    "flat": true,
+    "api": "football_data",
+    "host": "https://www.football-data.co.uk",
+    "scope": "universal",
+    "path": "/fixtures.csv",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_football_data",
+    "returnsSchema": "native/football_data/fixtures"
+  },
+  {
+    "short": "league_season",
+    "flat": true,
+    "api": "football_data",
+    "host": "https://www.football-data.co.uk",
+    "scope": "universal",
+    "path": "/mmz4281/{season}/{div}.csv",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "div"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_football_data",
+    "returnsSchema": "native/football_data/league_season"
+  },
+  {
+    "short": "circuits",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/circuits.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/circuits"
+  },
+  {
+    "short": "constructor_standings",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/constructorStandings.json",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/constructor_standings"
+  },
+  {
+    "short": "constructors",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/constructors.json",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/constructors"
+  },
+  {
+    "short": "driver",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/drivers/{driver_id}.json",
+    "pathParams": [
+      {
+        "name": "driver_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/driver"
+  },
+  {
+    "short": "driver_standings",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/driverStandings.json",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/driver_standings"
+  },
+  {
+    "short": "drivers",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/drivers.json",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/drivers"
+  },
+  {
+    "short": "laps_page",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/{round}/laps.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "round"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/laps_page"
+  },
+  {
+    "short": "pitstops",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/{round}/pitstops.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "round"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/pitstops"
+  },
+  {
+    "short": "qualifying",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/{round}/qualifying.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "round"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/qualifying"
+  },
+  {
+    "short": "race",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/{round}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "round"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/race"
+  },
+  {
+    "short": "results",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/{round}/results.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "round"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/results"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/schedule"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/seasons.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/seasons"
+  },
+  {
+    "short": "sprint",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/{season}/{round}/sprint.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "round"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/sprint"
+  },
+  {
+    "short": "status",
+    "flat": true,
+    "api": "f1",
+    "host": "https://api.jolpi.ca/ergast/f1",
+    "scope": "universal",
+    "path": "/status.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_f1_mrdata",
+    "returnsSchema": "native/f1/status"
+  },
+  {
+    "short": "gamma_events",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gamma-api.polymarket.com",
+    "scope": "universal",
+    "path": "/events",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "closed",
+        "queryKey": "closed"
+      },
+      {
+        "name": "tag_slug",
+        "queryKey": "tag_slug"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/gamma_events"
+  },
+  {
+    "short": "gamma_market",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gamma-api.polymarket.com",
+    "scope": "universal",
+    "path": "/markets/{id}",
+    "pathParams": [
+      {
+        "name": "id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/gamma_market"
+  },
+  {
+    "short": "gamma_markets",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gamma-api.polymarket.com",
+    "scope": "universal",
+    "path": "/markets",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "closed",
+        "queryKey": "closed"
+      },
+      {
+        "name": "order",
+        "queryKey": "order"
+      },
+      {
+        "name": "ascending",
+        "queryKey": "ascending"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/gamma_markets"
+  },
+  {
+    "short": "gamma_tags",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gamma-api.polymarket.com",
+    "scope": "universal",
+    "path": "/tags",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/gamma_tags"
+  },
+  {
+    "short": "clob_book",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://clob.polymarket.com",
+    "scope": "universal",
+    "path": "/book",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "token_id",
+        "queryKey": "token_id"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/clob_book"
+  },
+  {
+    "short": "clob_markets",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://clob.polymarket.com",
+    "scope": "universal",
+    "path": "/markets",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "queryKey": "next_cursor"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/clob_markets"
+  },
+  {
+    "short": "clob_midpoint",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://clob.polymarket.com",
+    "scope": "universal",
+    "path": "/midpoint",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "token_id",
+        "queryKey": "token_id"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/clob_midpoint"
+  },
+  {
+    "short": "clob_price",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://clob.polymarket.com",
+    "scope": "universal",
+    "path": "/price",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "token_id",
+        "queryKey": "token_id"
+      },
+      {
+        "name": "side",
+        "queryKey": "side"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/clob_price"
+  },
+  {
+    "short": "us_market_bbo",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gateway.polymarket.us",
+    "scope": "universal",
+    "path": "/v1/markets/{slug}/bbo",
+    "pathParams": [
+      {
+        "name": "slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/us_market_bbo"
+  },
+  {
+    "short": "us_market_book",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gateway.polymarket.us",
+    "scope": "universal",
+    "path": "/v1/markets/{slug}/book",
+    "pathParams": [
+      {
+        "name": "slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/us_market_book"
+  },
+  {
+    "short": "us_market_by_id",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gateway.polymarket.us",
+    "scope": "universal",
+    "path": "/v1/market/id/{id}",
+    "pathParams": [
+      {
+        "name": "id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/us_market_by_id"
+  },
+  {
+    "short": "us_market_by_slug",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gateway.polymarket.us",
+    "scope": "universal",
+    "path": "/v1/market/slug/{slug}",
+    "pathParams": [
+      {
+        "name": "slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/us_market_by_slug"
+  },
+  {
+    "short": "us_market_settlement",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gateway.polymarket.us",
+    "scope": "universal",
+    "path": "/v1/markets/{slug}/settlement",
+    "pathParams": [
+      {
+        "name": "slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/us_market_settlement"
+  },
+  {
+    "short": "us_markets",
+    "flat": true,
+    "api": "polymarket",
+    "host": "https://gateway.polymarket.us",
+    "scope": "universal",
+    "path": "/v1/markets",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "closed",
+        "queryKey": "closed"
+      },
+      {
+        "name": "active",
+        "queryKey": "active"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_polymarket",
+    "returnsSchema": "native/polymarket/us_markets"
+  },
+  {
+    "short": "event",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/events/{event_ticker}",
+    "pathParams": [
+      {
+        "name": "event_ticker"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "with_nested_markets",
+        "queryKey": "with_nested_markets"
+      }
+    ],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/event"
+  },
+  {
+    "short": "events",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/events",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "status",
+        "queryKey": "status"
+      },
+      {
+        "name": "series_ticker",
+        "queryKey": "series_ticker"
+      },
+      {
+        "name": "cursor",
+        "queryKey": "cursor"
+      }
+    ],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/events"
+  },
+  {
+    "short": "exchange_status",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/exchange/status",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/exchange_status"
+  },
+  {
+    "short": "market",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/markets/{ticker}",
+    "pathParams": [
+      {
+        "name": "ticker"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/market"
+  },
+  {
+    "short": "markets",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/markets",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "event_ticker",
+        "queryKey": "event_ticker"
+      },
+      {
+        "name": "cursor",
+        "queryKey": "cursor"
+      }
+    ],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/markets"
+  },
+  {
+    "short": "orderbook",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/markets/{ticker}/orderbook",
+    "pathParams": [
+      {
+        "name": "ticker"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "depth",
+        "queryKey": "depth"
+      }
+    ],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/orderbook"
+  },
+  {
+    "short": "series",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/series/{series_ticker}",
+    "pathParams": [
+      {
+        "name": "series_ticker"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/series"
+  },
+  {
+    "short": "series_list",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/series",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "category",
+        "queryKey": "category"
+      }
+    ],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/series_list"
+  },
+  {
+    "short": "trades",
+    "flat": true,
+    "api": "kalshi",
+    "host": "https://api.elections.kalshi.com/trade-api/v2",
+    "scope": "universal",
+    "path": "/markets/trades",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "ticker",
+        "queryKey": "ticker"
+      },
+      {
+        "name": "cursor",
+        "queryKey": "cursor"
+      }
+    ],
+    "parser": "parse_kalshi",
+    "returnsSchema": "native/kalshi/trades"
+  },
+  {
+    "short": "event",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/lookupevent.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/event"
+  },
+  {
+    "short": "league",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/lookupleague.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/league"
+  },
+  {
+    "short": "league_next_events",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/eventsnextleague.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/league_next_events"
+  },
+  {
+    "short": "league_teams",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/search_all_teams.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_name",
+        "queryKey": "l"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/league_teams"
+  },
+  {
+    "short": "leagues",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/all_leagues.php",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/leagues"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/lookupplayer.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/player"
+  },
+  {
+    "short": "player_search",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/searchplayers.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_name",
+        "queryKey": "p"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/player_search"
+  },
+  {
+    "short": "season_events",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/eventsseason.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id",
+        "queryKey": "id"
+      },
+      {
+        "name": "season",
+        "queryKey": "s"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/season_events"
+  },
+  {
+    "short": "sports",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/all_sports.php",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/sports"
+  },
+  {
+    "short": "table",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/lookuptable.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "l"
+      },
+      {
+        "name": "season",
+        "queryKey": "s"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/table"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/lookupteam.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/team"
+  },
+  {
+    "short": "team_players",
+    "flat": true,
+    "api": "thesportsdb",
+    "host": "https://www.thesportsdb.com/api/v1/json/123",
+    "scope": "universal",
+    "path": "/lookup_all_players.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_thesportsdb",
+    "returnsSchema": "native/thesportsdb/team_players"
+  },
+  {
+    "short": "league_news",
+    "flat": true,
+    "api": "espn_content",
+    "host": "https://content.core.api.espn.com/v1",
+    "scope": "universal",
+    "path": "/sports/{sport_slug}/{league_slug}/news",
+    "pathParams": [
+      {
+        "name": "sport_slug"
+      },
+      {
+        "name": "league_slug"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_espn_content",
+    "returnsSchema": "native/espn_content/league_news"
+  },
+  {
+    "short": "news",
+    "flat": true,
+    "api": "espn_content",
+    "host": "https://content.core.api.espn.com/v1",
+    "scope": "universal",
+    "path": "/sports/news",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_espn_content",
+    "returnsSchema": "native/espn_content/news"
+  },
+  {
+    "short": "story",
+    "flat": true,
+    "api": "espn_content",
+    "host": "https://content.core.api.espn.com/v1",
+    "scope": "universal",
+    "path": "/sports/news/{id}",
+    "pathParams": [
+      {
+        "name": "id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_espn_content",
+    "returnsSchema": "native/espn_content/story"
+  },
+  {
+    "short": "clubs",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v2",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons/{season_code}/clubs",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "season_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/clubs"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v2",
+    "scope": "universal",
+    "path": "/competitions",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/competitions"
+  },
+  {
+    "short": "game_boxscore",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://live.euroleague.net/api",
+    "scope": "universal",
+    "path": "/Boxscore",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_code",
+        "queryKey": "gamecode"
+      },
+      {
+        "name": "season_code",
+        "queryKey": "seasoncode"
+      }
+    ],
+    "parser": "parse_euroleague_boxscore",
+    "returnsSchema": "native/euroleague/game_boxscore"
+  },
+  {
+    "short": "game_header",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://live.euroleague.net/api",
+    "scope": "universal",
+    "path": "/Header",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_code",
+        "queryKey": "gamecode"
+      },
+      {
+        "name": "season_code",
+        "queryKey": "seasoncode"
+      }
+    ],
+    "parser": "parse_euroleague_header",
+    "returnsSchema": "native/euroleague/game_header"
+  },
+  {
+    "short": "game_pbp",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://live.euroleague.net/api",
+    "scope": "universal",
+    "path": "/PlayByPlay",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_code",
+        "queryKey": "gamecode"
+      },
+      {
+        "name": "season_code",
+        "queryKey": "seasoncode"
+      }
+    ],
+    "parser": "parse_euroleague_pbp",
+    "returnsSchema": "native/euroleague/game_pbp"
+  },
+  {
+    "short": "game_points",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://live.euroleague.net/api",
+    "scope": "universal",
+    "path": "/Points",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_code",
+        "queryKey": "gamecode"
+      },
+      {
+        "name": "season_code",
+        "queryKey": "seasoncode"
+      }
+    ],
+    "parser": "parse_euroleague_points",
+    "returnsSchema": "native/euroleague/game_points"
+  },
+  {
+    "short": "game_report",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v3",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons/{season_code}/games/{game_code}/report",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "season_code"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/game_report"
+  },
+  {
+    "short": "game_stats",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v2",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons/{season_code}/games/{game_code}/stats",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "season_code"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/game_stats"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v2",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons/{season_code}/games",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "season_code"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/games"
+  },
+  {
+    "short": "people",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v2",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons/{season_code}/people",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "season_code"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/people"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v3",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/statistics/players/{mode}",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "mode",
+        "required": false,
+        "default": "traditional"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season_mode",
+        "queryKey": "SeasonMode",
+        "default": "Single"
+      },
+      {
+        "name": "season_code",
+        "queryKey": "SeasonCode"
+      },
+      {
+        "name": "statistic_mode",
+        "queryKey": "statisticMode",
+        "default": "PerGame"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/player_stats"
+  },
+  {
+    "short": "rounds",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v2",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons/{season_code}/rounds",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "season_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/rounds"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v2",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/seasons"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v3",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/seasons/{season_code}/rounds/{round}/{kind}",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "season_code"
+      },
+      {
+        "name": "round"
+      },
+      {
+        "name": "kind",
+        "required": false,
+        "default": "basicstandings"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/standings"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "euroleague",
+    "host": "https://api-live.euroleague.net/v3",
+    "scope": "universal",
+    "path": "/competitions/{competition_code}/statistics/teams/{mode}",
+    "pathParams": [
+      {
+        "name": "competition_code"
+      },
+      {
+        "name": "mode",
+        "required": false,
+        "default": "traditional"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season_mode",
+        "queryKey": "SeasonMode",
+        "default": "Single"
+      },
+      {
+        "name": "season_code",
+        "queryKey": "SeasonCode"
+      },
+      {
+        "name": "statistic_mode",
+        "queryKey": "statisticMode",
+        "default": "PerGame"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_euroleague",
+    "returnsSchema": "native/euroleague/team_stats"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "genius",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_game",
+    "returnsSchema": "native/genius/game"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "genius",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "genius",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "genius",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "genius",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "competition_games",
+    "flat": true,
+    "api": "genius",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/competition/{comp_id}.json",
+    "pathParams": [
+      {
+        "name": "comp_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_competition_games",
+    "returnsSchema": "native/genius/competition_games"
+  },
+  {
+    "short": "match_competition",
+    "flat": true,
+    "api": "genius",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/u/{org}/{match_id}/",
+    "pathParams": [
+      {
+        "name": "org"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_match_competition",
+    "returnsSchema": "native/genius/match_competition"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "genius",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/{org}/en/schedule",
+    "pathParams": [
+      {
+        "name": "org"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "genius",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/{org}/en/competition/{comp_id}/schedule",
+    "pathParams": [
+      {
+        "name": "org"
+      },
+      {
+        "name": "comp_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "round_number",
+        "queryKey": "roundNumber",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "schedule_embed",
+    "flat": true,
+    "api": "genius",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/embednf/{org}/en/competition/{comp_id}/schedule",
+    "pathParams": [
+      {
+        "name": "org"
+      },
+      {
+        "name": "comp_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "round_number",
+        "queryKey": "roundNumber",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule_embed"
+  },
+  {
+    "short": "widget_games",
+    "flat": true,
+    "api": "genius",
+    "host": "https://widget.wh.geniussports.com",
+    "scope": "universal",
+    "path": "/widget/?{widget_key}",
+    "pathParams": [
+      {
+        "name": "widget_key"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_widget_games",
+    "returnsSchema": "native/genius/widget_games"
+  },
+  {
+    "short": "fixtures",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixtures",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "entity_id",
+        "queryKey": "entityId"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "roundNumber"
+      },
+      {
+        "name": "sub",
+        "queryKey": "sub"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_fixtures",
+    "returnsSchema": "native/atrium/fixtures"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixtures",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_seasons",
+    "returnsSchema": "native/atrium/seasons"
+  },
+  {
+    "short": "fixtures_ribbon",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixtures_ribbon",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "entity_id",
+        "queryKey": "entityId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_fixtures_ribbon",
+    "returnsSchema": "native/atrium/fixtures_ribbon"
+  },
+  {
+    "short": "fixture",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixture_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixtureId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "fixedParams": {
+      "sub": "statistics"
+    },
+    "parser": "parse_atrium_fixture",
+    "returnsSchema": "native/atrium/fixture"
+  },
+  {
+    "short": "fixture_periods",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixture_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixtureId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "fixedParams": {
+      "sub": "statistics"
+    },
+    "parser": "parse_atrium_fixture_periods",
+    "returnsSchema": "native/atrium/fixture_periods"
+  },
+  {
+    "short": "box_score",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixture_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixtureId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "fixedParams": {
+      "sub": "statistics"
+    },
+    "parser": "parse_atrium_box_score",
+    "returnsSchema": "native/atrium/box_score"
+  },
+  {
+    "short": "team_box_score",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixture_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixtureId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "fixedParams": {
+      "sub": "statistics"
+    },
+    "parser": "parse_atrium_team_box_score",
+    "returnsSchema": "native/atrium/team_box_score"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixture_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixtureId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "fixedParams": {
+      "sub": "pbp"
+    },
+    "parser": "parse_atrium_pbp",
+    "returnsSchema": "native/atrium/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/fixture_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixtureId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "fixedParams": {
+      "sub": "shot_chart"
+    },
+    "parser": "parse_atrium_shots",
+    "returnsSchema": "native/atrium/shots"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/standings",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "roundNumber"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_standings",
+    "returnsSchema": "native/atrium/standings"
+  },
+  {
+    "short": "standings_summary",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/standings_fragment",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_standings",
+    "returnsSchema": "native/atrium/standings_summary"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/entities",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_teams",
+    "returnsSchema": "native/atrium/teams"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/entity_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "entity_id",
+        "queryKey": "entityId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_team",
+    "returnsSchema": "native/atrium/team"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/persons",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "entity_id",
+        "queryKey": "entityId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_players",
+    "returnsSchema": "native/atrium/players"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/person_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "person_id",
+        "queryKey": "personId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_player",
+    "returnsSchema": "native/atrium/player"
+  },
+  {
+    "short": "player_seasons",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/person_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "person_id",
+        "queryKey": "personId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_player_seasons",
+    "returnsSchema": "native/atrium/player_seasons"
+  },
+  {
+    "short": "player_game_log",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/person_detail",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "person_id",
+        "queryKey": "personId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "fixedParams": {
+      "sub": "log"
+    },
+    "parser": "parse_atrium_player_game_log",
+    "returnsSchema": "native/atrium/player_game_log"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/statistics_leaders",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "entity_id",
+        "queryKey": "entityId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_leaders",
+    "returnsSchema": "native/atrium/leaders"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/statistics_persons",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_stat_tables",
+    "returnsSchema": "native/atrium/player_stats"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/statistics_entities",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_stat_tables",
+    "returnsSchema": "native/atrium/team_stats"
+  },
+  {
+    "short": "competition_player_stats",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/statistics_competition_persons",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_stat_tables",
+    "returnsSchema": "native/atrium/competition_player_stats"
+  },
+  {
+    "short": "competition_team_stats",
+    "flat": true,
+    "api": "atrium",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/{website_id}/statistics_competition_entities",
+    "pathParams": [
+      {
+        "name": "website_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_stat_tables",
+    "returnsSchema": "native/atrium/competition_team_stats"
+  },
+  {
+    "short": "awards",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionawardsbyid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      },
+      {
+        "name": "discipline_format",
+        "queryKey": "disciplineFormat"
+      }
+    ],
+    "parser": "parse_fiba_gdap_awards",
+    "returnsSchema": "native/fiba_gdap/awards"
+  },
+  {
+    "short": "competition",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getGdapCompetitionById",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_competition",
+    "returnsSchema": "native/fiba_gdap/competition"
+  },
+  {
+    "short": "editions",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "family_id",
+        "queryKey": "competitionMarketingNameId"
+      },
+      {
+        "name": "season",
+        "queryKey": "fromSeason"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "toSeason"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "federation_games",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapfederationgamesbyfederationid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "federation_id",
+        "queryKey": "gdapFederationId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_federation_games",
+    "returnsSchema": "native/fiba_gdap/federation_games"
+  },
+  {
+    "short": "federation_ranking",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapfederationsranking",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "category",
+        "queryKey": "gdapCategory",
+        "default": "men"
+      },
+      {
+        "name": "zone_id",
+        "queryKey": "zoneRankingId",
+        "default": 1
+      },
+      {
+        "name": "as_of_date",
+        "queryKey": "asOfDate"
+      }
+    ],
+    "parser": "parse_fiba_gdap_federation_ranking",
+    "returnsSchema": "native/fiba_gdap/federation_ranking"
+  },
+  {
+    "short": "final_standings",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "fixedParams": {
+      "profile": "true"
+    },
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamebyid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "gdapGameId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_game",
+    "returnsSchema": "native/fiba_gdap/game"
+  },
+  {
+    "short": "game_officials",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamebyid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "gdapGameId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_game_officials",
+    "returnsSchema": "native/fiba_gdap/game_officials"
+  },
+  {
+    "short": "game_periods",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamebyid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "gdapGameId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_game_periods",
+    "returnsSchema": "native/fiba_gdap/game_periods"
+  },
+  {
+    "short": "games_between",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbetweentwodates",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date_from",
+        "queryKey": "dateFrom"
+      },
+      {
+        "name": "date_to",
+        "queryKey": "dateTo"
+      }
+    ],
+    "parser": "parse_fiba_gdap_games_between",
+    "returnsSchema": "native/fiba_gdap/games_between"
+  },
+  {
+    "short": "gateway_competition_ids",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getcustomgateway",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "start_date",
+        "queryKey": "startDate"
+      },
+      {
+        "name": "end_date",
+        "queryKey": "endDate"
+      }
+    ],
+    "fixedParams": {
+      "fibaFunction": "competitionIdsBetweenTwoDates"
+    },
+    "parser": "parse_fiba_gdap_gateway_competition_ids",
+    "returnsSchema": "native/fiba_gdap/gateway_competition_ids"
+  },
+  {
+    "short": "gateway_federation_ranking",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getcustomgateway",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender",
+        "default": "men"
+      },
+      {
+        "name": "zone_id",
+        "queryKey": "zoneId",
+        "default": 1
+      },
+      {
+        "name": "as_of_date",
+        "queryKey": "asOfDate"
+      }
+    ],
+    "fixedParams": {
+      "fibaFunction": "federationRanking"
+    },
+    "parser": "parse_fiba_gdap_gateway_federation_ranking",
+    "returnsSchema": "native/fiba_gdap/gateway_federation_ranking"
+  },
+  {
+    "short": "medal_count",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapmedalcount",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "family_id",
+        "queryKey": "competitionMarketingNameId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_medal_count",
+    "returnsSchema": "native/fiba_gdap/medal_count"
+  },
+  {
+    "short": "national_teams",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapnationalteams",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_fiba_gdap_national_teams",
+    "returnsSchema": "native/fiba_gdap/national_teams"
+  },
+  {
+    "short": "nominations",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionnominationsbyid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      },
+      {
+        "name": "level",
+        "queryKey": "level",
+        "default": "competition"
+      }
+    ],
+    "parser": "parse_fiba_gdap_nominations",
+    "returnsSchema": "native/fiba_gdap/nominations"
+  },
+  {
+    "short": "player_game_stats",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapplayergamestatisticsbyplayerid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "gdapPlayerId"
+      },
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_player_game_stats",
+    "returnsSchema": "native/fiba_gdap/player_game_stats"
+  },
+  {
+    "short": "player_info",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapplayerinfobycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "gdapPlayerId"
+      },
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_player_info",
+    "returnsSchema": "native/fiba_gdap/player_info"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapplayercompetitionstatisticsbyplayerid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "gdapPlayerId"
+      },
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_player_stats",
+    "returnsSchema": "native/fiba_gdap/player_stats"
+  },
+  {
+    "short": "ranking_zones",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdaprankingzones",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_fiba_gdap_ranking_zones",
+    "returnsSchema": "native/fiba_gdap/ranking_zones"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamrosterbyteamid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "gdapTeamId"
+      },
+      {
+        "name": "discipline_format",
+        "queryKey": "disciplineFormat"
+      }
+    ],
+    "parser": "parse_fiba_gdap_roster",
+    "returnsSchema": "native/fiba_gdap/roster"
+  },
+  {
+    "short": "roster_coaches",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamrosterbyteamid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "gdapTeamId"
+      },
+      {
+        "name": "discipline_format",
+        "queryKey": "disciplineFormat"
+      }
+    ],
+    "parser": "parse_fiba_gdap_roster_coaches",
+    "returnsSchema": "native/fiba_gdap/roster_coaches"
+  },
+  {
+    "short": "roster_latest",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamlatestrosterbyteamid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "gdapTeamId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_roster_latest",
+    "returnsSchema": "native/fiba_gdap/roster_latest"
+  },
+  {
+    "short": "round_gamedays",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionroundgamedaysbyid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_round_gamedays",
+    "returnsSchema": "native/fiba_gdap/round_gamedays"
+  },
+  {
+    "short": "round_standings",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdaproundsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_round_standings",
+    "returnsSchema": "native/fiba_gdap/round_standings"
+  },
+  {
+    "short": "rounds",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdaproundsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_rounds",
+    "returnsSchema": "native/fiba_gdap/rounds"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "team_games",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgameswithleaderdetailsbyteamid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "gdapTeamId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_team_games",
+    "returnsSchema": "native/fiba_gdap/team_games"
+  },
+  {
+    "short": "team_player_stats",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamstatisticsbyteamid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "gdapTeamId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_team_player_stats",
+    "returnsSchema": "native/fiba_gdap/team_player_stats"
+  },
+  {
+    "short": "team_staff",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapteamstaffbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_team_staff",
+    "returnsSchema": "native/fiba_gdap/team_staff"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamstatisticsbyteamid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "gdapTeamId"
+      }
+    ],
+    "parser": "parse_fiba_gdap_team_stats",
+    "returnsSchema": "native/fiba_gdap/team_stats"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "fiba_gdap",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "gdapCompetitionId"
+      }
+    ],
+    "fixedParams": {
+      "profile": "true"
+    },
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "fiba_gamepage",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "fiba_gamepage",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "lineup",
+    "flat": true,
+    "api": "fiba_gamepage",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_lineup",
+    "returnsSchema": "native/fiba_gamepage/lineup"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "fiba_gamepage",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "fiba_gamepage",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_period_scores",
+    "returnsSchema": "native/fiba_gamepage/period_scores"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "fiba_gamepage",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/seasons",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_seasons",
+    "returnsSchema": "native/nbl_rosetta/seasons"
+  },
+  {
+    "short": "seasons_current",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/seasons/current",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_seasons",
+    "returnsSchema": "native/nbl_rosetta/seasons_current"
+  },
+  {
+    "short": "matches",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/matches/in/season/{season}/{season_type}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      },
+      {
+        "name": "season_type",
+        "required": false,
+        "default": "all"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_matches",
+    "returnsSchema": "native/nbl_rosetta/matches"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/teams",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_teams",
+    "returnsSchema": "native/nbl_rosetta/teams"
+  },
+  {
+    "short": "match_by_id",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/match/{match_id}",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_match",
+    "returnsSchema": "native/nbl_rosetta/match_by_id"
+  },
+  {
+    "short": "match",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/match/{match_id}/live/all",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_match",
+    "returnsSchema": "native/nbl_rosetta/match"
+  },
+  {
+    "short": "match_player_box",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/match/{match_id}/live/all",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_match_player_box",
+    "returnsSchema": "native/nbl_rosetta/match_player_box"
+  },
+  {
+    "short": "match_team_box",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/match/{match_id}/live/all",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_match_team_box",
+    "returnsSchema": "native/nbl_rosetta/match_team_box"
+  },
+  {
+    "short": "match_player_period_box",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/match/{match_id}/live/all",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_match_player_period_box",
+    "returnsSchema": "native/nbl_rosetta/match_player_period_box"
+  },
+  {
+    "short": "match_pbp",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/match/{match_id}/live/all",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_match_pbp",
+    "returnsSchema": "native/nbl_rosetta/match_pbp"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/standings/{season}/regular",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_standings",
+    "returnsSchema": "native/nbl_rosetta/standings"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/players/in/season/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "offset",
+        "queryKey": "offset"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_players",
+    "returnsSchema": "native/nbl_rosetta/players"
+  },
+  {
+    "short": "team_players",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/players/for/team/{team_id}/in/season/{season}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_players",
+    "returnsSchema": "native/nbl_rosetta/team_players"
+  },
+  {
+    "short": "outcomes",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/match/outcomes/for/{org}/teams/in/season/{season}/{season_type}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      },
+      {
+        "name": "season_type",
+        "required": false,
+        "default": "regular"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_outcomes",
+    "returnsSchema": "native/nbl_rosetta/outcomes"
+  },
+  {
+    "short": "player_game_log",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/player_boxscores/for/{player_id}/in/season/{season}/regular",
+    "pathParams": [
+      {
+        "name": "player_id"
+      },
+      {
+        "name": "season"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "participated",
+        "queryKey": "filter[participated]"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_player_game_log",
+    "returnsSchema": "native/nbl_rosetta/player_game_log"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/statistics/for/player/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_player_season_stats",
+    "returnsSchema": "native/nbl_rosetta/player_stats"
+  },
+  {
+    "short": "stats_leaders",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/stats/leaders/for/season/id/{season_id}",
+    "pathParams": [
+      {
+        "name": "season_id"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_player_season_stats",
+    "returnsSchema": "native/nbl_rosetta/stats_leaders"
+  },
+  {
+    "short": "team_stats_leaders",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/stats/leaders/for/season/id/{season_id}/team/{team_code}",
+    "pathParams": [
+      {
+        "name": "season_id"
+      },
+      {
+        "name": "team_code"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "period",
+        "queryKey": "filter[period]"
+      },
+      {
+        "name": "sort",
+        "queryKey": "sort"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_player_season_stats",
+    "returnsSchema": "native/nbl_rosetta/team_stats_leaders"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/{org}/team/stats/for/season/{season}/regular",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_nbl_rosetta_team_season_stats",
+    "returnsSchema": "native/nbl_rosetta/team_stats"
+  },
+  {
+    "short": "next_match",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/next/match/for/{org}/{season}",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_next_match",
+    "returnsSchema": "native/nbl_rosetta/next_match"
+  },
+  {
+    "short": "next_match_team",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/next/match/for/team/{team_code}/{org}/{season}",
+    "pathParams": [
+      {
+        "name": "team_code"
+      },
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_next_match",
+    "returnsSchema": "native/nbl_rosetta/next_match_team"
+  },
+  {
+    "short": "next_matches",
+    "flat": true,
+    "api": "nbl_rosetta",
+    "host": "https://prod.rosetta.nbl.com.au/get",
+    "scope": "universal",
+    "path": "/next/matches/for/teams/in/{org}/{season}",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": false,
+        "default": "nbl"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nbl_rosetta_next_matches",
+    "returnsSchema": "native/nbl_rosetta/next_matches"
+  },
+  {
+    "short": "game_info",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/TeamStats/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_feb_game_info",
+    "returnsSchema": "native/feb/game_info"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/TeamStats/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_feb_period_scores",
+    "returnsSchema": "native/feb/period_scores"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/TeamStats/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_feb_team_stats",
+    "returnsSchema": "native/feb/team_stats"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/BoxScore/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_feb_player_box",
+    "returnsSchema": "native/feb/player_box"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/KeyFacts/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_feb_pbp",
+    "returnsSchema": "native/feb/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/ShotChart/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_feb_shots",
+    "returnsSchema": "native/feb/shots"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/Ranking/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_feb_leaders",
+    "returnsSchema": "native/feb/leaders"
+  },
+  {
+    "short": "overview",
+    "flat": true,
+    "api": "feb",
+    "host": "https://intrafeb.feb.es/LiveStats.API/api/v1",
+    "scope": "universal",
+    "path": "/overview",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_feb_overview",
+    "returnsSchema": "native/feb/overview"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "feb",
+    "host": "https://baloncestoenvivo.feb.es",
+    "scope": "universal",
+    "path": "/calendario.aspx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "group",
+        "queryKey": "group"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      }
+    ],
+    "parser": "parse_feb_schedule",
+    "returnsSchema": "native/feb/schedule"
+  },
+  {
+    "short": "results",
+    "flat": true,
+    "api": "feb",
+    "host": "https://baloncestoenvivo.feb.es",
+    "scope": "universal",
+    "path": "/resultados.aspx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "group",
+        "queryKey": "group"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      },
+      {
+        "name": "round_id",
+        "queryKey": "round_id"
+      }
+    ],
+    "parser": "parse_feb_results",
+    "returnsSchema": "native/feb/results"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "feb",
+    "host": "https://baloncestoenvivo.feb.es",
+    "scope": "universal",
+    "path": "/resultados.aspx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "group",
+        "queryKey": "group"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      }
+    ],
+    "parser": "parse_feb_standings",
+    "returnsSchema": "native/feb/standings"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/api/fixture/{league}",
+    "pathParams": [
+      {
+        "name": "league"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_schedule",
+    "returnsSchema": "native/laliganacional/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/partido/{game_token}",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "game_token"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_game",
+    "returnsSchema": "native/laliganacional/game"
+  },
+  {
+    "short": "periods",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/partido/{game_token}",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "game_token"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_periods",
+    "returnsSchema": "native/laliganacional/periods"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/partido/{game_token}",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "game_token"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_box_players",
+    "returnsSchema": "native/laliganacional/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/partido/{game_token}",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "game_token"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_box_teams",
+    "returnsSchema": "native/laliganacional/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/partido/{game_token}",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "game_token"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_pbp",
+    "returnsSchema": "native/laliganacional/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/partido/{game_token}",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "game_token"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_shots",
+    "returnsSchema": "native/laliganacional/shots"
+  },
+  {
+    "short": "phases",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}",
+    "pathParams": [
+      {
+        "name": "league"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_phases",
+    "returnsSchema": "native/laliganacional/phases"
+  },
+  {
+    "short": "groups",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/api/clasificacion/{phase_id}/grupos",
+    "pathParams": [
+      {
+        "name": "phase_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_groups",
+    "returnsSchema": "native/laliganacional/groups"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/clasificacion/{phase_id}/{group_id}",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "phase_id"
+      },
+      {
+        "name": "group_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_standings",
+    "returnsSchema": "native/laliganacional/standings"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "laliganacional",
+    "host": "https://www.laliganacional.com.ar",
+    "scope": "universal",
+    "path": "/{league}/equipo/{club_id}/{team_id}/roster",
+    "pathParams": [
+      {
+        "name": "league"
+      },
+      {
+        "name": "club_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_laliganacional_roster",
+    "returnsSchema": "native/laliganacional/roster"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "cibacopa",
+    "host": "https://cibacopa.mx",
+    "scope": "universal",
+    "path": "/api/public/games",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cibacopa_games",
+    "returnsSchema": "native/cibacopa/games"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "cibacopa",
+    "host": "https://cibacopa.mx",
+    "scope": "universal",
+    "path": "/api/public/teams",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cibacopa_teams",
+    "returnsSchema": "native/cibacopa/teams"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "cibacopa",
+    "host": "https://cibacopa.mx",
+    "scope": "universal",
+    "path": "/api/public/standings",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cibacopa_standings",
+    "returnsSchema": "native/cibacopa/standings"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "cibacopa",
+    "host": "https://cibacopa.mx",
+    "scope": "universal",
+    "path": "/api/public/players",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cibacopa_players",
+    "returnsSchema": "native/cibacopa/players"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/seasons/",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cebl_seasons",
+    "returnsSchema": "native/cebl/seasons"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/teams/",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cebl_teams",
+    "returnsSchema": "native/cebl/teams"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/teams/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cebl_standings",
+    "returnsSchema": "native/cebl/standings"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/teams/{team_id}/roster/{season}/",
+    "pathParams": [
+      {
+        "name": "team_id"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cebl_roster",
+    "returnsSchema": "native/cebl/roster"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/teams/statistics/aggregated/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "mode",
+        "queryKey": "mode",
+        "default": "PER_GAME"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      },
+      {
+        "name": "segment",
+        "queryKey": "segment"
+      },
+      {
+        "name": "vs_team_id",
+        "queryKey": "vs_team_id"
+      },
+      {
+        "name": "vs_conference",
+        "queryKey": "vs_conference"
+      }
+    ],
+    "parser": "parse_cebl_team_stats",
+    "returnsSchema": "native/cebl/team_stats"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/games/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      }
+    ],
+    "parser": "parse_cebl_games",
+    "returnsSchema": "native/cebl/games"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/players/statistics/aggregated/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "mode",
+        "queryKey": "mode",
+        "default": "PER_GAME"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      },
+      {
+        "name": "segment",
+        "queryKey": "segment"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      }
+    ],
+    "parser": "parse_cebl_player_stats",
+    "returnsSchema": "native/cebl/player_stats"
+  },
+  {
+    "short": "player_leaders",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/players/statistics/leaders/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "statistics",
+        "queryKey": "statistics",
+        "default": "POINTS,REBOUNDS,ASSISTS,TARGET_SCORES"
+      },
+      {
+        "name": "mode",
+        "queryKey": "mode",
+        "default": "PER_GAME"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      }
+    ],
+    "parser": "parse_cebl_player_leaders",
+    "returnsSchema": "native/cebl/player_leaders"
+  },
+  {
+    "short": "player_seasons",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/players/{player_id}/statistics/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "mode",
+        "queryKey": "mode",
+        "default": "PER_GAME"
+      },
+      {
+        "name": "career_only",
+        "queryKey": "career_only",
+        "default": false
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      }
+    ],
+    "parser": "parse_cebl_player_seasons",
+    "returnsSchema": "native/cebl/player_seasons"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/players/{player_id}/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cebl_player",
+    "returnsSchema": "native/cebl/player"
+  },
+  {
+    "short": "player_gamelog",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/players/{player_id}/gamelog/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      }
+    ],
+    "parser": "parse_cebl_player_gamelog",
+    "returnsSchema": "native/cebl/player_gamelog"
+  },
+  {
+    "short": "news",
+    "flat": true,
+    "api": "cebl",
+    "host": "https://api.data.cebl.ca",
+    "scope": "universal",
+    "path": "/news/articles/{language}/",
+    "pathParams": [
+      {
+        "name": "language"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "team_source_id",
+        "queryKey": "team_source_id"
+      }
+    ],
+    "parser": "parse_cebl_news",
+    "returnsSchema": "native/cebl/news"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "operation": "schedule"
+    },
+    "parser": "parse_pgatour_schedule",
+    "returnsSchema": "native/pgatour/schedule"
+  },
+  {
+    "short": "leaderboard",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "operation": "leaderboardCompressedV3"
+    },
+    "parser": "parse_pgatour_leaderboard",
+    "returnsSchema": "native/pgatour/leaderboard"
+  },
+  {
+    "short": "scorecard",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      }
+    ],
+    "fixedParams": {
+      "operation": "scorecardCompressedV3"
+    },
+    "parser": "parse_pgatour_scorecard",
+    "returnsSchema": "native/pgatour/scorecard"
+  },
+  {
+    "short": "tee_times",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "operation": "teeTimesCompressedV2"
+    },
+    "parser": "parse_pgatour_tee_times",
+    "returnsSchema": "native/pgatour/tee_times"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "operation": "player"
+    },
+    "parser": "parse_pgatour_player",
+    "returnsSchema": "native/pgatour/player"
+  },
+  {
+    "short": "player_directory",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      },
+      {
+        "name": "active",
+        "queryKey": "active"
+      }
+    ],
+    "fixedParams": {
+      "operation": "playerDirectory"
+    },
+    "parser": "parse_pgatour_player_directory",
+    "returnsSchema": "native/pgatour/player_directory"
+  },
+  {
+    "short": "stat_catalog",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "operation": "statOverview"
+    },
+    "parser": "parse_pgatour_stat_catalog",
+    "returnsSchema": "native/pgatour/stat_catalog"
+  },
+  {
+    "short": "stat_details",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "stat_id",
+        "queryKey": "statId"
+      },
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "operation": "statDetails"
+    },
+    "parser": "parse_pgatour_stat_details",
+    "returnsSchema": "native/pgatour/stat_details"
+  },
+  {
+    "short": "tour_cup",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      },
+      {
+        "name": "cup_id",
+        "queryKey": "id",
+        "default": "02671"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "operation": "tourCupCombined"
+    },
+    "parser": "parse_pgatour_tour_cup",
+    "returnsSchema": "native/pgatour/tour_cup"
+  },
+  {
+    "short": "shot_details",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      }
+    ],
+    "fixedParams": {
+      "operation": "shotDetailsV4Compressed"
+    },
+    "parser": "parse_pgatour_shot_details",
+    "returnsSchema": "native/pgatour/shot_details"
+  },
+  {
+    "short": "schedule_years",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      }
+    ],
+    "fixedParams": {
+      "operation": "scheduleYears"
+    },
+    "parser": "parse_pgatour_schedule_years",
+    "returnsSchema": "native/pgatour/schedule_years"
+  },
+  {
+    "short": "tournaments",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_ids",
+        "queryKey": "ids"
+      }
+    ],
+    "fixedParams": {
+      "operation": "tournaments"
+    },
+    "parser": "parse_pgatour_tournaments",
+    "returnsSchema": "native/pgatour/tournaments"
+  },
+  {
+    "short": "past_champions",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      }
+    ],
+    "fixedParams": {
+      "operation": "tournamentOverview"
+    },
+    "parser": "parse_pgatour_past_champions",
+    "returnsSchema": "native/pgatour/past_champions"
+  },
+  {
+    "short": "hole_by_hole",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      }
+    ],
+    "fixedParams": {
+      "operation": "leaderboardHoleByHole"
+    },
+    "parser": "parse_pgatour_hole_by_hole",
+    "returnsSchema": "native/pgatour/hole_by_hole"
+  },
+  {
+    "short": "leaderboard_stats",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "stats_type",
+        "queryKey": "statsType",
+        "default": "PROBABILITY"
+      }
+    ],
+    "fixedParams": {
+      "operation": "leaderboardStats"
+    },
+    "parser": "parse_pgatour_leaderboard_stats",
+    "returnsSchema": "native/pgatour/leaderboard_stats"
+  },
+  {
+    "short": "field",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "include_withdrawn",
+        "queryKey": "includeWithdrawn",
+        "default": true
+      }
+    ],
+    "fixedParams": {
+      "operation": "field"
+    },
+    "parser": "parse_pgatour_field",
+    "returnsSchema": "native/pgatour/field"
+  },
+  {
+    "short": "past_results",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "operation": "tournamentPastResults"
+    },
+    "parser": "parse_pgatour_past_results",
+    "returnsSchema": "native/pgatour/past_results"
+  },
+  {
+    "short": "course_stats",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      }
+    ],
+    "fixedParams": {
+      "operation": "courseStats"
+    },
+    "parser": "parse_pgatour_course_stats",
+    "returnsSchema": "native/pgatour/course_stats"
+  },
+  {
+    "short": "hole_details",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      },
+      {
+        "name": "course_id",
+        "queryKey": "courseId"
+      },
+      {
+        "name": "hole",
+        "queryKey": "hole"
+      }
+    ],
+    "fixedParams": {
+      "operation": "holeDetails"
+    },
+    "parser": "parse_pgatour_hole_details",
+    "returnsSchema": "native/pgatour/hole_details"
+  },
+  {
+    "short": "scorecard_stats",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      }
+    ],
+    "fixedParams": {
+      "operation": "scorecardStatsV3Compressed"
+    },
+    "parser": "parse_pgatour_scorecard_stats",
+    "returnsSchema": "native/pgatour/scorecard_stats"
+  },
+  {
+    "short": "player_results",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      },
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      }
+    ],
+    "fixedParams": {
+      "operation": "playerProfileTournamentResults"
+    },
+    "parser": "parse_pgatour_player_results",
+    "returnsSchema": "native/pgatour/player_results"
+  },
+  {
+    "short": "priority_ranking",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tour_code",
+        "queryKey": "tourCode",
+        "default": "R"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "operation": "priorityRankings"
+    },
+    "parser": "parse_pgatour_priority_ranking",
+    "returnsSchema": "native/pgatour/priority_ranking"
+  },
+  {
+    "short": "tour_cups",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tour_code",
+        "queryKey": "tour",
+        "default": "R"
+      }
+    ],
+    "fixedParams": {
+      "operation": "tourCups"
+    },
+    "parser": "parse_pgatour_tour_cups",
+    "returnsSchema": "native/pgatour/tour_cups"
+  },
+  {
+    "short": "university_ranking",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      }
+    ],
+    "fixedParams": {
+      "operation": "universityRankings"
+    },
+    "parser": "parse_pgatour_university_ranking",
+    "returnsSchema": "native/pgatour/university_ranking"
+  },
+  {
+    "short": "university_results",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      }
+    ],
+    "fixedParams": {
+      "operation": "universityRankings"
+    },
+    "parser": "parse_pgatour_university_results",
+    "returnsSchema": "native/pgatour/university_results"
+  },
+  {
+    "short": "university_points",
+    "flat": true,
+    "api": "pgatour",
+    "host": "https://orchestrator.pgatour.com",
+    "scope": "universal",
+    "path": "/graphql",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      }
+    ],
+    "fixedParams": {
+      "operation": "universityTotalPoints"
+    },
+    "parser": "parse_pgatour_university_points",
+    "returnsSchema": "native/pgatour/university_points"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/events",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "include_champ_series",
+        "queryKey": "includeCS"
+      }
+    ],
+    "parser": "parse_pll_schedule",
+    "returnsSchema": "native/pll/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/events/{event_slug}",
+    "pathParams": [
+      {
+        "name": "event_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pll_game",
+    "returnsSchema": "native/pll/game"
+  },
+  {
+    "short": "play_by_play",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/events/{event_slug}/playlogs",
+    "pathParams": [
+      {
+        "name": "event_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pll_play_by_play",
+    "returnsSchema": "native/pll/play_by_play"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/events/{event_slug}/players/stats",
+    "pathParams": [
+      {
+        "name": "event_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pll_player_box",
+    "returnsSchema": "native/pll/player_box"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/events/{event_slug}/teams/stats",
+    "pathParams": [
+      {
+        "name": "event_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pll_team_box",
+    "returnsSchema": "native/pll/team_box"
+  },
+  {
+    "short": "game_insights",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/events/{event_slug}/insights",
+    "pathParams": [
+      {
+        "name": "event_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pll_game_insights",
+    "returnsSchema": "native/pll/game_insights"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "champ_series",
+        "queryKey": "champSeries"
+      }
+    ],
+    "parser": "parse_pll_standings",
+    "returnsSchema": "native/pll/standings"
+  },
+  {
+    "short": "team_season_stats",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/teams/season-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "seasonSegment",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_pll_team_season_stats",
+    "returnsSchema": "native/pll/team_season_stats"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/teams/{team_slug}/stats",
+    "pathParams": [
+      {
+        "name": "team_slug"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "parser": "parse_pll_team_stats",
+    "returnsSchema": "native/pll/team_stats"
+  },
+  {
+    "short": "team_roster",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/teams/{team_slug}/roster",
+    "pathParams": [
+      {
+        "name": "team_slug"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "seasonSegment",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_pll_team_roster",
+    "returnsSchema": "native/pll/team_roster"
+  },
+  {
+    "short": "player_season_stats",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/players/season-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "seasonSegment",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_pll_player_season_stats",
+    "returnsSchema": "native/pll/player_season_stats"
+  },
+  {
+    "short": "player_advanced_stats",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/players/stats/advanced",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "seasonSegment",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_pll_player_advanced_stats",
+    "returnsSchema": "native/pll/player_advanced_stats"
+  },
+  {
+    "short": "season_leaders",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/players/stats/season-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "season_segment",
+        "queryKey": "seasonSegment",
+        "default": "regular"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "stats",
+        "queryKey": "stats"
+      }
+    ],
+    "parser": "parse_pll_season_leaders",
+    "returnsSchema": "native/pll/season_leaders"
+  },
+  {
+    "short": "career_leaders",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/players/stats/career-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "stats",
+        "queryKey": "stats"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_pll_career_leaders",
+    "returnsSchema": "native/pll/career_leaders"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/players/{player_slug}",
+    "pathParams": [
+      {
+        "name": "player_slug"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "parser": "parse_pll_player",
+    "returnsSchema": "native/pll/player"
+  },
+  {
+    "short": "player_seasons",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/v4/players/{player_slug}/stats/seasons",
+    "pathParams": [
+      {
+        "name": "player_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pll_player_seasons",
+    "returnsSchema": "native/pll/player_seasons"
+  },
+  {
+    "short": "glg_schedule",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/glg/{glg_league}/games",
+    "pathParams": [
+      {
+        "name": "glg_league",
+        "required": false,
+        "default": "intlm"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "parser": "parse_pll_schedule",
+    "returnsSchema": "native/pll/glg_schedule"
+  },
+  {
+    "short": "glg_standings",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/glg/{glg_league}/standings",
+    "pathParams": [
+      {
+        "name": "glg_league",
+        "required": false,
+        "default": "intlm"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "parser": "parse_pll_standings",
+    "returnsSchema": "native/pll/glg_standings"
+  },
+  {
+    "short": "wll_schedule",
+    "flat": true,
+    "api": "pll",
+    "host": "https://stats.premierlacrosseleague.com",
+    "scope": "universal",
+    "path": "/api/wll/v1/events",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "parser": "parse_pll_schedule",
+    "returnsSchema": "native/pll/wll_schedule"
+  },
+  {
+    "short": "race_list",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/race_list_basic.json",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_race_list",
+    "returnsSchema": "native/nascar/race_list"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/schedule-combined-feed.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_schedule",
+    "returnsSchema": "native/nascar/schedule"
+  },
+  {
+    "short": "race_results",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/{race_id}/weekend-feed.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_race_results",
+    "returnsSchema": "native/nascar/race_results"
+  },
+  {
+    "short": "stage_results",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/{race_id}/weekend-feed.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_stage_results",
+    "returnsSchema": "native/nascar/stage_results"
+  },
+  {
+    "short": "cautions",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/{race_id}/weekend-feed.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_cautions",
+    "returnsSchema": "native/nascar/cautions"
+  },
+  {
+    "short": "weekend_runs",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/{race_id}/weekend-feed.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_weekend_runs",
+    "returnsSchema": "native/nascar/weekend_runs"
+  },
+  {
+    "short": "lap_times",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/{race_id}/lap-times.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_lap_times",
+    "returnsSchema": "native/nascar/lap_times"
+  },
+  {
+    "short": "lap_notes",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/{race_id}/lap-notes.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_lap_notes",
+    "returnsSchema": "native/nascar/lap_notes"
+  },
+  {
+    "short": "pit_stops",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/live/series_{series_id}/{race_id}/live-pit-data.json",
+    "pathParams": [
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_pit_stops",
+    "returnsSchema": "native/nascar/pit_stops"
+  },
+  {
+    "short": "live_feed",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/live/series_{series_id}/{race_id}/live-feed.json",
+    "pathParams": [
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_live_feed",
+    "returnsSchema": "native/nascar/live_feed"
+  },
+  {
+    "short": "lap_averages",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/live/series_{series_id}/{race_id}/lap-averages.json",
+    "pathParams": [
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_lap_averages",
+    "returnsSchema": "native/nascar/lap_averages"
+  },
+  {
+    "short": "loop_stats",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/loopstats/prod/{season}/{series_id}/{race_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "race_id"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_loop_stats",
+    "returnsSchema": "native/nascar/loop_stats"
+  },
+  {
+    "short": "driver_points",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/final/{series_id}-drivers-points.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_driver_points",
+    "returnsSchema": "native/nascar/driver_points"
+  },
+  {
+    "short": "owner_points",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/final/{series_id}-owners-points.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_owner_points",
+    "returnsSchema": "native/nascar/owner_points"
+  },
+  {
+    "short": "manufacturer_points",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/{season}/{series_id}/final/{series_id}-manufacturer-points.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "series_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nascar_manufacturer_points",
+    "returnsSchema": "native/nascar/manufacturer_points"
+  },
+  {
+    "short": "drivers",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/drivers.json",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_nascar_drivers",
+    "returnsSchema": "native/nascar/drivers"
+  },
+  {
+    "short": "tracks",
+    "flat": true,
+    "api": "nascar",
+    "host": "https://cf.nascar.com",
+    "scope": "universal",
+    "path": "/cacher/tracks.json",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_nascar_tracks",
+    "returnsSchema": "native/nascar/tracks"
+  },
+  {
+    "short": "sessions",
+    "flat": true,
+    "api": "indycar",
+    "host": "https://www.indycar.com/api/results",
+    "scope": "universal",
+    "path": "/SeasonDropDown",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "series_id",
+        "queryKey": "id",
+        "default": "b856a4f1-e85c-4fac-8c36-fd58d962227a"
+      }
+    ],
+    "parser": "parse_indycar_sessions",
+    "returnsSchema": "native/indycar/sessions"
+  },
+  {
+    "short": "session_results",
+    "flat": true,
+    "api": "indycar",
+    "host": "https://www.indycar.com/api/results",
+    "scope": "universal",
+    "path": "/EventsSessionDetails",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_indycar_session_results",
+    "returnsSchema": "native/indycar/session_results"
+  },
+  {
+    "short": "drivers",
+    "flat": true,
+    "api": "indycar",
+    "host": "https://www.indycar.com/api/results",
+    "scope": "universal",
+    "path": "/DriversByYear",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "series_id",
+        "queryKey": "id",
+        "default": "b856a4f1-e85c-4fac-8c36-fd58d962227a"
+      }
+    ],
+    "parser": "parse_indycar_drivers",
+    "returnsSchema": "native/indycar/drivers"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "indycar",
+    "host": "https://www.indycar.com/api/results",
+    "scope": "universal",
+    "path": "/YearPointSummary",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "series_id",
+        "queryKey": "id",
+        "default": "b856a4f1-e85c-4fac-8c36-fd58d962227a"
+      }
+    ],
+    "parser": "parse_indycar_standings",
+    "returnsSchema": "native/indycar/standings"
+  },
+  {
+    "short": "race_points",
+    "flat": true,
+    "api": "indycar",
+    "host": "https://www.indycar.com/api/results",
+    "scope": "universal",
+    "path": "/YearPointSummary",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "series_id",
+        "queryKey": "id",
+        "default": "b856a4f1-e85c-4fac-8c36-fd58d962227a"
+      }
+    ],
+    "parser": "parse_indycar_race_points",
+    "returnsSchema": "native/indycar/race_points"
+  },
+  {
+    "short": "race_winners",
+    "flat": true,
+    "api": "indycar",
+    "host": "https://www.indycar.com/api/results",
+    "scope": "universal",
+    "path": "/AllTimeWinnersByYearSeries",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "series_number",
+        "queryKey": "series",
+        "default": 55
+      }
+    ],
+    "parser": "parse_indycar_race_winners",
+    "returnsSchema": "native/indycar/race_winners"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/results/seasons",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_motogp_seasons",
+    "returnsSchema": "native/motogp/seasons"
+  },
+  {
+    "short": "categories",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/results/categories",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "seasonUuid"
+      }
+    ],
+    "parser": "parse_motogp_categories",
+    "returnsSchema": "native/motogp/categories"
+  },
+  {
+    "short": "events",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/results/events",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "seasonUuid"
+      },
+      {
+        "name": "is_finished",
+        "queryKey": "isFinished",
+        "default": true
+      }
+    ],
+    "parser": "parse_motogp_events",
+    "returnsSchema": "native/motogp/events"
+  },
+  {
+    "short": "sessions",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/results/sessions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "event_id",
+        "queryKey": "eventUuid"
+      },
+      {
+        "name": "category_id",
+        "queryKey": "categoryUuid"
+      }
+    ],
+    "parser": "parse_motogp_sessions",
+    "returnsSchema": "native/motogp/sessions"
+  },
+  {
+    "short": "session_results",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/results/session/{session_id}/classification",
+    "pathParams": [
+      {
+        "name": "session_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "test",
+        "queryKey": "test",
+        "default": false
+      }
+    ],
+    "parser": "parse_motogp_session_results",
+    "returnsSchema": "native/motogp/session_results"
+  },
+  {
+    "short": "grid",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/results/event/{event_id}/category/{category_id}/grid",
+    "pathParams": [
+      {
+        "name": "event_id"
+      },
+      {
+        "name": "category_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_motogp_grid",
+    "returnsSchema": "native/motogp/grid"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v2/results/world-standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "season"
+      },
+      {
+        "name": "category_id",
+        "queryKey": "category"
+      },
+      {
+        "name": "standings_type",
+        "queryKey": "type",
+        "default": "rider"
+      }
+    ],
+    "parser": "parse_motogp_standings",
+    "returnsSchema": "native/motogp/standings"
+  },
+  {
+    "short": "riders",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/riders",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_motogp_riders",
+    "returnsSchema": "native/motogp/riders"
+  },
+  {
+    "short": "live_timing",
+    "flat": true,
+    "api": "motogp",
+    "host": "https://api.motogp.pulselive.com/motogp",
+    "scope": "universal",
+    "path": "/v1/timing-gateway/livetiming-lite",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_motogp_live_timing",
+    "returnsSchema": "native/motogp/live_timing"
+  },
+  {
+    "short": "meetings",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/meetings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "meeting_key",
+        "queryKey": "meeting_key"
+      },
+      {
+        "name": "country_name",
+        "queryKey": "country_name"
+      }
+    ],
+    "parser": "parse_openf1_meetings",
+    "returnsSchema": "native/openf1/meetings"
+  },
+  {
+    "short": "sessions",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/sessions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "meeting_key",
+        "queryKey": "meeting_key"
+      },
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "session_name",
+        "queryKey": "session_name"
+      },
+      {
+        "name": "country_name",
+        "queryKey": "country_name"
+      }
+    ],
+    "parser": "parse_openf1_sessions",
+    "returnsSchema": "native/openf1/sessions"
+  },
+  {
+    "short": "drivers",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/drivers",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_drivers",
+    "returnsSchema": "native/openf1/drivers"
+  },
+  {
+    "short": "session_result",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/session_result",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_session_result",
+    "returnsSchema": "native/openf1/session_result"
+  },
+  {
+    "short": "starting_grid",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/starting_grid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_starting_grid",
+    "returnsSchema": "native/openf1/starting_grid"
+  },
+  {
+    "short": "laps",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/laps",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      },
+      {
+        "name": "lap_number",
+        "queryKey": "lap_number"
+      }
+    ],
+    "parser": "parse_openf1_laps",
+    "returnsSchema": "native/openf1/laps"
+  },
+  {
+    "short": "stints",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/stints",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_stints",
+    "returnsSchema": "native/openf1/stints"
+  },
+  {
+    "short": "pit_stops",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/pit",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_pit_stops",
+    "returnsSchema": "native/openf1/pit_stops"
+  },
+  {
+    "short": "positions",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/position",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_positions",
+    "returnsSchema": "native/openf1/positions"
+  },
+  {
+    "short": "intervals",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/intervals",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      },
+      {
+        "name": "start",
+        "queryKey": "date>"
+      },
+      {
+        "name": "end",
+        "queryKey": "date<"
+      }
+    ],
+    "parser": "parse_openf1_intervals",
+    "returnsSchema": "native/openf1/intervals"
+  },
+  {
+    "short": "overtakes",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/overtakes",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "overtaking_driver_number",
+        "queryKey": "overtaking_driver_number"
+      },
+      {
+        "name": "overtaken_driver_number",
+        "queryKey": "overtaken_driver_number"
+      }
+    ],
+    "parser": "parse_openf1_overtakes",
+    "returnsSchema": "native/openf1/overtakes"
+  },
+  {
+    "short": "race_control",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/race_control",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      },
+      {
+        "name": "flag",
+        "queryKey": "flag"
+      },
+      {
+        "name": "category",
+        "queryKey": "category"
+      }
+    ],
+    "parser": "parse_openf1_race_control",
+    "returnsSchema": "native/openf1/race_control"
+  },
+  {
+    "short": "weather",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/weather",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      }
+    ],
+    "parser": "parse_openf1_weather",
+    "returnsSchema": "native/openf1/weather"
+  },
+  {
+    "short": "team_radio",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/team_radio",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_team_radio",
+    "returnsSchema": "native/openf1/team_radio"
+  },
+  {
+    "short": "championship_drivers",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/championship_drivers",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      }
+    ],
+    "parser": "parse_openf1_championship_drivers",
+    "returnsSchema": "native/openf1/championship_drivers"
+  },
+  {
+    "short": "championship_teams",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/championship_teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "team_name",
+        "queryKey": "team_name"
+      }
+    ],
+    "parser": "parse_openf1_championship_teams",
+    "returnsSchema": "native/openf1/championship_teams"
+  },
+  {
+    "short": "car_data",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/car_data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      },
+      {
+        "name": "start",
+        "queryKey": "date>"
+      },
+      {
+        "name": "end",
+        "queryKey": "date<"
+      }
+    ],
+    "parser": "parse_openf1_car_data",
+    "returnsSchema": "native/openf1/car_data"
+  },
+  {
+    "short": "location",
+    "flat": true,
+    "api": "openf1",
+    "host": "https://api.openf1.org",
+    "scope": "universal",
+    "path": "/v1/location",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "session_key",
+        "queryKey": "session_key"
+      },
+      {
+        "name": "driver_number",
+        "queryKey": "driver_number"
+      },
+      {
+        "name": "start",
+        "queryKey": "date>"
+      },
+      {
+        "name": "end",
+        "queryKey": "date<"
+      }
+    ],
+    "parser": "parse_openf1_location",
+    "returnsSchema": "native/openf1/location"
+  },
+  {
+    "short": "event",
+    "flat": true,
+    "api": "ufc",
+    "host": "https://d29dxerjsp82wz.cloudfront.net/api/v3",
+    "scope": "universal",
+    "path": "/event/live/{event_id}.json",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ufc_event",
+    "returnsSchema": "native/ufc/event"
+  },
+  {
+    "short": "fighters",
+    "flat": true,
+    "api": "ufc",
+    "host": "https://d29dxerjsp82wz.cloudfront.net/api/v3",
+    "scope": "universal",
+    "path": "/event/live/{event_id}.json",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ufc_fighters",
+    "returnsSchema": "native/ufc/fighters"
+  },
+  {
+    "short": "scorecards",
+    "flat": true,
+    "api": "ufc",
+    "host": "https://d29dxerjsp82wz.cloudfront.net/api/v3",
+    "scope": "universal",
+    "path": "/event/live/{event_id}.json",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ufc_scorecards",
+    "returnsSchema": "native/ufc/scorecards"
+  },
+  {
+    "short": "fight_stats",
+    "flat": true,
+    "api": "ufc",
+    "host": "https://d29dxerjsp82wz.cloudfront.net/api/v3",
+    "scope": "universal",
+    "path": "/fight/live/{fight_id}.json",
+    "pathParams": [
+      {
+        "name": "fight_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ufc_fight_stats",
+    "returnsSchema": "native/ufc/fight_stats"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "boxerbook",
+    "host": "https://boxerbook.com/v1",
+    "scope": "universal",
+    "path": "/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "when",
+        "queryKey": "when",
+        "default": "30d"
+      },
+      {
+        "name": "country",
+        "queryKey": "country"
+      },
+      {
+        "name": "division",
+        "queryKey": "division"
+      }
+    ],
+    "parser": "parse_boxerbook_schedule",
+    "returnsSchema": "native/boxerbook/schedule"
+  },
+  {
+    "short": "results",
+    "flat": true,
+    "api": "boxerbook",
+    "host": "https://boxerbook.com/v1",
+    "scope": "universal",
+    "path": "/results",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "days",
+        "queryKey": "days",
+        "default": 7
+      },
+      {
+        "name": "country",
+        "queryKey": "country"
+      },
+      {
+        "name": "division",
+        "queryKey": "division"
+      }
+    ],
+    "parser": "parse_boxerbook_results",
+    "returnsSchema": "native/boxerbook/results"
+  },
+  {
+    "short": "boxer_search",
+    "flat": true,
+    "api": "boxerbook",
+    "host": "https://boxerbook.com/v1",
+    "scope": "universal",
+    "path": "/boxers/search",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "query",
+        "queryKey": "q"
+      }
+    ],
+    "parser": "parse_boxerbook_boxer_search",
+    "returnsSchema": "native/boxerbook/boxer_search"
+  },
+  {
+    "short": "rankings",
+    "flat": true,
+    "api": "boxerbook",
+    "host": "https://boxerbook.com/v1",
+    "scope": "universal",
+    "path": "/rankings/{division}",
+    "pathParams": [
+      {
+        "name": "division"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "publisher",
+        "queryKey": "publisher",
+        "default": "boxerbook"
+      }
+    ],
+    "parser": "parse_boxerbook_rankings",
+    "returnsSchema": "native/boxerbook/rankings"
+  },
+  {
+    "short": "bouts",
+    "flat": true,
+    "api": "open_boxing",
+    "host": "https://openboxing.org/api",
+    "scope": "universal",
+    "path": "/bouts/all/index.json",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_open_boxing_bouts",
+    "returnsSchema": "native/open_boxing/bouts"
+  },
+  {
+    "short": "scheduled_bouts",
+    "flat": true,
+    "api": "open_boxing",
+    "host": "https://openboxing.org/api",
+    "scope": "universal",
+    "path": "/bouts/scheduled/index.json",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_open_boxing_bouts",
+    "returnsSchema": "native/open_boxing/scheduled_bouts"
+  },
+  {
+    "short": "reigns",
+    "flat": true,
+    "api": "open_boxing",
+    "host": "https://openboxing.org/api",
+    "scope": "universal",
+    "path": "/reigns/all/index.json",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_open_boxing_reigns",
+    "returnsSchema": "native/open_boxing/reigns"
+  },
+  {
+    "short": "champions",
+    "flat": true,
+    "api": "open_boxing",
+    "host": "https://openboxing.org/api",
+    "scope": "universal",
+    "path": "/champions/all/index.json",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_open_boxing_champions",
+    "returnsSchema": "native/open_boxing/champions"
+  },
+  {
+    "short": "rikishis",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/rikishis",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "shikona",
+        "queryKey": "shikonaEn"
+      },
+      {
+        "name": "heya",
+        "queryKey": "heya"
+      },
+      {
+        "name": "sumodb_id",
+        "queryKey": "sumodbId"
+      },
+      {
+        "name": "nsk_id",
+        "queryKey": "nskId"
+      },
+      {
+        "name": "include_retired",
+        "queryKey": "intai"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "skip",
+        "queryKey": "skip"
+      }
+    ],
+    "parser": "parse_sumo_rikishis",
+    "returnsSchema": "native/sumo/rikishis"
+  },
+  {
+    "short": "rikishi",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/rikishi/{rikishi_id}",
+    "pathParams": [
+      {
+        "name": "rikishi_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sumo_rikishi",
+    "returnsSchema": "native/sumo/rikishi"
+  },
+  {
+    "short": "rikishi_stats",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/rikishi/{rikishi_id}/stats",
+    "pathParams": [
+      {
+        "name": "rikishi_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sumo_rikishi_stats",
+    "returnsSchema": "native/sumo/rikishi_stats"
+  },
+  {
+    "short": "rikishi_matches",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/rikishi/{rikishi_id}/matches",
+    "pathParams": [
+      {
+        "name": "rikishi_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "basho_id",
+        "queryKey": "bashoId"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "skip",
+        "queryKey": "skip"
+      }
+    ],
+    "parser": "parse_sumo_bouts",
+    "returnsSchema": "native/sumo/rikishi_matches"
+  },
+  {
+    "short": "head_to_head",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/rikishi/{rikishi_id}/matches/{opponent_id}",
+    "pathParams": [
+      {
+        "name": "rikishi_id"
+      },
+      {
+        "name": "opponent_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "basho_id",
+        "queryKey": "bashoId"
+      }
+    ],
+    "parser": "parse_sumo_head_to_head",
+    "returnsSchema": "native/sumo/head_to_head"
+  },
+  {
+    "short": "basho",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/basho/{basho_id}",
+    "pathParams": [
+      {
+        "name": "basho_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sumo_basho",
+    "returnsSchema": "native/sumo/basho"
+  },
+  {
+    "short": "banzuke",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/basho/{basho_id}/banzuke/{division}",
+    "pathParams": [
+      {
+        "name": "basho_id"
+      },
+      {
+        "name": "division"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sumo_banzuke",
+    "returnsSchema": "native/sumo/banzuke"
+  },
+  {
+    "short": "torikumi",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/basho/{basho_id}/torikumi/{division}/{day}",
+    "pathParams": [
+      {
+        "name": "basho_id"
+      },
+      {
+        "name": "division"
+      },
+      {
+        "name": "day"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sumo_bouts",
+    "returnsSchema": "native/sumo/torikumi"
+  },
+  {
+    "short": "kimarite",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/kimarite",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "sort",
+        "queryKey": "sortField",
+        "default": "count"
+      },
+      {
+        "name": "order",
+        "queryKey": "sortOrder",
+        "default": "desc"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "skip",
+        "queryKey": "skip"
+      }
+    ],
+    "parser": "parse_sumo_kimarite",
+    "returnsSchema": "native/sumo/kimarite"
+  },
+  {
+    "short": "kimarite_matches",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/kimarite/{kimarite}",
+    "pathParams": [
+      {
+        "name": "kimarite"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "order",
+        "queryKey": "sortOrder",
+        "default": "desc"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "skip",
+        "queryKey": "skip"
+      }
+    ],
+    "parser": "parse_sumo_bouts",
+    "returnsSchema": "native/sumo/kimarite_matches"
+  },
+  {
+    "short": "measurements",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/measurements",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "rikishi_id",
+        "queryKey": "rikishiId"
+      },
+      {
+        "name": "basho_id",
+        "queryKey": "bashoId"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "skip",
+        "queryKey": "skip"
+      }
+    ],
+    "parser": "parse_sumo_measurements",
+    "returnsSchema": "native/sumo/measurements"
+  },
+  {
+    "short": "ranks",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/ranks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "rikishi_id",
+        "queryKey": "rikishiId"
+      },
+      {
+        "name": "basho_id",
+        "queryKey": "bashoId"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "skip",
+        "queryKey": "skip"
+      }
+    ],
+    "parser": "parse_sumo_ranks",
+    "returnsSchema": "native/sumo/ranks"
+  },
+  {
+    "short": "shikonas",
+    "flat": true,
+    "api": "sumo",
+    "host": "https://www.sumo-api.com",
+    "scope": "universal",
+    "path": "/api/shikonas",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "rikishi_id",
+        "queryKey": "rikishiId"
+      },
+      {
+        "name": "basho_id",
+        "queryKey": "bashoId"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "skip",
+        "queryKey": "skip"
+      }
+    ],
+    "parser": "parse_sumo_shikonas",
+    "returnsSchema": "native/sumo/shikonas"
+  },
+  {
+    "short": "rankings",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/rankings/{sport}",
+    "pathParams": [
+      {
+        "name": "sport",
+        "required": false,
+        "default": "mru"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_rankings",
+    "returnsSchema": "native/world_rugby/rankings"
+  },
+  {
+    "short": "matches",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/match",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "start_date",
+        "queryKey": "startDate"
+      },
+      {
+        "name": "end_date",
+        "queryKey": "endDate"
+      },
+      {
+        "name": "sport",
+        "queryKey": "sport"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 100,
+      "sort": "asc"
+    },
+    "parser": "parse_world_rugby_matches",
+    "returnsSchema": "native/world_rugby/matches"
+  },
+  {
+    "short": "match_lineups",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/match/{match_id}/summary",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_match_lineups",
+    "returnsSchema": "native/world_rugby/match_lineups"
+  },
+  {
+    "short": "match_timeline",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/match/{match_id}/timeline",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_match_timeline",
+    "returnsSchema": "native/world_rugby/match_timeline"
+  },
+  {
+    "short": "match_stats",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/match/{match_id}/stats",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_match_stats",
+    "returnsSchema": "native/world_rugby/match_stats"
+  },
+  {
+    "short": "events",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/event",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "queryKey": "page",
+        "default": 0
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 100,
+      "sort": "desc"
+    },
+    "parser": "parse_world_rugby_events",
+    "returnsSchema": "native/world_rugby/events"
+  },
+  {
+    "short": "event_schedule",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/event/{event_id}/schedule",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_matches",
+    "returnsSchema": "native/world_rugby/event_schedule"
+  },
+  {
+    "short": "event_standings",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/event/{event_id}/standings",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_event_standings",
+    "returnsSchema": "native/world_rugby/event_standings"
+  },
+  {
+    "short": "event_squad",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/event/{event_id}/squad/{team_id}",
+    "pathParams": [
+      {
+        "name": "event_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_event_squad",
+    "returnsSchema": "native/world_rugby/event_squad"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "world_rugby",
+    "host": "https://api.wr-rims-prod.pulselive.com/rugby/v3",
+    "scope": "universal",
+    "path": "/player/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_rugby_player",
+    "returnsSchema": "native/world_rugby/player"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/draw/data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition",
+        "default": 111
+      }
+    ],
+    "parser": "parse_nrl_schedule",
+    "returnsSchema": "native/nrl/schedule"
+  },
+  {
+    "short": "ladder",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/ladder/data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition",
+        "default": 111
+      }
+    ],
+    "parser": "parse_nrl_ladder",
+    "returnsSchema": "native/nrl/ladder"
+  },
+  {
+    "short": "match_lineups",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/draw/{match_path}/data",
+    "pathParams": [
+      {
+        "name": "match_path"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nrl_match_lineups",
+    "returnsSchema": "native/nrl/match_lineups"
+  },
+  {
+    "short": "match_timeline",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/draw/{match_path}/data",
+    "pathParams": [
+      {
+        "name": "match_path"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nrl_match_timeline",
+    "returnsSchema": "native/nrl/match_timeline"
+  },
+  {
+    "short": "match_team_stats",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/draw/{match_path}/data",
+    "pathParams": [
+      {
+        "name": "match_path"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nrl_match_team_stats",
+    "returnsSchema": "native/nrl/match_team_stats"
+  },
+  {
+    "short": "match_player_stats",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/draw/{match_path}/data",
+    "pathParams": [
+      {
+        "name": "match_path"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nrl_match_player_stats",
+    "returnsSchema": "native/nrl/match_player_stats"
+  },
+  {
+    "short": "season_leaders",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/stats/data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition",
+        "default": 111
+      }
+    ],
+    "parser": "parse_nrl_season_leaders",
+    "returnsSchema": "native/nrl/season_leaders"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "nrl",
+    "host": "https://www.nrl.com",
+    "scope": "universal",
+    "path": "/players/data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition",
+        "default": 111
+      }
+    ],
+    "parser": "parse_nrl_players",
+    "returnsSchema": "native/nrl/players"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "champion_data",
+    "host": "https://mc.championdata.com/data",
+    "scope": "universal",
+    "path": "/competitions.json",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_champion_data_competitions",
+    "returnsSchema": "native/champion_data/competitions"
+  },
+  {
+    "short": "fixture",
+    "flat": true,
+    "api": "champion_data",
+    "host": "https://mc.championdata.com/data",
+    "scope": "universal",
+    "path": "/{competition_id}/fixture.json",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_champion_data_fixture",
+    "returnsSchema": "native/champion_data/fixture"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "champion_data",
+    "host": "https://mc.championdata.com/data",
+    "scope": "universal",
+    "path": "/{competition_id}/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_champion_data_player_stats",
+    "returnsSchema": "native/champion_data/player_stats"
+  },
+  {
+    "short": "score_flow",
+    "flat": true,
+    "api": "champion_data",
+    "host": "https://mc.championdata.com/data",
+    "scope": "universal",
+    "path": "/{competition_id}/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_champion_data_score_flow",
+    "returnsSchema": "native/champion_data/score_flow"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/competitions",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_afl_competitions",
+    "returnsSchema": "native/afl/competitions"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/competitions/{competition_id}/compseasons",
+    "pathParams": [
+      {
+        "name": "competition_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_afl_seasons",
+    "returnsSchema": "native/afl/seasons"
+  },
+  {
+    "short": "rounds",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/compseasons/{comp_season_id}/rounds",
+    "pathParams": [
+      {
+        "name": "comp_season_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_afl_rounds",
+    "returnsSchema": "native/afl/rounds"
+  },
+  {
+    "short": "ladder",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/compseasons/{comp_season_id}/ladders",
+    "pathParams": [
+      {
+        "name": "comp_season_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_afl_ladder",
+    "returnsSchema": "native/afl/ladder"
+  },
+  {
+    "short": "matches",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp_season_id",
+        "queryKey": "compSeasonId"
+      },
+      {
+        "name": "round",
+        "queryKey": "roundNumber"
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_afl_matches",
+    "returnsSchema": "native/afl/matches"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "comp_season_id",
+        "queryKey": "compSeasonId"
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_afl_teams",
+    "returnsSchema": "native/afl/teams"
+  },
+  {
+    "short": "squad",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/squads",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "comp_season_id",
+        "queryKey": "compSeasonId"
+      }
+    ],
+    "parser": "parse_afl_squad",
+    "returnsSchema": "native/afl/squad"
+  },
+  {
+    "short": "venues",
+    "flat": true,
+    "api": "afl",
+    "host": "https://aflapi.afl.com.au/afl/v2",
+    "scope": "universal",
+    "path": "/venues",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_afl_venues",
+    "returnsSchema": "native/afl/venues"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "squiggle",
+    "host": "https://api.squiggle.com.au",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "q": "teams"
+    },
+    "parser": "parse_squiggle_teams",
+    "returnsSchema": "native/squiggle/teams"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "squiggle",
+    "host": "https://api.squiggle.com.au",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      }
+    ],
+    "fixedParams": {
+      "q": "games"
+    },
+    "parser": "parse_squiggle_games",
+    "returnsSchema": "native/squiggle/games"
+  },
+  {
+    "short": "sources",
+    "flat": true,
+    "api": "squiggle",
+    "host": "https://api.squiggle.com.au",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "q": "sources"
+    },
+    "parser": "parse_squiggle_sources",
+    "returnsSchema": "native/squiggle/sources"
+  },
+  {
+    "short": "tips",
+    "flat": true,
+    "api": "squiggle",
+    "host": "https://api.squiggle.com.au",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      }
+    ],
+    "fixedParams": {
+      "q": "tips"
+    },
+    "parser": "parse_squiggle_tips",
+    "returnsSchema": "native/squiggle/tips"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "squiggle",
+    "host": "https://api.squiggle.com.au",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      }
+    ],
+    "fixedParams": {
+      "q": "standings"
+    },
+    "parser": "parse_squiggle_standings",
+    "returnsSchema": "native/squiggle/standings"
+  },
+  {
+    "short": "projected_ladder",
+    "flat": true,
+    "api": "squiggle",
+    "host": "https://api.squiggle.com.au",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      }
+    ],
+    "fixedParams": {
+      "q": "ladder"
+    },
+    "parser": "parse_squiggle_projected_ladder",
+    "returnsSchema": "native/squiggle/projected_ladder"
+  },
+  {
+    "short": "power_rankings",
+    "flat": true,
+    "api": "squiggle",
+    "host": "https://api.squiggle.com.au",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "round",
+        "queryKey": "round"
+      }
+    ],
+    "fixedParams": {
+      "q": "power"
+    },
+    "parser": "parse_squiggle_power_rankings",
+    "returnsSchema": "native/squiggle/power_rankings"
+  },
+  {
+    "short": "volleyball_tournaments",
+    "flat": true,
+    "api": "fivb",
+    "host": "https://www.fivb.org/vis2009",
+    "scope": "universal",
+    "path": "/XmlRequest.asmx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Seasons"
+      }
+    ],
+    "fixedParams": {
+      "operation": "GetVolleyTournamentList"
+    },
+    "parser": "parse_fivb_volleyball_tournaments",
+    "returnsSchema": "native/fivb/volleyball_tournaments"
+  },
+  {
+    "short": "volleyball_matches",
+    "flat": true,
+    "api": "fivb",
+    "host": "https://www.fivb.org/vis2009",
+    "scope": "universal",
+    "path": "/XmlRequest.asmx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "NoTournament"
+      },
+      {
+        "name": "first_date",
+        "queryKey": "FirstDate"
+      },
+      {
+        "name": "last_date",
+        "queryKey": "LastDate"
+      }
+    ],
+    "fixedParams": {
+      "operation": "GetVolleyMatchList"
+    },
+    "parser": "parse_fivb_volleyball_matches",
+    "returnsSchema": "native/fivb/volleyball_matches"
+  },
+  {
+    "short": "beach_tournaments",
+    "flat": true,
+    "api": "fivb",
+    "host": "https://www.fivb.org/vis2009",
+    "scope": "universal",
+    "path": "/XmlRequest.asmx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      }
+    ],
+    "fixedParams": {
+      "operation": "GetBeachTournamentList"
+    },
+    "parser": "parse_fivb_beach_tournaments",
+    "returnsSchema": "native/fivb/beach_tournaments"
+  },
+  {
+    "short": "beach_matches",
+    "flat": true,
+    "api": "fivb",
+    "host": "https://www.fivb.org/vis2009",
+    "scope": "universal",
+    "path": "/XmlRequest.asmx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "NoTournament"
+      }
+    ],
+    "fixedParams": {
+      "operation": "GetBeachMatchList"
+    },
+    "parser": "parse_fivb_beach_matches",
+    "returnsSchema": "native/fivb/beach_matches"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/{season}/schedule",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_schedule",
+    "returnsSchema": "native/lovb/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/{season}/standings",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_standings",
+    "returnsSchema": "native/lovb/standings"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/{season}/league-statistics",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_team_stats",
+    "returnsSchema": "native/lovb/team_stats"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/{season}/league-statistics",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_player_stats",
+    "returnsSchema": "native/lovb/player_stats"
+  },
+  {
+    "short": "player_totals",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/{season}/league-statistics",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_player_totals",
+    "returnsSchema": "native/lovb/player_totals"
+  },
+  {
+    "short": "player_match_stats",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/{season}/schedule/{match}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "match"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_player_match_stats",
+    "returnsSchema": "native/lovb/player_match_stats"
+  },
+  {
+    "short": "team_match_stats",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/{season}/schedule/{match}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "match"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_team_match_stats",
+    "returnsSchema": "native/lovb/team_match_stats"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "lovb",
+    "host": "https://www.lovb.com",
+    "scope": "universal",
+    "path": "/teams/{team}/roster",
+    "pathParams": [
+      {
+        "name": "team"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lovb_roster",
+    "returnsSchema": "native/lovb/roster"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/schedules",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_mlv_seasons",
+    "returnsSchema": "native/mlv/seasons"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/teams",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_mlv_teams",
+    "returnsSchema": "native/mlv/teams"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/schedule-events",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "filter[season_id]"
+      }
+    ],
+    "fixedParams": {
+      "sort": "start_datetime"
+    },
+    "parser": "parse_mlv_schedule",
+    "returnsSchema": "native/mlv/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "filter[schedule_id]"
+      }
+    ],
+    "fixedParams": {
+      "include": "team"
+    },
+    "parser": "parse_mlv_standings",
+    "returnsSchema": "native/mlv/standings"
+  },
+  {
+    "short": "rosters",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/rosters",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "filter[season_id]"
+      }
+    ],
+    "fixedParams": {
+      "include": "team"
+    },
+    "parser": "parse_mlv_rosters",
+    "returnsSchema": "native/mlv/rosters"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/rosters/{roster_id}/player-rosters",
+    "pathParams": [
+      {
+        "name": "roster_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "include": "player,positions"
+    },
+    "parser": "parse_mlv_roster",
+    "returnsSchema": "native/mlv/roster"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/volley-station/player-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "filter[season_id]"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "filter[team_id]"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "filter[player_id]"
+      }
+    ],
+    "fixedParams": {
+      "include": "playerRoster.player,playerRoster.roster.team"
+    },
+    "parser": "parse_mlv_player_stats",
+    "returnsSchema": "native/mlv/player_stats"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/volley-station/team-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "filter[season_id]"
+      }
+    ],
+    "fixedParams": {
+      "include": "roster.team"
+    },
+    "parser": "parse_mlv_team_stats",
+    "returnsSchema": "native/mlv/team_stats"
+  },
+  {
+    "short": "team_match_stats",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/volley-station/team-stats/by/match",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "filter[season_id]"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "filter[team_id]"
+      }
+    ],
+    "fixedParams": {
+      "include": "team,opponentTeam,scheduleEvent"
+    },
+    "parser": "parse_mlv_team_match_stats",
+    "returnsSchema": "native/mlv/team_match_stats"
+  },
+  {
+    "short": "player_match_stats",
+    "flat": true,
+    "api": "mlv",
+    "host": "https://mlvb.com",
+    "scope": "universal",
+    "path": "/api/volley-station/match-stats-sheet",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "filter[schedule_event_id]"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "filter[season_id]"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "filter[team_id]"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "filter[player_id]"
+      }
+    ],
+    "fixedParams": {
+      "include": "player,team,scheduleEvent"
+    },
+    "parser": "parse_mlv_player_match_stats",
+    "returnsSchema": "native/mlv/player_match_stats"
+  },
+  {
+    "short": "schedule_dates",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "sport_code",
+        "queryKey": "sport_code"
+      },
+      {
+        "name": "division",
+        "queryKey": "division"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "fixedParams": {
+      "operation": "schedule_dates"
+    },
+    "parser": "parse_ncaa_gql_schedule_dates",
+    "returnsSchema": "native/ncaa_gql/schedule_dates"
+  },
+  {
+    "short": "scoreboard",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "sport_code",
+        "queryKey": "sport_code"
+      },
+      {
+        "name": "division",
+        "queryKey": "division"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "contest_date",
+        "queryKey": "contest_date"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      }
+    ],
+    "fixedParams": {
+      "operation": "scoreboard"
+    },
+    "parser": "parse_ncaa_gql_scoreboard",
+    "returnsSchema": "native/ncaa_gql/scoreboard"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "contest_id",
+        "queryKey": "contest_id"
+      }
+    ],
+    "fixedParams": {
+      "operation": "game"
+    },
+    "parser": "parse_ncaa_gql_game",
+    "returnsSchema": "native/ncaa_gql/game"
+  },
+  {
+    "short": "boxscore",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "contest_id",
+        "queryKey": "contest_id"
+      },
+      {
+        "name": "sport_code",
+        "queryKey": "sport_code"
+      }
+    ],
+    "fixedParams": {
+      "operation": "boxscore"
+    },
+    "parser": "parse_ncaa_gql_boxscore",
+    "returnsSchema": "native/ncaa_gql/boxscore"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "contest_id",
+        "queryKey": "contest_id"
+      },
+      {
+        "name": "sport_code",
+        "queryKey": "sport_code"
+      }
+    ],
+    "fixedParams": {
+      "operation": "team_stats"
+    },
+    "parser": "parse_ncaa_gql_team_stats",
+    "returnsSchema": "native/ncaa_gql/team_stats"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "contest_id",
+        "queryKey": "contest_id"
+      },
+      {
+        "name": "sport_code",
+        "queryKey": "sport_code"
+      }
+    ],
+    "fixedParams": {
+      "operation": "pbp"
+    },
+    "parser": "parse_ncaa_gql_pbp",
+    "returnsSchema": "native/ncaa_gql/pbp"
+  },
+  {
+    "short": "scoring_summary",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "contest_id",
+        "queryKey": "contest_id"
+      }
+    ],
+    "fixedParams": {
+      "operation": "scoring_summary"
+    },
+    "parser": "parse_ncaa_gql_scoring_summary",
+    "returnsSchema": "native/ncaa_gql/scoring_summary"
+  },
+  {
+    "short": "championship",
+    "flat": true,
+    "api": "ncaa_gql",
+    "host": "https://sdataprod.ncaa.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "sport_url",
+        "queryKey": "sport_url"
+      },
+      {
+        "name": "division",
+        "queryKey": "division"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "operation": "championship"
+    },
+    "parser": "parse_ncaa_gql_championship",
+    "returnsSchema": "native/ncaa_gql/championship"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/tournaments/list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "state",
+        "queryKey": "state",
+        "default": "all"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_schedule",
+    "returnsSchema": "native/lpga/schedule"
+  },
+  {
+    "short": "results",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/tournaments/results",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_code",
+        "queryKey": "code"
+      },
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_results",
+    "returnsSchema": "native/lpga/results"
+  },
+  {
+    "short": "scorecard",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/tournaments/scorecard",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      },
+      {
+        "name": "entry_id",
+        "queryKey": "entryId"
+      },
+      {
+        "name": "round",
+        "queryKey": "roundNum"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_scorecard",
+    "returnsSchema": "native/lpga/scorecard"
+  },
+  {
+    "short": "round_stats",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/tournaments/scorecard",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      },
+      {
+        "name": "entry_id",
+        "queryKey": "entryId"
+      },
+      {
+        "name": "round",
+        "queryKey": "roundNum"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_round_stats",
+    "returnsSchema": "native/lpga/round_stats"
+  },
+  {
+    "short": "tournament_info",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/tournaments/infoline",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_code",
+        "queryKey": "code"
+      },
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_tournament_info",
+    "returnsSchema": "native/lpga/tournament_info"
+  },
+  {
+    "short": "past_winners",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/statistics/tournamentpastwinnerscarousel",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tournament_code",
+        "queryKey": "tournamentCode"
+      },
+      {
+        "name": "count",
+        "queryKey": "count",
+        "default": 100
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_past_winners",
+    "returnsSchema": "native/lpga/past_winners"
+  },
+  {
+    "short": "stat_tournaments",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/statistics/tournamentSelect",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_stat_tournaments",
+    "returnsSchema": "native/lpga/stat_tournaments"
+  },
+  {
+    "short": "stat_tables",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/page/json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "section",
+        "queryKey": "section"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_stat_tables",
+    "returnsSchema": "native/lpga/stat_tables"
+  },
+  {
+    "short": "stats",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/statistics/statstable",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "table_id",
+        "queryKey": "tableId"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "tournamentId"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_stats",
+    "returnsSchema": "native/lpga/stats"
+  },
+  {
+    "short": "player_seasons",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/statistics/playertournamentyears",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_player_seasons",
+    "returnsSchema": "native/lpga/player_seasons"
+  },
+  {
+    "short": "player_results",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/statistics/playertournamentresults",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      },
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_player_results",
+    "returnsSchema": "native/lpga/player_results"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "lpga",
+    "host": "https://www.lpga.com/-",
+    "scope": "universal",
+    "path": "/page/json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "profile",
+        "queryKey": "url"
+      },
+      {
+        "name": "tour",
+        "queryKey": "tour",
+        "default": "lpga"
+      }
+    ],
+    "parser": "parse_lpga_player",
+    "returnsSchema": "native/lpga/player"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "dpworld",
+    "host": "https://www.europeantour.com",
+    "scope": "universal",
+    "path": "/{tour}/schedule",
+    "pathParams": [
+      {
+        "name": "tour",
+        "required": false,
+        "default": "dpworld-tour"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_dpworld_schedule",
+    "returnsSchema": "native/dpworld/schedule"
+  },
+  {
+    "short": "rankings",
+    "flat": true,
+    "api": "dpworld",
+    "host": "https://www.europeantour.com",
+    "scope": "universal",
+    "path": "/{tour}/rankings",
+    "pathParams": [
+      {
+        "name": "tour",
+        "required": false,
+        "default": "dpworld-tour"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_dpworld_rankings",
+    "returnsSchema": "native/dpworld/rankings"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "dpworld",
+    "host": "https://www.europeantour.com",
+    "scope": "universal",
+    "path": "/{tour}/players",
+    "pathParams": [
+      {
+        "name": "tour",
+        "required": false,
+        "default": "dpworld-tour"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_dpworld_players",
+    "returnsSchema": "native/dpworld/players"
+  },
+  {
+    "short": "recent_winners",
+    "flat": true,
+    "api": "dpworld",
+    "host": "https://www.europeantour.com",
+    "scope": "universal",
+    "path": "/{tour}/players",
+    "pathParams": [
+      {
+        "name": "tour",
+        "required": false,
+        "default": "dpworld-tour"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_dpworld_recent_winners",
+    "returnsSchema": "native/dpworld/recent_winners"
+  },
+  {
+    "short": "rankings",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/rankings/getRankings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender",
+        "default": "men"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      },
+      {
+        "name": "player_name",
+        "queryKey": "playerName"
+      },
+      {
+        "name": "page",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_wagr_rankings",
+    "returnsSchema": "native/wagr/rankings"
+  },
+  {
+    "short": "event_types",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/getEventTypes",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_wagr_event_types",
+    "returnsSchema": "native/wagr/event_types"
+  },
+  {
+    "short": "countries",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/getCountries",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_wagr_countries",
+    "returnsSchema": "native/wagr/countries"
+  },
+  {
+    "short": "events",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/events/getEvents",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender",
+        "default": "men"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "event_type",
+        "queryKey": "eventType"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      },
+      {
+        "name": "search",
+        "queryKey": "searchText"
+      },
+      {
+        "name": "page",
+        "queryKey": "pageNumber"
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_wagr_events",
+    "returnsSchema": "native/wagr/events"
+  },
+  {
+    "short": "event",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://www.wagr.com",
+    "scope": "universal",
+    "path": "/events/{event_id}",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wagr_event",
+    "returnsSchema": "native/wagr/event"
+  },
+  {
+    "short": "event_results",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://www.wagr.com",
+    "scope": "universal",
+    "path": "/events/{event_id}",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wagr_event_results",
+    "returnsSchema": "native/wagr/event_results"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/playerprofile/getPlayerById",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "profileId"
+      }
+    ],
+    "parser": "parse_wagr_player",
+    "returnsSchema": "native/wagr/player"
+  },
+  {
+    "short": "player_events",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/playerprofile/getPlayerEvents",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "profileId"
+      },
+      {
+        "name": "events",
+        "queryKey": "tab",
+        "default": "Counting"
+      },
+      {
+        "name": "page",
+        "queryKey": "pageNumber"
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_wagr_player_events",
+    "returnsSchema": "native/wagr/player_events"
+  },
+  {
+    "short": "player_ranking_history",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/playerprofile/getPlayerRankingGraphData",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerId"
+      },
+      {
+        "name": "first_year",
+        "queryKey": "minYear"
+      },
+      {
+        "name": "last_year",
+        "queryKey": "maxYear"
+      }
+    ],
+    "parser": "parse_wagr_player_ranking_history",
+    "returnsSchema": "native/wagr/player_ranking_history"
+  },
+  {
+    "short": "number_ones",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/playernumberones/getPlayerNumberOnes",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender",
+        "default": "men"
+      },
+      {
+        "name": "page",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_wagr_number_ones",
+    "returnsSchema": "native/wagr/number_ones"
+  },
+  {
+    "short": "turned_pro",
+    "flat": true,
+    "api": "wagr",
+    "host": "https://worldgolfranking2021api.wagr.com/api/wagr",
+    "scope": "universal",
+    "path": "/playersturnedpro/getPlayersTurnedPro",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender",
+        "default": "men"
+      },
+      {
+        "name": "page",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_wagr_turned_pro",
+    "returnsSchema": "native/wagr/turned_pro"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/tmticx",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_schedule",
+    "returnsSchema": "native/let/schedule"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/tmticx",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_players",
+    "returnsSchema": "native/let/players"
+  },
+  {
+    "short": "tables",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/tmticx",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_tables",
+    "returnsSchema": "native/let/tables"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-ooms-oom-{table_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "table_id",
+        "required": false,
+        "default": "PT"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_standings",
+    "returnsSchema": "native/let/standings"
+  },
+  {
+    "short": "statistics",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-stats-stats-{statistic_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "statistic_id",
+        "required": false,
+        "default": "X1"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_statistics",
+    "returnsSchema": "native/let/statistics"
+  },
+  {
+    "short": "prize_money",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-{event_id}-tmticx.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_prize_money",
+    "returnsSchema": "native/let/prize_money"
+  },
+  {
+    "short": "results",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-{event_id}-result-result-PF.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_results",
+    "returnsSchema": "native/let/results"
+  },
+  {
+    "short": "leaderboard",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-{event_id}-scores-latest.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_leaderboard",
+    "returnsSchema": "native/let/leaderboard"
+  },
+  {
+    "short": "hole_scores",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-{event_id}-scores-latest.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_hole_scores",
+    "returnsSchema": "native/let/hole_scores"
+  },
+  {
+    "short": "tee_times",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-{event_id}-draw-R{round}-draw.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "event_id"
+      },
+      {
+        "name": "round",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_tee_times",
+    "returnsSchema": "native/let/tee_times"
+  },
+  {
+    "short": "player_events",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-players-{player_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_player_events",
+    "returnsSchema": "native/let/player_events"
+  },
+  {
+    "short": "player_standings",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-players-{player_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_player_standings",
+    "returnsSchema": "native/let/player_standings"
+  },
+  {
+    "short": "player_statistics",
+    "flat": true,
+    "api": "let",
+    "host": "https://api.euro.ocs-software.com/let/cache/let",
+    "scope": "universal",
+    "path": "/{season}/{season}-players-{player_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_let_player_statistics",
+    "returnsSchema": "native/let/player_statistics"
+  },
+  {
+    "short": "rankings",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/players/ranked",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "discipline",
+        "queryKey": "discipline",
+        "default": "singles"
+      },
+      {
+        "name": "date",
+        "queryKey": "at"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "parser": "parse_wta_rankings",
+    "returnsSchema": "native/wta/rankings"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/players",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "name",
+        "queryKey": "name"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "parser": "parse_wta_players",
+    "returnsSchema": "native/wta/players"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/players/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_player",
+    "returnsSchema": "native/wta/player"
+  },
+  {
+    "short": "player_matches",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/players/{player_id}/matches",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "discipline",
+        "queryKey": "discipline",
+        "default": "singles"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "parser": "parse_wta_player_matches",
+    "returnsSchema": "native/wta/player_matches"
+  },
+  {
+    "short": "player_season",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/players/{player_id}/year/{year}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      },
+      {
+        "name": "year"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_player_season",
+    "returnsSchema": "native/wta/player_season"
+  },
+  {
+    "short": "player_ranking_history",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/players/{player_id}/ranking",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_player_ranking_history",
+    "returnsSchema": "native/wta/player_ranking_history"
+  },
+  {
+    "short": "head_to_head",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/players/{player_id}/headtohead/{opponent_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      },
+      {
+        "name": "opponent_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_head_to_head",
+    "returnsSchema": "native/wta/head_to_head"
+  },
+  {
+    "short": "tournaments",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/tournaments/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "from_date",
+        "queryKey": "from"
+      },
+      {
+        "name": "to_date",
+        "queryKey": "to"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "parser": "parse_wta_tournaments",
+    "returnsSchema": "native/wta/tournaments"
+  },
+  {
+    "short": "tournament",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/tournaments/{tournament_id}/{year}",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      },
+      {
+        "name": "year"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_tournament",
+    "returnsSchema": "native/wta/tournament"
+  },
+  {
+    "short": "tournament_matches",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/tournaments/{tournament_id}/{year}/matches",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      },
+      {
+        "name": "year"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_tournament_matches",
+    "returnsSchema": "native/wta/tournament_matches"
+  },
+  {
+    "short": "match_score",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/tournaments/{tournament_id}/{year}/matches/{match_id}/score",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      },
+      {
+        "name": "year"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_match_score",
+    "returnsSchema": "native/wta/match_score"
+  },
+  {
+    "short": "match_stats",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/tournaments/{tournament_id}/{year}/matches/{match_id}/stats",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      },
+      {
+        "name": "year"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_match_stats",
+    "returnsSchema": "native/wta/match_stats"
+  },
+  {
+    "short": "tournament_players",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/tournaments/{tournament_id}/{year}/players",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      },
+      {
+        "name": "year"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_tournament_players",
+    "returnsSchema": "native/wta/tournament_players"
+  },
+  {
+    "short": "tournament_draw",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/tournaments/{tournament_id}/{year}/draw",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      },
+      {
+        "name": "year"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wta_tournament_draw",
+    "returnsSchema": "native/wta/tournament_draw"
+  },
+  {
+    "short": "live_matches",
+    "flat": true,
+    "api": "wta",
+    "host": "https://api.wtatennis.com/tennis",
+    "scope": "universal",
+    "path": "/matches/global",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_wta_live_matches",
+    "returnsSchema": "native/wta/live_matches"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/seasons",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_wpbl_seasons",
+    "returnsSchema": "native/wpbl/seasons"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/games",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      }
+    ],
+    "parser": "parse_wpbl_schedule",
+    "returnsSchema": "native/wpbl/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/seasons/{season_id}/standings",
+    "pathParams": [
+      {
+        "name": "season_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_standings",
+    "returnsSchema": "native/wpbl/standings"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/seasons/{season_id}/leaders",
+    "pathParams": [
+      {
+        "name": "season_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stat",
+        "queryKey": "stat",
+        "default": "home_runs"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 25
+      }
+    ],
+    "parser": "parse_wpbl_leaders",
+    "returnsSchema": "native/wpbl/leaders"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      }
+    ],
+    "parser": "parse_wpbl_teams",
+    "returnsSchema": "native/wpbl/teams"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/teams/{team_id}/players",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_roster",
+    "returnsSchema": "native/wpbl/roster"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/players/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_player",
+    "returnsSchema": "native/wpbl/player"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/players/{player_id}/stats",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      }
+    ],
+    "parser": "parse_wpbl_player_stats",
+    "returnsSchema": "native/wpbl/player_stats"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/teams/{team_id}/stats",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      }
+    ],
+    "parser": "parse_wpbl_team_stats",
+    "returnsSchema": "native/wpbl/team_stats"
+  },
+  {
+    "short": "line_score",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/games/{game_id}/boxscore",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_line_score",
+    "returnsSchema": "native/wpbl/line_score"
+  },
+  {
+    "short": "batting",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/games/{game_id}/boxscore",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_batting",
+    "returnsSchema": "native/wpbl/batting"
+  },
+  {
+    "short": "pitching",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/games/{game_id}/boxscore",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_pitching",
+    "returnsSchema": "native/wpbl/pitching"
+  },
+  {
+    "short": "fielding",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/games/{game_id}/boxscore",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_fielding",
+    "returnsSchema": "native/wpbl/fielding"
+  },
+  {
+    "short": "play_by_play",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/games/{game_id}/boxscore",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_play_by_play",
+    "returnsSchema": "native/wpbl/play_by_play"
+  },
+  {
+    "short": "pitches",
+    "flat": true,
+    "api": "wpbl",
+    "host": "https://stats.womensprobaseballleague.com",
+    "scope": "universal",
+    "path": "/v1/games/{game_id}/boxscore",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_wpbl_pitches",
+    "returnsSchema": "native/wpbl/pitches"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/schedule",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_schedule",
+    "returnsSchema": "native/ausl/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/standings",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_standings",
+    "returnsSchema": "native/ausl/standings"
+  },
+  {
+    "short": "player_batting",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/stats",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_player_batting",
+    "returnsSchema": "native/ausl/player_batting"
+  },
+  {
+    "short": "player_pitching",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/stats/pitching",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_player_pitching",
+    "returnsSchema": "native/ausl/player_pitching"
+  },
+  {
+    "short": "player_fielding",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/stats/fielding",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_player_fielding",
+    "returnsSchema": "native/ausl/player_fielding"
+  },
+  {
+    "short": "team_batting",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/stats/team/batting",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_team_batting",
+    "returnsSchema": "native/ausl/team_batting"
+  },
+  {
+    "short": "team_pitching",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/stats/team/pitching",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_team_pitching",
+    "returnsSchema": "native/ausl/team_pitching"
+  },
+  {
+    "short": "team_fielding",
+    "flat": true,
+    "api": "ausl",
+    "host": "https://theausl.com",
+    "scope": "universal",
+    "path": "/{season}/stats/team/fielding",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_ausl_team_fielding",
+    "returnsSchema": "native/ausl/team_fielding"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "games",
+        "queryKey": "games",
+        "default": "All"
+      }
+    ],
+    "parser": "parse_unrivaled_schedule",
+    "returnsSchema": "native/unrivaled/schedule"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/stats/player",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_unrivaled_player_stats",
+    "returnsSchema": "native/unrivaled/player_stats"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/stats/team",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_unrivaled_team_stats",
+    "returnsSchema": "native/unrivaled/team_stats"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/players",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_unrivaled_players",
+    "returnsSchema": "native/unrivaled/players"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_unrivaled_standings",
+    "returnsSchema": "native/unrivaled/standings"
+  },
+  {
+    "short": "box_score",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/game/{game_id}/box-score",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_unrivaled_box_score",
+    "returnsSchema": "native/unrivaled/box_score"
+  },
+  {
+    "short": "play_by_play",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/game/{game_id}/play-by-play",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_unrivaled_play_by_play",
+    "returnsSchema": "native/unrivaled/play_by_play"
+  },
+  {
+    "short": "game_summary",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/game/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_unrivaled_game_summary",
+    "returnsSchema": "native/unrivaled/game_summary"
+  },
+  {
+    "short": "player_games",
+    "flat": true,
+    "api": "unrivaled",
+    "host": "https://www.unrivaled.basketball",
+    "scope": "universal",
+    "path": "/player/{player}",
+    "pathParams": [
+      {
+        "name": "player"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_unrivaled_player_games",
+    "returnsSchema": "native/unrivaled/player_games"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "REG"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "schedule"
+    },
+    "parser": "parse_nll_schedule",
+    "returnsSchema": "native/nll/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "standings"
+    },
+    "parser": "parse_nll_standings",
+    "returnsSchema": "native/nll/standings"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "teams"
+    },
+    "parser": "parse_nll_teams",
+    "returnsSchema": "native/nll/teams"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "players"
+    },
+    "parser": "parse_nll_players",
+    "returnsSchema": "native/nll/players"
+  },
+  {
+    "short": "match",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "match"
+    },
+    "parser": "parse_nll_match",
+    "returnsSchema": "native/nll/match"
+  },
+  {
+    "short": "match_team_stats",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "match"
+    },
+    "parser": "parse_nll_match_team_stats",
+    "returnsSchema": "native/nll/match_team_stats"
+  },
+  {
+    "short": "match_player_stats",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "match"
+    },
+    "parser": "parse_nll_match_player_stats",
+    "returnsSchema": "native/nll/match_player_stats"
+  },
+  {
+    "short": "match_goals",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "match"
+    },
+    "parser": "parse_nll_match_goals",
+    "returnsSchema": "native/nll/match_goals"
+  },
+  {
+    "short": "match_penalties",
+    "flat": true,
+    "api": "nll",
+    "host": "https://nllstatsapp.aordev.com",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "fixedParams": {
+      "data_type": "match"
+    },
+    "parser": "parse_nll_match_penalties",
+    "returnsSchema": "native/nll/match_penalties"
+  },
+  {
+    "short": "datasets",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/downloads/",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cricsheet_datasets",
+    "returnsSchema": "native/cricsheet/datasets"
+  },
+  {
+    "short": "matches",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/downloads/{dataset}_json.zip",
+    "pathParams": [
+      {
+        "name": "dataset"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_cricsheet_matches",
+    "returnsSchema": "native/cricsheet/matches"
+  },
+  {
+    "short": "match_players",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/downloads/{dataset}_json.zip",
+    "pathParams": [
+      {
+        "name": "dataset"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_cricsheet_match_players",
+    "returnsSchema": "native/cricsheet/match_players"
+  },
+  {
+    "short": "innings",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/downloads/{dataset}_json.zip",
+    "pathParams": [
+      {
+        "name": "dataset"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_cricsheet_innings",
+    "returnsSchema": "native/cricsheet/innings"
+  },
+  {
+    "short": "deliveries",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/downloads/{dataset}_json.zip",
+    "pathParams": [
+      {
+        "name": "dataset"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_cricsheet_deliveries",
+    "returnsSchema": "native/cricsheet/deliveries"
+  },
+  {
+    "short": "wickets",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/downloads/{dataset}_json.zip",
+    "pathParams": [
+      {
+        "name": "dataset"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_cricsheet_wickets",
+    "returnsSchema": "native/cricsheet/wickets"
+  },
+  {
+    "short": "people",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/register/people.csv",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cricsheet_people",
+    "returnsSchema": "native/cricsheet/people"
+  },
+  {
+    "short": "people_names",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/register/names.csv",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cricsheet_people_names",
+    "returnsSchema": "native/cricsheet/people_names"
+  },
+  {
+    "short": "venues",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/register/venues.csv",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cricsheet_venues",
+    "returnsSchema": "native/cricsheet/venues"
+  },
+  {
+    "short": "venue_names",
+    "flat": true,
+    "api": "cricsheet",
+    "host": "https://cricsheet.org",
+    "scope": "universal",
+    "path": "/register/venue_names.csv",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cricsheet_venue_names",
+    "returnsSchema": "native/cricsheet/venue_names"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "ufa",
+    "host": "https://www.backend.ufastats.com",
+    "scope": "universal",
+    "path": "/api/v1/teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "years"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamIDs"
+      },
+      {
+        "name": "division_id",
+        "queryKey": "divisionIDs"
+      }
+    ],
+    "parser": "parse_ufa_teams",
+    "returnsSchema": "native/ufa/teams"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "ufa",
+    "host": "https://www.backend.ufastats.com",
+    "scope": "universal",
+    "path": "/api/v1/players",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "years"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamIDs"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "playerIDs"
+      }
+    ],
+    "parser": "parse_ufa_players",
+    "returnsSchema": "native/ufa/players"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "ufa",
+    "host": "https://www.backend.ufastats.com",
+    "scope": "universal",
+    "path": "/api/v1/games",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "date",
+        "queryKey": "date"
+      },
+      {
+        "name": "game_id",
+        "queryKey": "gameIDs"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamIDs"
+      },
+      {
+        "name": "status",
+        "queryKey": "statuses"
+      },
+      {
+        "name": "week",
+        "queryKey": "weeks"
+      }
+    ],
+    "parser": "parse_ufa_games",
+    "returnsSchema": "native/ufa/games"
+  },
+  {
+    "short": "game_events",
+    "flat": true,
+    "api": "ufa",
+    "host": "https://www.backend.ufastats.com",
+    "scope": "universal",
+    "path": "/api/v1/gameEvents",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "gameID"
+      }
+    ],
+    "parser": "parse_ufa_game_events",
+    "returnsSchema": "native/ufa/game_events"
+  },
+  {
+    "short": "player_game_stats",
+    "flat": true,
+    "api": "ufa",
+    "host": "https://www.backend.ufastats.com",
+    "scope": "universal",
+    "path": "/api/v1/playerGameStats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "gameID"
+      }
+    ],
+    "parser": "parse_ufa_player_game_stats",
+    "returnsSchema": "native/ufa/player_game_stats"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "ufa",
+    "host": "https://www.backend.ufastats.com",
+    "scope": "universal",
+    "path": "/api/v1/playerStats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerIDs"
+      },
+      {
+        "name": "season",
+        "queryKey": "years"
+      }
+    ],
+    "parser": "parse_ufa_player_stats",
+    "returnsSchema": "native/ufa/player_stats"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/competitions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "discipline",
+        "queryKey": "disciplines"
+      },
+      {
+        "name": "start",
+        "queryKey": "venueDateFrom"
+      },
+      {
+        "name": "end",
+        "queryKey": "venueDateTo"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_world_aquatics_competitions",
+    "returnsSchema": "native/world_aquatics/competitions"
+  },
+  {
+    "short": "events",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/competitions/{competition_id}/events",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_events",
+    "returnsSchema": "native/world_aquatics/events"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/competitions/{competition_id}/schedule",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_schedule",
+    "returnsSchema": "native/world_aquatics/schedule"
+  },
+  {
+    "short": "medals",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/competitions/{competition_id}/medals",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_medals",
+    "returnsSchema": "native/world_aquatics/medals"
+  },
+  {
+    "short": "medalists",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/competitions/{competition_id}/medals",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_medalists",
+    "returnsSchema": "native/world_aquatics/medalists"
+  },
+  {
+    "short": "results",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/events/{event_id}",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_results",
+    "returnsSchema": "native/world_aquatics/results"
+  },
+  {
+    "short": "splits",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/events/{event_id}",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_splits",
+    "returnsSchema": "native/world_aquatics/splits"
+  },
+  {
+    "short": "dives",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/events/{event_id}",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_dives",
+    "returnsSchema": "native/world_aquatics/dives"
+  },
+  {
+    "short": "water_polo_matches",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/events/{event_id}",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_water_polo_matches",
+    "returnsSchema": "native/world_aquatics/water_polo_matches"
+  },
+  {
+    "short": "athletes",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/athletes",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "name",
+        "queryKey": "name"
+      },
+      {
+        "name": "country_code",
+        "queryKey": "nationality"
+      },
+      {
+        "name": "discipline",
+        "queryKey": "discipline"
+      },
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 100
+    },
+    "parser": "parse_world_aquatics_athletes",
+    "returnsSchema": "native/world_aquatics/athletes"
+  },
+  {
+    "short": "athlete_results",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/athletes/{athlete_id}/results",
+    "pathParams": [
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_athlete_results",
+    "returnsSchema": "native/world_aquatics/athlete_results"
+  },
+  {
+    "short": "athlete_medals",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/athletes/{athlete_id}/medals",
+    "pathParams": [
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_world_aquatics_athlete_medals",
+    "returnsSchema": "native/world_aquatics/athlete_medals"
+  },
+  {
+    "short": "swimming_rankings",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/rankings/swimming",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "distance",
+        "queryKey": "distance"
+      },
+      {
+        "name": "stroke",
+        "queryKey": "stroke"
+      },
+      {
+        "name": "pool",
+        "queryKey": "poolConfiguration",
+        "default": "LCM"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "times",
+        "queryKey": "timesMode",
+        "default": "BEST_TIMES"
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 200
+    },
+    "parser": "parse_world_aquatics_swimming_rankings",
+    "returnsSchema": "native/world_aquatics/swimming_rankings"
+  },
+  {
+    "short": "open_water_rankings",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/rankings/openWaterSwimming",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      }
+    ],
+    "parser": "parse_world_aquatics_open_water_rankings",
+    "returnsSchema": "native/world_aquatics/open_water_rankings"
+  },
+  {
+    "short": "water_polo_rankings",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/rankings/waterPolo",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      }
+    ],
+    "parser": "parse_world_aquatics_water_polo_rankings",
+    "returnsSchema": "native/world_aquatics/water_polo_rankings"
+  },
+  {
+    "short": "swimming_records",
+    "flat": true,
+    "api": "world_aquatics",
+    "host": "https://api.worldaquatics.com",
+    "scope": "universal",
+    "path": "/fina/records/SW",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gender",
+        "queryKey": "gender"
+      },
+      {
+        "name": "pool",
+        "queryKey": "pool",
+        "default": "LCM"
+      },
+      {
+        "name": "record",
+        "queryKey": "recordCode",
+        "default": "WR"
+      }
+    ],
+    "fixedParams": {
+      "pageSize": 200
+    },
+    "parser": "parse_world_aquatics_swimming_records",
+    "returnsSchema": "native/world_aquatics/swimming_records"
+  },
+  {
+    "short": "results",
+    "publicName": "sihf_results",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "results",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/results",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "standings",
+    "publicName": "sihf_standings",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "venue",
+        "queryKey": "ContentType",
+        "default": "All"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "standing",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/standings",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_stats",
+    "publicName": "sihf_player_stats",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "player",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_stats",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "goalie_stats",
+    "publicName": "sihf_goalie_stats",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "goalkeeper",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/goalie_stats",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "phases",
+    "publicName": "sihf_phases",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "table",
+        "queryKey": "alias",
+        "default": "results"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "searchQuery": "1//",
+      "Phase": ""
+    },
+    "parser": "parse_sihf_phases",
+    "returnsSchema": "native/sihf_api_web/phases",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "pbp",
+    "publicName": "sihf_pbp",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/gameoverview",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "searchQuery"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "gameDetail"
+    },
+    "parser": "parse_sihf_pbp",
+    "returnsSchema": "native/sihf_api_web/pbp",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "game_info",
+    "publicName": "sihf_game_info",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/gameoverview",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "searchQuery"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "gameDetail"
+    },
+    "parser": "parse_sihf_game_info",
+    "returnsSchema": "native/sihf_api_web/game_info",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "game_player_stats",
+    "publicName": "sihf_game_player_stats",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/gameoverview",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "searchQuery"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "gameDetail"
+    },
+    "parser": "parse_sihf_game_player_stats",
+    "returnsSchema": "native/sihf_api_web/game_player_stats",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "game_goalie_stats",
+    "publicName": "sihf_game_goalie_stats",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/gameoverview",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "searchQuery"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "gameDetail"
+    },
+    "parser": "parse_sihf_game_goalie_stats",
+    "returnsSchema": "native/sihf_api_web/game_goalie_stats",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "game_team_stats",
+    "publicName": "sihf_game_team_stats",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/gameoverview",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "searchQuery"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "gameDetail"
+    },
+    "parser": "parse_sihf_game_team_stats",
+    "returnsSchema": "native/sihf_api_web/game_team_stats",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "game_lineups",
+    "publicName": "sihf_game_lineups",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/gameoverview",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "searchQuery"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "gameDetail"
+    },
+    "parser": "parse_sihf_game_lineups",
+    "returnsSchema": "native/sihf_api_web/game_lineups",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_goals",
+    "publicName": "sihf_team_goals",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamGoal",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_goals",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_goals_by_position",
+    "publicName": "sihf_team_goals_by_position",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamGoalPosNation",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_goals_by_position",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_shots",
+    "publicName": "sihf_team_shots",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamShotDetail",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_shots",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_power_play",
+    "publicName": "sihf_team_power_play",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamPp",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_power_play",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_penalty_kill",
+    "publicName": "sihf_team_penalty_kill",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamPk",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_penalty_kill",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_penalties",
+    "publicName": "sihf_team_penalties",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamFoul",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_penalties",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_shootouts",
+    "publicName": "sihf_team_shootouts",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamShootout",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_shootouts",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_faceoffs",
+    "publicName": "sihf_team_faceoffs",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamFaceoff",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_faceoffs",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_faceoffs_by_zone",
+    "publicName": "sihf_team_faceoffs_by_zone",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamFaceoffZone",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_faceoffs_by_zone",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_faceoffs_by_zone_per_game",
+    "publicName": "sihf_team_faceoffs_by_zone_per_game",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamFaceoffZoneGame",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_faceoffs_by_zone_per_game",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "team_attendance",
+    "publicName": "sihf_team_attendance",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "teamSpectator",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/team_attendance",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_goals_assists",
+    "publicName": "sihf_player_goals_assists",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerGoalAssist",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_goals_assists",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_shots",
+    "publicName": "sihf_player_shots",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerShotDetail",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_shots",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_penalties",
+    "publicName": "sihf_player_penalties",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerFoul",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_penalties",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_shootouts",
+    "publicName": "sihf_player_shootouts",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerShootout",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_shootouts",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_faceoffs",
+    "publicName": "sihf_player_faceoffs",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerFaceoff",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_faceoffs",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_faceoffs_by_zone",
+    "publicName": "sihf_player_faceoffs_by_zone",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerFaceoffZone",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_faceoffs_by_zone",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_faceoffs_by_zone_per_game",
+    "publicName": "sihf_player_faceoffs_by_zone_per_game",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerFaceoffZoneGame",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_faceoffs_by_zone_per_game",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "player_time_on_ice",
+    "publicName": "sihf_player_time_on_ice",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "playerTimeOnIce",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/player_time_on_ice",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "goalie_shots",
+    "publicName": "sihf_goalie_shots",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "goalkeeperShotDetail",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/goalie_shots",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "goalie_wins",
+    "publicName": "sihf_goalie_wins",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "goalkeeperWin",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/goalie_wins",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "goalie_shootouts",
+    "publicName": "sihf_goalie_shootouts",
+    "flat": true,
+    "api": "sihf_api_web",
+    "host": "https://data.sihf.ch/statistic/api/cms",
+    "scope": "universal",
+    "path": "/table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "Season"
+      },
+      {
+        "name": "league_id",
+        "queryKey": "League",
+        "default": 1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "Phase"
+      },
+      {
+        "name": "language",
+        "queryKey": "language",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "alias": "goalkeeperShootout",
+      "searchQuery": "1//"
+    },
+    "parser": "parse_sihf_table",
+    "returnsSchema": "native/sihf_api_web/goalie_shootouts",
+    "deprecated": "data.sihf.ch answers HTTP 403 'Public access to this API is not allowed. Write to support@sihf.ch for access.' for every route (/table and /gameoverview), probed 2026-12-15 from a residential IP for all 33 wrappers; SIHF publishes no open replacement."
+  },
+  {
+    "short": "schedule",
+    "publicName": "del_schedule",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-matches/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_schedule",
+    "returnsSchema": "native/del_esports/schedule"
+  },
+  {
+    "short": "team_player_stats",
+    "publicName": "del_team_player_stats",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-team-stats/{season}/{league_id}/{team_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/del_esports/team_player_stats"
+  },
+  {
+    "short": "top_scorers",
+    "publicName": "del_top_scorers",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-top-scorers/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/del_esports/top_scorers"
+  },
+  {
+    "short": "faceoffs",
+    "publicName": "del_faceoffs",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/faceoffs.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/del_esports/faceoffs"
+  },
+  {
+    "short": "game_info",
+    "publicName": "del_game_info",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/game-header.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_game_info",
+    "returnsSchema": "native/del_esports/game_info"
+  },
+  {
+    "short": "pbp",
+    "publicName": "del_pbp",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/period-events.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_pbp",
+    "returnsSchema": "native/del_esports/pbp"
+  },
+  {
+    "short": "roster",
+    "publicName": "del_roster",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/roster.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_lineup",
+    "returnsSchema": "native/del_esports/roster"
+  },
+  {
+    "short": "shifts",
+    "publicName": "del_shifts",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/shiftsSC.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_shifts",
+    "returnsSchema": "native/del_esports/shifts"
+  },
+  {
+    "short": "player_box",
+    "publicName": "del_player_box",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/team-stats/{team_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/del_esports/player_box"
+  },
+  {
+    "short": "goalie_box",
+    "publicName": "del_goalie_box",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/top-goalies.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/del_esports/goalie_box"
+  },
+  {
+    "short": "standings",
+    "publicName": "del_standings",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/tables/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_standings",
+    "returnsSchema": "native/del_esports/standings"
+  },
+  {
+    "short": "shots",
+    "publicName": "del_shots",
+    "flat": true,
+    "api": "del_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/visualization/shots/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_shots",
+    "returnsSchema": "native/del_esports/shots"
+  },
+  {
+    "short": "schedule",
+    "publicName": "icehl_schedule",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-matches/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_schedule",
+    "returnsSchema": "native/icehl_esports/schedule"
+  },
+  {
+    "short": "league_part_player_stats",
+    "publicName": "icehl_league_part_player_stats",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-part-players-stats/{league_part_id}.json",
+    "pathParams": [
+      {
+        "name": "league_part_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/icehl_esports/league_part_player_stats"
+  },
+  {
+    "short": "team_player_stats",
+    "publicName": "icehl_team_player_stats",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-team-stats/{season}/{league_id}/{team_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/icehl_esports/team_player_stats"
+  },
+  {
+    "short": "top_scorers",
+    "publicName": "icehl_top_scorers",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-top-scorers/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/icehl_esports/top_scorers"
+  },
+  {
+    "short": "faceoffs",
+    "publicName": "icehl_faceoffs",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/faceoffs.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/icehl_esports/faceoffs"
+  },
+  {
+    "short": "game_info",
+    "publicName": "icehl_game_info",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/game-header.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_game_info",
+    "returnsSchema": "native/icehl_esports/game_info"
+  },
+  {
+    "short": "pbp",
+    "publicName": "icehl_pbp",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/period-events.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_pbp",
+    "returnsSchema": "native/icehl_esports/pbp"
+  },
+  {
+    "short": "player_box",
+    "publicName": "icehl_player_box",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/team-stats/{team_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/icehl_esports/player_box"
+  },
+  {
+    "short": "goalie_box",
+    "publicName": "icehl_goalie_box",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/top-goalies.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/icehl_esports/goalie_box"
+  },
+  {
+    "short": "standings",
+    "publicName": "icehl_standings",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/tables/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_standings",
+    "returnsSchema": "native/icehl_esports/standings"
+  },
+  {
+    "short": "shots",
+    "publicName": "icehl_shots",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/visualization/shots/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_shots",
+    "returnsSchema": "native/icehl_esports/shots"
+  },
+  {
+    "short": "game_center",
+    "publicName": "icehl_game_center",
+    "flat": true,
+    "api": "icehl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/widget/esports/match/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/icehl_esports/game_center"
+  },
+  {
+    "short": "schedule",
+    "publicName": "eihl_schedule",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-matches/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 3
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_schedule",
+    "returnsSchema": "native/eihl_esports/schedule"
+  },
+  {
+    "short": "team_player_stats",
+    "publicName": "eihl_team_player_stats",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-team-stats/{season}/{league_id}/{team_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 3
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/eihl_esports/team_player_stats"
+  },
+  {
+    "short": "top_scorers",
+    "publicName": "eihl_top_scorers",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-top-scorers/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 3
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/eihl_esports/top_scorers"
+  },
+  {
+    "short": "game_info",
+    "publicName": "eihl_game_info",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/game-info.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_game_info",
+    "returnsSchema": "native/eihl_esports/game_info"
+  },
+  {
+    "short": "pbp",
+    "publicName": "eihl_pbp",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/period-events.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_pbp",
+    "returnsSchema": "native/eihl_esports/pbp"
+  },
+  {
+    "short": "player_box",
+    "publicName": "eihl_player_box",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/team-stats/{team_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/eihl_esports/player_box"
+  },
+  {
+    "short": "goalie_box",
+    "publicName": "eihl_goalie_box",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/top-goalies.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/eihl_esports/goalie_box"
+  },
+  {
+    "short": "standings",
+    "publicName": "eihl_standings",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/table/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 3
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_standings",
+    "returnsSchema": "native/eihl_esports/standings"
+  },
+  {
+    "short": "shots",
+    "publicName": "eihl_shots",
+    "flat": true,
+    "api": "eihl_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/eihl.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/visualization/shots/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_shots",
+    "returnsSchema": "native/eihl_esports/shots"
+  },
+  {
+    "short": "schedule",
+    "publicName": "metal_schedule",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-matches/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_schedule",
+    "returnsSchema": "native/metal_esports/schedule"
+  },
+  {
+    "short": "top_scorers",
+    "publicName": "metal_top_scorers",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/league-top-scorers/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/metal_esports/top_scorers"
+  },
+  {
+    "short": "game_info",
+    "publicName": "metal_game_info",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/game-header.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_game_info",
+    "returnsSchema": "native/metal_esports/game_info"
+  },
+  {
+    "short": "pbp",
+    "publicName": "metal_pbp",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/period-events.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_pbp",
+    "returnsSchema": "native/metal_esports/pbp"
+  },
+  {
+    "short": "player_box",
+    "publicName": "metal_player_box",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/team-stats/{team_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_player_stats",
+    "returnsSchema": "native/metal_esports/player_box"
+  },
+  {
+    "short": "goalie_box",
+    "publicName": "metal_goalie_box",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/matches/{match_id}/top-goalies.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/metal_esports/goalie_box"
+  },
+  {
+    "short": "standings",
+    "publicName": "metal_standings",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/table/{season}/{league_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "league_id",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports_standings",
+    "returnsSchema": "native/metal_esports/standings"
+  },
+  {
+    "short": "game_center",
+    "publicName": "metal_game_center",
+    "flat": true,
+    "api": "metal_esports",
+    "host": "https://s3.eu-west-1.amazonaws.com/den.hokejovyzapis.cz",
+    "scope": "universal",
+    "path": "/widget/esports/match/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_esports",
+    "returnsSchema": "native/metal_esports/game_center"
+  },
+  {
+    "short": "events",
+    "flat": true,
+    "api": "elh",
+    "host": "https://s3-eu-west-1.amazonaws.com/hokej.cz",
+    "scope": "universal",
+    "path": "/visualization/events/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_elh_events",
+    "returnsSchema": "native/elh/events"
+  },
+  {
+    "short": "list_objects",
+    "flat": true,
+    "api": "elh",
+    "host": "https://s3-eu-west-1.amazonaws.com/hokej.cz",
+    "scope": "universal",
+    "path": "/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "prefix",
+        "queryKey": "prefix"
+      },
+      {
+        "name": "delimiter",
+        "queryKey": "delimiter"
+      },
+      {
+        "name": "marker",
+        "queryKey": "marker"
+      },
+      {
+        "name": "max_keys",
+        "queryKey": "max-keys"
+      },
+      {
+        "name": "list_type",
+        "queryKey": "list-type"
+      },
+      {
+        "name": "continuation_token",
+        "queryKey": "continuation-token"
+      },
+      {
+        "name": "start_after",
+        "queryKey": "start-after"
+      }
+    ],
+    "parser": "parse_elh_game_ids",
+    "returnsSchema": "native/elh/list_objects"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "elh",
+    "host": "https://s3-eu-west-1.amazonaws.com/hokej.cz",
+    "scope": "universal",
+    "path": "/match/{season}/full/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_elh_pbp",
+    "returnsSchema": "native/elh/pbp"
+  },
+  {
+    "short": "pbp_goals",
+    "flat": true,
+    "api": "elh",
+    "host": "https://s3-eu-west-1.amazonaws.com/hokej.cz",
+    "scope": "universal",
+    "path": "/match/{season}/full/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_elh_pbp_goals",
+    "returnsSchema": "native/elh/pbp_goals"
+  },
+  {
+    "short": "pbp_latest",
+    "flat": true,
+    "api": "elh",
+    "host": "https://s3-eu-west-1.amazonaws.com/hokej.cz",
+    "scope": "universal",
+    "path": "/match/{season}/short/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_elh_pbp",
+    "returnsSchema": "native/elh/pbp_latest"
+  },
+  {
+    "short": "pbp_mobile",
+    "flat": true,
+    "api": "elh",
+    "host": "https://s3-eu-west-1.amazonaws.com/hokej.cz",
+    "scope": "universal",
+    "path": "/match/{season}/mobile/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_elh_pbp_mobile",
+    "returnsSchema": "native/elh/pbp_mobile"
+  },
+  {
+    "short": "scoreboard",
+    "flat": true,
+    "api": "elh",
+    "host": "https://json.esports.cz/hokejcz",
+    "scope": "universal",
+    "path": "/scoreboard/{date}.json",
+    "pathParams": [
+      {
+        "name": "date"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_elh_scoreboard",
+    "returnsSchema": "native/elh/scoreboard"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "elh",
+    "host": "https://s3-eu-west-1.amazonaws.com/hokej.cz",
+    "scope": "universal",
+    "path": "/visualization/shots/{match_id}.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_elh_shots",
+    "returnsSchema": "native/elh/shots"
+  },
+  {
+    "short": "tournament",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/tournament",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_liiga",
+    "returnsSchema": "native/liiga/tournament"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tournament",
+        "queryKey": "tournament"
+      }
+    ],
+    "parser": "parse_liiga_games",
+    "returnsSchema": "native/liiga/games"
+  },
+  {
+    "short": "goals",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tournament",
+        "queryKey": "tournament"
+      }
+    ],
+    "parser": "parse_liiga_goals",
+    "returnsSchema": "native/liiga/goals"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tournament",
+        "queryKey": "tournament"
+      }
+    ],
+    "parser": "parse_liiga_schedule",
+    "returnsSchema": "native/liiga/schedule"
+  },
+  {
+    "short": "gameweeks",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/gameweeks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tournament",
+        "queryKey": "tournament",
+        "default": "runkosarja"
+      }
+    ],
+    "parser": "parse_liiga",
+    "returnsSchema": "native/liiga/gameweeks"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_game",
+    "returnsSchema": "native/liiga/game"
+  },
+  {
+    "short": "game_goals",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_game_goals",
+    "returnsSchema": "native/liiga/game_goals"
+  },
+  {
+    "short": "game_penalties",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_game_penalties",
+    "returnsSchema": "native/liiga/game_penalties"
+  },
+  {
+    "short": "game_shootout",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_game_shootout",
+    "returnsSchema": "native/liiga/game_shootout"
+  },
+  {
+    "short": "game_lineups",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_game_lineups",
+    "returnsSchema": "native/liiga/game_lineups"
+  },
+  {
+    "short": "game_players_stats",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "dataType": "playersWithStats"
+    },
+    "parser": "parse_liiga_game_players_stats",
+    "returnsSchema": "native/liiga/game_players_stats"
+  },
+  {
+    "short": "game_stats",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/stats/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_game_stats",
+    "returnsSchema": "native/liiga/game_stats"
+  },
+  {
+    "short": "game_team_stats",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/games/stats/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_game_team_stats",
+    "returnsSchema": "native/liiga/game_team_stats"
+  },
+  {
+    "short": "shotmap",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/shotmap/{season}/{game_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_shotmap",
+    "returnsSchema": "native/liiga/shotmap"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/standings/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_liiga_standings",
+    "returnsSchema": "native/liiga/standings"
+  },
+  {
+    "short": "teams_history",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/teams/info",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "team": "all"
+    },
+    "parser": "parse_liiga",
+    "returnsSchema": "native/liiga/teams_history"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/teams/info",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_liiga_teams",
+    "returnsSchema": "native/liiga/teams"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/teams/stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "data_type",
+        "queryKey": "dataType"
+      },
+      {
+        "name": "season_from",
+        "queryKey": "seasonFrom"
+      },
+      {
+        "name": "season_to",
+        "queryKey": "seasonTo"
+      },
+      {
+        "name": "tournament",
+        "queryKey": "tournament",
+        "default": "runkosarja"
+      }
+    ],
+    "parser": "parse_liiga",
+    "returnsSchema": "native/liiga/team_stats"
+  },
+  {
+    "short": "players_info",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/players/info",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_from",
+        "queryKey": "fromSeason"
+      },
+      {
+        "name": "season_to",
+        "queryKey": "toSeason"
+      },
+      {
+        "name": "tournament",
+        "queryKey": "tournament",
+        "default": "runkosarja"
+      }
+    ],
+    "parser": "parse_liiga_players_info",
+    "returnsSchema": "native/liiga/players_info"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/players/info/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_player",
+    "returnsSchema": "native/liiga/player"
+  },
+  {
+    "short": "player_career",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/players/info/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_player_career",
+    "returnsSchema": "native/liiga/player_career"
+  },
+  {
+    "short": "player_game_log",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/players/info/{player_id}/games/{season}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_liiga_player_game_log",
+    "returnsSchema": "native/liiga/player_game_log"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "liiga",
+    "host": "https://liiga.fi/api/v2",
+    "scope": "universal",
+    "path": "/players/stats/summed/{season_from}/{season_to}/{tournament}/true",
+    "pathParams": [
+      {
+        "name": "season_from"
+      },
+      {
+        "name": "season_to"
+      },
+      {
+        "name": "tournament"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "data_type",
+        "queryKey": "dataType",
+        "default": "basicStats"
+      }
+    ],
+    "parser": "parse_liiga",
+    "returnsSchema": "native/liiga/player_stats"
+  },
+  {
+    "short": "athlete_career",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/statistics-v2/athlete/playerProfile_gameLog",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "athlete_uuid",
+        "queryKey": "playerUuid"
+      },
+      {
+        "name": "master_site_instance_id",
+        "queryKey": "masterSiteInstanceId"
+      }
+    ],
+    "parser": "parse_shl_stats_info",
+    "returnsSchema": "native/shl/athlete_career"
+  },
+  {
+    "short": "athlete_details",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/athlete-details/{athlete_uuid}",
+    "pathParams": [
+      {
+        "name": "athlete_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_page",
+    "returnsSchema": "native/shl/athlete_details"
+  },
+  {
+    "short": "athlete_game_log",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/statistics-v2/athlete/playerProfile_seasonGameLog",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "athlete_uuid",
+        "queryKey": "playerUuid"
+      },
+      {
+        "name": "master_site_instance_id",
+        "queryKey": "masterSiteInstanceId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_shl_stats_info",
+    "returnsSchema": "native/shl/athlete_game_log"
+  },
+  {
+    "short": "athlete_profile",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/statistics-v2/athlete/profile-page",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "athlete_uuid",
+        "queryKey": "playerUuid"
+      },
+      {
+        "name": "master_site_instance_id",
+        "queryKey": "masterSiteInstanceId"
+      }
+    ],
+    "parser": "parse_shl_page",
+    "returnsSchema": "native/shl/athlete_profile"
+  },
+  {
+    "short": "athlete_seasons",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/statistics-v2/athlete/seasonList",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "athlete_uuid",
+        "queryKey": "playerUuid"
+      },
+      {
+        "name": "master_site_instance_id",
+        "queryKey": "masterSiteInstanceId"
+      }
+    ],
+    "parser": "parse_shl",
+    "returnsSchema": "native/shl/athlete_seasons"
+  },
+  {
+    "short": "boxscore",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/boxscore/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_player_box",
+    "returnsSchema": "native/shl/boxscore"
+  },
+  {
+    "short": "game_header",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/game-info/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_page",
+    "returnsSchema": "native/shl/game_header"
+  },
+  {
+    "short": "game_overview",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/game-overview/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_page",
+    "returnsSchema": "native/shl/game_overview"
+  },
+  {
+    "short": "game_summary",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/game-info/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_page",
+    "returnsSchema": "native/shl/game_summary"
+  },
+  {
+    "short": "last_game_day",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/last-game-day",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_shl_schedule",
+    "returnsSchema": "native/shl/last_game_day"
+  },
+  {
+    "short": "layout_info",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/statistics-v2/layout-info",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_shl_layout",
+    "returnsSchema": "native/shl/layout_info"
+  },
+  {
+    "short": "next_game_day",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/next-game-day",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_shl_schedule",
+    "returnsSchema": "native/shl/next_game_day"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/play-by-play/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_pbp",
+    "returnsSchema": "native/shl/pbp"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/player-stats/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_player_box",
+    "returnsSchema": "native/shl/player_box"
+  },
+  {
+    "short": "player_h2h",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/statistics-v2/player-h2h-v2/{ssgt_uuid}/{home_team_uuid}/{away_team_uuid}",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      },
+      {
+        "name": "home_team_uuid"
+      },
+      {
+        "name": "away_team_uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_uuid",
+        "queryKey": "gameUuid"
+      }
+    ],
+    "parser": "parse_shl_h2h",
+    "returnsSchema": "native/shl/player_h2h"
+  },
+  {
+    "short": "post_game_team_stats",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/post-game-data/team-stats/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ssgt_uuid",
+        "queryKey": "ssgtUuid"
+      },
+      {
+        "name": "home_team_uuid",
+        "queryKey": "homeTeamUuid"
+      },
+      {
+        "name": "away_team_uuid",
+        "queryKey": "awayTeamUuid"
+      }
+    ],
+    "parser": "parse_shl",
+    "returnsSchema": "native/shl/post_game_team_stats"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/athletes/by-team-uuid/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_roster",
+    "returnsSchema": "native/shl/roster"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/game-schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_shl_schedule",
+    "returnsSchema": "native/shl/schedule"
+  },
+  {
+    "short": "season_filter",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/season-series-game-types-filter",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "series_uuid",
+        "queryKey": "series"
+      },
+      {
+        "name": "season_uuid",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_shl_filter",
+    "returnsSchema": "native/shl/season_filter"
+  },
+  {
+    "short": "sites",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/all-sites/{ssgt_uuid}",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl",
+    "returnsSchema": "native/shl/sites"
+  },
+  {
+    "short": "ssgt_provider",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/ssgt/{ssgt_uuid}/provider",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl",
+    "returnsSchema": "native/shl/ssgt_provider"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/team-standings/{ssgt_uuid}",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_standings",
+    "returnsSchema": "native/shl/standings"
+  },
+  {
+    "short": "stats_info",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/statistics-v2/stats-info/{module}",
+    "pathParams": [
+      {
+        "name": "module"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "fixedParams": {
+      "count": 1000
+    },
+    "parser": "parse_shl_stats_info",
+    "returnsSchema": "native/shl/stats_info"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/teams/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_page",
+    "returnsSchema": "native/shl/team"
+  },
+  {
+    "short": "team_played_games",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/played-games/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_schedule",
+    "returnsSchema": "native/shl/team_played_games"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/gameday/team-stats/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_shl_team_stats",
+    "returnsSchema": "native/shl/team_stats"
+  },
+  {
+    "short": "team_upcoming_games",
+    "flat": true,
+    "api": "shl",
+    "host": "https://www.shl.se/api",
+    "scope": "universal",
+    "path": "/sports-v2/upcoming-games/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_place",
+        "queryKey": "gamePlace"
+      }
+    ],
+    "parser": "parse_shl_schedule",
+    "returnsSchema": "native/shl/team_upcoming_games"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/pages/matcher",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_ha_schedule",
+    "returnsSchema": "native/ha/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/game",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "slug",
+        "queryKey": "slug"
+      }
+    ],
+    "parser": "parse_ha_schedule",
+    "returnsSchema": "native/ha/game"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/play-by-play",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "statnet_game_number",
+        "queryKey": "statNetGameNumber"
+      },
+      {
+        "name": "home_statnet_id",
+        "queryKey": "homeStatNetId"
+      },
+      {
+        "name": "away_statnet_id",
+        "queryKey": "awayStatNetId"
+      },
+      {
+        "name": "scheduled_date_time",
+        "queryKey": "scheduledDateTime"
+      },
+      {
+        "name": "played_date_time",
+        "queryKey": "playedDateTime"
+      }
+    ],
+    "parser": "parse_ha_pbp",
+    "returnsSchema": "native/ha/pbp"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/all-time-games-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "HA"
+      },
+      {
+        "name": "team_side",
+        "queryKey": "team_side",
+        "default": "all"
+      },
+      {
+        "name": "team",
+        "queryKey": "team",
+        "default": "all"
+      },
+      {
+        "name": "against_team",
+        "queryKey": "against_team",
+        "default": "all"
+      },
+      {
+        "name": "all_results",
+        "queryKey": "all_results",
+        "default": "all"
+      },
+      {
+        "name": "game_status",
+        "queryKey": "game_status",
+        "default": "all"
+      },
+      {
+        "name": "decided_in",
+        "queryKey": "decided_in",
+        "default": "all"
+      }
+    ],
+    "parser": "parse_ha_games",
+    "returnsSchema": "native/ha/games"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/league-standings-all-time",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "HA"
+      },
+      {
+        "name": "location",
+        "queryKey": "location",
+        "default": "all"
+      }
+    ],
+    "parser": "parse_ha_standings",
+    "returnsSchema": "native/ha/standings"
+  },
+  {
+    "short": "skater_stats",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/all-time-skaters-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "HA"
+      },
+      {
+        "name": "category",
+        "queryKey": "categories",
+        "default": "summary"
+      },
+      {
+        "name": "position",
+        "queryKey": "position",
+        "default": "all"
+      },
+      {
+        "name": "ages",
+        "queryKey": "ages",
+        "default": "all"
+      },
+      {
+        "name": "team_side",
+        "queryKey": "team_side",
+        "default": "all"
+      },
+      {
+        "name": "team",
+        "queryKey": "team",
+        "default": "all"
+      },
+      {
+        "name": "against_team",
+        "queryKey": "against_team",
+        "default": "all"
+      },
+      {
+        "name": "all_results",
+        "queryKey": "all_results",
+        "default": "all"
+      },
+      {
+        "name": "game_status",
+        "queryKey": "game_status",
+        "default": "all"
+      },
+      {
+        "name": "decided_in",
+        "queryKey": "decided_in",
+        "default": "all"
+      }
+    ],
+    "parser": "parse_ha",
+    "returnsSchema": "native/ha/skater_stats"
+  },
+  {
+    "short": "goalie_stats",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/all-time-goalkeepers-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "HA"
+      },
+      {
+        "name": "category",
+        "queryKey": "categories",
+        "default": "summary"
+      },
+      {
+        "name": "team_side",
+        "queryKey": "team_side",
+        "default": "all"
+      },
+      {
+        "name": "team",
+        "queryKey": "team",
+        "default": "all"
+      },
+      {
+        "name": "against_team",
+        "queryKey": "against_team",
+        "default": "all"
+      },
+      {
+        "name": "all_results",
+        "queryKey": "all_results",
+        "default": "all"
+      },
+      {
+        "name": "game_status",
+        "queryKey": "game_status",
+        "default": "all"
+      },
+      {
+        "name": "decided_in",
+        "queryKey": "decided_in",
+        "default": "all"
+      }
+    ],
+    "parser": "parse_ha",
+    "returnsSchema": "native/ha/goalie_stats"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/all-time-teams-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "HA"
+      },
+      {
+        "name": "category",
+        "queryKey": "categories",
+        "default": "results"
+      },
+      {
+        "name": "team_side",
+        "queryKey": "team_side",
+        "default": "all"
+      },
+      {
+        "name": "team",
+        "queryKey": "team",
+        "default": "all"
+      },
+      {
+        "name": "against_team",
+        "queryKey": "against_team",
+        "default": "all"
+      },
+      {
+        "name": "all_results",
+        "queryKey": "all_results",
+        "default": "all"
+      },
+      {
+        "name": "game_status",
+        "queryKey": "game_status",
+        "default": "all"
+      },
+      {
+        "name": "decided_in",
+        "queryKey": "decided_in",
+        "default": "all"
+      }
+    ],
+    "parser": "parse_ha_team_stats",
+    "returnsSchema": "native/ha/team_stats"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/all-time-goalkeepers-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "HA"
+      }
+    ],
+    "parser": "parse_ha_teams",
+    "returnsSchema": "native/ha/teams"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/player-leaderboard",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "metric",
+        "queryKey": "metric"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase",
+        "default": "HA"
+      },
+      {
+        "name": "team",
+        "queryKey": "team"
+      },
+      {
+        "name": "is_goalkeeper",
+        "queryKey": "isGoalkeeper"
+      }
+    ],
+    "parser": "parse_ha_leaders",
+    "returnsSchema": "native/ha/leaders"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "ha",
+    "host": "https://hockeyallsvenskan.se",
+    "scope": "universal",
+    "path": "/api/all-players",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team",
+        "queryKey": "teamShortName"
+      },
+      {
+        "name": "order_by",
+        "queryKey": "orderBy",
+        "default": "familyName"
+      },
+      {
+        "name": "search_query",
+        "queryKey": "searchQuery"
+      }
+    ],
+    "parser": "parse_ha_players",
+    "returnsSchema": "native/ha/players"
+  },
+  {
+    "short": "schedule",
+    "publicName": "nl_schedule",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nationalleague_games",
+    "returnsSchema": "native/nationalleague/schedule"
+  },
+  {
+    "short": "current_games",
+    "publicName": "nl_current_games",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/current",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nationalleague_games",
+    "returnsSchema": "native/nationalleague/current_games"
+  },
+  {
+    "short": "team_schedule",
+    "publicName": "nl_team_schedule",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/team/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nationalleague_games",
+    "returnsSchema": "native/nationalleague/team_schedule"
+  },
+  {
+    "short": "playoffs",
+    "publicName": "nl_playoffs",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/playoffs",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nationalleague_bracket",
+    "returnsSchema": "native/nationalleague/playoffs"
+  },
+  {
+    "short": "playouts",
+    "publicName": "nl_playouts",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/playouts",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_nationalleague_bracket",
+    "returnsSchema": "native/nationalleague/playouts"
+  },
+  {
+    "short": "game_overview",
+    "publicName": "nl_game_overview",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nationalleague_game_overview",
+    "returnsSchema": "native/nationalleague/game_overview"
+  },
+  {
+    "short": "pbp",
+    "publicName": "nl_pbp",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nationalleague_pbp",
+    "returnsSchema": "native/nationalleague/pbp"
+  },
+  {
+    "short": "lineups",
+    "publicName": "nl_lineups",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nationalleague_lineups",
+    "returnsSchema": "native/nationalleague/lineups"
+  },
+  {
+    "short": "player_box",
+    "publicName": "nl_player_box",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nationalleague_player_box",
+    "returnsSchema": "native/nationalleague/player_box"
+  },
+  {
+    "short": "team_stats",
+    "publicName": "nl_team_stats",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nationalleague_team_stats",
+    "returnsSchema": "native/nationalleague/team_stats"
+  },
+  {
+    "short": "shots",
+    "publicName": "nl_shots",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nationalleague_shots",
+    "returnsSchema": "native/nationalleague/shots"
+  },
+  {
+    "short": "player_stats",
+    "publicName": "nl_player_stats",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/player",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase"
+      }
+    ],
+    "parser": "parse_nationalleague_player_stats",
+    "returnsSchema": "native/nationalleague/player_stats"
+  },
+  {
+    "short": "top_scorers",
+    "publicName": "nl_top_scorers",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/player/topscorer",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "take",
+        "queryKey": "take"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase"
+      }
+    ],
+    "parser": "parse_nationalleague_player_stats",
+    "returnsSchema": "native/nationalleague/top_scorers"
+  },
+  {
+    "short": "team_player_stats",
+    "publicName": "nl_team_player_stats",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/player/team/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase"
+      }
+    ],
+    "parser": "parse_nationalleague_player_stats",
+    "returnsSchema": "native/nationalleague/team_player_stats"
+  },
+  {
+    "short": "player_season",
+    "publicName": "nl_player_season",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/player/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase"
+      }
+    ],
+    "parser": "parse_nationalleague_player_stats",
+    "returnsSchema": "native/nationalleague/player_season"
+  },
+  {
+    "short": "standings",
+    "publicName": "nl_standings",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "phase",
+        "queryKey": "phase"
+      }
+    ],
+    "parser": "parse_nationalleague_standings",
+    "returnsSchema": "native/nationalleague/standings"
+  },
+  {
+    "short": "team_info",
+    "publicName": "nl_team_info",
+    "flat": true,
+    "api": "nationalleague",
+    "host": "https://www.nationalleague.ch/api",
+    "scope": "universal",
+    "path": "/teams/{team_id}/info",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nationalleague_team_info",
+    "returnsSchema": "native/nationalleague/team_info"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/wp-admin/admin-ajax.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_type",
+        "queryKey": "id_type",
+        "default": 1
+      }
+    ],
+    "fixedParams": {
+      "action": "get_competition_by_type"
+    },
+    "parser": "parse_magnus_competitions",
+    "returnsSchema": "native/magnus/competitions"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/rencontre/{game_id}/",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_magnus_game",
+    "returnsSchema": "native/magnus/game"
+  },
+  {
+    "short": "lineups",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/rencontre/{game_id}/",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_magnus_lineups",
+    "returnsSchema": "native/magnus/lineups"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/rencontre/{game_id}/",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_magnus_pbp",
+    "returnsSchema": "native/magnus/pbp"
+  },
+  {
+    "short": "phases",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/wp-admin/admin-ajax.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "competition_id"
+      }
+    ],
+    "fixedParams": {
+      "action": "get_phases"
+    },
+    "parser": "parse_magnus_phases",
+    "returnsSchema": "native/magnus/phases"
+  },
+  {
+    "short": "round_games",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/wp-admin/admin-ajax.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      },
+      {
+        "name": "round",
+        "queryKey": "journee"
+      }
+    ],
+    "fixedParams": {
+      "action": "get_rencontrestours"
+    },
+    "parser": "parse_magnus_schedule",
+    "returnsSchema": "native/magnus/round_games"
+  },
+  {
+    "short": "rounds",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/wp-admin/admin-ajax.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      }
+    ],
+    "fixedParams": {
+      "action": "get_liste_tours"
+    },
+    "parser": "parse_magnus_rounds",
+    "returnsSchema": "native/magnus/rounds"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/wp-admin/admin-ajax.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "equipe_id"
+      },
+      {
+        "name": "start_date",
+        "queryKey": "date_min"
+      },
+      {
+        "name": "end_date",
+        "queryKey": "date_max"
+      },
+      {
+        "name": "round",
+        "queryKey": "journee"
+      }
+    ],
+    "fixedParams": {
+      "action": "get_rencontres",
+      "par_page": 700
+    },
+    "parser": "parse_magnus_schedule",
+    "returnsSchema": "native/magnus/schedule"
+  },
+  {
+    "short": "shootout",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/rencontre/{game_id}/",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_magnus_shootout",
+    "returnsSchema": "native/magnus/shootout"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/wp-admin/admin-ajax.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      }
+    ],
+    "fixedParams": {
+      "action": "get_classementsphase"
+    },
+    "parser": "parse_magnus_standings",
+    "returnsSchema": "native/magnus/standings"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "magnus",
+    "host": "https://liguemagnus.com",
+    "scope": "universal",
+    "path": "/wp-admin/admin-ajax.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      }
+    ],
+    "fixedParams": {
+      "action": "get_equipes"
+    },
+    "parser": "parse_magnus_teams",
+    "returnsSchema": "native/magnus/teams"
+  },
+  {
+    "short": "schedule",
+    "publicName": "khl_schedule",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/calendar/list/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "parser": "parse_khl_schedule",
+    "returnsSchema": "native/khl_rest/schedule",
+    "auth": true
+  },
+  {
+    "short": "roster",
+    "publicName": "khl_roster",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/clubs/team/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "values[club_id]"
+      }
+    ],
+    "fixedParams": {
+      "page": "team"
+    },
+    "parser": "parse_khl_roster",
+    "returnsSchema": "native/khl_rest/roster",
+    "auth": true
+  },
+  {
+    "short": "stat_filters",
+    "publicName": "khl_stat_filters",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/filters/statplayers/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "parser": "parse_khl_stat_filters",
+    "returnsSchema": "native/khl_rest/stat_filters",
+    "auth": true
+  },
+  {
+    "short": "game_header",
+    "publicName": "khl_game_header",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/game/header/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "values[gameid]"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "fixedParams": {
+      "page": "resume"
+    },
+    "parser": "parse_khl_game_header",
+    "returnsSchema": "native/khl_rest/game_header",
+    "auth": true
+  },
+  {
+    "short": "game_protocol",
+    "publicName": "khl_game_protocol",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/game/protocol/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "values[gameid]"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "parser": "parse_khl_game_protocol",
+    "returnsSchema": "native/khl_rest/game_protocol",
+    "auth": true
+  },
+  {
+    "short": "game_info",
+    "publicName": "khl_game_info",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/game/text/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "values[gameid]"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "parser": "parse_khl_game_info",
+    "returnsSchema": "native/khl_rest/game_info",
+    "auth": true
+  },
+  {
+    "short": "player_box",
+    "publicName": "khl_player_box",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/game/text/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "values[gameid]"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "parser": "parse_khl_player_box",
+    "returnsSchema": "native/khl_rest/player_box",
+    "auth": true
+  },
+  {
+    "short": "pbp",
+    "publicName": "khl_pbp",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/game/text/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "values[gameid]"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "parser": "parse_khl_pbp",
+    "returnsSchema": "native/khl_rest/pbp",
+    "auth": true
+  },
+  {
+    "short": "shots",
+    "publicName": "khl_shots",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/game/text/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "values[gameid]"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "parser": "parse_khl_shots",
+    "returnsSchema": "native/khl_rest/shots",
+    "auth": true
+  },
+  {
+    "short": "player_profile",
+    "publicName": "khl_player_profile",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/players/profile/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "values[id]"
+      }
+    ],
+    "parser": "parse_khl_player_profile",
+    "returnsSchema": "native/khl_rest/player_profile",
+    "auth": true
+  },
+  {
+    "short": "player_career",
+    "publicName": "khl_player_career",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/players/stats/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "values[id]"
+      }
+    ],
+    "parser": "parse_khl_player_career",
+    "returnsSchema": "native/khl_rest/player_career",
+    "auth": true
+  },
+  {
+    "short": "playoff_bracket",
+    "publicName": "khl_playoff_bracket",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/standings/playoff/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "fixedParams": {
+      "stage": "playoff",
+      "values[type]": "playoff"
+    },
+    "parser": "parse_khl_playoff_bracket",
+    "returnsSchema": "native/khl_rest/playoff_bracket",
+    "auth": true
+  },
+  {
+    "short": "standings",
+    "publicName": "khl_standings",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/standings/regular/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      }
+    ],
+    "fixedParams": {
+      "values[type]": "regular"
+    },
+    "parser": "parse_khl_standings",
+    "returnsSchema": "native/khl_rest/standings",
+    "auth": true
+  },
+  {
+    "short": "player_stats",
+    "publicName": "khl_player_stats",
+    "flat": true,
+    "api": "khl_rest",
+    "host": "https://www.khl.ru/rest",
+    "scope": "universal",
+    "path": "/stat/players/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "tournament_id",
+        "queryKey": "values[tournament]"
+      },
+      {
+        "name": "position",
+        "queryKey": "values[amplua_full]"
+      },
+      {
+        "name": "club",
+        "queryKey": "values[clubs_full]"
+      },
+      {
+        "name": "page",
+        "queryKey": "nav[page]",
+        "default": 1
+      },
+      {
+        "name": "per_page",
+        "queryKey": "nav[count]",
+        "default": 20
+      }
+    ],
+    "parser": "parse_khl_player_stats",
+    "returnsSchema": "native/khl_rest/player_stats",
+    "auth": true
+  },
+  {
+    "short": "stages",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/data.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster_stages",
+    "returnsSchema": "native/khl_webcaster/stages"
+  },
+  {
+    "short": "event",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/event_v2.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "event_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster",
+    "returnsSchema": "native/khl_webcaster/event"
+  },
+  {
+    "short": "events",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/events_v2.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "stage_id",
+        "queryKey": "stage_id"
+      },
+      {
+        "name": "page",
+        "queryKey": "page",
+        "default": 1
+      },
+      {
+        "name": "team_ids",
+        "queryKey": "q[team_a_or_team_b_in][]"
+      },
+      {
+        "name": "start_after",
+        "queryKey": "q[start_at_gt_time_from_unixtime]"
+      },
+      {
+        "name": "start_before",
+        "queryKey": "q[start_at_lt_time_from_unixtime]"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster",
+    "returnsSchema": "native/khl_webcaster/events"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/leaders_v2.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "stage_id",
+        "queryKey": "stage_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster_leaders",
+    "returnsSchema": "native/khl_webcaster/leaders"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/players_v2.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_ids",
+        "queryKey": "q[id_in][]"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "stage_id",
+        "queryKey": "stage_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster",
+    "returnsSchema": "native/khl_webcaster/players"
+  },
+  {
+    "short": "players_light",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/players_v2_light.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster",
+    "returnsSchema": "native/khl_webcaster/players_light"
+  },
+  {
+    "short": "tables",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/tables_v2.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster_tables",
+    "returnsSchema": "native/khl_webcaster/tables"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/team_v2.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "stage_id",
+        "queryKey": "stage_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster",
+    "returnsSchema": "native/khl_webcaster/team"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "khl_webcaster",
+    "host": "https://khl.api.webcaster.pro/api/khl_mobile",
+    "scope": "universal",
+    "path": "/teams_v2.json",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      },
+      {
+        "name": "stage_id",
+        "queryKey": "stage_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale",
+        "default": "en"
+      }
+    ],
+    "parser": "parse_khl_webcaster",
+    "returnsSchema": "native/khl_webcaster/teams"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/calendar/{season}/0/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_schedule",
+    "returnsSchema": "native/vhl/schedule"
+  },
+  {
+    "short": "game_info",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/report/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "idgame"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_game_info",
+    "returnsSchema": "native/vhl/game_info"
+  },
+  {
+    "short": "goals",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/report/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "idgame"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_goals",
+    "returnsSchema": "native/vhl/goals"
+  },
+  {
+    "short": "penalties",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/report/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "idgame"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_penalties",
+    "returnsSchema": "native/vhl/penalties"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/report/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "idgame"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_player_box",
+    "returnsSchema": "native/vhl/player_box"
+  },
+  {
+    "short": "goalie_box",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/report/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "idgame"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_goalie_box",
+    "returnsSchema": "native/vhl/goalie_box"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://online.vhlru.ru",
+    "scope": "universal",
+    "path": "/online/{game_id}.html",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_pbp",
+    "returnsSchema": "native/vhl/pbp"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/standings/league/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_vhl_standings",
+    "returnsSchema": "native/vhl/standings"
+  },
+  {
+    "short": "skater_stats",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/stats/players/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_skater_stats",
+    "returnsSchema": "native/vhl/skater_stats"
+  },
+  {
+    "short": "goalie_stats",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/stats/players/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_vhl_goalie_stats",
+    "returnsSchema": "native/vhl/goalie_stats"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/players/{player_id}/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_vhl_player",
+    "returnsSchema": "native/vhl/player"
+  },
+  {
+    "short": "player_career",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/players/{player_id}/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_vhl_player_career",
+    "returnsSchema": "native/vhl/player_career"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "vhl",
+    "host": "https://www.vhlru.ru",
+    "scope": "universal",
+    "path": "/en/teams/{team_page_id}/",
+    "pathParams": [
+      {
+        "name": "team_page_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_vhl_roster",
+    "returnsSchema": "native/vhl/roster"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/seasons",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_seasons",
+    "returnsSchema": "native/scb/seasons"
+  },
+  {
+    "short": "season_players",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/seasons/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_season_players",
+    "returnsSchema": "native/scb/season_players"
+  },
+  {
+    "short": "season_teams",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/seasons/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_season_teams",
+    "returnsSchema": "native/scb/season_teams"
+  },
+  {
+    "short": "playoff_series",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/seasons/{season}/playoff-tree",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_playoff_series",
+    "returnsSchema": "native/scb/playoff_series"
+  },
+  {
+    "short": "playoff_games",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/seasons/{season}/playoff-tree",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_playoff_games",
+    "returnsSchema": "native/scb/playoff_games"
+  },
+  {
+    "short": "player_statistics",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/seasons/{season}/player-statistics",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      },
+      {
+        "name": "display_type",
+        "queryKey": "displayType",
+        "default": "MAIN_ROUND"
+      }
+    ],
+    "parser": "parse_scb_player_statistics",
+    "returnsSchema": "native/scb/player_statistics"
+  },
+  {
+    "short": "team_statistics",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/seasons/{season}/team-statistics",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      },
+      {
+        "name": "display_type",
+        "queryKey": "displayType",
+        "default": "MAIN_ROUND"
+      }
+    ],
+    "parser": "parse_scb_team_statistics",
+    "returnsSchema": "native/scb/team_statistics"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/games",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      },
+      {
+        "name": "season",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "seasonTeamId"
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 500
+      }
+    ],
+    "fixedParams": {
+      "currentPage": 1
+    },
+    "parser": "parse_scb_games",
+    "returnsSchema": "native/scb/games"
+  },
+  {
+    "short": "games_recent",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/games/recent",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      },
+      {
+        "name": "slot_size",
+        "queryKey": "slotSize"
+      }
+    ],
+    "parser": "parse_scb_games_recent",
+    "returnsSchema": "native/scb/games_recent"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_games",
+    "returnsSchema": "native/scb/game"
+  },
+  {
+    "short": "game_players",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/games/{game_id}/stats",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_game_players",
+    "returnsSchema": "native/scb/game_players"
+  },
+  {
+    "short": "game_teams",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/games/{game_id}/stats",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_game_teams",
+    "returnsSchema": "native/scb/game_teams"
+  },
+  {
+    "short": "game_actions",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/games/{game_id}/stats",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_game_actions",
+    "returnsSchema": "native/scb/game_actions"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      },
+      {
+        "name": "season",
+        "queryKey": "seasonId"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      }
+    ],
+    "parser": "parse_scb_standings",
+    "returnsSchema": "native/scb/standings"
+  },
+  {
+    "short": "season_player",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/season-players/{season_player_id}",
+    "pathParams": [
+      {
+        "name": "season_player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_season_player",
+    "returnsSchema": "native/scb/season_player"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/teams/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_team",
+    "returnsSchema": "native/scb/team"
+  },
+  {
+    "short": "team_seasons",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/teams/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_team_seasons",
+    "returnsSchema": "native/scb/team_seasons"
+  },
+  {
+    "short": "referees",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/referees",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "fixedParams": {
+      "currentPage": 1
+    },
+    "parser": "parse_scb_referees",
+    "returnsSchema": "native/scb/referees"
+  },
+  {
+    "short": "transfers",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/transfers",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_scb_transfers",
+    "returnsSchema": "native/scb/transfers"
+  },
+  {
+    "short": "transfers_teams",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/transfers/teams",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_scb_transfers_teams",
+    "returnsSchema": "native/scb/transfers_teams"
+  },
+  {
+    "short": "team_rosters",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/transfers/teams",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_scb_team_rosters",
+    "returnsSchema": "native/scb/team_rosters"
+  },
+  {
+    "short": "records_per_game",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/records/per-game/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_records_per_game",
+    "returnsSchema": "native/scb/records_per_game"
+  },
+  {
+    "short": "records_season_averages",
+    "flat": true,
+    "api": "scb",
+    "host": "https://api.basketball-bundesliga.de",
+    "scope": "universal",
+    "path": "/records/season-averages",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "bbl"
+      }
+    ],
+    "parser": "parse_scb_records_season_averages",
+    "returnsSchema": "native/scb/records_season_averages"
+  },
+  {
+    "short": "championships",
+    "publicName": "lba_championships",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championships",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "s"
+      }
+    ],
+    "fixedParams": {
+      "cs_id": 1,
+      "items": 1000
+    },
+    "parser": "parse_lba_championships",
+    "returnsSchema": "native/legabasket/championships"
+  },
+  {
+    "short": "calendar",
+    "publicName": "lba_calendar",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championships-calendar-by-id",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "championship_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "round",
+        "queryKey": "d"
+      },
+      {
+        "name": "stage",
+        "queryKey": "ph_id"
+      }
+    ],
+    "parser": "parse_lba_calendar",
+    "returnsSchema": "native/legabasket/calendar"
+  },
+  {
+    "short": "game",
+    "publicName": "lba_game",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championships-matches-by-id",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "sc": 1
+    },
+    "parser": "parse_lba_game",
+    "returnsSchema": "native/legabasket/game"
+  },
+  {
+    "short": "box_score",
+    "publicName": "lba_box_score",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championships-matches-scores-by-id",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "info": "true"
+    },
+    "parser": "parse_lba_box_score",
+    "returnsSchema": "native/legabasket/box_score"
+  },
+  {
+    "short": "team_box_score",
+    "publicName": "lba_team_box_score",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championships-matches-scores-by-id",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "info": "true"
+    },
+    "parser": "parse_lba_team_box_score",
+    "returnsSchema": "native/legabasket/team_box_score"
+  },
+  {
+    "short": "pbp",
+    "publicName": "lba_pbp",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championships-matches-play-by-play",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "info": "true",
+      "sort": "asc"
+    },
+    "parser": "parse_lba_pbp",
+    "returnsSchema": "native/legabasket/pbp"
+  },
+  {
+    "short": "pbp_legend",
+    "publicName": "lba_pbp_legend",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championships-matches-play-by-play",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "info": "true",
+      "sort": "asc"
+    },
+    "parser": "parse_lba_pbp_legend",
+    "returnsSchema": "native/legabasket/pbp_legend"
+  },
+  {
+    "short": "shots",
+    "publicName": "lba_shots",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/matches/get-championship-matches-shots-by-id",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "info": 1
+    },
+    "parser": "parse_lba_shots",
+    "returnsSchema": "native/legabasket/shots"
+  },
+  {
+    "short": "standings",
+    "publicName": "lba_standings",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/championships/get-championship-ranking",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "championship_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "round",
+        "queryKey": "d"
+      }
+    ],
+    "parser": "parse_lba_standings",
+    "returnsSchema": "native/legabasket/standings"
+  },
+  {
+    "short": "teams",
+    "publicName": "lba_teams",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/teams/get-teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      }
+    ],
+    "fixedParams": {
+      "items": 50
+    },
+    "parser": "parse_lba_teams",
+    "returnsSchema": "native/legabasket/teams"
+  },
+  {
+    "short": "roster",
+    "publicName": "lba_roster",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/teams/get-team-roster",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_lba_roster",
+    "returnsSchema": "native/legabasket/roster"
+  },
+  {
+    "short": "roster_coach",
+    "publicName": "lba_roster_coach",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/teams/get-team-roster",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_lba_roster_coach",
+    "returnsSchema": "native/legabasket/roster_coach"
+  },
+  {
+    "short": "team_players_stats",
+    "publicName": "lba_team_players_stats",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/teams/get-team-players-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "season",
+        "queryKey": "s"
+      }
+    ],
+    "fixedParams": {
+      "cs_id": 1
+    },
+    "parser": "parse_lba_team_players_stats",
+    "returnsSchema": "native/legabasket/team_players_stats"
+  },
+  {
+    "short": "players",
+    "publicName": "lba_players",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/players/get-players",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "year"
+      },
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ],
+    "fixedParams": {
+      "items": 50
+    },
+    "parser": "parse_lba_players",
+    "returnsSchema": "native/legabasket/players"
+  },
+  {
+    "short": "player",
+    "publicName": "lba_player",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/players/get-player-by-id",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "id"
+      }
+    ],
+    "fixedParams": {
+      "stats": 1
+    },
+    "parser": "parse_lba_player",
+    "returnsSchema": "native/legabasket/player"
+  },
+  {
+    "short": "player_stats",
+    "publicName": "lba_player_stats",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/players/get-player-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "id"
+      }
+    ],
+    "parser": "parse_lba_player_stats",
+    "returnsSchema": "native/legabasket/player_stats"
+  },
+  {
+    "short": "game_log",
+    "publicName": "lba_game_log",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/players/get-player-matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "id"
+      },
+      {
+        "name": "season",
+        "queryKey": "s"
+      }
+    ],
+    "fixedParams": {
+      "cs_id": 1
+    },
+    "parser": "parse_lba_game_log",
+    "returnsSchema": "native/legabasket/game_log"
+  },
+  {
+    "short": "players_leaderboard",
+    "publicName": "lba_players_leaderboard",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/statistics/get-players-statistics",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "s"
+      },
+      {
+        "name": "category",
+        "queryKey": "cat",
+        "default": "points"
+      }
+    ],
+    "fixedParams": {
+      "cs_id": 1
+    },
+    "parser": "parse_lba_players_leaderboard",
+    "returnsSchema": "native/legabasket/players_leaderboard"
+  },
+  {
+    "short": "teams_leaderboard",
+    "publicName": "lba_teams_leaderboard",
+    "flat": true,
+    "api": "legabasket",
+    "host": "https://www.legabasket.it/api",
+    "scope": "universal",
+    "path": "/statistics/get-teams-statistics-by-type",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "board",
+        "queryKey": "type"
+      },
+      {
+        "name": "season",
+        "queryKey": "s"
+      }
+    ],
+    "fixedParams": {
+      "cs_id": 1
+    },
+    "parser": "parse_lba_teams_leaderboard",
+    "returnsSchema": "native/legabasket/teams_leaderboard"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/serie/1/archivio-storico/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_schedule",
+    "returnsSchema": "native/lnp/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/serie/1/archivio-storico/classifiche/{season}/{competition}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "competition"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_standings",
+    "returnsSchema": "native/lnp/standings"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/wp/match/{game_id}/{competition}/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "competition"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_game",
+    "returnsSchema": "native/lnp/game"
+  },
+  {
+    "short": "periods",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/wp/match/{game_id}/{competition}/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "competition"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_periods",
+    "returnsSchema": "native/lnp/periods"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/wp/match/{game_id}/{competition}/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "competition"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_box_players",
+    "returnsSchema": "native/lnp/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/wp/match/{game_id}/{competition}/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "competition"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_box_teams",
+    "returnsSchema": "native/lnp/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/wp/match/{game_id}/{competition}/{season}/play-by-play",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "competition"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_pbp",
+    "returnsSchema": "native/lnp/pbp"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/squadra/wp/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_roster",
+    "returnsSchema": "native/lnp/roster"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/giocatore/wp/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_player",
+    "returnsSchema": "native/lnp/player"
+  },
+  {
+    "short": "player_seasons",
+    "flat": true,
+    "api": "lnp",
+    "host": "https://www.legapallacanestro.com",
+    "scope": "universal",
+    "path": "/giocatore/wp/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lnp_player_seasons",
+    "returnsSchema": "native/lnp/player_seasons"
+  },
+  {
+    "short": "match_header",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/MatchHeader/match-header",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_match_header",
+    "returnsSchema": "native/acb/match_header"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/MatchHeader/match-header",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_period_scores",
+    "returnsSchema": "native/acb/period_scores"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Result/boxscores",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_player_box",
+    "returnsSchema": "native/acb/player_box"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Result/boxscores",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_team_box",
+    "returnsSchema": "native/acb/team_box"
+  },
+  {
+    "short": "box_info",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Result/boxscores",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_box_info",
+    "returnsSchema": "native/acb/box_info"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/PlayByPlay/play-by-play",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_pbp",
+    "returnsSchema": "native/acb/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/MatchShots/match-shots",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_shots",
+    "returnsSchema": "native/acb/shots"
+  },
+  {
+    "short": "lead_tracker",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Overview/lead-tracker",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_lead_tracker",
+    "returnsSchema": "native/acb/lead_tracker"
+  },
+  {
+    "short": "lead_stats",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Overview/lead-tracker",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_lead_stats",
+    "returnsSchema": "native/acb/lead_stats"
+  },
+  {
+    "short": "lineup",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Overview/lineup",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_lineup",
+    "returnsSchema": "native/acb/lineup"
+  },
+  {
+    "short": "match_leaders",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Overview/match-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_match_leaders",
+    "returnsSchema": "native/acb/match_leaders"
+  },
+  {
+    "short": "team_comparison",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Overview/match-team-comparison",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_team_comparison",
+    "returnsSchema": "native/acb/team_comparison"
+  },
+  {
+    "short": "serie",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Overview/serie",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_serie",
+    "returnsSchema": "native/acb/serie"
+  },
+  {
+    "short": "quickfacts",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Preview/quickfacts",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_quickfacts",
+    "returnsSchema": "native/acb/quickfacts"
+  },
+  {
+    "short": "season_leaders",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Preview/season-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_season_leaders",
+    "returnsSchema": "native/acb/season_leaders"
+  },
+  {
+    "short": "match_advanced_stats",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/AdvancedStats/match-advanced-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      }
+    ],
+    "parser": "parse_acb_match_advanced_stats",
+    "returnsSchema": "native/acb/match_advanced_stats"
+  },
+  {
+    "short": "player_advanced_stats",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/AdvancedStats/player-advanced-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "playerLicense"
+      }
+    ],
+    "parser": "parse_acb_player_advanced_stats",
+    "returnsSchema": "native/acb/player_advanced_stats"
+  },
+  {
+    "short": "matchlist",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Menu/matchlist",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "matchId"
+      },
+      {
+        "name": "round_id",
+        "queryKey": "roundId"
+      },
+      {
+        "name": "week_id",
+        "queryKey": "weekId"
+      }
+    ],
+    "parser": "parse_acb_matchlist",
+    "returnsSchema": "native/acb/matchlist"
+  },
+  {
+    "short": "competition_editions",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Menu/competition-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_ids",
+        "queryKey": "competitionIds"
+      }
+    ],
+    "parser": "parse_acb_competition_editions",
+    "returnsSchema": "native/acb/competition_editions"
+  },
+  {
+    "short": "competition_rounds",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Menu/competition-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_ids",
+        "queryKey": "competitionIds"
+      }
+    ],
+    "parser": "parse_acb_competition_rounds",
+    "returnsSchema": "native/acb/competition_rounds"
+  },
+  {
+    "short": "competition_weeks",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Menu/competition-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_ids",
+        "queryKey": "competitionIds"
+      }
+    ],
+    "parser": "parse_acb_competition_weeks",
+    "returnsSchema": "native/acb/competition_weeks"
+  },
+  {
+    "short": "competition_current",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/matchdata/Menu/competition-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_ids",
+        "queryKey": "competitionIds"
+      }
+    ],
+    "parser": "parse_acb_competition_current",
+    "returnsSchema": "native/acb/competition_current"
+  },
+  {
+    "short": "round_matches",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/Competition/matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "round_id",
+        "queryKey": "roundId"
+      },
+      {
+        "name": "week_id",
+        "queryKey": "weekId"
+      },
+      {
+        "name": "is_round_selected",
+        "queryKey": "isRoundSelected"
+      }
+    ],
+    "parser": "parse_acb_round_matches",
+    "returnsSchema": "native/acb/round_matches"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/Competition/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "round_id",
+        "queryKey": "roundId"
+      }
+    ],
+    "parser": "parse_acb_standings",
+    "returnsSchema": "native/acb/standings"
+  },
+  {
+    "short": "standings_rounds",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/Competition/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "round_id",
+        "queryKey": "roundId"
+      }
+    ],
+    "parser": "parse_acb_standings_rounds",
+    "returnsSchema": "native/acb/standings_rounds"
+  },
+  {
+    "short": "bracket",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/Competition/bracket",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_bracket",
+    "returnsSchema": "native/acb/bracket"
+  },
+  {
+    "short": "bracket_games",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/Competition/bracket",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_bracket_games",
+    "returnsSchema": "native/acb/bracket_games"
+  },
+  {
+    "short": "calendar",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/Calendar/season-calendar",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_calendar",
+    "returnsSchema": "native/acb/calendar"
+  },
+  {
+    "short": "league_zones",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/ShotChart/league-zones",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_league_zones",
+    "returnsSchema": "native/acb/league_zones"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_teams",
+    "returnsSchema": "native/acb/teams"
+  },
+  {
+    "short": "team_matches",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/team-matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_team_matches",
+    "returnsSchema": "native/acb/team_matches"
+  },
+  {
+    "short": "next_matches",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/next-matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      },
+      {
+        "name": "number_of_matches",
+        "queryKey": "numberOfMatches"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_next_matches",
+    "returnsSchema": "native/acb/next_matches"
+  },
+  {
+    "short": "club_data",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/club-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      }
+    ],
+    "parser": "parse_acb_club_data",
+    "returnsSchema": "native/acb/club_data"
+  },
+  {
+    "short": "current_roster",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/current-roster",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_current_roster",
+    "returnsSchema": "native/acb/current_roster"
+  },
+  {
+    "short": "team_leaders",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/team-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      },
+      {
+        "name": "number_of_players",
+        "queryKey": "numberOfPlayers"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_team_leaders",
+    "returnsSchema": "native/acb/team_leaders"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/team-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_team_stats",
+    "returnsSchema": "native/acb/team_stats"
+  },
+  {
+    "short": "team_totals",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/team-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_team_totals",
+    "returnsSchema": "native/acb/team_totals"
+  },
+  {
+    "short": "team_records",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/TeamProfile/team-records",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "club_id",
+        "queryKey": "clubId"
+      }
+    ],
+    "parser": "parse_acb_team_records",
+    "returnsSchema": "native/acb/team_records"
+  },
+  {
+    "short": "player_data",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/PlayerProfile/player-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerLicenceId"
+      }
+    ],
+    "parser": "parse_acb_player_data",
+    "returnsSchema": "native/acb/player_data"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/PlayerProfile/player-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerLicenceId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_player_stats",
+    "returnsSchema": "native/acb/player_stats"
+  },
+  {
+    "short": "player_totals",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/PlayerProfile/player-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerLicenceId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_player_totals",
+    "returnsSchema": "native/acb/player_totals"
+  },
+  {
+    "short": "career_stints",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/PlayerProfile/career",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerLicenceId"
+      }
+    ],
+    "parser": "parse_acb_career_stints",
+    "returnsSchema": "native/acb/career_stints"
+  },
+  {
+    "short": "career_trophies",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/PlayerProfile/career",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerLicenceId"
+      }
+    ],
+    "parser": "parse_acb_career_trophies",
+    "returnsSchema": "native/acb/career_trophies"
+  },
+  {
+    "short": "player_matches",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/PlayerProfile/matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "playerLicenceId"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_acb_player_matches",
+    "returnsSchema": "native/acb/player_matches"
+  },
+  {
+    "short": "search",
+    "flat": true,
+    "api": "acb",
+    "host": "https://api2.acb.com/api",
+    "scope": "universal",
+    "path": "/seasondata/Search/search",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "search_term",
+        "queryKey": "searchTerm"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_acb_search",
+    "returnsSchema": "native/acb/search"
+  },
+  {
+    "short": "configuration",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/Configuration",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_configuration",
+    "returnsSchema": "native/ibba/configuration"
+  },
+  {
+    "short": "boards",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/Boards",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_boards",
+    "returnsSchema": "native/ibba/boards"
+  },
+  {
+    "short": "boards_ex",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/BoardsEx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_uid",
+        "queryKey": "team_uid"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_boards_ex",
+    "returnsSchema": "native/ibba/boards_ex"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/Teams",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      },
+      {
+        "name": "board_id",
+        "queryKey": "board_id",
+        "default": 5
+      }
+    ],
+    "parser": "parse_ibba_teams",
+    "returnsSchema": "native/ibba/teams"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/TeamById",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "team_uid",
+        "queryKey": "team_uid"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_team",
+    "returnsSchema": "native/ibba/team"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/Players",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "team_uid",
+        "queryKey": "team_uid"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_players",
+    "returnsSchema": "native/ibba/players"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/PlayerById",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "player_id"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_player",
+    "returnsSchema": "native/ibba/player"
+  },
+  {
+    "short": "coaches",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/Coaches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "team_uid",
+        "queryKey": "team_uid"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_coaches",
+    "returnsSchema": "native/ibba/coaches"
+  },
+  {
+    "short": "box_score",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/Boxscore",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "game_id"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_box_score",
+    "returnsSchema": "native/ibba/box_score"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/PlayerStatsById",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "player_id"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      },
+      {
+        "name": "is_averages",
+        "queryKey": "isAverages",
+        "default": false
+      },
+      {
+        "name": "is_playoff",
+        "queryKey": "isPlayOff",
+        "default": false
+      }
+    ],
+    "parser": "parse_ibba_player_stats",
+    "returnsSchema": "native/ibba/player_stats"
+  },
+  {
+    "short": "stats_types",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/StatsTypes",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_ibba_stats_types",
+    "returnsSchema": "native/ibba/stats_types"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/LeaderByType",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "stat_type",
+        "queryKey": "stat_type"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id",
+        "default": 0
+      }
+    ],
+    "parser": "parse_ibba_leaders",
+    "returnsSchema": "native/ibba/leaders"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/TeamStatsById",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      },
+      {
+        "name": "is_averages",
+        "queryKey": "isAverages",
+        "default": false
+      },
+      {
+        "name": "is_playoff",
+        "queryKey": "isPlayOff",
+        "default": false
+      }
+    ],
+    "parser": "parse_ibba_team_stats",
+    "returnsSchema": "native/ibba/team_stats"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/Games",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      },
+      {
+        "name": "board_id",
+        "queryKey": "board_id",
+        "default": 0
+      },
+      {
+        "name": "board_round",
+        "queryKey": "board_round",
+        "default": 0
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id",
+        "default": 0
+      },
+      {
+        "name": "team_uid",
+        "queryKey": "team_uid",
+        "default": 0
+      },
+      {
+        "name": "game_id",
+        "queryKey": "game_id",
+        "default": 0
+      }
+    ],
+    "parser": "parse_ibba_games",
+    "returnsSchema": "native/ibba/games"
+  },
+  {
+    "short": "games_ex",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/GamesEx",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_uid",
+        "queryKey": "team_uid"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      },
+      {
+        "name": "board_id",
+        "queryKey": "board_id",
+        "default": 0
+      }
+    ],
+    "parser": "parse_ibba_games_ex",
+    "returnsSchema": "native/ibba/games_ex"
+  },
+  {
+    "short": "games_by_team",
+    "flat": true,
+    "api": "ibba",
+    "host": "https://basket.co.il/ws/ws.asmx",
+    "scope": "universal",
+    "path": "/GamesByTeam",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_uid",
+        "queryKey": "team_uid"
+      },
+      {
+        "name": "season",
+        "queryKey": "cYear"
+      }
+    ],
+    "parser": "parse_ibba_games_by_team",
+    "returnsSchema": "native/ibba/games_by_team"
+  },
+  {
+    "short": "game_info",
+    "flat": true,
+    "api": "ibba_segev",
+    "host": "https://stats.segevstats.com",
+    "scope": "universal",
+    "path": "/realtimestat_heb/api/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "game_id"
+      }
+    ],
+    "fixedParams": {
+      "method": "getGameInfo"
+    },
+    "parser": "parse_ibba_segev_game_info",
+    "returnsSchema": "native/ibba_segev/game_info"
+  },
+  {
+    "short": "rosters",
+    "flat": true,
+    "api": "ibba_segev",
+    "host": "https://stats.segevstats.com",
+    "scope": "universal",
+    "path": "/realtimestat_heb/api/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "game_id"
+      }
+    ],
+    "fixedParams": {
+      "method": "getGameInfo"
+    },
+    "parser": "parse_ibba_segev_rosters",
+    "returnsSchema": "native/ibba_segev/rosters"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "ibba_segev",
+    "host": "https://stats.segevstats.com",
+    "scope": "universal",
+    "path": "/realtimestat_heb/api/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "game_id"
+      }
+    ],
+    "fixedParams": {
+      "method": "getBoxScore"
+    },
+    "parser": "parse_ibba_segev_player_box",
+    "returnsSchema": "native/ibba_segev/player_box"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "ibba_segev",
+    "host": "https://stats.segevstats.com",
+    "scope": "universal",
+    "path": "/realtimestat_heb/api/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "game_id"
+      }
+    ],
+    "fixedParams": {
+      "method": "getBoxScore"
+    },
+    "parser": "parse_ibba_segev_team_box",
+    "returnsSchema": "native/ibba_segev/team_box"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "ibba_segev",
+    "host": "https://stats.segevstats.com",
+    "scope": "universal",
+    "path": "/realtimestat_heb/api/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "game_id"
+      }
+    ],
+    "fixedParams": {
+      "method": "getBoxScore"
+    },
+    "parser": "parse_ibba_segev_period_scores",
+    "returnsSchema": "native/ibba_segev/period_scores"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "ibba_segev",
+    "host": "https://stats.segevstats.com",
+    "scope": "universal",
+    "path": "/realtimestat_heb/api/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_id",
+        "queryKey": "game_id"
+      }
+    ],
+    "fixedParams": {
+      "method": "getActions"
+    },
+    "parser": "parse_ibba_segev_pbp",
+    "returnsSchema": "native/ibba_segev/pbp"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetSeasonsForTag",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_seasons",
+    "returnsSchema": "native/vtb_infobasket/seasons"
+  },
+  {
+    "short": "calendar",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetCalendar/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_calendar",
+    "returnsSchema": "native/vtb_infobasket/calendar"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetTeamStats/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "page": 0
+    },
+    "parser": "parse_vtb_infobasket_team_stats",
+    "returnsSchema": "native/vtb_infobasket/team_stats"
+  },
+  {
+    "short": "team_stats_players",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetTeamStats/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "page": 0
+    },
+    "parser": "parse_vtb_infobasket_team_stats_players",
+    "returnsSchema": "native/vtb_infobasket/team_stats_players"
+  },
+  {
+    "short": "team_stats_coaches",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetTeamStats/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "page": 0
+    },
+    "parser": "parse_vtb_infobasket_team_stats_coaches",
+    "returnsSchema": "native/vtb_infobasket/team_stats_coaches"
+  },
+  {
+    "short": "best_players",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetBestPlayers/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "count",
+        "queryKey": "count",
+        "default": 5
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "parser": "parse_vtb_infobasket_best_players",
+    "returnsSchema": "native/vtb_infobasket/best_players"
+  },
+  {
+    "short": "best_teams",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetBestTeams/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "count",
+        "queryKey": "count",
+        "default": 5
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "parser": "parse_vtb_infobasket_best_teams",
+    "returnsSchema": "native/vtb_infobasket/best_teams"
+  },
+  {
+    "short": "team_preview",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Comp/GetTeamStatsForPreview/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "parser": "parse_vtb_infobasket_team_preview",
+    "returnsSchema": "native/vtb_infobasket/team_preview"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetOnline/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_game",
+    "returnsSchema": "native/vtb_infobasket/game"
+  },
+  {
+    "short": "box_score",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetOnline/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_box_score",
+    "returnsSchema": "native/vtb_infobasket/box_score"
+  },
+  {
+    "short": "team_box_score",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetOnline/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team_box_score",
+    "returnsSchema": "native/vtb_infobasket/team_box_score"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetOnline/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_pbp",
+    "returnsSchema": "native/vtb_infobasket/pbp"
+  },
+  {
+    "short": "game_staff",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetOnline/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_game_staff",
+    "returnsSchema": "native/vtb_infobasket/game_staff"
+  },
+  {
+    "short": "game_page",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GamePage/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_game_page",
+    "returnsSchema": "native/vtb_infobasket/game_page"
+  },
+  {
+    "short": "comp_issue",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/CompIssue/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_comp_issue",
+    "returnsSchema": "native/vtb_infobasket/comp_issue"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/CompTeamResults/{comp_id}",
+    "pathParams": [
+      {
+        "name": "comp_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_standings",
+    "returnsSchema": "native/vtb_infobasket/standings"
+  },
+  {
+    "short": "cross_table",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/CrossTable/{comp_id}",
+    "pathParams": [
+      {
+        "name": "comp_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_cross_table",
+    "returnsSchema": "native/vtb_infobasket/cross_table"
+  },
+  {
+    "short": "playoff",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/PlayOff/{comp_id}",
+    "pathParams": [
+      {
+        "name": "comp_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_playoff",
+    "returnsSchema": "native/vtb_infobasket/playoff"
+  },
+  {
+    "short": "playoff_games",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/PlayOff/{comp_id}",
+    "pathParams": [
+      {
+        "name": "comp_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_playoff_games",
+    "returnsSchema": "native/vtb_infobasket/playoff_games"
+  },
+  {
+    "short": "best_player_parameters",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetBestPlayerParameters/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_best_player_parameters",
+    "returnsSchema": "native/vtb_infobasket/best_player_parameters"
+  },
+  {
+    "short": "best_team_parameters",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetBestTeamParameters/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_best_team_parameters",
+    "returnsSchema": "native/vtb_infobasket/best_team_parameters"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/PlayerPage/{person_id}",
+    "pathParams": [
+      {
+        "name": "person_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_player",
+    "returnsSchema": "native/vtb_infobasket/player"
+  },
+  {
+    "short": "player_season_stats",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/PlayerSeasonStats/{person_id}",
+    "pathParams": [
+      {
+        "name": "person_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_player_season_stats",
+    "returnsSchema": "native/vtb_infobasket/player_season_stats"
+  },
+  {
+    "short": "player_career_stats",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/PlayerSeasonStats/{person_id}",
+    "pathParams": [
+      {
+        "name": "person_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_player_career_stats",
+    "returnsSchema": "native/vtb_infobasket/player_career_stats"
+  },
+  {
+    "short": "player_game_log",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/PlayerStats/{person_id}",
+    "pathParams": [
+      {
+        "name": "person_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "team",
+        "queryKey": "team"
+      },
+      {
+        "name": "filter",
+        "queryKey": "filter",
+        "default": 1
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_player_game_log",
+    "returnsSchema": "native/vtb_infobasket/player_game_log"
+  },
+  {
+    "short": "coach",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/CoachPage/{person_id}",
+    "pathParams": [
+      {
+        "name": "person_id"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_coach",
+    "returnsSchema": "native/vtb_infobasket/coach"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/TeamPage/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team",
+    "returnsSchema": "native/vtb_infobasket/team"
+  },
+  {
+    "short": "team_seasons",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetTeamSeasons/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team_seasons",
+    "returnsSchema": "native/vtb_infobasket/team_seasons"
+  },
+  {
+    "short": "team_comps",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/GetTeamComps/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team_comps",
+    "returnsSchema": "native/vtb_infobasket/team_comps"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/TeamRoster/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_roster",
+    "returnsSchema": "native/vtb_infobasket/roster"
+  },
+  {
+    "short": "roster_coaches",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/TeamRoster/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_roster_coaches",
+    "returnsSchema": "native/vtb_infobasket/roster_coaches"
+  },
+  {
+    "short": "team_games",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/TeamGames/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team_games",
+    "returnsSchema": "native/vtb_infobasket/team_games"
+  },
+  {
+    "short": "team_season_stats",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/TeamStats/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team_season_stats",
+    "returnsSchema": "native/vtb_infobasket/team_season_stats"
+  },
+  {
+    "short": "team_player_stats",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/TeamStats/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team_player_stats",
+    "returnsSchema": "native/vtb_infobasket/team_player_stats"
+  },
+  {
+    "short": "team_coach_stats",
+    "flat": true,
+    "api": "vtb_infobasket",
+    "host": "https://org.infobasket.su",
+    "scope": "universal",
+    "path": "/Widget/TeamStats/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "lang",
+        "queryKey": "lang",
+        "default": "en"
+      },
+      {
+        "name": "tag",
+        "queryKey": "tag",
+        "default": "vtb"
+      }
+    ],
+    "fixedParams": {
+      "format": "json"
+    },
+    "parser": "parse_vtb_infobasket_team_coach_stats",
+    "returnsSchema": "native/vtb_infobasket/team_coach_stats"
+  },
+  {
+    "short": "leagues",
+    "flat": true,
+    "api": "vtb_league",
+    "host": "https://api.vtb-league.com",
+    "scope": "universal",
+    "path": "/v2/leagues",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_vtb_league_leagues",
+    "returnsSchema": "native/vtb_league/leagues"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "vtb_league",
+    "host": "https://api.vtb-league.com",
+    "scope": "universal",
+    "path": "/v2/leagues/{league_slug}/seasons",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_vtb_league_seasons",
+    "returnsSchema": "native/vtb_league/seasons"
+  },
+  {
+    "short": "matches",
+    "flat": true,
+    "api": "vtb_league",
+    "host": "https://api.vtb-league.com",
+    "scope": "universal",
+    "path": "/v2/leagues/{league_slug}/seasons/{season}/matches",
+    "pathParams": [
+      {
+        "name": "league_slug"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "limit": 1000
+    },
+    "parser": "parse_vtb_league_matches",
+    "returnsSchema": "native/vtb_league/matches"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{season}/rezultati.php",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_schedule",
+    "returnsSchema": "native/kls/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{game_id}/box.php",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_game",
+    "returnsSchema": "native/kls/game"
+  },
+  {
+    "short": "periods",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{game_id}/box.php",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_periods",
+    "returnsSchema": "native/kls/periods"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{game_id}/box.php",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_box_players",
+    "returnsSchema": "native/kls/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{game_id}/box.php",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_box_teams",
+    "returnsSchema": "native/kls/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{game_id}/play_by_play.php",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_pbp",
+    "returnsSchema": "native/kls/pbp"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{season}/tabela.php",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_standings",
+    "returnsSchema": "native/kls/standings"
+  },
+  {
+    "short": "team_games",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{season}/{phase}/{team_id}/tim_podaci.php",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "phase",
+        "default": 1
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_team_games",
+    "returnsSchema": "native/kls/team_games"
+  },
+  {
+    "short": "player_season_stats",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{season}/{phase}/{team_id}/tim_podaci.php",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "phase",
+        "default": 1
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_player_season_stats",
+    "returnsSchema": "native/kls/player_season_stats"
+  },
+  {
+    "short": "player_games",
+    "flat": true,
+    "api": "kls",
+    "host": "https://kss-live.com",
+    "scope": "universal",
+    "path": "/{season}/{phase}/{player_id}/igrac_stat.php",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "phase",
+        "default": 1
+      },
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kls_player_games",
+    "returnsSchema": "native/kls/player_games"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/seasons/",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "limit": 1000
+    },
+    "parser": "parse_kzs_seasons",
+    "returnsSchema": "native/kzs/seasons"
+  },
+  {
+    "short": "competitions",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/competitions/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "fixedParams": {
+      "limit": 10000
+    },
+    "parser": "parse_kzs_competitions",
+    "returnsSchema": "native/kzs/competitions"
+  },
+  {
+    "short": "competition",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/competitions/{competition_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_competition",
+    "returnsSchema": "native/kzs/competition"
+  },
+  {
+    "short": "phases",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/competitions/{competition_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_phases",
+    "returnsSchema": "native/kzs/phases"
+  },
+  {
+    "short": "rounds",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/competitions/{competition_id}/rounds",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_rounds",
+    "returnsSchema": "native/kzs/rounds"
+  },
+  {
+    "short": "player_leaderboard",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/competitions/{competition_id}/playerStats",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stats_category",
+        "queryKey": "statsCategory",
+        "default": "PTS"
+      },
+      {
+        "name": "order_type",
+        "queryKey": "orderType",
+        "default": "AVERAGE"
+      },
+      {
+        "name": "sort_by",
+        "queryKey": "sortBy",
+        "default": "avg"
+      },
+      {
+        "name": "sort",
+        "queryKey": "sort",
+        "default": "DESC"
+      }
+    ],
+    "fixedParams": {
+      "limit": 1000
+    },
+    "parser": "parse_kzs_player_leaderboard",
+    "returnsSchema": "native/kzs/player_leaderboard"
+  },
+  {
+    "short": "team_leaderboard",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/competitions/{competition_id}/teamStats",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stats_category",
+        "queryKey": "statsCategory",
+        "default": "PTS"
+      },
+      {
+        "name": "order_type",
+        "queryKey": "orderType",
+        "default": "AVERAGE"
+      },
+      {
+        "name": "sort_by",
+        "queryKey": "sortBy",
+        "default": "avg"
+      },
+      {
+        "name": "sort",
+        "queryKey": "sort",
+        "default": "DESC"
+      }
+    ],
+    "fixedParams": {
+      "limit": 1000
+    },
+    "parser": "parse_kzs_team_leaderboard",
+    "returnsSchema": "native/kzs/team_leaderboard"
+  },
+  {
+    "short": "matches",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      },
+      {
+        "name": "date_from",
+        "queryKey": "from"
+      },
+      {
+        "name": "date_to",
+        "queryKey": "to"
+      }
+    ],
+    "fixedParams": {
+      "limit": 1000
+    },
+    "parser": "parse_kzs_matches",
+    "returnsSchema": "native/kzs/matches"
+  },
+  {
+    "short": "match",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{match_id}",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_match",
+    "returnsSchema": "native/kzs/match"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{match_id}",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_period_scores",
+    "returnsSchema": "native/kzs/period_scores"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{match_id}/playByPlay",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_pbp",
+    "returnsSchema": "native/kzs/pbp"
+  },
+  {
+    "short": "pbp_players",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{match_id}/playByPlay",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_pbp_players",
+    "returnsSchema": "native/kzs/pbp_players"
+  },
+  {
+    "short": "box_score",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{match_id}/stats",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_box_score",
+    "returnsSchema": "native/kzs/box_score"
+  },
+  {
+    "short": "team_box_score",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{match_id}/stats",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_team_box_score",
+    "returnsSchema": "native/kzs/team_box_score"
+  },
+  {
+    "short": "score_changes",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{match_id}/stats",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_score_changes",
+    "returnsSchema": "native/kzs/score_changes"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      }
+    ],
+    "parser": "parse_kzs_standings",
+    "returnsSchema": "native/kzs/standings"
+  },
+  {
+    "short": "playing_days",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/matches/{competition_id}/playingDays",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_playing_days",
+    "returnsSchema": "native/kzs/playing_days"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/teams/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      }
+    ],
+    "fixedParams": {
+      "limit": 1000
+    },
+    "parser": "parse_kzs_teams",
+    "returnsSchema": "native/kzs/teams"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/teams/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_team",
+    "returnsSchema": "native/kzs/team"
+  },
+  {
+    "short": "team_general",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/teams/{team_id}/general",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      }
+    ],
+    "parser": "parse_kzs_team_general",
+    "returnsSchema": "native/kzs/team_general"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/teamPlayers/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competitionId"
+      }
+    ],
+    "fixedParams": {
+      "limit": 1000
+    },
+    "parser": "parse_kzs_roster",
+    "returnsSchema": "native/kzs/roster"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/players/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kzs_player",
+    "returnsSchema": "native/kzs/player"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "kzs",
+    "host": "https://api.kzs.si/api/v1/public",
+    "scope": "universal",
+    "path": "/players/{player_id}/stats",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_kzs_player_stats",
+    "returnsSchema": "native/kzs/player_stats"
+  },
+  {
+    "short": "game_info",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt",
+    "scope": "universal",
+    "path": "/rungtynes/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_game_info",
+    "returnsSchema": "native/lkl/game_info"
+  },
+  {
+    "short": "game_players",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt",
+    "scope": "universal",
+    "path": "/rungtynes/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_game_players",
+    "returnsSchema": "native/lkl/game_players"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/boxscore/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_player_box",
+    "returnsSchema": "native/lkl/player_box"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/boxscore/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_team_box",
+    "returnsSchema": "native/lkl/team_box"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/boxscore/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_period_scores",
+    "returnsSchema": "native/lkl/period_scores"
+  },
+  {
+    "short": "summary",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/summary/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_summary",
+    "returnsSchema": "native/lkl/summary"
+  },
+  {
+    "short": "game_score",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/game-score/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_game_score",
+    "returnsSchema": "native/lkl/game_score"
+  },
+  {
+    "short": "game_stats",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/game-stats/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_game_stats",
+    "returnsSchema": "native/lkl/game_stats"
+  },
+  {
+    "short": "lead_chart",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/game-stats/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_lead_chart",
+    "returnsSchema": "native/lkl/lead_chart"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/leaders/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_leaders",
+    "returnsSchema": "native/lkl/leaders"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/play-by-play/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_pbp",
+    "returnsSchema": "native/lkl/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt/api/livestream",
+    "scope": "universal",
+    "path": "/shot-chart/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_shots",
+    "returnsSchema": "native/lkl/shots"
+  },
+  {
+    "short": "results",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt",
+    "scope": "universal",
+    "path": "/loadResults",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_lkl_results",
+    "returnsSchema": "native/lkl/results"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "lkl",
+    "host": "https://lkl.lt",
+    "scope": "universal",
+    "path": "/loadStandings/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_lkl_standings",
+    "returnsSchema": "native/lkl/standings"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Season/get-seasons",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_tbf_seasons",
+    "returnsSchema": "native/tbf/seasons",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leagues",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/League/get-leagues-for-filter",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_tbf_leagues",
+    "returnsSchema": "native/tbf/leagues",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "league_seasons",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/League/get-leagues-and-seasons-by-prefix",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_league_seasons",
+    "returnsSchema": "native/tbf/league_seasons",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "weeks",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/League/get-league-weeks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_weeks",
+    "returnsSchema": "native/tbf/weeks",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/League/get-standings-table",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      }
+    ],
+    "parser": "parse_tbf_standings",
+    "returnsSchema": "native/tbf/standings",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/get-all-matches-for-filter",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      },
+      {
+        "name": "week",
+        "queryKey": "week"
+      }
+    ],
+    "parser": "parse_tbf_schedule",
+    "returnsSchema": "native/tbf/schedule",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "daily_matches",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/get-daily-matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_date",
+        "queryKey": "match_date"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition"
+      }
+    ],
+    "parser": "parse_tbf_daily_matches",
+    "returnsSchema": "native/tbf/daily_matches",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "game_header",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/mac-header",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_game_header",
+    "returnsSchema": "native/tbf/game_header",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "game_players",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/mac-header",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_game_players",
+    "returnsSchema": "native/tbf/game_players",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/mac-istatistik",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_player_box",
+    "returnsSchema": "native/tbf/player_box",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/mac-istatistik",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_team_box",
+    "returnsSchema": "native/tbf/team_box",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/game-flow",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_pbp",
+    "returnsSchema": "native/tbf/pbp",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/shot-chart",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_shots",
+    "returnsSchema": "native/tbf/shots",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/mac-ozet",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_period_scores",
+    "returnsSchema": "native/tbf/period_scores",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "highlights",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/mac-ozet",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_highlights",
+    "returnsSchema": "native/tbf/highlights",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "game_leaders",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Match/mac-leader",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "match_id",
+        "queryKey": "match_id"
+      }
+    ],
+    "parser": "parse_tbf_game_leaders",
+    "returnsSchema": "native/tbf/game_leaders",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-player-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_players",
+    "returnsSchema": "native/tbf/players",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "player_career",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-player-detail-profile-and-career-info/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tbf_player_career",
+    "returnsSchema": "native/tbf/player_career",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Team/get-teams-by-leauge",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_teams",
+    "returnsSchema": "native/tbf/teams",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "team_player_stats",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Team/get-team-detail-statistic",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      },
+      {
+        "name": "team_process_id",
+        "queryKey": "team_process_id"
+      }
+    ],
+    "parser": "parse_tbf_team_player_stats",
+    "returnsSchema": "native/tbf/team_player_stats",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "team_games",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Team/get-team-detail-matches-by-season-and-league",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      },
+      {
+        "name": "team_process_id",
+        "queryKey": "team_process_id"
+      }
+    ],
+    "parser": "parse_tbf_team_games",
+    "returnsSchema": "native/tbf/team_games",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "team_roster",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Team/get-team-active-player-list-by-season-and-league",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      },
+      {
+        "name": "team_process_id",
+        "queryKey": "team_process_id"
+      }
+    ],
+    "parser": "parse_tbf_team_roster",
+    "returnsSchema": "native/tbf/team_roster",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "team_staff",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Team/get-team-detail-team-staff-by-season-and-league",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      },
+      {
+        "name": "team_process_id",
+        "queryKey": "team_process_id"
+      }
+    ],
+    "parser": "parse_tbf_team_staff",
+    "returnsSchema": "native/tbf/team_staff",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_points",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-point-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_points",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_assists",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-asist-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_assists",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_blocks",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-blok-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_blocks",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_rebounds",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-ribound-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_rebounds",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_steals",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-top-calma-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_steals",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_minutes",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-duration-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_minutes",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_threes",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-3Point-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_threes",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_turnovers",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-top-kaybi-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_turnovers",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "leaders_efficiency",
+    "flat": true,
+    "api": "tbf",
+    "host": "https://miniappapi.tbf.org.tr/webapi-service/api",
+    "scope": "universal",
+    "path": "/Player/get-mvp-leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "competition",
+        "queryKey": "competition",
+        "default": "bsl"
+      }
+    ],
+    "parser": "parse_tbf_leaders",
+    "returnsSchema": "native/tbf/leaders_efficiency",
+    "deprecated": "miniappapi.tbf.org.tr answers every request with HTTP 403 and a Cloudflare bot-challenge page ('Just a moment...'), probed 2026-12-15 from a residential IP for all 32 routes; the package does not solve bot challenges and TBF publishes no other API."
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/archiwum/{season}/terminarz",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_games",
+    "returnsSchema": "native/plk/games"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/archiwum/{season}/tabele",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_standings",
+    "returnsSchema": "native/plk/standings"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/archiwum/{season}/zawodnicy",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_players",
+    "returnsSchema": "native/plk/players"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/api/webpage/game/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_game",
+    "returnsSchema": "native/plk/game"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/api/webpage/game/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_box_players",
+    "returnsSchema": "native/plk/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/api/webpage/game/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_box_teams",
+    "returnsSchema": "native/plk/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/api/webpage/game/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_pbp",
+    "returnsSchema": "native/plk/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "plk",
+    "host": "https://plk.pl",
+    "scope": "universal",
+    "path": "/api/webpage/game/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_plk_shots",
+    "returnsSchema": "native/plk/shots"
+  },
+  {
+    "short": "stages",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/menetrend/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "hun"
+      }
+    ],
+    "parser": "parse_hunbasket_stages",
+    "returnsSchema": "native/hunbasket/stages"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/menetrend-teljes/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "hun"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage"
+      }
+    ],
+    "parser": "parse_hunbasket_schedule",
+    "returnsSchema": "native/hunbasket/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/tabella/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "hun"
+      },
+      {
+        "name": "stage",
+        "queryKey": "stage"
+      }
+    ],
+    "parser": "parse_hunbasket_standings",
+    "returnsSchema": "native/hunbasket/standings"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/merkozes/{season}/{game_code}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_hunbasket_game",
+    "returnsSchema": "native/hunbasket/game"
+  },
+  {
+    "short": "periods",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/merkozes/{season}/{game_code}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_hunbasket_periods",
+    "returnsSchema": "native/hunbasket/periods"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/merkozes/{season}/{game_code}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_hunbasket_box_players",
+    "returnsSchema": "native/hunbasket/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/merkozes/{season}/{game_code}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_hunbasket_box_teams",
+    "returnsSchema": "native/hunbasket/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/merkozes-esemenylista/{season}/{game_code}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_hunbasket_pbp",
+    "returnsSchema": "native/hunbasket/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/dobasterkep/{season}/{game_code}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "game_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_hunbasket_shots",
+    "returnsSchema": "native/hunbasket/shots"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/csapat/{season}/{team_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "hun"
+      }
+    ],
+    "parser": "parse_hunbasket_roster",
+    "returnsSchema": "native/hunbasket/roster"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/jatekos/{season}/{player_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "hun"
+      }
+    ],
+    "parser": "parse_hunbasket_player",
+    "returnsSchema": "native/hunbasket/player"
+  },
+  {
+    "short": "player_career",
+    "flat": true,
+    "api": "hunbasket",
+    "host": "https://hunbasket.hu",
+    "scope": "universal",
+    "path": "/jatekos/{season}/{player_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "hun"
+      }
+    ],
+    "parser": "parse_hunbasket_player_career",
+    "returnsSchema": "native/hunbasket/player_career"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "proa",
+    "host": "https://live.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/init/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_proa_game",
+    "returnsSchema": "native/proa/game"
+  },
+  {
+    "short": "periods",
+    "flat": true,
+    "api": "proa",
+    "host": "https://live.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/init/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_proa_periods",
+    "returnsSchema": "native/proa/periods"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "proa",
+    "host": "https://live.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/init/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_proa_box_players",
+    "returnsSchema": "native/proa/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "proa",
+    "host": "https://live.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/init/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_proa_box_teams",
+    "returnsSchema": "native/proa/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "proa",
+    "host": "https://live.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/init/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_proa_pbp",
+    "returnsSchema": "native/proa/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "proa",
+    "host": "https://live.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/init/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_proa_shots",
+    "returnsSchema": "native/proa/shots"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "proa",
+    "host": "https://www.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/spielplan/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_proa_schedule",
+    "returnsSchema": "native/proa/schedule"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "proa",
+    "host": "https://www.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/tabelle-proa/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_proa_standings",
+    "returnsSchema": "native/proa/standings"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "proa",
+    "host": "https://www.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/teams/kader/{team_id}/",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_proa_roster",
+    "returnsSchema": "native/proa/roster"
+  },
+  {
+    "short": "team_players",
+    "flat": true,
+    "api": "proa",
+    "host": "https://www.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/teams/kader/{team_id}/",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_proa_team_players",
+    "returnsSchema": "native/proa/team_players"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "proa",
+    "host": "https://www.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/teams/kader/spieler/{player_id}/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_proa_player",
+    "returnsSchema": "native/proa/player"
+  },
+  {
+    "short": "player_games",
+    "flat": true,
+    "api": "proa",
+    "host": "https://www.2basketballbundesliga.de",
+    "scope": "universal",
+    "path": "/teams/kader/spieler/{player_id}/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_proa_player_games",
+    "returnsSchema": "native/proa/player_games"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/match/{game_no}/{season}/Overview",
+    "pathParams": [
+      {
+        "name": "game_no"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_game",
+    "returnsSchema": "native/aba/game"
+  },
+  {
+    "short": "periods",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/match/{game_no}/{season}/Overview",
+    "pathParams": [
+      {
+        "name": "game_no"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_periods",
+    "returnsSchema": "native/aba/periods"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/match/{game_no}/{season}/Overview",
+    "pathParams": [
+      {
+        "name": "game_no"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_box_players",
+    "returnsSchema": "native/aba/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/match/{game_no}/{season}/Overview",
+    "pathParams": [
+      {
+        "name": "game_no"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_box_teams",
+    "returnsSchema": "native/aba/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/match/{game_no}/{season}/Overview",
+    "pathParams": [
+      {
+        "name": "game_no"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_pbp",
+    "returnsSchema": "native/aba/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/live-match/rezultati-1718/create_shooting_chart.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_no",
+        "queryKey": "game_no"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_shots",
+    "returnsSchema": "native/aba/shots"
+  },
+  {
+    "short": "score_flow",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/live-match/rezultati-1718/create_json.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_no",
+        "queryKey": "game_no"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_score_flow",
+    "returnsSchema": "native/aba/score_flow"
+  },
+  {
+    "short": "score_difference",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/live-match/rezultati-1718/create_scoredifference.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "game_no",
+        "queryKey": "game_no"
+      },
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_score_difference",
+    "returnsSchema": "native/aba/score_difference"
+  },
+  {
+    "short": "calendar",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/calendar/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_calendar",
+    "returnsSchema": "native/aba/calendar"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/standings/{season}/",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_standings",
+    "returnsSchema": "native/aba/standings"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/player/{player_id}/{season}/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_player",
+    "returnsSchema": "native/aba/player"
+  },
+  {
+    "short": "player_games",
+    "flat": true,
+    "api": "aba",
+    "host": "https://www.aba-liga.com",
+    "scope": "universal",
+    "path": "/player/{player_id}/{season}/",
+    "pathParams": [
+      {
+        "name": "player_id"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "league",
+        "queryKey": "league",
+        "default": "aba"
+      }
+    ],
+    "parser": "parse_aba_player_games",
+    "returnsSchema": "native/aba/player_games"
+  },
+  {
+    "short": "ui_strings",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/server-config",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_sportpress_ui_strings",
+    "returnsSchema": "native/sportpress/ui_strings"
+  },
+  {
+    "short": "club_seasons",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/competition-team/club/seasons",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "clubs[0]": 1,
+      "clubs[1]": 2
+    },
+    "parser": "parse_sportpress_club_seasons",
+    "returnsSchema": "native/sportpress/club_seasons"
+  },
+  {
+    "short": "referees",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/staff/list",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "title_id": 2
+    },
+    "parser": "parse_sportpress_referees",
+    "returnsSchema": "native/sportpress/referees"
+  },
+  {
+    "short": "phases",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/phase/season/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_phases",
+    "returnsSchema": "native/sportpress/phases"
+  },
+  {
+    "short": "competition_teams",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/competition-team/all",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      }
+    ],
+    "parser": "parse_sportpress_competition_teams",
+    "returnsSchema": "native/sportpress/competition_teams"
+  },
+  {
+    "short": "competition_staff",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/competition-team/all",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      }
+    ],
+    "parser": "parse_sportpress_competition_staff",
+    "returnsSchema": "native/sportpress/competition_staff"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/standings/competition/{competition_id}/phase/{phase_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      },
+      {
+        "name": "phase_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_standings",
+    "returnsSchema": "native/sportpress/standings"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/schedule/club/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "month",
+        "queryKey": "month",
+        "default": -1
+      },
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      }
+    ],
+    "fixedParams": {
+      "clubs[0]": 1,
+      "clubs[1]": 2
+    },
+    "parser": "parse_sportpress_schedule",
+    "returnsSchema": "native/sportpress/schedule"
+  },
+  {
+    "short": "game_slider",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/schedule/game-slider/{competition_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_slider",
+    "returnsSchema": "native/sportpress/game_slider"
+  },
+  {
+    "short": "team_rankings",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/competition-team/average-rankings/{competition_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      }
+    ],
+    "parser": "parse_sportpress_team_rankings",
+    "returnsSchema": "native/sportpress/team_rankings"
+  },
+  {
+    "short": "player_rankings",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/player/average-rankings/{competition_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "phase_id",
+        "queryKey": "phase_id"
+      },
+      {
+        "name": "limit",
+        "queryKey": "limit"
+      },
+      {
+        "name": "type",
+        "queryKey": "type"
+      }
+    ],
+    "parser": "parse_sportpress_player_rankings",
+    "returnsSchema": "native/sportpress/player_rankings"
+  },
+  {
+    "short": "season_roster",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/roster/season-players/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_season_roster",
+    "returnsSchema": "native/sportpress/season_roster"
+  },
+  {
+    "short": "nationality_codes",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/roster/season-nationality-codes/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_nationality_codes",
+    "returnsSchema": "native/sportpress/nationality_codes"
+  },
+  {
+    "short": "team_roster",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/roster/team-players/{competition_team_id}",
+    "pathParams": [
+      {
+        "name": "competition_team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_team_roster",
+    "returnsSchema": "native/sportpress/team_roster"
+  },
+  {
+    "short": "team_find",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/competition-team/find/{competition_team_id}",
+    "pathParams": [
+      {
+        "name": "competition_team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_team_find",
+    "returnsSchema": "native/sportpress/team_find"
+  },
+  {
+    "short": "team_player_averages",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/competition-team/player-averages/{competition_team_id}",
+    "pathParams": [
+      {
+        "name": "competition_team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_team_player_averages",
+    "returnsSchema": "native/sportpress/team_player_averages"
+  },
+  {
+    "short": "team_games",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/competition-team/statistics-by-game/total/{competition_team_id}",
+    "pathParams": [
+      {
+        "name": "competition_team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_team_games",
+    "returnsSchema": "native/sportpress/team_games"
+  },
+  {
+    "short": "roster_find",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/roster/find/{roster_id}",
+    "pathParams": [
+      {
+        "name": "roster_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_roster_find",
+    "returnsSchema": "native/sportpress/roster_find"
+  },
+  {
+    "short": "player_career",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/player/career-averages/{roster_id}",
+    "pathParams": [
+      {
+        "name": "roster_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_player_career",
+    "returnsSchema": "native/sportpress/player_career"
+  },
+  {
+    "short": "player_games",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/boxscore/player/season-games/{roster_id}",
+    "pathParams": [
+      {
+        "name": "roster_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_player_games",
+    "returnsSchema": "native/sportpress/player_games"
+  },
+  {
+    "short": "game_find",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/schedule/find/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_find",
+    "returnsSchema": "native/sportpress/game_find"
+  },
+  {
+    "short": "game_periods",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/schedule/find/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_periods",
+    "returnsSchema": "native/sportpress/game_periods"
+  },
+  {
+    "short": "game_overview",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/schedule/overview/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_overview",
+    "returnsSchema": "native/sportpress/game_overview"
+  },
+  {
+    "short": "game_top_performers",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/schedule/overview/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_top_performers",
+    "returnsSchema": "native/sportpress/game_top_performers"
+  },
+  {
+    "short": "game_leaders",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/schedule/overview/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_leaders",
+    "returnsSchema": "native/sportpress/game_leaders"
+  },
+  {
+    "short": "game_box",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/boxscore/game/{competition_id}/{game_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_box",
+    "returnsSchema": "native/sportpress/game_box"
+  },
+  {
+    "short": "game_team_box",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/boxscore/game/{competition_id}/{game_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_team_box",
+    "returnsSchema": "native/sportpress/game_team_box"
+  },
+  {
+    "short": "game_film",
+    "flat": true,
+    "api": "sportpress",
+    "host": "https://bnxt.sportpress.info/api/v1",
+    "scope": "universal",
+    "path": "/film/game/{competition_id}/{game_id}",
+    "pathParams": [
+      {
+        "name": "competition_id"
+      },
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportpress_game_film",
+    "returnsSchema": "native/sportpress/game_film"
+  },
+  {
+    "short": "athlete_career",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/statistics-v2/athlete/playerProfile_gameLog",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "athlete_uuid",
+        "queryKey": "playerUuid"
+      },
+      {
+        "name": "master_site_instance_id",
+        "queryKey": "masterSiteInstanceId"
+      }
+    ],
+    "parser": "parse_sportality_stats_info",
+    "returnsSchema": "native/sportality/athlete_career"
+  },
+  {
+    "short": "athlete_details",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/athlete-details/{athlete_uuid}",
+    "pathParams": [
+      {
+        "name": "athlete_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_athlete",
+    "returnsSchema": "native/sportality/athlete_details"
+  },
+  {
+    "short": "athlete_profile",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/statistics-v2/athlete/profile-page",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "athlete_uuid",
+        "queryKey": "playerUuid"
+      },
+      {
+        "name": "master_site_instance_id",
+        "queryKey": "masterSiteInstanceId"
+      }
+    ],
+    "parser": "parse_sportality_page",
+    "returnsSchema": "native/sportality/athlete_profile"
+  },
+  {
+    "short": "boxscore",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/boxscore/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_player_box",
+    "returnsSchema": "native/sportality/boxscore"
+  },
+  {
+    "short": "game_header",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/game-info/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_page",
+    "returnsSchema": "native/sportality/game_header"
+  },
+  {
+    "short": "game_overview",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/game-overview/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_page",
+    "returnsSchema": "native/sportality/game_overview"
+  },
+  {
+    "short": "game_summary",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/game-info/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_page",
+    "returnsSchema": "native/sportality/game_summary"
+  },
+  {
+    "short": "last_game_day",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/last-game-day",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_sportality_schedule",
+    "returnsSchema": "native/sportality/last_game_day"
+  },
+  {
+    "short": "layout_info",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/statistics-v2/layout-info",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_sportality_layout",
+    "returnsSchema": "native/sportality/layout_info"
+  },
+  {
+    "short": "next_game_day",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/next-game-day",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_sportality_schedule",
+    "returnsSchema": "native/sportality/next_game_day"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/play-by-play/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_pbp",
+    "returnsSchema": "native/sportality/pbp"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/player-stats/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_player_box",
+    "returnsSchema": "native/sportality/player_box"
+  },
+  {
+    "short": "player_h2h",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/statistics-v2/player-h2h-v2/{ssgt_uuid}/{home_team_uuid}/{away_team_uuid}",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      },
+      {
+        "name": "home_team_uuid"
+      },
+      {
+        "name": "away_team_uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "game_uuid",
+        "queryKey": "gameUuid"
+      }
+    ],
+    "parser": "parse_sportality_h2h",
+    "returnsSchema": "native/sportality/player_h2h"
+  },
+  {
+    "short": "post_game_team_stats",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/post-game-data/team-stats/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ssgt_uuid",
+        "queryKey": "ssgtUuid"
+      },
+      {
+        "name": "home_team_uuid",
+        "queryKey": "homeTeamUuid"
+      },
+      {
+        "name": "away_team_uuid",
+        "queryKey": "awayTeamUuid"
+      }
+    ],
+    "parser": "parse_sportality",
+    "returnsSchema": "native/sportality/post_game_team_stats"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/athletes/by-team-uuid/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_roster",
+    "returnsSchema": "native/sportality/roster"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/game-schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "parser": "parse_sportality_schedule",
+    "returnsSchema": "native/sportality/schedule"
+  },
+  {
+    "short": "season_filter",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/season-series-game-types-filter",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_sportality_filter",
+    "returnsSchema": "native/sportality/season_filter"
+  },
+  {
+    "short": "sites",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/all-sites/{ssgt_uuid}",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality",
+    "returnsSchema": "native/sportality/sites"
+  },
+  {
+    "short": "ssgt_provider",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/ssgt/{ssgt_uuid}/provider",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality",
+    "returnsSchema": "native/sportality/ssgt_provider"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/team-standings/{ssgt_uuid}",
+    "pathParams": [
+      {
+        "name": "ssgt_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_standings",
+    "returnsSchema": "native/sportality/standings"
+  },
+  {
+    "short": "stats_info",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/statistics-v2/stats-info/{module}",
+    "pathParams": [
+      {
+        "name": "module"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_type",
+        "queryKey": "gameType",
+        "default": "regular"
+      }
+    ],
+    "fixedParams": {
+      "count": 1000
+    },
+    "parser": "parse_sportality_stats_info",
+    "returnsSchema": "native/sportality/stats_info"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/teams/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_page",
+    "returnsSchema": "native/sportality/team"
+  },
+  {
+    "short": "team_played_games",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/played-games/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_schedule",
+    "returnsSchema": "native/sportality/team_played_games"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/gameday/team-stats/{game_uuid}",
+    "pathParams": [
+      {
+        "name": "game_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_team_stats",
+    "returnsSchema": "native/sportality/team_stats"
+  },
+  {
+    "short": "team_upcoming_games",
+    "flat": true,
+    "api": "sportality",
+    "host": "https://www.basketligaen.dk/api",
+    "scope": "universal",
+    "path": "/sports-v2/upcoming-games/{team_uuid}",
+    "pathParams": [
+      {
+        "name": "team_uuid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_sportality_schedule",
+    "returnsSchema": "native/sportality/team_upcoming_games"
+  },
+  {
+    "short": "leagues",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/leagues",
+    "pathParams": [],
+    "queryParams": [],
+    "fixedParams": {
+      "target": "play_schedule"
+    },
+    "parser": "parse_wjbl_leagues",
+    "returnsSchema": "native/wjbl/leagues"
+  },
+  {
+    "short": "game_months",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/play-schedule-months",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_wjbl_game_months",
+    "returnsSchema": "native/wjbl/game_months"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/play-schedules",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "game_month",
+        "queryKey": "game_month"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      }
+    ],
+    "parser": "parse_wjbl_schedule",
+    "returnsSchema": "native/wjbl/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/play-schedule/detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_game",
+    "returnsSchema": "native/wjbl/game"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/play-schedule/detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_period_scores",
+    "returnsSchema": "native/wjbl/period_scores"
+  },
+  {
+    "short": "game_info",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/play-schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_game_info",
+    "returnsSchema": "native/wjbl/game_info"
+  },
+  {
+    "short": "box_score",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/boxscore",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_box_score",
+    "returnsSchema": "native/wjbl/box_score"
+  },
+  {
+    "short": "team_box_score",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/boxscore",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_team_box_score",
+    "returnsSchema": "native/wjbl/team_box_score"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/pbp/play-by-play",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_pbp",
+    "returnsSchema": "native/wjbl/pbp"
+  },
+  {
+    "short": "team_period_stats",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/pbp/team-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_team_period_stats",
+    "returnsSchema": "native/wjbl/team_period_stats"
+  },
+  {
+    "short": "player_period_leaders",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/pbp/player-stats",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "play_schedule_id",
+        "queryKey": "play_schedule_id"
+      }
+    ],
+    "parser": "parse_wjbl_player_period_leaders",
+    "returnsSchema": "native/wjbl/player_period_leaders"
+  },
+  {
+    "short": "standing_seasons",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/seasons/standings",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_wjbl_standing_seasons",
+    "returnsSchema": "native/wjbl/standing_seasons"
+  },
+  {
+    "short": "team_standings",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/team-standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_ids",
+        "queryKey": "season_ids"
+      }
+    ],
+    "parser": "parse_wjbl_team_standings",
+    "returnsSchema": "native/wjbl/team_standings"
+  },
+  {
+    "short": "head_to_head",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/team-standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_ids",
+        "queryKey": "season_ids"
+      }
+    ],
+    "parser": "parse_wjbl_head_to_head",
+    "returnsSchema": "native/wjbl/head_to_head"
+  },
+  {
+    "short": "team_ranking",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/team-ranking",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season_ids",
+        "queryKey": "season_ids"
+      }
+    ],
+    "parser": "parse_wjbl_team_ranking",
+    "returnsSchema": "native/wjbl/team_ranking"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/teams/base",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_wjbl_teams",
+    "returnsSchema": "native/wjbl/teams"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/team/roster",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      }
+    ],
+    "parser": "parse_wjbl_roster",
+    "returnsSchema": "native/wjbl/roster"
+  },
+  {
+    "short": "staff",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/team/roster",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      }
+    ],
+    "parser": "parse_wjbl_staff",
+    "returnsSchema": "native/wjbl/staff"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "wjbl",
+    "host": "https://api.wjbl.01core.app/api",
+    "scope": "universal",
+    "path": "/player",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "player_id",
+        "queryKey": "player_id"
+      }
+    ],
+    "parser": "parse_wjbl_player",
+    "returnsSchema": "native/wjbl/player"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/season/list",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_kbl_seasons",
+    "returnsSchema": "native/kbl/seasons"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/common/teamList",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_kbl_teams",
+    "returnsSchema": "native/kbl/teams"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "from_date",
+        "queryKey": "fromDate"
+      },
+      {
+        "name": "to_date",
+        "queryKey": "toDate"
+      }
+    ],
+    "parser": "parse_kbl_schedule",
+    "returnsSchema": "native/kbl/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_game",
+    "returnsSchema": "native/kbl/game"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_period_scores",
+    "returnsSchema": "native/kbl/period_scores"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}/text-cast",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_pbp",
+    "returnsSchema": "native/kbl/pbp"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}/player-stat",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_player_box",
+    "returnsSchema": "native/kbl/player_box"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}/team-record",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_team_box",
+    "returnsSchema": "native/kbl/team_box"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}/match-chart",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_shots",
+    "returnsSchema": "native/kbl/shots"
+  },
+  {
+    "short": "score_track",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}/match-chart",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "shooters": 0
+    },
+    "parser": "parse_kbl_score_track",
+    "returnsSchema": "native/kbl/score_track"
+  },
+  {
+    "short": "game_leaders",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/match/{gmkey}/match-chart",
+    "pathParams": [
+      {
+        "name": "gmkey"
+      }
+    ],
+    "queryParams": [],
+    "fixedParams": {
+      "shooters": 0
+    },
+    "parser": "parse_kbl_game_leaders",
+    "returnsSchema": "native/kbl/game_leaders"
+  },
+  {
+    "short": "player_totals",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/leagues/{season}/stats/players",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "division",
+        "queryKey": "division",
+        "default": "kbl"
+      },
+      {
+        "name": "game_code",
+        "queryKey": "gameCode",
+        "default": "01"
+      }
+    ],
+    "parser": "parse_kbl_player_totals",
+    "returnsSchema": "native/kbl/player_totals"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/rank/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "division",
+        "queryKey": "division",
+        "default": "kbl"
+      },
+      {
+        "name": "game_code",
+        "queryKey": "gameCode",
+        "default": "01"
+      }
+    ],
+    "parser": "parse_kbl_standings",
+    "returnsSchema": "native/kbl/standings"
+  },
+  {
+    "short": "team_tracks",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/rank/{season}/team-tracks",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "division",
+        "queryKey": "division",
+        "default": "kbl"
+      },
+      {
+        "name": "game_code",
+        "queryKey": "gameCode",
+        "default": "01"
+      }
+    ],
+    "parser": "parse_kbl_team_tracks",
+    "returnsSchema": "native/kbl/team_tracks"
+  },
+  {
+    "short": "rounds",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/rank/{season}/team-tracks",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "division",
+        "queryKey": "division",
+        "default": "kbl"
+      },
+      {
+        "name": "game_code",
+        "queryKey": "gameCode",
+        "default": "01"
+      }
+    ],
+    "parser": "parse_kbl_rounds",
+    "returnsSchema": "native/kbl/rounds"
+  },
+  {
+    "short": "playoff_seeds",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/playoff/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_playoff_seeds",
+    "returnsSchema": "native/kbl/playoff_seeds"
+  },
+  {
+    "short": "playoff_series",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/playoff/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_playoff_series",
+    "returnsSchema": "native/kbl/playoff_series"
+  },
+  {
+    "short": "playoff_games",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/playoff/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_playoff_games",
+    "returnsSchema": "native/kbl/playoff_games"
+  },
+  {
+    "short": "round_mvps",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/round-mvp/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_kbl_round_mvps",
+    "returnsSchema": "native/kbl/round_mvps"
+  },
+  {
+    "short": "current_standings",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/rank/team",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_kbl_current_standings",
+    "returnsSchema": "native/kbl/current_standings"
+  },
+  {
+    "short": "season_leaders",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/league/season-leader",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_kbl_season_leaders",
+    "returnsSchema": "native/kbl/season_leaders"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "kbl",
+    "host": "https://api.kbl.or.kr",
+    "scope": "universal",
+    "path": "/players",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_kbl_players",
+    "returnsSchema": "native/kbl/players"
+  },
+  {
+    "short": "game_info",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_game_info",
+    "returnsSchema": "native/bleague/game_info"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_period_scores",
+    "returnsSchema": "native/bleague/period_scores"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_player_box",
+    "returnsSchema": "native/bleague/player_box"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_team_box",
+    "returnsSchema": "native/bleague/team_box"
+  },
+  {
+    "short": "team_summary",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_team_summary",
+    "returnsSchema": "native/bleague/team_summary"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_pbp",
+    "returnsSchema": "native/bleague/pbp"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_shots",
+    "returnsSchema": "native/bleague/shots"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_leaders",
+    "returnsSchema": "native/bleague/leaders"
+  },
+  {
+    "short": "score_track",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://b-league.s3.amazonaws.com/web_json",
+    "scope": "universal",
+    "path": "/contexts/{schedule_key}",
+    "pathParams": [
+      {
+        "name": "schedule_key"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_bleague_score_track",
+    "returnsSchema": "native/bleague/score_track"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://www.bleague.jp",
+    "scope": "universal",
+    "path": "/schedule/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tab",
+        "queryKey": "tab"
+      },
+      {
+        "name": "month",
+        "queryKey": "month"
+      },
+      {
+        "name": "day",
+        "queryKey": "day"
+      },
+      {
+        "name": "event",
+        "queryKey": "event"
+      }
+    ],
+    "parser": "parse_bleague_schedule",
+    "returnsSchema": "native/bleague/schedule"
+  },
+  {
+    "short": "schedule_clubs",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://www.bleague.jp",
+    "scope": "universal",
+    "path": "/schedule/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tab",
+        "queryKey": "tab"
+      },
+      {
+        "name": "month",
+        "queryKey": "month"
+      },
+      {
+        "name": "day",
+        "queryKey": "day"
+      },
+      {
+        "name": "event",
+        "queryKey": "event"
+      }
+    ],
+    "parser": "parse_bleague_schedule_clubs",
+    "returnsSchema": "native/bleague/schedule_clubs"
+  },
+  {
+    "short": "schedule_events",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://www.bleague.jp",
+    "scope": "universal",
+    "path": "/schedule/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tab",
+        "queryKey": "tab"
+      },
+      {
+        "name": "month",
+        "queryKey": "month"
+      },
+      {
+        "name": "day",
+        "queryKey": "day"
+      },
+      {
+        "name": "event",
+        "queryKey": "event"
+      }
+    ],
+    "parser": "parse_bleague_schedule_events",
+    "returnsSchema": "native/bleague/schedule_events"
+  },
+  {
+    "short": "schedule_days",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://www.bleague.jp",
+    "scope": "universal",
+    "path": "/schedule/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tab",
+        "queryKey": "tab"
+      },
+      {
+        "name": "month",
+        "queryKey": "month"
+      },
+      {
+        "name": "day",
+        "queryKey": "day"
+      },
+      {
+        "name": "event",
+        "queryKey": "event"
+      }
+    ],
+    "parser": "parse_bleague_schedule_days",
+    "returnsSchema": "native/bleague/schedule_days"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "bleague",
+    "host": "https://www.bleague.jp",
+    "scope": "universal",
+    "path": "/standings/",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "tab",
+        "queryKey": "tab"
+      }
+    ],
+    "parser": "parse_bleague_standings",
+    "returnsSchema": "native/bleague/standings"
+  },
+  {
+    "short": "health",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/health",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_easl_health",
+    "returnsSchema": "native/easl/health"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/metadata/seasons",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_easl_seasons",
+    "returnsSchema": "native/easl/seasons"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/matches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_easl_schedule",
+    "returnsSchema": "native/easl/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/matches/{fixture_id}",
+    "pathParams": [
+      {
+        "name": "fixture_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_game",
+    "returnsSchema": "native/easl/game"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/matches/{fixture_id}/boxscore",
+    "pathParams": [
+      {
+        "name": "fixture_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_player_box",
+    "returnsSchema": "native/easl/player_box"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/matches/{fixture_id}/playbyplay",
+    "pathParams": [
+      {
+        "name": "fixture_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_pbp",
+    "returnsSchema": "native/easl/pbp"
+  },
+  {
+    "short": "team_box",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/matches/{fixture_id}/teamstats",
+    "pathParams": [
+      {
+        "name": "fixture_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_team_box",
+    "returnsSchema": "native/easl/team_box"
+  },
+  {
+    "short": "team_box_by_period",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/matches/{fixture_id}/teamstats/by/period",
+    "pathParams": [
+      {
+        "name": "fixture_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_team_box_by_period",
+    "returnsSchema": "native/easl/team_box_by_period"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_easl_standings",
+    "returnsSchema": "native/easl/standings"
+  },
+  {
+    "short": "leaders",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/leaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_easl_leaders",
+    "returnsSchema": "native/easl/leaders"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/teams",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_easl_teams",
+    "returnsSchema": "native/easl/teams"
+  },
+  {
+    "short": "team",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/teams/{team_id}",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_team",
+    "returnsSchema": "native/easl/team"
+  },
+  {
+    "short": "team_schedule",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/teams/{team_id}/matches",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_easl_team_schedule",
+    "returnsSchema": "native/easl/team_schedule"
+  },
+  {
+    "short": "team_stats",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/teams/{team_id}/stats",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_easl_team_stats",
+    "returnsSchema": "native/easl/team_stats"
+  },
+  {
+    "short": "team_leaders",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/teams/{team_id}/leaders",
+    "pathParams": [
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_easl_team_leaders",
+    "returnsSchema": "native/easl/team_leaders"
+  },
+  {
+    "short": "players",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/players",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      }
+    ],
+    "parser": "parse_easl_players",
+    "returnsSchema": "native/easl/players"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/players/{player_id}",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_player",
+    "returnsSchema": "native/easl/player"
+  },
+  {
+    "short": "player_stats",
+    "flat": true,
+    "api": "easl",
+    "host": "https://easl.joshricha.com/api/v1",
+    "scope": "universal",
+    "path": "/players/{player_id}/stats",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_easl_player_stats",
+    "returnsSchema": "native/easl/player_stats"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/seasons",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_tpbl_seasons",
+    "returnsSchema": "native/tpbl/seasons"
+  },
+  {
+    "short": "divisions",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/events/{season}/divisions",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_divisions",
+    "returnsSchema": "native/tpbl/divisions"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/events/{season}/teams",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_teams",
+    "returnsSchema": "native/tpbl/teams"
+  },
+  {
+    "short": "games",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/seasons/{season}/games",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "team_id"
+      },
+      {
+        "name": "verify",
+        "queryKey": "verify"
+      }
+    ],
+    "parser": "parse_tpbl_games",
+    "returnsSchema": "native/tpbl/games"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/divisions/{division_id}/games/standings",
+    "pathParams": [
+      {
+        "name": "division_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_standings",
+    "returnsSchema": "native/tpbl/standings"
+  },
+  {
+    "short": "standings_against",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/divisions/{division_id}/games/standings",
+    "pathParams": [
+      {
+        "name": "division_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_standings_against",
+    "returnsSchema": "native/tpbl/standings_against"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_game",
+    "returnsSchema": "native/tpbl/game"
+  },
+  {
+    "short": "referees",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_referees",
+    "returnsSchema": "native/tpbl/referees"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/games/{game_id}/stats",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_box_players",
+    "returnsSchema": "native/tpbl/box_players"
+  },
+  {
+    "short": "box_player_periods",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/games/{game_id}/stats",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_box_player_periods",
+    "returnsSchema": "native/tpbl/box_player_periods"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/games/{game_id}/stats",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_box_teams",
+    "returnsSchema": "native/tpbl/box_teams"
+  },
+  {
+    "short": "box_team_periods",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/games/{game_id}/stats",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_box_team_periods",
+    "returnsSchema": "native/tpbl/box_team_periods"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/games/{game_id}/broadcasts",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_pbp",
+    "returnsSchema": "native/tpbl/pbp"
+  },
+  {
+    "short": "roster",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/divisions/{division_id}/teams/{team_id}/players",
+    "pathParams": [
+      {
+        "name": "division_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_roster",
+    "returnsSchema": "native/tpbl/roster"
+  },
+  {
+    "short": "team_shots",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/divisions/{division_id}/teams/{team_id}/shooting-spots",
+    "pathParams": [
+      {
+        "name": "division_id"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "rounds",
+        "queryKey": "rounds"
+      }
+    ],
+    "parser": "parse_tpbl_team_shots",
+    "returnsSchema": "native/tpbl/team_shots"
+  },
+  {
+    "short": "player_shots",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/divisions/{division_id}/players/{player_id}/shooting-spots",
+    "pathParams": [
+      {
+        "name": "division_id"
+      },
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_tpbl_player_shots",
+    "returnsSchema": "native/tpbl/player_shots"
+  },
+  {
+    "short": "player_games",
+    "flat": true,
+    "api": "tpbl",
+    "host": "https://api.tpbl.basketball/api",
+    "scope": "universal",
+    "path": "/players/{player_id}/games/stats",
+    "pathParams": [
+      {
+        "name": "player_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "division_id",
+        "queryKey": "division_id"
+      }
+    ],
+    "parser": "parse_tpbl_player_games",
+    "returnsSchema": "native/tpbl/player_games"
+  },
+  {
+    "short": "schedule",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/schedule/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stage",
+        "queryKey": "stage",
+        "default": "regular-season"
+      }
+    ],
+    "parser": "parse_pleague_schedule",
+    "returnsSchema": "native/pleague/schedule"
+  },
+  {
+    "short": "game",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/game/{gid}",
+    "pathParams": [
+      {
+        "name": "gid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pleague_game",
+    "returnsSchema": "native/pleague/game"
+  },
+  {
+    "short": "periods",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/game/{gid}",
+    "pathParams": [
+      {
+        "name": "gid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pleague_periods",
+    "returnsSchema": "native/pleague/periods"
+  },
+  {
+    "short": "officials",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/game/{gid}",
+    "pathParams": [
+      {
+        "name": "gid"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pleague_officials",
+    "returnsSchema": "native/pleague/officials"
+  },
+  {
+    "short": "box_players",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/api/boxscore.preciser.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_box_players",
+    "returnsSchema": "native/pleague/box_players"
+  },
+  {
+    "short": "box_teams",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/api/boxscore.preciser.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_box_teams",
+    "returnsSchema": "native/pleague/box_teams"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/api/playbyplay.php",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_pbp",
+    "returnsSchema": "native/pleague/pbp"
+  },
+  {
+    "short": "standings",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/standings/{season}",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pleague_standings",
+    "returnsSchema": "native/pleague/standings"
+  },
+  {
+    "short": "stat_player",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/stat-player/{season}/{stage_sn}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "stage_sn"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pleague_stat_player",
+    "returnsSchema": "native/pleague/stat_player"
+  },
+  {
+    "short": "player",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/player/{player_page_id}",
+    "pathParams": [
+      {
+        "name": "player_page_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pleague_player",
+    "returnsSchema": "native/pleague/player"
+  },
+  {
+    "short": "player_seasons",
+    "flat": true,
+    "api": "pleague",
+    "host": "https://pleagueofficial.com",
+    "scope": "universal",
+    "path": "/player/{player_page_id}",
+    "pathParams": [
+      {
+        "name": "player_page_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_pleague_player_seasons",
+    "returnsSchema": "native/pleague/player_seasons"
+  },
+  {
+    "short": "shots",
+    "flat": true,
+    "api": "pleague_preciser",
+    "host": "https://api.preciser.io",
+    "scope": "universal",
+    "path": "/v1/chart-data/id/{uuid}",
+    "pathParams": [
+      {
+        "name": "uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_preciser_shots",
+    "returnsSchema": "native/pleague_preciser/shots"
+  },
+  {
+    "short": "summary_teams",
+    "flat": true,
+    "api": "pleague_preciser",
+    "host": "https://api.preciser.io",
+    "scope": "universal",
+    "path": "/post/game/summary/o/plg/gameId/{uuid}",
+    "pathParams": [
+      {
+        "name": "uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_preciser_summary_teams",
+    "returnsSchema": "native/pleague_preciser/summary_teams"
+  },
+  {
+    "short": "score_log",
+    "flat": true,
+    "api": "pleague_preciser",
+    "host": "https://api.preciser.io",
+    "scope": "universal",
+    "path": "/post/game/summary/o/plg/gameId/{uuid}",
+    "pathParams": [
+      {
+        "name": "uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_preciser_score_log",
+    "returnsSchema": "native/pleague_preciser/score_log"
+  },
+  {
+    "short": "lead_flow",
+    "flat": true,
+    "api": "pleague_preciser",
+    "host": "https://api.preciser.io",
+    "scope": "universal",
+    "path": "/post/game/summary/o/plg/gameId/{uuid}",
+    "pathParams": [
+      {
+        "name": "uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_preciser_lead_flow",
+    "returnsSchema": "native/pleague_preciser/lead_flow"
+  },
+  {
+    "short": "win_probability",
+    "flat": true,
+    "api": "pleague_preciser",
+    "host": "https://api.preciser.io",
+    "scope": "universal",
+    "path": "/post/game/summary/o/plg/gameId/{uuid}",
+    "pathParams": [
+      {
+        "name": "uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_preciser_win_probability",
+    "returnsSchema": "native/pleague_preciser/win_probability"
+  },
+  {
+    "short": "rotation",
+    "flat": true,
+    "api": "pleague_preciser",
+    "host": "https://api.preciser.io",
+    "scope": "universal",
+    "path": "/game/rotation/chart/o/plg/gameId/{uuid}",
+    "pathParams": [
+      {
+        "name": "uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_preciser_rotation",
+    "returnsSchema": "native/pleague_preciser/rotation"
+  },
+  {
+    "short": "injury",
+    "flat": true,
+    "api": "pleague_preciser",
+    "host": "https://api.preciser.io",
+    "scope": "universal",
+    "path": "/game/injury/list/o/plg/gameId/{uuid}",
+    "pathParams": [
+      {
+        "name": "uuid"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "gid",
+        "queryKey": "gid"
+      }
+    ],
+    "parser": "parse_pleague_preciser_injury",
+    "returnsSchema": "native/pleague_preciser/injury"
+  },
+  {
+    "short": "seasons",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/com-code-tables/getSeason",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cba_seasons",
+    "returnsSchema": "native/cba/seasons"
+  },
+  {
+    "short": "match_types",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/com-code-tables/getMatchType",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cba_match_types",
+    "returnsSchema": "native/cba/match_types"
+  },
+  {
+    "short": "team_options",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/com-code-tables/getTeam",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "fixedParams": {
+      "type": 2
+    },
+    "parser": "parse_cba_team_options",
+    "returnsSchema": "native/cba/team_options"
+  },
+  {
+    "short": "teams",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/teams/teamList",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_cba_teams",
+    "returnsSchema": "native/cba/teams"
+  },
+  {
+    "short": "schedule_month",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/schedules/month",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "month",
+        "queryKey": "month"
+      }
+    ],
+    "parser": "parse_cba_schedule_month",
+    "returnsSchema": "native/cba/schedule_month"
+  },
+  {
+    "short": "schedule_day",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/schedules/day",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "day",
+        "queryKey": "day"
+      }
+    ],
+    "fixedParams": {
+      "auto": 0
+    },
+    "parser": "parse_cba_schedule_day",
+    "returnsSchema": "native/cba/schedule_day"
+  },
+  {
+    "short": "game_info",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-match-datas/getMatchDataReport/baseInfo/{schedule_id}",
+    "pathParams": [
+      {
+        "name": "schedule_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cba_game_info",
+    "returnsSchema": "native/cba/game_info"
+  },
+  {
+    "short": "player_box",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/player-match-datas/data-count",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "scheduleId"
+      }
+    ],
+    "parser": "parse_cba_player_box",
+    "returnsSchema": "native/cba/player_box"
+  },
+  {
+    "short": "period_scores",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/schedule-quarters/getQuarterInfo",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "scheduleId"
+      }
+    ],
+    "parser": "parse_cba_period_scores",
+    "returnsSchema": "native/cba/period_scores"
+  },
+  {
+    "short": "game_team_shots",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-match-datas/schedule-shoot-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "scheduleId"
+      }
+    ],
+    "parser": "parse_cba_game_team_shots",
+    "returnsSchema": "native/cba/game_team_shots"
+  },
+  {
+    "short": "player_advanced",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/player-match-datas/advance-count",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "scheduleId"
+      }
+    ],
+    "parser": "parse_cba_player_advanced",
+    "returnsSchema": "native/cba/player_advanced"
+  },
+  {
+    "short": "player_extras",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/player-match-datas/schedule-other-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "scheduleId"
+      }
+    ],
+    "parser": "parse_cba_player_extras",
+    "returnsSchema": "native/cba/player_extras"
+  },
+  {
+    "short": "game_team_four",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/teams/schedule-four-elements",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "scheduleId"
+      }
+    ],
+    "parser": "parse_cba_game_team_four",
+    "returnsSchema": "native/cba/game_team_four"
+  },
+  {
+    "short": "best_player",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-match-datas/getMatchDataReport/bestPlayer/{schedule_id}",
+    "pathParams": [
+      {
+        "name": "schedule_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cba_best_player",
+    "returnsSchema": "native/cba/best_player"
+  },
+  {
+    "short": "best_stats",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-match-datas/getMatchDataReport/bestDataQuota/{schedule_id}",
+    "pathParams": [
+      {
+        "name": "schedule_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cba_best_stats",
+    "returnsSchema": "native/cba/best_stats"
+  },
+  {
+    "short": "rosters",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/schedules/getPlayersByScheduleId/{schedule_id}",
+    "pathParams": [
+      {
+        "name": "schedule_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cba_rosters",
+    "returnsSchema": "native/cba/rosters"
+  },
+  {
+    "short": "report_status",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-match-datas/getMatchDataReportStatues/{schedule_id}",
+    "pathParams": [
+      {
+        "name": "schedule_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_cba_report_status",
+    "returnsSchema": "native/cba/report_status"
+  },
+  {
+    "short": "pbp",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/schedule-eventses/filterPage",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "schedule_id",
+        "queryKey": "scheduleId"
+      },
+      {
+        "name": "quarter_num",
+        "queryKey": "quarterNum"
+      }
+    ],
+    "fixedParams": {
+      "startNum": 0
+    },
+    "parser": "parse_cba_pbp",
+    "returnsSchema": "native/cba/pbp"
+  },
+  {
+    "short": "team_counts",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-count/season",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ],
+    "parser": "parse_cba_team_counts",
+    "returnsSchema": "native/cba/team_counts"
+  },
+  {
+    "short": "team_basic",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/teams/basic-data",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "targetId"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      },
+      {
+        "name": "statistical_dimension",
+        "queryKey": "statisticalDimension",
+        "default": 1
+      },
+      {
+        "name": "self_or_other",
+        "queryKey": "selfOrOther",
+        "default": 1
+      }
+    ],
+    "parser": "parse_cba_team_basic",
+    "returnsSchema": "native/cba/team_basic"
+  },
+  {
+    "short": "team_four",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/teams/four-elements",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "targetId"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      }
+    ],
+    "parser": "parse_cba_team_four",
+    "returnsSchema": "native/cba/team_four"
+  },
+  {
+    "short": "team_overview",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-match-datas/team-entirety-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      },
+      {
+        "name": "page_number",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_cba_team_overview",
+    "returnsSchema": "native/cba/team_overview"
+  },
+  {
+    "short": "team_shots",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/team-match-datas/team-shoot-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      },
+      {
+        "name": "page_number",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_cba_team_shots",
+    "returnsSchema": "native/cba/team_shots"
+  },
+  {
+    "short": "player_base",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/player-base-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      },
+      {
+        "name": "count_ranger",
+        "queryKey": "countRanger",
+        "default": 1
+      },
+      {
+        "name": "player_ranger",
+        "queryKey": "playerRanger",
+        "default": 1
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "page_number",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_cba_player_base",
+    "returnsSchema": "native/cba/player_base"
+  },
+  {
+    "short": "player_offensive",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/player-offensive-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      },
+      {
+        "name": "count_ranger",
+        "queryKey": "countRanger",
+        "default": 1
+      },
+      {
+        "name": "player_ranger",
+        "queryKey": "playerRanger",
+        "default": 1
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "sort",
+        "queryKey": "sort",
+        "default": 3
+      },
+      {
+        "name": "rank",
+        "queryKey": "rank",
+        "default": 1
+      },
+      {
+        "name": "page_number",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_cba_player_offensive",
+    "returnsSchema": "native/cba/player_offensive"
+  },
+  {
+    "short": "player_defensive",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/player-defensive-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      },
+      {
+        "name": "count_ranger",
+        "queryKey": "countRanger",
+        "default": 1
+      },
+      {
+        "name": "player_ranger",
+        "queryKey": "playerRanger",
+        "default": 1
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "sort",
+        "queryKey": "sort",
+        "default": 3
+      },
+      {
+        "name": "rank",
+        "queryKey": "rank",
+        "default": 1
+      },
+      {
+        "name": "page_number",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_cba_player_defensive",
+    "returnsSchema": "native/cba/player_defensive"
+  },
+  {
+    "short": "player_shots",
+    "flat": true,
+    "api": "cba",
+    "host": "https://data-server.cbaleague.com/api",
+    "scope": "universal",
+    "path": "/player-shoot-list",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "match_type_id",
+        "queryKey": "matchTypeId",
+        "default": 1
+      },
+      {
+        "name": "count_ranger",
+        "queryKey": "countRanger",
+        "default": 1
+      },
+      {
+        "name": "player_ranger",
+        "queryKey": "playerRanger",
+        "default": 1
+      },
+      {
+        "name": "team_id",
+        "queryKey": "teamId"
+      },
+      {
+        "name": "sort",
+        "queryKey": "sort",
+        "default": 3
+      },
+      {
+        "name": "rank",
+        "queryKey": "rank",
+        "default": 1
+      },
+      {
+        "name": "page_number",
+        "queryKey": "pageNumber",
+        "default": 1
+      },
+      {
+        "name": "page_size",
+        "queryKey": "pageSize",
+        "default": 100
+      }
+    ],
+    "parser": "parse_cba_player_shots",
+    "returnsSchema": "native/cba/player_shots"
   }
 ];

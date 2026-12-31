@@ -233,3 +233,5 @@ export function kzs_player_stats(player_id: unknown, season: unknown, kwargs: un
   return raw;
 }
 $.sig(kzs_player_stats, "player_id,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"kzs_competition": ["competition_id"], "kzs_phases": ["competition_id"], "kzs_rounds": ["competition_id"], "kzs_player_leaderboard": ["competition_id"], "kzs_team_leaderboard": ["competition_id"], "kzs_matches": ["competition_id"], "kzs_match": ["match_id"], "kzs_period_scores": ["match_id"], "kzs_pbp": ["match_id"], "kzs_pbp_players": ["match_id"], "kzs_box_score": ["match_id"], "kzs_team_box_score": ["match_id"], "kzs_score_changes": ["match_id"], "kzs_standings": ["competition_id"], "kzs_playing_days": ["competition_id"], "kzs_teams": ["competition_id"], "kzs_team": ["team_id"], "kzs_team_general": ["team_id", "competition_id"], "kzs_roster": ["team_id", "competition_id"], "kzs_player": ["player_id"], "kzs_player_stats": ["player_id", "season"]};

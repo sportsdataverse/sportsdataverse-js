@@ -29,3 +29,5 @@ export function football_data_league_season(season: unknown, div: unknown, kwarg
   return raw;
 }
 $.sig(football_data_league_season, "season,div,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"football_data_extra_league": ["country"], "football_data_league_season": ["season", "div"]};

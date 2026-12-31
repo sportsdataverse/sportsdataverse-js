@@ -65,3 +65,5 @@ export function pleague_preciser_injury(uuid: unknown, gid: unknown = null, kwar
   return raw;
 }
 $.sig(pleague_preciser_injury, "uuid,gid,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"pleague_preciser_shots": ["uuid"], "pleague_preciser_summary_teams": ["uuid"], "pleague_preciser_score_log": ["uuid"], "pleague_preciser_lead_flow": ["uuid"], "pleague_preciser_win_probability": ["uuid"], "pleague_preciser_rotation": ["uuid"], "pleague_preciser_injury": ["uuid"]};

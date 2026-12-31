@@ -1,0 +1,98 @@
+/**
+ * One call of a family translated from sportsdataverse-py: this package's parameter object in, the
+ * decoded body or this package's row objects out, and its error classes for Python's.
+ */
+import { InvalidParameterError, SdvError, redactSecrets } from '../core/errors.js';
+import { idColumnsToStrings } from '../core/int64.js';
+import type { WrapperDef } from '../core/types.js';
+import { type Fn, Kw, PyException, PySet, ValueError, callf, entries, isDict, list, sigOf, str, typeName } from './core.js';
+import { DateOnly, DateTime, Time } from './datetime.js';
+import { drive } from './http.js';
+import { json } from './lib.js';
+import { DataFrame } from './polars.js';
+
+export interface PyFamily {
+  /** The generated request functions, by Python name. */
+  calls: Record<string, unknown>;
+  parsers: Record<string, unknown>;
+}
+
+/** A Python value as plain JSON-like data: tuples and sets as arrays, dates as ISO text. */
+export function plain(v: unknown): unknown {
+  if (v === undefined) return null;
+  if (typeof v === 'bigint') return v.toString();
+  if (v === null || typeof v !== 'object') return v;
+  if (Array.isArray(v) || v instanceof PySet) return Array.from(v as Iterable<unknown>, plain);
+  if (v instanceof DateTime) return iso(v);
+  if (v instanceof DateOnly || v instanceof Time) return v.isoformat();
+  if (isDict(v)) return Object.fromEntries(Array.from(entries(v), ([k, x]) => [str(k), plain(x)]));
+  if (v instanceof DataFrame) return rows(v);
+  if (typeof (v as Record<string, unknown>).__len__ === 'function') return list(v).map(plain);
+  return v;
+}
+/** An instant in UTC ends in `Z`; a wall-clock time without a zone has none. */
+function iso(d: DateTime): string {
+  const s = d.isoformat();
+  return d.tzinfo && d.offset() === 0 ? s.replace(/\+00:00$/, 'Z') : s;
+}
+/** A frame as row objects: ids that are whole numbers as text, a nested value as JSON text. */
+export function rows(f: DataFrame): Record<string, unknown>[] {
+  const cols = [...f.cols.values()];
+  const out: Record<string, unknown>[] = Array.from({ length: f.height }, () => ({}));
+  for (const c of cols)
+    c.values.forEach((v, i) => {
+      out[i][c.name] = Array.isArray(v) || isDict(v) ? json.dumps(plain(v)) : typeof v === 'bigint' ? v : plain(v);
+    });
+  return idColumnsToStrings(out);
+}
+/** What a parser returned: rows, or one table of rows per name. */
+function tables(parsed: unknown): Record<string, unknown>[] | Record<string, Record<string, unknown>[]> {
+  if (parsed instanceof DataFrame) return rows(parsed);
+  return Object.fromEntries(Array.from(entries(parsed), ([k, f]) => [str(k), rows(f as DataFrame)]));
+}
+function translated(e: unknown, name: string): unknown {
+  if (e instanceof SdvError || !(e instanceof PyException)) return e;
+  const text = redactSecrets(`${name}: ${str(e)}`);
+  if (e instanceof ValueError) return new InvalidParameterError(text, { url: '', cause: e });
+  return new SdvError(redactSecrets(`${name}: ${typeName(e)}: ${str(e)}`), { cause: e });
+}
+const snake = (s: string): string => s.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+/** Not arguments of the endpoint: what this package reads itself. */
+const CONTROLS = new Set(['parsed', 'section', 'headers']);
+
+export async function callPy(family: PyFamily, def: WrapperDef, params: Record<string, unknown>): Promise<unknown> {
+  const name = def.publicName ?? `${def.api as string}_${def.short}`;
+  const fn = family.calls[name] as Fn;
+  const own = new Set(((sigOf(fn) as string).split(',')).filter((n) => !n.startsWith('*')));
+  const args: Record<string, unknown> = {};
+  const query: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(params)) {
+    if (CONTROLS.has(k) || v === undefined) continue;
+    const n = own.has(k) ? k : snake(k);
+    if (own.has(n)) args[n] = v;
+    else query[k] = v; // sent as it is, like every other family's extra parameters
+  }
+  for (const p of (family.calls.$required as Record<string, string[]>)[name] ?? []) if (args[p] === undefined || args[p] === null) throw new InvalidParameterError(`${name}: missing required parameter '${p}'`, { url: '' });
+  if (Object.keys(query).length) args.params = query;
+  if (params.headers) args.headers = params.headers;
+  let raw: unknown;
+  try {
+    raw = await drive(def.api as string, () => callf(fn, [], new Kw(args)));
+  } catch (e) {
+    throw translated(e, name);
+  }
+  if (!params.parsed) return plain(raw);
+  return parsePy(family, def, raw, params.section as string | undefined);
+}
+/** The family's own parser on a body; `section` picks one table of several. */
+export function parsePy(family: PyFamily, def: WrapperDef, raw: unknown, section?: string): unknown {
+  let out: ReturnType<typeof tables>;
+  try {
+    out = tables(callf(family.parsers[def.parser as string], [raw]));
+  } catch (e) {
+    throw translated(e, def.parser as string);
+  }
+  if (section === undefined || Array.isArray(out)) return out;
+  if (!(section in out)) throw new InvalidParameterError(`${def.parser as string}: unknown section '${section}'. Choose one of ${JSON.stringify(Object.keys(out))}.`, { url: '' });
+  return out[section];
+}

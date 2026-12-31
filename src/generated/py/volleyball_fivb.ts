@@ -62,3 +62,5 @@ export function fivb_beach_matches(tournament_id: unknown, kwargs: unknown = $.d
   return raw;
 }
 $.sig(fivb_beach_matches, "tournament_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"fivb_volleyball_tournaments": ["season"], "fivb_beach_tournaments": ["season"], "fivb_beach_matches": ["tournament_id"]};

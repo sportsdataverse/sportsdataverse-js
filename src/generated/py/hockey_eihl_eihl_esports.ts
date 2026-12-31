@@ -91,3 +91,5 @@ export function eihl_shots(match_id: unknown, kwargs: unknown = $.dict_()): unkn
   return raw;
 }
 $.sig(eihl_shots, "match_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"eihl_schedule": ["season"], "eihl_team_player_stats": ["season", "team_id"], "eihl_top_scorers": ["season"], "eihl_game_info": ["match_id"], "eihl_pbp": ["match_id"], "eihl_player_box": ["match_id", "team_id"], "eihl_goalie_box": ["match_id"], "eihl_standings": ["season"], "eihl_shots": ["match_id"]};

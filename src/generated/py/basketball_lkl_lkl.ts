@@ -128,3 +128,5 @@ export function lkl_standings(season: unknown, kwargs: unknown = $.dict_()): unk
   return raw;
 }
 $.sig(lkl_standings, "season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"lkl_game_info": ["game_id"], "lkl_game_players": ["game_id"], "lkl_player_box": ["game_id"], "lkl_team_box": ["game_id"], "lkl_period_scores": ["game_id"], "lkl_summary": ["game_id"], "lkl_game_score": ["game_id"], "lkl_game_stats": ["game_id"], "lkl_lead_chart": ["game_id"], "lkl_leaders": ["game_id"], "lkl_pbp": ["game_id"], "lkl_shots": ["game_id"], "lkl_results": ["season"], "lkl_standings": ["season"]};

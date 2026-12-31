@@ -227,3 +227,5 @@ export function liiga_player_stats(season_from: unknown, season_to: unknown, tou
   return raw;
 }
 $.sig(liiga_player_stats, "season_from,season_to,tournament,data_type,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"liiga_game": ["season", "game_id"], "liiga_game_goals": ["season", "game_id"], "liiga_game_penalties": ["season", "game_id"], "liiga_game_shootout": ["season", "game_id"], "liiga_game_lineups": ["season", "game_id"], "liiga_game_players_stats": ["season", "game_id"], "liiga_game_stats": ["season", "game_id"], "liiga_game_team_stats": ["season", "game_id"], "liiga_shotmap": ["season", "game_id"], "liiga_team_stats": ["data_type"], "liiga_player": ["player_id"], "liiga_player_career": ["player_id"], "liiga_player_game_log": ["player_id", "season"], "liiga_player_stats": ["season_from", "season_to", "tournament"]};

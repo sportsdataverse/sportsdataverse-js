@@ -56,3 +56,5 @@ export function ibba_segev_pbp(game_id: unknown, kwargs: unknown = $.dict_()): u
   return raw;
 }
 $.sig(ibba_segev_pbp, "game_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"ibba_segev_game_info": ["game_id"], "ibba_segev_rosters": ["game_id"], "ibba_segev_player_box": ["game_id"], "ibba_segev_team_box": ["game_id"], "ibba_segev_period_scores": ["game_id"], "ibba_segev_pbp": ["game_id"]};

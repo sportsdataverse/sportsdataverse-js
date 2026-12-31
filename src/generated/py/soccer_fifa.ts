@@ -83,3 +83,5 @@ export function fifa_teams_search(name: unknown = null, language: unknown = null
   return raw;
 }
 $.sig(fifa_teams_search, "name,language,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"fifa_competition": ["id_competition"], "fifa_team": ["id_team"]};

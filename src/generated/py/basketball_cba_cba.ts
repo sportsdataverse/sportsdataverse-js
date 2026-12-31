@@ -245,3 +245,5 @@ export function cba_player_shots(season: unknown, match_type_id: unknown = 1, co
   return raw;
 }
 $.sig(cba_player_shots, "season,match_type_id,count_ranger,player_ranger,team_id,sort,rank,page_number,page_size,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"cba_team_options": ["season"], "cba_schedule_month": ["year", "month"], "cba_schedule_day": ["day"], "cba_game_info": ["schedule_id"], "cba_player_box": ["schedule_id"], "cba_period_scores": ["schedule_id"], "cba_game_team_shots": ["schedule_id"], "cba_player_advanced": ["schedule_id"], "cba_player_extras": ["schedule_id"], "cba_game_team_four": ["schedule_id"], "cba_best_player": ["schedule_id"], "cba_best_stats": ["schedule_id"], "cba_rosters": ["schedule_id"], "cba_report_status": ["schedule_id"], "cba_pbp": ["schedule_id"], "cba_team_counts": ["season"], "cba_team_basic": ["team_id"], "cba_team_four": ["team_id"], "cba_team_overview": ["team_id"], "cba_team_shots": ["team_id"], "cba_player_base": ["season"], "cba_player_offensive": ["season"], "cba_player_defensive": ["season"], "cba_player_shots": ["season"]};

@@ -82,3 +82,5 @@ export function elh_shots(match_id: unknown, kwargs: unknown = $.dict_()): unkno
   return raw;
 }
 $.sig(elh_shots, "match_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"elh_events": ["match_id"], "elh_pbp": ["season", "match_id"], "elh_pbp_goals": ["season", "match_id"], "elh_pbp_latest": ["season", "match_id"], "elh_pbp_mobile": ["season", "match_id"], "elh_scoreboard": ["date"], "elh_shots": ["match_id"]};

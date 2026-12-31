@@ -5,60 +5,252 @@
 // surface from this `api -> module` map instead of makeFlatModule(defs).
 
 import type { WrapperFn } from "../../core/types.js";
+import * as abaFlat from "./aba.js";
+import * as acbFlat from "./acb.js";
+import * as aflFlat from "./afl.js";
 import * as asaFlat from "./asa.js";
+import * as atriumFlat from "./atrium.js";
+import * as auslFlat from "./ausl.js";
 import * as bartWbbFlat from "./bart_wbb.js";
+import * as bleagueFlat from "./bleague.js";
+import * as boxerbookFlat from "./boxerbook.js";
+import * as cbaFlat from "./cba.js";
 import * as cbsFlat from "./cbs.js";
+import * as ceblFlat from "./cebl.js";
+import * as championDataFlat from "./champion_data.js";
+import * as cibacopaFlat from "./cibacopa.js";
+import * as cricsheetFlat from "./cricsheet.js";
+import * as delEsportsFlat from "./del_esports.js";
+import * as dpworldFlat from "./dpworld.js";
+import * as easlFlat from "./easl.js";
+import * as eihlEsportsFlat from "./eihl_esports.js";
+import * as elhFlat from "./elh.js";
+import * as espnContentFlat from "./espn_content.js";
+import * as espnFantasyFlat from "./espn_fantasy.js";
+import * as euroleagueFlat from "./euroleague.js";
+import * as f1Flat from "./f1.js";
+import * as febFlat from "./feb.js";
+import * as fibaGamepageFlat from "./fiba_gamepage.js";
+import * as fibaGdapFlat from "./fiba_gdap.js";
+import * as fifaFlat from "./fifa.js";
+import * as fivbFlat from "./fivb.js";
+import * as fleaflickerFlat from "./fleaflicker.js";
+import * as footballDataFlat from "./football_data.js";
 import * as foxFlat from "./fox.js";
+import * as geniusFlat from "./genius.js";
+import * as haFlat from "./ha.js";
 import * as hockeytechFlat from "./hockeytech.js";
+import * as hunbasketFlat from "./hunbasket.js";
+import * as ibbaFlat from "./ibba.js";
+import * as ibbaSegevFlat from "./ibba_segev.js";
+import * as icehlEsportsFlat from "./icehl_esports.js";
+import * as indycarFlat from "./indycar.js";
+import * as kalshiFlat from "./kalshi.js";
+import * as kblFlat from "./kbl.js";
 import * as kenpomFlat from "./kenpom.js";
+import * as khlRestFlat from "./khl_rest.js";
+import * as khlWebcasterFlat from "./khl_webcaster.js";
+import * as klsFlat from "./kls.js";
+import * as kzsFlat from "./kzs.js";
+import * as laliganacionalFlat from "./laliganacional.js";
+import * as legabasketFlat from "./legabasket.js";
+import * as letFlat from "./let.js";
+import * as liigaFlat from "./liiga.js";
+import * as lklFlat from "./lkl.js";
+import * as lnpFlat from "./lnp.js";
+import * as lovbFlat from "./lovb.js";
+import * as lpgaFlat from "./lpga.js";
+import * as magnusFlat from "./magnus.js";
+import * as metalEsportsFlat from "./metal_esports.js";
+import * as mflFlat from "./mfl.js";
 import * as mlbFlat from "./mlb.js";
 import * as mlbStatcastFlat from "./mlb_statcast.js";
 import * as mlsApiFlat from "./mls_api.js";
+import * as mlvFlat from "./mlv.js";
+import * as motogpFlat from "./motogp.js";
+import * as nascarFlat from "./nascar.js";
+import * as nationalleagueFlat from "./nationalleague.js";
 import * as nbaStatsFlat from "./nba_stats.js";
+import * as nbaglStatsFlat from "./nbagl_stats.js";
+import * as nblRosettaFlat from "./nbl_rosetta.js";
+import * as ncaaGqlFlat from "./ncaa_gql.js";
 import * as nflApiFlat from "./nfl_api.js";
+import * as nflNgsTrendsFlat from "./nfl_ngs_trends.js";
 import * as nflProFlat from "./nfl_pro.js";
 import * as nhlApiWebFlat from "./nhl_api_web.js";
 import * as nhlEdgeFlat from "./nhl_edge.js";
 import * as nhlRecordsFlat from "./nhl_records.js";
 import * as nhlStatsRestFlat from "./nhl_stats_rest.js";
+import * as nllFlat from "./nll.js";
+import * as nrlFlat from "./nrl.js";
 import * as nwslApiFlat from "./nwsl_api.js";
 import * as oddsApiFlat from "./odds_api.js";
 import * as on3Flat from "./on3.js";
+import * as openBoxingFlat from "./open_boxing.js";
+import * as openf1Flat from "./openf1.js";
+import * as openligadbFlat from "./openligadb.js";
 import * as pffApiFlat from "./pff_api.js";
+import * as pgatourFlat from "./pgatour.js";
+import * as pleagueFlat from "./pleague.js";
+import * as pleaguePreciserFlat from "./pleague_preciser.js";
+import * as plkFlat from "./plk.js";
+import * as pllFlat from "./pll.js";
+import * as polymarketFlat from "./polymarket.js";
+import * as proaFlat from "./proa.js";
 import * as recruitingFlat from "./recruiting.js";
+import * as scbFlat from "./scb.js";
+import * as shlFlat from "./shl.js";
+import * as sihfApiWebFlat from "./sihf_api_web.js";
+import * as sleeperFlat from "./sleeper.js";
+import * as sportalityFlat from "./sportality.js";
+import * as sportpressFlat from "./sportpress.js";
 import * as sports247Flat from "./sports247.js";
 import * as sports247SitePagesFlat from "./sports247_site_pages.js";
+import * as squiggleFlat from "./squiggle.js";
+import * as sumoFlat from "./sumo.js";
+import * as tbfFlat from "./tbf.js";
+import * as thesportsdbFlat from "./thesportsdb.js";
 import * as torvikFlat from "./torvik.js";
+import * as tpblFlat from "./tpbl.js";
+import * as uefaFlat from "./uefa.js";
+import * as ufaFlat from "./ufa.js";
+import * as ufcFlat from "./ufc.js";
+import * as unrivaledFlat from "./unrivaled.js";
+import * as vhlFlat from "./vhl.js";
+import * as vtbInfobasketFlat from "./vtb_infobasket.js";
+import * as vtbLeagueFlat from "./vtb_league.js";
+import * as wagrFlat from "./wagr.js";
+import * as wjblFlat from "./wjbl.js";
 import * as wnbaStatsFlat from "./wnba_stats.js";
+import * as worldAquaticsFlat from "./world_aquatics.js";
+import * as worldRugbyFlat from "./world_rugby.js";
+import * as wpblFlat from "./wpbl.js";
+import * as wtaFlat from "./wta.js";
 import * as yahooFlat from "./yahoo.js";
 import * as yahooScoresFlat from "./yahoo_scores.js";
 
 export const WRITTEN_FLAT: Record<string, Record<string, WrapperFn>> = {
+  aba: abaFlat,
+  acb: acbFlat,
+  afl: aflFlat,
   asa: asaFlat,
+  atrium: atriumFlat,
+  ausl: auslFlat,
   bart_wbb: bartWbbFlat,
+  bleague: bleagueFlat,
+  boxerbook: boxerbookFlat,
+  cba: cbaFlat,
   cbs: cbsFlat,
+  cebl: ceblFlat,
+  champion_data: championDataFlat,
+  cibacopa: cibacopaFlat,
+  cricsheet: cricsheetFlat,
+  del_esports: delEsportsFlat,
+  dpworld: dpworldFlat,
+  easl: easlFlat,
+  eihl_esports: eihlEsportsFlat,
+  elh: elhFlat,
+  espn_content: espnContentFlat,
+  espn_fantasy: espnFantasyFlat,
+  euroleague: euroleagueFlat,
+  f1: f1Flat,
+  feb: febFlat,
+  fiba_gamepage: fibaGamepageFlat,
+  fiba_gdap: fibaGdapFlat,
+  fifa: fifaFlat,
+  fivb: fivbFlat,
+  fleaflicker: fleaflickerFlat,
+  football_data: footballDataFlat,
   fox: foxFlat,
+  genius: geniusFlat,
+  ha: haFlat,
   hockeytech: hockeytechFlat,
+  hunbasket: hunbasketFlat,
+  ibba: ibbaFlat,
+  ibba_segev: ibbaSegevFlat,
+  icehl_esports: icehlEsportsFlat,
+  indycar: indycarFlat,
+  kalshi: kalshiFlat,
+  kbl: kblFlat,
   kenpom: kenpomFlat,
+  khl_rest: khlRestFlat,
+  khl_webcaster: khlWebcasterFlat,
+  kls: klsFlat,
+  kzs: kzsFlat,
+  laliganacional: laliganacionalFlat,
+  legabasket: legabasketFlat,
+  let: letFlat,
+  liiga: liigaFlat,
+  lkl: lklFlat,
+  lnp: lnpFlat,
+  lovb: lovbFlat,
+  lpga: lpgaFlat,
+  magnus: magnusFlat,
+  metal_esports: metalEsportsFlat,
+  mfl: mflFlat,
   mlb: mlbFlat,
   mlb_statcast: mlbStatcastFlat,
   mls_api: mlsApiFlat,
+  mlv: mlvFlat,
+  motogp: motogpFlat,
+  nascar: nascarFlat,
+  nationalleague: nationalleagueFlat,
   nba_stats: nbaStatsFlat,
+  nbagl_stats: nbaglStatsFlat,
+  nbl_rosetta: nblRosettaFlat,
+  ncaa_gql: ncaaGqlFlat,
   nfl_api: nflApiFlat,
+  nfl_ngs_trends: nflNgsTrendsFlat,
   nfl_pro: nflProFlat,
   nhl_api_web: nhlApiWebFlat,
   nhl_edge: nhlEdgeFlat,
   nhl_records: nhlRecordsFlat,
   nhl_stats_rest: nhlStatsRestFlat,
+  nll: nllFlat,
+  nrl: nrlFlat,
   nwsl_api: nwslApiFlat,
   odds_api: oddsApiFlat,
   on3: on3Flat,
+  open_boxing: openBoxingFlat,
+  openf1: openf1Flat,
+  openligadb: openligadbFlat,
   pff_api: pffApiFlat,
+  pgatour: pgatourFlat,
+  pleague: pleagueFlat,
+  pleague_preciser: pleaguePreciserFlat,
+  plk: plkFlat,
+  pll: pllFlat,
+  polymarket: polymarketFlat,
+  proa: proaFlat,
   recruiting: recruitingFlat,
+  scb: scbFlat,
+  shl: shlFlat,
+  sihf_api_web: sihfApiWebFlat,
+  sleeper: sleeperFlat,
+  sportality: sportalityFlat,
+  sportpress: sportpressFlat,
   sports247: sports247Flat,
   sports247_site_pages: sports247SitePagesFlat,
+  squiggle: squiggleFlat,
+  sumo: sumoFlat,
+  tbf: tbfFlat,
+  thesportsdb: thesportsdbFlat,
   torvik: torvikFlat,
+  tpbl: tpblFlat,
+  uefa: uefaFlat,
+  ufa: ufaFlat,
+  ufc: ufcFlat,
+  unrivaled: unrivaledFlat,
+  vhl: vhlFlat,
+  vtb_infobasket: vtbInfobasketFlat,
+  vtb_league: vtbLeagueFlat,
+  wagr: wagrFlat,
+  wjbl: wjblFlat,
   wnba_stats: wnbaStatsFlat,
+  world_aquatics: worldAquaticsFlat,
+  world_rugby: worldRugbyFlat,
+  wpbl: wpblFlat,
+  wta: wtaFlat,
   yahoo: yahooFlat,
   yahoo_scores: yahooScoresFlat,
 };

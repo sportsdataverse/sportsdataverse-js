@@ -212,3 +212,5 @@ export function pll_wll_schedule(year: unknown, kwargs: unknown = $.dict_()): un
   return raw;
 }
 $.sig(pll_wll_schedule, "year,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"pll_schedule": ["year"], "pll_game": ["event_slug"], "pll_play_by_play": ["event_slug"], "pll_player_box": ["event_slug"], "pll_team_box": ["event_slug"], "pll_game_insights": ["event_slug"], "pll_standings": ["year"], "pll_team_stats": ["team_slug"], "pll_team_roster": ["team_slug"], "pll_career_leaders": ["stats"], "pll_player": ["player_slug"], "pll_player_seasons": ["player_slug"], "pll_wll_schedule": ["year"]};

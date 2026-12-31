@@ -110,3 +110,5 @@ export function lpga_player(profile: unknown, tour: unknown = "lpga", kwargs: un
   return raw;
 }
 $.sig(lpga_player, "profile,tour,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"lpga_schedule": ["season"], "lpga_results": ["tournament_code"], "lpga_scorecard": ["tournament_id", "entry_id"], "lpga_round_stats": ["tournament_id", "entry_id"], "lpga_tournament_info": ["tournament_code", "season"], "lpga_past_winners": ["tournament_code"], "lpga_stat_tournaments": ["season"], "lpga_stat_tables": ["section"], "lpga_stats": ["season", "table_id"], "lpga_player_seasons": ["player_id"], "lpga_player_results": ["player_id", "season"], "lpga_player": ["profile"]};

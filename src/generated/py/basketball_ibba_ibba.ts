@@ -146,3 +146,5 @@ export function ibba_games_by_team(team_uid: unknown, season: unknown, kwargs: u
   return raw;
 }
 $.sig(ibba_games_by_team, "team_uid,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"ibba_configuration": ["season"], "ibba_boards": ["season"], "ibba_boards_ex": ["team_uid", "season"], "ibba_teams": ["season"], "ibba_team": ["team_id", "team_uid", "season"], "ibba_players": ["team_id", "team_uid", "season"], "ibba_player": ["player_id", "season"], "ibba_coaches": ["team_id", "team_uid", "season"], "ibba_box_score": ["game_id", "season"], "ibba_player_stats": ["player_id", "season"], "ibba_leaders": ["stat_type", "season"], "ibba_team_stats": ["team_id", "season"], "ibba_games": ["season"], "ibba_games_ex": ["team_uid", "season"], "ibba_games_by_team": ["team_uid", "season"]};

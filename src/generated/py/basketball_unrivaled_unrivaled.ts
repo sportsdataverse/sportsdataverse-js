@@ -83,3 +83,5 @@ export function unrivaled_player_games(player: unknown, season: unknown = null, 
   return raw;
 }
 $.sig(unrivaled_player_games, "player,season,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"unrivaled_box_score": ["game_id"], "unrivaled_play_by_play": ["game_id"], "unrivaled_game_summary": ["game_id"], "unrivaled_player_games": ["player"]};

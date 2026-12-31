@@ -137,3 +137,5 @@ export function sleeper_winners_bracket(league_id: unknown, kwargs: unknown = $.
   return raw;
 }
 $.sig(sleeper_winners_bracket, "league_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"sleeper_draft": ["draft_id"], "sleeper_draft_picks": ["draft_id"], "sleeper_drafts": ["league_id"], "sleeper_league": ["league_id"], "sleeper_matchups": ["league_id", "week"], "sleeper_rosters": ["league_id"], "sleeper_traded_picks": ["league_id"], "sleeper_transactions": ["league_id", "week"], "sleeper_user": ["username"], "sleeper_user_leagues": ["user_id", "season"], "sleeper_users": ["league_id"], "sleeper_winners_bracket": ["league_id"]};

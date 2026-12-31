@@ -1,11 +1,11 @@
 {
   "_generated": "tools/codegen/generate.mjs (tools/codegen/sources.mjs) — do not edit by hand",
   "totals": {
-    "sources": 23,
+    "sources": 111,
     "espnShorts": 148,
     "espnLeagues": 52,
-    "flatWrappers": 1081,
-    "flatFamilies": 27,
+    "flatWrappers": 2483,
+    "flatFamilies": 123,
     "loaders": 618
   },
   "sources": [
@@ -150,6 +150,36 @@
       },
       "docsPath": "/docs/nba/reference/native",
       "note": "NBA, G League and Summer League by `league_id`; TLS-impersonating transport, residential IP."
+    },
+    {
+      "id": "nbagl_stats",
+      "label": "stats.nba.com (G League)",
+      "host": "stats.nba.com",
+      "families": [
+        {
+          "api": "nbagl_stats",
+          "label": "NBA G League Stats API (stats.nba.com)",
+          "host": "stats.nba.com",
+          "count": 94,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "nbagl"
+      ],
+      "namespaces": [
+        "nbagl"
+      ],
+      "wrapperCount": 94,
+      "auth": "impersonation",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 9474,
+        "total": 9657
+      },
+      "docsPath": "/docs/nbagl/reference/native",
+      "note": "Same transport as stats.nba.com."
     },
     {
       "id": "wnba_stats",
@@ -769,6 +799,2506 @@
         "total": 298
       },
       "docsPath": "/docs/nwsl/reference/native"
+    },
+    {
+      "id": "sleeper",
+      "label": "Sleeper fantasy API",
+      "host": "api.sleeper.app",
+      "families": [
+        {
+          "api": "sleeper",
+          "label": "Sleeper fantasy API",
+          "host": "api.sleeper.app",
+          "count": 15,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "nfl"
+      ],
+      "namespaces": [
+        "nfl"
+      ],
+      "wrapperCount": 15,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 486,
+        "total": 546
+      },
+      "docsPath": "/docs/nfl/reference/native"
+    },
+    {
+      "id": "espn_fantasy",
+      "label": "ESPN Fantasy (public leagues)",
+      "host": "lm-api-reads.fantasy.espn.com",
+      "families": [
+        {
+          "api": "espn_fantasy",
+          "label": "ESPN Fantasy (public leagues)",
+          "host": "lm-api-reads.fantasy.espn.com",
+          "count": 16,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "espn_fantasy"
+      ],
+      "wrapperCount": 16,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 210,
+        "total": 210
+      },
+      "docsPath": "/docs/reference/espn_fantasy"
+    },
+    {
+      "id": "myfantasyleague",
+      "label": "MyFantasyLeague API",
+      "host": "api.myfantasyleague.com",
+      "families": [
+        {
+          "api": "mfl",
+          "label": "MyFantasyLeague API",
+          "host": "api.myfantasyleague.com",
+          "count": 33,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "mfl"
+      ],
+      "wrapperCount": 33,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 272,
+        "total": 272
+      },
+      "docsPath": "/docs/reference/mfl",
+      "note": "None for public leagues (no harvesting of leagues or users)."
+    },
+    {
+      "id": "fleaflicker",
+      "label": "Fleaflicker API",
+      "host": "www.fleaflicker.com",
+      "families": [
+        {
+          "api": "fleaflicker",
+          "label": "Fleaflicker API",
+          "host": "www.fleaflicker.com",
+          "count": 13,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "fleaflicker"
+      ],
+      "wrapperCount": 13,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 192,
+        "total": 192
+      },
+      "docsPath": "/docs/reference/fleaflicker"
+    },
+    {
+      "id": "nfl_com",
+      "label": "NFL.com Shield API",
+      "host": "api.nfl.com",
+      "families": [
+        {
+          "api": "nfl_ngs_trends",
+          "label": "NFL.com Shield API",
+          "host": "api.nfl.com",
+          "count": 13,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "nfl"
+      ],
+      "namespaces": [
+        "nfl"
+      ],
+      "wrapperCount": 13,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 283,
+        "total": 283
+      },
+      "docsPath": "/docs/nfl/reference/native",
+      "note": "WEB_DESKTOP bearer token."
+    },
+    {
+      "id": "uefa",
+      "label": "UEFA",
+      "host": "comp.uefa.com",
+      "families": [
+        {
+          "api": "uefa",
+          "label": "UEFA",
+          "host": "comp.uefa.com",
+          "count": 7,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "soccer"
+      ],
+      "namespaces": [
+        "soccer"
+      ],
+      "wrapperCount": 7,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 876,
+        "total": 886
+      },
+      "docsPath": "/docs/soccer/reference/native"
+    },
+    {
+      "id": "fifa",
+      "label": "FIFA",
+      "host": "api.fifa.com",
+      "families": [
+        {
+          "api": "fifa",
+          "label": "FIFA",
+          "host": "api.fifa.com",
+          "count": 9,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "soccer"
+      ],
+      "namespaces": [
+        "soccer"
+      ],
+      "wrapperCount": 9,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 352,
+        "total": 352
+      },
+      "docsPath": "/docs/soccer/reference/native"
+    },
+    {
+      "id": "openligadb",
+      "label": "OpenLigaDB",
+      "host": "api.openligadb.de",
+      "families": [
+        {
+          "api": "openligadb",
+          "label": "OpenLigaDB",
+          "host": "api.openligadb.de",
+          "count": 11,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "soccer"
+      ],
+      "namespaces": [
+        "soccer"
+      ],
+      "wrapperCount": 11,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 131,
+        "total": 141
+      },
+      "docsPath": "/docs/soccer/reference/native"
+    },
+    {
+      "id": "football_data",
+      "label": "Football-Data.co.uk",
+      "host": "www.football-data.co.uk",
+      "families": [
+        {
+          "api": "football_data",
+          "label": "Football-Data.co.uk",
+          "host": "www.football-data.co.uk",
+          "count": 3,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "soccer"
+      ],
+      "namespaces": [
+        "soccer"
+      ],
+      "wrapperCount": 3,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 241,
+        "total": 251
+      },
+      "docsPath": "/docs/soccer/reference/native",
+      "note": "CSV archive."
+    },
+    {
+      "id": "jolpica",
+      "label": "Jolpica F1 API (Ergast-compatible)",
+      "host": "api.jolpi.ca",
+      "families": [
+        {
+          "api": "f1",
+          "label": "Jolpica F1 API (Ergast-compatible)",
+          "host": "api.jolpi.ca",
+          "count": 15,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "f1"
+      ],
+      "wrapperCount": 15,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 246,
+        "total": 246
+      },
+      "docsPath": "/docs/reference/f1",
+      "note": "CC BY-NC-SA 4.0; 4 req/s burst, 500 req/hour."
+    },
+    {
+      "id": "polymarket",
+      "label": "Polymarket",
+      "host": "gamma-api.polymarket.com",
+      "families": [
+        {
+          "api": "polymarket",
+          "label": "Polymarket",
+          "host": "gamma-api.polymarket.com",
+          "count": 14,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "odds"
+      ],
+      "wrapperCount": 14,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 350,
+        "total": 472
+      },
+      "docsPath": "/docs/reference/odds",
+      "note": "Read-only Gamma metadata, CLOB order-book and Polymarket US gateway routes."
+    },
+    {
+      "id": "kalshi",
+      "label": "Kalshi",
+      "host": "api.elections.kalshi.com",
+      "families": [
+        {
+          "api": "kalshi",
+          "label": "Kalshi",
+          "host": "api.elections.kalshi.com",
+          "count": 9,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "odds"
+      ],
+      "wrapperCount": 9,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 139,
+        "total": 157
+      },
+      "docsPath": "/docs/reference/odds",
+      "note": "Keyless Trade API v2 market-data routes."
+    },
+    {
+      "id": "thesportsdb",
+      "label": "TheSportsDB",
+      "host": "www.thesportsdb.com",
+      "families": [
+        {
+          "api": "thesportsdb",
+          "label": "TheSportsDB",
+          "host": "www.thesportsdb.com",
+          "count": 12,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "thesportsdb"
+      ],
+      "wrapperCount": 12,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 459,
+        "total": 486
+      },
+      "docsPath": "/docs/reference/thesportsdb",
+      "note": "Free test key by default; THESPORTSDB_API_KEY for your own."
+    },
+    {
+      "id": "espn_content",
+      "label": "ESPN content API",
+      "host": "content.core.api.espn.com",
+      "families": [
+        {
+          "api": "espn_content",
+          "label": "ESPN content API",
+          "host": "content.core.api.espn.com",
+          "count": 3,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "espn_content"
+      ],
+      "wrapperCount": 3,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 103,
+        "total": 105
+      },
+      "docsPath": "/docs/reference/espn_content"
+    },
+    {
+      "id": "euroleague",
+      "label": "EuroLeague Competition Engine",
+      "host": "api-live.euroleague.net",
+      "families": [
+        {
+          "api": "euroleague",
+          "label": "EuroLeague Competition Engine",
+          "host": "api-live.euroleague.net",
+          "count": 15,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "euroleague"
+      ],
+      "wrapperCount": 15,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 644,
+        "total": 644
+      },
+      "docsPath": "/docs/reference/euroleague"
+    },
+    {
+      "id": "genius_livestats",
+      "label": "Genius Sports LiveStats",
+      "host": "fibalivestats.dcd.shared.geniussports.com",
+      "families": [
+        {
+          "api": "genius",
+          "label": "Genius Sports LiveStats",
+          "host": "fibalivestats.dcd.shared.geniussports.com",
+          "count": 11,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "genius"
+      ],
+      "wrapperCount": 11,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 252,
+        "total": 252
+      },
+      "docsPath": "/docs/reference/genius"
+    },
+    {
+      "id": "atrium_embed",
+      "label": "Sportradar Atrium embed API",
+      "host": "embed-api.eui.connect.sportradar.com",
+      "families": [
+        {
+          "api": "atrium",
+          "label": "Sportradar Atrium embed API",
+          "host": "embed-api.eui.connect.sportradar.com",
+          "count": 22,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "atrium"
+      ],
+      "wrapperCount": 22,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 505,
+        "total": 505
+      },
+      "docsPath": "/docs/reference/atrium"
+    },
+    {
+      "id": "fiba",
+      "label": "FIBA digital API and game pages",
+      "host": "digital-api.fiba.basketball, www.fiba.basketball",
+      "families": [
+        {
+          "api": "fiba_gdap",
+          "label": "FIBA digital API and game pages",
+          "host": "digital-api.fiba.basketball",
+          "count": 31,
+          "ownership": "vendored"
+        },
+        {
+          "api": "fiba_gamepage",
+          "label": "FIBA digital API and game pages",
+          "host": "www.fiba.basketball",
+          "count": 6,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "fiba"
+      ],
+      "namespaces": [
+        "fiba"
+      ],
+      "wrapperCount": 37,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 1156,
+        "total": 1156
+      },
+      "docsPath": "/docs/fiba/reference/native"
+    },
+    {
+      "id": "nbl_rosetta",
+      "label": "NBL Rosetta proxy (NBL, WNBL, NBL1)",
+      "host": "prod.rosetta.nbl.com.au",
+      "families": [
+        {
+          "api": "nbl_rosetta",
+          "label": "NBL Rosetta proxy (NBL, WNBL, NBL1)",
+          "host": "prod.rosetta.nbl.com.au",
+          "count": 22,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "nbl"
+      ],
+      "namespaces": [
+        "nbl"
+      ],
+      "wrapperCount": 22,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 927,
+        "total": 927
+      },
+      "docsPath": "/docs/nbl/reference/native"
+    },
+    {
+      "id": "feb",
+      "label": "Spanish FEB LiveStats + baloncestoenvivo",
+      "host": "intrafeb.feb.es",
+      "families": [
+        {
+          "api": "feb",
+          "label": "Spanish FEB LiveStats + baloncestoenvivo",
+          "host": "intrafeb.feb.es",
+          "count": 11,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "feb"
+      ],
+      "wrapperCount": 11,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 233,
+        "total": 233
+      },
+      "docsPath": "/docs/reference/feb"
+    },
+    {
+      "id": "laliganacional",
+      "label": "Liga Nacional and Liga Femenina (Argentina)",
+      "host": "www.laliganacional.com.ar",
+      "families": [
+        {
+          "api": "laliganacional",
+          "label": "Liga Nacional and Liga Femenina (Argentina)",
+          "host": "www.laliganacional.com.ar",
+          "count": 11,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "laliganacional"
+      ],
+      "wrapperCount": 11,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 155,
+        "total": 155
+      },
+      "docsPath": "/docs/reference/laliganacional"
+    },
+    {
+      "id": "cibacopa",
+      "label": "CIBACOPA (Mexico, Pacific coast)",
+      "host": "cibacopa.mx",
+      "families": [
+        {
+          "api": "cibacopa",
+          "label": "CIBACOPA (Mexico, Pacific coast)",
+          "host": "cibacopa.mx",
+          "count": 4,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "cibacopa"
+      ],
+      "wrapperCount": 4,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 44,
+        "total": 44
+      },
+      "docsPath": "/docs/reference/cibacopa"
+    },
+    {
+      "id": "cebl",
+      "label": "CEBL stats API",
+      "host": "api.data.cebl.ca",
+      "families": [
+        {
+          "api": "cebl",
+          "label": "CEBL stats API",
+          "host": "api.data.cebl.ca",
+          "count": 12,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "cebl"
+      ],
+      "wrapperCount": 12,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 260,
+        "total": 260
+      },
+      "docsPath": "/docs/reference/cebl"
+    },
+    {
+      "id": "pgatour",
+      "label": "PGA TOUR GraphQL API",
+      "host": "orchestrator.pgatour.com",
+      "families": [
+        {
+          "api": "pgatour",
+          "label": "PGA TOUR GraphQL API",
+          "host": "orchestrator.pgatour.com",
+          "count": 26,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "golf"
+      ],
+      "namespaces": [
+        "golf"
+      ],
+      "wrapperCount": 26,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 365,
+        "total": 365
+      },
+      "docsPath": "/docs/golf/reference/native",
+      "note": "Public frontend key (read from pgatour.com on first use; $PGA_API_KEY to supply one)."
+    },
+    {
+      "id": "pll",
+      "label": "Premier Lacrosse League stats API",
+      "host": "stats.premierlacrosseleague.com",
+      "families": [
+        {
+          "api": "pll",
+          "label": "Premier Lacrosse League stats API",
+          "host": "stats.premierlacrosseleague.com",
+          "count": 19,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "lacrosse"
+      ],
+      "namespaces": [
+        "lacrosse"
+      ],
+      "wrapperCount": 19,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 702,
+        "total": 702
+      },
+      "docsPath": "/docs/lacrosse/reference/native",
+      "note": "No key; the proxy answers only the stats site's own Referer, which the runtime sends."
+    },
+    {
+      "id": "nascar",
+      "label": "NASCAR results files",
+      "host": "cf.nascar.com",
+      "families": [
+        {
+          "api": "nascar",
+          "label": "NASCAR results files",
+          "host": "cf.nascar.com",
+          "count": 17,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "racing"
+      ],
+      "namespaces": [
+        "racing"
+      ],
+      "wrapperCount": 17,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 341,
+        "total": 341
+      },
+      "docsPath": "/docs/racing/reference/native",
+      "note": "Undocumented files behind nascar.com."
+    },
+    {
+      "id": "indycar",
+      "label": "IndyCar results",
+      "host": "www.indycar.com",
+      "families": [
+        {
+          "api": "indycar",
+          "label": "IndyCar results",
+          "host": "www.indycar.com",
+          "count": 6,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "racing"
+      ],
+      "namespaces": [
+        "racing"
+      ],
+      "wrapperCount": 6,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 71,
+        "total": 71
+      },
+      "docsPath": "/docs/racing/reference/native",
+      "note": "Undocumented routes behind indycar.com."
+    },
+    {
+      "id": "motogp",
+      "label": "MotoGP results API",
+      "host": "api.motogp.pulselive.com",
+      "families": [
+        {
+          "api": "motogp",
+          "label": "MotoGP results API",
+          "host": "api.motogp.pulselive.com",
+          "count": 9,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "racing"
+      ],
+      "namespaces": [
+        "racing"
+      ],
+      "wrapperCount": 9,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 123,
+        "total": 123
+      },
+      "docsPath": "/docs/racing/reference/native",
+      "note": "Undocumented API behind motogp.com."
+    },
+    {
+      "id": "openf1",
+      "label": "OpenF1 API",
+      "host": "api.openf1.org",
+      "families": [
+        {
+          "api": "openf1",
+          "label": "OpenF1 API",
+          "host": "api.openf1.org",
+          "count": 18,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "f1"
+      ],
+      "wrapperCount": 18,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 172,
+        "total": 172
+      },
+      "docsPath": "/docs/reference/f1",
+      "note": "None for sessions that are over (CC BY-NC-SA 4.0: credit, no commercial use)."
+    },
+    {
+      "id": "ufc",
+      "label": "UFC event statistics files",
+      "host": "d29dxerjsp82wz.cloudfront.net",
+      "families": [
+        {
+          "api": "ufc",
+          "label": "UFC event statistics files",
+          "host": "d29dxerjsp82wz.cloudfront.net",
+          "count": 4,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "mma"
+      ],
+      "namespaces": [
+        "mma"
+      ],
+      "wrapperCount": 4,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 135,
+        "total": 135
+      },
+      "docsPath": "/docs/mma/reference/native",
+      "note": "Undocumented files behind ufc.com."
+    },
+    {
+      "id": "boxerbook",
+      "label": "Boxerbook API v1",
+      "host": "boxerbook.com",
+      "families": [
+        {
+          "api": "boxerbook",
+          "label": "Boxerbook API v1",
+          "host": "boxerbook.com",
+          "count": 4,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "boxing"
+      ],
+      "wrapperCount": 4,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 67,
+        "total": 67
+      },
+      "docsPath": "/docs/reference/boxing",
+      "note": "60 requests a minute, 50 a day; credit Boxerbook with a link."
+    },
+    {
+      "id": "open_boxing",
+      "label": "Open Boxing",
+      "host": "openboxing.org",
+      "families": [
+        {
+          "api": "open_boxing",
+          "label": "Open Boxing",
+          "host": "openboxing.org",
+          "count": 4,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "boxing"
+      ],
+      "wrapperCount": 4,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 61,
+        "total": 61
+      },
+      "docsPath": "/docs/reference/boxing",
+      "note": "MIT License."
+    },
+    {
+      "id": "sumo_api",
+      "label": "Sumo-API",
+      "host": "www.sumo-api.com",
+      "families": [
+        {
+          "api": "sumo",
+          "label": "Sumo-API",
+          "host": "www.sumo-api.com",
+          "count": 13,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "sumo"
+      ],
+      "wrapperCount": 13,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 127,
+        "total": 127
+      },
+      "docsPath": "/docs/reference/sumo",
+      "note": "Show a credit with the link."
+    },
+    {
+      "id": "world_rugby",
+      "label": "World Rugby API v3",
+      "host": "api.wr-rims-prod.pulselive.com",
+      "families": [
+        {
+          "api": "world_rugby",
+          "label": "World Rugby API v3",
+          "host": "api.wr-rims-prod.pulselive.com",
+          "count": 10,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "rugby"
+      ],
+      "namespaces": [
+        "rugby"
+      ],
+      "wrapperCount": 10,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 144,
+        "total": 144
+      },
+      "docsPath": "/docs/rugby/reference/native",
+      "note": "Undocumented API behind world.rugby."
+    },
+    {
+      "id": "nrl",
+      "label": "NRL.com page data",
+      "host": "www.nrl.com",
+      "families": [
+        {
+          "api": "nrl",
+          "label": "NRL.com page data",
+          "host": "www.nrl.com",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "rugby_league"
+      ],
+      "namespaces": [
+        "rugby_league"
+      ],
+      "wrapperCount": 8,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 161,
+        "total": 161
+      },
+      "docsPath": "/docs/rugby_league/reference/native",
+      "note": "Undocumented routes behind nrl.com."
+    },
+    {
+      "id": "champion_data",
+      "label": "Champion Data match centres",
+      "host": "mc.championdata.com",
+      "families": [
+        {
+          "api": "champion_data",
+          "label": "Champion Data match centres",
+          "host": "mc.championdata.com",
+          "count": 4,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "champion_data"
+      ],
+      "wrapperCount": 4,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 43,
+        "total": 43
+      },
+      "docsPath": "/docs/reference/champion_data",
+      "note": "Undocumented files behind the match centres."
+    },
+    {
+      "id": "afl",
+      "label": "AFL API v2",
+      "host": "aflapi.afl.com.au",
+      "families": [
+        {
+          "api": "afl",
+          "label": "AFL API v2",
+          "host": "aflapi.afl.com.au",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "australian_football"
+      ],
+      "namespaces": [
+        "australian_football"
+      ],
+      "wrapperCount": 8,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 106,
+        "total": 106
+      },
+      "docsPath": "/docs/australian_football/reference/native",
+      "note": "Undocumented API behind afl.com.au."
+    },
+    {
+      "id": "squiggle",
+      "label": "Squiggle API",
+      "host": "api.squiggle.com.au",
+      "families": [
+        {
+          "api": "squiggle",
+          "label": "Squiggle API",
+          "host": "api.squiggle.com.au",
+          "count": 7,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "australian_football"
+      ],
+      "namespaces": [
+        "australian_football"
+      ],
+      "wrapperCount": 7,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 85,
+        "total": 85
+      },
+      "docsPath": "/docs/australian_football/reference/native",
+      "note": "Identify yourself in the User-Agent when you call often."
+    },
+    {
+      "id": "fivb",
+      "label": "FIVB VIS web service",
+      "host": "www.fivb.org",
+      "families": [
+        {
+          "api": "fivb",
+          "label": "FIVB VIS web service",
+          "host": "www.fivb.org",
+          "count": 4,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "volleyball"
+      ],
+      "namespaces": [
+        "volleyball"
+      ],
+      "wrapperCount": 4,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 58,
+        "total": 58
+      },
+      "docsPath": "/docs/volleyball/reference/native"
+    },
+    {
+      "id": "lovb",
+      "label": "League One Volleyball site",
+      "host": "www.lovb.com",
+      "families": [
+        {
+          "api": "lovb",
+          "label": "League One Volleyball site",
+          "host": "www.lovb.com",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "volleyball"
+      ],
+      "namespaces": [
+        "volleyball"
+      ],
+      "wrapperCount": 8,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 286,
+        "total": 286
+      },
+      "docsPath": "/docs/volleyball/reference/native",
+      "note": "The terms bar robots (runtime only)."
+    },
+    {
+      "id": "mlv",
+      "label": "Major League Volleyball site API",
+      "host": "mlvb.com",
+      "families": [
+        {
+          "api": "mlv",
+          "label": "Major League Volleyball site API",
+          "host": "mlvb.com",
+          "count": 10,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "volleyball"
+      ],
+      "namespaces": [
+        "volleyball"
+      ],
+      "wrapperCount": 10,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 193,
+        "total": 193
+      },
+      "docsPath": "/docs/volleyball/reference/native",
+      "note": "The terms bar robots (runtime only)."
+    },
+    {
+      "id": "ncaa_gql",
+      "label": "NCAA.com scoreboard GraphQL",
+      "host": "sdataprod.ncaa.com",
+      "families": [
+        {
+          "api": "ncaa_gql",
+          "label": "NCAA.com scoreboard GraphQL",
+          "host": "sdataprod.ncaa.com",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "ncaa_gql"
+      ],
+      "wrapperCount": 8,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 124,
+        "total": 124
+      },
+      "docsPath": "/docs/reference/ncaa_gql",
+      "note": "Undocumented gateway behind ncaa.com."
+    },
+    {
+      "id": "lpga",
+      "label": "LPGA and Epson Tour site data",
+      "host": "www.lpga.com",
+      "families": [
+        {
+          "api": "lpga",
+          "label": "LPGA and Epson Tour site data",
+          "host": "www.lpga.com",
+          "count": 12,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "golf"
+      ],
+      "namespaces": [
+        "golf"
+      ],
+      "wrapperCount": 12,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 138,
+        "total": 138
+      },
+      "docsPath": "/docs/golf/reference/native",
+      "note": "Undocumented routes behind lpga.com and epsontour.com."
+    },
+    {
+      "id": "dpworld",
+      "label": "DP World Tour page data",
+      "host": "www.europeantour.com",
+      "families": [
+        {
+          "api": "dpworld",
+          "label": "DP World Tour page data",
+          "host": "www.europeantour.com",
+          "count": 4,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "golf"
+      ],
+      "namespaces": [
+        "golf"
+      ],
+      "wrapperCount": 4,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 63,
+        "total": 63
+      },
+      "docsPath": "/docs/golf/reference/native",
+      "note": "The data its own pages carry."
+    },
+    {
+      "id": "wagr",
+      "label": "World Amateur Golf Ranking",
+      "host": "worldgolfranking2021api.wagr.com",
+      "families": [
+        {
+          "api": "wagr",
+          "label": "World Amateur Golf Ranking",
+          "host": "worldgolfranking2021api.wagr.com",
+          "count": 11,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "golf"
+      ],
+      "namespaces": [
+        "golf"
+      ],
+      "wrapperCount": 11,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 111,
+        "total": 111
+      },
+      "docsPath": "/docs/golf/reference/native",
+      "note": "Undocumented API and event pages behind wagr.com; credit The R&A and the USGA."
+    },
+    {
+      "id": "let",
+      "label": "Ladies European Tour",
+      "host": "api.euro.ocs-software.com",
+      "families": [
+        {
+          "api": "let",
+          "label": "Ladies European Tour",
+          "host": "api.euro.ocs-software.com",
+          "count": 13,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "golf"
+      ],
+      "namespaces": [
+        "golf"
+      ],
+      "wrapperCount": 13,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 174,
+        "total": 174
+      },
+      "docsPath": "/docs/golf/reference/native",
+      "note": "Undocumented data files behind ladieseuropeantour.com."
+    },
+    {
+      "id": "wta",
+      "label": "WTA API",
+      "host": "api.wtatennis.com",
+      "families": [
+        {
+          "api": "wta",
+          "label": "WTA API",
+          "host": "api.wtatennis.com",
+          "count": 15,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "tennis"
+      ],
+      "namespaces": [
+        "tennis"
+      ],
+      "wrapperCount": 15,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 361,
+        "total": 361
+      },
+      "docsPath": "/docs/tennis/reference/native",
+      "note": "Undocumented API behind wtatennis.com."
+    },
+    {
+      "id": "wpbl",
+      "label": "Women's Pro Baseball League stats feed",
+      "host": "stats.womensprobaseballleague.com",
+      "families": [
+        {
+          "api": "wpbl",
+          "label": "Women's Pro Baseball League stats feed",
+          "host": "stats.womensprobaseballleague.com",
+          "count": 15,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "wpbl"
+      ],
+      "wrapperCount": 15,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 322,
+        "total": 322
+      },
+      "docsPath": "/docs/reference/wpbl",
+      "note": "Undocumented feed behind womensprobaseballleague.com."
+    },
+    {
+      "id": "ausl",
+      "label": "AUSL site",
+      "host": "theausl.com",
+      "families": [
+        {
+          "api": "ausl",
+          "label": "AUSL site",
+          "host": "theausl.com",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "ausl"
+      ],
+      "wrapperCount": 8,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 116,
+        "total": 116
+      },
+      "docsPath": "/docs/reference/ausl",
+      "note": "The terms bar robots (runtime only)."
+    },
+    {
+      "id": "unrivaled",
+      "label": "Unrivaled page data",
+      "host": "www.unrivaled.basketball",
+      "families": [
+        {
+          "api": "unrivaled",
+          "label": "Unrivaled page data",
+          "host": "www.unrivaled.basketball",
+          "count": 9,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "unrivaled"
+      ],
+      "wrapperCount": 9,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 150,
+        "total": 150
+      },
+      "docsPath": "/docs/reference/unrivaled",
+      "note": "The data its own pages carry."
+    },
+    {
+      "id": "nll",
+      "label": "National Lacrosse League stats feed",
+      "host": "nllstatsapp.aordev.com",
+      "families": [
+        {
+          "api": "nll",
+          "label": "National Lacrosse League stats feed",
+          "host": "nllstatsapp.aordev.com",
+          "count": 9,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "lacrosse"
+      ],
+      "namespaces": [
+        "lacrosse"
+      ],
+      "wrapperCount": 9,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 141,
+        "total": 141
+      },
+      "docsPath": "/docs/lacrosse/reference/native",
+      "note": "Undocumented feed behind nll.com."
+    },
+    {
+      "id": "cricsheet",
+      "label": "Cricsheet",
+      "host": "cricsheet.org",
+      "families": [
+        {
+          "api": "cricsheet",
+          "label": "Cricsheet",
+          "host": "cricsheet.org",
+          "count": 10,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [
+        "cricket"
+      ],
+      "namespaces": [
+        "cricket"
+      ],
+      "wrapperCount": 10,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 157,
+        "total": 157
+      },
+      "docsPath": "/docs/cricket/reference/native",
+      "note": "Open data under ODC-BY 1.0; credit Cricsheet."
+    },
+    {
+      "id": "ufa",
+      "label": "UFA stats API",
+      "host": "www.backend.ufastats.com",
+      "families": [
+        {
+          "api": "ufa",
+          "label": "UFA stats API",
+          "host": "www.backend.ufastats.com",
+          "count": 6,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "ultimate"
+      ],
+      "wrapperCount": 6,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 121,
+        "total": 121
+      },
+      "docsPath": "/docs/reference/ultimate"
+    },
+    {
+      "id": "world_aquatics",
+      "label": "World Aquatics site API",
+      "host": "api.worldaquatics.com",
+      "families": [
+        {
+          "api": "world_aquatics",
+          "label": "World Aquatics site API",
+          "host": "api.worldaquatics.com",
+          "count": 16,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "aquatics"
+      ],
+      "wrapperCount": 16,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 230,
+        "total": 230
+      },
+      "docsPath": "/docs/reference/aquatics",
+      "note": "The terms bar robots (runtime only)."
+    },
+    {
+      "id": "sihf",
+      "label": "SIHF statistics API",
+      "host": "data.sihf.ch",
+      "families": [
+        {
+          "api": "sihf_api_web",
+          "label": "SIHF statistics API",
+          "host": "data.sihf.ch",
+          "count": 33,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "sihf"
+      ],
+      "wrapperCount": 33,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 621,
+        "total": 621
+      },
+      "docsPath": "/docs/reference/sihf"
+    },
+    {
+      "id": "esports_hokejovyzapis",
+      "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+      "host": "s3.eu-west-1.amazonaws.com",
+      "families": [
+        {
+          "api": "del_esports",
+          "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+          "host": "s3.eu-west-1.amazonaws.com",
+          "count": 12,
+          "ownership": "vendored"
+        },
+        {
+          "api": "icehl_esports",
+          "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+          "host": "s3.eu-west-1.amazonaws.com",
+          "count": 12,
+          "ownership": "vendored"
+        },
+        {
+          "api": "eihl_esports",
+          "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+          "host": "s3.eu-west-1.amazonaws.com",
+          "count": 9,
+          "ownership": "vendored"
+        },
+        {
+          "api": "metal_esports",
+          "label": "eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)",
+          "host": "s3.eu-west-1.amazonaws.com",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "del",
+        "icehl",
+        "eihl",
+        "metal"
+      ],
+      "wrapperCount": 41,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 1618,
+        "total": 1618
+      },
+      "docsPath": "/docs/reference/del"
+    },
+    {
+      "id": "hokej_cz",
+      "label": "hokej.cz (Czech Extraliga)",
+      "host": "s3-eu-west-1.amazonaws.com",
+      "families": [
+        {
+          "api": "elh",
+          "label": "hokej.cz (Czech Extraliga)",
+          "host": "s3-eu-west-1.amazonaws.com",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "elh"
+      ],
+      "wrapperCount": 8,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 156,
+        "total": 156
+      },
+      "docsPath": "/docs/reference/elh"
+    },
+    {
+      "id": "liiga",
+      "label": "Liiga API",
+      "host": "liiga.fi",
+      "families": [
+        {
+          "api": "liiga",
+          "label": "Liiga API",
+          "host": "liiga.fi",
+          "count": 23,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "liiga"
+      ],
+      "wrapperCount": 23,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 766,
+        "total": 766
+      },
+      "docsPath": "/docs/reference/liiga"
+    },
+    {
+      "id": "shl",
+      "label": "SHL site API",
+      "host": "www.shl.se",
+      "families": [
+        {
+          "api": "shl",
+          "label": "SHL site API",
+          "host": "www.shl.se",
+          "count": 27,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "shl"
+      ],
+      "wrapperCount": 27,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 961,
+        "total": 961
+      },
+      "docsPath": "/docs/reference/shl"
+    },
+    {
+      "id": "hockeyallsvenskan",
+      "label": "HockeyAllsvenskan site API",
+      "host": "hockeyallsvenskan.se",
+      "families": [
+        {
+          "api": "ha",
+          "label": "HockeyAllsvenskan site API",
+          "host": "hockeyallsvenskan.se",
+          "count": 11,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "ha"
+      ],
+      "wrapperCount": 11,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 317,
+        "total": 317
+      },
+      "docsPath": "/docs/reference/ha"
+    },
+    {
+      "id": "nationalleague",
+      "label": "National League app API",
+      "host": "www.nationalleague.ch",
+      "families": [
+        {
+          "api": "nationalleague",
+          "label": "National League app API",
+          "host": "www.nationalleague.ch",
+          "count": 17,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "nl"
+      ],
+      "wrapperCount": 17,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 1087,
+        "total": 1087
+      },
+      "docsPath": "/docs/reference/nl"
+    },
+    {
+      "id": "ligue_magnus",
+      "label": "Ligue Magnus",
+      "host": "liguemagnus.com",
+      "families": [
+        {
+          "api": "magnus",
+          "label": "Ligue Magnus",
+          "host": "liguemagnus.com",
+          "count": 11,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "magnus"
+      ],
+      "wrapperCount": 11,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 171,
+        "total": 171
+      },
+      "docsPath": "/docs/reference/magnus"
+    },
+    {
+      "id": "khl",
+      "label": "KHL (site REST + webcaster API)",
+      "host": "www.khl.ru, khl.api.webcaster.pro",
+      "families": [
+        {
+          "api": "khl_rest",
+          "label": "KHL (site REST + webcaster API)",
+          "host": "www.khl.ru",
+          "count": 14,
+          "ownership": "vendored"
+        },
+        {
+          "api": "khl_webcaster",
+          "label": "KHL (site REST + webcaster API)",
+          "host": "khl.api.webcaster.pro",
+          "count": 9,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "khl"
+      ],
+      "wrapperCount": 23,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 727,
+        "total": 740
+      },
+      "docsPath": "/docs/reference/khl"
+    },
+    {
+      "id": "vhl",
+      "label": "VHL",
+      "host": "www.vhlru.ru",
+      "families": [
+        {
+          "api": "vhl",
+          "label": "VHL",
+          "host": "www.vhlru.ru",
+          "count": 13,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "vhl"
+      ],
+      "wrapperCount": 13,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 292,
+        "total": 292
+      },
+      "docsPath": "/docs/reference/vhl"
+    },
+    {
+      "id": "scb",
+      "label": "SCB basketball API (BBL, DBBL)",
+      "host": "api.basketball-bundesliga.de",
+      "families": [
+        {
+          "api": "scb",
+          "label": "SCB basketball API (BBL, DBBL)",
+          "host": "api.basketball-bundesliga.de",
+          "count": 23,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "scb"
+      ],
+      "wrapperCount": 23,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 760,
+        "total": 760
+      },
+      "docsPath": "/docs/reference/scb"
+    },
+    {
+      "id": "legabasket",
+      "label": "Lega Basket Serie A",
+      "host": "www.legabasket.it",
+      "families": [
+        {
+          "api": "legabasket",
+          "label": "Lega Basket Serie A",
+          "host": "www.legabasket.it",
+          "count": 19,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "lba"
+      ],
+      "wrapperCount": 19,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 625,
+        "total": 625
+      },
+      "docsPath": "/docs/reference/lba"
+    },
+    {
+      "id": "lnp",
+      "label": "LNP (Italy, Serie A2)",
+      "host": "www.legapallacanestro.com",
+      "families": [
+        {
+          "api": "lnp",
+          "label": "LNP (Italy, Serie A2)",
+          "host": "www.legapallacanestro.com",
+          "count": 10,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "lnp"
+      ],
+      "wrapperCount": 10,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 184,
+        "total": 184
+      },
+      "docsPath": "/docs/reference/lnp"
+    },
+    {
+      "id": "acb",
+      "label": "ACB (Liga Endesa)",
+      "host": "api2.acb.com",
+      "families": [
+        {
+          "api": "acb",
+          "label": "ACB (Liga Endesa)",
+          "host": "api2.acb.com",
+          "count": 45,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "acb"
+      ],
+      "wrapperCount": 45,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 1134,
+        "total": 1134
+      },
+      "docsPath": "/docs/reference/acb"
+    },
+    {
+      "id": "ibba",
+      "label": "IBBA (Israeli Premier League) and Segev Stats",
+      "host": "basket.co.il, stats.segevstats.com",
+      "families": [
+        {
+          "api": "ibba",
+          "label": "IBBA (Israeli Premier League) and Segev Stats",
+          "host": "basket.co.il",
+          "count": 16,
+          "ownership": "vendored"
+        },
+        {
+          "api": "ibba_segev",
+          "label": "IBBA (Israeli Premier League) and Segev Stats",
+          "host": "stats.segevstats.com",
+          "count": 6,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "ibba"
+      ],
+      "wrapperCount": 22,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 423,
+        "total": 423
+      },
+      "docsPath": "/docs/reference/ibba"
+    },
+    {
+      "id": "vtb",
+      "label": "VTB United League",
+      "host": "org.infobasket.su, api.vtb-league.com",
+      "families": [
+        {
+          "api": "vtb_infobasket",
+          "label": "VTB United League",
+          "host": "org.infobasket.su",
+          "count": 35,
+          "ownership": "vendored"
+        },
+        {
+          "api": "vtb_league",
+          "label": "VTB United League",
+          "host": "api.vtb-league.com",
+          "count": 3,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "vtb"
+      ],
+      "wrapperCount": 38,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 1090,
+        "total": 1090
+      },
+      "docsPath": "/docs/reference/vtb"
+    },
+    {
+      "id": "kls",
+      "label": "Košarkaška liga Srbije (Serbia)",
+      "host": "kss-live.com",
+      "families": [
+        {
+          "api": "kls",
+          "label": "Košarkaška liga Srbije (Serbia)",
+          "host": "kss-live.com",
+          "count": 10,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "kls"
+      ],
+      "wrapperCount": 10,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 194,
+        "total": 194
+      },
+      "docsPath": "/docs/reference/kls"
+    },
+    {
+      "id": "kzs",
+      "label": "KZS (Basketball Federation of Slovenia)",
+      "host": "api.kzs.si",
+      "families": [
+        {
+          "api": "kzs",
+          "label": "KZS (Basketball Federation of Slovenia)",
+          "host": "api.kzs.si",
+          "count": 23,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "kzs"
+      ],
+      "wrapperCount": 23,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 624,
+        "total": 624
+      },
+      "docsPath": "/docs/reference/kzs"
+    },
+    {
+      "id": "lkl",
+      "label": "LKL (Lithuania)",
+      "host": "lkl.lt",
+      "families": [
+        {
+          "api": "lkl",
+          "label": "LKL (Lithuania)",
+          "host": "lkl.lt",
+          "count": 14,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "lkl"
+      ],
+      "wrapperCount": 14,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 219,
+        "total": 219
+      },
+      "docsPath": "/docs/reference/lkl"
+    },
+    {
+      "id": "tbf",
+      "label": "TBF app API (BSL, TBL, KBSL)",
+      "host": "miniappapi.tbf.org.tr",
+      "families": [
+        {
+          "api": "tbf",
+          "label": "TBF app API (BSL, TBL, KBSL)",
+          "host": "miniappapi.tbf.org.tr",
+          "count": 32,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "tbf"
+      ],
+      "wrapperCount": 32,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 475,
+        "total": 475
+      },
+      "docsPath": "/docs/reference/tbf"
+    },
+    {
+      "id": "plk",
+      "label": "PLK (Polish Basketball League)",
+      "host": "plk.pl",
+      "families": [
+        {
+          "api": "plk",
+          "label": "PLK (Polish Basketball League)",
+          "host": "plk.pl",
+          "count": 8,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "plk"
+      ],
+      "wrapperCount": 8,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 200,
+        "total": 200
+      },
+      "docsPath": "/docs/reference/plk"
+    },
+    {
+      "id": "hunbasket",
+      "label": "Hunbasket",
+      "host": "hunbasket.hu",
+      "families": [
+        {
+          "api": "hunbasket",
+          "label": "Hunbasket",
+          "host": "hunbasket.hu",
+          "count": 12,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "hunbasket"
+      ],
+      "wrapperCount": 12,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 250,
+        "total": 250
+      },
+      "docsPath": "/docs/reference/hunbasket"
+    },
+    {
+      "id": "proa",
+      "label": "BARMER 2. Basketball Bundesliga ProA (Germany)",
+      "host": "www.2basketballbundesliga.de",
+      "families": [
+        {
+          "api": "proa",
+          "label": "BARMER 2. Basketball Bundesliga ProA (Germany)",
+          "host": "www.2basketballbundesliga.de",
+          "count": 12,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "proa"
+      ],
+      "wrapperCount": 12,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 244,
+        "total": 244
+      },
+      "docsPath": "/docs/reference/proa"
+    },
+    {
+      "id": "aba_liga",
+      "label": "ABA League",
+      "host": "www.aba-liga.com",
+      "families": [
+        {
+          "api": "aba",
+          "label": "ABA League",
+          "host": "www.aba-liga.com",
+          "count": 12,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "aba"
+      ],
+      "wrapperCount": 12,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 233,
+        "total": 233
+      },
+      "docsPath": "/docs/reference/aba"
+    },
+    {
+      "id": "sportpress",
+      "label": "BNXT League (Sportpress)",
+      "host": "bnxt.sportpress.info",
+      "families": [
+        {
+          "api": "sportpress",
+          "label": "BNXT League (Sportpress)",
+          "host": "bnxt.sportpress.info",
+          "count": 28,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "bnxt"
+      ],
+      "wrapperCount": 28,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 566,
+        "total": 566
+      },
+      "docsPath": "/docs/reference/bnxt"
+    },
+    {
+      "id": "sportality",
+      "label": "Basketligaen (Denmark, Sportality)",
+      "host": "www.basketligaen.dk",
+      "families": [
+        {
+          "api": "sportality",
+          "label": "Basketligaen (Denmark, Sportality)",
+          "host": "www.basketligaen.dk",
+          "count": 25,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "dbl"
+      ],
+      "wrapperCount": 25,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 816,
+        "total": 816
+      },
+      "docsPath": "/docs/reference/dbl"
+    },
+    {
+      "id": "wjbl",
+      "label": "W League (Japan)",
+      "host": "api.wjbl.01core.app",
+      "families": [
+        {
+          "api": "wjbl",
+          "label": "W League (Japan)",
+          "host": "api.wjbl.01core.app",
+          "count": 19,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "wjbl"
+      ],
+      "wrapperCount": 19,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 385,
+        "total": 385
+      },
+      "docsPath": "/docs/reference/wjbl"
+    },
+    {
+      "id": "kbl",
+      "label": "KBL (Korea)",
+      "host": "api.kbl.or.kr",
+      "families": [
+        {
+          "api": "kbl",
+          "label": "KBL (Korea)",
+          "host": "api.kbl.or.kr",
+          "count": 22,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "kbl"
+      ],
+      "wrapperCount": 22,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 516,
+        "total": 516
+      },
+      "docsPath": "/docs/reference/kbl"
+    },
+    {
+      "id": "bleague",
+      "label": "B.LEAGUE (Japan)",
+      "host": "b-league.s3.amazonaws.com",
+      "families": [
+        {
+          "api": "bleague",
+          "label": "B.LEAGUE (Japan)",
+          "host": "b-league.s3.amazonaws.com",
+          "count": 14,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "bleague"
+      ],
+      "wrapperCount": 14,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 387,
+        "total": 387
+      },
+      "docsPath": "/docs/reference/bleague"
+    },
+    {
+      "id": "easl",
+      "label": "EASL (third-party sync server over Sportradar DataCore)",
+      "host": "easl.joshricha.com",
+      "families": [
+        {
+          "api": "easl",
+          "label": "EASL (third-party sync server over Sportradar DataCore)",
+          "host": "easl.joshricha.com",
+          "count": 18,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "easl"
+      ],
+      "wrapperCount": 18,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 899,
+        "total": 899
+      },
+      "docsPath": "/docs/reference/easl"
+    },
+    {
+      "id": "tpbl",
+      "label": "TPBL (Taiwan)",
+      "host": "api.tpbl.basketball",
+      "families": [
+        {
+          "api": "tpbl",
+          "label": "TPBL (Taiwan)",
+          "host": "api.tpbl.basketball",
+          "count": 17,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "tpbl"
+      ],
+      "wrapperCount": 17,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 671,
+        "total": 671
+      },
+      "docsPath": "/docs/reference/tpbl"
+    },
+    {
+      "id": "pleague",
+      "label": "P. LEAGUE+ (Taiwan) and Preciser",
+      "host": "pleagueofficial.com, api.preciser.io",
+      "families": [
+        {
+          "api": "pleague",
+          "label": "P. LEAGUE+ (Taiwan) and Preciser",
+          "host": "pleagueofficial.com",
+          "count": 11,
+          "ownership": "vendored"
+        },
+        {
+          "api": "pleague_preciser",
+          "label": "P. LEAGUE+ (Taiwan) and Preciser",
+          "host": "api.preciser.io",
+          "count": 7,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "plg"
+      ],
+      "wrapperCount": 18,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 336,
+        "total": 336
+      },
+      "docsPath": "/docs/reference/plg"
+    },
+    {
+      "id": "cba",
+      "label": "CBA data API (China)",
+      "host": "data-server.cbaleague.com",
+      "families": [
+        {
+          "api": "cba",
+          "label": "CBA data API (China)",
+          "host": "data-server.cbaleague.com",
+          "count": 27,
+          "ownership": "vendored"
+        }
+      ],
+      "leagues": [],
+      "namespaces": [
+        "cba"
+      ],
+      "wrapperCount": 27,
+      "auth": "none",
+      "ownership": "vendored",
+      "parity": null,
+      "descriptionFill": {
+        "filled": 645,
+        "total": 645
+      },
+      "docsPath": "/docs/reference/cba"
     },
     {
       "id": "recruiting",

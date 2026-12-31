@@ -74,3 +74,5 @@ export function nrl_players(team_id: unknown, competition_id: unknown = 111, kwa
   return raw;
 }
 $.sig(nrl_players, "team_id,competition_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"nrl_schedule": ["season", "round"], "nrl_ladder": ["season"], "nrl_match_lineups": ["match_path"], "nrl_match_timeline": ["match_path"], "nrl_match_team_stats": ["match_path"], "nrl_match_player_stats": ["match_path"], "nrl_season_leaders": ["season"], "nrl_players": ["team_id"]};

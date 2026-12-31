@@ -137,3 +137,5 @@ export function f1_status(limit: unknown = null, offset: unknown = null, kwargs:
   return raw;
 }
 $.sig(f1_status, "limit,offset,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"f1_constructor_standings": ["season"], "f1_constructors": ["season"], "f1_driver": ["driver_id"], "f1_driver_standings": ["season"], "f1_drivers": ["season"], "f1_laps_page": ["season", "round"], "f1_pitstops": ["season", "round"], "f1_qualifying": ["season", "round"], "f1_race": ["season", "round"], "f1_results": ["season", "round"], "f1_schedule": ["season"], "f1_sprint": ["season", "round"]};

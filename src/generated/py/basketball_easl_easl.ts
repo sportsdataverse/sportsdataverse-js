@@ -164,3 +164,5 @@ export function easl_player_stats(player_id: unknown, kwargs: unknown = $.dict_(
   return raw;
 }
 $.sig(easl_player_stats, "player_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"easl_game": ["fixture_id"], "easl_player_box": ["fixture_id"], "easl_pbp": ["fixture_id"], "easl_team_box": ["fixture_id"], "easl_team_box_by_period": ["fixture_id"], "easl_team": ["team_id"], "easl_team_schedule": ["team_id"], "easl_team_stats": ["team_id"], "easl_team_leaders": ["team_id"], "easl_player": ["player_id"], "easl_player_stats": ["player_id"]};

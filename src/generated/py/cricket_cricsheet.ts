@@ -92,3 +92,5 @@ export function cricsheet_venue_names(kwargs: unknown = $.dict_()): unknown {
   return raw;
 }
 $.sig(cricsheet_venue_names, "**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"cricsheet_matches": ["dataset"], "cricsheet_match_players": ["dataset"], "cricsheet_innings": ["dataset"], "cricsheet_deliveries": ["dataset"], "cricsheet_wickets": ["dataset"]};

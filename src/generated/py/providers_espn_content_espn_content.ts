@@ -29,3 +29,5 @@ export function espn_content_story(id: unknown, kwargs: unknown = $.dict_()): un
   return raw;
 }
 $.sig(espn_content_story, "id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"espn_content_league_news": ["sport_slug", "league_slug"], "espn_content_story": ["id"]};

@@ -128,3 +128,5 @@ export function bleague_standings(season: unknown, tab: unknown, kwargs: unknown
   return raw;
 }
 $.sig(bleague_standings, "season,tab,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"bleague_game_info": ["schedule_key"], "bleague_period_scores": ["schedule_key"], "bleague_player_box": ["schedule_key"], "bleague_team_box": ["schedule_key"], "bleague_team_summary": ["schedule_key"], "bleague_pbp": ["schedule_key"], "bleague_shots": ["schedule_key"], "bleague_leaders": ["schedule_key"], "bleague_score_track": ["schedule_key"], "bleague_schedule": ["season", "tab", "month", "day"], "bleague_schedule_clubs": ["season", "tab", "month", "day"], "bleague_schedule_events": ["season", "tab", "month", "day"], "bleague_schedule_days": ["season", "tab", "month", "day"], "bleague_standings": ["season", "tab"]};

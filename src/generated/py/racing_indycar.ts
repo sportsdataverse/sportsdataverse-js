@@ -56,3 +56,5 @@ export function indycar_race_winners(season: unknown, series_number: unknown = 5
   return raw;
 }
 $.sig(indycar_race_winners, "season,series_number,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"indycar_session_results": ["session_id"], "indycar_drivers": ["season"], "indycar_standings": ["season"], "indycar_race_points": ["season"], "indycar_race_winners": ["season"]};

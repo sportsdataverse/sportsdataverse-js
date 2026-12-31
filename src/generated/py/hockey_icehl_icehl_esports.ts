@@ -118,3 +118,5 @@ export function icehl_game_center(match_id: unknown, kwargs: unknown = $.dict_()
   return raw;
 }
 $.sig(icehl_game_center, "match_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"icehl_schedule": ["season"], "icehl_league_part_player_stats": ["league_part_id"], "icehl_team_player_stats": ["season", "team_id"], "icehl_top_scorers": ["season"], "icehl_faceoffs": ["match_id"], "icehl_game_info": ["match_id"], "icehl_pbp": ["match_id"], "icehl_player_box": ["match_id", "team_id"], "icehl_goalie_box": ["match_id"], "icehl_standings": ["season"], "icehl_shots": ["match_id"], "icehl_game_center": ["match_id"]};

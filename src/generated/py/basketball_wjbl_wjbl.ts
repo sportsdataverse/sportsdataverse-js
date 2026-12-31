@@ -173,3 +173,5 @@ export function wjbl_player(player_id: unknown, kwargs: unknown = $.dict_()): un
   return raw;
 }
 $.sig(wjbl_player, "player_id,**kwargs");
+/** The arguments each function cannot do without. */
+export const $required: Record<string, string[]> = {"wjbl_game_months": ["season"], "wjbl_schedule": ["season"], "wjbl_game": ["play_schedule_id"], "wjbl_period_scores": ["play_schedule_id"], "wjbl_game_info": ["play_schedule_id"], "wjbl_box_score": ["play_schedule_id"], "wjbl_team_box_score": ["play_schedule_id"], "wjbl_pbp": ["play_schedule_id"], "wjbl_team_period_stats": ["play_schedule_id"], "wjbl_player_period_leaders": ["play_schedule_id"], "wjbl_team_standings": ["season_ids"], "wjbl_head_to_head": ["season_ids"], "wjbl_team_ranking": ["season_ids"], "wjbl_roster": ["team_id"], "wjbl_staff": ["team_id"], "wjbl_player": ["player_id"]};
