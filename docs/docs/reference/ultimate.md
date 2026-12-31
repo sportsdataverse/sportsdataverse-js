@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.ultimate.ufaGames({ date: '2026-08', parsed: true });
+```
 
 ## Native API — UFA stats API
 

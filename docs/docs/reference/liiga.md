@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.liiga.liigaSchedule({ season: 2026, tournament: 'runkosarja', parsed: true });
+```
 
 ## Native API — Liiga API
 

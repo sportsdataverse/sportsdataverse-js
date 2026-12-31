@@ -37,8 +37,8 @@ As of **v4.0.0** the package is a **cross-league ESPN client _plus_ a native
 
 - **148 ESPN endpoint short names** generated for **52 leagues**,
   exposed as `espn_<league>_<short>` (snake) + `espn<League><Short>` (camelCase).
-- **2483 flat-API wrappers across 123 families** — 44 merged onto a league namespace
-  and 79 on standalone provider namespaces (see
+- **2737 flat-API wrappers across 126 families** — 45 merged onto a league namespace
+  and 81 on standalone provider namespaces (see
   [Flat-API families](#flat-api-families-native--providers)). `npm run codegen` prints
   the current counts; take numbers from it, not from this file.
 - A **parser layer** (`src/parsers/`): every wrapper returns raw JSON by default;
@@ -95,6 +95,9 @@ npm test                # c8 + mocha (no network) — runs `npm run build` first
                         # c8 thresholds (lines / functions / branches) are a GATE: never lower them
 npm run coverage:all    # re-report that run with generated runtime code counted (.c8rc.all.json, Codecov; GATE lines 99)
 npm run coverage:generated  # the generated runtime modules alone; GATE on their functions floor
+npm run coverage:translated # the modules translated from sdv-py (dist/generated/py); floors of their own
+npm run transpile       # translate sdv-py's request code and parsers (SDV_PY_REPO=<checkout at the pin>)
+npm run transpile:check # TRANSLATION GATE — fails if src/generated/py was edited or is stale (offline: LOCK.json)
 
 npm run codegen         # regenerate src/generated + docs/docs/reference + playground JSON
 npm run codegen:check   # DRIFT GATE — fails if committed generated output is stale
@@ -255,6 +258,36 @@ pinned sdv-py commit:
 - A flat endpoint may carry its own `host` (MLS's `sportapi` / `dapi` routes): `generate.mjs`
   uses `ep.host ?? doc.host`, and `flatHosts` stays the family host.
 
+### Translated families (sdv-py's own code as TypeScript)
+
+98 of the vendored flat families are not ported by hand. `tools/transpile/py2ts.py` turns
+sdv-py's request code, parsers and wrapper modules into `src/generated/py/*.ts`, which run on
+`src/py/`, a runtime that behaves like Python (truthiness, `str()`, slices, `re`, `datetime`,
+`json`, `lxml` / `bs4`, `requests` sessions, the parts of polars the parsers use).
+
+- `tools/transpile/modules.json` lists the families, their modules, namespace, label and notes
+  (credit lines, terms; shown on the reference page as "Access and credit"), the modules written
+  by hand (`hand`) and the single functions that are (`override`, `src/py/overrides.ts`). A Python
+  construct the translator does not know is an error, never a guess.
+- `not_ported:` in `vendor.yaml` lists the sdv-py sources JS does not have, each with its reason;
+  the vendor step fails on a new sdv-py source that is in neither list.
+- `tools/codegen/competitions.mjs` writes the 254 basketball competition names (`fiba_wc_schedule`,
+  `wbbl_pbp`, `lnb_standings`, …) from sdv-py's registry; `test/competitions.test.js` holds them to it.
+- **Never edit `src/generated/py/`.** Fix sdv-py, `py2ts.py` or `src/py/`, then `npm run transpile`.
+- Calls go `sdv.<ns>.<fn>` → `callFlat` → `callPy` (`src/py/call.ts`) → `drive` (`src/py/http.ts`).
+  Python's code is synchronous, so `drive` runs it until it needs an answer, sends that request,
+  and runs it again from the start with the answers so far. Code in `src/py/` must therefore give
+  the same result when it runs twice.
+- Tests: `tools/parity/translated/oracle.py` records one Python call per function with the requests
+  it sent, the body, the table, and what it does when an answer is broken; `test/translated.test.js`
+  compares (`SDV_TRANSLATED=afl,wta` limits it). `oracle.py --live <file> <family>` asks the
+  providers for families that have no saved capture. `runtime_cases.py` + `test/py-runtime.test.js`
+  hold `src/py/` to Python. A recorded answer cannot show a cookie, a redirect or a firewall:
+  call a new source live once.
+- Python's proxy variables (`SDV_PY_PROXY`, `GENIUS_PROXY`, `CBA_PROXY`) are not read: a proxy is
+  the transport's (`configure({ transport })`). `khl_rest` uses the impersonating transport
+  (`impit`) by default. These families stay off the docs playground.
+
 ### ESPN cross-league surface
 
 ESPN endpoints come from five family YAML files — `espn_site_v2.yaml`,
@@ -299,10 +332,10 @@ endpoints carry an `include_prefixes` league allowlist and a family `fixed_param
 ### Flat-API families (native + providers)
 
 Non-ESPN, absolute-host live APIs are generated into a **separate** `FLAT_WRAPPERS`
-table (so the ESPN table stays untouched). **2483 flat-API wrappers across 123
+table (so the ESPN table stays untouched). **2737 flat-API wrappers across 126
 families** (YAML stems; `npm run codegen` prints the counts):
 
-**44 league families** — merged onto their league namespace:
+**45 league families** — merged onto their league namespace:
 
 | Family (YAML stem) | Namespace | Host | Auth |
 |---|---|---|---|
@@ -327,7 +360,7 @@ playground or its proxy allowlist (`NO_PLAYGROUND_FAMILIES` in `generate.mjs`). 
 `src/parsers/kenpom.ts` registers it with `registerParser` on import instead of
 listing it in the browser-safe `_registry.ts` (`NODE_ONLY_PARSERS`).
 
-**79 provider families** — standalone `sdv.<ns>.*` namespaces (NOT leagues; 68
+**81 provider families** — standalone `sdv.<ns>.*` namespaces (NOT leagues; 68
 namespaces), each getting its own generated reference page:
 
 | Family | Namespace | Auth |

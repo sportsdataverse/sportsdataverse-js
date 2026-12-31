@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.australian_football` also wraps the league's own l
 
 ## Native API — AFL API v2
 
-Flat (non-ESPN) wrappers for [AFL API v2](https://www.afl.com.au). Host: `https://aflapi.afl.com.au/afl/v2`. Each method is exposed under BOTH its snake_case name `afl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.australian_football`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [AFL API v2](https://www.afl.com.au). Host: `https://aflapi.afl.com.au/afl/v2`. Each method is exposed under BOTH its snake_case name `afl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.australian_football`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented API behind afl.com.au.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -205,7 +205,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — Squiggle API
 
-Flat (non-ESPN) wrappers for [Squiggle API](https://api.squiggle.com.au/). Host: `https://api.squiggle.com.au`. Each method is exposed under BOTH its snake_case name `squiggle_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.australian_football`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Squiggle API](https://api.squiggle.com.au/). Host: `https://api.squiggle.com.au`. Each method is exposed under BOTH its snake_case name `squiggle_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.australian_football`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Identify yourself in the User-Agent when you call often.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

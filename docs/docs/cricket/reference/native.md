@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.cricket` also wraps the league's own live APIs. Sa
 
 ## Native API — Cricsheet
 
-Flat (non-ESPN) wrappers for [Cricsheet](https://cricsheet.org). Host: `https://cricsheet.org`. Each method is exposed under BOTH its snake_case name `cricsheet_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.cricket`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Cricsheet](https://cricsheet.org). Host: `https://cricsheet.org`. Each method is exposed under BOTH its snake_case name `cricsheet_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.cricket`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Open data under ODC-BY 1.0; credit Cricsheet.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

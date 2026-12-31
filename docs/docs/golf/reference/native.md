@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.golf` also wraps the league's own live APIs. Same 
 
 ## Native API — PGA TOUR GraphQL API
 
-Flat (non-ESPN) wrappers for [PGA TOUR GraphQL API](https://www.pgatour.com). Host: `https://orchestrator.pgatour.com`. Each method is exposed under BOTH its snake_case name `pgatour_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [PGA TOUR GraphQL API](https://www.pgatour.com). Host: `https://orchestrator.pgatour.com`. Each method is exposed under BOTH its snake_case name `pgatour_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Public frontend key (read from pgatour.com on first use; $PGA_API_KEY to supply one).
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -608,7 +608,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — LPGA and Epson Tour site data
 
-Flat (non-ESPN) wrappers for [LPGA and Epson Tour site data](https://www.lpga.com). Host: `https://www.lpga.com/-`. Each method is exposed under BOTH its snake_case name `lpga_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [LPGA and Epson Tour site data](https://www.lpga.com). Host: `https://www.lpga.com/-`. Each method is exposed under BOTH its snake_case name `lpga_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented routes behind lpga.com and epsontour.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -849,7 +849,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — DP World Tour page data
 
-Flat (non-ESPN) wrappers for [DP World Tour page data](https://www.europeantour.com/dpworld-tour/). Host: `https://www.europeantour.com`. Each method is exposed under BOTH its snake_case name `dpworld_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [DP World Tour page data](https://www.europeantour.com/dpworld-tour/). Host: `https://www.europeantour.com`. Each method is exposed under BOTH its snake_case name `dpworld_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The data its own pages carry.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -951,7 +951,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — World Amateur Golf Ranking
 
-Flat (non-ESPN) wrappers for [World Amateur Golf Ranking](https://www.wagr.com). Host: `https://worldgolfranking2021api.wagr.com/api/wagr`. Each method is exposed under BOTH its snake_case name `wagr_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [World Amateur Golf Ranking](https://www.wagr.com). Host: `https://worldgolfranking2021api.wagr.com/api/wagr`. Each method is exposed under BOTH its snake_case name `wagr_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented API and event pages behind wagr.com; credit The R&A and the USGA.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -1157,7 +1157,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — Ladies European Tour
 
-Flat (non-ESPN) wrappers for [Ladies European Tour](https://ladieseuropeantour.com). Host: `https://api.euro.ocs-software.com/let/cache/let`. Each method is exposed under BOTH its snake_case name `let_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Ladies European Tour](https://ladieseuropeantour.com). Host: `https://api.euro.ocs-software.com/let/cache/let`. Each method is exposed under BOTH its snake_case name `let_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.golf`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented data files behind ladieseuropeantour.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

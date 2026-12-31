@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.feb.febSchedule({ group: 1, season: 2027, parsed: true });
+```
 
 ## Native API — Spanish FEB LiveStats + baloncestoenvivo
 

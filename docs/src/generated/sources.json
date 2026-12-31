@@ -826,7 +826,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 15,
         "total": 15
       },
       "descriptionFill": {
@@ -856,7 +856,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 16,
         "total": 16
       },
       "descriptionFill": {
@@ -886,7 +886,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 33,
         "total": 33
       },
       "descriptionFill": {
@@ -917,7 +917,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 13,
         "total": 13
       },
       "descriptionFill": {
@@ -949,7 +949,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 13,
         "total": 13
       },
       "descriptionFill": {
@@ -982,7 +982,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 7,
         "total": 7
       },
       "descriptionFill": {
@@ -1014,7 +1014,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 9,
         "total": 9
       },
       "descriptionFill": {
@@ -1046,7 +1046,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -1078,7 +1078,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 3,
         "total": 3
       },
       "descriptionFill": {
@@ -1109,7 +1109,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 15,
         "total": 15
       },
       "descriptionFill": {
@@ -1140,7 +1140,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 14,
         "total": 14
       },
       "descriptionFill": {
@@ -1171,7 +1171,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 9,
         "total": 9
       },
       "descriptionFill": {
@@ -1202,7 +1202,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 12,
         "total": 12
       },
       "descriptionFill": {
@@ -1233,7 +1233,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 3,
         "total": 3
       },
       "descriptionFill": {
@@ -1263,7 +1263,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 15,
         "total": 15
       },
       "descriptionFill": {
@@ -1300,7 +1300,7 @@
       "auth": "none",
       "ownership": "mixed",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -1337,7 +1337,7 @@
       "auth": "none",
       "ownership": "mixed",
       "parity": {
-        "verified": 0,
+        "verified": 22,
         "total": 22
       },
       "descriptionFill": {
@@ -1383,7 +1383,7 @@
       "auth": "none",
       "ownership": "mixed",
       "parity": {
-        "verified": 0,
+        "verified": 37,
         "total": 37
       },
       "descriptionFill": {
@@ -1415,7 +1415,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 22,
         "total": 22
       },
       "descriptionFill": {
@@ -1445,7 +1445,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -1475,7 +1475,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -1505,7 +1505,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 4,
         "total": 4
       },
       "descriptionFill": {
@@ -1535,7 +1535,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 12,
         "total": 12
       },
       "descriptionFill": {
@@ -1567,7 +1567,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 26,
         "total": 26
       },
       "descriptionFill": {
@@ -1600,7 +1600,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 19,
         "total": 19
       },
       "descriptionFill": {
@@ -1633,7 +1633,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 17,
         "total": 17
       },
       "descriptionFill": {
@@ -1666,7 +1666,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 6,
         "total": 6
       },
       "descriptionFill": {
@@ -1699,7 +1699,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 9,
         "total": 9
       },
       "descriptionFill": {
@@ -1730,7 +1730,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 18,
         "total": 18
       },
       "descriptionFill": {
@@ -1763,7 +1763,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 4,
         "total": 4
       },
       "descriptionFill": {
@@ -1794,7 +1794,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 4,
         "total": 4
       },
       "descriptionFill": {
@@ -1825,7 +1825,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 4,
         "total": 4
       },
       "descriptionFill": {
@@ -1856,7 +1856,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 13,
         "total": 13
       },
       "descriptionFill": {
@@ -1889,7 +1889,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 10,
         "total": 10
       },
       "descriptionFill": {
@@ -1922,7 +1922,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 8,
         "total": 8
       },
       "descriptionFill": {
@@ -1953,7 +1953,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 4,
         "total": 4
       },
       "descriptionFill": {
@@ -1986,7 +1986,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 8,
         "total": 8
       },
       "descriptionFill": {
@@ -2019,7 +2019,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 7,
         "total": 7
       },
       "descriptionFill": {
@@ -2052,7 +2052,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 4,
         "total": 4
       },
       "descriptionFill": {
@@ -2084,7 +2084,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 8,
         "total": 8
       },
       "descriptionFill": {
@@ -2117,7 +2117,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 10,
         "total": 10
       },
       "descriptionFill": {
@@ -2148,7 +2148,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 8,
         "total": 8
       },
       "descriptionFill": {
@@ -2181,7 +2181,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 12,
         "total": 12
       },
       "descriptionFill": {
@@ -2214,7 +2214,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 4,
         "total": 4
       },
       "descriptionFill": {
@@ -2247,7 +2247,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -2280,7 +2280,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 13,
         "total": 13
       },
       "descriptionFill": {
@@ -2313,7 +2313,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 15,
         "total": 15
       },
       "descriptionFill": {
@@ -2344,7 +2344,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 15,
         "total": 15
       },
       "descriptionFill": {
@@ -2375,7 +2375,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 8,
         "total": 8
       },
       "descriptionFill": {
@@ -2406,7 +2406,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 9,
         "total": 9
       },
       "descriptionFill": {
@@ -2439,7 +2439,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 9,
         "total": 9
       },
       "descriptionFill": {
@@ -2472,7 +2472,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 10,
         "total": 10
       },
       "descriptionFill": {
@@ -2503,7 +2503,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 6,
         "total": 6
       },
       "descriptionFill": {
@@ -2533,7 +2533,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 16,
         "total": 16
       },
       "descriptionFill": {
@@ -2564,7 +2564,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 33,
         "total": 33
       },
       "descriptionFill": {
@@ -2618,7 +2618,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 41,
         "total": 41
       },
       "descriptionFill": {
@@ -2648,7 +2648,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 8,
         "total": 8
       },
       "descriptionFill": {
@@ -2678,7 +2678,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 23,
         "total": 23
       },
       "descriptionFill": {
@@ -2708,7 +2708,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 27,
         "total": 27
       },
       "descriptionFill": {
@@ -2738,7 +2738,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -2768,7 +2768,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 17,
         "total": 17
       },
       "descriptionFill": {
@@ -2798,7 +2798,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 11,
         "total": 11
       },
       "descriptionFill": {
@@ -2835,14 +2835,15 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 23,
         "total": 23
       },
       "descriptionFill": {
         "filled": 727,
         "total": 740
       },
-      "docsPath": "/docs/reference/khl"
+      "docsPath": "/docs/reference/khl",
+      "note": "Needs the optional package `impit` (`npm install impit`): khl.ru refuses clients whose TLS handshake is not a browser's."
     },
     {
       "id": "vhl",
@@ -2865,7 +2866,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 13,
         "total": 13
       },
       "descriptionFill": {
@@ -2895,7 +2896,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 23,
         "total": 23
       },
       "descriptionFill": {
@@ -2925,7 +2926,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 19,
         "total": 19
       },
       "descriptionFill": {
@@ -2955,7 +2956,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 10,
         "total": 10
       },
       "descriptionFill": {
@@ -2985,7 +2986,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 45,
         "total": 45
       },
       "descriptionFill": {
@@ -3022,7 +3023,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 22,
         "total": 22
       },
       "descriptionFill": {
@@ -3059,7 +3060,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 38,
         "total": 38
       },
       "descriptionFill": {
@@ -3089,7 +3090,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 10,
         "total": 10
       },
       "descriptionFill": {
@@ -3119,7 +3120,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 23,
         "total": 23
       },
       "descriptionFill": {
@@ -3149,7 +3150,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 14,
         "total": 14
       },
       "descriptionFill": {
@@ -3179,7 +3180,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 32,
         "total": 32
       },
       "descriptionFill": {
@@ -3209,7 +3210,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 8,
         "total": 8
       },
       "descriptionFill": {
@@ -3239,7 +3240,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 12,
         "total": 12
       },
       "descriptionFill": {
@@ -3269,7 +3270,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 12,
         "total": 12
       },
       "descriptionFill": {
@@ -3299,7 +3300,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 12,
         "total": 12
       },
       "descriptionFill": {
@@ -3329,7 +3330,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 28,
         "total": 28
       },
       "descriptionFill": {
@@ -3359,7 +3360,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 24,
         "total": 25
       },
       "descriptionFill": {
@@ -3389,7 +3390,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 19,
         "total": 19
       },
       "descriptionFill": {
@@ -3419,7 +3420,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 22,
         "total": 22
       },
       "descriptionFill": {
@@ -3449,7 +3450,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 14,
         "total": 14
       },
       "descriptionFill": {
@@ -3479,7 +3480,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 18,
         "total": 18
       },
       "descriptionFill": {
@@ -3509,7 +3510,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 17,
         "total": 17
       },
       "descriptionFill": {
@@ -3546,7 +3547,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 18,
         "total": 18
       },
       "descriptionFill": {
@@ -3576,7 +3577,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
+        "verified": 27,
         "total": 27
       },
       "descriptionFill": {

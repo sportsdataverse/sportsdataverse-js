@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.wjbl.wjblSchedule({ game_month: '2026-04', season: 2026, parsed: true });
+```
 
 ## Native API — W League (Japan)
 

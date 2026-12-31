@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.rugby` also wraps the league's own live APIs. Same
 
 ## Native API — World Rugby API v3
 
-Flat (non-ESPN) wrappers for [World Rugby API v3](https://www.world.rugby). Host: `https://api.wr-rims-prod.pulselive.com/rugby/v3`. Each method is exposed under BOTH its snake_case name `world_rugby_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.rugby`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [World Rugby API v3](https://www.world.rugby). Host: `https://api.wr-rims-prod.pulselive.com/rugby/v3`. Each method is exposed under BOTH its snake_case name `world_rugby_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.rugby`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented API behind world.rugby.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

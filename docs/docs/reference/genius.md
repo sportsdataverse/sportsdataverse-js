@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.genius.geniusSchedule({ comp_id: 34541, org: 'ESAKE', parsed: true });
+```
 
 ## Native API — Genius Sports LiveStats
 
@@ -391,79 +392,79 @@ Flat (non-ESPN) wrappers for [Genius Sports LiveStats](https://fibalivestats.dcd
 | `bal_competitions` / `balCompetitions` | `https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `bal_pbp` / `balPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `bal_player_box` / `balPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `bal_schedule` / `balSchedule` | `https://hosted.dcd.shared.geniussports.com/BAL/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `bal_schedule` / `balSchedule` | `https://hosted.dcd.shared.geniussports.com/BAL/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `bal_shots` / `balShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `bal_team_box` / `balTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `esake_competitions` / `esakeCompetitions` | `https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `esake_pbp` / `esakePbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `esake_player_box` / `esakePlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `esake_schedule` / `esakeSchedule` | `https://hosted.dcd.shared.geniussports.com/ESAKE/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `esake_schedule` / `esakeSchedule` | `https://hosted.dcd.shared.geniussports.com/ESAKE/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `esake_shots` / `esakeShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `esake_team_box` / `esakeTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `ibl_competitions` / `iblCompetitions` | `https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `ibl_pbp` / `iblPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `ibl_player_box` / `iblPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `ibl_schedule` / `iblSchedule` | `https://hosted.dcd.shared.geniussports.com/IBL/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `ibl_schedule` / `iblSchedule` | `https://hosted.dcd.shared.geniussports.com/IBL/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `ibl_shots` / `iblShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `ibl_team_box` / `iblTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `lfb_competitions` / `lfbCompetitions` | `https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `lfb_pbp` / `lfbPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `lfb_player_box` / `lfbPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `lfb_schedule` / `lfbSchedule` | `https://hosted.dcd.shared.geniussports.com/FFBB/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `lfb_schedule` / `lfbSchedule` | `https://hosted.dcd.shared.geniussports.com/FFBB/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `lfb_shots` / `lfbShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `lfb_team_box` / `lfbTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `lnbm_competitions` / `lnbmCompetitions` | `https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `lnbm_pbp` / `lnbmPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `lnbm_player_box` / `lnbmPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `lnbm_schedule` / `lnbmSchedule` | `https://hosted.dcd.shared.geniussports.com/FRB/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `lnbm_schedule` / `lnbmSchedule` | `https://hosted.dcd.shared.geniussports.com/FRB/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `lnbm_shots` / `lnbmShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `lnbm_team_box` / `lnbmTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `lub_competitions` / `lubCompetitions` | `https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `lub_pbp` / `lubPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `lub_player_box` / `lubPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `lub_schedule` / `lubSchedule` | `https://hosted.dcd.shared.geniussports.com/FUBB/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `lub_schedule` / `lubSchedule` | `https://hosted.dcd.shared.geniussports.com/FUBB/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `lub_shots` / `lubShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `lub_team_box` / `lubTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `mpbl_competitions` / `mpblCompetitions` | `https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `mpbl_pbp` / `mpblPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `mpbl_player_box` / `mpblPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `mpbl_schedule` / `mpblSchedule` | `https://hosted.dcd.shared.geniussports.com/MPBL/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `mpbl_schedule` / `mpblSchedule` | `https://hosted.dcd.shared.geniussports.com/MPBL/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `mpbl_shots` / `mpblShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `mpbl_team_box` / `mpblTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `nznbl_competitions` / `nznblCompetitions` | `https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `nznbl_pbp` / `nznblPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `nznbl_player_box` / `nznblPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `nznbl_schedule` / `nznblSchedule` | `https://hosted.dcd.shared.geniussports.com/NZNBL/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `nznbl_schedule` / `nznblSchedule` | `https://hosted.dcd.shared.geniussports.com/NZNBL/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `nznbl_shots` / `nznblShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `nznbl_team_box` / `nznblTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `sbl_dam_competitions` / `sblDamCompetitions` | `https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `sbl_dam_pbp` / `sblDamPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `sbl_dam_player_box` / `sblDamPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `sbl_dam_schedule` / `sblDamSchedule` | `https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `sbl_dam_schedule` / `sblDamSchedule` | `https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `sbl_dam_shots` / `sblDamShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `sbl_dam_team_box` / `sblDamTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `sbl_herr_competitions` / `sblHerrCompetitions` | `https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `sbl_herr_pbp` / `sblHerrPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `sbl_herr_player_box` / `sblHerrPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `sbl_herr_schedule` / `sblHerrSchedule` | `https://hosted.dcd.shared.geniussports.com/SBF/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `sbl_herr_schedule` / `sblHerrSchedule` | `https://hosted.dcd.shared.geniussports.com/SBF/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `sbl_herr_shots` / `sblHerrShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `sbl_herr_team_box` / `sblHerrTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `slb_competitions` / `slbCompetitions` | `https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `slb_pbp` / `slbPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `slb_player_box` / `slbPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `slb_schedule` / `slbSchedule` | `https://hosted.dcd.shared.geniussports.com/SLB/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `slb_schedule` / `slbSchedule` | `https://hosted.dcd.shared.geniussports.com/SLB/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `slb_shots` / `slbShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `slb_team_box` / `slbTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `urvalsdeild_competitions` / `urvalsdeildCompetitions` | `https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `urvalsdeild_pbp` / `urvalsdeildPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `urvalsdeild_player_box` / `urvalsdeildPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `urvalsdeild_schedule` / `urvalsdeildSchedule` | `https://hosted.dcd.shared.geniussports.com/KKI/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `urvalsdeild_schedule` / `urvalsdeildSchedule` | `https://hosted.dcd.shared.geniussports.com/KKI/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `urvalsdeild_shots` / `urvalsdeildShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `urvalsdeild_team_box` / `urvalsdeildTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 | `wbbl_competitions` / `wbblCompetitions` | `https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` | — | — | `parse_genius_competitions` | — |
 | `wbbl_pbp` / `wbblPbp` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_pbp` | — |
 | `wbbl_player_box` / `wbblPlayerBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_player_box` | — |
-| `wbbl_schedule` / `wbblSchedule` | `https://hosted.dcd.shared.geniussports.com/WBBL/en/competition/{comp_id}/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
+| `wbbl_schedule` / `wbblSchedule` | `https://hosted.dcd.shared.geniussports.com/WBBL/en/schedule` | — | `season`, `comp_id`, `round_number` | `parse_genius_schedule` | — |
 | `wbbl_shots` / `wbblShots` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_shots` | — |
 | `wbbl_team_box` / `wbblTeamBox` | `https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json` | `match_id`\* | — | `parse_genius_team_box` | — |
 

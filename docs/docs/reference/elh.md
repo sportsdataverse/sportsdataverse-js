@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.elh.elhEvents({ match_id: 2928321, parsed: true });
+```
 
 ## Native API — hokej.cz (Czech Extraliga)
 

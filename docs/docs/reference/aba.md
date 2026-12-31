@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.aba.abaPlayerGames({ player_id: 4807, season: 2026, parsed: true });
+```
 
 ## Native API — ABA League
 

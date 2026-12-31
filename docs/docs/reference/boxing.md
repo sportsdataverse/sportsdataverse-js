@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.boxing.boxerbookSchedule({ parsed: true });
+```
 
 ## Native API — Boxerbook API v1
 
-Flat (non-ESPN) wrappers for [Boxerbook API v1](https://boxerbook.com). Host: `https://boxerbook.com/v1`. Each method is exposed under BOTH its snake_case name `boxerbook_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.boxing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Boxerbook API v1](https://boxerbook.com). Host: `https://boxerbook.com/v1`. Each method is exposed under BOTH its snake_case name `boxerbook_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.boxing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** 60 requests a minute, 50 a day; credit Boxerbook with a link.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -143,7 +144,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — Open Boxing
 
-Flat (non-ESPN) wrappers for [Open Boxing](https://openboxing.org). Host: `https://openboxing.org/api`. Each method is exposed under BOTH its snake_case name `open_boxing_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.boxing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Open Boxing](https://openboxing.org). Host: `https://openboxing.org/api`. Each method is exposed under BOTH its snake_case name `open_boxing_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.boxing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** MIT License.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

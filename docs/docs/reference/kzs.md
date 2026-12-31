@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.kzs.kzsMatches({ competition_id: 579, date_from: '2025-10-01T00:00:00.000Z', date_to: '2025-10-31T23:59:59.000Z', parsed: true });
+```
 
 ## Native API — KZS (Basketball Federation of Slovenia)
 

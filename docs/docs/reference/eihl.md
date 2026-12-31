@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.eihl.eihlSchedule({ league_id: 3, season: 2027, parsed: true });
+```
 
 ## Native API — eSports hokejovyzapis (DEL, ICEHL, EIHL, Metal Ligaen)
 

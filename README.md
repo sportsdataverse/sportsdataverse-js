@@ -24,8 +24,8 @@ providers, and the published SportsDataverse / nflverse release datasets — wit
 parser layer, one error vocabulary and TypeScript types for every call.
 
 - **148 ESPN endpoints** on **52 leagues**: one call shape everywhere; some are scoped (NCAA, football, MLB, golf, tennis, racing, MMA), and lacrosse, golf, tennis, racing, MMA, rugby, rugby league, Australian football, volleyball, water polo, field hockey and the PWHL expose a subset.
-- **2483 flat-API wrappers across 123 families** — 44 league families on their league
-  namespace (MLB Stats, Statcast, NHL ×4, NFL.com, stats.nba.com, …) and 79 provider
+- **2737 flat-API wrappers across 126 families** — 45 league families on their league
+  namespace (MLB Stats, Statcast, NHL ×4, NFL.com, stats.nba.com, …) and 81 provider
   families on their own (HockeyTech, The Odds API, CBS, Fox, Yahoo, 247Sports, On3,
   EuroLeague, KBL, CBA, SHL, Liiga, KHL, PGA TOUR, Formula 1, Kalshi, …).
 - **618 dataset loaders** (`load*`) that read the release parquet directly.
@@ -251,7 +251,10 @@ drift gate (`npm run codegen:check`) in CI. Five surfaces, each documented under
 
 - **ESPN, vendored** — sdv-py's `espn_*.yaml` (copied at a pinned commit by `npm run vendor`,
   hash-locked) → `src/generated/espn/<league>.ts`, 148 endpoints × 52 leagues.
-- **Native families, vendored** — sdv-py's `<family>.yaml` + returns schemas → `src/generated/flat/*.ts` (23 families).
+- **Native families, vendored** — sdv-py's `<family>.yaml` + returns schemas → `src/generated/flat/*.ts`
+  (119 families). For 98 of them sdv-py's own request code and parsers are translated to TypeScript too
+  (`tools/transpile/py2ts.py` → `src/generated/py/`, on the runtime in `src/py/`), and compared with Python
+  on recorded responses; the parsers of the other 21 are ported by hand.
 - **Native families, JS-owned** — `tools/codegen/endpoints/{hockeytech,odds_api,yahoo_scores,recruiting}.yaml`, edited here.
 - **Dataset loaders** — sdv-py's `releases.yaml` + `loader_schemas.yaml` → `src/generated/loaders/*.ts` + `Load<Name>Row` types.
 - **Hand-written** — `src/` (parsers, analytics, odds, models, producers, discovery, HTTP core),

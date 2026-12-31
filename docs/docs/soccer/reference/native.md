@@ -1644,7 +1644,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — Football-Data.co.uk
 
-Flat (non-ESPN) wrappers for [Football-Data.co.uk](https://www.football-data.co.uk). Host: `https://www.football-data.co.uk`. Each method is exposed under BOTH its snake_case name `football_data_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.soccer`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Football-Data.co.uk](https://www.football-data.co.uk). Host: `https://www.football-data.co.uk`. Each method is exposed under BOTH its snake_case name `football_data_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.soccer`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** CSV archive.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

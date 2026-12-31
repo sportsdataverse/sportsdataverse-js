@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.lba.lbaStandings({ championship_id: 602, round: 3, parsed: true });
+```
 
 ## Native API — Lega Basket Serie A
 

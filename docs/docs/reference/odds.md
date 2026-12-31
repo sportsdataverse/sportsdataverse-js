@@ -236,7 +236,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — Polymarket
 
-Flat (non-ESPN) wrappers for [Polymarket](https://polymarket.com). Host: `https://gamma-api.polymarket.com`. Each method is exposed under BOTH its snake_case name `polymarket_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.odds`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Polymarket](https://polymarket.com). Host: `https://gamma-api.polymarket.com`. Each method is exposed under BOTH its snake_case name `polymarket_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.odds`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Read-only Gamma metadata, CLOB order-book and Polymarket US gateway routes.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -827,7 +827,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — Kalshi
 
-Flat (non-ESPN) wrappers for [Kalshi](https://kalshi.com). Host: `https://api.elections.kalshi.com/trade-api/v2`. Each method is exposed under BOTH its snake_case name `kalshi_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.odds`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Kalshi](https://kalshi.com). Host: `https://api.elections.kalshi.com/trade-api/v2`. Each method is exposed under BOTH its snake_case name `kalshi_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.odds`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Keyless Trade API v2 market-data routes.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

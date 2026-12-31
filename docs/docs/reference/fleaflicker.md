@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.fleaflicker.fleaflickerScoreboard({ league_id: 206154, period: 5, parsed: true });
+```
 
 ## Native API — Fleaflicker API
 

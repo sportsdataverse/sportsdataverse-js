@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.champion_data.championDataCompetitions({ parsed: true });
+```
 
 ## Native API — Champion Data match centres
 
-Flat (non-ESPN) wrappers for [Champion Data match centres](https://www.championdata.com). Host: `https://mc.championdata.com/data`. Each method is exposed under BOTH its snake_case name `champion_data_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.champion_data`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Champion Data match centres](https://www.championdata.com). Host: `https://mc.championdata.com/data`. Each method is exposed under BOTH its snake_case name `champion_data_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.champion_data`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented files behind the match centres.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

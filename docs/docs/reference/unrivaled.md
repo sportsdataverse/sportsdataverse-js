@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.unrivaled.unrivaledSchedule({ season: 2026, parsed: true });
+```
 
 ## Native API — Unrivaled page data
 
-Flat (non-ESPN) wrappers for [Unrivaled page data](https://www.unrivaled.basketball). Host: `https://www.unrivaled.basketball`. Each method is exposed under BOTH its snake_case name `unrivaled_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.unrivaled`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Unrivaled page data](https://www.unrivaled.basketball). Host: `https://www.unrivaled.basketball`. Each method is exposed under BOTH its snake_case name `unrivaled_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.unrivaled`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The data its own pages carry.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

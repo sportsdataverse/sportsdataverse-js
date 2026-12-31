@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.plk.plkGames({ season: 2026, parsed: true });
+```
 
 ## Native API — PLK (Polish Basketball League)
 

@@ -125,7 +125,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — League One Volleyball site
 
-Flat (non-ESPN) wrappers for [League One Volleyball site](https://www.lovb.com). Host: `https://www.lovb.com`. Each method is exposed under BOTH its snake_case name `lovb_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.volleyball`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [League One Volleyball site](https://www.lovb.com). Host: `https://www.lovb.com`. Each method is exposed under BOTH its snake_case name `lovb_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.volleyball`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The terms bar robots (runtime only).
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -482,7 +482,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — Major League Volleyball site API
 
-Flat (non-ESPN) wrappers for [Major League Volleyball site API](https://mlvb.com). Host: `https://mlvb.com`. Each method is exposed under BOTH its snake_case name `mlv_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.volleyball`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Major League Volleyball site API](https://mlvb.com). Host: `https://mlvb.com`. Each method is exposed under BOTH its snake_case name `mlv_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.volleyball`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** The terms bar robots (runtime only).
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

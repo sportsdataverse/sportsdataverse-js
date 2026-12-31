@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.tbf.tbfSchedule({ competition: 'bsl', season: 2027, week: 1, parsed: true });
+```
 
 ## Native API — TBF app API (BSL, TBL, KBSL)
 

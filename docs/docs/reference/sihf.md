@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.sihf.sihfStandings({ season: 2026, league_id: 1, parsed: true });
+```
 
 ## Native API — SIHF statistics API
 

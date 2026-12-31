@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.sumo.sumoRikishiMatches({ basho_id: 202511, rikishi_id: 19, parsed: true });
+```
 
 ## Native API — Sumo-API
 
-Flat (non-ESPN) wrappers for [Sumo-API](https://www.sumo-api.com). Host: `https://www.sumo-api.com`. Each method is exposed under BOTH its snake_case name `sumo_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.sumo`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Sumo-API](https://www.sumo-api.com). Host: `https://www.sumo-api.com`. Each method is exposed under BOTH its snake_case name `sumo_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.sumo`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Show a credit with the link.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

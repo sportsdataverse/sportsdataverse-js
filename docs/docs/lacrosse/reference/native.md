@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.lacrosse` also wraps the league's own live APIs. S
 
 ## Native API — Premier Lacrosse League stats API
 
-Flat (non-ESPN) wrappers for [Premier Lacrosse League stats API](https://stats.premierlacrosseleague.com). Host: `https://stats.premierlacrosseleague.com`. Each method is exposed under BOTH its snake_case name `pll_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.lacrosse`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Premier Lacrosse League stats API](https://stats.premierlacrosseleague.com). Host: `https://stats.premierlacrosseleague.com`. Each method is exposed under BOTH its snake_case name `pll_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.lacrosse`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** No key; the proxy answers only the stats site's own Referer, which the runtime sends.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -889,7 +889,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — National Lacrosse League stats feed
 
-Flat (non-ESPN) wrappers for [National Lacrosse League stats feed](https://www.nll.com). Host: `https://nllstatsapp.aordev.com`. Each method is exposed under BOTH its snake_case name `nll_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.lacrosse`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [National Lacrosse League stats feed](https://www.nll.com). Host: `https://nllstatsapp.aordev.com`. Each method is exposed under BOTH its snake_case name `nll_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.lacrosse`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented feed behind nll.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

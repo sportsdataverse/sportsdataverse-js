@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.ncaa_gql.ncaaGqlScoreboard({ contest_date: '12/17/2026', division: 1, season: 2026, sport_code: 'WVB', parsed: true });
+```
 
 ## Native API — NCAA.com scoreboard GraphQL
 
-Flat (non-ESPN) wrappers for [NCAA.com scoreboard GraphQL](https://www.ncaa.com/scoreboard). Host: `https://sdataprod.ncaa.com`. Each method is exposed under BOTH its snake_case name `ncaa_gql_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.ncaa_gql`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [NCAA.com scoreboard GraphQL](https://www.ncaa.com/scoreboard). Host: `https://sdataprod.ncaa.com`. Each method is exposed under BOTH its snake_case name `ncaa_gql_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.ncaa_gql`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented gateway behind ncaa.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

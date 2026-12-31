@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.bleague.bleagueSchedule({ day: 4, month: 10, season: 2026, tab: 1, parsed: true });
+```
 
 ## Native API — B.LEAGUE (Japan)
 

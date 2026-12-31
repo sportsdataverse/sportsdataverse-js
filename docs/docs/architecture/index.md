@@ -40,7 +40,8 @@ sdv-py pin: [`b388f4e60898`](https://github.com/sportsdataverse/sportsdataverse-
 ## The surfaces
 
 - [ESPN (vendored)](./espn-vendored) — one YAML per ESPN host family, bound on every league.
-- [Native families, vendored](./flat-vendored) — MLB, NHL, stats.nba.com, PFF, … from sdv-py.
+- [Native families, vendored](./flat-vendored) — MLB, NHL, stats.nba.com, PFF, … from sdv-py;
+  most of them run sdv-py's own parsers, translated to TypeScript.
 - [Native families, JS-owned](./flat-js-owned) — HockeyTech, The Odds API, Yahoo scores.
 - [Dataset loaders](./loaders) — the `load*` readers of the published release parquet.
 - [Hand-written modules](./hand-written) — parsers, analytics, odds math, models, producers,

@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.mma` also wraps the league's own live APIs. Same `
 
 ## Native API — UFC event statistics files
 
-Flat (non-ESPN) wrappers for [UFC event statistics files](https://www.ufc.com/events). Host: `https://d29dxerjsp82wz.cloudfront.net/api/v3`. Each method is exposed under BOTH its snake_case name `ufc_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.mma`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [UFC event statistics files](https://www.ufc.com/events). Host: `https://d29dxerjsp82wz.cloudfront.net/api/v3`. Each method is exposed under BOTH its snake_case name `ufc_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.mma`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented files behind ufc.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

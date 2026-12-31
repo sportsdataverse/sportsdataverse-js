@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.bnxt.sportpressSchedule({ season: 2026, parsed: true });
+```
 
 ## Native API — BNXT League (Sportpress)
 

@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.thesportsdb.thesportsdbLeagueNextEvents({ id: '4328', parsed: true });
+```
 
 ## Native API — TheSportsDB
 
-Flat (non-ESPN) wrappers for [TheSportsDB](https://www.thesportsdb.com). Host: `https://www.thesportsdb.com/api/v1/json/123`. Each method is exposed under BOTH its snake_case name `thesportsdb_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.thesportsdb`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [TheSportsDB](https://www.thesportsdb.com). Host: `https://www.thesportsdb.com/api/v1/json/123`. Each method is exposed under BOTH its snake_case name `thesportsdb_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.thesportsdb`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Free test key by default; THESPORTSDB_API_KEY for your own.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

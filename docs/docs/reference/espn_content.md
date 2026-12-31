@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.espn_content.espnContentLeagueNews({ league_slug: 'nfl', sport_slug: 'football', parsed: true });
+```
 
 ## Native API — ESPN content API
 

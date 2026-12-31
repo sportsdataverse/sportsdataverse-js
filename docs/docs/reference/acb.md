@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.acb.acbRoundMatches({ round_id: 6017, season: 2027, parsed: true });
+```
 
 ## Native API — ACB (Liga Endesa)
 

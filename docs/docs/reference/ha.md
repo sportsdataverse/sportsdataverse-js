@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.ha.haSchedule({ parsed: true });
+```
 
 ## Native API — HockeyAllsvenskan site API
 

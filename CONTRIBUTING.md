@@ -57,6 +57,7 @@ Useful scripts:
 | `npm run typecheck:strict` | `tsc -p tsconfig.strict.json` (equals the build; CI) |
 | `npm test` | Mocha suite over `test/**/*.test.js` under **c8** (no network; coverage thresholds enforced) |
 | `npm run coverage:generated` | re-report the last run over the generated runtime modules alone (`.c8rc.generated.json`; fails below its functions floor) |
+| `npm run coverage:translated` | re-report the last run over the modules translated from sdv-py (`.c8rc.translated.json`, floors of its own) |
 | `npm run coverage:all` | re-report the last run with generated runtime code counted (`.c8rc.all.json`, the Codecov report; lines floor) |
 | `npm run docs:examples` / `docs:examples:check` | refresh / **gate** the frozen guide + tutorial outputs and `examples-source.json` |
 | `npm run api:report` | rewrite the API Extractor reports `etc/*.api.md` from the built `.d.ts`; commit them with any public-API change |
@@ -86,18 +87,22 @@ Three kinds of callables:
   `espn_fitt_v3.yaml`, `espn_cdn.yaml`) — one core, parameterized on `(sport, league)`
   slugs: **148 endpoint short names** exposed across **52 leagues** as
   `espn_<league>_<short>` + `espn<League><Short>`.
-- **Flat APIs** (non-ESPN absolute hosts) — **2483 wrappers across 123 families**:
-  **44 league families** (MLB Stats, Statcast, NHL ×4, NFL.com, PFF API, NFL Pro,
+- **Flat APIs** (non-ESPN absolute hosts) — **2737 wrappers across 126 families**:
+  **45 league families** (MLB Stats, Statcast, NHL ×4, NFL.com, PFF API, NFL Pro,
   KenPom, MLS, NWSL, stats.nba.com, stats.wnba.com) merged onto their league
-  namespace, and **79 provider families** (Odds / 247 RDB + site pages / old 247 /
+  namespace, and **81 provider families** (Odds / 247 RDB + site pages / old 247 /
   CBS / Fox / Yahoo ×2 / HockeyTech / BartTorvik men's + women's / On3 / ASA) on
   standalone `sdv.<provider>.*` namespaces. `npm run codegen` prints the current
   counts.
-- **Translated families**: 95 of those are not ported by hand. `tools/transpile/py2ts.py`
+- **Translated families**: 98 of those are not ported by hand. `tools/transpile/py2ts.py`
   turns sdv-py's own request code and parsers into TypeScript (`src/generated/py/`), on a
   runtime that behaves like Python (`src/py/`). `tools/transpile/modules.json` lists them.
   Never edit `src/generated/py/`: change sdv-py, the translator or `src/py/`, then run
   `SDV_PY_REPO=<checkout at the pin> npm run transpile`. `npm run transpile:check` is the gate.
+  `test/translated.test.js` holds each function to one recorded Python call, and
+  `test/py-runtime.test.js` holds the runtime to Python itself: add a line to
+  `tools/parity/translated/runtime_cases.py` when `src/py/` learns something new, then run
+  `runtime.py` beside it from the sdv-py checkout.
 
 - **Release loaders** — **618 `load*` functions**, one per entry of sdv-py's
   `releases.yaml` (see [Release dataset loaders](#release-dataset-loaders)).
@@ -369,7 +374,10 @@ for the wire cases the tests replay.
   the same run with `.c8rc.all.json`: `dist/**` minus only the type-only generated emit,
   `dist/generated/{rows,loader_rows,params}/` and `namespaces` (they compile to `export {};`;
   `test/coverage-config.test.js` scans `dist/generated` and fails if the excluded set and the
-  type-only set differ). CI uploads that report, `coverage-all/lcov.info`, to Codecov. Its one
+  type-only set differ), and the translated modules, `dist/generated/py/`, which have a report of
+  their own (`npm run coverage:translated`; their branches are Python's, and the recorded responses
+  do not reach them all). CI uploads both reports, `coverage-all/lcov.info` and
+  `coverage-translated/lcov.info`, to Codecov. The first one's only
   floor, **lines 99**, is a tripwire for a counted type-only module; it is not a second
   hand-written gate.
 - **Generated code is tracked by function coverage.** A generated wrapper is a one-line

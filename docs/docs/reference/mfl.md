@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.mfl.mflSchedule({ league_id: '54040', season: 2020, week: 3, parsed: true });
+```
 
 ## Native API — MyFantasyLeague API
 
-Flat (non-ESPN) wrappers for [MyFantasyLeague API](https://www.myfantasyleague.com). Host: `https://api.myfantasyleague.com`. Each method is exposed under BOTH its snake_case name `mfl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.mfl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [MyFantasyLeague API](https://www.myfantasyleague.com). Host: `https://api.myfantasyleague.com`. Each method is exposed under BOTH its snake_case name `mfl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.mfl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** None for public leagues (no harvesting of leagues or users).
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

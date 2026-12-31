@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.tennis` also wraps the league's own live APIs. Sam
 
 ## Native API — WTA API
 
-Flat (non-ESPN) wrappers for [WTA API](https://www.wtatennis.com). Host: `https://api.wtatennis.com/tennis`. Each method is exposed under BOTH its snake_case name `wta_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.tennis`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [WTA API](https://www.wtatennis.com). Host: `https://api.wtatennis.com/tennis`. Each method is exposed under BOTH its snake_case name `wta_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.tennis`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented API behind wtatennis.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.racing` also wraps the league's own live APIs. Sam
 
 ## Native API — NASCAR results files
 
-Flat (non-ESPN) wrappers for [NASCAR results files](https://www.nascar.com). Host: `https://cf.nascar.com`. Each method is exposed under BOTH its snake_case name `nascar_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.racing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [NASCAR results files](https://www.nascar.com). Host: `https://cf.nascar.com`. Each method is exposed under BOTH its snake_case name `nascar_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.racing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented files behind nascar.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -512,7 +512,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — IndyCar results
 
-Flat (non-ESPN) wrappers for [IndyCar results](https://www.indycar.com/results). Host: `https://www.indycar.com/api/results`. Each method is exposed under BOTH its snake_case name `indycar_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.racing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [IndyCar results](https://www.indycar.com/results). Host: `https://www.indycar.com/api/results`. Each method is exposed under BOTH its snake_case name `indycar_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.racing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented routes behind indycar.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
@@ -638,7 +638,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — MotoGP results API
 
-Flat (non-ESPN) wrappers for [MotoGP results API](https://www.motogp.com/en/gp-results). Host: `https://api.motogp.pulselive.com/motogp`. Each method is exposed under BOTH its snake_case name `motogp_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.racing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [MotoGP results API](https://www.motogp.com/en/gp-results). Host: `https://api.motogp.pulselive.com/motogp`. Each method is exposed under BOTH its snake_case name `motogp_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.racing`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented API behind motogp.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

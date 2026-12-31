@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.plg.pleagueSchedule({ season: 2023, parsed: true });
+```
 
 ## Native API — P. LEAGUE+ (Taiwan) and Preciser
 

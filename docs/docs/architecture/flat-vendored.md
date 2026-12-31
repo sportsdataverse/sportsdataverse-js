@@ -141,6 +141,14 @@ sdv-py pin: [`b388f4e60898`](https://github.com/sportsdataverse/sportsdataverse-
 | `cba` | 27 |
 <!-- /gen:status -->
 
+**Translated families:** for 98 of these, listed in `tools/transpile/modules.json`, the code behind
+the wrapper is not a hand port. `tools/transpile/py2ts.py` translates sdv-py's own request code and
+parsers into `src/generated/py/*.ts`, on a runtime that behaves like Python (`src/py/`). One recorded
+Python call per function (its requests, body, table, and what it does with a broken answer) is the
+test: `test/translated.test.js` compares, and `npm run transpile:check` fails when a translated file
+is edited or stale. sdv-py sources that are not here are listed with the reason in `vendor.yaml`
+(`not_ported:`).
+
 **Generator step:** `generate.mjs` loads each `tools/codegen/endpoints/<family>.yaml`, applies
 sdv-py's `name_pattern` / `qualifier` naming, and renders `src/generated/flat/<family>.ts` (a
 written module, one `export const` per endpoint, typed `Wrapper` / `SectionedWrapper`),
@@ -158,6 +166,7 @@ the parser-parity harness (`test/parsers/parity.test.js`) and `test/types/agreem
 (every parsed value on the committed captures against its generated row type).
 
 **How to change it:** endpoints change in sdv-py, then re-vendor. A JS-only endpoint or a
-different parser binding goes in the family's overlay. A parser port that diverges from sdv-py's
+different parser binding goes in the family's overlay. A translated family changes in sdv-py, the translator or
+`src/py/`, then `npm run transpile`. A parser port that diverges from sdv-py's
 drops the returns table through `schema_incompatible` in `vendor.yaml` rather than shipping a
 wrong one.

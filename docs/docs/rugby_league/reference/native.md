@@ -28,7 +28,7 @@ Beyond the ESPN surface, `sdv.rugby_league` also wraps the league's own live API
 
 ## Native API — NRL.com page data
 
-Flat (non-ESPN) wrappers for [NRL.com page data](https://www.nrl.com/draw/). Host: `https://www.nrl.com`. Each method is exposed under BOTH its snake_case name `nrl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.rugby_league`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [NRL.com page data](https://www.nrl.com/draw/). Host: `https://www.nrl.com`. Each method is exposed under BOTH its snake_case name `nrl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.rugby_league`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented routes behind nrl.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

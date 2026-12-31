@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.atrium.lnbSchedule({ season: 2026, competition_id: '3f4064bb-51ad-11f0-aaaf-2923c944b404', parsed: true });
+```
 
 ## Native API — Sportradar Atrium embed API
 

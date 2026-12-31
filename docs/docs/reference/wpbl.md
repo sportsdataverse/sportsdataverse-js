@@ -33,11 +33,12 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.wpbl.wpblSchedule({ season_id: 'c9sgab9f9yx00z75', parsed: true });
+```
 
 ## Native API — Women's Pro Baseball League stats feed
 
-Flat (non-ESPN) wrappers for [Women's Pro Baseball League stats feed](https://www.womensprobaseballleague.com). Host: `https://stats.womensprobaseballleague.com`. Each method is exposed under BOTH its snake_case name `wpbl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.wpbl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
+Flat (non-ESPN) wrappers for [Women's Pro Baseball League stats feed](https://www.womensprobaseballleague.com). Host: `https://stats.womensprobaseballleague.com`. Each method is exposed under BOTH its snake_case name `wpbl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.wpbl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Access and credit:** Undocumented feed behind womensprobaseballleague.com.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|

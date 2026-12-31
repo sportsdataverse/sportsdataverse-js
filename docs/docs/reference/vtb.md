@@ -33,7 +33,8 @@ toc_max_heading_level: 2
 ```js
 import sdv from 'sportsdataverse';
 
-undefined```
+await sdv.vtb.vtbInfobasketPlayoffGames({ comp_id: 54281, parsed: true });
+```
 
 ## Native API — VTB United League
 
