@@ -228,6 +228,7 @@ export function _leaders(row: unknown): unknown {
   leaders = $.m(row, "get", "leaders");
   return ($.isinstance(leaders, $.b_dict) ? leaders : $.dict_());
 }
+$.sig(_leaders, "row");
 export function _it_game_leaders(raw: unknown): unknown {
   return ((): unknown => { const $r: unknown[] = []; for (const r of $.iter(_overview(raw, "game_leaders"))) { for (const $x16 of $.iter($.m(_leaders(r), "items"))) { const [stat, leader] = $.unpack($x16, 2); if (!$.isinstance(leader, $.b_dict)) continue; $r.push($.dict_($.star(r), ["stat", stat], ["leader", leader])); } } return $r; })();
 }

@@ -34,6 +34,7 @@ export const CHAMPIONSHIP: unknown = $.dict_(["championship_id", m__league_feeds
 export function _teams(payload: unknown): unknown {
   return ((): unknown => { let $t2: unknown; const $r = $.dict_(); for (const t of $.iter(m__league_feeds.nodes(payload, "teams"))) { if (!(($.m($.str(($.t($t2 = $.m(t, "get", "teamId")) ? $t2 : "")), "isdigit") as boolean))) continue; $r.set($.int($.get(t, "teamId")), { team: $.m(t, "get", "nameShort"), home_away: ($.t($.m(t, "get", "isHome")) ? "home" : "away") }); } return $r; })();
 }
+$.sig(_teams, "payload");
 export function _group(player: unknown): unknown {
   return ($.t($.m(player, "get", "category")) ? m_dl_utils.underscore($.get(player, "category")) : null);
 }

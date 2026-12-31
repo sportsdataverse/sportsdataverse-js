@@ -135,6 +135,7 @@ export function _finish(df: unknown, return_as_pandas: unknown): unknown {
 export function _json(value: unknown): unknown {
   return (($.isinstance(value, $.b_list) && $.t(value)) ? $.json.dumps(value, $.kw({ ensure_ascii: false })) : null);
 }
+$.sig(_json, "value");
 export function _game_ctx(gmkey: unknown): unknown {
   let parts: unknown;
   parts = ($.isinstance(gmkey, $.b_str) ? m_basketball_kbl_kbl_codes.game_key_parts(gmkey) : null);

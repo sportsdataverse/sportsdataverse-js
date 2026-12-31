@@ -901,6 +901,7 @@ export function record_for(kind: unknown, html: unknown, want: unknown = $.dict_
   }
   throw new _NotParsed(`unknown page kind ${$.repr(kind)}`);
 }
+$.sig(record_for, "kind,html,**want");
 export const _BOX_KEYS: unknown = $.set_(["q1_home", "q1_away", "q2_home", "q2_away", "q3_home", "q3_away", "q4_home", "q4_away", "ot1_home", "ot1_away", "ot2_home", "ot2_away", "score_home", "score_away", "home", "away", "home_total", "away_total"]);
 export const MAX_UNCREDITED: unknown = 3;
 export function _score(v: unknown): unknown {

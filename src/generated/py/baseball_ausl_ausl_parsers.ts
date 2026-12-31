@@ -89,6 +89,7 @@ export function _game(row: unknown): unknown {
   }
   return game;
 }
+$.sig(_game, "row");
 export function parse_ausl_schedule(raw: unknown, return_as_pandas: unknown = false): unknown {
   return m__league_feeds.table(((): unknown => { const $r: unknown[] = []; for (const row of $.iter(_rows(raw))) { $r.push(_game(row)); } return $r; })(), SCHEDULE, return_as_pandas);
 }

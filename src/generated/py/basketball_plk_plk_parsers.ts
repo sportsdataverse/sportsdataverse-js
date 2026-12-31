@@ -95,6 +95,7 @@ export function _season(site_id: unknown): unknown {
   n = _i(site_id);
   return (!$.t(n) ? null : ($.le(n, 10) ? $.add(n, 2003) : $.add(n, 1998)));
 }
+$.sig(_season, "site_id");
 export const _GAME: unknown = { game_id: INT, season: INT, competition_id: INT, competition: S, stage_id: INT, stage: S, round: S, game_number: S, game_date: D, tipoff_local: LOCAL, tipoff_utc: UTC, is_finished: B, home_team_id: INT, home_team: S, away_team_id: INT, away_team: S, home_score: INT, away_score: INT, period_scores: S, slug: S };
 export const _KEYS: unknown = { game_id: INT, season: INT };
 export const _SIDE: unknown = { team_id: INT, team: S, is_home: B };
@@ -117,6 +118,7 @@ export function _body(raw: unknown): unknown {
   }
   return $.tuple_(raw, $.dict_());
 }
+$.sig(_body, "raw");
 export function _game_row(g: unknown): unknown {
   let home: unknown, away: unknown, league: unknown, stage: unknown;
   [home, away] = [_obj($.m(g, "get", "homeTeam")), _obj($.m(g, "get", "guestTeam"))];
@@ -218,6 +220,7 @@ export const parse_plk_game = $.callf(m_errors._data_only, [$.sig(parse_plk_game
 export function _box(stats: unknown): unknown {
   return ((): unknown => { const $r = $.dict_(); for (const $x15 of $.iter($.m(_BOX_WIRE, "items"))) { const [col, key] = $.unpack($x15, 2); $r.set(col, $.m(stats, "get", key)); } return $r; })();
 }
+$.sig(_box, "stats");
 export function _plus_minus(rows: unknown): unknown {
   let r: unknown;
   if (!($.any((function* (): Generator<unknown> { for (const r of $.iter(rows)) { yield $.get(r, "plus_minus"); } })()))) {

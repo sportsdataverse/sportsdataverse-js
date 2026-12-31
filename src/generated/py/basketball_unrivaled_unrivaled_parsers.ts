@@ -36,6 +36,7 @@ export function _names(row: unknown): unknown {
   let $t4: unknown;
   return ((): unknown => { const $r: unknown[] = []; for (const i of $.iter(($.t($t4 = $.m(row, "get", "images")) ? $t4 : []))) { $r.push($.m($.str(i), "removesuffix", " Logo")); } return $r; })();
 }
+$.sig(_names, "row");
 export function _game_id(link: unknown): unknown {
   let found: unknown;
   found = $.m(_GAME, "search", $.str(link));

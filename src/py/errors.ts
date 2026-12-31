@@ -48,3 +48,4 @@ export function _data_body(payload: unknown): unknown {
 export const _data_only = (parse: unknown): unknown => _normalize_payload(parse, _data_body);
 export const _dict_only = (parse: unknown): unknown => _normalize_payload(parse, (x) => (isDict(x) ? x : {}));
 export const _redact_secrets = (s: unknown): unknown => s;
+export const _redact_exception = (_e: unknown): void => undefined;

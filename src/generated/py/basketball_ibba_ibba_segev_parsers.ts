@@ -101,6 +101,7 @@ export function _box(raw: unknown): unknown {
   b = $.m(_result(raw), "get", "boxscore");
   return ($.isinstance(b, $.b_dict) ? b : $.dict_());
 }
+$.sig(_box, "raw");
 export function _box_info(raw: unknown): unknown {
   let g: unknown;
   g = $.m(_box(raw), "get", "gameInfo");
@@ -111,6 +112,7 @@ export function _header(raw: unknown): unknown {
   g = $.m(_result(raw), "get", "gameInfo");
   return ($.isinstance(g, $.b_dict) ? g : $.dict_());
 }
+$.sig(_header, "raw");
 export function _team(info: unknown, side: unknown): unknown {
   let t: unknown;
   t = $.m(info, "get", `${$.str(side)}Team`);

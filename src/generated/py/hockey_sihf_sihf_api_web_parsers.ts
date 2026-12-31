@@ -327,6 +327,7 @@ $.sig(parse_sihf_phases, "raw,*,return_as_pandas,columns");
 export function _game(raw: unknown): unknown {
   return (($.isinstance(raw, $.b_dict) && $.t($.m(raw, "get", "gameId"))) ? raw : $.dict_());
 }
+$.sig(_game, "raw");
 export function _sides(game: unknown): unknown {
   let details: unknown, out: unknown, side: unknown, tid: unknown;
   details = _obj($.m(game, "get", "details"));

@@ -10,8 +10,9 @@
  */
 import { resolveFamily } from '../core/config.js';
 import { _timer, retryDelayMs } from '../core/request.js';
+import { SdvError } from '../core/errors.js';
 import type { TransportRequest } from '../core/transport.js';
-import { type Fn, Kw, NotImplementedError, OSError, PyDict, ValueError, b_int, bind, entries, in_, isDict, list, setPaused, str, t, takeKw } from './core.js';
+import { type Fn, Kw, NotImplementedError, OSError, PyDict, ValueError, b_int, bind, entries, in_, isDict, library, list, pyClass, setPaused, str, t, takeKw } from './core.js';
 import { json as pyJson, urllib_parse } from './lib.js';
 
 // ---------------------------------------------------------------- responses
@@ -152,13 +153,19 @@ async function perform(family: string, s: Send): Promise<Answer> {
         ...(s.body === undefined ? {} : { body: s.body }),
         ...(s.redirect === 'manual' ? { redirect: 'manual' as const } : {}),
       };
-      const r = await cfg.transport(req);
+      const ctx = { family, transport: cfg.transport };
+      let r = await cfg.transport(cfg.auth ? await cfg.auth.apply(req, ctx) : req);
+      if (r.status === 401 && cfg.auth?.refresh) {
+        await cfg.auth.refresh({ ...ctx, request: req });
+        r = await cfg.transport(await cfg.auth.apply(req, ctx));
+      }
       if (i < attempts - 1 && in_(r.status, s.retry)) {
         await _timer.sleep(retryDelayMs(i, r.headers['retry-after']));
         continue;
       }
       return { ok: new Response(r.status, r.headers, bytes(r.data), r.url || s.url) };
     } catch (e) {
+      if (e instanceof SdvError) return { error: e };
       if (i < attempts - 1) {
         await _timer.sleep(retryDelayMs(i));
         continue;
@@ -250,7 +257,7 @@ export class Session {
   $redirect: 'follow' | 'manual' = 'follow';
   $attempts = 1;
   $retry: unknown = [];
-  readonly cookies = { set_policy: (): null => null, clear: (): null => null };
+  readonly cookies = library({ set_policy: (): null => null, clear: (): null => null });
   mount(): null {
     return null;
   }
@@ -260,7 +267,7 @@ export class Session {
     const body = payload(k.data ?? a[1], k.json, headers);
     const u = str(url);
     const redirect = k.allow_redirects === undefined || t(k.allow_redirects) ? this.$redirect : 'manual';
-    return ask({ method: str(method).toUpperCase(), url: u, query: query(k.params ?? a[0]), headers, body, attempts: this.$attempts, retry: this.$retry, timeoutMs: ms(k.timeout), interval: this.$interval, clock: this.$clock ?? new URL(u).host, redirect });
+    return ask({ method: str(method).toUpperCase(), url: u, query: query(k.params ?? a[0]), headers, body, attempts: this.$attempts, retry: this.$retry, timeoutMs: ms(k.timeout), interval: Math.max(this.$interval, spaced.get(new URL(u).host) ?? 0), clock: this.$clock ?? new URL(u).host, redirect });
   }
   get(url: unknown, ...a: unknown[]): unknown {
     const k = takeKw(a) ?? {};
@@ -278,7 +285,23 @@ const ms = (x: unknown): number | undefined => {
   if (Array.isArray(x)) x = x[x.length - 1];
   return typeof x === 'number' ? x * 1e3 : undefined;
 };
+/** `requests.Session` as generated code uses it: called without `new`, or extended. */
+export const SessionClass = pyClass(Session, 'Session') as unknown as typeof Session & (() => Session);
 const plain = new Session();
+export const SHARED_SESSION: unknown = plain;
+const spaced = new Map<string, number>();
+/** Keep `seconds` between two requests to the host of `url`, whatever sends them. */
+export function space(url: unknown, seconds: unknown): void {
+  spaced.set(new URL(str(url)).host, Number(seconds));
+}
+/** `curl_cffi`: one request; whether it looks like a browser is the family's transport's choice. */
+export const curl_cffi = {
+  get: (url: unknown, ...a: unknown[]): unknown => plain.get(url, ...a),
+  post: (url: unknown, ...a: unknown[]): unknown => plain.post(url, ...a),
+  request: (method: unknown, url: unknown, ...a: unknown[]): unknown => plain.request(method, url, ...a),
+  Session: SessionClass,
+  CurlOpt: { RESOLVE: 'RESOLVE' },
+};
 export const RETRYABLE = [403, 408, 429, 500, 502, 503, 504];
 /** sportsdataverse-py's `download`: one URL, its retries, and the response whatever its status. */
 export function download(...a: unknown[]): unknown {

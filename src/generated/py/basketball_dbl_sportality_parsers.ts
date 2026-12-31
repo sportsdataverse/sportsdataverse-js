@@ -218,6 +218,7 @@ export let _body = (raw: unknown): unknown => {
   }
   return raw;
 };
+$.sig(_body, "raw");
 const parse_sportality$ = (raw: unknown, return_as_pandas: unknown = false, columns: unknown = null): unknown => {
   let rows: unknown, lists: unknown, flat: unknown;
   raw = _scrub(raw);

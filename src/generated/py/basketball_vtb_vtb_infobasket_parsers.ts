@@ -14,6 +14,7 @@ export function _names(team_name: unknown, prefix: unknown): unknown {
   d = m_basketball_vtb_vtb_frames.obj(team_name);
   return ((): unknown => { const $r = $.dict_(); for (const $x1 of $.iter($.m(_NAME_SUFFIX, "items"))) { const [wire, col] = $.unpack($x1, 2); $r.set(`${$.str(prefix)}${$.str(col)}`, $.m(d, "get", wire)); } return $r; })();
 }
+$.sig(_names, "team_name,prefix");
 export function _person(info: unknown, bio: unknown): unknown {
   let d: unknown, out: unknown, first: unknown;
   d = m_basketball_vtb_vtb_frames.obj(info);
@@ -144,6 +145,7 @@ export function _online_game_id(raw: unknown): unknown {
 export function _teams(raw: unknown): unknown {
   return m_basketball_vtb_vtb_frames.rows($.m(m_basketball_vtb_vtb_frames.obj(raw), "get", "GameTeams"));
 }
+$.sig(_teams, "raw");
 export const _NOT_PLAY: unknown = $.tuple_(0, 69, 70);
 export function _once(players: unknown): unknown {
   let out: unknown, at: unknown, p: unknown, who: unknown, first: unknown;

@@ -280,6 +280,7 @@ export function _box(table: unknown, ctx: unknown, side: unknown, team: unknown)
   if (!((total !== null))) throw new $.AssertionError();
   return $.tuple_(players, total);
 }
+$.sig(_box, "table,ctx,side,team");
 export function _match_record(html: unknown, want: unknown): unknown {
   let root: unknown, ctx: unknown, title: unknown, chart: unknown, echo: unknown, when: unknown, clubs: unknown, no_page: unknown, teams: unknown, score: unknown, quarters: unknown, periods: unknown, final: unknown, added: unknown, info: unknown, tables: unknown, players: unknown, totals: unknown, i: unknown, side: unknown, rows: unknown, total: unknown, points: unknown, full: unknown, game: unknown, gap: unknown, $t35: unknown, $t36: unknown, $t37: unknown;
   [root, ctx] = [_dom(html), _game_ctx(want)];
@@ -576,6 +577,7 @@ export const _RECORDS: unknown = { stages: _stages_record, schedule: _schedule_r
 export function record_for(kind: unknown, html: unknown, want: unknown): unknown {
   return $.callf($.get(_RECORDS, kind), [html, want]);
 }
+$.sig(record_for, "kind,html,want");
 export const _SEASON_SPEC: unknown = { season: INT, league: S };
 export const _GAME_KEYS: unknown = $.dict_($.star(_SEASON_SPEC), ["stage", S], ["game_code", S], ["game_no", INT]);
 export const _CLUBS: unknown = ((): unknown => { const $r = $.dict_(); for (const s of $.iter($.tuple_("home", "away"))) { for (const $x78 of $.iter($.tuple_($.tuple_("team_id", INT), $.tuple_("team", S), $.tuple_("score", INT)))) { const [k, t] = $.unpack($x78, 2); $r.set(`${$.str(s)}_${$.str(k)}`, t); } } return $r; })();

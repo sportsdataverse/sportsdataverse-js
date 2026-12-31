@@ -68,11 +68,13 @@ export function _body(raw: unknown): unknown {
   body = ($.isinstance(raw, $.b_dict) ? $.m(raw, "get", "rows") : null);
   return ($.isinstance(body, $.b_dict) ? body : $.dict_());
 }
+$.sig(_body, "raw");
 export function _game(raw: unknown): unknown {
   let game: unknown;
   game = $.m(_body(raw), "get", "game");
   return ($.isinstance(game, $.b_dict) ? game : $.dict_());
 }
+$.sig(_game, "raw");
 export function _side(game: unknown, is_home: unknown): unknown {
   let keys: unknown, side: unknown;
   keys = $.dict_($.star(((): unknown => { const $r = $.dict_(); for (const key of $.iter(_KEYS)) { $r.set(key, $.m(game, "get", key)); } return $r; })()), ["is_home", is_home]);

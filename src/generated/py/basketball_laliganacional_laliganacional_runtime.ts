@@ -107,6 +107,7 @@ export function _box(doc: unknown): unknown {
   }
   return tables;
 }
+$.sig(_box, "doc");
 export function game_page(text: unknown, where: unknown = "game page"): unknown {
   let doc: unknown, status: unknown, links: unknown, league: unknown, home_club: unknown, home: unknown, away_league: unknown, away_club: unknown, away: unknown, spans: unknown, day: unknown, home_name: unknown, away_name: unknown, shots: unknown, periods: unknown, out: unknown, exc: unknown, teams: unknown;
   try {
@@ -227,6 +228,7 @@ export function _game(url: unknown, league: unknown, where: unknown): unknown {
   }
   return game;
 }
+$.sig(_game, "url,league,where");
 const _get$ = (url: unknown, params: unknown = null, kwargs: unknown = $.dict_()): unknown => {
   let extra: unknown, where: unknown, path: unknown, kind: unknown, found: unknown, m: unknown, ids: unknown, rows: unknown, send: unknown, page: unknown, $t11: unknown;
   if ($.t((extra = $.sorted($.set_([...$.iter(kwargs), ...$.iter(($.t($t11 = params) ? $t11 : $.dict_()))]))))) {

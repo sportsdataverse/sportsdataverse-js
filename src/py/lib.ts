@@ -1,8 +1,8 @@
 /** The other Python library modules the generated code uses, each under its Python name. */
-import { inflateRawSync, inflateSync } from 'node:zlib';
+import { gunzipSync, inflateRawSync, inflateSync } from 'node:zlib';
 import { decodeHTML } from 'entities';
 import {
-  type Fn, KeyError, Kw, NotImplementedError, PyDict, PyException, PySet, PyTuple, RuntimeError, type PyType, TypeError, ValueError, bytes_, callf, cmp, dict,
+  type Fn, KeyError, Kw, NotImplementedError, OSError, PyDict, PyException, PySet, PyTuple, RuntimeError, type PyType, TypeError, ValueError, bytes_, callf, cmp, dict,
   dict_, entries, float, floatRepr, funcName, get, hash, int, isDict, isinstance, iter, list, mkType, named, named as rename, pyClass, repr, sig, sigOf, spread, str, t, takeKw, tuple_, typeName, library, wholeNumber,
 } from './core.js';
 
@@ -778,4 +778,75 @@ class ZipFile_ {
     return f[0] === 0 ? raw : new Uint8Array(inflateRawSync(raw));
   }
 }
-export const zipfile = { ZipFile: pyClass(ZipFile_, 'ZipFile'), BadZipFile };
+export const gzip = {
+  decompress: (b: unknown): Uint8Array => {
+    try {
+      return new Uint8Array(gunzipSync(b as Uint8Array));
+    } catch (e) {
+      throw new OSError((e as Error).message);
+    }
+  },
+};
+/** `csv.DictReader`: a header row, then one dict per row; fields past the header go under `None`. */
+export const csv = {
+  *DictReader(src: unknown, ..._a: unknown[]): Generator<unknown> {
+    const s = typeof src === 'string' ? src : (src as StringIO_).read();
+    const rows: string[][] = [];
+    let row: string[] = [];
+    let f = '';
+    let q = false;
+    for (let i = 0; i <= s.length; i++) {
+      const c = s[i];
+      if (q) {
+        if (c === '"' && s[i + 1] === '"') f += s[i++];
+        else if (c === '"') q = false;
+        else f += c ?? '';
+      } else if (c === '"' && f === '') q = true;
+      else if (c === ',') {
+        row.push(f);
+        f = '';
+      } else if (c === undefined || c === '\n' || c === '\r') {
+        if (c === '\r' && s[i + 1] === '\n') i++;
+        if (row.length || f) rows.push([...row, f]);
+        row = [];
+        f = '';
+      } else f += c;
+    }
+    const head = rows.shift() ?? [];
+    for (const r of rows) {
+      const d = dict_(...head.map((h, i) => [h, i < r.length ? r[i] : null] as [unknown, unknown]));
+      if (r.length > head.length) d.set(null, r.slice(head.length));
+      yield d;
+    }
+  },
+};
+export const zipfile = {
+  is_zipfile: (src: unknown): boolean => {
+    try {
+      new ZipFile_(src);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  ZipFile: pyClass(ZipFile_, 'ZipFile'), BadZipFile };
+
+class TextFile {
+  constructor(private readonly text: string | undefined) {}
+  is_file(): boolean {
+    return this.text !== undefined;
+  }
+  read_text(..._a: unknown[]): string {
+    if (this.text === undefined) throw new KeyError('no such file');
+    return this.text;
+  }
+}
+/** A folder of text files Python reads from its package, inlined by the generator: `folder / name`. */
+class Folder {
+  constructor(private readonly files: Record<string, string>) {}
+  __truediv__(name: unknown): TextFile {
+    return new TextFile(Object.hasOwn(this.files, name as string) ? this.files[name as string] : undefined);
+  }
+}
+export const folder = (files: Record<string, string>): unknown => new Folder(files);
+export const urllib3_exceptions = { NewConnectionError: class NewConnectionError extends PyException {} };

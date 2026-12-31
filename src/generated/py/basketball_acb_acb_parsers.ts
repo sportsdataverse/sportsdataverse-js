@@ -140,6 +140,7 @@ $.sig(_dct, "v");
 export function _season(edition: unknown): unknown {
   return ((edition === null) ? null : $.add(edition, _SEASON_OFFSET));
 }
+$.sig(_season, "edition");
 export function _clock(rec: unknown, minute: unknown = "minute", second: unknown = "second"): unknown {
   let m: unknown, s: unknown;
   [m, s] = [_i($.m(rec, "get", minute)), _i($.m(rec, "get", second))];
@@ -243,6 +244,7 @@ export function _body(raw: unknown, keys: unknown = []): unknown {
   }
   return ($.any((function* (): Generator<unknown> { for (const k of $.iter(keys)) { yield !$.in_($.m(raw, "get", k), $.tuple_(null, [], $.dict_())); } })()) ? raw : null);
 }
+$.sig(_body, "raw,*keys");
 export function _home_edition(raw: unknown, paths: unknown = []): unknown {
   let p: unknown, e: unknown, $t15: unknown;
   for (const $v14 of $.iter(($.t($t15 = paths) ? $t15 : $.tuple_("homeTeam.editionId")))) {

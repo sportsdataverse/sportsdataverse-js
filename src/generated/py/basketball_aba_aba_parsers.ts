@@ -466,6 +466,7 @@ export function _pbp(root: unknown, home_id: unknown, away_id: unknown): unknown
   }
   return out;
 }
+$.sig(_pbp, "root,home_id,away_id");
 export function _made_points(pbp: unknown): unknown {
   let points: unknown, home: unknown, away: unknown;
   points = { "made free throw": 1, "made 2 points": 2, "made 3 points": 3 };
@@ -914,6 +915,7 @@ export function record_for(kind: unknown, html: unknown, want: unknown): unknown
   }
   return null;
 }
+$.sig(record_for, "kind,html,want");
 export const _SHOT_PLAYER_SLACK: unknown = 1;
 export const _SHOT_SUM_ATT_MAX: unknown = 8;
 export const _SHOT_SUM_MADE_MAX: unknown = 4;

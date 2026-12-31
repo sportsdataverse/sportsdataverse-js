@@ -52,7 +52,7 @@ export const NOREDIRECT_SESSION: unknown = new NoRedirectSession();
 /** The wait is the session's own: a request sent through one of these sessions takes its turn. */
 export const _polite_wait = (_url: unknown, _interval: unknown = MIN_INTERVAL): null => null;
 export const _one_proxy = (getter: unknown): unknown => getter;
-export const proxy_from_env = (): null => null;
+export const proxy_from_env = (..._a: unknown[]): null => null;
 /** One GET with Chrome's TLS in Python; here the family's transport decides that (`impit`). */
 export function _chrome_get(url: unknown, kw: unknown = {}): unknown {
   return (SESSION as { request: Fn }).request('GET', url, new Kw(kwargs(kw)));
@@ -65,3 +65,4 @@ export function _fetch_json(url: unknown, params: unknown = null, _proxy_env: un
 }
 sig(_fetch_json, 'url,params,*,proxy_env,**kwargs');
 export const _get = _no_content_is_empty(_fetch_json) as typeof _fetch_json;
+export const _QUIET: unknown = null;

@@ -217,6 +217,7 @@ $.sig(_seconds, "value");
 export function _game(raw: unknown): unknown {
   return _obj($.m(_data(raw), "get", "game"));
 }
+$.sig(_game, "raw");
 export function _ids(game: unknown): unknown {
   let data: unknown;
   data = _obj($.m(_obj($.m(game, "get", "info")), "get", "data"));

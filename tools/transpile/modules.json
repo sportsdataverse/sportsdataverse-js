@@ -4,395 +4,494 @@
     "dl_utils": "dl_utils",
     "_codegen_runtime": "_codegen_runtime",
     "_parser_common": "_parser_common",
-    "basketball.basketball_runtime": "basketball_runtime"
+    "basketball.basketball_runtime": "basketball_runtime",
+    "_deprecation": "_deprecation",
+    "nfl.nfl_api_runtime": "nfl_api_runtime"
   },
   "families": {
-    "nbagl_stats": {
-      "parsers": "nbagl.nbagl_stats_parsers",
-      "runtime": "nbagl.nbagl_stats_runtime"
-    },
     "sleeper": {
       "parsers": "nfl.sleeper_parsers",
-      "runtime": ""
+      "runtime": "_codegen_runtime",
+      "wrappers": "nfl.sleeper"
     },
     "espn_fantasy": {
       "parsers": "providers.espn_fantasy.espn_fantasy_parsers",
-      "runtime": "providers.espn_fantasy.espn_fantasy_runtime"
+      "runtime": "providers.espn_fantasy.espn_fantasy_runtime",
+      "wrappers": "providers.espn_fantasy.espn_fantasy"
     },
     "mfl": {
       "parsers": "providers.myfantasyleague.mfl_parsers",
-      "runtime": "providers.myfantasyleague.mfl_runtime"
+      "runtime": "providers.myfantasyleague.mfl_runtime",
+      "wrappers": "providers.myfantasyleague.mfl"
     },
     "fleaflicker": {
       "parsers": "providers.fleaflicker.fleaflicker_parsers",
-      "runtime": "providers.fleaflicker.fleaflicker_runtime"
+      "runtime": "providers.fleaflicker.fleaflicker_runtime",
+      "wrappers": "providers.fleaflicker.fleaflicker"
     },
     "nfl_ngs_trends": {
       "parsers": "nfl.nfl_ngs_trends_parsers",
-      "runtime": "nfl.nfl_ngs_trends_runtime"
+      "runtime": "nfl.nfl_ngs_trends_runtime",
+      "wrappers": "nfl.nfl_ngs_trends"
     },
     "uefa": {
       "parsers": "soccer.uefa_parsers",
-      "runtime": "soccer.uefa_runtime"
+      "runtime": "soccer.uefa_runtime",
+      "wrappers": "soccer.uefa"
     },
     "fifa": {
       "parsers": "soccer.fifa_parsers",
-      "runtime": ""
+      "runtime": "_codegen_runtime",
+      "wrappers": "soccer.fifa"
     },
     "openligadb": {
       "parsers": "soccer.openligadb_parsers",
-      "runtime": ""
+      "runtime": "_codegen_runtime",
+      "wrappers": "soccer.openligadb"
     },
     "football_data": {
       "parsers": "soccer.football_data_parsers",
-      "runtime": "soccer.football_data_runtime"
+      "runtime": "soccer.football_data_runtime",
+      "wrappers": "soccer.football_data"
     },
     "f1": {
       "parsers": "f1.f1_parsers",
-      "runtime": ""
+      "runtime": "_codegen_runtime",
+      "wrappers": "f1.f1"
     },
     "polymarket": {
       "parsers": "odds.polymarket_parsers",
-      "runtime": ""
+      "runtime": "_codegen_runtime",
+      "wrappers": "odds.polymarket"
     },
     "kalshi": {
       "parsers": "odds.kalshi_parsers",
-      "runtime": "odds.kalshi_runtime"
+      "runtime": "odds.kalshi_runtime",
+      "wrappers": "odds.kalshi"
     },
     "thesportsdb": {
       "parsers": "providers.thesportsdb.thesportsdb_parsers",
-      "runtime": "providers.thesportsdb.thesportsdb_runtime"
+      "runtime": "providers.thesportsdb.thesportsdb_runtime",
+      "wrappers": "providers.thesportsdb.thesportsdb"
     },
     "espn_content": {
       "parsers": "providers.espn_content.espn_content_parsers",
-      "runtime": ""
+      "runtime": "_codegen_runtime",
+      "wrappers": "providers.espn_content.espn_content"
     },
     "euroleague": {
       "parsers": "basketball.euroleague.euroleague_parsers",
-      "runtime": "basketball.euroleague.euroleague_runtime"
+      "runtime": "basketball.euroleague.euroleague_runtime",
+      "wrappers": "basketball.euroleague.euroleague"
     },
     "genius": {
       "parsers": "basketball.genius.genius_parsers",
-      "runtime": "basketball.genius.genius_runtime"
+      "runtime": "basketball.genius.genius_runtime",
+      "wrappers": "basketball.genius.genius"
     },
     "atrium": {
       "parsers": "basketball.atrium.atrium_parsers",
-      "runtime": "basketball.atrium.atrium_runtime"
+      "runtime": "basketball.atrium.atrium_runtime",
+      "wrappers": "basketball.atrium.atrium"
     },
     "fiba_gdap": {
       "parsers": "basketball.fiba_hub.fiba_gdap_parsers",
-      "runtime": "basketball.fiba_hub.fiba_runtime"
+      "runtime": "basketball.fiba_hub.fiba_runtime",
+      "wrappers": "basketball.fiba_hub.fiba_gdap"
     },
     "fiba_gamepage": {
       "parsers": "basketball.fiba_hub.fiba_gamepage_parsers",
-      "runtime": "basketball.fiba_hub.fiba_runtime"
+      "runtime": "basketball.fiba_hub.fiba_runtime",
+      "wrappers": "basketball.fiba_hub.fiba_gamepage"
     },
     "nbl_rosetta": {
       "parsers": "basketball.nbl_au.nbl_rosetta_parsers",
-      "runtime": "basketball.nbl_au.nbl_rosetta_runtime"
+      "runtime": "basketball.nbl_au.nbl_rosetta_runtime",
+      "wrappers": "basketball.nbl_au.nbl_rosetta"
     },
     "feb": {
       "parsers": "basketball.feb.feb_parsers",
-      "runtime": "basketball.feb.feb_runtime"
+      "runtime": "basketball.feb.feb_runtime",
+      "wrappers": "basketball.feb.feb"
     },
     "laliganacional": {
       "parsers": "basketball.laliganacional.laliganacional_parsers",
-      "runtime": "basketball.laliganacional.laliganacional_runtime"
+      "runtime": "basketball.laliganacional.laliganacional_runtime",
+      "wrappers": "basketball.laliganacional.laliganacional"
     },
     "cibacopa": {
       "parsers": "basketball.cibacopa.cibacopa_parsers",
-      "runtime": "basketball.cibacopa.cibacopa_runtime"
+      "runtime": "basketball.cibacopa.cibacopa_runtime",
+      "wrappers": "basketball.cibacopa.cibacopa"
     },
     "cebl": {
       "parsers": "basketball.cebl.cebl_parsers",
-      "runtime": "basketball.cebl.cebl_runtime"
+      "runtime": "basketball.cebl.cebl_runtime",
+      "wrappers": "basketball.cebl.cebl"
     },
     "pgatour": {
       "parsers": "golf.pgatour_parsers",
-      "runtime": "golf.pgatour_runtime"
+      "runtime": "golf.pgatour_runtime",
+      "wrappers": "golf.pgatour"
     },
     "pll": {
       "parsers": "lacrosse.pll_parsers",
-      "runtime": "lacrosse.pll_runtime"
+      "runtime": "lacrosse.pll_runtime",
+      "wrappers": "lacrosse.pll"
     },
     "nascar": {
       "parsers": "racing.nascar_parsers",
-      "runtime": "racing.nascar_runtime"
+      "runtime": "racing.nascar_runtime",
+      "wrappers": "racing.nascar"
     },
     "indycar": {
       "parsers": "racing.indycar_parsers",
-      "runtime": "racing.indycar_runtime"
+      "runtime": "racing.indycar_runtime",
+      "wrappers": "racing.indycar"
     },
     "motogp": {
       "parsers": "racing.motogp_parsers",
-      "runtime": "racing.motogp_runtime"
+      "runtime": "racing.motogp_runtime",
+      "wrappers": "racing.motogp"
     },
     "openf1": {
       "parsers": "f1.openf1_parsers",
-      "runtime": "f1.openf1_runtime"
+      "runtime": "f1.openf1_runtime",
+      "wrappers": "f1.openf1"
     },
     "ufc": {
       "parsers": "mma.ufc_parsers",
-      "runtime": "mma.ufc_runtime"
+      "runtime": "mma.ufc_runtime",
+      "wrappers": "mma.ufc"
     },
     "boxerbook": {
       "parsers": "boxing.boxerbook_parsers",
-      "runtime": "boxing.boxerbook_runtime"
+      "runtime": "boxing.boxerbook_runtime",
+      "wrappers": "boxing.boxerbook"
     },
     "open_boxing": {
       "parsers": "boxing.open_boxing_parsers",
-      "runtime": "boxing.open_boxing_runtime"
+      "runtime": "boxing.open_boxing_runtime",
+      "wrappers": "boxing.open_boxing"
     },
     "sumo": {
       "parsers": "sumo.sumo_parsers",
-      "runtime": "sumo.sumo_runtime"
+      "runtime": "sumo.sumo_runtime",
+      "wrappers": "sumo.sumo"
     },
     "world_rugby": {
       "parsers": "rugby.world_rugby_parsers",
-      "runtime": "rugby.world_rugby_runtime"
+      "runtime": "rugby.world_rugby_runtime",
+      "wrappers": "rugby.world_rugby"
     },
     "nrl": {
       "parsers": "rugby_league.nrl_parsers",
-      "runtime": "rugby_league.nrl_runtime"
+      "runtime": "rugby_league.nrl_runtime",
+      "wrappers": "rugby_league.nrl"
     },
     "champion_data": {
       "parsers": "providers.champion_data.champion_data_parsers",
-      "runtime": "providers.champion_data.champion_data_runtime"
+      "runtime": "providers.champion_data.champion_data_runtime",
+      "wrappers": "providers.champion_data.champion_data"
     },
     "afl": {
       "parsers": "australian_football.afl_parsers",
-      "runtime": "australian_football.afl_runtime"
+      "runtime": "australian_football.afl_runtime",
+      "wrappers": "australian_football.afl"
     },
     "squiggle": {
       "parsers": "australian_football.squiggle_parsers",
-      "runtime": "australian_football.squiggle_runtime"
+      "runtime": "australian_football.squiggle_runtime",
+      "wrappers": "australian_football.squiggle"
     },
     "fivb": {
       "parsers": "volleyball.fivb_parsers",
-      "runtime": "volleyball.fivb_runtime"
+      "runtime": "volleyball.fivb_runtime",
+      "wrappers": "volleyball.fivb"
     },
     "lovb": {
       "parsers": "volleyball.lovb_parsers",
-      "runtime": "volleyball.lovb_runtime"
+      "runtime": "volleyball.lovb_runtime",
+      "wrappers": "volleyball.lovb"
     },
     "mlv": {
       "parsers": "volleyball.mlv_parsers",
-      "runtime": "volleyball.mlv_runtime"
+      "runtime": "volleyball.mlv_runtime",
+      "wrappers": "volleyball.mlv"
     },
     "ncaa_gql": {
       "parsers": "providers.ncaa_gql.ncaa_gql_parsers",
-      "runtime": "providers.ncaa_gql.ncaa_gql_runtime"
+      "runtime": "providers.ncaa_gql.ncaa_gql_runtime",
+      "wrappers": "providers.ncaa_gql.ncaa_gql"
     },
     "lpga": {
       "parsers": "golf.lpga_parsers",
-      "runtime": "golf.lpga_runtime"
+      "runtime": "golf.lpga_runtime",
+      "wrappers": "golf.lpga"
     },
     "dpworld": {
       "parsers": "golf.dpworld_parsers",
-      "runtime": "golf.dpworld_runtime"
+      "runtime": "golf.dpworld_runtime",
+      "wrappers": "golf.dpworld"
     },
     "wagr": {
       "parsers": "golf.wagr_parsers",
-      "runtime": "golf.wagr_runtime"
+      "runtime": "golf.wagr_runtime",
+      "wrappers": "golf.wagr"
     },
     "let": {
       "parsers": "golf.let_parsers",
-      "runtime": "golf.let_runtime"
+      "runtime": "golf.let_runtime",
+      "wrappers": "golf.let"
     },
     "wta": {
       "parsers": "tennis.wta_parsers",
-      "runtime": "tennis.wta_runtime"
+      "runtime": "tennis.wta_runtime",
+      "wrappers": "tennis.wta"
     },
     "wpbl": {
       "parsers": "baseball.wpbl.wpbl_parsers",
-      "runtime": "baseball.wpbl.wpbl_runtime"
+      "runtime": "baseball.wpbl.wpbl_runtime",
+      "wrappers": "baseball.wpbl.wpbl"
     },
     "ausl": {
       "parsers": "baseball.ausl.ausl_parsers",
-      "runtime": "baseball.ausl.ausl_runtime"
+      "runtime": "baseball.ausl.ausl_runtime",
+      "wrappers": "baseball.ausl.ausl"
     },
     "unrivaled": {
       "parsers": "basketball.unrivaled.unrivaled_parsers",
-      "runtime": "basketball.unrivaled.unrivaled_runtime"
+      "runtime": "basketball.unrivaled.unrivaled_runtime",
+      "wrappers": "basketball.unrivaled.unrivaled"
     },
     "nll": {
       "parsers": "lacrosse.nll_parsers",
-      "runtime": "lacrosse.nll_runtime"
+      "runtime": "lacrosse.nll_runtime",
+      "wrappers": "lacrosse.nll"
     },
     "cricsheet": {
       "parsers": "cricket.cricsheet_parsers",
-      "runtime": "cricket.cricsheet_runtime"
+      "runtime": "cricket.cricsheet_runtime",
+      "wrappers": "cricket.cricsheet"
     },
     "ufa": {
       "parsers": "ultimate.ufa_parsers",
-      "runtime": "ultimate.ufa_runtime"
+      "runtime": "ultimate.ufa_runtime",
+      "wrappers": "ultimate.ufa"
     },
     "world_aquatics": {
       "parsers": "aquatics.world_aquatics_parsers",
-      "runtime": "aquatics.world_aquatics_runtime"
+      "runtime": "aquatics.world_aquatics_runtime",
+      "wrappers": "aquatics.world_aquatics"
     },
     "sihf_api_web": {
       "parsers": "hockey.sihf.sihf_api_web_parsers",
-      "runtime": "hockey.sihf.sihf_runtime"
+      "runtime": "hockey.sihf.sihf_runtime",
+      "wrappers": "hockey.sihf.sihf_api_web"
     },
     "del_esports": {
       "parsers": "hockey.esports_parsers",
-      "runtime": "hockey.esports_runtime"
+      "runtime": "hockey.esports_runtime",
+      "wrappers": "hockey.del_.del_esports"
     },
     "icehl_esports": {
       "parsers": "hockey.esports_parsers",
-      "runtime": "hockey.esports_runtime"
+      "runtime": "hockey.esports_runtime",
+      "wrappers": "hockey.icehl.icehl_esports"
     },
     "eihl_esports": {
       "parsers": "hockey.esports_parsers",
-      "runtime": "hockey.esports_runtime"
+      "runtime": "hockey.esports_runtime",
+      "wrappers": "hockey.eihl.eihl_esports"
     },
     "metal_esports": {
       "parsers": "hockey.esports_parsers",
-      "runtime": "hockey.esports_runtime"
+      "runtime": "hockey.esports_runtime",
+      "wrappers": "hockey.metal.metal_esports"
     },
     "elh": {
       "parsers": "hockey.elh.elh_parsers",
-      "runtime": "hockey.elh.elh_runtime"
+      "runtime": "hockey.elh.elh_runtime",
+      "wrappers": "hockey.elh.elh"
     },
     "liiga": {
       "parsers": "hockey.liiga.liiga_parsers",
-      "runtime": "hockey.liiga.liiga_runtime"
+      "runtime": "hockey.liiga.liiga_runtime",
+      "wrappers": "hockey.liiga.liiga"
     },
     "shl": {
       "parsers": "hockey.shl.shl_parsers",
-      "runtime": "hockey.shl.shl_runtime"
+      "runtime": "hockey.shl.shl_runtime",
+      "wrappers": "hockey.shl.shl"
     },
     "ha": {
       "parsers": "hockey.ha.ha_parsers",
-      "runtime": "hockey.ha.ha_runtime"
+      "runtime": "hockey.ha.ha_runtime",
+      "wrappers": "hockey.ha.ha"
     },
     "nationalleague": {
       "parsers": "hockey.nl.nationalleague_parsers",
-      "runtime": "hockey.nl.nationalleague_runtime"
+      "runtime": "hockey.nl.nationalleague_runtime",
+      "wrappers": "hockey.nl.nationalleague"
     },
     "magnus": {
       "parsers": "hockey.magnus.magnus_parsers",
-      "runtime": "hockey.magnus.magnus_runtime"
+      "runtime": "hockey.magnus.magnus_runtime",
+      "wrappers": "hockey.magnus.magnus"
     },
     "khl_rest": {
       "parsers": "hockey.khl.khl_rest_parsers",
-      "runtime": "hockey.khl.khl_runtime"
+      "runtime": "hockey.khl.khl_runtime",
+      "wrappers": "hockey.khl.khl_rest"
     },
     "khl_webcaster": {
       "parsers": "hockey.khl.khl_webcaster_parsers",
-      "runtime": "hockey.khl.khl_webcaster_runtime"
+      "runtime": "hockey.khl.khl_webcaster_runtime",
+      "wrappers": "hockey.khl.khl_webcaster"
     },
     "vhl": {
       "parsers": "hockey.vhl.vhl_parsers",
-      "runtime": "hockey.vhl.vhl_runtime"
+      "runtime": "hockey.vhl.vhl_runtime",
+      "wrappers": "hockey.vhl.vhl"
     },
     "scb": {
       "parsers": "basketball.scb.scb_parsers",
-      "runtime": "basketball.scb.scb_runtime"
+      "runtime": "basketball.scb.scb_runtime",
+      "wrappers": "basketball.scb.scb"
     },
     "legabasket": {
       "parsers": "basketball.lba.lba_parsers",
-      "runtime": "basketball.lba.lba_runtime"
+      "runtime": "basketball.lba.lba_runtime",
+      "wrappers": "basketball.lba.legabasket"
     },
     "lnp": {
       "parsers": "basketball.lnp.lnp_parsers",
-      "runtime": "basketball.lnp.lnp_runtime"
+      "runtime": "basketball.lnp.lnp_runtime",
+      "wrappers": "basketball.lnp.lnp"
     },
     "acb": {
       "parsers": "basketball.acb.acb_parsers",
-      "runtime": "basketball.acb.acb_runtime"
+      "runtime": "basketball.acb.acb_runtime",
+      "wrappers": "basketball.acb.acb"
     },
     "ibba": {
       "parsers": "basketball.ibba.ibba_parsers",
-      "runtime": "basketball.ibba.ibba_runtime"
+      "runtime": "basketball.ibba.ibba_runtime",
+      "wrappers": "basketball.ibba.ibba"
     },
     "ibba_segev": {
       "parsers": "basketball.ibba.ibba_segev_parsers",
-      "runtime": "basketball.ibba.ibba_segev_runtime"
+      "runtime": "basketball.ibba.ibba_segev_runtime",
+      "wrappers": "basketball.ibba.ibba_segev"
     },
     "vtb_infobasket": {
       "parsers": "basketball.vtb.vtb_infobasket_parsers",
-      "runtime": "basketball.vtb.vtb_infobasket_runtime"
+      "runtime": "basketball.vtb.vtb_infobasket_runtime",
+      "wrappers": "basketball.vtb.vtb_infobasket"
     },
     "vtb_league": {
       "parsers": "basketball.vtb.vtb_league_parsers",
-      "runtime": "basketball.vtb.vtb_league_runtime"
+      "runtime": "basketball.vtb.vtb_league_runtime",
+      "wrappers": "basketball.vtb.vtb_league"
     },
     "kls": {
       "parsers": "basketball.kls.kls_parsers",
-      "runtime": "basketball.kls.kls_runtime"
+      "runtime": "basketball.kls.kls_runtime",
+      "wrappers": "basketball.kls.kls"
     },
     "kzs": {
       "parsers": "basketball.kzs.kzs_parsers",
-      "runtime": "basketball.kzs.kzs_runtime"
+      "runtime": "basketball.kzs.kzs_runtime",
+      "wrappers": "basketball.kzs.kzs"
     },
     "lkl": {
       "parsers": "basketball.lkl.lkl_parsers",
-      "runtime": "basketball.lkl.lkl_runtime"
+      "runtime": "basketball.lkl.lkl_runtime",
+      "wrappers": "basketball.lkl.lkl"
     },
     "tbf": {
       "parsers": "basketball.tbf.tbf_parsers",
-      "runtime": "basketball.tbf.tbf_runtime"
+      "runtime": "basketball.tbf.tbf_runtime",
+      "wrappers": "basketball.tbf.tbf"
     },
     "plk": {
       "parsers": "basketball.plk.plk_parsers",
-      "runtime": "basketball.plk.plk_runtime"
+      "runtime": "basketball.plk.plk_runtime",
+      "wrappers": "basketball.plk.plk"
     },
     "hunbasket": {
       "parsers": "basketball.hunbasket.hunbasket_parsers",
-      "runtime": "basketball.hunbasket.hunbasket_runtime"
+      "runtime": "basketball.hunbasket.hunbasket_runtime",
+      "wrappers": "basketball.hunbasket.hunbasket"
     },
     "proa": {
       "parsers": "basketball.proa.proa_parsers",
-      "runtime": "basketball.proa.proa_runtime"
+      "runtime": "basketball.proa.proa_runtime",
+      "wrappers": "basketball.proa.proa"
     },
     "aba": {
       "parsers": "basketball.aba.aba_parsers",
-      "runtime": "basketball.aba.aba_runtime"
+      "runtime": "basketball.aba.aba_runtime",
+      "wrappers": "basketball.aba.aba"
     },
     "sportpress": {
       "parsers": "basketball.bnxt.bnxt_parsers",
-      "runtime": "basketball.bnxt.bnxt_runtime"
+      "runtime": "basketball.bnxt.bnxt_runtime",
+      "wrappers": "basketball.bnxt.sportpress"
     },
     "sportality": {
       "parsers": "basketball.dbl.sportality_parsers",
-      "runtime": "basketball.dbl.sportality_runtime"
+      "runtime": "basketball.dbl.sportality_runtime",
+      "wrappers": "basketball.dbl.sportality"
     },
     "wjbl": {
       "parsers": "basketball.wjbl.wjbl_parsers",
-      "runtime": "basketball.wjbl.wjbl_runtime"
+      "runtime": "basketball.wjbl.wjbl_runtime",
+      "wrappers": "basketball.wjbl.wjbl"
     },
     "kbl": {
       "parsers": "basketball.kbl.kbl_parsers",
-      "runtime": "basketball.kbl.kbl_runtime"
+      "runtime": "basketball.kbl.kbl_runtime",
+      "wrappers": "basketball.kbl.kbl"
     },
     "bleague": {
       "parsers": "basketball.bleague.bleague_parsers",
-      "runtime": "basketball.bleague.bleague_runtime"
+      "runtime": "basketball.bleague.bleague_runtime",
+      "wrappers": "basketball.bleague.bleague"
     },
     "easl": {
       "parsers": "basketball.easl.easl_parsers",
-      "runtime": "basketball.easl.easl_runtime"
+      "runtime": "basketball.easl.easl_runtime",
+      "wrappers": "basketball.easl.easl"
     },
     "tpbl": {
       "parsers": "basketball.tpbl.tpbl_parsers",
-      "runtime": "basketball.tpbl.tpbl_runtime"
+      "runtime": "basketball.tpbl.tpbl_runtime",
+      "wrappers": "basketball.tpbl.tpbl"
     },
     "pleague": {
       "parsers": "basketball.plg.pleague_parsers",
-      "runtime": "basketball.plg.pleague_runtime"
+      "runtime": "basketball.plg.pleague_runtime",
+      "wrappers": "basketball.plg.pleague"
     },
     "pleague_preciser": {
       "parsers": "basketball.plg.pleague_preciser_parsers",
-      "runtime": "basketball.plg.pleague_preciser_runtime"
+      "runtime": "basketball.plg.pleague_preciser_runtime",
+      "wrappers": "basketball.plg.pleague_preciser"
     },
     "cba": {
       "parsers": "basketball.cba.cba_parsers",
-      "runtime": "basketball.cba.cba_runtime"
+      "runtime": "basketball.cba.cba_runtime",
+      "wrappers": "basketball.cba.cba"
     }
   },
   "override": [
-    "providers.espn_content.espn_content_parsers._to_frame"
-  ]
+    "providers.espn_content.espn_content_parsers._to_frame",
+    "hockey.euro_hockey_runtime._polite_wait",
+    "hockey.euro_hockey_runtime._polite",
+    "hockey.euro_hockey_runtime.PoliteSession"
+  ],
+  "texts": {
+    "golf.pgatour_runtime.QUERY_DIR": "golf/pgatour_queries"
+  }
 }

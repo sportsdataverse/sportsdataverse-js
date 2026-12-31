@@ -232,6 +232,7 @@ export const parse_nationalleague_team_info = $.callf(m_errors._data_only, [$.si
 export function _game(raw: unknown): unknown {
   return ($.isinstance(raw, $.b_dict) ? _scrub(raw) : $.dict_());
 }
+$.sig(_game, "raw");
 export function _obj(value: unknown): unknown {
   return ($.isinstance(value, $.b_dict) ? value : $.dict_());
 }

@@ -118,6 +118,7 @@ export function _req(raw: unknown): unknown {
 export function _team_ids(req: unknown): unknown {
   return { home: _i($.m(req, "get", "home_team_id")), away: _i($.m(req, "get", "away_team_id")) };
 }
+$.sig(_team_ids, "req");
 export function _slug_ids(req: unknown): unknown {
   let players: unknown;
   players = $.m(req, "get", "players");

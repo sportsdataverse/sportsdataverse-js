@@ -59,6 +59,7 @@ $.sig(_bool, "v");
 export function _json(v: unknown): unknown {
   return ($.isinstance(v, [$.b_list, $.b_dict]) ? $.json.dumps(v, $.kw({ separators: $.tuple_(",", ":"), sort_keys: true })) : null);
 }
+$.sig(_json, "v");
 export function _ms(v: unknown): unknown {
   if (($.isinstance(v, $.b_bool) || !$.isinstance(v, [$.b_int, $.b_float]) || $.le(v, 0))) {
     return null;

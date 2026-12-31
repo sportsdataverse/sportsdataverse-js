@@ -138,6 +138,7 @@ export function _body(raw: unknown): unknown {
   }
   return $.tuple_(raw, $.dict_());
 }
+$.sig(_body, "raw");
 export function _list(raw: unknown): unknown {
   let body: unknown, req: unknown;
   [body, req] = $.unpack(_body(raw), 2);

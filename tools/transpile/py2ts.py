@@ -39,7 +39,7 @@ EXCEPTIONS = set(
     "ArithmeticError AttributeError BaseException ConnectionError EOFError Exception ImportError IndexError KeyError "
     "LookupError ModuleNotFoundError NotImplementedError OSError OverflowError RecursionError RuntimeError "
     "StopIteration TimeoutError TypeError UnicodeDecodeError UnicodeEncodeError UnicodeError ValueError Warning "
-    "UserWarning DeprecationWarning ZeroDivisionError RuntimeWarning FutureWarning AssertionError".split()
+    "UserWarning DeprecationWarning ZeroDivisionError RuntimeWarning FutureWarning AssertionError ConnectionRefusedError".split()
 )
 # Python library modules the runtime provides, by the name it exports them under.
 LIBRARIES = {
@@ -696,7 +696,12 @@ class Emitter:
             if lib:
                 return f"{lib}({self.args(n)})"
             if isinstance(f.value, ast.Call) and isinstance(f.value.func, ast.Name) and f.value.func.id == "super":
-                return f"super.{js(f.attr)}({self.args(n)})"
+                sig = self.world.method_sig(self.mod, self.in_class, f.attr, above=True) if self.in_class else None
+                if sig is None:  # a library class: it reads trailing keywords itself
+                    return f"super.{js(f.attr)}({self.args(n)})"
+                if star:
+                    return f"super.{js(f.attr)}(...$.bound({q(sig.text())}, {self.packed(n)}))"
+                return f"super.{js(f.attr)}({self.by_sig(n, sig)})"
             t = "any"
             if f.attr in ("startswith", "endswith", "isdigit", "isalpha", "isupper", "islower", "isnumeric", "isdecimal", "is_integer", "issubset", "isdisjoint"):
                 t = "bool"
@@ -1218,6 +1223,11 @@ class Emitter:
                 continue
             if isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant):
                 continue
+            if isinstance(s, ast.Assign) and f"{self.mod.name}.{ast.unparse(s.targets[0])}" in self.world.texts:
+                folder = self.world.root / "sportsdataverse" / self.world.texts[f"{self.mod.name}.{ast.unparse(s.targets[0])}"]
+                files = {f.name: f.read_text(encoding="utf-8") for f in sorted(folder.iterdir()) if f.is_file()}
+                self.w(f"export const {js(s.targets[0].id)}: unknown = $.folder({json.dumps(files, ensure_ascii=False)});")
+                continue
             if isinstance(s, (ast.Assign, ast.AnnAssign)):
                 targets = s.targets if isinstance(s, ast.Assign) else [s.target]
                 if s.value is None or self.typing_only(s):
@@ -1303,10 +1313,14 @@ class Emitter:
             self.w(f"export function{'*' if gen else ''} {name}({ps}): {ret} {{")
             self.lines.extend(text)
             self.w("}")
-        if s.name in self.world.dynamic or s.name.startswith("parse_"):
+        if s.name in self.world.dynamic or s.name.startswith("parse_") or self.mod.name in self.world.wrappers:
             self.w(f"$.sig({name}, {q(sig.text())});")
 
     def top_class(self, s):
+        if f"{self.mod.name}.{s.name}" in self.world.override:
+            self.overrides = True
+            self.w(f"export const {js(s.name)} = overrides.{self.mod.stem}_{s.name};")
+            return
         deco = [ast.unparse(d) for d in s.decorator_list]
         bases = [ast.unparse(b) for b in s.bases]
         kind = next((b for b in bases if b.split(".")[-1] in ("NamedTuple", "TypedDict", "Protocol")), None)
@@ -1431,11 +1445,40 @@ def split_params(ps):
     return out + [cur] if cur.strip() else out
 
 
+def requests_only(m: Module):
+    """Keep the half of a generated wrapper module that builds and sends the request.
+
+    ``f(..., return_parsed=True, return_as_pandas=False)`` becomes ``f(...)`` returning the raw body: this
+    package parses it (``parsed: true``) with the parser its own endpoint table names.
+    """
+    keep = []
+    for s in m.tree.body:
+        if isinstance(s, ast.ImportFrom) and (s.module or "").endswith("_parsers"):
+            continue
+        if isinstance(s, (ast.Assign, ast.AnnAssign)) and "_PARSER_COLUMNS" in ast.unparse(s).split("=")[0]:
+            continue
+        if isinstance(s, ast.FunctionDef):
+            if is_overload(s):
+                continue
+            gone = {"return_parsed", "return_as_pandas"}
+            pairs = [(a, d) for a, d in zip(s.args.kwonlyargs, s.args.kw_defaults) if a.arg not in gone]
+            s.args.kwonlyargs, s.args.kw_defaults = [a for a, _ in pairs], [d for _, d in pairs]
+            s.body = [x for x in s.body if not (isinstance(x, ast.If) and ast.unparse(x.test) == "return_parsed")]
+            if any(isinstance(n, ast.Name) and n.id in gone for n in ast.walk(s)):
+                raise Unsupported(f"{m.name}:{s.lineno}: a wrapper that uses return_parsed another way")
+            m.functions[s.name] = Sig.of(s.args)
+        keep.append(s)
+    m.tree.body = keep
+
+
 class World:
     """Every module being translated, plus those the TypeScript side provides by hand."""
 
-    def __init__(self, root: Path, hand: dict, override=()):
-        self.root, self.hand, self.override = root, hand, set(override)
+    def __init__(self, root: Path, cfg: dict):
+        self.root, self.hand = root, cfg["hand"]
+        self.override = set(cfg.get("override", ()))  # functions and classes written by hand (src/py/overrides.ts)
+        self.texts = cfg.get("texts", {})  # a Path of a folder of query files: its files, inlined
+        self.wrappers = {f["wrappers"] for f in cfg["families"].values() if "wrappers" in f}
         self.mods: dict = {}
         self.dynamic: set = set()
         self.drop: dict = {}
@@ -1447,6 +1490,8 @@ class World:
     def get(self, name) -> Module:
         if name not in self.mods:
             self.mods[name] = load(self.root, name)
+            if name in self.wrappers:
+                requests_only(self.mods[name])
         return self.mods[name]
 
     def find(self, name, attr):
@@ -1475,10 +1520,34 @@ class World:
         deco = any("dataclass" in ast.unparse(d) for d in node.decorator_list)
         if deco or any(ast.unparse(b).endswith("NamedTuple") for b in node.bases):
             return Sig([s.target.id for s in node.body if isinstance(s, ast.AnnAssign)], None, [], None)
+        base = self.base_of(m, node)
+        return self.init_sig(*base) if base else None
+
+    def base_of(self, m: Module, node):
+        """The translated base class of a class: its module and name."""
         for b in node.bases:
-            if isinstance(b, ast.Name) and b.id in m.classes:
-                return self.init_sig(m, b.id)
+            if isinstance(b, ast.Name):
+                if b.id in m.classes:
+                    return m, b.id
+                try:
+                    where, real = self.find(m.name, b.id)
+                except Unsupported:
+                    continue
+                if where.name not in self.hand and real in where.classes:
+                    return where, real
         return None
+
+    def method_sig(self, m: Module, node, name, above=False):
+        if not above:
+            for s in node.body:
+                if isinstance(s, ast.FunctionDef) and s.name == name and not is_overload(s):
+                    return Sig.of(s.args, drop_self=True)
+        base = self.base_of(m, node)
+        if not base:
+            return None
+        if name == "__init__" and not any(isinstance(s, ast.FunctionDef) and s.name == name for s in base[0].classes[base[1]].body):
+            return self.init_sig(*base)
+        return self.method_sig(base[0], base[0].classes[base[1]], name)
 
     def attrs_of(self, em, node):
         """Attributes the base classes already declare."""
@@ -1547,11 +1616,11 @@ def pin() -> str:
     return re.search(r"^\s+ref: ([0-9a-f]{40})$", (JS / "tools/codegen/vendor.yaml").read_text(encoding="utf-8"), re.M)[1]
 
 
-def translate(root: Path, ref: str, only=("parsers", "runtime")) -> dict:
+def translate(root: Path, ref: str, only=("parsers", "runtime", "wrappers")) -> dict:
     """Every output file by name: the listed modules, and each module those use."""
     cfg = json.loads((HERE / "modules.json").read_text(encoding="utf-8"))
-    todo = [m for f in cfg["families"].values() for k in only if (m := f.get(k))]
-    world = World(root, cfg["hand"], cfg["override"])
+    todo = [m for f in cfg["families"].values() for k in only if (m := f.get(k)) and m not in cfg["hand"]]
+    world = World(root, cfg)
     seen: set = set()
     failed = []
     while True:  # a module's imports are known once it is rendered; render again until no new one appears

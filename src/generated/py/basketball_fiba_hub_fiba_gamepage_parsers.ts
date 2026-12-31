@@ -109,6 +109,7 @@ export function _teams(page: unknown): unknown {
   }
   return out;
 }
+$.sig(_teams, "page");
 export function _box_player_rows(page: unknown): unknown {
   let rows: unknown, people: unknown, info: unknown, team: unknown, side: unknown, child: unknown, c: unknown, pid: unknown, stats: unknown, who: unknown, $t16: unknown;
   [page, rows] = [_dict(page), []];

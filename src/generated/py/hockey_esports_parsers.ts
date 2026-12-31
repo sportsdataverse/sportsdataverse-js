@@ -16,6 +16,7 @@ export function _key(k: unknown): unknown {
   let $t1: unknown;
   return ($.t($t1 = $.m(_KEYS, "get", $.str(k))) ? $t1 : $.m($.re.sub("\\W+", "_", m_dl_utils.underscore($.str(k))), "strip", "_"));
 }
+$.sig(_key, "k");
 export function _flatten(obj: unknown, prefix: unknown = "", out: unknown = null): unknown {
   let k: unknown, v: unknown, name: unknown;
   out = ((out === null) ? $.dict_() : out);

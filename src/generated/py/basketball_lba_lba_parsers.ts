@@ -39,6 +39,7 @@ export function _season(row: unknown, fallback: unknown): unknown {
   }
   return fallback;
 }
+$.sig(_season, "row,fallback");
 export function _flat(obj: unknown, prefix: unknown = ""): unknown {
   let out: unknown, key: unknown, value: unknown, name: unknown;
   out = $.dict_();
@@ -138,6 +139,7 @@ export function _by_id(value: unknown): unknown {
 export function _json(value: unknown): unknown {
   return ((value !== null) ? $.json.dumps(value, $.kw({ ensure_ascii: false })) : null);
 }
+$.sig(_json, "value");
 export function parse_lba_championships(raw: unknown, return_as_pandas: unknown = false, columns: unknown = null): unknown {
   let rows: unknown, c: unknown, row: unknown;
   rows = [];
@@ -154,6 +156,7 @@ export function _round_number(day: unknown): unknown {
   text = $.str($.m(_obj(day), "get", "event_serial"));
   return (($.m(text, "isdecimal") as boolean) ? ($.t($t11 = $.int(text)) ? $t11 : null) : null);
 }
+$.sig(_round_number, "day");
 export function _in_stage(round_name: unknown, stage: unknown): unknown {
   return ($.gt($.len(stage), 1) && ($.m($.str(round_name), "startswith", $.slice_(stage, null, -1)) as boolean));
 }

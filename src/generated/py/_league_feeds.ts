@@ -174,6 +174,7 @@ export function nodes(raw: unknown, path: unknown = ITEMS_KEY): unknown {
   found = at(raw, path);
   return ((): unknown => { const $r: unknown[] = []; for (const n of $.iter(($.isinstance(found, $.b_list) ? found : [found]))) { if (!$.isinstance(n, $.b_dict)) continue; $r.push(n); } return $r; })();
 }
+$.sig(nodes, "raw,path");
 export const _MISSING: unknown = $.set_($.set_(["", "-", "--", "n/a", "na", "nan", "null", "none", "tba", "tbd"]));
 export const _EPOCH: unknown = $.datetime.datetime(1970, 1, 1, $.kw({ tzinfo: $.datetime.timezone.utc }));
 export const _WHOLE: unknown = $.re.compile("[+-]?\\d+(?:\\.0+)?");

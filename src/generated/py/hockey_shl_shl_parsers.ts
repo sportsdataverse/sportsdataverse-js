@@ -166,6 +166,7 @@ export function _body(raw: unknown): unknown {
   }
   return raw;
 }
+$.sig(_body, "raw");
 const parse_shl$ = (raw: unknown, return_as_pandas: unknown = false, columns: unknown = null): unknown => {
   let rows: unknown, lists: unknown, flat: unknown;
   rows = [];

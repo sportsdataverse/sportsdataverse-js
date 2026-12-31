@@ -65,6 +65,7 @@ export class KeyError extends LookupError {
 }
 export class OSError extends PyException {}
 export class ConnectionError extends OSError {}
+export class ConnectionRefusedError extends ConnectionError {}
 export class TimeoutError extends OSError {}
 export class RuntimeError extends PyException {}
 export class NotImplementedError extends RuntimeError {}
@@ -327,6 +328,8 @@ export function bind(sigText: string, args: unknown[], k: Obj_ | null, name = 'f
   return out;
 }
 
+/** {@link bind} for a call with `*` or `**` in it. */
+export const bound = (sigText: string, args: unknown[], k?: Kw): unknown[] => bind(sigText, args, k ? k.v : null);
 /** The way back: arguments in the emitter's order as Python positionals and keywords. */
 export function spread(sigText: string, a: unknown[]): [unknown[], Kw | undefined] {
   const p = parseSig(sigText);
@@ -371,8 +374,8 @@ export function funcName(f: unknown): string {
 /** A library class generated code calls without `new`, as Python does. */
 export function pyClass<T extends object>(C: new (...a: never[]) => T, name: string, statics: Record<string, Fn | object> = {}): Fn & Record<string, Fn> {
   const K = C as unknown as new (...a: unknown[]) => T;
-  const f = function (...a: unknown[]): T {
-    return new K(...a);
+  const f = function (this: unknown, ...a: unknown[]): T {
+    return Reflect.construct(K, a, new.target ?? K) as T;
   };
   f.prototype = K.prototype as object;
   Object.defineProperty(K.prototype, 'constructor', { value: f, configurable: true, writable: true });
@@ -468,7 +471,7 @@ export function attr(o: unknown, name: string): unknown {
     if (!prim && name in (o as object) && !(name in Array.prototype) && !isPlain(o)) return (o as Obj_)[name];
     throw new AttributeError(`'${typeName(o)}' object has no attribute '${name}'`);
   }
-  if (o instanceof Error && name === '__cause__') return (o as unknown as Obj_).__cause__ ?? null;
+  if (o instanceof Error && (name === '__cause__' || name === '__context__')) return (o as unknown as Obj_)[name] ?? null;
   const v = (o as Obj_)[name];
   if (v === undefined) throw new AttributeError(`'${typeName(o)}' object has no attribute '${name}'`);
   if (typeof v === 'function' && typeof o === 'object' && !has(o, name) && !isClass(v) && !(v as Partial<PyType>).$test) {
@@ -540,6 +543,7 @@ export const b_set = mkType('set', (x) => set_(x), (x) => x instanceof PySet);
 export const b_frozenset = b_set;
 export const b_bytes = mkType('bytes', (...a) => bytes_(...a), (x) => x instanceof Uint8Array);
 export const b_bytearray = b_bytes;
+export const bytearray = (...a: unknown[]): Uint8Array => bytes_(...a);
 export const b_object = mkType('object', () => new Obj(), () => true);
 export const b_type = mkType('type', (x) => type(x), (x) => typeof x === 'function' && (isClass(x) || '$test' in x));
 export const b_none = mkType('NoneType', () => null, (x) => x === null || x === undefined);

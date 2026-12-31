@@ -120,6 +120,7 @@ export function* _teams(raw: unknown): Generator<unknown> {
     (yield $.dict_($.star(team), ["_game_id", game_id], ["_shared", { _game_id: game_id, _team_id: $.m(team, "get", "id"), _team: $.m(team, "get", "name"), _home: ($.m(team, "get", "side") === "home") }]));
   }
 }
+$.sig(_teams, "raw");
 export function* _players(raw: unknown, line: unknown): Generator<unknown> {
   let team: unknown, starters: unknown, player: unknown;
   for (const $v9 of $.iter(_teams(raw))) {
@@ -133,6 +134,7 @@ export function* _players(raw: unknown, line: unknown): Generator<unknown> {
     }
   }
 }
+$.sig(_players, "raw,line");
 export function _count(path: unknown): unknown {
   return $.tuple_($.fn("row", (row: unknown): unknown => { let $t11: unknown; return ($.t($t11 = m__league_feeds.at(row, path)) ? $t11 : 0); }), m__league_feeds.INT);
 }

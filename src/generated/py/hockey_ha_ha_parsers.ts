@@ -77,6 +77,7 @@ export function _rename(row: unknown, names: unknown): unknown {
 export function _stamp(row: unknown, req: unknown): unknown {
   return $.dict_($.star(((): unknown => { const $r = $.dict_(); for (const $x5 of $.iter($.m(req, "items"))) { const [k, v] = $.unpack($x5, 2); if (!(!$.in_(k, row))) continue; $r.set(k, v); } return $r; })()), $.star(row));
 }
+$.sig(_stamp, "row,req");
 export function _dtype_for(col: unknown): unknown {
   if ($.in_(col, m_hockey_ha__ha_schema.DTYPES)) {
     return $.get(_SCHEMA_TYPES, $.get(m_hockey_ha__ha_schema.DTYPES, col));

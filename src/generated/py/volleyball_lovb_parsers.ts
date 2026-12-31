@@ -14,6 +14,7 @@ $.sig(_inches, "row");
 export function _rank(key: unknown): unknown {
   return $.fn("row", (row: unknown): unknown => { let $t3: unknown; return ($.t($t3 = $.m(row, "get", key)) ? $t3 : null); });
 }
+$.sig(_rank, "key");
 export function _named(statistics: unknown = []): unknown {
   let columns: unknown, name: unknown, source: unknown;
   columns = $.dict_();

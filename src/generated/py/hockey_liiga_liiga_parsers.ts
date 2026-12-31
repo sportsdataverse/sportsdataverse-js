@@ -80,6 +80,7 @@ export function _obj(value: unknown): unknown {
 export function _key(value: unknown): unknown {
   return (($.isinstance(value, [$.b_int, $.b_str]) && !$.isinstance(value, $.b_bool)) ? value : null);
 }
+$.sig(_key, "value");
 export function _list(value: unknown): unknown {
   return ($.isinstance(value, $.b_list) ? ((): unknown => { const $r: unknown[] = []; for (const v of $.iter(value)) { if (!$.isinstance(v, $.b_dict)) continue; $r.push(v); } return $r; })() : []);
 }
@@ -185,6 +186,7 @@ export function _stamp(row: unknown, req: unknown): unknown {
   head = ((): unknown => { const $r = $.dict_(); for (const k of $.iter($.tuple_("season", "game_id", "player_id"))) { if (!(($.in_(k, req) && !$.in_(k, row)))) continue; $r.set(k, $.get(req, k)); } return $r; })();
   return $.dict_($.star(head), $.star(row));
 }
+$.sig(_stamp, "row,req");
 export function _rows(raw: unknown): unknown {
   let body: unknown, lists: unknown;
   if ($.isinstance(raw, $.b_list)) {

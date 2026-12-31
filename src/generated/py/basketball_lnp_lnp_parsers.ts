@@ -282,6 +282,7 @@ export function _match_page(html: unknown, path: unknown): unknown {
   }
   return { game: head, sides: sides };
 }
+$.sig(_match_page, "html,path");
 export const _EVENTS: unknown = { "Tiro realizzato dall'area": $.tuple_("shot", 2, true, "area"), "Tiro realizzato da 2 punti da fuori area": $.tuple_("shot", 2, true, "outside_area"), Schiacciata: $.tuple_("shot", 2, true, "dunk"), "Tiro realizzato da 3 punti": $.tuple_("shot", 3, true, "three"), "Tiro sbagliato dall'area": $.tuple_("shot", 2, false, "area"), "Tiro sbagliato da fuori area": $.tuple_("shot", 2, false, "outside_area"), "Schiacciata sbagliata": $.tuple_("shot", 2, false, "dunk"), "Tiro sbagliato da 3 punti": $.tuple_("shot", 3, false, "three"), "Tiro libero segnato": $.tuple_("free_throw", 1, true, null), "Tiro libero sbagliato": $.tuple_("free_throw", 1, false, null), "Rimbalzo offensivo": $.tuple_("offensive_rebound", null, null, null), "Rimbalzo difensivo": $.tuple_("defensive_rebound", null, null, null), Assist: $.tuple_("assist", null, null, null), "Palla persa": $.tuple_("turnover", null, null, null), "Palla recuperata": $.tuple_("steal", null, null, null), Stoppata: $.tuple_("block", null, null, null), "Stoppata Subita": $.tuple_("block_received", null, null, null), "Fallo commesso": $.tuple_("foul", null, null, null), "Fallo tecnico": $.tuple_("technical_foul", null, null, null), "Fallo subito": $.tuple_("foul_drawn", null, null, null), Cambio: $.tuple_("substitution_in", null, null, null), Timeout: $.tuple_("timeout", null, null, null) };
 export function _period_end(period: unknown): unknown {
   return ($.le(period, 4) ? $.mul(600, period) : $.add(2400, $.mul(300, $.sub(period, 4))));
@@ -472,6 +473,7 @@ export function _plays_page(html: unknown, path: unknown, box: unknown = _no_pro
   }
   return { game: head, teams: [$.get(labels, 1), $.get(labels, 4)], plays: plays, timed: timed, reordered: reordered };
 }
+$.sig(_plays_page, "html,path,box,listed");
 export function _running(plays: unknown): unknown {
   let score: unknown, out: unknown, play: unknown;
   [score, out] = [[0, 0], []];
@@ -509,6 +511,7 @@ export function _settings(html: unknown): unknown {
   }
   return ($.isinstance(found, $.b_dict) ? found : $.dict_());
 }
+$.sig(_settings, "html");
 export function _archive_page(html: unknown): unknown {
   let root: unknown, menu: unknown, rounds: unknown, form: unknown, hidden: unknown, links: unknown;
   _need($.in_("</html>", html), "the page is cut off");
@@ -526,6 +529,7 @@ export function _archive_page(html: unknown): unknown {
   links = ((): unknown => { let $t56: unknown; const $r = $.set_([]); for (const n of $.iter($.m(root, "findall", "a"))) { $r.add(($.t($t56 = $.m($.attr(n, "attrs"), "get", "href")) ? $t56 : "")); } return $r; })();
   return { form: ((): unknown => { const $r = $.dict_(); for (const k of $.iter($.tuple_("form_build_id", "form_id"))) { if (!($.t($.m(hidden, "get", k)))) continue; $r.set(k, $.get(hidden, k)); } return $r; })(), menu: ((): unknown => { let $t57: unknown; const $r = $.dict_(); for (const o of $.iter($.m(menu, "findall", "option"))) { $r.set(($.t($t57 = $.m($.attr(o, "attrs"), "get", "value")) ? $t57 : ""), $.m(o, "text")); } return $r; })(), chosen: _selected(menu), rounds: ((): unknown => { let $t58: unknown; const $r = $.dict_(); for (const o of $.iter($.m(rounds, "findall", "option"))) { $r.set(($.t($t58 = $.m($.attr(o, "attrs"), "get", "value")) ? $t58 : ""), $.m(o, "text")); } return $r; })(), round: _selected(rounds), refused: $.any((function* (): Generator<unknown> { for (const n of $.iter($.m(root, "findall", "div", "alert-danger"))) { yield $.in_("scelta non valida", $.m(n, "text")); } })()), table: ((): unknown => { const $r: unknown[] = []; for (const table of $.iter($.m(form, "findall", "table"))) { for (const r of $.iter(_rows_of(table))) { $r.push(r); } } return $r; })(), postseason: $.sorted((function* (): Generator<unknown> { for (const h of $.iter(links)) { if (!($.t($.re.fullmatch("/serie/1/playoff-playout/\\d{4}/\\w+", h)))) continue; yield h; } })()) };
 }
+$.sig(_archive_page, "html");
 export const _STAGES: unknown = $.tuple_($.tuple_("_ply$", "playoff"), $.tuple_("_pli$", "play_in"), $.tuple_("_plo$", "playout"), $.tuple_("_clock$", "clock_round"), $.tuple_("_2ph|_ph2$", "second_phase"));
 export function _stage(competition: unknown): unknown {
   return $.next((function* (): Generator<unknown> { for (const $x59 of $.iter(_STAGES)) { const [pattern, stage] = $.unpack($x59, 2); if (!($.t($.re.search(pattern, competition)))) continue; yield stage; } })(), "regular");
@@ -552,6 +556,7 @@ export function _archive_games(page: unknown, season: unknown, competition: unkn
   }
   return out;
 }
+$.sig(_archive_games, "page,season,competition,round_");
 export function _feed_games(rows: unknown, season: unknown, competition: unknown, round_: unknown): unknown {
   let out: unknown, g: unknown, day: unknown, tipoff: unknown, scores: unknown, done: unknown, $t66: unknown, $t68: unknown;
   _need(($.isinstance(rows, $.b_list) ? ($.t($t66 = rows) ? $.all((function* (): Generator<unknown> { for (const r of $.iter(rows)) { yield $.isinstance(r, $.b_dict); } })()) : $t66) : false), "the feed lists no games");
@@ -569,6 +574,7 @@ export function _feed_games(rows: unknown, season: unknown, competition: unknown
   }
   return out;
 }
+$.sig(_feed_games, "rows,season,competition,round_");
 export const _ARCHIVE_STANDINGS: unknown = ["", ...$.iter(["Pti", "G", "V", "P", "%", "PF", "PS", "Diff", "VC", "PC", "VF", "PF", "STRISCIA"]), "ULTIME 5"];
 export function _archive_standings(page: unknown): unknown {
   let table: unknown, keys: unknown, $t69: unknown;
@@ -579,6 +585,7 @@ export function _archive_standings(page: unknown): unknown {
   _need($.all((function* (): Generator<unknown> { for (const r of $.iter(table)) { yield $.eq($.len(r), $.len(keys)); } })()), "a standings row of the wrong width");
   return ((): unknown => { const $r: unknown[] = []; for (const $x70 of $.iter($.enumerate($.slice_(table, 1), 1))) { const [i, r] = $.unpack($x70, 2); $r.push($.dict_($.star($.dict($.zip(keys, r, $.kw({ strict: true })))), ["position", i])); } return $r; })();
 }
+$.sig(_archive_standings, "page");
 export function _feed_standings(rows: unknown): unknown {
   let lines: unknown, names: unknown, $t71: unknown;
   lines = ($.isinstance(rows, $.b_dict) ? $.list($.m(rows, "values")) : rows);
@@ -588,6 +595,7 @@ export function _feed_standings(rows: unknown): unknown {
   _need($.all((function* (): Generator<unknown> { for (const r of $.iter(lines)) { yield $.le($.set_($.m(names, "values")), $.set_(r)); } })()), "the feed's layout changed");
   return ((): unknown => { const $r: unknown[] = []; for (const r of $.iter(lines)) { $r.push(_pick(r, names)); } return $r; })();
 }
+$.sig(_feed_standings, "rows");
 export function _pick(row: unknown, names: unknown): unknown {
   return ((): unknown => { const $r = $.dict_(); for (const $x72 of $.iter($.m(names, "items"))) { const [new_, old] = $.unpack($x72, 2); $r.set(new_, $.m(row, "get", old)); } return $r; })();
 }
@@ -618,6 +626,7 @@ export function _roster_page(html: unknown, team_id: unknown): unknown {
   }
   return out;
 }
+$.sig(_roster_page, "html,team_id");
 export function _player_page(html: unknown, player_id: unknown): unknown {
   let root: unknown, box: unknown, photo: unknown, spec: unknown, li: unknown, label: unknown, value: unknown, player: unknown, $t77: unknown, $t79: unknown, $t80: unknown;
   root = _dom(html);
@@ -644,6 +653,7 @@ export function _player_page(html: unknown, player_id: unknown): unknown {
   _need($.get(player, "player_name"), "no player name on the page");
   return { player: player, seasons: _career(root, player_id) };
 }
+$.sig(_player_page, "html,player_id");
 export function _career(root: unknown, player_id: unknown): unknown {
   let title: unknown, table: unknown, menu: unknown, keys: unknown, rows: unknown, names: unknown, out: unknown, label: unknown, value: unknown, cells: unknown, at: unknown, name: unknown, _: unknown, team: unknown, $t82: unknown, $t87: unknown;
   title = $.next((function* (): Generator<unknown> { for (const h of $.iter($.m(root, "findall", "h4", "table-title"))) { if (!(($.m(h, "text") === "Totali"))) continue; yield h; } })(), null);
@@ -685,6 +695,7 @@ export function _body(raw: unknown): unknown {
   asked = $.m(raw, "get", "_request");
   return $.tuple_($.m(raw, "get", "rows"), ($.isinstance(asked, $.b_dict) ? asked : $.dict_()));
 }
+$.sig(_body, "raw");
 export function _records(body: unknown): unknown {
   return ($.isinstance(body, $.b_list) ? ((): unknown => { const $r: unknown[] = []; for (const r of $.iter(body)) { if (!$.isinstance(r, $.b_dict)) continue; $r.push(r); } return $r; })() : []);
 }

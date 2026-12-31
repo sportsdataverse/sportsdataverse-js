@@ -177,6 +177,7 @@ export function _rank(cell: unknown): unknown {
   found = ($.t($t17 = m__league_feeds.at(cell, "rankField.value")) ? $t17 : $.m(cell, "get", "currentRank"));
   return ($.in_(found, _UNRANKED) ? null : found);
 }
+$.sig(_rank, "cell");
 export function parse_lpga_stats(raw: unknown, return_as_pandas: unknown = false): unknown {
   let shared: unknown, rows: unknown, row: unknown, cells: unknown, values: unknown;
   shared = $.dict_($.star(_stamps(raw)), ["_table", m__league_feeds.at(raw, "result.title")]);

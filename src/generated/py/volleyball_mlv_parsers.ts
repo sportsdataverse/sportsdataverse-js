@@ -52,6 +52,7 @@ export function _sides(row: unknown, clubs: unknown): unknown {
 export function _season(raw: unknown): unknown {
   return { season_id: $.m(m__league_feeds.request_of(raw), "get", "filter[season_id]") };
 }
+$.sig(_season, "raw");
 export function parse_mlv_seasons(raw: unknown, return_as_pandas: unknown = false): unknown {
   return m__league_feeds.table(m__league_feeds.nodes(raw, "data"), SEASONS, return_as_pandas);
 }

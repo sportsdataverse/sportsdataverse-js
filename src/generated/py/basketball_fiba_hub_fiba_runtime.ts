@@ -43,6 +43,7 @@ export function _season(season: unknown): unknown {
   }
   return year;
 }
+$.sig(_season, "season");
 export function _window_date(value: unknown): unknown {
   let day: unknown;
   if ((value === null)) {
@@ -340,6 +341,7 @@ export function _retry_after(resp: unknown): unknown {
   }
   return null;
 }
+$.sig(_retry_after, "resp");
 export function _fetch_page(url: unknown, headers: unknown, follow: unknown = true): unknown {
   let attempt: unknown, delay: unknown, resp: unknown, exc: unknown, status: unknown;
   for (const $v23 of $.iter($.range(_PAGE_ATTEMPTS))) {

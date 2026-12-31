@@ -81,6 +81,7 @@ export function _game(raw: unknown): unknown {
   game = $.m(body, "get", "game");
   return $.dict_(["game", ($.isinstance(game, $.b_dict) ? game : $.dict_())], $.star(((): unknown => { const $r = $.dict_(); for (const part of $.iter($.tuple_("periods", "box", "plays", "shots"))) { $r.set(part, _dicts($.m(body, "get", part))); } return $r; })()));
 }
+$.sig(_game, "raw");
 export function _side(game: unknown, is_home: unknown): unknown {
   let keys: unknown, side: unknown;
   keys = { game_id: $.m(game, "get", "game_id"), season: $.m(game, "get", "season"), is_home: is_home };

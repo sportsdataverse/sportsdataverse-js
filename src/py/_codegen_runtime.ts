@@ -234,3 +234,4 @@ export const _documented_empty = (_name: unknown, _arrow: unknown = false): unkn
   const own = sigOf(f) as string;
   return named(sig((...a: unknown[]) => (f as Fn)(...a), `${own},${own.includes('*') ? '' : '*,'}documented_table`), funcName(f));
 };
+export const _integral = (v: unknown): number | null => ((typeof v === 'number' && Number.isInteger(v)) || typeof v === 'bigint' ? (v as number) : null);

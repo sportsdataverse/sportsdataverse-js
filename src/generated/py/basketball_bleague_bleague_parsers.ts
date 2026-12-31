@@ -159,6 +159,7 @@ export function _game(raw: unknown): unknown {
   g = ($.isinstance(raw, $.b_dict) ? $.m(raw, "get", "Game") : null);
   return ($.isinstance(g, $.b_dict) ? g : $.dict_());
 }
+$.sig(_game, "raw");
 export function _feed(raw: unknown): unknown {
   let f: unknown, tid: unknown;
   f = $.m(_req(raw), "get", "feed");
@@ -171,6 +172,7 @@ export function _feed(raw: unknown): unknown {
 export function _key(raw: unknown): unknown {
   return ($.t(_game(raw)) ? _i($.m(_game(raw), "get", "ScheduleKey")) : _i($.m(_req(raw), "get", "schedule_key")));
 }
+$.sig(_key, "raw");
 export function _side_ids(raw: unknown): unknown {
   let g: unknown;
   g = _game(raw);
@@ -181,6 +183,7 @@ export function _season(year: unknown): unknown {
   y = _i(year);
   return ((y !== null) ? $.add(y, 1) : null);
 }
+$.sig(_season, "year");
 export function _base(raw: unknown): unknown {
   let g: unknown;
   g = _game(raw);

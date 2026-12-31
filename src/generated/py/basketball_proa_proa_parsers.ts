@@ -426,6 +426,7 @@ export function _team_ids(tr: unknown): unknown {
   let $t45: unknown;
   return ((): unknown => { const $r: unknown[] = []; for (const c of $.iter(($.t($t45 = $.m(tr, "get", "class")) ? $t45 : []))) { if (!($.t($.re.fullmatch("myteam-\\d+", c)))) continue; $r.push($.int($.slice_(c, 7))); } return $r; })();
 }
+$.sig(_team_ids, "tr");
 export function _head(table: unknown): unknown {
   let row: unknown;
   row = $.m(table, "find", "tr");
@@ -645,6 +646,7 @@ export function record_for(kind: unknown, html: unknown, season: unknown, ids: u
   asked = ((kind === "team") ? $.dict_(["season", season], $.star(ids)) : ids);
   return $.dict_(["season", season], $.star(ids), $.star($.callf($.get(_PAGES, kind), [page], $.kw({ ...$.kwargs(asked) }))));
 }
+$.sig(record_for, "kind,html,*,season,**ids");
 export function _page_rows(raw: unknown, key: unknown, ids: unknown = []): unknown {
   let rows: unknown, out: unknown, row: unknown, dates: unknown;
   rows = ($.isinstance(raw, $.b_dict) ? $.m(raw, "get", key) : null);

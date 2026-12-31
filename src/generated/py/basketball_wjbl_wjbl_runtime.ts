@@ -140,6 +140,7 @@ export function _check_header(where: unknown, gid: unknown, head: unknown): unkn
 export function _teams(head: unknown): unknown {
   return $.tuple_($.m(_obj($.m(head, "get", "home")), "get", "team_id"), $.m(_obj($.m(head, "get", "away")), "get", "team_id"));
 }
+$.sig(_teams, "head");
 export function _check_plays(where: unknown, gid: unknown, body: unknown, home: unknown, away: unknown): unknown {
   let plays: unknown, sides: unknown, p: unknown, side: unknown, team: unknown;
   plays = _rows($.m(body, "get", "play_by_plays"));
@@ -307,6 +308,7 @@ export function _seasons(where: unknown, route: unknown, ids: unknown, data: unk
   }
   return null;
 }
+$.sig(_seasons, "where,route,ids,data");
 export function _require_params(route: unknown, wire: unknown): unknown {
   let needs: unknown, missing: unknown;
   needs = $.m($.dict_(["/play-schedule-months", $.tuple_("league_id")], ["/team-standings", $.tuple_("season_ids")], ["/team-ranking", $.tuple_("season_ids")], ["/team/roster", $.tuple_("team_id")], ["/player", $.tuple_("player_id")], $.star(((): unknown => { const $r = $.dict_(); for (const r of $.iter($.tuple_(...$.iter(_GAME_ROUTES), "/play-schedule/detail"))) { $r.set(r, $.tuple_("play_schedule_id")); } return $r; })())), "get", route, $.tuple_());

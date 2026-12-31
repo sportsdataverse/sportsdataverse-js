@@ -26,6 +26,7 @@ export function _request(raw: unknown): unknown {
 export function _json(value: unknown): unknown {
   return ((value !== null) ? $.json.dumps(value, $.kw({ ensure_ascii: false })) : null);
 }
+$.sig(_json, "value");
 export function _flat(obj: unknown, prefix: unknown = "", drop: unknown = _DROP): unknown {
   let out: unknown, key: unknown, value: unknown, name: unknown;
   out = $.dict_();
@@ -189,6 +190,7 @@ export function _leaderboard(raw: unknown, parser: unknown, columns: unknown, as
   }
   return _finish(_frame(rows), columns, as_pandas, parser);
 }
+$.sig(_leaderboard, "raw,parser,columns,as_pandas");
 const parse_kzs_player_leaderboard$ = (raw: unknown, return_as_pandas: unknown = false, columns: unknown = null): unknown => {
   return _leaderboard(raw, "parse_kzs_player_leaderboard", columns, return_as_pandas);
 };
@@ -225,6 +227,7 @@ export function _header(raw: unknown, key: unknown = "id"): unknown {
   body = _obj(raw);
   return ($.in_(key, body) ? body : $.dict_());
 }
+$.sig(_header, "raw,key");
 export function parse_kzs_match(raw: unknown, return_as_pandas: unknown = false, columns: unknown = null): unknown {
   let body: unknown;
   body = _header(raw);

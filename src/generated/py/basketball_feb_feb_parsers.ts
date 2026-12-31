@@ -128,6 +128,7 @@ export function _game(cell: unknown): unknown {
   }
   return $.tuple_(_qint($.m($.attr(a, "attrs"), "get", "href"), "p"), $.m(a, "text"));
 }
+$.sig(_game, "cell");
 export const _WEEKDAYS: unknown = { LUNES: "Monday", MARTES: "Tuesday", "MIÉRCOLES": "Wednesday", JUEVES: "Thursday", VIERNES: "Friday", "SÁBADO": "Saturday", DOMINGO: "Sunday" };
 export function _when(text: unknown): unknown {
   let m: unknown;
@@ -162,6 +163,7 @@ export function _header(root: unknown, g: unknown, t: unknown): unknown {
   }
   return { group: g, season_start: t, season_label: $.m(temporada, "text"), competition: $.m(liga, "text"), seasons: ((): unknown => { const $r: unknown[] = []; for (const o of $.iter(seasons)) { $r.push({ season_start: $.get(o, "value"), label: $.get(o, "label") }); } return $r; })(), phases: ((): unknown => { const $r: unknown[] = []; for (const o of $.iter(_options($.m(root, "find", "select", $.kw({ name_end: "gruposDropDownList" }))))) { $r.push({ phase_id: $.get(o, "value"), label: $.get(o, "label"), selected: $.get(o, "selected") }); } return $r; })() };
 }
+$.sig(_header, "root,g,t");
 export function _calendar_record(html: unknown, g: unknown, t: unknown): unknown {
   let root: unknown, rec: unknown, page: unknown, games: unknown, rnd: unknown, n: unknown, m: unknown, cells: unknown, hid: unknown, hname: unknown, aid: unknown, aname: unknown, gid: unknown, result: unknown, hs: unknown, as_: unknown, status: unknown, $t12: unknown, $t15: unknown;
   root = m_basketball_feb_feb_html._dom(html);
@@ -433,6 +435,7 @@ export function _teams(raw: unknown, block: unknown): unknown {
   }
   return ((): unknown => { const $r: unknown[] = []; for (const $x27 of $.iter($.enumerate($.slice_(teams, null, 2)))) { const [i, t] = $.unpack($x27, 2); if (!$.isinstance(t, $.b_dict)) continue; $r.push($.tuple_($.get(_SIDES, i), t)); } return $r; })();
 }
+$.sig(_teams, "raw,block");
 export function _team_ctx(team: unknown, side: unknown, game_id: unknown): unknown {
   return { game_id: game_id, team_side: side, team_id: _i($.m(team, "get", "id")), team: _s($.m(team, "get", "name")) };
 }
