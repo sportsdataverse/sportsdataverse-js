@@ -110,7 +110,7 @@ function cookieHeader(jar: Jar, url: string): Record<string, string> {
   return mine.length ? { Cookie: mine.join('; ') } : {};
 }
 
-interface Send {
+export interface Send {
   method: string;
   url: string;
   query: Record<string, unknown>;
@@ -192,11 +192,16 @@ const sameSite = (from: string, to: string): boolean => {
   const [a, b] = [new URL(from), new URL(to)];
   return a.origin === b.origin || (a.hostname === b.hostname && a.protocol === 'http:' && b.protocol === 'https:');
 };
-async function perform(family: string, s: Send, extra: Record<string, string>): Promise<Answer> {
+const site = (url: string): string => new URL(url).hostname.split('.').slice(-2).join('.');
+async function perform(family: string, s: Send, { headers: given = {}, home = s.url }: Sent): Promise<Answer> {
+  const own = site(s.url) === site(home);
+  // some families read a second provider: what identifies the caller is for the first alone
+  const extra = own ? given : Object.fromEntries(Object.entries(given).filter(([k]) => !/^(authorization|cookie)$/i.test(k)));
   const cfg = resolveFamily(family);
   const limits = _userLimits();
   // code that asks once retries by itself, or means not to
-  const attempts = s.attempts > 1 && limits.retries !== undefined ? Math.min(limits.retries, 4) + 1 : Math.min(s.attempts, cfg.retries + 1);
+  const sends = s.attempts > 1 && limits.retries !== undefined ? limits.retries + 1 : Math.min(s.attempts, cfg.retries + 1);
+  const attempts = Math.min(sends, 5); // for a status, as everywhere in this package; a dead connection has them all
   const cookies: [string, string][] = [];
   for (let i = 0; ; i++) {
     await turn(s.clock, s.interval);
@@ -212,7 +217,7 @@ async function perform(family: string, s: Send, extra: Record<string, string>): 
         ...(s.redirect === 'manual' ? { redirect: 'manual' as const } : {}),
       };
       const ctx = { family, transport: cfg.transport };
-      let r = await followed(async (q) => cfg.transport(cfg.auth && sameSite(s.url, q.url) ? await cfg.auth.apply(q, ctx) : q), req, s.jar, cookies);
+      let r = await followed(async (q) => cfg.transport(cfg.auth && own && sameSite(s.url, q.url) ? await cfg.auth.apply(q, ctx) : q), req, s.jar, cookies);
       if (r.status === 401 && cfg.auth?.refresh) {
         await cfg.auth.refresh({ ...ctx, request: req });
         r = await cfg.transport(await cfg.auth.apply(req, ctx));
@@ -224,11 +229,11 @@ async function perform(family: string, s: Send, extra: Record<string, string>): 
       return { ok: new Response(r.status, r.headers, bytes(r.data), r.url || s.url), cookies };
     } catch (e) {
       if (e instanceof SdvError) return { error: e };
-      if (i < attempts - 1) {
+      if (i < sends - 1) {
         await _timer.sleep(retryDelayMs(i));
         continue;
       }
-      const err = new RequestsConnectionError(redactSecrets((e as Error).message));
+      const err = new RequestsConnectionError(redactSecrets(e instanceof Error ? e.message : String(e)));
       err.__cause__ = safeCause(e);
       return { error: err };
     }
@@ -272,8 +277,10 @@ const turns = new Map<object, Promise<void>>();
 export interface Sent {
   /** What the caller passed as `headers`: on every request of the call. */
   headers?: Record<string, string>;
-  /** Filled with the text of each request, for whoever wants to know what was asked. */
-  log?: string[];
+  /** The family's own address. */
+  home?: string;
+  /** Filled with each request, for whoever wants to know what was asked. */
+  log?: Send[];
 }
 /** Run one getter call to its end. */
 export async function drive(family: string, call: () => unknown, sent: Sent = {}): Promise<unknown> {
@@ -314,14 +321,19 @@ export async function drive(family: string, call: () => unknown, sent: Sent = {}
         done();
       })));
     }
-    if (me.wait > 0) await _timer.sleep(me.wait * 1e3);
-    const a = answers.get(pause.key) ?? [];
-    answers.set(pause.key, a);
-    const got = await perform(family, pause.send, sent.headers ?? {});
-    sent.log?.push(pause.key);
-    a.push(got);
-    trace.push(pause.key);
-    last = 'ok' in got ? { url: _redact_secrets(got.ok.url.split('?')[0]) as string, status: got.ok.status_code } : null;
+    try {
+      if (me.wait > 0) await _timer.sleep(me.wait * 1e3);
+      const a = answers.get(pause.key) ?? [];
+      answers.set(pause.key, a);
+      const got = await perform(family, pause.send, sent);
+      sent.log?.push(pause.send);
+      a.push(got);
+      trace.push(pause.key);
+      last = 'ok' in got ? { url: _redact_secrets(got.ok.url.split('?')[0]) as string, status: got.ok.status_code } : null;
+    } catch (e) {
+      free(); // nothing runs again to do it
+      throw e;
+    }
   }
 }
 /** Python's `time.sleep`, taken before the next request that is really sent. */

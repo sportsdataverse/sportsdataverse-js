@@ -188,10 +188,26 @@ describe('what a caller sets applies to the translated families', () => {
     inspect(dead, { depth: 10 }).should.not.match(/SECRET123/);
   });
 
+  it('stay usable after a transport fails with something that is no error', async () => {
+    let first = true;
+    configure({ retries: 0, transport: async (r) => (first ? ((first = false), Promise.reject()) : { url: r.url, ...answer(200, {}, '{"records":[]}') }) });
+    await sdv.sumo.sumoRikishi({ rikishi_id: 1 }).should.be.rejectedWith(AssetFetchError);
+    await sdv.sumo.sumoRikishi({ rikishi_id: 1 });
+  });
+
+  it('show their token to the family\'s own site alone', async () => {
+    const sent = [];
+    configure({ transport: { khl_rest: transport(sent, 200) } });
+    await sdv.khl.khlStandings({ season: 2026, headers: { Authorization: 'Bearer MINE', 'X-Mine': '1' } }).catch(() => {});
+    const { headers } = sent.find((r) => r.url.includes('webcaster.pro')); // khl.ru's season list
+    headers.should.not.have.property('Authorization');
+    headers.should.have.property('X-Mine', '1');
+  });
+
   it('are told about an argument the function does not have', async () => {
     configure({ transport: transport([], 200) });
     await sdv.laliganacional.laliganacionalStandings({ sesaon: 2025 }).should.be.rejectedWith(InvalidParameterError);
-    const said = await captureWarnings(() => sdv.cebl.ceblStandings({ season: 2025, tema: 3 }).catch(() => {}));
-    JSON.stringify((said.warnings ?? said).map(String)).should.match(/cebl_standings\(\) has no argument 'tema'/);
+    const said = await captureWarnings(() => sdv.cebl.ceblStandings({ season: 2025, id: 3 }).catch(() => {}));
+    JSON.stringify((said.warnings ?? said).map(String)).should.match(/cebl_standings\(\) has no argument 'id'/);
   });
 });

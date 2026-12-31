@@ -8,7 +8,7 @@ import { idColumnsToStrings } from '../core/int64.js';
 import type { WrapperDef } from '../core/types.js';
 import { type Fn, Kw, OSError, PyException, PySet, TypeError, ValueError, callf, entries, isDict, list, sigOf, str, typeName } from './core.js';
 import { DateOnly, DateTime, Time } from './datetime.js';
-import { at, drive } from './http.js';
+import { type Send, at, drive } from './http.js';
 import { json } from './lib.js';
 import { DataFrame } from './polars.js';
 
@@ -67,6 +67,10 @@ const snake = (s: string): string => s.replace(/([a-z0-9])([A-Z])/g, '$1_$2').to
 /** What this package reads itself, unless the endpoint has an argument of that name (`lpga_stat_tables` has a `section`). */
 const CONTROLS = new Set(['parsed', 'section', 'headers']);
 
+/** Whether a request carries a parameter of this name: in its query, its URL's, or its form or JSON body. */
+const sentIt = (s: Send, k: string): boolean =>
+  k in s.query || new URL(s.url).searchParams.has(k) || (typeof s.body === 'string' && (new URLSearchParams(s.body).has(k) || s.body.includes(`"${k}":`)));
+
 export async function callPy(family: PyFamily, def: WrapperDef, params: Record<string, unknown>): Promise<unknown> {
   const name = def.publicName ?? `${def.api as string}_${def.short}`;
   const fn = family.calls[name] as Fn;
@@ -83,14 +87,14 @@ export async function callPy(family: PyFamily, def: WrapperDef, params: Record<s
   if (Object.keys(query).length) args.params = query;
   const headers = params.headers as Record<string, string> | undefined;
   if (headers && own.has('headers')) args.headers = headers;
-  const log: string[] = [];
+  const log: Send[] = [];
   let raw: unknown;
   try {
-    raw = await drive(def.api as string, () => callf(fn, [], new Kw(args)), { headers, log });
+    raw = await drive(def.api as string, () => callf(fn, [], new Kw(args)), { headers, home: def.host, log });
   } catch (e) {
     throw translated(e, name, log.length > 0);
   } finally {
-    for (const k of Object.keys(query)) if (log.length && !log.some((x) => x.includes(k))) warnOnce(`param:${name}.${k}`, `${name}() has no argument '${k}'; it was not sent`, { code: 'SDV_UNKNOWN_PARAM' });
+    for (const k of Object.keys(query)) if (log.length && !log.some((x) => sentIt(x, k))) warnOnce(`param:${name}.${k}`, `${name}() has no argument '${k}'; it was not sent`, { code: 'SDV_UNKNOWN_PARAM' });
   }
   if (!params.parsed) return plain(raw);
   return parsePy(family, def, raw, own.has('section') ? undefined : (params.section as string | undefined));
