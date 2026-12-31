@@ -37,24 +37,24 @@ undefined```
 
 ## Native API — KHL (site REST + webcaster API)
 
-Flat (non-ESPN) wrappers for [KHL (site REST + webcaster API)](https://www.khl.ru). Host: `https://www.khl.ru/rest`. Each method is exposed under BOTH its snake_case name `khl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.khl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Auth:** this family mints a bearer token automatically before each call (no credentials required).
+Flat (non-ESPN) wrappers for [KHL (site REST + webcaster API)](https://www.khl.ru). Host: `https://www.khl.ru/rest`. Each method is exposed under BOTH its snake_case name `khl_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.khl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
-| `khl_game_header` / `khlGameHeader` | `https://www.khl.ru/rest/game/header/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_game_header` | yes |
-| `khl_game_info` / `khlGameInfo` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_game_info` | yes |
-| `khl_game_protocol` / `khlGameProtocol` | `https://www.khl.ru/rest/game/protocol/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_game_protocol` | yes |
-| `khl_pbp` / `khlPbp` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_pbp` | yes |
-| `khl_player_box` / `khlPlayerBox` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_player_box` | yes |
-| `khl_player_career` / `khlPlayerCareer` | `https://www.khl.ru/rest/players/stats/` | — | `player_id` → `values[id]` | `parse_khl_player_career` | yes |
-| `khl_player_profile` / `khlPlayerProfile` | `https://www.khl.ru/rest/players/profile/` | — | `player_id` → `values[id]` | `parse_khl_player_profile` | yes |
-| `khl_player_stats` / `khlPlayerStats` | `https://www.khl.ru/rest/stat/players/` | — | `season`, `stage`, `tournament_id` → `values[tournament]`, `position` → `values[amplua_full]`, `club` → `values[clubs_full]`, `page` → `nav[page]`, `per_page` → `nav[count]` | `parse_khl_player_stats` | yes |
-| `khl_playoff_bracket` / `khlPlayoffBracket` | `https://www.khl.ru/rest/standings/playoff/` | — | `season`, `tournament_id` → `values[tournament]` | `parse_khl_playoff_bracket` | yes |
-| `khl_roster` / `khlRoster` | `https://www.khl.ru/rest/clubs/team/` | — | `club_id` → `values[club_id]` | `parse_khl_roster` | yes |
-| `khl_schedule` / `khlSchedule` | `https://www.khl.ru/rest/calendar/list/` | — | `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_schedule` | yes |
-| `khl_shots` / `khlShots` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_shots` | yes |
-| `khl_standings` / `khlStandings` | `https://www.khl.ru/rest/standings/regular/` | — | `season`, `tournament_id` → `values[tournament]` | `parse_khl_standings` | yes |
-| `khl_stat_filters` / `khlStatFilters` | `https://www.khl.ru/rest/filters/statplayers/` | — | `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_stat_filters` | yes |
+| `khl_game_header` / `khlGameHeader` | `https://www.khl.ru/rest/game/header/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_game_header` | — |
+| `khl_game_info` / `khlGameInfo` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_game_info` | — |
+| `khl_game_protocol` / `khlGameProtocol` | `https://www.khl.ru/rest/game/protocol/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_game_protocol` | — |
+| `khl_pbp` / `khlPbp` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_pbp` | — |
+| `khl_player_box` / `khlPlayerBox` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_player_box` | — |
+| `khl_player_career` / `khlPlayerCareer` | `https://www.khl.ru/rest/players/stats/` | — | `player_id` → `values[id]` | `parse_khl_player_career` | — |
+| `khl_player_profile` / `khlPlayerProfile` | `https://www.khl.ru/rest/players/profile/` | — | `player_id` → `values[id]` | `parse_khl_player_profile` | — |
+| `khl_player_stats` / `khlPlayerStats` | `https://www.khl.ru/rest/stat/players/` | — | `season`, `stage`, `tournament_id` → `values[tournament]`, `position` → `values[amplua_full]`, `club` → `values[clubs_full]`, `page` → `nav[page]`, `per_page` → `nav[count]` | `parse_khl_player_stats` | — |
+| `khl_playoff_bracket` / `khlPlayoffBracket` | `https://www.khl.ru/rest/standings/playoff/` | — | `season`, `tournament_id` → `values[tournament]` | `parse_khl_playoff_bracket` | — |
+| `khl_roster` / `khlRoster` | `https://www.khl.ru/rest/clubs/team/` | — | `club_id` → `values[club_id]` | `parse_khl_roster` | — |
+| `khl_schedule` / `khlSchedule` | `https://www.khl.ru/rest/calendar/list/` | — | `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_schedule` | — |
+| `khl_shots` / `khlShots` | `https://www.khl.ru/rest/game/text/` | — | `game_id` → `values[gameid]`, `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_shots` | — |
+| `khl_standings` / `khlStandings` | `https://www.khl.ru/rest/standings/regular/` | — | `season`, `tournament_id` → `values[tournament]` | `parse_khl_standings` | — |
+| `khl_stat_filters` / `khlStatFilters` | `https://www.khl.ru/rest/filters/statplayers/` | — | `season`, `stage`, `tournament_id` → `values[tournament]` | `parse_khl_stat_filters` | — |
 
 ### Returns — `khl_game_header` / `khlGameHeader`
 

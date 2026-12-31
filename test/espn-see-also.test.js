@@ -392,7 +392,8 @@ describe('codegen pyToJsNote: vendored Python call syntax as the JS call', () =>
       ...LEAGUES.flatMap((l) => filesUnder(`../docs/docs/${l.prefix}/reference/`, '.md')).filter(([f]) => !/\/(native|loaders)\.md$/.test(f)),
       PLAYGROUND,
     ];
-    const files = [...filesUnder('../src/generated/', '.ts'), ...filesUnder('../docs/docs/reference/', '.md'), ...espn];
+    // src/generated/py/ is code translated from Python, with no notes in it.
+    const files = [...filesUnder('../src/generated/', '.ts').filter(([f]) => !f.includes('/generated/py/')), ...filesUnder('../docs/docs/reference/', '.md'), ...espn];
     files.length.should.be.above(300);
     files.filter(([, text]) => PY_SYNTAX.test(text.replace(SDV_PY_COMPARISON, ''))).map(([f]) => f).should.eql([]);
     espn.filter(([, text]) => KWARG_SPAN.test(text)).map(([f]) => f).should.eql([]);

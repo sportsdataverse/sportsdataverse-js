@@ -54748,8 +54748,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_league_tendencies",
-    "returnsSchema": "native/nfl_ngs_trends/league_tendencies",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/league_tendencies"
   },
   {
     "short": "league_changes",
@@ -54766,8 +54765,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_league_changes",
-    "returnsSchema": "native/nfl_ngs_trends/league_changes",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/league_changes"
   },
   {
     "short": "metric_teams",
@@ -54788,8 +54786,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_metric_teams",
-    "returnsSchema": "native/nfl_ngs_trends/metric_teams",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/metric_teams"
   },
   {
     "short": "team_metric_history",
@@ -54810,8 +54807,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_team_metric_history",
-    "returnsSchema": "native/nfl_ngs_trends/team_metric_history",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/team_metric_history"
   },
   {
     "short": "weekly_epa",
@@ -54832,8 +54828,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_weekly_epa",
-    "returnsSchema": "native/nfl_ngs_trends/weekly_epa",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/weekly_epa"
   },
   {
     "short": "playoff_odds",
@@ -54854,8 +54849,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_playoff_odds",
-    "returnsSchema": "native/nfl_ngs_trends/playoff_odds",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/playoff_odds"
   },
   {
     "short": "team_season",
@@ -54876,8 +54870,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_team_season",
-    "returnsSchema": "native/nfl_ngs_trends/team_season",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/team_season"
   },
   {
     "short": "team_tendencies",
@@ -54898,8 +54891,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_team_tendencies",
-    "returnsSchema": "native/nfl_ngs_trends/team_tendencies",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/team_tendencies"
   },
   {
     "short": "similar_teams",
@@ -54920,8 +54912,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_similar_teams",
-    "returnsSchema": "native/nfl_ngs_trends/similar_teams",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/similar_teams"
   },
   {
     "short": "team_games",
@@ -54942,8 +54933,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_team_games",
-    "returnsSchema": "native/nfl_ngs_trends/team_games",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/team_games"
   },
   {
     "short": "team_timeline",
@@ -54960,8 +54950,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_team_timeline",
-    "returnsSchema": "native/nfl_ngs_trends/team_timeline",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/team_timeline"
   },
   {
     "short": "coaches",
@@ -54978,8 +54967,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_coaches",
-    "returnsSchema": "native/nfl_ngs_trends/coaches",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/coaches"
   },
   {
     "short": "insights",
@@ -55000,8 +54988,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_nfl_ngs_trends_insights",
-    "returnsSchema": "native/nfl_ngs_trends/insights",
-    "auth": true
+    "returnsSchema": "native/nfl_ngs_trends/insights"
   },
   {
     "short": "competitions",
@@ -70587,8 +70574,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_schedule",
-    "returnsSchema": "native/khl_rest/schedule",
-    "auth": true
+    "returnsSchema": "native/khl_rest/schedule"
   },
   {
     "short": "roster",
@@ -70609,8 +70595,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       "page": "team"
     },
     "parser": "parse_khl_roster",
-    "returnsSchema": "native/khl_rest/roster",
-    "auth": true
+    "returnsSchema": "native/khl_rest/roster"
   },
   {
     "short": "stat_filters",
@@ -70637,8 +70622,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_stat_filters",
-    "returnsSchema": "native/khl_rest/stat_filters",
-    "auth": true
+    "returnsSchema": "native/khl_rest/stat_filters"
   },
   {
     "short": "game_header",
@@ -70672,8 +70656,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       "page": "resume"
     },
     "parser": "parse_khl_game_header",
-    "returnsSchema": "native/khl_rest/game_header",
-    "auth": true
+    "returnsSchema": "native/khl_rest/game_header"
   },
   {
     "short": "game_protocol",
@@ -70704,8 +70687,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_game_protocol",
-    "returnsSchema": "native/khl_rest/game_protocol",
-    "auth": true
+    "returnsSchema": "native/khl_rest/game_protocol"
   },
   {
     "short": "game_info",
@@ -70736,8 +70718,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_game_info",
-    "returnsSchema": "native/khl_rest/game_info",
-    "auth": true
+    "returnsSchema": "native/khl_rest/game_info"
   },
   {
     "short": "player_box",
@@ -70768,8 +70749,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_player_box",
-    "returnsSchema": "native/khl_rest/player_box",
-    "auth": true
+    "returnsSchema": "native/khl_rest/player_box"
   },
   {
     "short": "pbp",
@@ -70800,8 +70780,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_pbp",
-    "returnsSchema": "native/khl_rest/pbp",
-    "auth": true
+    "returnsSchema": "native/khl_rest/pbp"
   },
   {
     "short": "shots",
@@ -70832,8 +70811,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_shots",
-    "returnsSchema": "native/khl_rest/shots",
-    "auth": true
+    "returnsSchema": "native/khl_rest/shots"
   },
   {
     "short": "player_profile",
@@ -70851,8 +70829,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_player_profile",
-    "returnsSchema": "native/khl_rest/player_profile",
-    "auth": true
+    "returnsSchema": "native/khl_rest/player_profile"
   },
   {
     "short": "player_career",
@@ -70870,8 +70847,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_player_career",
-    "returnsSchema": "native/khl_rest/player_career",
-    "auth": true
+    "returnsSchema": "native/khl_rest/player_career"
   },
   {
     "short": "playoff_bracket",
@@ -70897,8 +70873,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       "values[type]": "playoff"
     },
     "parser": "parse_khl_playoff_bracket",
-    "returnsSchema": "native/khl_rest/playoff_bracket",
-    "auth": true
+    "returnsSchema": "native/khl_rest/playoff_bracket"
   },
   {
     "short": "standings",
@@ -70923,8 +70898,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       "values[type]": "regular"
     },
     "parser": "parse_khl_standings",
-    "returnsSchema": "native/khl_rest/standings",
-    "auth": true
+    "returnsSchema": "native/khl_rest/standings"
   },
   {
     "short": "player_stats",
@@ -70969,8 +70943,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_khl_player_stats",
-    "returnsSchema": "native/khl_rest/player_stats",
-    "auth": true
+    "returnsSchema": "native/khl_rest/player_stats"
   },
   {
     "short": "stages",

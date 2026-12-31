@@ -38,8 +38,7 @@ const COACHES_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_coaches",
-  "returnsSchema": "native/nfl_ngs_trends/coaches",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/coaches"
 };
 
 /**
@@ -48,7 +47,6 @@ const COACHES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.nfl.com/ngs-trends/trends/coaches`
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo; omitted, every team.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsCoaches({});
@@ -77,8 +75,7 @@ const INSIGHTS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_insights",
-  "returnsSchema": "native/nfl_ngs_trends/insights",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/insights"
 };
 
 /**
@@ -88,7 +85,6 @@ const INSIGHTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo; omitted, the newest for the league.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsInsights({});
@@ -113,8 +109,7 @@ const LEAGUE_CHANGES_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_league_changes",
-  "returnsSchema": "native/nfl_ngs_trends/league_changes",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/league_changes"
 };
 
 /**
@@ -123,7 +118,6 @@ const LEAGUE_CHANGES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.nfl.com/ngs-trends/trends/league/averages/history`
  *
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsLeagueChanges({});
@@ -148,8 +142,7 @@ const LEAGUE_TENDENCIES_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_league_tendencies",
-  "returnsSchema": "native/nfl_ngs_trends/league_tendencies",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/league_tendencies"
 };
 
 /**
@@ -158,7 +151,6 @@ const LEAGUE_TENDENCIES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.nfl.com/ngs-trends/trends/league/averages/history`
  *
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsLeagueTendencies({});
@@ -187,8 +179,7 @@ const METRIC_TEAMS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_metric_teams",
-  "returnsSchema": "native/nfl_ngs_trends/metric_teams",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/metric_teams"
 };
 
 /**
@@ -198,7 +189,6 @@ const METRIC_TEAMS_DEF: WrapperDef = {
  *
  * @param params.metric - `number | string` — Tendency to rank teams by, e.g. `motion` or `blitzRate`; the `metric` column of `nfl_ngs_trends_league_tendencies` lists them (`tempo` has no ranking here).
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsMetricTeams({});
@@ -227,8 +217,7 @@ const PLAYOFF_ODDS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_playoff_odds",
-  "returnsSchema": "native/nfl_ngs_trends/playoff_odds",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/playoff_odds"
 };
 
 /**
@@ -238,7 +227,6 @@ const PLAYOFF_ODDS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, from 2019; omitted, the season in progress. NFL.com has no odds for 2018 or 2020.
  * @param params.conference - `number | string` — `AFC` or `NFC`; omitted, both.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsPlayoffOdds({});
@@ -267,8 +255,7 @@ const SIMILAR_TEAMS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_similar_teams",
-  "returnsSchema": "native/nfl_ngs_trends/similar_teams",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/similar_teams"
 };
 
 /**
@@ -278,7 +265,6 @@ const SIMILAR_TEAMS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsSimilarTeams({});
@@ -307,8 +293,7 @@ const TEAM_GAMES_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_team_games",
-  "returnsSchema": "native/nfl_ngs_trends/team_games",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/team_games"
 };
 
 /**
@@ -318,7 +303,6 @@ const TEAM_GAMES_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsTeamGames({});
@@ -347,8 +331,7 @@ const TEAM_METRIC_HISTORY_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_team_metric_history",
-  "returnsSchema": "native/nfl_ngs_trends/team_metric_history",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/team_metric_history"
 };
 
 /**
@@ -358,7 +341,6 @@ const TEAM_METRIC_HISTORY_DEF: WrapperDef = {
  *
  * @param params.metric - `number | string` — Tendency to rank teams by, e.g. `motion` or `blitzRate`; the `metric` column of `nfl_ngs_trends_league_tendencies` lists them (`tempo` has no ranking here).
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsTeamMetricHistory({});
@@ -387,8 +369,7 @@ const TEAM_SEASON_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_team_season",
-  "returnsSchema": "native/nfl_ngs_trends/team_season",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/team_season"
 };
 
 /**
@@ -398,7 +379,6 @@ const TEAM_SEASON_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsTeamSeason({});
@@ -427,8 +407,7 @@ const TEAM_TENDENCIES_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_team_tendencies",
-  "returnsSchema": "native/nfl_ngs_trends/team_tendencies",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/team_tendencies"
 };
 
 /**
@@ -438,7 +417,6 @@ const TEAM_TENDENCIES_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsTeamTendencies({});
@@ -463,8 +441,7 @@ const TEAM_TIMELINE_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_team_timeline",
-  "returnsSchema": "native/nfl_ngs_trends/team_timeline",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/team_timeline"
 };
 
 /**
@@ -473,7 +450,6 @@ const TEAM_TIMELINE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api.nfl.com/ngs-trends/trends/team/timeline/history`
  *
  * @param params.team_id - `number | string` — Four-digit team id, e.g. `0610` for Buffalo (`610` works too): the `team_id` column of `nfl_ngs_trends_playoff_odds`.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsTeamTimeline({});
@@ -502,8 +478,7 @@ const WEEKLY_EPA_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_nfl_ngs_trends_weekly_epa",
-  "returnsSchema": "native/nfl_ngs_trends/weekly_epa",
-  "auth": true
+  "returnsSchema": "native/nfl_ngs_trends/weekly_epa"
 };
 
 /**
@@ -513,7 +488,6 @@ const WEEKLY_EPA_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season, from 2018; omitted, the season in progress.
  * @param params.conference - `number | string` — `AFC` or `NFC`; omitted, both.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflNgsTrendsWeeklyEpa({});

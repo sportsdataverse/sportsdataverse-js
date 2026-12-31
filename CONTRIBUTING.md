@@ -86,13 +86,18 @@ Three kinds of callables:
   `espn_fitt_v3.yaml`, `espn_cdn.yaml`) — one core, parameterized on `(sport, league)`
   slugs: **148 endpoint short names** exposed across **52 leagues** as
   `espn_<league>_<short>` + `espn<League><Short>`.
-- **Flat APIs** (non-ESPN absolute hosts) — **1081 wrappers across 27 families**:
-  **14 league families** (MLB Stats, Statcast, NHL ×4, NFL.com, PFF API, NFL Pro,
+- **Flat APIs** (non-ESPN absolute hosts) — **2483 wrappers across 123 families**:
+  **44 league families** (MLB Stats, Statcast, NHL ×4, NFL.com, PFF API, NFL Pro,
   KenPom, MLS, NWSL, stats.nba.com, stats.wnba.com) merged onto their league
-  namespace, and **13 provider families** (Odds / 247 RDB + site pages / old 247 /
+  namespace, and **79 provider families** (Odds / 247 RDB + site pages / old 247 /
   CBS / Fox / Yahoo ×2 / HockeyTech / BartTorvik men's + women's / On3 / ASA) on
   standalone `sdv.<provider>.*` namespaces. `npm run codegen` prints the current
   counts.
+- **Translated families**: 95 of those are not ported by hand. `tools/transpile/py2ts.py`
+  turns sdv-py's own request code and parsers into TypeScript (`src/generated/py/`), on a
+  runtime that behaves like Python (`src/py/`). `tools/transpile/modules.json` lists them.
+  Never edit `src/generated/py/`: change sdv-py, the translator or `src/py/`, then run
+  `SDV_PY_REPO=<checkout at the pin> npm run transpile`. `npm run transpile:check` is the gate.
 
 - **Release loaders** — **618 `load*` functions**, one per entry of sdv-py's
   `releases.yaml` (see [Release dataset loaders](#release-dataset-loaders)).

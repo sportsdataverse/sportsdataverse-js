@@ -88,6 +88,8 @@
     "schemas:captures": "node tools/codegen/regen-capture-schemas.mjs",
     "schemas:captures:check": "node tools/codegen/regen-capture-schemas.mjs --check",
     "vendor": "node tools/codegen/vendor.mjs",
+    "transpile": "python3 tools/transpile/py2ts.py",
+    "transpile:check": "python3 tools/transpile/py2ts.py --check",
     "vendor:check": "node tools/codegen/vendor.mjs --check",
     "api:report": "tsc && node tools/api-report.mjs",
     "api:check": "tsc && node tools/api-report.mjs --check",

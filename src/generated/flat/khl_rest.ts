@@ -56,8 +56,7 @@ const GAME_HEADER_DEF: WrapperDef = {
     "page": "resume"
   },
   "parser": "parse_khl_game_header",
-  "returnsSchema": "native/khl_rest/game_header",
-  "auth": true
+  "returnsSchema": "native/khl_rest/game_header"
 };
 
 /**
@@ -69,7 +68,6 @@ const GAME_HEADER_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). The game's season; required unless tournament_id is given.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlGameHeader({});
@@ -108,8 +106,7 @@ const GAME_INFO_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_game_info",
-  "returnsSchema": "native/khl_rest/game_info",
-  "auth": true
+  "returnsSchema": "native/khl_rest/game_info"
 };
 
 /**
@@ -121,7 +118,6 @@ const GAME_INFO_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). The game's season; required unless tournament_id is given.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlGameInfo({});
@@ -160,8 +156,7 @@ const GAME_PROTOCOL_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_game_protocol",
-  "returnsSchema": "native/khl_rest/game_protocol",
-  "auth": true
+  "returnsSchema": "native/khl_rest/game_protocol"
 };
 
 /**
@@ -173,7 +168,6 @@ const GAME_PROTOCOL_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). The game's season; required unless tournament_id is given.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlGameProtocol({});
@@ -212,8 +206,7 @@ const PBP_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_pbp",
-  "returnsSchema": "native/khl_rest/pbp",
-  "auth": true
+  "returnsSchema": "native/khl_rest/pbp"
 };
 
 /**
@@ -225,7 +218,6 @@ const PBP_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). The game's season; required unless tournament_id is given.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlPbp({});
@@ -264,8 +256,7 @@ const PLAYER_BOX_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_player_box",
-  "returnsSchema": "native/khl_rest/player_box",
-  "auth": true
+  "returnsSchema": "native/khl_rest/player_box"
 };
 
 /**
@@ -277,7 +268,6 @@ const PLAYER_BOX_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). The game's season; required unless tournament_id is given.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlPlayerBox({});
@@ -303,8 +293,7 @@ const PLAYER_CAREER_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_player_career",
-  "returnsSchema": "native/khl_rest/player_career",
-  "auth": true
+  "returnsSchema": "native/khl_rest/player_career"
 };
 
 /**
@@ -313,7 +302,6 @@ const PLAYER_CAREER_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.khl.ru/rest/players/stats/`
  *
  * @param params.player_id - `number | string` — Required. khl.ru player id (the box score / roster player_id).
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlPlayerCareer({});
@@ -339,8 +327,7 @@ const PLAYER_PROFILE_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_player_profile",
-  "returnsSchema": "native/khl_rest/player_profile",
-  "auth": true
+  "returnsSchema": "native/khl_rest/player_profile"
 };
 
 /**
@@ -349,7 +336,6 @@ const PLAYER_PROFILE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.khl.ru/rest/players/profile/`
  *
  * @param params.player_id - `number | string` — Required. khl.ru player id (the box score / roster player_id).
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlPlayerProfile({});
@@ -402,8 +388,7 @@ const PLAYER_STATS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_player_stats",
-  "returnsSchema": "native/khl_rest/player_stats",
-  "auth": true
+  "returnsSchema": "native/khl_rest/player_stats"
 };
 
 /**
@@ -418,7 +403,6 @@ const PLAYER_STATS_DEF: WrapperDef = {
  * @param params.club - `number | string` — Club slug (khl_stat_filters, filter clubs_full) or all. None = every club.
  * @param params.page - `number | string` — 1-based page (skaters); ignored for goalies. Loop until a page comes back shorter than per_page; default `1`.
  * @param params.per_page - `number | string` — Rows per page: 12, 20, 24 or 36. Keep 20: the site computes page counts and ranks for 20; default `20`.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlPlayerStats({});
@@ -452,8 +436,7 @@ const PLAYOFF_BRACKET_DEF: WrapperDef = {
     "values[type]": "playoff"
   },
   "parser": "parse_khl_playoff_bracket",
-  "returnsSchema": "native/khl_rest/playoff_bracket",
-  "auth": true
+  "returnsSchema": "native/khl_rest/playoff_bracket"
 };
 
 /**
@@ -463,7 +446,6 @@ const PLAYOFF_BRACKET_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). Required unless tournament_id is given.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlPlayoffBracket({});
@@ -492,8 +474,7 @@ const ROSTER_DEF: WrapperDef = {
     "page": "team"
   },
   "parser": "parse_khl_roster",
-  "returnsSchema": "native/khl_rest/roster",
-  "auth": true
+  "returnsSchema": "native/khl_rest/roster"
 };
 
 /**
@@ -502,7 +483,6 @@ const ROSTER_DEF: WrapperDef = {
  * **Endpoint:** `GET https://www.khl.ru/rest/clubs/team/`
  *
  * @param params.club_id - `number | string` — Required. khl.ru CLUB id (7 = Spartak; schedule home_club_id), not a team-season id.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlRoster({});
@@ -537,8 +517,7 @@ const SCHEDULE_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_schedule",
-  "returnsSchema": "native/khl_rest/schedule",
-  "auth": true
+  "returnsSchema": "native/khl_rest/schedule"
 };
 
 /**
@@ -549,7 +528,6 @@ const SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlSchedule({});
@@ -588,8 +566,7 @@ const SHOTS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_shots",
-  "returnsSchema": "native/khl_rest/shots",
-  "auth": true
+  "returnsSchema": "native/khl_rest/shots"
 };
 
 /**
@@ -601,7 +578,6 @@ const SHOTS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). The game's season; required unless tournament_id is given.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlShots({});
@@ -634,8 +610,7 @@ const STANDINGS_DEF: WrapperDef = {
     "values[type]": "regular"
   },
   "parser": "parse_khl_standings",
-  "returnsSchema": "native/khl_rest/standings",
-  "auth": true
+  "returnsSchema": "native/khl_rest/standings"
 };
 
 /**
@@ -645,7 +620,6 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlStandings({});
@@ -680,8 +654,7 @@ const STAT_FILTERS_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_khl_stat_filters",
-  "returnsSchema": "native/khl_rest/stat_filters",
-  "auth": true
+  "returnsSchema": "native/khl_rest/stat_filters"
 };
 
 /**
@@ -692,7 +665,6 @@ const STAT_FILTERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season by its END year (2026 = 2025-26), mapped to the KHL tournament id (tnId) through the webcaster season table (khl_webcaster_stages). None = the site's current season.
  * @param params.stage - `number | string` — Which stage of the season: regular or playoff; default `regular`.
  * @param params.tournament_id - `number | string` — khl.ru tournament id (tnId), sent as is instead of season / stage (1369 = 2025-26 regular season, 1370 its playoff; the schedule's tournament_id column). The All-Star games have their own.
- * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.khl.khlStatFilters({});

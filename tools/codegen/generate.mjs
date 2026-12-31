@@ -729,7 +729,7 @@ function loadFlatWrappers() {
     // A top-level `auth: true` on the family YAML (e.g. nfl_api) flags every
     // emitted wrapper so the flat dispatch resolves a bearer-token header set
     // before fetching (see AUTH_HEADER_PROVIDERS in src/leagues/_make_flat.ts).
-    const auth = doc.auth === true || FLAT_API_META[doc.api]?.auth === true;
+    const auth = PY_FAMILIES[doc.api] ? false : doc.auth === true || FLAT_API_META[doc.api]?.auth === true;
     const names = flatFamilyNames(doc);
     FLAT_NAME_RULE[doc.api] = doc.name_pattern
       ? `\`${doc.name_pattern.replace("{short}", "<endpoint>")}\`` +
@@ -1039,7 +1039,7 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   const ts = paramTsType(y?.type, `${specKey}.${p.name}`);
   const bits = [];
   const known = specKey.startsWith("espn.") ? ESPN_PARAM_DOC[p.name] : undefined;
-  if (p.leagueDoc ?? y?.description) bits.push(yamlDoc(p.leagueDoc ?? y.description).replace(/\.$/, ""));
+  if (p.leagueDoc ?? y?.description) bits.push(yamlDoc((p.leagueDoc ?? y.description).replace(/(?:``)?return_parsed=False(?:``)?/g, "without `parsed`")).replace(/\.$/, ""));
   else if (known) bits.push(known);
   else if (kind === "path") bits.push(`the \`{${p.name}}\` path segment`);
   else bits.push(`the \`${p.queryKey || p.name}\`${apiLabel ? ` ${apiLabel}` : ""} query parameter`);
@@ -2719,6 +2719,11 @@ function renderPyFamiliesTs() {
     "/** api stem -> the `sdv` namespace its functions are on. */",
     "export const PY_NAMESPACES: Record<string, string> = {",
     ...Object.entries(PY_FAMILIES).map(([api, f]) => `  ${api}: ${JSON.stringify(f.namespace)},`),
+    "};",
+    "",
+    "/** api stem -> the host its requests go to (a family can use more: its functions build their own URLs). */",
+    "export const PY_HOSTS: Record<string, string> = {",
+    ...Object.keys(PY_FAMILIES).map((api) => `  ${api}: ${JSON.stringify(parse(readFileSync(join(endpointsDir, `${api}.yaml`), "utf8")).host)},`),
     "};",
     "",
     "/** api stem -> its request functions and parsers, loaded when the family is first used. */",

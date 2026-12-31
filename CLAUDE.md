@@ -37,8 +37,8 @@ As of **v4.0.0** the package is a **cross-league ESPN client _plus_ a native
 
 - **148 ESPN endpoint short names** generated for **52 leagues**,
   exposed as `espn_<league>_<short>` (snake) + `espn<League><Short>` (camelCase).
-- **1081 flat-API wrappers across 27 families** — 14 merged onto a league namespace
-  and 13 on standalone provider namespaces (see
+- **2483 flat-API wrappers across 123 families** — 44 merged onto a league namespace
+  and 79 on standalone provider namespaces (see
   [Flat-API families](#flat-api-families-native--providers)). `npm run codegen` prints
   the current counts; take numbers from it, not from this file.
 - A **parser layer** (`src/parsers/`): every wrapper returns raw JSON by default;
@@ -299,10 +299,10 @@ endpoints carry an `include_prefixes` league allowlist and a family `fixed_param
 ### Flat-API families (native + providers)
 
 Non-ESPN, absolute-host live APIs are generated into a **separate** `FLAT_WRAPPERS`
-table (so the ESPN table stays untouched). **1081 flat-API wrappers across 27
+table (so the ESPN table stays untouched). **2483 flat-API wrappers across 123
 families** (YAML stems; `npm run codegen` prints the counts):
 
-**14 league families** — merged onto their league namespace:
+**44 league families** — merged onto their league namespace:
 
 | Family (YAML stem) | Namespace | Host | Auth |
 |---|---|---|---|
@@ -327,7 +327,7 @@ playground or its proxy allowlist (`NO_PLAYGROUND_FAMILIES` in `generate.mjs`). 
 `src/parsers/kenpom.ts` registers it with `registerParser` on import instead of
 listing it in the browser-safe `_registry.ts` (`NODE_ONLY_PARSERS`).
 
-**13 provider families** — standalone `sdv.<ns>.*` namespaces (NOT leagues; 10
+**79 provider families** — standalone `sdv.<ns>.*` namespaces (NOT leagues; 68
 namespaces), each getting its own generated reference page:
 
 | Family | Namespace | Auth |

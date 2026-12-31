@@ -1,3 +1,4 @@
+import { PY_FAMILIES } from '../dist/generated/py_families.js';
 import should from 'should';
 import http from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -386,7 +387,8 @@ describe('recruiting (api.247sports.com): deprecated', () => {
     recruiting.filter((w) => /no sports247 equivalent/.test(w.deprecated)).length.should.equal(13);
     // fox: the 5 dead routes sdv-py dropped (test/parsers/fox_bifrost.test.js); yahoo: the 2
     // yahoo_scores routes Yahoo switched off; mlb / nhl / 2 more yahoo: routes sdv-py measured refused or empty
-    FLAT_WRAPPERS.filter((w) => !['recruiting', 'fox'].includes(w.api) && w.deprecated)
+    // translated families: TBF, whose host answers every request with a bot check
+    FLAT_WRAPPERS.filter((w) => !['recruiting', 'fox', ...Object.keys(PY_FAMILIES)].includes(w.api) && w.deprecated)
       .map((w) => `${w.api}.${w.short}`)
       .should.eql([
         'mlb.analytics_games', 'mlb.analytics_guids', 'mlb.game_guids', 'mlb.play_analytics', 'mlb.play_context_metrics_averages',

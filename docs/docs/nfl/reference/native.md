@@ -12641,23 +12641,23 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — NFL.com Shield API
 
-Flat (non-ESPN) wrappers for [NFL.com Shield API](https://api.nfl.com). Host: `https://api.nfl.com`. Each method is exposed under BOTH its snake_case name `nfl_ngs_trends_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.nfl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response. **Auth:** this family mints a bearer token automatically before each call (no credentials required).
+Flat (non-ESPN) wrappers for [NFL.com Shield API](https://api.nfl.com). Host: `https://api.nfl.com`. Each method is exposed under BOTH its snake_case name `nfl_ngs_trends_<endpoint>` (sdv-py's name, py/R parity) and its camelCase form (canonical) on `sdv.nfl`. Pass `{ parsed: true }` to run the payload through its tidy.js parser; omit it for the raw response.
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
-| `nfl_ngs_trends_coaches` / `nflNgsTrendsCoaches` | `https://api.nfl.com/ngs-trends/trends/coaches` | — | `team_id` → `teamId` | `parse_nfl_ngs_trends_coaches` | yes |
-| `nfl_ngs_trends_insights` / `nflNgsTrendsInsights` | `https://api.nfl.com/ngs-trends/trends/insights` | — | `season`, `team_id` → `teamId` | `parse_nfl_ngs_trends_insights` | yes |
-| `nfl_ngs_trends_league_changes` / `nflNgsTrendsLeagueChanges` | `https://api.nfl.com/ngs-trends/trends/league/averages/history` | — | `season` | `parse_nfl_ngs_trends_league_changes` | yes |
-| `nfl_ngs_trends_league_tendencies` / `nflNgsTrendsLeagueTendencies` | `https://api.nfl.com/ngs-trends/trends/league/averages/history` | — | `season` | `parse_nfl_ngs_trends_league_tendencies` | yes |
-| `nfl_ngs_trends_metric_teams` / `nflNgsTrendsMetricTeams` | `https://api.nfl.com/ngs-trends/trends/team/scatter/season` | — | `metric`, `season` | `parse_nfl_ngs_trends_metric_teams` | yes |
-| `nfl_ngs_trends_playoff_odds` / `nflNgsTrendsPlayoffOdds` | `https://api.nfl.com/ngs-trends/trends/playoff/season` | — | `season`, `conference` | `parse_nfl_ngs_trends_playoff_odds` | yes |
-| `nfl_ngs_trends_similar_teams` / `nflNgsTrendsSimilarTeams` | `https://api.nfl.com/ngs-trends/trends/team/summary/season` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_similar_teams` | yes |
-| `nfl_ngs_trends_team_games` / `nflNgsTrendsTeamGames` | `https://api.nfl.com/ngs-trends/trends/team/summary/week` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_team_games` | yes |
-| `nfl_ngs_trends_team_metric_history` / `nflNgsTrendsTeamMetricHistory` | `https://api.nfl.com/ngs-trends/trends/team/scatter/history` | — | `metric`, `team_id` → `teamId` | `parse_nfl_ngs_trends_team_metric_history` | yes |
-| `nfl_ngs_trends_team_season` / `nflNgsTrendsTeamSeason` | `https://api.nfl.com/ngs-trends/trends/team/summary/season` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_team_season` | yes |
-| `nfl_ngs_trends_team_tendencies` / `nflNgsTrendsTeamTendencies` | `https://api.nfl.com/ngs-trends/trends/team/summary/season` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_team_tendencies` | yes |
-| `nfl_ngs_trends_team_timeline` / `nflNgsTrendsTeamTimeline` | `https://api.nfl.com/ngs-trends/trends/team/timeline/history` | — | `team_id` → `teamId` | `parse_nfl_ngs_trends_team_timeline` | yes |
-| `nfl_ngs_trends_weekly_epa` / `nflNgsTrendsWeeklyEpa` | `https://api.nfl.com/ngs-trends/trends/teams/performance/week` | — | `season`, `conference` | `parse_nfl_ngs_trends_weekly_epa` | yes |
+| `nfl_ngs_trends_coaches` / `nflNgsTrendsCoaches` | `https://api.nfl.com/ngs-trends/trends/coaches` | — | `team_id` → `teamId` | `parse_nfl_ngs_trends_coaches` | — |
+| `nfl_ngs_trends_insights` / `nflNgsTrendsInsights` | `https://api.nfl.com/ngs-trends/trends/insights` | — | `season`, `team_id` → `teamId` | `parse_nfl_ngs_trends_insights` | — |
+| `nfl_ngs_trends_league_changes` / `nflNgsTrendsLeagueChanges` | `https://api.nfl.com/ngs-trends/trends/league/averages/history` | — | `season` | `parse_nfl_ngs_trends_league_changes` | — |
+| `nfl_ngs_trends_league_tendencies` / `nflNgsTrendsLeagueTendencies` | `https://api.nfl.com/ngs-trends/trends/league/averages/history` | — | `season` | `parse_nfl_ngs_trends_league_tendencies` | — |
+| `nfl_ngs_trends_metric_teams` / `nflNgsTrendsMetricTeams` | `https://api.nfl.com/ngs-trends/trends/team/scatter/season` | — | `metric`, `season` | `parse_nfl_ngs_trends_metric_teams` | — |
+| `nfl_ngs_trends_playoff_odds` / `nflNgsTrendsPlayoffOdds` | `https://api.nfl.com/ngs-trends/trends/playoff/season` | — | `season`, `conference` | `parse_nfl_ngs_trends_playoff_odds` | — |
+| `nfl_ngs_trends_similar_teams` / `nflNgsTrendsSimilarTeams` | `https://api.nfl.com/ngs-trends/trends/team/summary/season` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_similar_teams` | — |
+| `nfl_ngs_trends_team_games` / `nflNgsTrendsTeamGames` | `https://api.nfl.com/ngs-trends/trends/team/summary/week` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_team_games` | — |
+| `nfl_ngs_trends_team_metric_history` / `nflNgsTrendsTeamMetricHistory` | `https://api.nfl.com/ngs-trends/trends/team/scatter/history` | — | `metric`, `team_id` → `teamId` | `parse_nfl_ngs_trends_team_metric_history` | — |
+| `nfl_ngs_trends_team_season` / `nflNgsTrendsTeamSeason` | `https://api.nfl.com/ngs-trends/trends/team/summary/season` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_team_season` | — |
+| `nfl_ngs_trends_team_tendencies` / `nflNgsTrendsTeamTendencies` | `https://api.nfl.com/ngs-trends/trends/team/summary/season` | — | `team_id` → `teamId`, `season` | `parse_nfl_ngs_trends_team_tendencies` | — |
+| `nfl_ngs_trends_team_timeline` / `nflNgsTrendsTeamTimeline` | `https://api.nfl.com/ngs-trends/trends/team/timeline/history` | — | `team_id` → `teamId` | `parse_nfl_ngs_trends_team_timeline` | — |
+| `nfl_ngs_trends_weekly_epa` / `nflNgsTrendsWeeklyEpa` | `https://api.nfl.com/ngs-trends/trends/teams/performance/week` | — | `season`, `conference` | `parse_nfl_ngs_trends_weekly_epa` | — |
 
 ### Returns — `nfl_ngs_trends_coaches` / `nflNgsTrendsCoaches`
 

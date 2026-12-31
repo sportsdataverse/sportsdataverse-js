@@ -16,6 +16,7 @@ import {
 import { resolveFlat } from '../dist/core/flat.js';
 import { resolveRequest } from '../dist/core/espn.js';
 import { WRAPPERS, FLAT_WRAPPERS, LEAGUES } from '../dist/index.js';
+import { PY_FAMILIES } from '../dist/generated/py_families.js';
 import { TRANSFORMS as PLAYGROUND_TRANSFORMS } from '../docs/src/playground/resolve.mjs';
 import { PARAM_TRANSFORMS, checkTransform } from '../tools/codegen/param-transforms.mjs';
 
@@ -106,7 +107,7 @@ describe('param transforms (ports of the sdv-py runtime functions)', () => {
     );
     checkTransform('season_latest_with_data', 'x', 'wnba_stats').should.equal('season_latest_with_data');
     (() => checkTransform('season_latest_with_data', 'game.season', 'mlb')).should.throw(
-      /game\.season: param transform "season_latest_with_data" is only defined for nba_stats, wnba_stats, not "mlb"/
+      /game\.season: param transform "season_latest_with_data" is only defined for nba_stats, wnba_stats, nbagl_stats, not "mlb"/
     );
     (() => checkTransform('season_latest_with_data', 'scoreboard.season')).should.throw(/not "undefined"/); // ESPN
   });
@@ -117,7 +118,7 @@ describe('param transforms (ports of the sdv-py runtime functions)', () => {
     );
     const tally = (pairs) => pairs.reduce((t, [, name]) => ({ ...t, [name]: (t[name] ?? 0) + 1 }), {});
     const fromYaml = readdirSync(endpointsDir)
-      .filter((f) => f.endsWith('.yaml'))
+      .filter((f) => f.endsWith('.yaml') && !(f.replace('.yaml', '') in PY_FAMILIES)) // their own code transforms
       .flatMap((f) => parse(readFileSync(join(endpointsDir, f), 'utf8'))?.endpoints ?? [])
       .flatMap((ep) => [...(ep.path_params ?? []), ...(ep.extra_params ?? [])])
       .filter((p) => p.transform)
