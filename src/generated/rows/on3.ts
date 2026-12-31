@@ -7,6 +7,140 @@
 // optional and nullable (tools/codegen/row-types.mjs has the rule).
 
 /**
+ * One row of `sdv.on3.on3_coaches_history({ parsed: true })` (returns schema `native/on3/coaches_history`, verified on a real sdv-py capture).
+ */
+export interface On3CoachesHistoryRow {
+  /** On3 PSO key of the coach's first record in this stint (the On3 record linking the coach to a program and sport). Schema `integer`. */
+  start_pso_key?: number | null;
+  /** On3 PSO key of the coach's latest record in this stint. Schema `integer`. */
+  latest_pso_key?: number | null;
+  /** First season of the stint (e.g. 2015). Schema `integer`. */
+  start_year?: number | null;
+  /** Latest season of the stint; the current season while the stint is ongoing. Schema `integer`. */
+  latest_year?: number | null;
+  /** Whether the stint ended with the coach being fired. Schema `logical`. */
+  fired?: boolean | null;
+  /** Whether the stint ended with the coach being promoted. Schema `logical`. */
+  promoted?: boolean | null;
+  /** Whether the stint ended with the coach resigning. Schema `logical`. */
+  resigned?: boolean | null;
+  /** Whether the stint ended because the program was discontinued. Schema `logical`. */
+  end_of_team?: boolean | null;
+  /** Whether the stint ended with the coach's death. Schema `logical`. */
+  deceased?: boolean | null;
+  /** Whether the stint is the coach's current job. Schema `logical`. */
+  is_present?: boolean | null;
+  /** Sports of the stint, as a stringified list of On3 sport objects (key, name and rankable/scoutable flags). Schema `character`. */
+  sports?: string | null;
+  /** On3 organization key of the program the coach worked for in the stint. Schema `integer`. */
+  organization_key?: number | null;
+  /** Full name of the program (e.g. 'Alabama Crimson Tide'). Schema `character`. */
+  organization_full_name?: string | null;
+  /** Short name of the program. Schema `character`. */
+  organization_name?: string | null;
+  /** Common short name of the program, when On3 lists one. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_known_as?: unknown;
+  /** Mascot of the program. Schema `character`. */
+  organization_mascot?: string | null;
+  /** Abbreviation of the program. Schema `character`. */
+  organization_abbreviation?: string | null;
+  /** Convenience CDN URL of the program's logo. Schema `character`. */
+  organization_asset_url?: string | null;
+  /** On3 asset key of the program's logo asset. Schema `integer`. */
+  organization_default_asset_key?: number | null;
+  /** CDN domain override for the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_domain_override?: unknown;
+  /** CDN domain serving the program's logo asset. Schema `character`. */
+  organization_default_asset_domain?: string | null;
+  /** Source-path override for the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_source_override?: unknown;
+  /** CDN-relative source path of the program's logo asset. Schema `character`. */
+  organization_default_asset_source?: string | null;
+  /** Editorial title attached to the program's logo asset. Schema `character`. */
+  organization_default_asset_title?: string | null;
+  /** Editorial description attached to the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_description?: unknown;
+  /** Editorial caption attached to the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_caption?: unknown;
+  /** Editorial category label of the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_category?: unknown;
+  /** Accessibility alt text of the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_alt_text?: unknown;
+  /** Pixel height of the program's logo asset. Schema `integer`. */
+  organization_default_asset_height?: number | null;
+  /** Pixel width of the program's logo asset. Schema `integer`. */
+  organization_default_asset_width?: number | null;
+  /** On3 asset-type discriminator of the program's logo asset (e.g. Image). Schema `character`. */
+  organization_default_asset_asset_type?: string | null;
+  /** Storage file-system flag of the program's logo asset. Schema `character`. */
+  organization_default_asset_file_system?: string | null;
+  /** Storage path of the program's logo asset. Schema `character`. */
+  organization_default_asset_path?: string | null;
+  /** Media type field of the program's logo asset (file extension, e.g. png). Schema `character`. */
+  organization_default_asset_type?: string | null;
+  /** Thumbnail variant of the program's logo asset (video assets; usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_thumbnail?: unknown;
+  /** Duration of the program's logo asset when it is a video (usually null or 0). Schema `integer`. */
+  organization_default_asset_duration?: number | null;
+  /** MIME type of the program's logo asset. Schema `character`. */
+  organization_default_asset_mime_type?: string | null;
+  /** Photo credit line of the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_credit_line?: unknown;
+  /** Provenance note of the program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_provenance?: unknown;
+  /** UTC time the usage rights of the program's logo asset expire (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_default_asset_rights_expires_utc?: unknown;
+  /** URL slug of the program on On3. Schema `character`. */
+  organization_slug?: string | null;
+  /** Primary hex color of the program. Schema `character`. */
+  organization_primary_color?: string | null;
+  /** Organization type label of the program (e.g. HighSchool, College). Schema `character`. */
+  organization_org_type?: string | null;
+  /** Organization type enum of the program (same vocabulary as org_type). Schema `character`. */
+  organization_org_type_enum?: string | null;
+  /** Division or classification of the program (e.g. NCAA-FB). Schema `character`. */
+  organization_division?: string | null;
+  /** JSON-encoded On3 site keys covering the program (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  organization_site_keys?: unknown;
+  /** URL slug variant of the program's page, with the key appended. Schema `character`. */
+  organization_url_slug?: string | null;
+  /** On3 numeric key of the coaching position held in the stint. Schema `integer`. */
+  position_key?: number | null;
+  /** Name of the coaching position (e.g. Head Coach). Schema `character`. */
+  position_name?: string | null;
+  /** Abbreviation of the coaching position (e.g. HC). Schema `character`. */
+  position_abbreviation?: string | null;
+  /** On3 numeric key of the sport the position belongs to. Schema `integer`. */
+  position_sport_key?: number | null;
+  /** On3 numeric key of the position's nested sport object (equal to ``position_sport_key``). Schema `integer`. */
+  position_sport_key_2?: number | null;
+  /** Name of the position's sport (e.g. Football). Schema `character`. */
+  position_sport_name?: string | null;
+  /** URL slug of the position's sport (e.g. football). Schema `character`. */
+  position_sport_slug?: string | null;
+  /** Abbreviation of the position's sport (e.g. FB). Schema `character`. */
+  position_sport_abbreviation?: string | null;
+  /** Whether On3 ranks recruits in the position's sport. Schema `logical`. */
+  position_sport_is_rankable?: boolean | null;
+  /** Whether the position's sport has an On3 industry ranking. Schema `logical`. */
+  position_sport_is_industry_rankable?: boolean | null;
+  /** Whether On3 scouts the position's sport. Schema `logical`. */
+  position_sport_is_scoutable?: boolean | null;
+  /** Position type of the role (Coach for a coaching history). Schema `character`. */
+  position_position_type?: string | null;
+  /** On3 numeric key of the coach's primary sport. Schema `integer`. */
+  default_sport_key?: number | null;
+  /** Name of the coach's primary sport (e.g. Football). Schema `character`. */
+  default_sport_name?: string | null;
+  /** Whether On3 scouts the coach's primary sport. Schema `logical`. */
+  default_sport_is_scoutable?: boolean | null;
+  /** Whether On3 ranks recruits in the coach's primary sport. Schema `logical`. */
+  default_sport_is_rankable?: boolean | null;
+  /** Whether the coach's primary sport has an On3 industry ranking. Schema `logical`. */
+  default_sport_is_industry_rankable?: boolean | null;
+}
+
+/**
  * One row of `sdv.on3.on3_collective_groups({ parsed: true })` (returns schema `native/on3/collective_groups`, verified on a real sdv-py capture).
  */
 export interface On3CollectiveGroupsRow {

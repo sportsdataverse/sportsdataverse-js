@@ -1,0 +1,119 @@
+{
+  "return_summary": {
+    "career": {
+      "kickoff_attempts": 0,
+      "kickoff_count_of_yards": 0,
+      "kickoff_fair_catches": 0,
+      "kickoff_long": 0,
+      "kickoff_muffed_returns": 0,
+      "kickoff_touchdowns": 0,
+      "kickoff_yards": 0,
+      "kickoff_ypa": null,
+      "player_id": 11932,
+      "punt_attempts": 10,
+      "punt_count_of_yards": 10,
+      "punt_fair_catches": 3,
+      "punt_long": 12,
+      "punt_muffed_returns": 0,
+      "punt_touchdowns": 0,
+      "punt_yards": 77,
+      "punt_ypa": 7.7,
+      "total_attempts": 10
+    },
+    "seasons": [
+      {
+        "franchise_id": [
+          6
+        ],
+        "grades_punt_return": 61.7,
+        "grades_return": 61.3,
+        "kickoff_attempts": 0,
+        "kickoff_count_of_yards": 0,
+        "kickoff_fair_catches": 0,
+        "kickoff_long": 0,
+        "kickoff_muffed_returns": 0,
+        "kickoff_touchdowns": 0,
+        "kickoff_yards": 0,
+        "kickoff_ypa": null,
+        "punt_attempts": 2,
+        "punt_count_of_yards": 2,
+        "punt_fair_catches": 1,
+        "punt_long": 8,
+        "punt_muffed_returns": 0,
+        "punt_touchdowns": 0,
+        "punt_yards": 16,
+        "punt_ypa": 8,
+        "season": 2023,
+        "season_id": 2023,
+        "total_attempts": 2
+      },
+      {
+        "franchise_id": [
+          7
+        ],
+        "grades_punt_return": 62.7,
+        "grades_return": 62,
+        "kickoff_attempts": 0,
+        "kickoff_count_of_yards": 0,
+        "kickoff_fair_catches": 0,
+        "kickoff_long": 0,
+        "kickoff_muffed_returns": 0,
+        "kickoff_touchdowns": 0,
+        "kickoff_yards": 0,
+        "kickoff_ypa": null,
+        "punt_attempts": 5,
+        "punt_count_of_yards": 5,
+        "punt_fair_catches": 1,
+        "punt_long": 10,
+        "punt_muffed_returns": 0,
+        "punt_touchdowns": 0,
+        "punt_yards": 31,
+        "punt_ypa": 6.2,
+        "season": 2022,
+        "season_id": 2022,
+        "total_attempts": 5
+      },
+      {
+        "franchise_id": [
+          28
+        ],
+        "grades_punt_return": 61.1,
+        "grades_return": 60.9,
+        "kickoff_attempts": 0,
+        "kickoff_count_of_yards": 0,
+        "kickoff_fair_catches": 0,
+        "kickoff_long": 0,
+        "kickoff_muffed_returns": 0,
+        "kickoff_touchdowns": 0,
+        "kickoff_yards": 0,
+        "kickoff_ypa": null,
+        "punt_attempts": 2,
+        "punt_count_of_yards": 2,
+        "punt_fair_catches": 0,
+        "punt_long": 12,
+        "punt_muffed_returns": 0,
+        "punt_touchdowns": 0,
+        "punt_yards": 21,
+        "punt_ypa": 10.5,
+        "season": 2020,
+        "season_id": 2020,
+        "total_attempts": 2
+      }
+    ],
+    "subject": {
+      "eligible": "punt_and_kickoffs",
+      "grade_keys": [
+        "return",
+        "kick_return",
+        "punt_return"
+      ],
+      "league_id": 1,
+      "player_id": 11932,
+      "roster": "special",
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    }
+  }
+}

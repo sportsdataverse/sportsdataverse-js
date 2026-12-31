@@ -175,6 +175,13 @@ describe('kenpom parser — parity with sdv-py (pandas.read_html rules)', () => 
     runs.should.eql([]);
   });
 
+  it('win probability: a semicolon between the data and the makeWP call does not hide the table (sdv-py)', () => {
+    const page = json('kenpom', 'win_probability.json');
+    const withSemicolon = page.replace(/\}(\s*)makeWP/, '};$1makeWP');
+    withSemicolon.should.not.equal(page);
+    parse_kenpom_win_probability(withSemicolon).should.eql(parse_kenpom_win_probability(page));
+  });
+
   it('win probability: a page without the script (a bad game id) has no tables; an unknown section throws', () => {
     for (const bad of ['<html></html>', '', null, {}]) {
       parse_kenpom_win_probability(bad).should.eql({});
@@ -291,6 +298,22 @@ describe('section: one table from the PFF + KenPom multi-table parsers (MULTI_TA
     parse_pff_report(matrix, 'versus').should.eql(parse_pff_report(matrix).versus);
     const html = readFileSync(fixture('kenpom', 'ratings_2025.trim.html'), 'utf8');
     parse_kenpom_page(html, 'ratings_table').should.eql(parse_kenpom_page(html).ratings_table);
+  });
+
+  // PFF's own published examples; equal to sdv-py's output cell by cell in parity.test.js.
+  it('a player report that wraps its rows in one object reads the same with its own key as section', () => {
+    const directions = json('py/pff_api', 'player_rushing_direction.json');
+    const rows = parse_pff_report(directions);
+    rows.length.should.equal(directions.rushing_direction_stats.directions.length).and.be.above(0);
+    parse_pff_report(directions, 'rushing_direction_stats').should.eql(rows);
+
+    const snaps = json('py/pff_api', 'player_snaps_summary.json');
+    const [row, ...rest] = parse_pff_report(snaps);
+    rest.should.eql([]);
+    const { snap_counts, ...outer } = snaps.snaps;
+    Object.keys(row).should.eql([...Object.keys(outer), ...Object.keys(snap_counts).map((k) => `snap_counts_${k}`)]);
+    parse_pff_report(snaps, 'snaps').should.eql([row]);
+    (() => parse_pff_report(snaps, 'missing')).should.throw(/Choose one of \["snaps"\]/);
   });
 
   it('an unknown section throws, listing the valid names', () => {

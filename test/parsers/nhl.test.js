@@ -39,10 +39,8 @@ import { parserFor, PARSERS } from '../../dist/parsers/_registry.js';
 //
 // The two Python dispatchers (right_rail, club_stats) are ported to their
 // PRIMARY sub-frame (season_series, skaters) and are tested on the real
-// captures as such. parse_edge_top10 is the one parser with no vendored
-// capture (no `*-top-10` endpoint was captured): its known-key path stays
-// synthetic; its list-of-dicts fallback is exercised on a real detail payload.
-// Synthetic payloads are otherwise used only for the malformed / empty edge
+// captures as such.
+// Synthetic payloads are used only for the malformed / empty edge
 // cases at the bottom.
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -322,12 +320,14 @@ describe('parsers/nhl_edge: parse_edge_detail (skater_detail.json + goalie_detai
   });
 });
 
-describe('parsers/nhl_edge: parse_edge_top10 (synthetic — no vendored capture)', () => {
-  it('finds the first non-empty known list key and flattens it', () => {
-    const raw = { leaderboard: [{ playerId: 1, rank: 1 }, { playerId: 2, rank: 2 }] };
+describe('parsers/nhl_edge: parse_edge_top10', () => {
+  it('reads the bare list every *-top-10 endpoint answers with', () => {
+    const raw = capture('nhl_edge', 'skater_speed_top_10.json');
+    raw.should.be.an.Array();
     const rows = parse_edge_top10(raw);
-    rows.length.should.equal(2);
-    rows[0].should.have.property('player_id', '1');
+    rows.length.should.equal(10);
+    assertTidy(rows);
+    rows[0].should.have.property('max_speed_imperial', raw[0].maxSpeed.imperial);
   });
 
   it('falls back to the first list-of-dicts when no known key matches (real skater_shot_speed.json)', () => {

@@ -1,0 +1,95 @@
+{
+  "offense_summary": {
+    "subject": {
+      "eligible": "offense",
+      "grade_keys": [
+        "offense",
+        "offense_penalty",
+        "hands_fumble",
+        "screen_block",
+        "run",
+        "pass_block",
+        "run_block",
+        "pass_route",
+        "pass",
+        "snap"
+      ],
+      "league_id": 1,
+      "player_id": 28022,
+      "roster": "offense",
+      "season": 2022,
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    },
+    "week_totals": [
+      {
+        "declined_penalties": 0,
+        "franchise_id": 7,
+        "grades_hands_fumble": 43.8,
+        "grades_offense": 54.8,
+        "grades_offense_penalty": 80.6,
+        "grades_pass": 52.6,
+        "grades_run": 66.3,
+        "grades_run_block": 60,
+        "league_id": 1,
+        "penalties": 0,
+        "player_game_count": 1,
+        "season": 2022,
+        "season_id": 2022,
+        "snap_counts_pass": 71,
+        "snap_counts_pass_block": 0,
+        "snap_counts_pass_route": 0,
+        "snap_counts_run": 1,
+        "snap_counts_run_block": 28,
+        "snap_counts_total": 100,
+        "snap_counts_total_pass": 71,
+        "snap_counts_total_run": 29,
+        "team_name": "CIN"
+      }
+    ],
+    "weeks": [
+      {
+        "away_franchise_id": 25,
+        "away_team_name": "PIT",
+        "declined_penalties": 0,
+        "game": {
+          "away_franchise_id": 25,
+          "away_team_name": "PIT",
+          "game_id": 23108,
+          "home_franchise_id": 7,
+          "home_team_name": "CIN",
+          "player_franchise_id": 7,
+          "position": "QB",
+          "status": "S",
+          "week": 1
+        },
+        "game_id": 23108,
+        "grades_hands_fumble": 43.8,
+        "grades_offense": 54.8,
+        "grades_offense_penalty": 80.6,
+        "grades_pass": 52.6,
+        "grades_run": 66.3,
+        "grades_run_block": 60,
+        "home_franchise_id": 7,
+        "home_team_name": "CIN",
+        "jersey_number": "09",
+        "penalties": 0,
+        "player_franchise_id": 7,
+        "player_id": 28022,
+        "position": "QB",
+        "snap_counts_pass": 71,
+        "snap_counts_pass_block": 0,
+        "snap_counts_pass_route": 0,
+        "snap_counts_run": 1,
+        "snap_counts_run_block": 28,
+        "snap_counts_total": 100,
+        "snap_counts_total_pass": 71,
+        "snap_counts_total_run": 29,
+        "status": "S",
+        "week": 1
+      }
+    ]
+  }
+}

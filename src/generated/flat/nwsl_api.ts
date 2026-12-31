@@ -13,6 +13,7 @@ import type {
   NwslApiMatchLineupsTeamsRow,
   NwslApiMatchLineupsPlayersRow,
   NwslApiMatchLineupsStaffRow,
+  NwslApiMatchdaysRow,
   NwslApiPlayerStatsRow,
   NwslApiSeasonMatchesRow,
   NwslApiTeamStatsRow,
@@ -142,11 +143,11 @@ const MATCHDAYS_DEF: WrapperDef = {
  * @param params.season_id - `number | string` — the `{season_id}` path segment.
  * @param params.locale - `number | string` — UI locale, always `en-US`; default `en-US`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NwslApiMatchdaysRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nwsl.nwslMatchdays({ season_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/native#native-api--nwsl-statsperform-sdp
  */
-export const nwslMatchdays: Wrapper<Row[], NwslMatchdaysParams> = (params: WrapperParams = {}) => callFlat(MATCHDAYS_DEF, params);
+export const nwslMatchdays: Wrapper<NwslApiMatchdaysRow[], NwslMatchdaysParams> = (params: WrapperParams = {}) => callFlat(MATCHDAYS_DEF, params);
 /** snake_case alias of {@link nwslMatchdays} (py/R parity). */
 export const nwsl_matchdays = nwslMatchdays;
 

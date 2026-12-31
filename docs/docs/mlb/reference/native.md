@@ -2557,7 +2557,7 @@ Flat (non-ESPN) wrappers for Baseball Savant (Statcast). Host: `https://baseball
 | `active_spin_sweeper` | numeric | Active spin sweeper. |
 | `active_spin_slurve` | numeric | Active spin slurve. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardActiveSpinRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_arm_angles` / `mlbStatcastLeaderboardArmAngles`
 
@@ -2574,7 +2574,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `relative_shoulder_x` | numeric | Relative shoulder x. |
 | `shoulder_z` | numeric | Shoulder z. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardArmAnglesRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_arm_strength` / `mlbStatcastLeaderboardArmStrength`
 
@@ -2607,7 +2607,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `arm_of` | numeric | Arm of. |
 | `arm_overall` | numeric | Arm overall. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardArmStrengthRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_baserunning` / `mlbStatcastLeaderboardBaserunning`
 
@@ -2635,7 +2635,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rate_safe` | numeric | Rate safe. |
 | `rate_safe_per_attempt` | numeric | Rate safe per attempt. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardBaserunningRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_baserunning_run_value` / `mlbStatcastLeaderboardBaserunningRunValue`
 
@@ -2660,7 +2660,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `simple_stolen_on_running_act_sb3` | numeric | Simple stolen on running act sb3. |
 | `n_runner_moved_sbx` | integer | Number of runner moved sbx. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardBaserunningRunValueRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_basestealing_run_value` / `mlbStatcastLeaderboardBasestealingRunValue`
 
@@ -2691,7 +2691,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `r_secondary_lead_sbx` | numeric | R secondary lead sbx. |
 | `r_sec_minus_prim_lead_sbx` | numeric | R sec minus prim lead sbx. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardBasestealingRunValueRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_bat_tracking` / `mlbStatcastLeaderboardBatTracking`
 
@@ -2716,7 +2716,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `batted_ball_events` | integer | Batted ball events. |
 | `batted_ball_event_per_swing` | numeric | Batted ball event per swing. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardBatTrackingRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_batted_ball` / `mlbStatcastLeaderboardBattedBall`
 
@@ -2741,7 +2741,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `straight_air_rate` | numeric | Straight air rate. |
 | `oppo_air_rate` | numeric | Oppo air rate. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardBattedBallRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_catch_probability` / `mlbStatcastLeaderboardCatchProbability`
 
@@ -2766,7 +2766,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `n_opp_1stars` | integer | Number of opp 1stars. |
 | `n_1star_percent` | double | Number of 1star rate. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardCatchProbabilityRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_catcher_blocking` / `mlbStatcastLeaderboardCatcherBlocking`
 
@@ -2790,7 +2790,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `diff_pbwp_medium` | numeric | Diff pbwp medium. |
 | `diff_pbwp_tough` | numeric | Diff pbwp tough. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardCatcherBlockingRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_catcher_framing` / `mlbStatcastLeaderboardCatcherFraming`
 
@@ -2818,7 +2818,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rv_19` | integer | Rv 19. |
 | `pct_19` | numeric | Pct 19. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardCatcherFramingRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_catcher_throwing` / `mlbStatcastLeaderboardCatcherThrowing`
 
@@ -2848,7 +2848,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `n_xcs_with_onfly_other_over_xcs` | numeric | Number of xcs with onfly other over xcs. |
 | `n_xcs_with_untracked_other_over_xcs` | numeric | Number of xcs with untracked other over xcs. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardCatcherThrowingRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_custom` / `mlbStatcastLeaderboardCustom`
 
@@ -2858,7 +2858,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | integer | MLBAM player id. |
 | `year` | integer | Season year. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardCustomRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_exit_velocity_barrels` / `mlbStatcastLeaderboardExitVelocityBarrels`
 
@@ -2883,7 +2883,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `brl_percent` | numeric | Barrel rate (% of batted balls). |
 | `brl_pa` | numeric | Barrels per plate appearance. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardExitVelocityBarrelsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_expected_stats` / `mlbStatcastLeaderboardExpectedStats`
 
@@ -2904,7 +2904,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `est_woba` | numeric | Expected wOBA (xwOBA). |
 | `est_woba_minus_woba_diff` | numeric | xwOBA minus actual wOBA. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardExpectedStatsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_fielding_run_value` / `mlbStatcastLeaderboardFieldingRunValue`
 
@@ -2958,7 +2958,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `xhr` | numeric | Xhr. |
 | `xhr_diff` | numeric | Xhr diff. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardHomeRunsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_outfield_directional_oaa` / `mlbStatcastLeaderboardOutfieldDirectionalOaa`
 
@@ -2977,7 +2977,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `n_oaa_slice_in_right` | integer | Number of oaa slice in right. |
 | `n_oaa_slice_in_all` | integer | Number of oaa slice in all. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardOutfieldDirectionalOaaRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_outfield_jump` / `mlbStatcastLeaderboardOutfieldJump`
 
@@ -2996,7 +2996,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `n` | integer | Sample count (pitches/events). |
 | `n_outs` | integer | Number of outs. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardOutfieldJumpRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_outs_above_average` / `mlbStatcastLeaderboardOutsAboveAverage`
 
@@ -3019,7 +3019,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `adj_estimated_success_rate_formatted` | character | Adj estimated success rate formatted. |
 | `diff_success_rate_formatted` | character | Diff success rate formatted. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardOutsAboveAverageRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_park_factors` / `mlbStatcastLeaderboardParkFactors`
 
@@ -3086,7 +3086,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `squared_up_rate` | integer | Percentile rank, 0 to 100, for squared up rate. |
 | `swing_length` | integer | Percentile rank, 0 to 100, for swing length. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardPercentileRankingsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_pitch_arsenal_stats` / `mlbStatcastLeaderboardPitchArsenalStats`
 
@@ -3113,7 +3113,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `est_woba` | numeric | Expected wOBA (xwOBA). |
 | `hard_hit_percent` | numeric | Hard-hit rate (95+ mph EV). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardPitchArsenalStatsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_pitch_arsenals` / `mlbStatcastLeaderboardPitchArsenals`
 
@@ -3132,7 +3132,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `st_avg_speed` | numeric | Average speed of the sweeper, in mph. |
 | `sv_avg_speed` | numeric | Average speed of the slurve, in mph. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardPitchArsenalsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_pitch_movement` / `mlbStatcastLeaderboardPitchMovement`
 
@@ -3163,7 +3163,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `percent_rank_diff_z` | numeric | Percent rank diff z. |
 | `percent_rank_diff_x` | numeric | Percent rank diff x. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardPitchMovementRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_pitch_tempo` / `mlbStatcastLeaderboardPitchTempo`
 
@@ -3183,7 +3183,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `freq_warm` | numeric | Freq warm. |
 | `freq_cold` | numeric | Freq cold. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardPitchTempoRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_pitcher_running_game` / `mlbStatcastLeaderboardPitcherRunningGame`
 
@@ -3215,7 +3215,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `r_secondary_lead_sbx` | numeric | R secondary lead sbx. |
 | `r_sec_minus_prim_lead_sbx` | numeric | R sec minus prim lead sbx. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardPitcherRunningGameRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_poptime` / `mlbStatcastLeaderboardPoptime`
 
@@ -3236,7 +3236,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pop_3b_cs` | numeric | Pop 3b cs. |
 | `pop_3b_sb` | numeric | Pop 3b sb. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardPoptimeRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_running_splits` / `mlbStatcastLeaderboardRunningSplits`
 
@@ -3269,7 +3269,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `seconds_since_hit_085` | numeric | Seconds since hit 085. |
 | `seconds_since_hit_090` | numeric | Seconds since hit 090. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardRunningSplitsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_spin_direction` / `mlbStatcastLeaderboardSpinDirection`
 
@@ -3305,7 +3305,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `movement_inferred_clock_label` | character | Movement inferred clock label. |
 | `diff_clock_label` | character | Diff clock label. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardSpinDirectionRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_sprint_speed` / `mlbStatcastLeaderboardSprintSpeed`
 
@@ -3322,7 +3322,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `hp_to_1b` | numeric | Home-to-first time (s). |
 | `sprint_speed` | numeric | Sprint speed (ft/sec, top 50% of competitive runs). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardSprintSpeedRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_swing_path` / `mlbStatcastLeaderboardSwingPath`
 
@@ -3342,7 +3342,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `avg_batter_x_position` | numeric | Avg batter x position. |
 | `competitive_swings` | integer | Competitive swings. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardSwingPathRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_swing_take` / `mlbStatcastLeaderboardSwingTake`
 
@@ -3360,7 +3360,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `runs_chase` | double | Runs chase. |
 | `runs_waste` | double | Runs waste. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardSwingTakeRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_swing_timing` / `mlbStatcastLeaderboardSwingTiming`
 
@@ -3393,7 +3393,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `under_percent` | numeric | Under rate. |
 | `avg_z_under` | numeric | Avg z under. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardSwingTimingRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_timer_infractions` / `mlbStatcastLeaderboardTimerInfractions`
 
@@ -3410,7 +3410,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `catcher_timer` | integer | Catcher timer. |
 | `defensive_shift` | integer | Defensive shift. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardTimerInfractionsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_year_to_year` / `mlbStatcastLeaderboardYearToYear`
 
@@ -3442,7 +3442,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `2026` | double | 2026. |
 | `delta_2025_2026` | double | Delta 2025 2026. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardYearToYearRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_schedule` / `mlbStatcastSchedule`
 

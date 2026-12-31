@@ -13,7 +13,7 @@
 //     — sub-frame parsers for nested lists detail payloads stringify
 //   - parse_edge_payload      — generic best-effort flatten (the fallback)
 
-import { normalize } from "./_normalize.js";
+import { firstRow, isErrorEnvelope, normalize, normalizeRecords, objectRows } from "./_normalize.js";
 import type { ParserRow } from "../core/types.js";
 
 /** Is `v` a plain object (not null, not an array)? */
@@ -45,29 +45,23 @@ const TOP10_LIST_KEYS = [
 
 /**
  * Parse an EDGE leaderboard (`*_top_10`) response into a tidy frame. Tries a
- * sequence of likely top-level keys — the first that resolves to a non-empty
- * list is the row source; otherwise falls back to the first list-of-dicts found
- * anywhere in the payload. Returns `[]` when nothing resolves.
+ * sequence of likely top-level keys — the first that resolves to a list holding
+ * a row is the row source; otherwise falls back to the first list-of-dicts found
+ * anywhere in the payload. The live boards answer with the bare list of ranked
+ * rows. Returns `[]` when nothing resolves.
  */
 export function parse_edge_top10(raw: any): ParserRow[] {
-  if (!isPlainObject(raw)) return [];
-  let rows: any[] | null = null;
-  for (const key of TOP10_LIST_KEYS) {
-    if (isNonEmptyArray(raw[key])) {
-      rows = raw[key];
-      break;
-    }
-  }
-  if (rows === null) {
-    for (const val of Object.values(raw)) {
-      if (isNonEmptyArray(val) && isPlainObject(val[0])) {
-        rows = val;
-        break;
-      }
-    }
-  }
-  if (!rows || rows.length === 0) return [];
-  return normalize(rows);
+  const payload = Array.isArray(raw) ? { items: raw } : raw;
+  if (!isPlainObject(payload) || isErrorEnvelope(payload)) return [];
+  // a placeholder-only list must not hide a populated leaderboard
+  const key = TOP10_LIST_KEYS.find((k) => Array.isArray(payload[k]) && payload[k].some(carriesARow));
+  const rows = key !== undefined ? payload[key] : Object.values(payload).find((v) => Array.isArray(v) && isPlainObject(firstRow(v)));
+  return normalizeRecords(objectRows((rows ?? []).filter(carriesARow)) ?? []);
+}
+
+/** Neither null nor an empty object: a placeholder carries no row. */
+function carriesARow(row: any): boolean {
+  return row !== null && row !== undefined && !(isPlainObject(row) && Object.keys(row).length === 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -82,13 +76,25 @@ export function parse_edge_top10(raw: any): ParserRow[] {
  * `parse_edge_zone_time` to unroll the nested structures.
  */
 export function parse_edge_detail(raw: any): ParserRow[] {
-  if (!isPlainObject(raw) || Object.keys(raw).length === 0) return [];
-  return normalize([raw]);
+  if (!isPlainObject(raw) || Object.keys(raw).length === 0 || isErrorEnvelope(raw)) return [];
+  return normalizeRecords([raw]);
 }
 
 // ---------------------------------------------------------------------------
 // Family 3 — shot-location heat maps
 // ---------------------------------------------------------------------------
+
+/** Rows of the first of `keys` that holds any; none once a list has a row that is not an object. */
+function firstRowList(raw: any, keys: string[]): ParserRow[] {
+  if (!isPlainObject(raw)) return [];
+  for (const key of keys) {
+    if (!isNonEmptyArray(raw[key])) continue;
+    const rows = objectRows(raw[key]);
+    if (!rows) return [];
+    if (rows.length) return normalize(rows);
+  }
+  return [];
+}
 
 // Keys that host the per-zone heat-map grid, in priority order: most granular
 // (17-cell) first, then the 4-12 row aggregates as a fallback.
@@ -112,9 +118,10 @@ export function parse_edge_shot_location(raw: any): ParserRow[] {
 
   // Direct shape: one of SHOT_LOCATION_KEYS resolves to the zone list.
   for (const key of SHOT_LOCATION_KEYS) {
-    if (isNonEmptyArray(raw[key])) {
-      return normalize(raw[key]);
-    }
+    if (!isNonEmptyArray(raw[key])) continue;
+    const rows = objectRows(raw[key]);
+    if (!rows) return [];
+    if (rows.length) return normalize(rows);
   }
 
   // Nested shape: dict-of-sections, each containing one of SHOT_LOCATION_KEYS.
@@ -122,12 +129,11 @@ export function parse_edge_shot_location(raw: any): ParserRow[] {
   for (const [section, contents] of Object.entries(raw)) {
     if (!isPlainObject(contents)) continue;
     for (const key of SHOT_LOCATION_KEYS) {
-      if (isNonEmptyArray((contents as Record<string, any>)[key])) {
-        for (const zone of (contents as Record<string, any>)[key]) {
-          parts.push({ section, ...(zone ?? {}) });
-        }
-        break;
-      }
+      const zones = (contents as Record<string, any>)[key];
+      const rows = isNonEmptyArray(zones) ? objectRows(zones) : null;
+      if (!rows?.length) continue;
+      for (const zone of rows) parts.push({ section, ...zone });
+      break;
     }
   }
   if (parts.length === 0) return [];
@@ -158,12 +164,13 @@ const ZONE_TIME_KEYS = [
  * (`parse_edge_detail`) when no recognized zone key is found.
  */
 export function parse_edge_zone_time(raw: any): ParserRow[] {
-  if (!isPlainObject(raw)) return [];
+  if (!isPlainObject(raw) || isErrorEnvelope(raw)) return [];
   for (const key of ZONE_TIME_KEYS) {
     const candidate = raw[key];
     if (isNonEmptyArray(candidate)) {
       // Multi-row case: strength-state splits keyed by strengthCode.
-      return normalize(candidate);
+      const rows = objectRows(candidate);
+      if (rows?.length) return normalize(rows);
     }
     if (isPlainObject(candidate) && Object.keys(candidate).length > 0) {
       // Single-row case: flat metric dict.
@@ -184,11 +191,7 @@ export function parse_edge_zone_time(raw: any): ParserRow[] {
  * `*-shot-location-detail`). One row per zone cell, else `[]`.
  */
 export function parse_edge_sog_details(raw: any): ParserRow[] {
-  if (!isPlainObject(raw)) return [];
-  for (const key of ["sogDetails", "shotLocationDetails"]) {
-    if (isNonEmptyArray(raw[key])) return normalize(raw[key]);
-  }
-  return [];
+  return firstRowList(raw, ["sogDetails", "shotLocationDetails"]);
 }
 
 /**
@@ -198,11 +201,7 @@ export function parse_edge_sog_details(raw: any): ParserRow[] {
  * location code, else `[]`.
  */
 export function parse_edge_sog_summary(raw: any): ParserRow[] {
-  if (!isPlainObject(raw)) return [];
-  for (const key of ["sogSummary", "shotLocationSummary", "shotLocationTotals"]) {
-    if (isNonEmptyArray(raw[key])) return normalize(raw[key]);
-  }
-  return [];
+  return firstRowList(raw, ["sogSummary", "shotLocationSummary", "shotLocationTotals"]);
 }
 
 /**
@@ -211,30 +210,52 @@ export function parse_edge_sog_summary(raw: any): ParserRow[] {
  * tidied, else `[]`.
  */
 export function parse_edge_hardest_shots(raw: any): ParserRow[] {
-  if (!isPlainObject(raw)) return [];
-  if (!isNonEmptyArray(raw.hardestShots)) return [];
-  return normalize(raw.hardestShots);
+  return firstRowList(raw, ["hardestShots"]);
 }
 
 // ---------------------------------------------------------------------------
 // Generic fallback
 // ---------------------------------------------------------------------------
 
+// The tables EDGE payloads are known to carry (sdv-py `_EDGE_TABLES`).
+const EDGE_TABLES = new Set([
+  "hardestShots",
+  "topSkatingSpeeds",
+  "savePctg5v5Last10",
+  "savePctgLast10",
+  "skatingDistanceLast10",
+  "skatingDistanceDetails",
+  "shotSpeedDetails",
+  "shotLocationDetails",
+  "shotLocationTotals",
+  "shotLocationSummary",
+  "sogDetails",
+  "sogSummary",
+  "zoneTimeDetails",
+]);
+
+/** The key of the payload's row list: known tables first, season metadata last, then the most object rows. */
+function edgeTable(payload: Record<string, any>): string | null {
+  let best: { key: string; priority: number; size: number } | null = null;
+  for (const [key, rows] of Object.entries(payload)) {
+    if (!Array.isArray(rows) || !isPlainObject(firstRow(rows))) continue;
+    const priority = EDGE_TABLES.has(key) ? 2 : key === "seasonsWithEdgeStats" ? 0 : 1;
+    const size = rows.filter(isPlainObject).length;
+    // strictly greater: a tie keeps the payload's order
+    if (!best || priority > best.priority || (priority === best.priority && size > best.size)) best = { key, priority, size };
+  }
+  return best && best.key;
+}
+
 /**
- * Generic best-effort flatten for any EDGE payload shape. Picks the largest
- * list-of-dicts inside the payload (most likely the "interesting" row source)
- * and flattens it; falls back to flattening the payload itself as a single row.
+ * Generic best-effort flatten for any EDGE payload shape. Prefers the known EDGE
+ * tables over unfamiliar lists and season metadata; within a group, the list with
+ * the most object rows, ties in payload order. With no row list, flattens the
+ * payload itself as a single row.
  */
 export function parse_edge_payload(raw: any): ParserRow[] {
-  if (!isPlainObject(raw)) return [];
-  let bestKey: string | null = null;
-  let bestLen = 0;
-  for (const [key, val] of Object.entries(raw)) {
-    if (isNonEmptyArray(val) && isPlainObject(val[0]) && val.length > bestLen) {
-      bestLen = val.length;
-      bestKey = key;
-    }
-  }
-  if (bestKey !== null) return normalize(raw[bestKey]);
-  return parse_edge_detail(raw);
+  if (!isPlainObject(raw) || isErrorEnvelope(raw)) return [];
+  const key = edgeTable(raw);
+  const rows = key === null ? null : objectRows(raw[key]);
+  return rows ? normalize(rows) : parse_edge_detail(raw);
 }

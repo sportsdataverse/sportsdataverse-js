@@ -8239,7 +8239,7 @@ export interface LoadNflDrivesRow {
 
 /** One row of `sdv.nfl.loadNflPlayerBox` (`espn_nfl_player_box`; sdv-py loader schema `load_nfl_player_box`). */
 export interface LoadNflPlayerBoxRow {
-  /** Passing category: completions and pass attempts as ESPN's combined 'C/ATT' text (e.g. '21/34'). Null on other categories and on passing rows that fell to stat_1-stat_7. `String` */
+  /** Passing category: completions and pass attempts as ESPN's combined 'C/ATT' text (e.g. '21/34'). Null on other categories. `String` */
   "completions/passingAttempts"?: string | null;
   /** Passing category: passing yards for the passer, as text. `String` */
   passingYards?: string | null;
@@ -8251,9 +8251,9 @@ export interface LoadNflPlayerBoxRow {
   interceptions?: string | null;
   /** Passing category: times sacked and yards lost to sacks as ESPN's combined 'sacks-yards' text (e.g. '1-10'). `String` */
   "sacks-sackYardsLost"?: string | null;
-  /** Passing category: ESPN's adjusted Total QBR for the passer (0-100), as text; '--' where ESPN shows no value. Null on passing rows ESPN served without a QBR value, which land in stat_1-stat_7. `String` */
+  /** Passing category: ESPN's adjusted Total QBR for the passer (0-100), as text; '--' where ESPN shows no value. Null on passing rows ESPN served without a QBR value; their other values are in the named passing columns and, by position, in stat_1-stat_7. `String` */
   adjQBR?: string | null;
-  /** Passing category: NFL passer rating for the passer (0-158.3 scale), as text. `String` */
+  /** Passing category: NFL passer rating for the passer (0-158.3 scale), as text. Null on most passing rows of 2013, where the value ESPN served last is not the passer rating. `String` */
   QBRating?: string | null;
   /** ESPN box-score stat category of the row: passing, rushing, receiving, fumbles, defensive, interceptions, kickReturns, puntReturns, kicking or punting. It decides which stat columns are filled; the rest are null. `String` */
   category?: string | null;
@@ -8351,7 +8351,7 @@ export interface LoadNflPlayerBoxRow {
   game_id?: string | null;
   /** NFL season, the STARTING year (2026 = the 2026-27 season, playoffs included). `Int64` */
   season?: number | bigint | null;
-  /** ESPN week number of the game; it restarts at 1 within each season_type (2026: preseason weeks 1-4, regular season 1-14 so far), so pair it with season_type. `Int64` */
+  /** ESPN week number of the game; it restarts at 1 within each season_type (in 2026 both the preseason and the regular season start at week 1), so pair it with season_type. `Int64` */
   week?: number | bigint | null;
   /** ESPN season type of the game as an integer: 1 preseason, 2 regular season, 3 postseason (the 2026 asset holds 1 and 2 so far). `Int64` */
   season_type?: number | bigint | null;
@@ -8363,19 +8363,19 @@ export interface LoadNflPlayerBoxRow {
   fumblesLost?: string | null;
   /** Fumbles category: fumbles the player recovered, as text. `String` */
   fumblesRecovered?: string | null;
-  /** Value 1 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: completions/attempts as 'C/ATT' text. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  /** Value 1 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: completions/attempts as 'C/ATT' text, the completions/passingAttempts value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it. `String` */
   stat_1?: string | null;
-  /** Value 2 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passing yards. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  /** Value 2 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passing yards, the passingYards value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it. `String` */
   stat_2?: string | null;
-  /** Value 3 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: yards per pass attempt. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  /** Value 3 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: yards per pass attempt, the yardsPerPassAttempt value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it. `String` */
   stat_3?: string | null;
-  /** Value 4 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: touchdown passes. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  /** Value 4 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: touchdown passes, the passingTouchdowns value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it. `String` */
   stat_4?: string | null;
-  /** Value 5 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: interceptions thrown. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  /** Value 5 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: interceptions, the interceptions value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it. `String` */
   stat_5?: string | null;
-  /** Value 6 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: times sacked and yards lost as 'sacks-yards' text. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  /** Value 6 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: sacks and yards lost as 'sacks-yards' text, the sacks-sackYardsLost value. Filled only on those rows, in addition to the named column; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it. `String` */
   stat_6?: string | null;
-  /** Value 7 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passer rating, the QBRating value. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  /** Value 7 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passer rating. Filled only on those rows. Equals QBRating, except on 17 of the 23 such rows in 2013, where it is another number and QBRating is null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row has it. `String` */
   stat_7?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;

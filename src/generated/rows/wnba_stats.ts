@@ -6147,6 +6147,60 @@ export interface WnbaStatsPlaybyplayv2Tables {
 }
 
 /**
+ * One row of `sdv.wnba.wnba_stats_playbyplayv3({ parsed: true })` (returns schema `native/wnba_stats/playbyplayv3`, verified on a real sdv-py capture).
+ */
+export interface WnbaStatsPlaybyplayv3Row {
+  /** Ten-character stats API game id (e.g. "0022500100"), shared by every action in the game. Schema `character` (an id). */
+  game_id?: string | null;
+  /** 1 when the stats site has video of the action, else 0. Schema `integer`. */
+  video_available?: number | null;
+  /** Stats API action number of the event within the game; gaps mark actions the feed removed. Schema `integer`. */
+  action_number?: number | null;
+  /** Game clock remaining in the period as an ISO-8601 duration (e.g. PT11M42.00S). Schema `character`. */
+  clock?: string | null;
+  /** Period of the action (1-4 regulation, 5+ overtime). Schema `integer`. */
+  period?: number | null;
+  /** Stats API team id of the action's team; 0 for neutral actions. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Three-letter code of the action's team (e.g. GSW); empty for neutral actions. Schema `character`. */
+  team_tricode?: string | null;
+  /** Stats API person id of the action's primary player; 0 for team and neutral actions. Schema `integer` (an id). */
+  person_id?: string | null;
+  /** Last name of the action's primary player; empty for team and neutral actions. Schema `character`. */
+  player_name?: string | null;
+  /** Initial-and-last-name form of the primary player (e.g. "S. Curry"). Schema `character`. */
+  player_name_i?: string | null;
+  /** Shot x coordinate on the legacy stats court grid (tenths of a foot from the basket); 0 off shots. Schema `integer`. */
+  x_legacy?: number | null;
+  /** Shot y coordinate on the legacy stats court grid (tenths of a foot from the basket); 0 off shots. Schema `integer`. */
+  y_legacy?: number | null;
+  /** Shot distance in feet; 0 on non-shot actions. Schema `integer`. */
+  shot_distance?: number | null;
+  /** Made or Missed on a shot; empty otherwise. Schema `character`. */
+  shot_result?: string | null;
+  /** 1 when the action is a field-goal attempt, else 0. Schema `integer`. */
+  is_field_goal?: number | null;
+  /** Home score after the action, as text; empty on non-scoring actions. Schema `character`. */
+  score_home?: string | null;
+  /** Visitor score after the action, as text; empty on non-scoring actions. Schema `character`. */
+  score_away?: string | null;
+  /** Combined home + visitor score after the action (running game total). Schema `integer`. */
+  points_total?: number | null;
+  /** Side of the action, h (home) or v (visitor); empty for neutral actions. Schema `character`. */
+  location?: string | null;
+  /** Text description of the action (e.g. "Curry 26' 3PT Jump Shot (3 PTS)"). Schema `character`. */
+  description?: string | null;
+  /** Action family (e.g. Made Shot, Missed Shot, Free Throw, Rebound, Turnover, Foul, Substitution, period). Schema `character`. */
+  action_type?: string | null;
+  /** Action subtype (e.g. Jump Shot, Driving Layup, Personal, Bad Pass, start, end). Schema `character`. */
+  sub_type?: string | null;
+  /** Points a field-goal attempt was worth (2 or 3); 0 on free throws and non-shot actions. Schema `integer`. */
+  shot_value?: number | null;
+  /** Sequential id of the action in the feed's order (1-based); unlike action_number it has no gaps. Schema `integer` (an id). */
+  action_id?: string | null;
+}
+
+/**
  * One row of `sdv.wnba.wnba_stats_playerawards({ parsed: true })` (returns schema `native/wnba_stats/playerawards`, verified on a real sdv-py capture).
  */
 export interface WnbaStatsPlayerawardsRow {

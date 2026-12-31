@@ -2067,3 +2067,63 @@ export interface NhlRecordsHomeTeamRecordRow {
   /** Wins. Schema `integer`. */
   wins?: number | null;
 }
+
+/**
+ * One row of `sdv.nhl.nhl_records_skater_career_stats({ parsed: true })` (returns schema `native/nhl_records/skater_career_stats`, verified on a real sdv-py capture).
+ */
+export interface NhlRecordsSkaterCareerStatsRow {
+  /** Row id in the records site's career table (not a player id). Schema `integer` (an id). */
+  id?: string | null;
+  /** Whether the skater is still active. Schema `logical`. */
+  active_player?: boolean | null;
+  /** Career regular-season assists. Schema `integer`. */
+  assists?: number | null;
+  /** Career assists per game played (null for the early players the records site leaves blank). Schema `double`. */
+  assists_per_game?: number | null;
+  /** Skater's first name. Schema `character`. */
+  first_name?: string | null;
+  /** First regular season played, as an 8-digit season id (e.g., 19791980). Schema `integer`. */
+  first_season_for_game_type?: number | null;
+  /** NHL franchise id; null on the all-franchise career rows this route serves. Schema `integer` (an id). */
+  franchise_id?: string | null;
+  /** Career regular-season game-winning goals. Schema `integer`. */
+  game_winning_goals?: number | null;
+  /** Career regular-season games played. Schema `integer`. */
+  games_played?: number | null;
+  /** Career regular-season goals. Schema `integer`. */
+  goals?: number | null;
+  /** Career goals per game played. Schema `double`. */
+  goals_per_game?: number | null;
+  /** Skater's last name. Schema `character`. */
+  last_name?: string | null;
+  /** Last regular season played, as an 8-digit season id (e.g., 19981999). Schema `integer`. */
+  last_season_for_game_type?: number | null;
+  /** Career regular-season overtime assists. Schema `integer`. */
+  overtime_assists?: number | null;
+  /** Career regular-season overtime goals. Schema `integer`. */
+  overtime_goals?: number | null;
+  /** Career regular-season overtime points. Schema `integer`. */
+  overtime_points?: number | null;
+  /** Career regular-season penalties taken. Schema `integer`. */
+  penalties?: number | null;
+  /** Career regular-season penalty minutes. Schema `integer`. */
+  penalty_minutes?: number | null;
+  /** NHL player id (e.g., 8447400 for Wayne Gretzky). Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Career regular-season points (goals plus assists). Schema `integer`. */
+  points?: number | null;
+  /** Career points per game played. Schema `double`. */
+  points_per_game?: number | null;
+  /** Position code (C, L, R or D). Schema `character`. */
+  position_code?: string | null;
+  /** Career regular-season power-play goals. Schema `integer`. */
+  power_play_goals?: number | null;
+  /** Number of regular seasons played. Schema `integer`. */
+  seasons_played?: number | null;
+  /** Career regular-season shorthanded goals. Schema `integer`. */
+  shorthanded_goals?: number | null;
+  /** Comma-separated abbreviations of every team played for, in order (e.g., 'EDM,LAK,STL,NYR'). Schema `character`. */
+  team_abbrevs?: string | null;
+  /** Comma-separated full names of every team played for, in the same order as team_abbrevs. Schema `character`. */
+  team_names?: string | null;
+}

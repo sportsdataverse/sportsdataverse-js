@@ -8,6 +8,11 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  NflproFantasyGameRow,
+  NflproPlayersOffensePassingSeasonRow,
+  NflproTeamOffenseOverviewSeasonRow,
+} from "../rows/nfl_pro.js";
+import type {
   NflProDefenseNearestSeasonParams,
   NflProDefenseNearestWeekParams,
   NflProDefenseOverviewSeasonParams,
@@ -420,11 +425,11 @@ const FANTASY_GAME_DEF: WrapperDef = {
  * @param params.paginate - `boolean` — follow `offset` until the envelope's `total` is reached (default `true`).
  * @param params.max_pages - `number` — cap on the pages followed (default `40`); a capped result carries `_truncated: true` and warns.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflproFantasyGameRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflProFantasyGame({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nfl-pro-next-gen-stats
  */
-export const nflProFantasyGame: Wrapper<Row[], NflProFantasyGameParams> = (params: WrapperParams = {}) => callFlat(FANTASY_GAME_DEF, params);
+export const nflProFantasyGame: Wrapper<NflproFantasyGameRow[], NflProFantasyGameParams> = (params: WrapperParams = {}) => callFlat(FANTASY_GAME_DEF, params);
 /** snake_case alias of {@link nflProFantasyGame} (py/R parity). */
 export const nfl_pro_fantasy_game = nflProFantasyGame;
 
@@ -580,11 +585,11 @@ const PLAYERS_OFFENSE_PASSING_SEASON_DEF: WrapperDef = {
  * @param params.paginate - `boolean` — follow `offset` until the envelope's `total` is reached (default `true`).
  * @param params.max_pages - `number` — cap on the pages followed (default `40`); a capped result carries `_truncated: true` and warns.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflproPlayersOffensePassingSeasonRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflProPlayersOffensePassingSeason({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nfl-pro-next-gen-stats
  */
-export const nflProPlayersOffensePassingSeason: Wrapper<Row[], NflProPlayersOffensePassingSeasonParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_OFFENSE_PASSING_SEASON_DEF, params);
+export const nflProPlayersOffensePassingSeason: Wrapper<NflproPlayersOffensePassingSeasonRow[], NflProPlayersOffensePassingSeasonParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_OFFENSE_PASSING_SEASON_DEF, params);
 /** snake_case alias of {@link nflProPlayersOffensePassingSeason} (py/R parity). */
 export const nfl_pro_players_offense_passing_season = nflProPlayersOffensePassingSeason;
 
@@ -1196,11 +1201,11 @@ const TEAM_OFFENSE_OVERVIEW_SEASON_DEF: WrapperDef = {
  * @param params.paginate - `boolean` — follow `offset` until the envelope's `total` is reached (default `true`).
  * @param params.max_pages - `number` — cap on the pages followed (default `40`); a capped result carries `_truncated: true` and warns.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflproTeamOffenseOverviewSeasonRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflProTeamOffenseOverviewSeason({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nfl-pro-next-gen-stats
  */
-export const nflProTeamOffenseOverviewSeason: Wrapper<Row[], NflProTeamOffenseOverviewSeasonParams> = (params: WrapperParams = {}) => callFlat(TEAM_OFFENSE_OVERVIEW_SEASON_DEF, params);
+export const nflProTeamOffenseOverviewSeason: Wrapper<NflproTeamOffenseOverviewSeasonRow[], NflProTeamOffenseOverviewSeasonParams> = (params: WrapperParams = {}) => callFlat(TEAM_OFFENSE_OVERVIEW_SEASON_DEF, params);
 /** snake_case alias of {@link nflProTeamOffenseOverviewSeason} (py/R parity). */
 export const nfl_pro_team_offense_overview_season = nflProTeamOffenseOverviewSeason;
 

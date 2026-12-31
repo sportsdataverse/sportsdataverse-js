@@ -1,0 +1,107 @@
+{
+  "special_teams_summary": {
+    "career": {
+      "assists": 0,
+      "declined_penalties": 0,
+      "missed_tackles": 0,
+      "penalties": 1,
+      "player_id": 7279,
+      "pu_def_rush": 4,
+      "snap_counts_field_goal": 0,
+      "snap_counts_field_goal_blocking": 19,
+      "snap_counts_kickoff": 34,
+      "snap_counts_kickoff_return": 31,
+      "snap_counts_punt_coverage": 28,
+      "snap_counts_punt_return": 34,
+      "tackles": 2
+    },
+    "seasons": [
+      {
+        "assists": 0,
+        "declined_penalties": 0,
+        "franchise_id": [
+          7
+        ],
+        "grades_misc_st": 65.5,
+        "grades_special_teams_penalty": 67,
+        "missed_tackles": 0,
+        "penalties": 0,
+        "pu_def_rush": 1,
+        "season": 2022,
+        "season_id": 2022,
+        "snap_counts_field_goal": 0,
+        "snap_counts_field_goal_blocking": 0,
+        "snap_counts_kickoff": 6,
+        "snap_counts_kickoff_return": 5,
+        "snap_counts_punt_coverage": 3,
+        "snap_counts_punt_return": 7,
+        "tackles": 0
+      },
+      {
+        "assists": 0,
+        "declined_penalties": 0,
+        "franchise_id": [
+          13
+        ],
+        "grades_misc_st": 59.1,
+        "grades_special_teams_penalty": 66.2,
+        "missed_tackles": 0,
+        "penalties": 0,
+        "pu_def_rush": 0,
+        "season": 2020,
+        "season_id": 2020,
+        "snap_counts_field_goal": 0,
+        "snap_counts_field_goal_blocking": 0,
+        "snap_counts_kickoff": 4,
+        "snap_counts_kickoff_return": 6,
+        "snap_counts_punt_coverage": 3,
+        "snap_counts_punt_return": 3,
+        "tackles": 0
+      },
+      {
+        "assists": 0,
+        "declined_penalties": 0,
+        "franchise_id": [
+          21
+        ],
+        "grades_fgep_defense": 59.6,
+        "grades_misc_st": 50.5,
+        "grades_special_teams_penalty": 68.1,
+        "missed_tackles": 0,
+        "penalties": 1,
+        "pu_def_rush": 0,
+        "season": 2019,
+        "season_id": 2019,
+        "snap_counts_field_goal": 0,
+        "snap_counts_field_goal_blocking": 5,
+        "snap_counts_kickoff": 4,
+        "snap_counts_kickoff_return": 6,
+        "snap_counts_punt_coverage": 4,
+        "snap_counts_punt_return": 4,
+        "tackles": 0
+      }
+    ],
+    "subject": {
+      "eligible": "special",
+      "grade_keys": [
+        "kickoff_kicker",
+        "kickoff_coverage",
+        "fgep_offense",
+        "long_snap",
+        "punt_coverage",
+        "punt_return_blocking",
+        "misc_st",
+        "fgep_defense",
+        "special_teams_penalty",
+        "fgep_kicker"
+      ],
+      "league_id": 1,
+      "player_id": 7279,
+      "roster": "special",
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    }
+  }
+}

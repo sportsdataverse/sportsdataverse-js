@@ -47,6 +47,125 @@ export interface AsaGamesRow {
 }
 
 /**
+ * One row of `sdv.asa.asa_games_xgoals({ parsed: true })` (returns schema `native/asa/games_xgoals`, verified on a real sdv-py capture).
+ */
+export interface AsaGamesXgoalsRow {
+  /** ASA game id (base62 string; Utf8 join key). Schema `character` (an id). */
+  game_id?: string | null;
+  /** Kickoff timestamp (UTC, ISO 8601). Schema `character`. */
+  date_time_utc?: string | null;
+  /** FK -> Team (home side). Schema `character` (an id). */
+  home_team_id?: string | null;
+  /** Home goals scored. Schema `integer`. */
+  home_goals?: number | null;
+  /** Home expected goals (team model). Schema `numeric`. */
+  home_team_xgoals?: number | null;
+  /** Home expected goals (player-shot model). Schema `numeric`. */
+  home_player_xgoals?: number | null;
+  /** FK -> Team (away side). Schema `character` (an id). */
+  away_team_id?: string | null;
+  /** Away goals scored. Schema `integer`. */
+  away_goals?: number | null;
+  /** Away expected goals (team model). Schema `numeric`. */
+  away_team_xgoals?: number | null;
+  /** Away expected goals (player-shot model). Schema `numeric`. */
+  away_player_xgoals?: number | null;
+  /** goals_for - goals_against. Schema `integer`. */
+  goal_difference?: number | null;
+  /** Home minus away team xGoals. Schema `numeric`. */
+  team_xgoal_difference?: number | null;
+  /** Home minus away player xGoals. Schema `numeric`. */
+  player_xgoal_difference?: number | null;
+  /** Final goal margin (home perspective). Schema `integer`. */
+  final_score_difference?: number | null;
+  /** Home expected points from the match. Schema `numeric`. */
+  home_xpoints?: number | null;
+  /** Away expected points from the match. Schema `numeric`. */
+  away_xpoints?: number | null;
+}
+
+/**
+ * One row of the `summary` table of `sdv.asa.asa_goalkeepers_goals_added({ parsed: true })` (returns schema `native/asa/goalkeepers_goals_added`, verified on a real sdv-py capture).
+ */
+export interface AsaGoalkeepersGoalsAddedSummaryRow {
+  /** ASA player id (base62 string; Utf8 join key). Schema `character` (an id). */
+  player_id?: string | null;
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Minutes played in the filtered window. Schema `integer`. */
+  minutes_played?: number | null;
+}
+
+/**
+ * One row of the `actions` table of `sdv.asa.asa_goalkeepers_goals_added({ parsed: true })` (returns schema `native/asa/goalkeepers_goals_added`, verified on a real sdv-py capture).
+ */
+export interface AsaGoalkeepersGoalsAddedActionsRow {
+  /** ASA player id (base62 string; Utf8 join key). Schema `character` (an id). */
+  player_id?: string | null;
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Minutes played in the filtered window. Schema `integer`. */
+  minutes_played?: number | null;
+  /** Action category (Dribbling/Passing/Receiving/Shooting/Interrupting/Fouling, etc.). Schema `character`. */
+  action_type?: string | null;
+  /** Raw goals added credited for this action type. Schema `numeric`. */
+  goals_added_raw?: number | null;
+  /** Goals added above the positional average. Schema `numeric`. */
+  goals_added_above_avg?: number | null;
+  /** Number of actions of this type. Schema `integer`. */
+  count_actions?: number | null;
+}
+
+/**
+ * The tables of `sdv.asa.asa_goalkeepers_goals_added({ parsed: true })`, keyed by section (returns schema `native/asa/goalkeepers_goals_added`, verified on a real sdv-py capture). Without `section` it returns the
+ * `summary` table; `section` picks one table.
+ */
+export interface AsaGoalkeepersGoalsAddedTables {
+  /** The `summary` table. */
+  summary: AsaGoalkeepersGoalsAddedSummaryRow[];
+  /** The `actions` table. */
+  actions: AsaGoalkeepersGoalsAddedActionsRow[];
+}
+
+/**
+ * One row of `sdv.asa.asa_goalkeepers_xgoals({ parsed: true })` (returns schema `native/asa/goalkeepers_xgoals`, verified on a real sdv-py capture).
+ */
+export interface AsaGoalkeepersXgoalsRow {
+  /** ASA player id (base62 string; Utf8 join key). Schema `character` (an id). */
+  player_id?: string | null;
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Minutes played in the filtered window. Schema `integer`. */
+  minutes_played?: number | null;
+  /** Shots faced. Schema `integer`. */
+  shots_faced?: number | null;
+  /** Goals conceded. Schema `integer`. */
+  goals_conceded?: number | null;
+  /** Saves made. Schema `integer`. */
+  saves?: number | null;
+  /** Share of faced shots that were headers. Schema `numeric`. */
+  share_headed_shots?: number | null;
+  /** Post-shot expected goals faced. Schema `numeric`. */
+  xgoals_gk_faced?: number | null;
+  /** Goals conceded minus post-shot xG (negative = shots saved above expectation). Schema `numeric`. */
+  goals_minus_xgoals_gk?: number | null;
+  /** Goals conceded / post-shot xG faced. Schema `numeric`. */
+  goals_divided_by_xgoals_gk?: number | null;
+}
+
+/**
+ * One row of `sdv.asa.asa_managers({ parsed: true })` (returns schema `native/asa/managers`, verified on a real sdv-py capture).
+ */
+export interface AsaManagersRow {
+  /** ASA manager id (base62 string; Utf8 join key). Schema `character` (an id). */
+  manager_id?: string | null;
+  /** Player nationality (country name). Schema `character`. */
+  nationality?: string | null;
+  /** Manager display name. Schema `character`. */
+  manager_name?: string | null;
+}
+
+/**
  * One row of `sdv.asa.asa_players({ parsed: true })` (returns schema `native/asa/players`, verified on a real sdv-py capture).
  */
 export interface AsaPlayersRow {
@@ -184,6 +303,88 @@ export interface AsaPlayersXgoalsRow {
 }
 
 /**
+ * One row of `sdv.asa.asa_players_xpass({ parsed: true })` (returns schema `native/asa/players_xpass`, verified on a real sdv-py capture).
+ */
+export interface AsaPlayersXpassRow {
+  /** ASA player id (base62 string; Utf8 join key). Schema `character` (an id). */
+  player_id?: string | null;
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** General position code (GK/CB/FB/DM/CM/AM/W/ST). Schema `character`. */
+  general_position?: string | null;
+  /** Minutes played in the filtered window. Schema `integer`. */
+  minutes_played?: number | null;
+  /** Passes attempted. Schema `integer`. */
+  attempted_passes?: number | null;
+  /** Actual pass completion (0-1). Schema `numeric`. */
+  pass_completion_percentage?: number | null;
+  /** Expected pass completion (0-1). Schema `numeric`. */
+  xpass_completion_percentage?: number | null;
+  /** Passes completed over expected. Schema `numeric`. */
+  passes_completed_over_expected?: number | null;
+  /** Passes completed over expected per 100 passes. Schema `numeric`. */
+  passes_completed_over_expected_p100?: number | null;
+  /** Average pass distance in yards. Schema `numeric`. */
+  avg_distance_yds?: number | null;
+  /** Average vertical (goalward) pass distance in yards. Schema `numeric`. */
+  avg_vertical_distance_yds?: number | null;
+  /** Share of the team's touches (0-1). Schema `numeric`. */
+  share_team_touches?: number | null;
+  /** Games included in the window. Schema `integer`. */
+  count_games?: number | null;
+}
+
+/**
+ * One row of `sdv.asa.asa_referees({ parsed: true })` (returns schema `native/asa/referees`, verified on a real sdv-py capture).
+ */
+export interface AsaRefereesRow {
+  /** ASA referee id (base62 string; Utf8 join key). Schema `character` (an id). */
+  referee_id?: string | null;
+  /** Referee display name. Schema `character`. */
+  referee_name?: string | null;
+  /** Date of birth (`YYYY-MM-DD`; may be null). Schema `character`. */
+  birth_date?: string | null;
+  /** Player nationality (country name). Schema `character`. */
+  nationality?: string | null;
+}
+
+/**
+ * One row of `sdv.asa.asa_stadia({ parsed: true })` (returns schema `native/asa/stadia`, verified on a real sdv-py capture).
+ */
+export interface AsaStadiaRow {
+  /** ASA stadium id (base62 string; Utf8 join key). Schema `character` (an id). */
+  stadium_id?: string | null;
+  /** Venue name. Schema `character`. */
+  stadium_name?: string | null;
+  /** Seating capacity. Schema `integer`. */
+  capacity?: number | null;
+  /** Year the venue opened. Schema `integer`. */
+  year_built?: number | null;
+  /** Whether the venue has a roof. Schema `logical`. */
+  roof?: boolean | null;
+  /** Whether the playing surface is artificial turf. Schema `logical`. */
+  turf?: boolean | null;
+  /** Street address. Schema `character`. */
+  street?: string | null;
+  /** City. Schema `character`. */
+  city?: string | null;
+  /** State/province. Schema `character`. */
+  province?: string | null;
+  /** Country. Schema `character`. */
+  country?: string | null;
+  /** Postal/ZIP code. Schema `character`. */
+  postal_code?: string | null;
+  /** Latitude (decimal degrees). Schema `numeric`. */
+  latitude?: number | null;
+  /** Longitude (decimal degrees). Schema `numeric`. */
+  longitude?: number | null;
+  /** Pitch length (venue-reported field dimension). Schema `integer`. */
+  field_x?: number | null;
+  /** Pitch width (venue-reported field dimension). Schema `integer`. */
+  field_y?: number | null;
+}
+
+/**
  * One row of `sdv.asa.asa_teams({ parsed: true })` (returns schema `native/asa/teams`, verified on a real sdv-py capture).
  */
 export interface AsaTeamsRow {
@@ -236,4 +437,74 @@ export interface AsaTeamsGoalsAddedTables {
   summary: AsaTeamsGoalsAddedSummaryRow[];
   /** The `actions` table. */
   actions: AsaTeamsGoalsAddedActionsRow[];
+}
+
+/**
+ * One row of `sdv.asa.asa_teams_xgoals({ parsed: true })` (returns schema `native/asa/teams_xgoals`, verified on a real sdv-py capture).
+ */
+export interface AsaTeamsXgoalsRow {
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Games included in the window. Schema `integer`. */
+  count_games?: number | null;
+  /** Shots taken. Schema `integer`. */
+  shots_for?: number | null;
+  /** Shots faced. Schema `integer`. */
+  shots_against?: number | null;
+  /** Goals scored. Schema `integer`. */
+  goals_for?: number | null;
+  /** Goals conceded. Schema `integer`. */
+  goals_against?: number | null;
+  /** goals_for - goals_against. Schema `integer`. */
+  goal_difference?: number | null;
+  /** Expected goals created. Schema `numeric`. */
+  xgoals_for?: number | null;
+  /** Expected goals conceded. Schema `numeric`. */
+  xgoals_against?: number | null;
+  /** xgoals_for - xgoals_against. Schema `numeric`. */
+  xgoal_difference?: number | null;
+  /** Finishing/keeping over expectation. Schema `numeric`. */
+  goal_difference_minus_xgoal_difference?: number | null;
+  /** Actual league points earned. Schema `integer`. */
+  points?: number | null;
+  /** Expected league points. Schema `numeric`. */
+  xpoints?: number | null;
+}
+
+/**
+ * One row of `sdv.asa.asa_teams_xpass({ parsed: true })` (returns schema `native/asa/teams_xpass`, verified on a real sdv-py capture).
+ */
+export interface AsaTeamsXpassRow {
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Games included in the window. Schema `integer`. */
+  count_games?: number | null;
+  /** Passes attempted by the team. Schema `integer`. */
+  attempted_passes_for?: number | null;
+  /** Actual pass completion % (for). Schema `numeric`. */
+  pass_completion_percentage_for?: number | null;
+  /** Expected pass completion % (for). Schema `numeric`. */
+  xpass_completion_percentage_for?: number | null;
+  /** Passes completed over expected (for). Schema `numeric`. */
+  passes_completed_over_expected_for?: number | null;
+  /** Passes completed over expected per 100 passes (for). Schema `numeric`. */
+  passes_completed_over_expected_p100_for?: number | null;
+  /** Average vertical (goalward) pass distance (for). Schema `numeric`. */
+  avg_vertical_distance_for?: number | null;
+  /** Passes attempted by opponents. Schema `integer`. */
+  attempted_passes_against?: number | null;
+  /** Actual pass completion % (against). Schema `numeric`. */
+  pass_completion_percentage_against?: number | null;
+  /** Expected pass completion % (against). Schema `numeric`. */
+  xpass_completion_percentage_against?: number | null;
+  /** Passes completed over expected (against). Schema `numeric`. */
+  passes_completed_over_expected_against?: number | null;
+  /** Passes completed over expected per 100 passes (against). Schema `numeric`. */
+  passes_completed_over_expected_p100_against?: number | null;
+  /** Average vertical pass distance (against). Schema `numeric`. */
+  avg_vertical_distance_against?: number | null;
+  /** For minus against (passes over expected). Schema `numeric`. */
+  passes_completed_over_expected_difference?: number | null;
+  /** For minus against (vertical distance). Schema `numeric`. */
+  avg_vertical_distance_difference?: number | null;
 }

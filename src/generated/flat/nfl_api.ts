@@ -8,6 +8,19 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  NflApiCombineProfilesRow,
+  NflApiDraftPicksRow,
+  NflApiGameSummariesRow,
+  NflApiInjuriesRow,
+  NflApiRostersRow,
+  NflApiStandingsRow,
+  NflApiTeamRow,
+  NflApiTeamsHistoryRow,
+  NflApiWeeklyGameDetailsRow,
+  NflApiWeeksRow,
+  NflApiWeeksByDateRow,
+} from "../rows/nfl_api.js";
+import type {
   NflCombineProfilesParams,
   NflDraftPicksParams,
   NflGameDetailsBySlugParams,
@@ -60,11 +73,11 @@ const COMBINE_PROFILES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the `limit` query parameter; default `40`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiCombineProfilesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflCombineProfiles({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflCombineProfiles: Wrapper<Row[], NflCombineProfilesParams> = (params: WrapperParams = {}) => callFlat(COMBINE_PROFILES_DEF, params);
+export const nflCombineProfiles: Wrapper<NflApiCombineProfilesRow[], NflCombineProfilesParams> = (params: WrapperParams = {}) => callFlat(COMBINE_PROFILES_DEF, params);
 /** snake_case alias of {@link nflCombineProfiles} (py/R parity). */
 export const nfl_combine_profiles = nflCombineProfiles;
 
@@ -103,11 +116,11 @@ const DRAFT_PICKS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the `limit` query parameter; default `40`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiDraftPicksRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflDraftPicks({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflDraftPicks: Wrapper<Row[], NflDraftPicksParams> = (params: WrapperParams = {}) => callFlat(DRAFT_PICKS_DEF, params);
+export const nflDraftPicks: Wrapper<NflApiDraftPicksRow[], NflDraftPicksParams> = (params: WrapperParams = {}) => callFlat(DRAFT_PICKS_DEF, params);
 /** snake_case alias of {@link nflDraftPicks} (py/R parity). */
 export const nfl_draft_picks = nflDraftPicks;
 
@@ -257,11 +270,11 @@ const GAME_SUMMARIES_DEF: WrapperDef = {
  * @param params.week - `number | string` — the `week` query parameter; default `1`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiGameSummariesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflGameSummaries({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflGameSummaries: Wrapper<Row[], NflGameSummariesParams> = (params: WrapperParams = {}) => callFlat(GAME_SUMMARIES_DEF, params);
+export const nflGameSummaries: Wrapper<NflApiGameSummariesRow[], NflGameSummariesParams> = (params: WrapperParams = {}) => callFlat(GAME_SUMMARIES_DEF, params);
 /** snake_case alias of {@link nflGameSummaries} (py/R parity). */
 export const nfl_game_summaries = nflGameSummaries;
 
@@ -306,11 +319,11 @@ const INJURIES_DEF: WrapperDef = {
  * @param params.week - `number | string` — the `week` query parameter; default `1`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiInjuriesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflInjuries({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflInjuries: Wrapper<Row[], NflInjuriesParams> = (params: WrapperParams = {}) => callFlat(INJURIES_DEF, params);
+export const nflInjuries: Wrapper<NflApiInjuriesRow[], NflInjuriesParams> = (params: WrapperParams = {}) => callFlat(INJURIES_DEF, params);
 /** snake_case alias of {@link nflInjuries} (py/R parity). */
 export const nfl_injuries = nflInjuries;
 
@@ -423,11 +436,11 @@ const ROSTERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — Shield team uuid (the `id` of a team in the teams history listing). Returns just that team's roster -- one roster (~37 KB) instead of all 32 (~1.2 MB); default `null`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiRostersRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflRosters({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflRosters: Wrapper<Row[], NflRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
+export const nflRosters: Wrapper<NflApiRostersRow[], NflRostersParams> = (params: WrapperParams = {}) => callFlat(ROSTERS_DEF, params);
 /** snake_case alias of {@link nflRosters} (py/R parity). */
 export const nfl_rosters = nflRosters;
 
@@ -478,11 +491,11 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the `limit` query parameter; default `40`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiStandingsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflStandings({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflStandings: Wrapper<Row[], NflStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
+export const nflStandings: Wrapper<NflApiStandingsRow[], NflStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
 /** snake_case alias of {@link nflStandings} (py/R parity). */
 export const nfl_standings = nflStandings;
 
@@ -513,11 +526,11 @@ const TEAM_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `{team_id}` path segment.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiTeamRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflTeam({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflTeam: Wrapper<Row[], NflTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
+export const nflTeam: Wrapper<NflApiTeamRow[], NflTeamParams> = (params: WrapperParams = {}) => callFlat(TEAM_DEF, params);
 /** snake_case alias of {@link nflTeam} (py/R parity). */
 export const nfl_team = nflTeam;
 
@@ -556,11 +569,11 @@ const TEAMS_HISTORY_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the `limit` query parameter; default `40`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiTeamsHistoryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflTeamsHistory({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflTeamsHistory: Wrapper<Row[], NflTeamsHistoryParams> = (params: WrapperParams = {}) => callFlat(TEAMS_HISTORY_DEF, params);
+export const nflTeamsHistory: Wrapper<NflApiTeamsHistoryRow[], NflTeamsHistoryParams> = (params: WrapperParams = {}) => callFlat(TEAMS_HISTORY_DEF, params);
 /** snake_case alias of {@link nflTeamsHistory} (py/R parity). */
 export const nfl_teams_history = nflTeamsHistory;
 
@@ -633,11 +646,11 @@ const WEEKLY_GAME_DETAILS_DEF: WrapperDef = {
  * @param params.include_tagged_videos - `boolean` — the `includeTaggedVideos` query parameter; default `false`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiWeeklyGameDetailsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflWeeklyGameDetails({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflWeeklyGameDetails: Wrapper<Row[], NflWeeklyGameDetailsParams> = (params: WrapperParams = {}) => callFlat(WEEKLY_GAME_DETAILS_DEF, params);
+export const nflWeeklyGameDetails: Wrapper<NflApiWeeklyGameDetailsRow[], NflWeeklyGameDetailsParams> = (params: WrapperParams = {}) => callFlat(WEEKLY_GAME_DETAILS_DEF, params);
 /** snake_case alias of {@link nflWeeklyGameDetails} (py/R parity). */
 export const nfl_weekly_game_details = nflWeeklyGameDetails;
 
@@ -676,11 +689,11 @@ const WEEKS_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season type code (string): PRE, REG, or POST -- not ESPN's numeric 1/2/3; optional; default `REG`.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiWeeksRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflWeeks({});
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflWeeks: Wrapper<Row[], NflWeeksParams> = (params: WrapperParams = {}) => callFlat(WEEKS_DEF, params);
+export const nflWeeks: Wrapper<NflApiWeeksRow[], NflWeeksParams> = (params: WrapperParams = {}) => callFlat(WEEKS_DEF, params);
 /** snake_case alias of {@link nflWeeks} (py/R parity). */
 export const nfl_weeks = nflWeeks;
 
@@ -711,10 +724,10 @@ const WEEKS_BY_DATE_DEF: WrapperDef = {
  * @param params.date - `number | string` — the `{date}` path segment.
  * @param params.headers - `Record<string, string>` — optional bearer headers (auto-minted if omitted).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NflApiWeeksByDateRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nfl.nflWeeksByDate({ date: '…' });
  * @see https://js.sportsdataverse.org/docs/nfl/reference/native#native-api--nflcom-shield-api
  */
-export const nflWeeksByDate: Wrapper<Row[], NflWeeksByDateParams> = (params: WrapperParams = {}) => callFlat(WEEKS_BY_DATE_DEF, params);
+export const nflWeeksByDate: Wrapper<NflApiWeeksByDateRow[], NflWeeksByDateParams> = (params: WrapperParams = {}) => callFlat(WEEKS_BY_DATE_DEF, params);
 /** snake_case alias of {@link nflWeeksByDate} (py/R parity). */
 export const nfl_weeks_by_date = nflWeeksByDate;

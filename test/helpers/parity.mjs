@@ -1,3 +1,4 @@
+import 'should';
 import { isIdColumn } from '../../dist/core/int64.js';
 
 // Cell comparison for JS-parser vs sdv-py-oracle parity tests (keyless.test.js,
@@ -169,4 +170,44 @@ export function pyLiteral(s) {
   ws();
   if (i !== s.length) fail();
   return out;
+}
+
+const nil = (v) => v === null || v === undefined;
+
+/** Every column of a parser's rows (a JS row carries no schema, so the union over the rows). */
+export const columnsOf = (rows) => [...new Set(rows.flatMap((r) => Object.keys(r)))];
+
+/** JS rows vs one sdv-py oracle frame `{columns, dtypes, n_rows, rows}`. */
+export function assertFrame(rows, py, label, parser) {
+  rows.length.should.equal(py.n_rows, `${label}: row count`);
+  if (!py.n_rows) return;
+  columnsOf(rows).sort().should.eql([...py.columns].sort(), `${label}: column set`);
+  // every non-null JS value has the JS type of py's polars dtype for that column
+  const bad = [];
+  py.columns.forEach((c, k) => {
+    // Known sdv-py divergence, parse_on3_rdb + parse_cbs_standings ONLY: pandas stringifies a bool column
+    // that has a null in it ('True' / 'False', 'nan' for the null), so py's dtype
+    // is String; the JS port keeps booleans. Same values (same() folds case and
+    // 'nan'); the column's py returns type (`character`) is wrong for JS, so
+    // vendor.yaml marks those tables schema_incompatible. Scoped to that parser so
+    // a "True"/"False" text column elsewhere (the nfl_pro ruling) stays strict.
+    const boolText =
+      (parser === 'parse_on3_rdb' || parser === 'parse_cbs_standings') &&
+      py.dtypes[k] === 'String' &&
+      py.rows.some((r) => r[c] === 'True' || r[c] === 'False') &&
+      py.rows.every((r) => nil(r[c]) || ['True', 'False', 'nan'].includes(r[c]));
+    const v = rows
+      .map((r) => r[c])
+      .find((x) => !nil(x) && !sameType(x, py.dtypes[k], c) && !(boolText && typeof x === 'boolean'));
+    if (v !== undefined) bad.push(`${c}: py ${py.dtypes[k]}, JS ${typeof v} ${JSON.stringify(String(v)).slice(0, 40)}`);
+  });
+  bad.should.eql([], `${label}: JS value types disagree with sdv-py's dtypes`);
+  py.rows.forEach((pr, i) => {
+    for (const c of py.columns) {
+      same(rows[i][c], pr[c], c).should.equal(
+        true,
+        `${label}[${i}].${c}: js=${JSON.stringify(rows[i][c])?.slice(0, 120)} py=${JSON.stringify(pr[c])?.slice(0, 120)}`
+      );
+    }
+  });
 }

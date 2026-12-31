@@ -128,9 +128,20 @@ export function parse_hockeytech_schedule(payload: any): ParserRow[] {
   return normalize(siteKitRows(payload));
 }
 
-/** Parse `hockeytech_teams()` — one row per team (`SiteKit.Teamsbyseason`). */
+/**
+ * Parse `hockeytech_teams()` — one row per team (`SiteKit.Teamsbyseason`).
+ *
+ * The feed echoes the season it was asked for in `Parameters.season` and can still list a team
+ * of another one (a renamed club under its old name): such a row is dropped. `current`, `0` and a
+ * blank name no season, so they rule out no team. An `id` of `0` or blank becomes null.
+ */
 export function parse_hockeytech_teams(payload: any): ParserRow[] {
-  return normalize(siteKitRows(payload));
+  const requested = String(payload?.SiteKit?.Parameters?.season ?? "").trim();
+  const season = /^\d+$/.test(requested) && !/^0+$/.test(requested) ? requested : null;
+  const teams = siteKitRows(payload)
+    .filter((team) => isPlainObject(team) && (!season || !team.season_id || String(team.season_id) === season))
+    .map((team) => (["", "0"].includes(String(team.id ?? "").trim()) ? { ...team, id: null } : team));
+  return normalize(teams);
 }
 
 /** Parse `hockeytech_team_roster()` — one row per player (`SiteKit.Roster`). */

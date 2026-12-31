@@ -166,6 +166,7 @@ import type {
   WnbaStatsPlaybyplayv2Tables,
   WnbaStatsPlaybyplayv2PlayByPlayRow,
   WnbaStatsPlaybyplayv2AvailableVideoRow,
+  WnbaStatsPlaybyplayv3Row,
   WnbaStatsPlayerawardsRow,
   WnbaStatsPlayercareerbycollegerollupTables,
   WnbaStatsPlayercareerbycollegerollupEastRow,
@@ -6451,11 +6452,11 @@ const PLAYBYPLAYV3_DEF: WrapperDef = {
  * @param params.start_period - `number | string` — the `StartPeriod` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<WnbaStatsPlaybyplayv3Row[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.wnba.wnbaStatsPlaybyplayv3({});
  * @see https://js.sportsdataverse.org/docs/wnba/reference/native#native-api--wnba-stats-api-statswnbacom
  */
-export const wnbaStatsPlaybyplayv3: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsPlaybyplayv3Params> = (params: WrapperParams = {}) => callFlat(PLAYBYPLAYV3_DEF, params);
+export const wnbaStatsPlaybyplayv3: SectionedWrapper<WnbaStatsPlaybyplayv3Row[] | ParsedTables, {}, WnbaStatsPlaybyplayv3Params> = (params: WrapperParams = {}) => callFlat(PLAYBYPLAYV3_DEF, params);
 /** snake_case alias of {@link wnbaStatsPlaybyplayv3} (py/R parity). */
 export const wnba_stats_playbyplayv3 = wnbaStatsPlaybyplayv3;
 

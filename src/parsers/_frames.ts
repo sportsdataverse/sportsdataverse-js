@@ -22,6 +22,7 @@
 // native value.
 
 import { idColumnsToStrings, isIdColumn } from "../core/int64.js";
+import { uniqueColumnNames } from "./_normalize.js";
 
 /**
  * sdv-py `dl_utils.underscore`, verbatim: split capital runs and camel humps,
@@ -153,18 +154,12 @@ export function rowsToFrame(rows: readonly any[] | null | undefined, opts: RowsT
   });
 
   // Column set: first-seen order across records; snake_case, de-duplicated.
-  const finalName = new Map<string, string>();
-  const used = new Map<string, number>();
-  for (const pairs of records) {
-    for (const [path] of pairs) {
-      if (finalName.has(path)) continue;
-      const base = pyUnderscore(path);
-      const n = (used.get(base) ?? 0) + 1;
-      used.set(base, n);
-      finalName.set(path, n === 1 ? base : `${base}_${n}`);
-    }
-  }
+  const paths = [...new Set(records.flatMap((pairs) => pairs.map(([path]) => path)))];
+  const names = uniqueColumnNames(paths.map(pyUnderscore));
+  const finalName = new Map(paths.map((path, i) => [path, names[i]]));
   const columns = [...finalName.values()];
+  // A table without a column has no rows: a list of nothing but `{}` (sdv-py's zero-width frame).
+  if (columns.length === 0) return [];
 
   const out = records.map((pairs) => {
     const row: Row = {};

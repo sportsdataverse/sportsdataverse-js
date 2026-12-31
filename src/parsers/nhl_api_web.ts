@@ -17,7 +17,7 @@
 // (MULTI_TABLE_SECTIONS). The every-frame forms are exported as
 // `parse_nhl_web_right_rail_tables` / `parse_nhl_web_club_stats_tables`.
 
-import { isErrorEnvelope, normalize } from "./_normalize.js";
+import { isErrorEnvelope, normalizeRecords } from "./_normalize.js";
 import { pickSection } from "./_frames.js";
 import type { ParserRow } from "../core/types.js";
 
@@ -43,7 +43,7 @@ function isRowObject(v: any): boolean {
  * `sortOrder` and typed via `typeCode` / `typeDescKey`.
  */
 export function parse_nhl_web_pbp(raw: any): ParserRow[] {
-  return normalize((raw ?? {})?.plays ?? []);
+  return normalizeRecords(raw?.plays ?? []);
 }
 
 /**
@@ -67,7 +67,7 @@ export function parse_nhl_web_boxscore(raw: any): ParserRow[] {
       }
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -77,7 +77,7 @@ export function parse_nhl_web_boxscore(raw: any): ParserRow[] {
  */
 export function parse_nhl_web_landing(raw: any): ParserRow[] {
   if (!isRowObject(raw)) return [];
-  return normalize([raw]);
+  return normalizeRecords([raw]);
 }
 
 /**
@@ -98,7 +98,7 @@ function stringifyMixed(rows: ParserRow[]): ParserRow[] {
 
 /** A non-empty dict as a one-row frame, else `[]` (py `_single_row`). */
 function singleRow(v: any): ParserRow[] {
-  return isRowObject(v) ? normalize([v]) : [];
+  return isRowObject(v) ? normalizeRecords([v]) : [];
 }
 
 /**
@@ -109,11 +109,11 @@ function singleRow(v: any): ParserRow[] {
 export function parse_nhl_web_right_rail_tables(raw: any): Record<string, ParserRow[]> {
   const p = isPlainObject(raw) ? raw : {};
   return {
-    season_series: normalize(p.seasonSeries),
-    shots_by_period: normalize(p.shotsByPeriod),
-    team_game_stats: stringifyMixed(normalize(p.teamGameStats)),
+    season_series: normalizeRecords(p.seasonSeries),
+    shots_by_period: normalizeRecords(p.shotsByPeriod),
+    team_game_stats: stringifyMixed(normalizeRecords(p.teamGameStats)),
     game_info: singleRow(p.gameInfo),
-    linescore_by_period: normalize((p.linescore ?? {}).byPeriod),
+    linescore_by_period: normalizeRecords((p.linescore ?? {}).byPeriod),
     season_series_wins: singleRow(p.seasonSeriesWins),
   };
 }
@@ -149,7 +149,7 @@ export function parse_nhl_web_schedule(raw: any): ParserRow[] {
       rows.push({ schedule_date: dateStr, ...(game ?? {}) });
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -157,7 +157,7 @@ export function parse_nhl_web_schedule(raw: any): ParserRow[] {
  * `{currentDate, games: [...], gameWeek: [...]}` — the `games` array flattened.
  */
 export function parse_nhl_web_score(raw: any): ParserRow[] {
-  return normalize((raw ?? {})?.games ?? []);
+  return normalizeRecords(raw?.games ?? []);
 }
 
 /**
@@ -177,7 +177,7 @@ export function parse_nhl_web_club_schedule(raw: any): ParserRow[] {
     club_timezone: raw.clubTimezone,
   };
   const rows = (raw.games ?? []).map((game: any) => ({ ...ctx, ...(game ?? {}) }));
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 // ---------------------------------------------------------------------------
@@ -186,12 +186,12 @@ export function parse_nhl_web_club_schedule(raw: any): ParserRow[] {
 
 /** Parse `nhl_api_web_standings()` into one row per team. */
 export function parse_nhl_web_standings(raw: any): ParserRow[] {
-  return normalize((raw ?? {})?.standings ?? []);
+  return normalizeRecords(raw?.standings ?? []);
 }
 
 /** Parse `nhl_api_web_standings_season()` into one row per season. */
 export function parse_nhl_web_standings_season(raw: any): ParserRow[] {
-  return normalize((raw ?? {})?.seasons ?? []);
+  return normalizeRecords(raw?.seasons ?? []);
 }
 
 // ---------------------------------------------------------------------------
@@ -201,7 +201,7 @@ export function parse_nhl_web_standings_season(raw: any): ParserRow[] {
 /** Both sub-frames of `nhl_api_web_club_stats()` / `_club_stats_season()`: `{ skaters, goalies }`. */
 export function parse_nhl_web_club_stats_tables(raw: any): Record<string, ParserRow[]> {
   const p = isPlainObject(raw) ? raw : {};
-  return { skaters: normalize(p.skaters), goalies: normalize(p.goalies) };
+  return { skaters: normalizeRecords(p.skaters), goalies: normalizeRecords(p.goalies) };
 }
 
 /**
@@ -227,7 +227,7 @@ export function parse_nhl_web_roster(raw: any): ParserRow[] {
       rows.push({ position_group: posGroup, ...(player ?? {}) });
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -236,7 +236,7 @@ export function parse_nhl_web_roster(raw: any): ParserRow[] {
  */
 export function parse_nhl_web_player_landing(raw: any): ParserRow[] {
   if (!isRowObject(raw)) return [];
-  return normalize([raw]);
+  return normalizeRecords([raw]);
 }
 
 /**
@@ -244,7 +244,7 @@ export function parse_nhl_web_player_landing(raw: any): ParserRow[] {
  * `payload.gameLog` (~76 games/season for a regular skater).
  */
 export function parse_nhl_web_player_game_log(raw: any): ParserRow[] {
-  return normalize((raw ?? {})?.gameLog ?? []);
+  return normalizeRecords(raw?.gameLog ?? []);
 }
 
 // ---------------------------------------------------------------------------
@@ -270,12 +270,12 @@ export function parse_nhl_web_leaders(raw: any): ParserRow[] {
       rows.push({ category, ...player });
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /** Parse `nhl_api_web_draft_picks()` (and `_now` variants) into one row per pick. */
 export function parse_nhl_web_draft_picks(raw: any): ParserRow[] {
-  return normalize((raw ?? {})?.picks ?? []);
+  return normalizeRecords(raw?.picks ?? []);
 }
 
 /**
@@ -284,7 +284,7 @@ export function parse_nhl_web_draft_picks(raw: any): ParserRow[] {
  */
 export function parse_nhl_web_player_spotlight(raw: any): ParserRow[] {
   if (!Array.isArray(raw)) return [];
-  return normalize(raw);
+  return normalizeRecords(raw);
 }
 
 /**
@@ -302,7 +302,7 @@ export function parse_nhl_web_draft_rankings(raw: any): ParserRow[] {
     category_key: raw.categoryKey,
   };
   const rows = (raw.rankings ?? []).map((p: any) => ({ ...base, ...(p ?? {}) }));
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -325,7 +325,7 @@ export function parse_nhl_web_playoff_series(raw: any): ParserRow[] {
     bottom_seed_team_abbrev: bottom.abbrev,
   };
   const rows = (raw.games ?? []).map((game: any) => ({ ...base, ...(game ?? {}) }));
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -371,7 +371,7 @@ export function parse_nhl_web_partner_game_odds(raw: any): ParserRow[] {
       }
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -381,9 +381,9 @@ export function parse_nhl_web_partner_game_odds(raw: any): ParserRow[] {
  * array gives one row per element; anything else gives `[]`.
  */
 export function parse_nhl_web_flat(raw: any): ParserRow[] {
-  if (Array.isArray(raw)) return normalize(raw.filter((r) => isPlainObject(r) && Object.keys(r).length > 0));
+  if (Array.isArray(raw)) return normalizeRecords(raw.filter((r) => isPlainObject(r) && Object.keys(r).length > 0));
   if (!isRowObject(raw)) return [];
-  return normalize([raw]);
+  return normalizeRecords([raw]);
 }
 
 /**
@@ -393,7 +393,7 @@ export function parse_nhl_web_flat(raw: any): ParserRow[] {
  */
 export function parse_nhl_web_playoff_bracket(raw: any): ParserRow[] {
   if (!isPlainObject(raw) || isErrorEnvelope(raw) || !Array.isArray(raw.series)) return [];
-  return normalize(raw.series.filter((s: any) => isPlainObject(s) && Object.keys(s).length > 0));
+  return normalizeRecords(raw.series.filter((s: any) => isPlainObject(s) && Object.keys(s).length > 0));
 }
 
 /**
@@ -412,7 +412,7 @@ export function parse_nhl_web_playoff_carousel(raw: any): ParserRow[] {
       if (isPlainObject(series)) rows.push({ ...ctx, roundNumber: rnd.roundNumber, ...series });
     }
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -423,7 +423,7 @@ export function parse_nhl_web_playoff_carousel(raw: any): ParserRow[] {
 export function parse_nhl_web_ppt_replay(raw: any): ParserRow[] {
   if (!isRowObject(raw)) return [];
   const { id, ...rest } = raw;
-  return normalize([{ gameId: id, ...rest }]);
+  return normalizeRecords([{ gameId: id, ...rest }]);
 }
 
 /**
@@ -438,7 +438,7 @@ export function parse_nhl_web_team_prospects(raw: any): ParserRow[] {
     if (!Array.isArray(players)) continue;
     for (const p of players) if (isPlainObject(p)) rows.push({ ...p, prospect_group: group });
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }
 
 /**
@@ -451,5 +451,5 @@ export function parse_nhl_web_tv_schedule(raw: any): ParserRow[] {
   for (const b of Array.isArray(raw.broadcasts) ? raw.broadcasts : []) {
     if (isPlainObject(b)) rows.push({ schedule_date: raw.date, ...b });
   }
-  return normalize(rows);
+  return normalizeRecords(rows);
 }

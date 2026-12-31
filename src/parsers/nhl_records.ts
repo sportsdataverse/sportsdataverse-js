@@ -3,7 +3,7 @@
 // ships its rows under the same top-level `{data: [...], total: N}` shape
 // (identical to NHL Stats REST), so a single generic parser handles all of them.
 
-import { normalize } from "./_normalize.js";
+import { normalizeRecords } from "./_normalize.js";
 import type { ParserRow } from "../core/types.js";
 
 /** Is `v` a plain object (not null, not an array)? */
@@ -20,5 +20,5 @@ export function parse_nhl_records(raw: any): ParserRow[] {
   if (!isPlainObject(raw)) return [];
   const rows = raw.data;
   if (!Array.isArray(rows) || rows.length === 0) return [];
-  return normalize(rows);
+  return normalizeRecords(rows);
 }

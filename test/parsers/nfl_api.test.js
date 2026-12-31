@@ -267,13 +267,10 @@ describe('parsers/nfl_api: parse_nfl_weekly_game_details (synthetic — no publi
 });
 
 describe('parsers/nfl_api: empty / malformed payloads (synthetic edge cases)', () => {
-  it('every parser returns [] for null; the keyed-list parsers also for {} / an empty list', () => {
-    const wraps = new Set(['parse_nfl_team', 'parse_nfl_weeks_by_date']);
+  it('every parser returns [] for null and for {} (sdv-py: {} is no row)', () => {
     for (const [name, fn] of Object.entries(NFL_API_PARSERS)) {
       fn(null).should.eql([], name);
-      // the two single-object parsers wrap {} into one empty row (documented
-      // wrap-the-object contract), every other parser gives []
-      fn({}).should.eql(wraps.has(name) ? [{}] : [], name);
+      fn({}).should.eql([], name);
     }
     parse_nfl_standings({ weeks: [] }).should.eql([]);
     parse_nfl_weekly_game_details([]).should.eql([]);

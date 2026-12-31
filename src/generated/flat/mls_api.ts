@@ -11,6 +11,7 @@ import type {
   MlsApiClubRow,
   MlsApiCompetitionSeasonsRow,
   MlsApiCompetitionsRow,
+  MlsApiContentSeasonRow,
   MlsApiContentSeasonsRow,
   MlsApiMatchTables,
   MlsApiMatchMatchInformationRow,
@@ -29,7 +30,9 @@ import type {
   MlsApiMatchEventsEventsRow,
   MlsApiSeasonMatchesRow,
   MlsApiSportapiClubPlayersRow,
+  MlsApiSportapiClubsBySportecIdsRow,
   MlsApiSportapiMatchRow,
+  MlsApiSportapiMatchesBySportecIdsRow,
   MlsApiStandingsTables,
   MlsApiStandingsTablesRow,
   MlsApiStandingsEntriesRow,
@@ -170,11 +173,11 @@ const CONTENT_SEASON_DEF: WrapperDef = {
  *
  * @param params.slug - `number | string` — the `{slug}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlsApiContentSeasonRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mls.mlsContentSeason({ slug: '…' });
  * @see https://js.sportsdataverse.org/docs/mls/reference/native#native-api--mls-web-api
  */
-export const mlsContentSeason: Wrapper<Row[], MlsContentSeasonParams> = (params: WrapperParams = {}) => callFlat(CONTENT_SEASON_DEF, params);
+export const mlsContentSeason: Wrapper<MlsApiContentSeasonRow[], MlsContentSeasonParams> = (params: WrapperParams = {}) => callFlat(CONTENT_SEASON_DEF, params);
 /** snake_case alias of {@link mlsContentSeason} (py/R parity). */
 export const mls_content_season = mlsContentSeason;
 
@@ -471,11 +474,11 @@ const SPORTAPI_CLUBS_BY_SPORTEC_IDS_DEF: WrapperDef = {
  *
  * @param params.ids - `number | string` — the `{ids}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlsApiSportapiClubsBySportecIdsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mls.mlsSportapiClubsBySportecIds({ ids: '…' });
  * @see https://js.sportsdataverse.org/docs/mls/reference/native#native-api--mls-web-api
  */
-export const mlsSportapiClubsBySportecIds: Wrapper<Row[], MlsSportapiClubsBySportecIdsParams> = (params: WrapperParams = {}) => callFlat(SPORTAPI_CLUBS_BY_SPORTEC_IDS_DEF, params);
+export const mlsSportapiClubsBySportecIds: Wrapper<MlsApiSportapiClubsBySportecIdsRow[], MlsSportapiClubsBySportecIdsParams> = (params: WrapperParams = {}) => callFlat(SPORTAPI_CLUBS_BY_SPORTEC_IDS_DEF, params);
 /** snake_case alias of {@link mlsSportapiClubsBySportecIds} (py/R parity). */
 export const mls_sportapi_clubs_by_sportec_ids = mlsSportapiClubsBySportecIds;
 
@@ -537,11 +540,11 @@ const SPORTAPI_MATCHES_BY_SPORTEC_IDS_DEF: WrapperDef = {
  *
  * @param params.ids - `number | string` — the `{ids}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlsApiSportapiMatchesBySportecIdsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mls.mlsSportapiMatchesBySportecIds({ ids: '…' });
  * @see https://js.sportsdataverse.org/docs/mls/reference/native#native-api--mls-web-api
  */
-export const mlsSportapiMatchesBySportecIds: Wrapper<Row[], MlsSportapiMatchesBySportecIdsParams> = (params: WrapperParams = {}) => callFlat(SPORTAPI_MATCHES_BY_SPORTEC_IDS_DEF, params);
+export const mlsSportapiMatchesBySportecIds: Wrapper<MlsApiSportapiMatchesBySportecIdsRow[], MlsSportapiMatchesBySportecIdsParams> = (params: WrapperParams = {}) => callFlat(SPORTAPI_MATCHES_BY_SPORTEC_IDS_DEF, params);
 /** snake_case alias of {@link mlsSportapiMatchesBySportecIds} (py/R parity). */
 export const mls_sportapi_matches_by_sportec_ids = mlsSportapiMatchesBySportecIds;
 

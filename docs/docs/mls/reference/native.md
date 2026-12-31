@@ -152,7 +152,7 @@ Flat (non-ESPN) wrappers for the official mlssoccer.com data APIs. Host: `https:
 | `fields_third_block_clubs` | integer | Number of clubs in the standings' third highlighted block. |
 | `fields_third_block_clubs_legend` | character | Legend for the standings' third highlighted block. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlsApiContentSeasonRow` (exported from the package root).
 
 ### Returns — `mls_content_seasons` / `mlsContentSeasons`
 
@@ -570,7 +570,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `crest_color_slug` | character | Asset slug for the full-color club crest. |
 | `ecal_widget_id` | character | Identifier of the eCal calendar-subscription widget. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlsApiSportapiClubsBySportecIdsRow` (exported from the package root).
 
 ### Returns — `mls_sportapi_match` / `mlsSportapiMatch`
 
@@ -741,7 +741,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `first_party_tickets_open_in_new_tab` | logical | MLS-operated ticketing link: whether the link opens in a new tab. |
 | `first_party_tickets_is_visible` | logical | MLS-operated ticketing link: whether the link is shown. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlsApiSportapiMatchesBySportecIdsRow` (exported from the package root).
 
 ### Returns — `mls_standings` / `mlsStandings`
 

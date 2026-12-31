@@ -1,0 +1,35 @@
+{
+  "return_summary": [
+    {
+      "declined_penalties": 0,
+      "draft_season": 2017,
+      "eligible_season": 2017,
+      "franchise_id": 7,
+      "grades_punt_return": 62.7,
+      "grades_return": 62,
+      "jersey_number": "11",
+      "kickoff_attempts": 0,
+      "kickoff_fair_catches": 0,
+      "kickoff_long": 0,
+      "kickoff_muffed_returns": 0,
+      "kickoff_touchdowns": 0,
+      "kickoff_yards": 0,
+      "kickoff_ypa": null,
+      "penalties": 0,
+      "player": "Trent Taylor",
+      "player_game_count": 1,
+      "player_id": 11932,
+      "position": "WR",
+      "punt_attempts": 5,
+      "punt_fair_catches": 1,
+      "punt_long": 10,
+      "punt_muffed_returns": 0,
+      "punt_touchdowns": 0,
+      "punt_yards": 31,
+      "punt_ypa": 6.2,
+      "team": "CIN",
+      "team_name": "CIN",
+      "total_attempts": 5
+    }
+  ]
+}

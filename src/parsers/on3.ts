@@ -11,6 +11,7 @@
 // (sdv-py's other two on3 parsers belong to the deprecated `_next/data` scrape
 // shims, which are not ported.)
 
+import { withoutEmptyRecords } from "./_normalize.js";
 import { isPlainObject, rowsToFrame, type Row } from "./_frames.js";
 
 /** Parse an On3 RDB payload into one row per record. */
@@ -20,5 +21,5 @@ export function parse_on3_rdb(raw: any): Row[] {
   else if (isPlainObject(raw)) {
     rows = Array.isArray(raw.list) ? raw.list : Object.keys(raw).length ? [raw] : [];
   }
-  return rowsToFrame(rows);
+  return rowsToFrame(withoutEmptyRecords(rows));
 }

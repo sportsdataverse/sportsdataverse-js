@@ -10,6 +10,7 @@ sidebar_position: 50
 - **`load_cfb_pbp`: `yds_penalty` is a number, not text** — The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`. ([changelog](/CHANGELOG#load_cfb_pbp-yds_penalty-is-a-number-not-text))
 - **Six columns of three loader row types are retyped** — TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`. ([changelog](/CHANGELOG#six-columns-of-three-loader-row-types-are-retyped))
 - **Two college play-by-play row types lose seven columns** — TypeScript only. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`, which the published files do not carry. ([changelog](/CHANGELOG#two-college-play-by-play-row-types-lose-seven-columns))
+- **Two college football loader row types change seven columns** — TypeScript only. `LoadCfbPlayerBoxRow` no longer lists `stat_1` to `stat_5`; in `LoadCfbPbpRRow`, `pass_breakup_player` is text and `pass_breakup_stat` a number (both were `boolean`). ([changelog](/CHANGELOG#two-college-football-loader-row-types-change-seven-columns))
 
 :::
 
@@ -23,7 +24,7 @@ sidebar_position: 50
 
 # `sdv.cfb` — dataset loaders
 
-104 loaders reading the published sportsdataverse-data releases / sportsdataverse raw data (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+105 loaders reading the published sportsdataverse-data releases / sportsdataverse raw data (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -101,6 +102,7 @@ sidebar_position: 50
 | [`loadNcaaMfbSchedule`](#loadncaamfbschedule) | [ncaa_mfb_schedule](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_schedule) | 2013+ |
 | [`loadNcaaMfbRosters`](#loadncaamfbrosters) | [ncaa_mfb_rosters](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_rosters) | 2013+ |
 | [`loadNcaaMfbTeams`](#loadncaamfbteams) | [ncaa_mfb_teams](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_teams) | 2013+ |
+| [`loadNcaaMfbPlayerCrosswalk`](#loadncaamfbplayercrosswalk) | [ncaa_mfb_player_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_crosswalk) | 2013+ |
 | [`loadNcaaMfbTeamStats`](#loadncaamfbteamstats) | [ncaa_mfb_team_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_team_stats) | 2013+ |
 | [`loadNcaaMfbPlayerStats`](#loadncaamfbplayerstats) | [ncaa_mfb_player_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_stats) | 2013+ |
 | [`loadNcaaMfbPlayerDefense`](#loadncaamfbplayerdefense) | [ncaa_mfb_player_defense](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_defense) | 2013+ |
@@ -132,7 +134,7 @@ sidebar_position: 50
 | [`loadCfbAdvTeamUsage`](#loadcfbadvteamusage) | [espn_cfb_adv_team_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_team_usage) | 2004+ |
 | [`loadCfbPaperIndexGames`](#loadcfbpaperindexgames) | [cfb_paper_index_games](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_paper_index_games) | 2004+ |
 | [`loadCfbMatchupFeatures`](#loadcfbmatchupfeatures) | [cfb_matchup_features](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_features) | 2014+ |
-| [`loadCfbMatchupLine`](#loadcfbmatchupline) | [cfb_matchup_line](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_line) | 2015+ |
+| [`loadCfbMatchupLine`](#loadcfbmatchupline) | [cfb_matchup_line](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_line) | 2004+ |
 | [`loadCfbCoaches`](#loadcfbcoaches) | [espn_cfb_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_coaches) | 2026+ |
 | [`loadCfbFutures`](#loadcfbfutures) | [espn_cfb_futures](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_futures) | 2026+ |
 | [`loadCfbEventOdds`](#loadcfbeventodds) | [espn_cfb_event_odds](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_event_odds) | 2026+ |
@@ -1669,11 +1671,6 @@ const rows = await sdv.cfb.loadCfbPlayerBox({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `stat_1` | `string` | First value of ESPN's raw athlete stats array, written only when the category's key list does not line up with the stats list; on those rows the named per-category columns are all null. |
-| `stat_2` | `string` | Second value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. |
-| `stat_3` | `string` | Third value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. |
-| `stat_4` | `string` | Fourth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. |
-| `stat_5` | `string` | Fifth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. |
 | `category` | `string` | ESPN box-score category of the row, such as passing, rushing, receiving, defensive or fumbles. Columns of other categories are null. |
 | `athlete_id` | `string` | ESPN athlete id. |
 | `athlete_name` | `string` | Full name of the player. |
@@ -2865,7 +2862,7 @@ const rows = await sdv.cfb.loadCfbPassing({ seasons: 2024 });
 | `yards` | `number` | Total passing yards for the season. |
 | `success` | `number` | Success rate over the passer's dropbacks (completions, incompletions, sacks and interceptions), like EPAplay. A sack keeps its own success value; an interception is never a success. |
 | `comp` | `number` | Completed passes. |
-| `att` | `number` | Pass attempts thrown. |
+| `att` | `number` | Completions plus incompletions; interceptions (pass_int) and sacks (sacked) are counted apart. |
 | `comppct` | `number` | Completion percentage. |
 | `passing_td` | `number` | Passing touchdowns. |
 | `playsgame` | `number` | Plays per game. |
@@ -2880,6 +2877,7 @@ const rows = await sdv.cfb.loadCfbPassing({ seasons: 2024 });
 | `detmer` | `number` | Detmer rating -- the composite passing-efficiency measure this pipeline publishes, named for the college passing-efficiency tradition. |
 | `detmergame` | `number` | Detmer rating expressed per game. |
 | `dropbacks` | `number` | Dropbacks taken by the passer. |
+| `yards_per_att` | `number` | Passing yards per throw: yards / (att + pass_int), since att leaves interceptions out. Sacks do not count as throws. Null for a passer with no throw (162 of 11,723 player-seasons, 2004-2026). |
 | `sack_adj_yards` | `number` | Passing yards adjusted for sack yardage lost. |
 | `yardsdropback` | `number` | Yards per dropback. |
 | `dispersion_games` | `number \| bigint` | Games with at least one dropback by the passer: the sample the dispersion columns (EPAplay_sd, EPAplay_p10, EPAplay_p90, boom_rate, bust_rate) are computed over. Those five are null below 3 games. |
@@ -3048,6 +3046,7 @@ const rows = await sdv.cfb.loadCfbReceiving({ seasons: 2024 });
 | `yardsplay` | `number` | Yards per target. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. |
 | `yardsgame` | `number` | Yards per game. |
 | `catchpct` | `number` | Catch rate on a 0-to-1 scale, receptions divided by targets for the season. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. |
+| `yards_per_catch` | `number` | Receiving yards per catch: yards / comp. Null for a player with targets and no catch (2,621 of 45,547 player-seasons, 2004-2026). Unlike yardsplay it does not use targets, so 2021-2024 have it too. |
 | `dispersion_games` | `number \| bigint` | Games with at least one target by the receiver: the sample the dispersion columns (EPAplay_sd, EPAplay_p10, EPAplay_p90, boom_rate, bust_rate) are computed over. Those five are null below 3 games. |
 | `EPAplay_sd` | `number` | Population standard deviation (ddof=0) of the receiver's per-game EPA per play (a game's EPA summed over the receiver's targets, divided by those targets), across dispersion_games. Null when dispersion_games is below 3. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. |
 | `EPAplay_p10` | `number` | 10th percentile (the floor) of the receiver's per-game EPA per play (a game's EPA summed over the receiver's targets, divided by those targets), across dispersion_games; linear interpolation (R type 7). Null when dispersion_games is below 3. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. |
@@ -8161,8 +8160,8 @@ const rows = await sdv.cfb.loadCfbPbpR({ seasons: 2024, columns: ['game_id', 'pl
 | `sack_taken_player` | `string` | Name of the QB charged with taking the sack. |
 | `sack_taken_stat` | `number` | Sack-taken stat value reported by CFBD (typically 1 per sack taken). |
 | `pass_breakup_player_id` | `string \| number` | CFBD athlete_id of the defender credited with the pass breakup (PBU). |
-| `pass_breakup_player` | `boolean` | Name of the defender credited with the pass breakup (PBU). |
-| `pass_breakup_stat` | `boolean` | Pass breakup (PBU) stat value reported by CFBD (typically 1 per PBU). |
+| `pass_breakup_player` | `string` | Name of the defender credited with the pass breakup (PBU). |
+| `pass_breakup_stat` | `number` | Pass breakup (PBU) stat value reported by CFBD (typically 1 per PBU). |
 | `field_goal_attempt_player_id` | `string` | CFBD athlete_id of the kicker attempting the field goal. |
 | `field_goal_attempt_player` | `string` | Name of the kicker attempting the field goal. |
 | `field_goal_attempt_stat` | `number` | Field goal attempt distance in yards reported by CFBD. |
@@ -8615,6 +8614,45 @@ const rows = await sdv.cfb.loadNcaaMfbTeams({ seasons: 2024 });
 | `academic_year` | `number` | Academic year the team record covers (the ENDING year of the fall/spring split) -- distinct from `season`, which is the STARTING year. |
 | `division` | `number` | stats.ncaa.org division code, 11 = FBS and 12 = FCS; not a conference division (the table has no conference column). |
 | `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
+
+## `loadNcaaMfbPlayerCrosswalk`
+
+Release: [ncaa_mfb_player_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_crosswalk) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mfb_player_crosswalk/ncaa_mfb_player_crosswalk_{season}.parquet`
+
+:::caution[Coverage]
+One row per player on a stats.ncaa.org roster. A player no ESPN roster has keeps an empty espn_athlete_id, and unmatched_reason says why.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2013) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.cfb.loadNcaaMfbPlayerCrosswalk({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.cfb.load_ncaa_mfb_player_crosswalk(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaMfbPlayerCrosswalkRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `ncaa_team_id` | `string` | stats.ncaa.org team id, issued per season like the player's. |
+| `team_name` | `string` | School name as stats.ncaa.org lists it. |
+| `ncaa_player_id` | `string` | stats.ncaa.org player id. It is issued per season, so a player's id changes from year to year. |
+| `player_name` | `string` | Name on the stats.ncaa.org roster. |
+| `jersey` | `string` | Jersey number on the stats.ncaa.org roster. |
+| `position` | `string` | Position on the stats.ncaa.org roster. |
+| `espn_team_id` | `string` | ESPN id of the player's school. |
+| `espn_athlete_id` | `string` | ESPN athlete id of the same player; empty when none was found (see `unmatched_reason`). |
+| `match_method` | `string` | How the two rosters were matched: `name_jersey` (name and number), `name`, `last_jersey` (surname and number) or `jaro_winkler` (a close spelling); empty without a match. |
+| `unmatched_reason` | `string` | Why there is no ESPN id: `no_espn_players` (ESPN's game rosters have no players for the school that season), `no_candidate`, `ambiguous` (several players fit) or `no_espn_team`; empty with a match. |
+| `season` | `number \| bigint` | Season as a 4-digit starting year (integer). |
 
 ## `loadNcaaMfbTeamStats`
 
@@ -9466,6 +9504,8 @@ const rows = await sdv.cfb.loadCfbAdvPlayerUsage({ seasons: 2026 });
 | `rz_targets` | `number \| bigint` | The player's targets in this game snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | The player's touches (rushes plus receptions) in this game snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | The player's red-zone rushes and targets in this game that scored an offensive touchdown. |
+| `air_yards` | `number` | Air yards summed over the player's targets in this game that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. 0 when no target carries one: the play text names the spot in nearly every game of 2026 and in 411 of 956 in 2025, and in almost none before. |
+| `air_yards_targets` | `number \| bigint` | The player's targets in this game that carry air yards -- the denominator of adot. 0 in nearly every game before 2025, where the play text names no spot. |
 | `so_rushes` | `number \| bigint` | The player's rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone). |
 | `so_targets` | `number \| bigint` | The player's targets in this game snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | The player's touches (rushes plus receptions) in this game snapped in scoring-opportunity territory. |
@@ -9479,6 +9519,7 @@ const rows = await sdv.cfb.loadCfbAdvPlayerUsage({ seasons: 2026 });
 | `epa_per_opportunity` | `number` | epa / opportunities for this game. |
 | `epa_per_rush` | `number` | rush_epa / rushes for this game; null when there was no rush. |
 | `epa_per_target` | `number` | target_epa / targets for this game; null when there was no target. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets for this game; null when no target carries air yards, which is nearly every row before 2025. |
 | `rz_touchdown_rate` | `number` | rz_touchdowns / rz_touches for this game; null when there was no red-zone touch. |
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities for this game; null when there was no third-down play. |
@@ -9486,12 +9527,16 @@ const rows = await sdv.cfb.loadCfbAdvPlayerUsage({ seasons: 2026 });
 | `team_targets` | `number \| bigint` | The offense's targets in this game on every standing scrimmage play, whether or not a receiver was named -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The offense's first downs created on standing scrimmage plays in this game -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The offense's rushes plus completions in this game -- the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The offense's rushes plus completions snapped in the red zone in this game (20 or fewer yards to the end zone), whether or not a player was named -- the denominator of rz_touch_share. |
+| `team_rz_targets` | `number \| bigint` | The offense's targets snapped in the red zone in this game, whether or not a receiver was named -- the denominator of rz_target_share. |
 | `target_share` | `number` | targets / team_targets: the player's share of the offense's targets in this game. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the player's share of the offense's first downs in this game. |
 | `touch_share` | `number` | touches / team_touches: the player's share of the offense's touches in this game. |
-| `player_id` | `string` | ESPN athlete id of the rusher or receiver (Int64); null when the play-by-play named him without an id (138 of 21,428 rows in 2026, several of them team names such as "TCU"). One 2026 row carries id -5866 named "TEAM". |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches: the player's share of the offense's red-zone touches in this game; null when the offense had none. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets: the player's share of the offense's red-zone targets in this game; null when the offense had none. |
+| `player_id` | `string` | ESPN athlete id of the rusher or receiver (Int64); null when the play-by-play named him without an id (140 of 21,977 rows in 2026, several of them team names such as "TCU"). One 2026 row carries id -5866 named "TEAM". |
 | `player_name` | `string` | Rusher or receiver name as carried on the plays (rusher_player_name / receiver_player_name), the first non-null spelling in the game; can be abbreviated ("C.Kouemi") or a team name. Null on one 2026 row. |
-| `position_group` | `string` | Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group), from the ESPN position id on the play participants or, failing that, the game roster; null when neither lists the player (296 of 21,428 rows in 2026). |
+| `position_group` | `string` | Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group), from the ESPN position id on the play participants or, failing that, the game roster; null when neither lists the player (297 of 21,977 rows in 2026). |
 | `game_id` | `string` | ESPN game id of the game the row covers (Int64), stamped on every row by the producer. |
 | `season` | `number \| bigint` | Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. |
 | `week` | `number \| bigint` | ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. |
@@ -9586,6 +9631,8 @@ const rows = await sdv.cfb.loadCfbAdvPositionGroupUsage({ seasons: 2026 });
 | `rz_targets` | `number \| bigint` | The group's targets in this game snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | The group's touches (rushes plus receptions) in this game snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | The group's red-zone rushes and targets in this game that scored an offensive touchdown. |
+| `air_yards` | `number` | Air yards summed over the position group's targets in this game that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. 0 when no target carries one: the play text names the spot in nearly every game of 2026 and in 411 of 956 in 2025, and in almost none before. |
+| `air_yards_targets` | `number \| bigint` | The position group's targets in this game that carry air yards -- the denominator of adot. 0 in nearly every game before 2025, where the play text names no spot. |
 | `so_rushes` | `number \| bigint` | The group's rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone). |
 | `so_targets` | `number \| bigint` | The group's targets in this game snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | The group's touches (rushes plus receptions) in this game snapped in scoring-opportunity territory. |
@@ -9599,6 +9646,7 @@ const rows = await sdv.cfb.loadCfbAdvPositionGroupUsage({ seasons: 2026 });
 | `epa_per_opportunity` | `number` | epa / opportunities for this game. |
 | `epa_per_rush` | `number` | rush_epa / rushes for this game; null when there was no rush. |
 | `epa_per_target` | `number` | target_epa / targets for this game; null when there was no target. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets for this game; null when no target carries air yards, which is nearly every row before 2025. |
 | `rz_touchdown_rate` | `number` | rz_touchdowns / rz_touches for this game; null when there was no red-zone touch. |
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities for this game; null when there was no third-down play. |
@@ -9606,9 +9654,13 @@ const rows = await sdv.cfb.loadCfbAdvPositionGroupUsage({ seasons: 2026 });
 | `team_targets` | `number \| bigint` | The offense's targets in this game on every standing scrimmage play, whether or not a receiver was named -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The offense's first downs created on standing scrimmage plays in this game -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The offense's rushes plus completions in this game -- the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The offense's rushes plus completions snapped in the red zone in this game (20 or fewer yards to the end zone), whether or not a player was named -- the denominator of rz_touch_share. |
+| `team_rz_targets` | `number \| bigint` | The offense's targets snapped in the red zone in this game, whether or not a receiver was named -- the denominator of rz_target_share. |
 | `target_share` | `number` | targets / team_targets: the group's share of the offense's targets in this game (the team total counts every target, so group shares sum to at most 1). |
 | `first_down_share` | `number` | first_downs / team_first_downs: the group's share of the offense's first downs in this game. |
 | `touch_share` | `number` | touches / team_touches: the group's share of the offense's touches in this game. |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches: the position group's share of the offense's red-zone touches in this game; null when the offense had none. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets: the position group's share of the offense's red-zone targets in this game; null when the offense had none. |
 | `game_id` | `string` | ESPN game id of the game the row covers (Int64), stamped on every row by the producer. |
 | `season` | `number \| bigint` | Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. |
 | `week` | `number \| bigint` | ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. |
@@ -9958,6 +10010,7 @@ const rows = await sdv.cfb.loadCfbAdvTeamUsage({ seasons: 2026 });
 | `rushes` | `number \| bigint` | Of those plays, the rushes (rush flag). |
 | `targets` | `number \| bigint` | Of those plays, the pass targets (target flag), whether or not a receiver was named. |
 | `completions` | `number \| bigint` | Of those plays, the completed passes (completion flag). |
+| `touches` | `number \| bigint` | The offense's rushes plus completions in this game on standing scrimmage plays, a play flagged as both counting once -- team_touches on the game's player rows. |
 | `first_downs` | `number \| bigint` | Of those plays, the ones that created a first down (first_down_created); a touchdown is one only past the line to gain. |
 | `touchdowns` | `number \| bigint` | Offensive touchdowns scored on those plays (a defensive return score is excluded). |
 | `explosive_plays` | `number \| bigint` | Of those plays, the ones flagged EPA_explosive on the play-by-play. |
@@ -9966,24 +10019,26 @@ const rows = await sdv.cfb.loadCfbAdvTeamUsage({ seasons: 2026 });
 | `third_down_opportunities` | `number \| bigint` | Third-down standing scrimmage plays with a known yards to go in this game. |
 | `third_down_conversions` | `number \| bigint` | Of those third downs, the ones converted (a first down or an offensive touchdown). |
 | `third_down_expected` | `number` | Expected conversions on those third downs: sdv-py's bundled CFB third-down curve (conversion rate by yards to go, clipped to 1-25) summed over them; null when the team had no third down or no curve was loaded. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. |
-| `rz_plays` | `number \| bigint` | Standing scrimmage plays the offense snapped in the red zone (rz_play: 20 or fewer yards to the end zone) in this game; every rz_* column is null when it ran none (75 of 1,846 team-games in 2026). |
+| `rz_plays` | `number \| bigint` | Standing scrimmage plays the offense snapped in the red zone (rz_play: 20 or fewer yards to the end zone) in this game; every rz_* column except rz_touches is null when it ran none (75 of 1,896 team-games in 2026). |
 | `rz_successes` | `number \| bigint` | Red-zone plays flagged EPA_success. |
 | `rz_epa` | `number` | Play EPA summed over the red-zone plays. |
 | `rz_touchdowns` | `number \| bigint` | Red-zone plays that scored an offensive touchdown. |
 | `rz_targets` | `number \| bigint` | Red-zone plays that were pass targets. |
 | `rz_rushes` | `number \| bigint` | Red-zone plays that were rushes. |
+| `rz_touches` | `number \| bigint` | The offense's rushes plus completions snapped in the red zone in this game -- team_rz_touches on the game's player rows; 0 when it ran no red-zone play. |
 | `rz_trips` | `number \| bigint` | Drives with at least one standing scrimmage play in the red zone. |
 | `rz_points` | `number` | Drive points summed over the red-zone trips: 7 for a drive whose drive.result is TD, 3 for FG, else 0. |
 | `rz_touchdown_rate` | `number` | rz_touchdowns / rz_trips: red-zone touchdowns per trip. |
 | `rz_points_per_trip` | `number` | rz_points / rz_trips. |
 | `rz_success_rate` | `number` | rz_successes / rz_plays. |
 | `rz_epa_per_play` | `number` | Red-zone EPA per play in this game, rz_epa / rz_plays; null when the offense ran no red-zone play. |
-| `so_plays` | `number \| bigint` | Standing scrimmage plays the offense snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone) in this game; every so_* column is null when it ran none (11 of 1,846 team-games in 2026). |
+| `so_plays` | `number \| bigint` | Standing scrimmage plays the offense snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone) in this game; every so_* column except so_touches is null when it ran none (11 of 1,896 team-games in 2026). |
 | `so_successes` | `number \| bigint` | Scoring-opportunity plays flagged EPA_success. |
 | `so_epa` | `number` | Play EPA summed over the scoring-opportunity plays. |
 | `so_touchdowns` | `number \| bigint` | Scoring-opportunity plays that scored an offensive touchdown. |
 | `so_targets` | `number \| bigint` | Scoring-opportunity plays that were pass targets. |
 | `so_rushes` | `number \| bigint` | Scoring-opportunity plays that were rushes. |
+| `so_touches` | `number \| bigint` | The offense's rushes plus completions snapped in scoring-opportunity territory in this game (scoring_opp: 40 or fewer yards to the end zone); 0 when it ran no play there. |
 | `so_trips` | `number \| bigint` | Drives with at least one standing scrimmage play in scoring-opportunity territory. |
 | `so_points` | `number` | Drive points summed over the scoring-opportunity trips: 7 for a drive whose drive.result is TD, 3 for FG, else 0. |
 | `so_touchdown_rate` | `number` | so_touchdowns / so_trips: scoring-opportunity touchdowns per trip. |
@@ -10122,12 +10177,12 @@ const rows = await sdv.cfb.loadCfbMatchupFeatures({ seasons: 2025 });
 Release: [cfb_matchup_line](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_line) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_line/cfb_matchup_line_{season}.parquet`
 
 :::caution[Coverage]
-One row per game between two FBS teams, wide: both teams' form before the game (the load_cfb_matchup_features blocks), last season's full-season figures (prev_), coaches, talent and returning production, pace, betting lines, weather, venue and opponent Elo. Bowl games are left out, College Football Playoff games kept. Two cautions for a pregame model: the quarterback columns name the season's actual main quarterback, known only afterwards, and team and venue details are the current ones for each school. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale. Published 2015-2026.
+One row per game between two FBS teams, wide: both teams' form before the game (the load_cfb_matchup_features blocks), last season's full-season figures (prev_), coaches, talent and returning production, pace, betting lines, weather, venue and opponent Elo. Bowl games are left out, College Football Playoff games kept. Two cautions for a pregame model: the quarterback columns name the season's actual main quarterback, known only afterwards, and team and venue details are the current ones for each school. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale. Published 2004-2026; 2004 has no season before it, so its prev_ columns are null.
 :::
 
 | option | type | required | description |
 |---|---|---|---|
-| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2015) |
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2004) |
 | `columns` | `string[]` | no | read only these columns |
 | `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
 | `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |

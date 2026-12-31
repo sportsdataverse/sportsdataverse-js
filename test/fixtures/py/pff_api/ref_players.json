@@ -1,0 +1,42 @@
+{
+  "players": [
+    {
+      "college": "LSU Tigers",
+      "current_class": null,
+      "current_eligible_year": 2020,
+      "dob": "1996-12-10",
+      "draft": {
+        "round": 1,
+        "season": 2020,
+        "selection": 1,
+        "team": {
+          "abbreviation": "CIN",
+          "city": "Cincinnati",
+          "id": 7,
+          "nickname": "Bengals",
+          "primary_color": "#fb4f14",
+          "secondary_color": "#000000",
+          "slug": "cincinnati-bengals"
+        },
+        "type": "AD"
+      },
+      "first_name": "Joe",
+      "height": 604,
+      "id": 28022,
+      "jersey_number": "9",
+      "last_name": "Burrow",
+      "position": "QB",
+      "speed": null,
+      "team": {
+        "abbreviation": "CIN",
+        "city": "Cincinnati",
+        "id": 7,
+        "nickname": "Bengals",
+        "primary_color": "#fb4f14",
+        "secondary_color": "#000000",
+        "slug": "cincinnati-bengals"
+      },
+      "weight": 215
+    }
+  ]
+}

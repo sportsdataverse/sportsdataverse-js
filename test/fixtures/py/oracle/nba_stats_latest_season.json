@@ -1,5 +1,5 @@
 {
- "_provenance": "sportsdataverse-py@4a8bc29cd5ca9ee38d16bfec758a5428505e203d nba_stats_runtime._latest_season; tools/parity/season_oracle.py",
+ "_provenance": "sportsdataverse-py@b388f4e6089851333772a596040aade81434f306 nba_stats_runtime._latest_season; tools/parity/season_oracle.py",
  "years": [
   1999,
   2008,

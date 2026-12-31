@@ -16,7 +16,7 @@
 //   - keys are snake-cased with py's `underscore`; empty input returns `[]`.
 
 import { idColumnsToStrings } from "../core/int64.js";
-import { isPlainObject, underscore } from "./_normalize.js";
+import { isPlainObject, objectRows, underscore } from "./_normalize.js";
 import { MULTI_TABLE_SECTIONS, sectionError } from "./_frames.js";
 
 import type { ParserRow as Row } from "../core/types.js";
@@ -206,14 +206,30 @@ export function parse_pff_report(raw: any, section?: string): Row[] | Tables {
   let tables: Tables = {};
   if (!Array.isArray(all)) tables = all;
   else if (isPlainObject(raw)) {
-    const keys = Object.keys(envelope(raw));
-    if (keys.length === 1 && Array.isArray(raw[keys[0]])) tables = { [keys[0]]: all };
+    const env = envelope(raw);
+    const keys = Object.keys(env);
+    if (keys.length === 1 && reportRows(env[keys[0]])) tables = { [keys[0]]: all };
   }
   if (!Object.keys(tables).length) return [];
   if (!has(tables, section)) {
     throw sectionError("parse_pff_report", section, Object.keys(tables), MULTI_TABLE_SECTIONS.parse_pff_report.default);
   }
   return tables[section];
+}
+
+/** The rows of one report value (sdv-py `_report_value`), or null when it is not a report table. */
+function reportRows(val: unknown): unknown[] | null {
+  if (Array.isArray(val)) return val;
+  if (!isPlainObject(val)) return null;
+  // player rushing direction: {player_id, directions: [rows]}
+  if (Array.isArray(val.directions)) return val.directions;
+  // player snaps summary: {season, snap_counts: {type: n}}, one row
+  if (isPlainObject(val.snap_counts)) {
+    const { snap_counts, ...row } = val;
+    for (const [type, n] of Object.entries(snap_counts)) row[`snap_counts_${type}`] = n;
+    return [row];
+  }
+  return null;
 }
 
 /** `parse_pff_report`'s default result (no `section`). */
@@ -224,9 +240,9 @@ function reportTables(raw: any): Row[] | Tables {
   if (keys.length === 1) {
     const val = env[keys[0]];
     if (isMatrix(val)) return parse_pff_matrix(env);
-    if (Array.isArray(val)) return frame(val);
-    // a single non-list, non-matrix dict (a player-detail envelope routed here)
-    return [];
+    // null: a player-detail envelope routed here, which parse_pff_player_detail reads
+    const rows = reportRows(val);
+    return rows ? frame(rows) : [];
   }
   // multi-key singleton (teams -> {franchise_groups, games, teams})
   const out: Tables = {};
@@ -304,9 +320,9 @@ function inferredKind(values: any[]): "int" | "float" | "bool" | "str" | "null" 
 export function parse_pff_v2_table(raw: any, section?: string): Row[] {
   const table = fixedSection("parse_pff_v2_table", section);
   const body = isPlainObject(raw) ? raw : {};
-  const declared = ((body[V2_TABLES[table] ?? `${table}Columns`] as any[]) || []).filter(
-    (c) => isPlainObject(c) && c.key
-  );
+  // A column that is not an object, or has no text key, is a table this parser does not know.
+  const declared = objectRows(body[V2_TABLES[table]]);
+  if (!declared?.every((c) => typeof c.key === "string" && c.key)) return [];
   const schema = new Map<string, string>();
   for (const c of declared) {
     const name = underscore(String(c.key));
@@ -314,7 +330,7 @@ export function parse_pff_v2_table(raw: any, section?: string): Row[] {
     // sdv-py's own /v2 id cast (a faithful port, narrower than isIdColumn); idColumnsToStrings runs on the output.
     schema.set(name, name === "id" || name.endsWith("_id") ? "integer" : type);
   }
-  const rows = ((body[table] as any[]) || []).filter(isPlainObject);
+  const rows = (objectRows(body[table]) ?? []).filter((r) => Object.keys(r).length);
   if (!rows.length) return [];
   const norm = rows.map((r) => {
     const o: Row = {};

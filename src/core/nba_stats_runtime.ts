@@ -9,7 +9,7 @@
 // timeout, blank body or bare `{}` into an empty result: those throw.
 
 import { registerFamilyDefaults, DEFAULT_RETRY_STATUSES } from "./config.js";
-import { AssetFetchError, TransportUnavailableError } from "./errors.js";
+import { AssetFetchError, InvalidParameterError, TransportUnavailableError } from "./errors.js";
 import { checkJsonData, request } from "./request.js";
 import { createImpersonatingTransport, mergeHeaders, type Transport } from "./transport.js";
 
@@ -64,12 +64,46 @@ for (const family of ["nba_stats", "wnba_stats"]) {
   registerFamilyDefaults(family, { transport: createNbaStatsTransport(), retryStatuses: RETRY_STATUSES });
 }
 
+/** An error about the caller's `GameID`; raised before any request, so its url carries no query. */
+const badGameId = (what: string, url: string): InvalidParameterError =>
+  new InvalidParameterError(`GameID ${what}`, { url: url.split("?")[0] });
+
+/**
+ * A game id as the ten digits the API takes (sdv-py `_normalize_game_id`): `22300001` and the
+ * whole-number export `"22300001.0"` are `"0022300001"`. A blank one is sent blank: on the season
+ * endpoints that can be narrowed to one game (`leaguegamefinder`, …) it means "every game".
+ */
+function normalizeGameId(value: unknown, url: string): string {
+  if (value === "") return "";
+  const digits = /^([0-9]{1,10})(?:\.0+)?$/.exec(String(value).trim())?.[1];
+  if (!digits) throw badGameId("must be an integer of up to ten digits", url);
+  return digits.padStart(10, "0");
+}
+
+/** Normalize a `GameID` in the URL's own query, leaving every other field as written (sdv-py `_query_game_id`). */
+function normalizeQueryGameId(url: string, supplied: boolean): string {
+  const at = url.indexOf("?");
+  if (at < 0) return url;
+  const fields = url
+    .slice(at + 1)
+    .split("&")
+    .map((field) => {
+      const [[name, value] = ["", ""]] = new URLSearchParams(field);
+      if (name !== "GameID") return field;
+      if (supplied) throw badGameId("must appear only once", url);
+      supplied = true;
+      return `GameID=${normalizeGameId(value, url)}`;
+    });
+  return `${url.slice(0, at)}?${fields.join("&")}`;
+}
+
 /**
  * GET a stats.nba.com / stats.wnba.com endpoint and return the parsed JSON.
  * Signature matches `core/client.ts` `get` (slots into GETTER_OVERRIDES).
  * Params are sorted alphabetically (nba_api: "for some reason this matters for some
- * requests") and `GameID` is zero-padded to 10.
+ * requests") and `GameID` is zero-padded to 10, in `params` or in the URL's own query.
  *
+ * @throws InvalidParameterError when `GameID` is not an integer of up to ten digits, or is given twice.
  * @throws NoDataError on 404; AssetFetchError on any failed fetch AND on a 200 whose
  *   body is blank, undecodable or a bare `{}` (sdv-py's transient-throttle shape), so
  *   a throttled reply is never mistaken for "no data".
@@ -80,7 +114,8 @@ export async function nbaStatsGet(
 ): Promise<any> {
   const clean: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(config.params ?? {})) if (v !== undefined && v !== null) clean[k] = v;
-  if ("GameID" in clean) clean.GameID = String(clean.GameID).padStart(10, "0");
+  if ("GameID" in clean) clean.GameID = normalizeGameId(clean.GameID, url);
+  url = normalizeQueryGameId(url, "GameID" in clean);
   const query = Object.fromEntries(Object.entries(clean).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
   const data = await request(config.family, {
     method: "GET",

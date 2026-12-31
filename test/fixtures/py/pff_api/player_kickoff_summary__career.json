@@ -1,0 +1,102 @@
+{
+  "kicking_summary": {
+    "career": {
+      "attempts": 20,
+      "attempts_with_hangtime": 19,
+      "average_distance": 69.9,
+      "average_hangtime": 3.96,
+      "average_starting_field_position": 25.7,
+      "average_yards_per_return": 22,
+      "fair_catches": 0,
+      "kicked_yards": 1398,
+      "kicks_returned": 7,
+      "onside_kicks": 0,
+      "percent_returned": 35,
+      "player_id": 82583,
+      "return_yards": 154,
+      "total_hangtime": 75.3,
+      "touchbacks": 13
+    },
+    "seasons": [
+      {
+        "attempts": 4,
+        "attempts_with_hangtime": 4,
+        "average_distance": 63.5,
+        "average_hangtime": 3.58,
+        "average_starting_field_position": 27.8,
+        "average_yards_per_return": 26.3,
+        "fair_catches": 0,
+        "franchise_id": [
+          7
+        ],
+        "grades_kickoff_kicker": 60,
+        "kicked_yards": 254,
+        "kicks_returned": 4,
+        "onside_kicks": 0,
+        "percent_returned": 100,
+        "return_yards": 105,
+        "season": 2025,
+        "season_id": 2025,
+        "total_hangtime": 14.3,
+        "touchbacks": 0
+      },
+      {
+        "attempts": 3,
+        "attempts_with_hangtime": 3,
+        "average_distance": 69.7,
+        "average_hangtime": 4.25,
+        "average_starting_field_position": 30,
+        "average_yards_per_return": 27,
+        "fair_catches": 0,
+        "franchise_id": [
+          7
+        ],
+        "grades_kickoff_kicker": 60,
+        "kicked_yards": 209,
+        "kicks_returned": 1,
+        "onside_kicks": 0,
+        "percent_returned": 33.3,
+        "return_yards": 27,
+        "season": 2024,
+        "season_id": 2024,
+        "total_hangtime": 12.75,
+        "touchbacks": 2
+      },
+      {
+        "attempts": 2,
+        "attempts_with_hangtime": 2,
+        "average_distance": 73.5,
+        "average_hangtime": 4.16,
+        "average_starting_field_position": 25,
+        "average_yards_per_return": null,
+        "fair_catches": 0,
+        "franchise_id": [
+          7
+        ],
+        "grades_kickoff_kicker": 60,
+        "kicked_yards": 147,
+        "kicks_returned": 0,
+        "onside_kicks": 0,
+        "percent_returned": 0,
+        "return_yards": 0,
+        "season": 2023,
+        "season_id": 2023,
+        "total_hangtime": 8.31,
+        "touchbacks": 2
+      }
+    ],
+    "subject": {
+      "eligible": "kickoffs",
+      "grade_keys": [
+        "kickoff_kicker"
+      ],
+      "league_id": 1,
+      "player_id": 82583,
+      "roster": "special",
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    }
+  }
+}

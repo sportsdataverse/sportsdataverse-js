@@ -1,0 +1,82 @@
+{
+  "run_blocking": {
+    "subject": {
+      "eligible": "offense",
+      "grade_keys": [
+        "run_block"
+      ],
+      "league_id": 1,
+      "player_id": 10855,
+      "roster": "offense",
+      "season": 2022,
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    },
+    "week_totals": [
+      {
+        "declined_penalties": 0,
+        "franchise_id": 7,
+        "gap_run_block_percent": 100,
+        "gap_snap_counts_run_block": 12,
+        "gap_snap_counts_run_block_percent": 41.4,
+        "gap_snap_counts_run_play": 12,
+        "grades_run_block": 63,
+        "league_id": 1,
+        "penalties": 0,
+        "player_game_count": 1,
+        "run_block_percent": 100,
+        "season": 2022,
+        "season_id": 2022,
+        "snap_counts_run_block": 29,
+        "snap_counts_run_play": 29,
+        "team_name": "CIN",
+        "zone_run_block_percent": 100,
+        "zone_snap_counts_run_block": 14,
+        "zone_snap_counts_run_block_percent": 48.3,
+        "zone_snap_counts_run_play": 14
+      }
+    ],
+    "weeks": [
+      {
+        "away_franchise_id": 25,
+        "away_team_name": "PIT",
+        "declined_penalties": 0,
+        "game": {
+          "away_franchise_id": 25,
+          "away_team_name": "PIT",
+          "game_id": 23108,
+          "home_franchise_id": 7,
+          "home_team_name": "CIN",
+          "player_franchise_id": 7,
+          "position": "C",
+          "status": "S",
+          "week": 1
+        },
+        "game_id": 23108,
+        "gap_run_block_percent": 100,
+        "gap_snap_counts_run_block": 12,
+        "gap_snap_counts_run_block_percent": 41.4,
+        "gap_snap_counts_run_play": 12,
+        "grades_run_block": 63,
+        "home_franchise_id": 7,
+        "home_team_name": "CIN",
+        "jersey_number": "64",
+        "penalties": 0,
+        "player_franchise_id": 7,
+        "player_id": 10855,
+        "position": "C",
+        "run_block_percent": 100,
+        "snap_counts_run_block": 29,
+        "snap_counts_run_play": 29,
+        "status": "S",
+        "week": 1,
+        "zone_run_block_percent": 100,
+        "zone_snap_counts_run_block": 14,
+        "zone_snap_counts_run_block_percent": 48.3,
+        "zone_snap_counts_run_play": 14
+      }
+    ]
+  }
+}

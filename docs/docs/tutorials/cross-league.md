@@ -167,11 +167,11 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 | namespace | functions |
 | --------- | --------- |
 | sdv.mlb   | 459       |
-| sdv.nba   | 408       |
+| sdv.nba   | 410       |
 | sdv.nhl   | 393       |
 | sdv.nfl   | 376       |
 | sdv.wnba  | 355       |
-| sdv.cfb   | 299       |
+| sdv.cfb   | 300       |
 | sdv.mbb   | 278       |
 | sdv.wbb   | 244       |
 | sdv.yahoo | 212       |

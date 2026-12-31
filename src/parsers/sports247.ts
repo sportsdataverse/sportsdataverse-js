@@ -12,7 +12,7 @@
 // carries only the keys its payload had (no null-filled union of columns).
 
 import { isIdColumn, warnBigint } from "../core/int64.js";
-import { normalize } from "./_normalize.js";
+import { normalizeRecords } from "./_normalize.js";
 
 import type { ParserRow as Row } from "../core/types.js";
 
@@ -30,6 +30,8 @@ function extractRdbRows(raw: unknown): unknown[] {
     for (const k of LIST_KEYS) {
       if (Array.isArray(raw[k])) return raw[k] as unknown[];
     }
+    // A null or malformed list is no rows, not one row about the page around it.
+    if (LIST_KEYS.some((k) => k in raw)) return [];
     // A single flat object (e.g. bettinginfo) is one row; a pagination/meta-only
     // object (nothing but nested dicts/lists) is zero rows.
     const values = Object.values(raw);
@@ -46,10 +48,9 @@ function extractRdbRows(raw: unknown): unknown[] {
  * Empty / malformed payloads return `[]`.
  */
 export function parse_sports247_result_set(raw: unknown): Row[] {
-  const rows = extractRdbRows(raw);
-  if (!rows.length) return [];
-  // sdv-py keys the scalar-vs-object decision off the first row.
-  return normalize(isPlainObject(rows[0]) ? rows : rows.map((value) => ({ value })));
+  // A null or empty record is no row; a bare value is a row of its own under `value`.
+  const rows = extractRdbRows(raw).filter((r) => r !== null && r !== undefined);
+  return normalizeRecords(rows.map((r) => (isPlainObject(r) ? r : { value: r })));
 }
 
 /** RDB teams directory (bare array) — alias of {@link parse_sports247_result_set}. */
@@ -141,7 +142,7 @@ export function parse_sports247_site_page(raw: unknown): Row[] {
       ? [raw]
       : [];
   if (!rows.length) return [];
-  return castNumericStrings(normalize(rows));
+  return castNumericStrings(normalizeRecords(rows));
 }
 
 /** Parser name (as the vendored YAML references it) -> parser. */

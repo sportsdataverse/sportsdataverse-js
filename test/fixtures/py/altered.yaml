@@ -1,0 +1,476 @@
+# Real captures changed the way sdv-py's own tests change them, to show answers a provider
+# sends too rarely to be saved: a null among the rows, a row that is not an object, a list
+# where an object belongs. No payload here is made up from nothing; each case names its
+# capture and its edits. tools/parity/altered_oracle.py runs the pinned sdv-py parser on
+# each (oracle/altered.json.gz) and test/parsers/altered.test.js holds the JS parser to it.
+#
+# A group: `module` (under `sportsdataverse.`), `parser` (or one per case), `cases`, and
+# `js_parser` when the JS parser has another name.
+# A case: `name`, `capture` (relative to test/fixtures/), `edits`, and for a parser with
+# arguments `py` (keyword arguments) and `js` (the arguments after the payload).
+# An edit is one operation; `at` is the path from the body, `[]` the body itself:
+#   set {at, value} | insert {at, value} (before that list position) | delete {at}
+#   wrap {at, key} (x -> {key: x}) | keep {at, keys} | slice {at, from, to}
+#   take {at} (that part becomes the body)
+#   replace [old, new] (a text body, first occurrence)
+
+- module: nhl.nhl_edge_parsers
+  parser: parse_edge_top10
+  cases:
+    - name: null rows are dropped
+      capture: py/nhl_edge/skater_speed_top_10.json
+      edits: [{ insert: { at: [0], value: null } }, { insert: { at: [3], value: null } }]
+    - name: a row that is not an object is not a board
+      capture: py/nhl_edge/skater_speed_top_10.json
+      edits: [{ set: { at: [1], value: drifted } }]
+    - name: a list under an unfamiliar key behind a leading null
+      capture: py/nhl_edge/skater_speed_top_10.json
+      edits: [{ insert: { at: [0], value: null } }, { wrap: { at: [], key: wrapped } }]
+
+- module: nhl.nhl_edge_parsers
+  parser: parse_edge_payload
+  cases:
+    - name: null rows are dropped, a leading one included
+      capture: py/nhl_edge/skater_skating_speed_detail.json
+      edits: [{ insert: { at: [topSkatingSpeeds, 0], value: null } }, { insert: { at: [topSkatingSpeeds, 4], value: null } }]
+    - name: a later row that is not an object leaves the single detail row
+      capture: py/nhl_edge/skater_skating_speed_detail.json
+      edits: [{ set: { at: [topSkatingSpeeds, 1], value: drifted } }]
+    - name: measurements win over as many seasons
+      capture: py/nhl_edge/skater_detail.json
+      edits: [{ keep: { at: [], keys: [seasonsWithEdgeStats, sogSummary] } }, { slice: { at: [seasonsWithEdgeStats], to: 4 } }]
+    - name: measurements win over more seasons
+      capture: py/nhl_edge/skater_detail.json
+      edits: [{ keep: { at: [], keys: [sogSummary, seasonsWithEdgeStats] } }, { slice: { at: [seasonsWithEdgeStats], to: 5 } }]
+    - name: a tie keeps the payload's order
+      capture: py/nhl_edge/goalie_comparison.json.gz
+      edits: [{ keep: { at: [], keys: [savePctg5v5Last10, savePctgLast10] } }]
+    - name: a tie keeps the payload's order, the other way round
+      capture: py/nhl_edge/goalie_comparison.json.gz
+      edits: [{ keep: { at: [], keys: [savePctgLast10, savePctg5v5Last10] } }]
+    - name: only objects count towards the longest list
+      capture: py/nhl_edge/goalie_comparison.json.gz
+      edits:
+        - { keep: { at: [], keys: [savePctg5v5Last10, savePctgLast10] } }
+        - { set: { at: [savePctg5v5Last10, 0], value: null } }
+        - { insert: { at: [savePctg5v5Last10, 0], value: null } }
+
+- module: nhl.nhl_edge_parsers
+  cases:
+    - { parser: parse_edge_sog_details, name: null rows are dropped, capture: py/nhl_edge/skater_detail.json, edits: [{ insert: { at: [sogDetails, 0], value: null } }] }
+    - { parser: parse_edge_sog_details, name: a row that is not an object, capture: py/nhl_edge/skater_detail.json, edits: [{ set: { at: [sogDetails, 1], value: drifted } }] }
+    - { parser: parse_edge_sog_summary, name: null rows are dropped, capture: py/nhl_edge/skater_detail.json, edits: [{ insert: { at: [sogSummary, 0], value: null } }] }
+    - { parser: parse_edge_sog_summary, name: a row that is not an object, capture: py/nhl_edge/skater_detail.json, edits: [{ set: { at: [sogSummary, 1], value: drifted } }] }
+    - { parser: parse_edge_hardest_shots, name: null rows are dropped, capture: py/nhl_edge/skater_shot_speed.json, edits: [{ insert: { at: [hardestShots, 0], value: null } }] }
+    - { parser: parse_edge_hardest_shots, name: a row that is not an object, capture: py/nhl_edge/skater_shot_speed.json, edits: [{ set: { at: [hardestShots, 1], value: drifted } }] }
+    - { parser: parse_edge_zone_time, name: null rows are dropped, capture: py/nhl_edge/skater_zone_time.json, edits: [{ insert: { at: [zoneTimeDetails, 0], value: null } }] }
+    - { parser: parse_edge_zone_time, name: a row that is not an object moves on to the next table, capture: py/nhl_edge/skater_zone_time.json, edits: [{ set: { at: [zoneTimeDetails, 1], value: drifted } }] }
+    - { parser: parse_edge_shot_location, name: null rows are dropped, capture: py/nhl_edge/team_shot_loc.json, edits: [{ insert: { at: [shotLocationDetails, 0], value: null } }] }
+    - { parser: parse_edge_shot_location, name: a row that is not an object, capture: py/nhl_edge/team_shot_loc.json, edits: [{ set: { at: [shotLocationDetails, 1], value: drifted } }] }
+    - name: zones nested under a section, with a null row
+      parser: parse_edge_shot_location
+      capture: py/nhl_edge/team_shot_loc.json
+      edits: [{ keep: { at: [], keys: [shotLocationDetails] } }, { insert: { at: [shotLocationDetails, 0], value: null } }, { wrap: { at: [], key: all } }]
+    - name: zones nested under a section, with a row that is not an object
+      parser: parse_edge_shot_location
+      capture: py/nhl_edge/team_shot_loc.json
+      edits: [{ keep: { at: [], keys: [shotLocationDetails] } }, { set: { at: [shotLocationDetails, 1], value: drifted } }, { wrap: { at: [], key: all } }]
+
+- module: soccer.asa_parsers
+  parser: parse_asa_goals_added
+  js_parser: parse_asa_goals_added_tables
+  cases:
+    - name: an action's own ids never replace the player's
+      capture: asa/players_goals-added.json
+      edits: [{ set: { at: [0, data, 0, player_id], value: other } }, { set: { at: [0, data, 0, team_id], value: other } }]
+    - name: a player without actions keeps the summary row
+      capture: asa/players_goals-added.json
+      edits: [{ set: { at: [1, data], value: null } }]
+
+- module: soccer.nwsl.nwsl_api_parsers
+  parser: parse_nwsl_lineups
+  js_parser: parse_nwsl_lineups_tables
+  cases:
+    - name: a team's own side and match id never replace the lineup's
+      capture: nwsl_api/sdp_match_lineups.json
+      edits: [{ set: { at: [home, side], value: null } }, { set: { at: [home, matchId], value: null } }]
+    - name: a player's own keys never replace the lineup's
+      capture: nwsl_api/sdp_match_lineups.json
+      edits:
+        - { set: { at: [home, fielded, 0, matchId], value: null } }
+        - { set: { at: [home, fielded, 0, teamId], value: null } }
+        - { set: { at: [home, fielded, 0, side], value: null } }
+        - { set: { at: [home, fielded, 0, selection], value: benched } }
+    - name: a coach's own keys never replace the lineup's
+      capture: nwsl_api/sdp_match_lineups.json
+      edits:
+        - { set: { at: [home, staff, 0, matchId], value: null } }
+        - { set: { at: [home, staff, 0, teamId], value: null } }
+        - { set: { at: [home, staff, 0, side], value: null } }
+
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_match
+  js_parser: parse_mls_match_tables
+  cases:
+    - name: a team name that is not a value is null on the players too
+      capture: mls_api/statsapi_match_single.json
+      edits: [{ wrap: { at: [home, team_name], key: long } }]
+
+- module: cfb.sports247_parsers
+  parser: parse_sports247_result_set
+  cases:
+    - name: a null list is no rows, not one row about the page
+      capture: sports247/sports247_recruits_fb_2026.json
+      edits: [{ set: { at: [players], value: null } }, { set: { at: [count], value: 0 } }]
+
+- module: nba.nba_stats_parsers
+  parser: parse_nba_stats_result_sets
+  cases:
+    - name: a blank header is named by its position
+      capture: nba_stats/cap_leaguedashplayerstats_nba.json
+      edits: [{ set: { at: [resultSets, 0, headers, 0], value: '' } }, { set: { at: [resultSets, 0, headers, 1], value: ' ' } }]
+    - name: rows that are not lists are dropped
+      capture: nba_stats/cap_leaguedashplayerstats_nba.json
+      edits: [{ insert: { at: [resultSets, 0, rowSet, 1], value: null } }, { insert: { at: [resultSets, 0, rowSet, 1], value: drifted } }]
+    - name: a row set that is not a list has no rows
+      capture: nba_stats/cap_leaguedashplayerstats_nba.json
+      edits: [{ wrap: { at: [resultSets, 0, rowSet], key: rows } }]
+
+- module: mlb.mlb_api_parsers
+  parser: parse_mlb_api_schedule
+  js_parser: parse_mlb_schedule
+  cases:
+    - name: a date that is not an object is dropped
+      capture: py/mlb/schedule_tied.json
+      edits: [{ insert: { at: [dates, 0], value: null } }, { insert: { at: [dates, 1], value: drifted } }]
+    - name: games that are not a list are dropped with their date
+      capture: py/mlb/schedule_tied.json
+      edits: [{ wrap: { at: [dates, 0, games], key: rows } }]
+    - name: a null or empty game is dropped
+      capture: py/mlb/schedule_tied.json
+      edits: [{ insert: { at: [dates, 0, games, 0], value: null } }, { insert: { at: [dates, 0, games, 0], value: {} } }]
+
+- module: providers.yahoo.yahoo_shangrila_parsers
+  parser: parse_yahoo_shangrila
+  js_parser: parse_yahoo_list
+  cases:
+    - name: a column the feed itself numbered keeps its name
+      capture: yahoo/tennis_matches_by_date_20260701.json
+      edits:
+        - { set: { at: [data, tennisTournaments, 0, display.name], value: FINAL } }
+        - { set: { at: [data, tennisTournaments, 0, display_name_2], value: '2026-07-01' } }
+
+- module: providers.cbs.cbs_napi_parsers
+  parser: parse_cbs_napi
+  js_parser: parse_cbs_list
+  cases:
+    - name: a column the feed itself numbered keeps its name
+      capture: cbs/season_teams_nfl.json
+      edits:
+        - { set: { at: [data, 0, nick_name], value: snake } }
+        - { set: { at: [data, 0, nick_name_2], value: numbered } }
+
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_standings
+  js_parser: parse_mls_standings_tables
+  cases:
+    - name: a null table or club is dropped
+      capture: mls_api/statsapi_standings_conference.json
+      edits: [{ insert: { at: [tables, 0], value: null } }, { insert: { at: [tables, 1, entries, 0], value: null } }]
+    - name: a club that is not an object empties its table's clubs
+      capture: mls_api/statsapi_standings_conference.json
+      edits: [{ insert: { at: [tables, 0, entries, 0], value: drifted } }]
+    - name: a table that is not an object empties both frames
+      capture: mls_api/statsapi_standings_conference.json
+      edits: [{ insert: { at: [tables, 0], value: drifted } }]
+
+- module: soccer.nwsl.nwsl_api_parsers
+  parser: parse_nwsl_standings
+  cases:
+    - name: a split that is not an object empties the table
+      capture: nwsl_api/sdp_standings_overall.json
+      edits: [{ insert: { at: [standings, 0], value: drifted } }]
+    - name: a club that is not an object empties its split
+      capture: nwsl_api/sdp_standings_overall.json
+      edits: [{ insert: { at: [standings, 0, teams, 0], value: drifted } }]
+    - name: a club whose stats are not a list is left out
+      capture: nwsl_api/sdp_standings_overall.json
+      edits: [{ wrap: { at: [standings, 0, teams, 0, stats], key: rows } }]
+    - name: a club with no stats keeps its row
+      capture: nwsl_api/sdp_standings_overall.json
+      edits: [{ set: { at: [standings, 0, teams, 0, stats], value: null } }]
+
+- module: soccer.nwsl.nwsl_api_parsers
+  parser: parse_nwsl_stats
+  cases:
+    - name: a player that is not an object empties the table
+      capture: nwsl_api/sdp_stats_players.json
+      edits: [{ insert: { at: [players, 0], value: drifted } }]
+    - name: a stat that is not an object empties its player
+      capture: nwsl_api/sdp_stats_players.json
+      edits: [{ insert: { at: [players, 0, stats, 0], value: drifted } }]
+
+- module: nfl.nfl_api_parsers
+  parser: parse_nfl_standings
+  cases:
+    - name: a null week or team is dropped
+      capture: py/nfl_api/standings.json
+      edits: [{ insert: { at: [weeks, 0], value: null } }, { insert: { at: [weeks, 1, standings, 0], value: null } }]
+    - name: standings that are not a list empty the table
+      capture: py/nfl_api/standings.json
+      edits: [{ wrap: { at: [weeks, 0, standings], key: rows } }]
+    - name: weeks that are not a list are no rows
+      capture: py/nfl_api/standings.json
+      edits: [{ wrap: { at: [weeks], key: rows } }]
+
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_match_events
+  js_parser: parse_mls_match_events_tables
+  cases:
+    - name: an event that is not an object empties the events
+      capture: mls_api/match_events.json
+      edits: [{ insert: { at: [events, 0], value: drifted } }]
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_match_commentary
+  js_parser: parse_mls_match_commentary_tables
+  cases:
+    - name: a comment that is not an object empties the commentary
+      capture: mls_api/match_commentary.json
+      edits: [{ insert: { at: [commentary, 0], value: drifted } }]
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_entity
+  cases:
+    - name: a record that is not an object empties the table
+      capture: mls_api/sportapi_players_byclub.json
+      edits: [{ insert: { at: [0], value: drifted } }]
+
+- module: providers.yahoo.yahoo_tennis_parsers
+  parser: parse_yahoo_tennis_matches
+  cases:
+    - name: a set with no score leaves the sets won unknown
+      capture: yahoo/tennis_tournaments_by_date_20260701.json
+      edits: [{ set: { at: [data, tennisTournaments, 0, events, 0, matches, 0, setScores, 0, side2Score], value: null } }]
+    - name: a set missing one side's score leaves the sets won unknown
+      capture: yahoo/tennis_tournaments_by_date_20260701.json
+      edits: [{ delete: { at: [data, tennisTournaments, 0, events, 0, matches, 0, setScores, 0, side1Score] } }]
+
+- module: cfb.sports247_parsers
+  parser: parse_sports247_result_set
+  cases:
+    - name: an empty record is no row
+      capture: sports247/sports247_recruits_fb_2026.json
+      edits: [{ insert: { at: [players, 0], value: {} } }, { insert: { at: [players, 2], value: {} } }]
+    - name: a value among the records is a row of its own
+      capture: sports247/sports247_recruits_fb_2026.json
+      edits: [{ insert: { at: [players, 1], value: drifted } }]
+    - name: a leading value leaves the records whole
+      capture: sports247/sports247_recruits_fb_2026.json
+      edits: [{ insert: { at: [players, 0], value: drifted } }, { insert: { at: [players, 1], value: null } }]
+
+- module: nba.nba_stats_parsers
+  parser: parse_nba_stats_result_sets
+  cases:
+    - name: two headers of one name have no rows
+      capture: nba_stats/cap_leaguedashplayerstats_nba.json
+      edits: [{ set: { at: [resultSets, 0, headers, 1], value: PLAYER_ID } }]
+
+- module: soccer.nwsl.nwsl_api_parsers
+  parser: parse_nwsl_lineups
+  js_parser: parse_nwsl_lineups_tables
+  cases:
+    - name: a null group is no column of the team
+      capture: nwsl_api/sdp_match_lineups.json
+      edits:
+        - { set: { at: [home, fielded], value: null } }
+        - { set: { at: [home, benched], value: null } }
+        - { set: { at: [home, staff], value: null } }
+
+# An empty object among the rows: no row for every family but the EDGE tables (its top-10 lists drop it).
+- module: nhl.nhl_edge_parsers
+  parser: parse_edge_zone_time
+  cases:
+    - name: an empty strength split keeps its row
+      capture: py/nhl_edge/team_zone_time_details.json
+      edits: [{ insert: { at: [zoneTimeDetails, 1], value: {} } }]
+    - name: an empty zone keeps its row
+      parser: parse_edge_shot_location
+      capture: py/nhl_edge/skater_shot_loc_detail.json
+      edits: [{ insert: { at: [shotLocationDetails, 1], value: {} } }]
+    - name: an empty shot detail keeps its row
+      parser: parse_edge_sog_details
+      capture: py/nhl_edge/skater_shot_loc_detail.json
+      edits: [{ insert: { at: [shotLocationDetails, 1], value: {} } }]
+    - name: an empty shot total keeps its row
+      parser: parse_edge_sog_summary
+      capture: py/nhl_edge/skater_shot_loc_detail.json
+      edits: [{ insert: { at: [shotLocationTotals, 1], value: {} } }]
+    - name: an empty record of the main table keeps its row
+      parser: parse_edge_payload
+      capture: py/nhl_edge/skater_shot_loc_detail.json
+      edits: [{ insert: { at: [shotLocationDetails, 1], value: {} } }]
+
+- module: nhl.nhl_records_parsers
+  parser: parse_nhl_records
+  cases:
+    - name: an empty record is no row
+      capture: py/nhl_records/records_franchise.json
+      edits: [{ insert: { at: [data, 1], value: {} } }]
+
+- module: nhl.nhl_stats_rest_parsers
+  parser: parse_nhl_stats_rest
+  cases:
+    - name: an empty record is no row
+      capture: py/nhl_stats_rest/stats_rest_franchise.json
+      edits: [{ insert: { at: [data, 1], value: {} } }]
+
+- module: nhl.nhl_api_web_parsers
+  parser: parse_nhl_web_score
+  cases:
+    - name: an empty game is no row
+      capture: py/nhl_api_web/score_2024_06_24.json
+      edits: [{ insert: { at: [games, 0], value: {} } }]
+
+- module: cfb.on3_parsers
+  parser: parse_on3_rdb
+  cases:
+    - name: an empty record is no row
+      capture: on3/team_ranking_team_rankings.json
+      edits: [{ insert: { at: [list, 1], value: {} } }]
+
+- module: soccer.asa_parsers
+  parser: parse_asa
+  cases:
+    - name: an empty record is no row
+      capture: py/asa/referees.json
+      edits: [{ insert: { at: [1], value: {} } }]
+    - name: an empty player is no row and an empty action no action
+      parser: parse_asa_goals_added
+      js_parser: parse_asa_goals_added_tables
+      capture: asa/players_goals-added.json
+      edits: [{ insert: { at: [1], value: {} } }, { insert: { at: [0, data, 1], value: {} } }]
+
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_api
+  cases:
+    - name: an empty record is no row
+      capture: py/mls_api/sportapi_clubs_by_sportec_ids.json
+      edits: [{ insert: { at: [1], value: {} } }]
+    - name: an empty record inside an envelope keeps its row
+      capture: mls_api/statsapi_competitions.json
+      edits: [{ insert: { at: [competitions, 1], value: {} } }]
+
+- module: nfl.nfl_api_parsers
+  parser: parse_nfl_standings
+  cases:
+    - name: an empty team is no row
+      capture: py/nfl_api/standings.json
+      edits: [{ insert: { at: [weeks, 0, standings, 0], value: {} } }]
+
+- module: nfl.pff_parsers
+  parser: parse_pff_v2_table
+  cases:
+    - name: an empty row is no row
+      capture: pff_api/team_rushing_direction.json
+      edits: [{ insert: { at: [rows, 1], value: {} } }]
+    - name: a column with no name empties the table
+      capture: pff_api/team_rushing_direction.json
+      edits: [{ delete: { at: [columns, 0, key] } }]
+    - name: a column that is not an object empties the table
+      capture: pff_api/team_rushing_direction.json
+      edits: [{ set: { at: [columns, 0], value: drifted } }]
+
+- module: mlb.mlb_api_parsers
+  cases:
+    - name: an empty record is no row
+      parser: parse_mlb_api_list
+      js_parser: parse_mlb_list
+      capture: py/mlb/conferences.json
+      edits: [{ insert: { at: [conferences, 1], value: {} } }]
+    - name: an empty inning is no row
+      parser: parse_mlb_api_linescore
+      js_parser: parse_mlb_linescore
+      capture: py/mlb/linescore_745282.json
+      edits: [{ insert: { at: [innings, 1], value: {} } }]
+
+# A table to whose rows no record gives a field has no rows, in every family.
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_match
+  js_parser: parse_mls_match_tables
+  cases:
+    - name: an empty environment is no row
+      capture: mls_api/statsapi_match_single.json
+      edits: [{ set: { at: [environment], value: {} } }]
+- module: soccer.nwsl.nwsl_api_parsers
+  parser: parse_nwsl_sdp
+  cases:
+    - name: stages that are all empty give no rows
+      capture: py/nwsl_api/stages.json
+      edits: [{ set: { at: [stages], value: [{}, {}] } }]
+
+# A list the answer does not hold, or holds as something else, is no rows.
+- module: nhl.nhl_api_web_parsers
+  cases:
+    - { parser: parse_nhl_web_score, name: no list of games, capture: py/nhl_api_web/score_2024_06_24.json, edits: [{ delete: { at: [games] } }] }
+    - { parser: parse_nhl_web_standings, name: no list of standings, capture: py/nhl_api_web/standings_now.json.gz, edits: [{ delete: { at: [standings] } }] }
+    - { parser: parse_nhl_web_standings_season, name: no list of seasons, capture: py/nhl_api_web/standings_season.json.gz, edits: [{ delete: { at: [seasons] } }] }
+    - { parser: parse_nhl_web_player_game_log, name: no list of games, capture: py/nhl_api_web/player_mcdavid_gamelog.json.gz, edits: [{ delete: { at: [gameLog] } }] }
+    - { parser: parse_nhl_web_draft_picks, name: no list of picks, capture: py/nhl_api_web/draft_picks_now.json, edits: [{ delete: { at: [picks] } }] }
+
+- module: nhl.nhl_edge_parsers
+  cases:
+    - { parser: parse_edge_sog_details, name: a list instead of the answer, capture: py/nhl_edge/skater_detail.json, edits: [{ take: { at: [sogDetails] } }] }
+    - { parser: parse_edge_payload, name: no list at all leaves the single detail row, capture: py/nhl_edge/skater_detail.json, edits: [{ keep: { at: [], keys: [player] } }] }
+    - { parser: parse_edge_payload, name: an unfamiliar list wins over the seasons, capture: py/nhl_edge/skater_detail.json, edits: [{ keep: { at: [], keys: [seasonsWithEdgeStats, sogSummary] } }, { wrap: { at: [sogSummary], key: x } }, { set: { at: [unfamiliar], value: [{ shots: 3 }] } }] }
+    - { parser: parse_edge_payload, name: a table of empty rows is no rows, capture: py/nhl_edge/skater_detail.json, edits: [{ keep: { at: [], keys: [sogSummary] } }, { set: { at: [sogSummary], value: [{}, {}] } }] }
+
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_match
+  js_parser: parse_mls_match_tables
+  cases:
+    - name: null people, staff, referees and last matches are no rows
+      capture: mls_api/statsapi_match_single.json
+      edits:
+        - { set: { at: [home, players], value: null } }
+        - { set: { at: [home, trainer_staff], value: null } }
+        - { set: { at: [away, official_staff], value: none } }
+        - { set: { at: [referees], value: null } }
+        - { set: { at: [last_matches], value: null } }
+    - name: a list holding a row that is not an object is no rows
+      capture: mls_api/statsapi_match_single.json
+      edits:
+        - { insert: { at: [home, players, 1], value: text } }
+        - { insert: { at: [home, trainer_staff, 0], value: text } }
+        - { insert: { at: [referees, 1], value: text } }
+        - { insert: { at: [last_matches, 0], value: text } }
+
+- module: soccer.nwsl.nwsl_api_parsers
+  parser: parse_nwsl_lineups
+  js_parser: parse_nwsl_lineups_tables
+  cases:
+    - name: null players and staff are no rows
+      capture: nwsl_api/sdp_match_lineups.json
+      edits: [{ set: { at: [home, benched], value: null } }, { set: { at: [home, staff], value: null } }]
+    - name: a list holding a row that is not an object is no rows
+      capture: nwsl_api/sdp_match_lineups.json
+      edits: [{ insert: { at: [home, fielded, 1], value: text } }, { insert: { at: [home, staff, 0], value: text } }]
+
+- module: nfl.nfl_api_parsers
+  parser: parse_nfl_weeks_by_date
+  cases:
+    - name: a list of weeks is one row each
+      capture: py/nfl_api/weeks.json
+      edits: [{ take: { at: [weeks] } }]
+
+- module: nfl.pff_parsers
+  cases:
+    - name: a player's own envelope is no report
+      parser: parse_pff_report
+      capture: pff_api/player_offense_pass_blocking.json
+    - name: no rows beside the columns
+      parser: parse_pff_v2_table
+      capture: pff_api/team_rushing_direction.json
+      edits: [{ delete: { at: [rows] } }]
+    - name: a row that is not an object is no table
+      parser: parse_pff_v2_table
+      capture: pff_api/team_rushing_direction.json
+      edits: [{ insert: { at: [rows, 1], value: text } }]

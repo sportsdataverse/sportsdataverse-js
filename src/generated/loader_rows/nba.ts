@@ -6745,6 +6745,106 @@ export interface LoadNbaStatsGameHustleRow {
   [column: string]: unknown;
 }
 
+/** One row of `sdv.nba.loadNbaStatsL2m` (`nba_stats_l2m`; sdv-py loader schema `load_nba_stats_l2m`). */
+export interface LoadNbaStatsL2mRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final. `String` (an id) */
+  season_type_id?: string | null;
+  /** NBA Stats game id (String, 10 characters, e.g. 0022500001). `String` (an id) */
+  game_id?: string | null;
+  /** Date the game was played (Date, US Eastern). `Date` */
+  game_date?: Date | null;
+  /** NBA Stats team id of the home team (Int64). `Int64` (an id) */
+  home_team_id?: string | null;
+  /** NBA Stats team id of the away team (Int64). `Int64` (an id) */
+  away_team_id?: string | null;
+  /** Home team's three-letter code. `String` */
+  home_team_abbr?: string | null;
+  /** Away team's three-letter code. `String` */
+  away_team_abbr?: string | null;
+  /** Home team's final score, as the report gives it. `Int64` */
+  home_score?: number | bigint | null;
+  /** Away team's final score, as the report gives it. `Int64` */
+  away_score?: number | bigint | null;
+  /** Place of the play in the game's report, from 1. `Int64` */
+  play_num?: number | bigint | null;
+  /** Period number (1-4; 5 and up are overtimes). `Int64` */
+  period?: number | bigint | null;
+  /** Period as the report prints it ("Q4"; "Q5" is the first overtime). `String` */
+  period_name?: string | null;
+  /** Game clock at the play, as printed ("01:58.7"). `String` */
+  pc_time?: string | null;
+  /** Seconds left in the period at the play. `Float64` */
+  seconds_remaining?: number | null;
+  /** What was reviewed, as printed ("Foul: Loose Ball"). `String` */
+  call_type?: string | null;
+  /** FOUL, TURNOVER, VIOLATION, STOPPAGE or INSTANT REPLAY: the part of call_type before the colon. `String` */
+  call?: string | null;
+  /** The kind of foul, turnover or violation (SHOOTING, LOOSE BALL): the part of call_type after the colon. `String` */
+  type?: string | null;
+  /** Who committed the foul or violation, or would have: a player, a team or a coach. `String` */
+  committing?: string | null;
+  /** NBA Stats player id of committing (Int64), matched by full name to the game's box score. Null for a team or a coach, and for a name the box score spells another way. `Int64` (an id) */
+  committing_player_id?: string | null;
+  /** Who was fouled or hurt by the play, or would have been: a player or a team. `String` */
+  disadvantaged?: string | null;
+  /** NBA Stats player id of disadvantaged (Int64), matched the same way. `Int64` (an id) */
+  disadvantaged_player_id?: string | null;
+  /** The NBA's grade: CC (correct call), CNC (correct non-call), IC (incorrect call) or INC (incorrect non-call). Null where it gave none. `String` */
+  decision?: string | null;
+  /** The grade as printed; null when blank. `String` */
+  decision_raw?: string | null;
+  /** The NBA's explanation of its grade. `String` */
+  comment?: string | null;
+  /** How visible the play was, as printed ("Observable", "Undetectable"). `String` */
+  difficulty?: string | null;
+  /** The NBA's id for the clip of the play. `String` (an id) */
+  video_event_id?: string | null;
+  /** Id of the possession in the report's own numbering. `Int64` (an id) */
+  pos_id?: string | null;
+  /** Game clock when that possession began. `String` */
+  pos_start?: string | null;
+  /** Game clock when that possession ended. `String` */
+  pos_end?: string | null;
+  /** NBA Stats team id of the team in possession (Int64). `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** The NBA's note on the whole report, repeated on each of its rows; null for most games. `String` */
+  l2m_comments?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsRefereeAssignments` (`nba_stats_referee_assignments`; sdv-py loader schema `load_nba_stats_referee_assignments`). */
+export interface LoadNbaStatsRefereeAssignmentsRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NBA Stats season type code (String): "2" regular season, "4" playoffs, "5" play-in, "6" NBA Cup final. `String` (an id) */
+  season_type_id?: string | null;
+  /** NBA Stats game id (String, 10 characters, e.g. 0022500001). `String` (an id) */
+  game_id?: string | null;
+  /** Date the game was played (Date, US Eastern). `Date` */
+  game_date?: Date | null;
+  /** NBA Stats team id of the home team (Int64). `Int64` (an id) */
+  home_team_id?: string | null;
+  /** NBA Stats team id of the away team (Int64). `Int64` (an id) */
+  away_team_id?: string | null;
+  /** Home team's three-letter code. `String` */
+  home_team_abbr?: string | null;
+  /** Away team's three-letter code. `String` */
+  away_team_abbr?: string | null;
+  /** Place in the NBA's crew list, 1 to 4. The first is the crew chief by custom and the fourth the alternate; the source does not name the roles. `Int64` */
+  crew_position?: number | bigint | null;
+  /** NBA Stats id of the official (Int64). A few officials carry another id in load_nba_stats_officials. `Int64` (an id) */
+  official_id?: string | null;
+  /** The official's full name. `String` */
+  official_name?: string | null;
+  /** The official's jersey number; null in 2015-16. `String` */
+  jersey_num?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
 /** One row of `sdv.nba.loadNbaTimeoutHabitsTeam` (`nba_timeout_habits`; sdv-py loader schema `load_nba_timeout_habits_team`). */
 export interface LoadNbaTimeoutHabitsTeamRow {
   /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */

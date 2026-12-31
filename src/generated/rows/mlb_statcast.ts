@@ -7,6 +7,618 @@
 // optional and nullable (tools/codegen/row-types.mjs has the rule).
 
 /**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_active_spin({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_active_spin`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardActiveSpinRow {
+  /** Player (or team) entity name. Schema `character`. */
+  entity_name?: string | null;
+  /** MLBAM id of the player/team entity. Schema `integer` (an id). */
+  entity_id?: string | null;
+  /** Pitcher handedness (R/L). Schema `character`. */
+  pitch_hand?: string | null;
+  /** Active spin fourseam. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  active_spin_fourseam?: unknown;
+  /** Active spin sinker. Schema `numeric`. */
+  active_spin_sinker?: number | null;
+  /** Active spin cutter. Schema `numeric`. */
+  active_spin_cutter?: number | null;
+  /** Active spin changeup. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  active_spin_changeup?: unknown;
+  /** Active spin splitter. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  active_spin_splitter?: unknown;
+  /** Active spin curve. Schema `numeric`. */
+  active_spin_curve?: number | null;
+  /** Active spin slider. Schema `numeric`. */
+  active_spin_slider?: number | null;
+  /** Active spin sweeper. Schema `numeric`. */
+  active_spin_sweeper?: number | null;
+  /** Active spin slurve. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  active_spin_slurve?: unknown;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_arm_angles({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_arm_angles`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardArmAnglesRow {
+  /** MLBAM id of the pitcher. Schema `integer` (an id). */
+  pitcher?: string | null;
+  /** Pitcher name. Schema `character`. */
+  pitcher_name?: string | null;
+  /** Pitcher handedness (R/L). Schema `character`. */
+  pitch_hand?: string | null;
+  /** Number of pitches. Schema `integer`. */
+  n_pitches?: number | null;
+  /** MLBAM team id. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Arm slot angle (deg). Schema `numeric`. */
+  ball_angle?: number | null;
+  /** Relative release ball x. Schema `numeric`. */
+  relative_release_ball_x?: number | null;
+  /** Release ball z. Schema `numeric`. */
+  release_ball_z?: number | null;
+  /** Relative shoulder x. Schema `numeric`. */
+  relative_shoulder_x?: number | null;
+  /** Shoulder z. Schema `numeric`. */
+  shoulder_z?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_arm_strength({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_arm_strength`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardArmStrengthRow {
+  /** Fielder name. Schema `character`. */
+  fielder_name?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Team name. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  team_name?: unknown;
+  /** Primary fielding position. Schema `integer`. */
+  primary_position?: number | null;
+  /** Primary position name. Schema `character`. */
+  primary_position_name?: string | null;
+  /** Total throws. Schema `integer`. */
+  total_throws?: number | null;
+  /** Total throws 1b. Schema `integer`. */
+  total_throws_1b?: number | null;
+  /** Total throws 2b. Schema `integer`. */
+  total_throws_2b?: number | null;
+  /** Total throws 3b. Schema `integer`. */
+  total_throws_3b?: number | null;
+  /** Total throws ss. Schema `integer`. */
+  total_throws_ss?: number | null;
+  /** Total throws lf. Schema `integer`. */
+  total_throws_lf?: number | null;
+  /** Total throws cf. Schema `integer`. */
+  total_throws_cf?: number | null;
+  /** Total throws rf. Schema `integer`. */
+  total_throws_rf?: number | null;
+  /** Total throws inf. Schema `integer`. */
+  total_throws_inf?: number | null;
+  /** Total throws of. Schema `integer`. */
+  total_throws_of?: number | null;
+  /** Max arm strength (mph). Schema `numeric`. */
+  max_arm_strength?: number | null;
+  /** Arm 1b. Schema `numeric`. */
+  arm_1b?: number | null;
+  /** Arm 2b. Schema `numeric`. */
+  arm_2b?: number | null;
+  /** Arm 3b. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  arm_3b?: unknown;
+  /** Arm ss. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  arm_ss?: unknown;
+  /** Arm lf. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  arm_lf?: unknown;
+  /** Arm cf. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  arm_cf?: unknown;
+  /** Arm rf. Schema `numeric`. */
+  arm_rf?: number | null;
+  /** Arm inf. Schema `numeric`. */
+  arm_inf?: number | null;
+  /** Arm of. Schema `numeric`. */
+  arm_of?: number | null;
+  /** Arm overall. Schema `numeric`. */
+  arm_overall?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_baserunning({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_baserunning`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardBaserunningRow {
+  /** Player (or team) entity name. Schema `character`. */
+  entity_name?: string | null;
+  /** MLBAM id of the player/team entity. Schema `integer` (an id). */
+  entity_id?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Baserunning run value as a runner. Schema `numeric`. */
+  runner_runs?: number | null;
+  /** Run value from the defense's perspective. Schema `numeric`. */
+  fielder_runs?: number | null;
+  /** Runner runs advances. Schema `numeric`. */
+  runner_runs_advances?: number | null;
+  /** Runner runs thrown out. Schema `numeric`. */
+  runner_runs_thrown_out?: number | null;
+  /** Runner runs hold. Schema `numeric`. */
+  runner_runs_hold?: number | null;
+  /** Fielder runs advances. Schema `numeric`. */
+  fielder_runs_advances?: number | null;
+  /** Fielder runs thrown out. Schema `numeric`. */
+  fielder_runs_thrown_out?: number | null;
+  /** Fielder runs hold. Schema `numeric`. */
+  fielder_runs_hold?: number | null;
+  /** Number of opp xb. Schema `integer`. */
+  n_opp_xb?: number | null;
+  /** Number of att xb. Schema `integer`. */
+  n_att_xb?: number | null;
+  /** Rate att xb. Schema `numeric`. */
+  rate_att_xb?: number | null;
+  /** Expected rate att generic runner. Schema `numeric`. */
+  est_rate_att_generic_runner?: number | null;
+  /** Expected rate att generic fielder. Schema `numeric`. */
+  est_rate_att_generic_fielder?: number | null;
+  /** Number of out. Schema `integer`. */
+  n_out?: number | null;
+  /** Number of safe. Schema `integer`. */
+  n_safe?: number | null;
+  /** Rate safe. Schema `numeric`. */
+  rate_safe?: number | null;
+  /** Rate safe per attempt. Schema `numeric`. */
+  rate_safe_per_attempt?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_baserunning_run_value({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_baserunning_run_value`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardBaserunningRunValueRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player (or team) entity name. Schema `character`. */
+  entity_name?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** First season in the range. Schema `integer`. */
+  start_year?: number | null;
+  /** Last season in the range. Schema `integer`. */
+  end_year?: number | null;
+  /** Runner runs tot. Schema `numeric`. */
+  runner_runs_tot?: number | null;
+  /** Runner runs xb. Schema `numeric`. */
+  runner_runs_xb?: number | null;
+  /** Runner runs sbx. Schema `numeric`. */
+  runner_runs_sbx?: number | null;
+  /** Number of runner moved. Schema `integer`. */
+  n_runner_moved?: number | null;
+  /** Runner runs xb swipe. Schema `numeric`. */
+  runner_runs_xb_swipe?: number | null;
+  /** Runner runs xb snipe. Schema `numeric`. */
+  runner_runs_xb_snipe?: number | null;
+  /** Runner runs xb freeze. Schema `numeric`. */
+  runner_runs_xb_freeze?: number | null;
+  /** Number of runner moved xb. Schema `integer`. */
+  n_runner_moved_xb?: number | null;
+  /** Runner runs sb2. Schema `numeric`. */
+  runner_runs_sb2?: number | null;
+  /** Runner runs sb3. Schema `numeric`. */
+  runner_runs_sb3?: number | null;
+  /** Simple stolen on running act sb2. Schema `numeric`. */
+  simple_stolen_on_running_act_sb2?: number | null;
+  /** Simple stolen on running act sb3. Schema `numeric`. */
+  simple_stolen_on_running_act_sb3?: number | null;
+  /** Number of runner moved sbx. Schema `integer`. */
+  n_runner_moved_sbx?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_basestealing_run_value({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_basestealing_run_value`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardBasestealingRunValueRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player name. Schema `character`. */
+  player_name?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** First season in the range. Schema `integer`. */
+  start_year?: number | null;
+  /** Last season in the range. Schema `integer`. */
+  end_year?: number | null;
+  /** Key target base. Schema `character`. */
+  key_target_base?: string | null;
+  /** Runs stolen on running act. Schema `numeric`. */
+  runs_stolen_on_running_act?: number | null;
+  /** Number of init. Schema `integer`. */
+  n_init?: number | null;
+  /** Rate sbx. Schema `numeric`. */
+  rate_sbx?: number | null;
+  /** Stolen bases allowed (count). Schema `integer`. */
+  n_sb?: number | null;
+  /** Caught stealing (count). Schema `integer`. */
+  n_cs?: number | null;
+  /** Number of pk. Schema `integer`. */
+  n_pk?: number | null;
+  /** Number of bk. Schema `integer`. */
+  n_bk?: number | null;
+  /** Number of fb. Schema `integer`. */
+  n_fb?: number | null;
+  /** Number of plus. Schema `integer`. */
+  n_plus?: number | null;
+  /** Number of minus. Schema `integer`. */
+  n_minus?: number | null;
+  /** Net act plus. Schema `numeric`. */
+  net_act_plus?: number | null;
+  /** Net act minus. Schema `numeric`. */
+  net_act_minus?: number | null;
+  /** Average primary lead distance (ft). Schema `numeric`. */
+  r_primary_lead?: number | null;
+  /** Average secondary lead (ft). Schema `numeric`. */
+  r_secondary_lead?: number | null;
+  /** R sec minus prim lead. Schema `numeric`. */
+  r_sec_minus_prim_lead?: number | null;
+  /** R primary lead sbx. Schema `numeric`. */
+  r_primary_lead_sbx?: number | null;
+  /** R secondary lead sbx. Schema `numeric`. */
+  r_secondary_lead_sbx?: number | null;
+  /** R sec minus prim lead sbx. Schema `numeric`. */
+  r_sec_minus_prim_lead_sbx?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_bat_tracking({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_bat_tracking`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardBatTrackingRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  id?: string | null;
+  /** Player (or entity) name. Schema `character`. */
+  name?: string | null;
+  /** Competitive swings. Schema `integer`. */
+  swings_competitive?: number | null;
+  /** Share of swings that are competitive. Schema `numeric`. */
+  percent_swings_competitive?: number | null;
+  /** Contact. Schema `integer`. */
+  contact?: number | null;
+  /** Average bat speed (mph). Schema `numeric`. */
+  avg_bat_speed?: number | null;
+  /** Hard swing rate. Schema `numeric`. */
+  hard_swing_rate?: number | null;
+  /** Squared up per bat contact. Schema `numeric`. */
+  squared_up_per_bat_contact?: number | null;
+  /** Squared-up rate per swing. Schema `numeric`. */
+  squared_up_per_swing?: number | null;
+  /** Blast per bat contact. Schema `numeric`. */
+  blast_per_bat_contact?: number | null;
+  /** Blasts per swing. Schema `numeric`. */
+  blast_per_swing?: number | null;
+  /** Swing length (ft, head travel). Schema `numeric`. */
+  swing_length?: number | null;
+  /** Swords. Schema `integer`. */
+  swords?: number | null;
+  /** Batter run value. Schema `numeric`. */
+  batter_run_value?: number | null;
+  /** Whiffs. Schema `integer`. */
+  whiffs?: number | null;
+  /** Whiff per swing. Schema `numeric`. */
+  whiff_per_swing?: number | null;
+  /** Batted ball events. Schema `integer`. */
+  batted_ball_events?: number | null;
+  /** Batted ball event per swing. Schema `numeric`. */
+  batted_ball_event_per_swing?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_batted_ball({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_batted_ball`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardBattedBallRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  id?: string | null;
+  /** Player (or entity) name. Schema `character`. */
+  name?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Batted-ball events. Schema `integer`. */
+  bbe?: number | null;
+  /** Gb rate. Schema `numeric`. */
+  gb_rate?: number | null;
+  /** Air rate. Schema `numeric`. */
+  air_rate?: number | null;
+  /** Fb rate. Schema `numeric`. */
+  fb_rate?: number | null;
+  /** Ld rate. Schema `numeric`. */
+  ld_rate?: number | null;
+  /** Pu rate. Schema `numeric`. */
+  pu_rate?: number | null;
+  /** Pull rate. Schema `numeric`. */
+  pull_rate?: number | null;
+  /** Straight rate. Schema `numeric`. */
+  straight_rate?: number | null;
+  /** Oppo rate. Schema `numeric`. */
+  oppo_rate?: number | null;
+  /** Pull gb rate. Schema `numeric`. */
+  pull_gb_rate?: number | null;
+  /** Straight gb rate. Schema `numeric`. */
+  straight_gb_rate?: number | null;
+  /** Oppo gb rate. Schema `numeric`. */
+  oppo_gb_rate?: number | null;
+  /** Pull air rate. Schema `numeric`. */
+  pull_air_rate?: number | null;
+  /** Straight air rate. Schema `numeric`. */
+  straight_air_rate?: number | null;
+  /** Oppo air rate. Schema `numeric`. */
+  oppo_air_rate?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_catch_probability({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_catch_probability`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardCatchProbabilityRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Outs Above Average. Schema `integer`. */
+  oaa?: number | null;
+  /** 5-star (hardest) plays made. Schema `integer`. */
+  n_fieldout_5stars?: number | null;
+  /** 5-star play opportunities. Schema `integer`. */
+  n_opp_5stars?: number | null;
+  /** Number of 5star rate. Schema `double`. */
+  n_5star_percent?: number | null;
+  /** Number of fieldout 4stars. Schema `integer`. */
+  n_fieldout_4stars?: number | null;
+  /** Number of opp 4stars. Schema `integer`. */
+  n_opp_4stars?: number | null;
+  /** Number of 4star rate. Schema `double`. */
+  n_4star_percent?: number | null;
+  /** Number of fieldout 3stars. Schema `integer`. */
+  n_fieldout_3stars?: number | null;
+  /** Number of opp 3stars. Schema `integer`. */
+  n_opp_3stars?: number | null;
+  /** Number of 3star rate. Schema `double`. */
+  n_3star_percent?: number | null;
+  /** Number of fieldout 2stars. Schema `integer`. */
+  n_fieldout_2stars?: number | null;
+  /** Number of opp 2stars. Schema `integer`. */
+  n_opp_2stars?: number | null;
+  /** Number of 2star rate. Schema `double`. */
+  n_2star_percent?: number | null;
+  /** Number of fieldout 1stars. Schema `integer`. */
+  n_fieldout_1stars?: number | null;
+  /** Number of opp 1stars. Schema `integer`. */
+  n_opp_1stars?: number | null;
+  /** Number of 1star rate. Schema `double`. */
+  n_1star_percent?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_catcher_blocking({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_catcher_blocking`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardCatcherBlockingRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player name. Schema `character`. */
+  player_name?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** First season in the range. Schema `integer`. */
+  start_year?: number | null;
+  /** Last season in the range. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  end_year?: unknown;
+  /** Pitches. Schema `integer`. */
+  pitches?: number | null;
+  /** Catcher blocking runs. Schema `integer`. */
+  catcher_blocking_runs?: number | null;
+  /** Blocks above average. Schema `integer`. */
+  blocks_above_average?: number | null;
+  /** Number of pbwp. Schema `integer`. */
+  n_pbwp?: number | null;
+  /** X pbwp. Schema `numeric`. */
+  x_pbwp?: number | null;
+  /** Blocks above average per game. Schema `numeric`. */
+  blocks_above_average_per_game?: number | null;
+  /** Freq pbwp easy. Schema `numeric`. */
+  freq_pbwp_easy?: number | null;
+  /** Freq pbwp medium. Schema `numeric`. */
+  freq_pbwp_medium?: number | null;
+  /** Freq pbwp tough. Schema `numeric`. */
+  freq_pbwp_tough?: number | null;
+  /** Diff pbwp easy. Schema `numeric`. */
+  diff_pbwp_easy?: number | null;
+  /** Diff pbwp medium. Schema `numeric`. */
+  diff_pbwp_medium?: number | null;
+  /** Diff pbwp tough. Schema `numeric`. */
+  diff_pbwp_tough?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_catcher_framing({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_catcher_framing`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardCatcherFramingRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  id?: string | null;
+  /** Player (or entity) name. Schema `character`. */
+  name?: string | null;
+  /** Pitches. Schema `integer`. */
+  pitches?: number | null;
+  /** Total framing run value. Schema `numeric`. */
+  rv_tot?: number | null;
+  /** Total called-strike rate. Schema `numeric`. */
+  pct_tot?: number | null;
+  /** Rv 11. Schema `integer`. */
+  rv_11?: number | null;
+  /** Pct 11. Schema `numeric`. */
+  pct_11?: number | null;
+  /** Rv 12. Schema `integer`. */
+  rv_12?: number | null;
+  /** Pct 12. Schema `numeric`. */
+  pct_12?: number | null;
+  /** Rv 13. Schema `integer`. */
+  rv_13?: number | null;
+  /** Pct 13. Schema `numeric`. */
+  pct_13?: number | null;
+  /** Rv 14. Schema `integer`. */
+  rv_14?: number | null;
+  /** Pct 14. Schema `numeric`. */
+  pct_14?: number | null;
+  /** Rv 16. Schema `integer`. */
+  rv_16?: number | null;
+  /** Pct 16. Schema `numeric`. */
+  pct_16?: number | null;
+  /** Rv 17. Schema `integer`. */
+  rv_17?: number | null;
+  /** Pct 17. Schema `numeric`. */
+  pct_17?: number | null;
+  /** Rv 18. Schema `integer`. */
+  rv_18?: number | null;
+  /** Pct 18. Schema `numeric`. */
+  pct_18?: number | null;
+  /** Rv 19. Schema `integer`. */
+  rv_19?: number | null;
+  /** Pct 19. Schema `numeric`. */
+  pct_19?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_catcher_throwing({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_catcher_throwing`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardCatcherThrowingRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player name. Schema `character`. */
+  player_name?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** First season in the range. Schema `integer`. */
+  start_year?: number | null;
+  /** Last season in the range. Schema `integer`. */
+  end_year?: number | null;
+  /** Sb attempts. Schema `integer`. */
+  sb_attempts?: number | null;
+  /** Catcher stealing runs. Schema `numeric`. */
+  catcher_stealing_runs?: number | null;
+  /** Caught-stealing above average. Schema `numeric`. */
+  caught_stealing_above_average?: number | null;
+  /** Caught stealing (count). Schema `integer`. */
+  n_cs?: number | null;
+  /** Rate cs. Schema `numeric`. */
+  rate_cs?: number | null;
+  /** Expected caught stealing rate. Schema `numeric`. */
+  est_cs_pct?: number | null;
+  /** Cs aa per throw. Schema `numeric`. */
+  cs_aa_per_throw?: number | null;
+  /** Seasonal runner speed. Schema `numeric`. */
+  seasonal_runner_speed?: number | null;
+  /** Runner distance from second. Schema `numeric`. */
+  runner_distance_from_second?: number | null;
+  /** Pop time. Schema `numeric`. */
+  pop_time?: number | null;
+  /** Exchange time. Schema `numeric`. */
+  exchange_time?: number | null;
+  /** Arm strength (mph, top throws). Schema `numeric`. */
+  arm_strength?: number | null;
+  /** Number of xcs with flight over xcs. Schema `numeric`. */
+  n_xcs_with_flight_over_xcs?: number | null;
+  /** Number of xcs with exchange over xcs. Schema `numeric`. */
+  n_xcs_with_exchange_over_xcs?: number | null;
+  /** Number of xcs with accuracy over xcs. Schema `numeric`. */
+  n_xcs_with_accuracy_over_xcs?: number | null;
+  /** Number of xcs with ground other over xcs. Schema `numeric`. */
+  n_xcs_with_ground_other_over_xcs?: number | null;
+  /** Number of xcs with onfly other over xcs. Schema `numeric`. */
+  n_xcs_with_onfly_other_over_xcs?: number | null;
+  /** Number of xcs with untracked other over xcs. Schema `numeric`. */
+  n_xcs_with_untracked_other_over_xcs?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_custom({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_custom`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardCustomRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_exit_velocity_barrels({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_exit_velocity_barrels`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardExitVelocityBarrelsRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Opportunities/attempts. Schema `integer`. */
+  attempts?: number | null;
+  /** Average launch angle (deg). Schema `numeric`. */
+  avg_hit_angle?: number | null;
+  /** Anglesweetspotpercent. Schema `numeric`. */
+  anglesweetspotpercent?: number | null;
+  /** Max exit velocity (mph). Schema `numeric`. */
+  max_hit_speed?: number | null;
+  /** Average exit velocity (mph). Schema `numeric`. */
+  avg_hit_speed?: number | null;
+  /** Ev50. Schema `numeric`. */
+  ev50?: number | null;
+  /** Fbld. Schema `numeric`. */
+  fbld?: number | null;
+  /** Gb. Schema `numeric`. */
+  gb?: number | null;
+  /** Max distance. Schema `integer`. */
+  max_distance?: number | null;
+  /** Avg distance. Schema `integer`. */
+  avg_distance?: number | null;
+  /** Avg hr distance. Schema `integer`. */
+  avg_hr_distance?: number | null;
+  /** Ev95plus. Schema `integer`. */
+  ev95plus?: number | null;
+  /** Ev95percent. Schema `numeric`. */
+  ev95percent?: number | null;
+  /** Barrels. Schema `integer`. */
+  barrels?: number | null;
+  /** Barrel rate (% of batted balls). Schema `numeric`. */
+  brl_percent?: number | null;
+  /** Barrels per plate appearance. Schema `numeric`. */
+  brl_pa?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_expected_stats({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_expected_stats`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardExpectedStatsRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Plate appearances. Schema `integer`. */
+  pa?: number | null;
+  /** Balls in play. Schema `integer`. */
+  bip?: number | null;
+  /** Batting average. Schema `numeric`. */
+  ba?: number | null;
+  /** Expected batting average (xBA). Schema `numeric`. */
+  est_ba?: number | null;
+  /** xBA minus actual BA (over/under-performance). Schema `numeric`. */
+  est_ba_minus_ba_diff?: number | null;
+  /** Slugging percentage. Schema `numeric`. */
+  slg?: number | null;
+  /** Expected slugging (xSLG). Schema `numeric`. */
+  est_slg?: number | null;
+  /** xSLG minus actual SLG. Schema `numeric`. */
+  est_slg_minus_slg_diff?: number | null;
+  /** Weighted on-base average. Schema `numeric`. */
+  woba?: number | null;
+  /** Expected wOBA (xwOBA). Schema `numeric`. */
+  est_woba?: number | null;
+  /** xwOBA minus actual wOBA. Schema `numeric`. */
+  est_woba_minus_woba_diff?: number | null;
+}
+
+/**
  * One row of `sdv.mlb.mlb_statcast_leaderboard_fielding_run_value({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_fielding_run_value`, verified on a real sdv-py capture).
  */
 export interface MlbStatcastLeaderboardFieldingRunValueRow {
@@ -64,6 +676,136 @@ export interface MlbStatcastLeaderboardFieldingRunValueRow {
   n_teams?: number | null;
   /** Team name. Schema `character`. */
   team_name?: string | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_home_runs({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_home_runs`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardHomeRunsRow {
+  /** Player. Schema `character`. */
+  player?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Team abbreviation. Schema `character`. */
+  team_abbrev?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Record/pitch type. Schema `character`. */
+  type?: string | null;
+  /** Avg hr trot. Schema `numeric`. */
+  avg_hr_trot?: number | null;
+  /** Doubters. Schema `integer`. */
+  doubters?: number | null;
+  /** Mostly gone. Schema `integer`. */
+  mostly_gone?: number | null;
+  /** No doubters. Schema `integer`. */
+  no_doubters?: number | null;
+  /** No doubter per. Schema `numeric`. */
+  no_doubter_per?: number | null;
+  /** Hr total. Schema `integer`. */
+  hr_total?: number | null;
+  /** Xhr. Schema `numeric`. */
+  xhr?: number | null;
+  /** Xhr diff. Schema `numeric`. */
+  xhr_diff?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_outfield_directional_oaa({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_outfield_directional_oaa`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardOutfieldDirectionalOaaRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Opportunities/attempts. Schema `integer`. */
+  attempts?: number | null;
+  /** Outs Above Average (count). Schema `integer`. */
+  n_outs_above_average?: number | null;
+  /** Number of oaa slice back left. Schema `integer`. */
+  n_oaa_slice_back_left?: number | null;
+  /** Number of oaa slice back. Schema `integer`. */
+  n_oaa_slice_back?: number | null;
+  /** Number of oaa slice back right. Schema `integer`. */
+  n_oaa_slice_back_right?: number | null;
+  /** Number of oaa slice back all. Schema `integer`. */
+  n_oaa_slice_back_all?: number | null;
+  /** Number of oaa slice in left. Schema `integer`. */
+  n_oaa_slice_in_left?: number | null;
+  /** Number of oaa slice in. Schema `integer`. */
+  n_oaa_slice_in?: number | null;
+  /** Number of oaa slice in right. Schema `integer`. */
+  n_oaa_slice_in_right?: number | null;
+  /** Number of oaa slice in all. Schema `integer`. */
+  n_oaa_slice_in_all?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_outfield_jump({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_outfield_jump`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardOutfieldJumpRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM id of the responsible fielder. Schema `integer` (an id). */
+  resp_fielder_id?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Outs Above Average. Schema `integer`. */
+  outs_above_average?: number | null;
+  /** Outs per play. Schema `numeric`. */
+  outs_per_play?: number | null;
+  /** Rel league burst distance. Schema `numeric`. */
+  rel_league_burst_distance?: number | null;
+  /** Rel league reaction distance. Schema `numeric`. */
+  rel_league_reaction_distance?: number | null;
+  /** Rel league routing distance. Schema `numeric`. */
+  rel_league_routing_distance?: number | null;
+  /** Rel league bootup distance. Schema `numeric`. */
+  rel_league_bootup_distance?: number | null;
+  /** F bootup distance. Schema `numeric`. */
+  f_bootup_distance?: number | null;
+  /** Sample count (pitches/events). Schema `integer`. */
+  n?: number | null;
+  /** Number of outs. Schema `integer`. */
+  n_outs?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_outs_above_average({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_outs_above_average`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardOutsAboveAverageRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Team display name. Schema `character`. */
+  display_team_name?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Primary position (formatted). Schema `character`. */
+  primary_pos_formatted?: string | null;
+  /** Fielding Run Value (runs). Schema `integer`. */
+  fielding_runs_prevented?: number | null;
+  /** Outs Above Average. Schema `integer`. */
+  outs_above_average?: number | null;
+  /** Outs above average infront. Schema `integer`. */
+  outs_above_average_infront?: number | null;
+  /** Outs above average lateral toward3bline. Schema `integer`. */
+  outs_above_average_lateral_toward3bline?: number | null;
+  /** Outs above average lateral toward1bline. Schema `integer`. */
+  outs_above_average_lateral_toward1bline?: number | null;
+  /** Outs above average behind. Schema `integer`. */
+  outs_above_average_behind?: number | null;
+  /** Outs above average rhh. Schema `integer`. */
+  outs_above_average_rhh?: number | null;
+  /** Outs above average lhh. Schema `integer`. */
+  outs_above_average_lhh?: number | null;
+  /** Actual success rate formatted. Schema `character`. */
+  actual_success_rate_formatted?: string | null;
+  /** Adj estimated success rate formatted. Schema `character`. */
+  adj_estimated_success_rate_formatted?: string | null;
+  /** Diff success rate formatted. Schema `character`. */
+  diff_success_rate_formatted?: string | null;
 }
 
 /**
@@ -130,6 +872,658 @@ export interface MlbStatcastLeaderboardParkFactorsRow {
   index_hr?: number | null;
   /** Year range. Schema `character`. */
   year_range?: string | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_percentile_rankings({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_percentile_rankings`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardPercentileRankingsRow {
+  /** Player name. Schema `character`. */
+  player_name?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Percentile rank, 0 to 100, for expected wOBA. Schema `integer`. */
+  xwoba?: number | null;
+  /** Percentile rank, 0 to 100, for expected batting average. Schema `integer`. */
+  xba?: number | null;
+  /** Percentile rank, 0 to 100, for expected slugging. Schema `integer`. */
+  xslg?: number | null;
+  /** Percentile rank, 0 to 100, for expected isolated power. Schema `integer`. */
+  xiso?: number | null;
+  /** Percentile rank, 0 to 100, for expected on-base percentage. Schema `integer`. */
+  xobp?: number | null;
+  /** Percentile rank, 0 to 100, for barrels. Schema `integer`. */
+  brl?: number | null;
+  /** Percentile rank, 0 to 100, for barrel rate (% of batted balls). Schema `integer`. */
+  brl_percent?: number | null;
+  /** Percentile rank, 0 to 100, for exit velocity. Schema `integer`. */
+  exit_velocity?: number | null;
+  /** Percentile rank, 0 to 100, for maximum exit velocity. Schema `integer`. */
+  max_ev?: number | null;
+  /** Percentile rank, 0 to 100, for hard-hit rate (95+ mph EV). Schema `integer`. */
+  hard_hit_percent?: number | null;
+  /** Percentile rank, 0 to 100, for strikeout rate. Schema `integer`. */
+  k_percent?: number | null;
+  /** Percentile rank, 0 to 100, for walk rate. Schema `integer`. */
+  bb_percent?: number | null;
+  /** Percentile rank, 0 to 100, for whiff rate. Schema `integer`. */
+  whiff_percent?: number | null;
+  /** Percentile rank, 0 to 100, for chase rate. Schema `integer`. */
+  chase_percent?: number | null;
+  /** Percentile rank, 0 to 100, for arm strength. Schema `integer`. */
+  arm_strength?: number | null;
+  /** Percentile rank, 0 to 100, for sprint speed. Schema `integer`. */
+  sprint_speed?: number | null;
+  /** Percentile rank, 0 to 100, for Outs Above Average. Schema `integer`. */
+  oaa?: number | null;
+  /** Percentile rank, 0 to 100, for bat speed. Schema `integer`. */
+  bat_speed?: number | null;
+  /** Percentile rank, 0 to 100, for squared up rate. Schema `integer`. */
+  squared_up_rate?: number | null;
+  /** Percentile rank, 0 to 100, for swing length. Schema `integer`. */
+  swing_length?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_pitch_arsenal_stats({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_pitch_arsenal_stats`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardPitchArsenalStatsRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Team name (alternate form). Schema `character`. */
+  team_name_alt?: string | null;
+  /** Pitch type code. Schema `character`. */
+  pitch_type?: string | null;
+  /** Pitch type name. Schema `character`. */
+  pitch_name?: string | null;
+  /** Run value per 100 pitches. Schema `numeric`. */
+  run_value_per_100?: number | null;
+  /** Run value (runs). Schema `integer`. */
+  run_value?: number | null;
+  /** Pitches. Schema `integer`. */
+  pitches?: number | null;
+  /** Pitch usage. Schema `numeric`. */
+  pitch_usage?: number | null;
+  /** Plate appearances. Schema `integer`. */
+  pa?: number | null;
+  /** Batting average. Schema `numeric`. */
+  ba?: number | null;
+  /** Slugging percentage. Schema `numeric`. */
+  slg?: number | null;
+  /** Weighted on-base average. Schema `numeric`. */
+  woba?: number | null;
+  /** Whiff rate (swings and misses / swings). Schema `numeric`. */
+  whiff_percent?: number | null;
+  /** Strikeout rate. Schema `numeric`. */
+  k_percent?: number | null;
+  /** Put away. Schema `numeric`. */
+  put_away?: number | null;
+  /** Expected batting average (xBA). Schema `numeric`. */
+  est_ba?: number | null;
+  /** Expected slugging (xSLG). Schema `numeric`. */
+  est_slg?: number | null;
+  /** Expected wOBA (xwOBA). Schema `numeric`. */
+  est_woba?: number | null;
+  /** Hard-hit rate (95+ mph EV). Schema `numeric`. */
+  hard_hit_percent?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_pitch_arsenals({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_pitch_arsenals`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardPitchArsenalsRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM id of the pitcher. Schema `integer` (an id). */
+  pitcher?: string | null;
+  /** Average speed of the four-seam fastball, in mph. Schema `numeric`. */
+  ff_avg_speed?: number | null;
+  /** Average speed of the sinker, in mph. Schema `numeric`. */
+  si_avg_speed?: number | null;
+  /** Average speed of the cutter, in mph. Schema `numeric`. */
+  fc_avg_speed?: number | null;
+  /** Average speed of the slider, in mph. Schema `numeric`. */
+  sl_avg_speed?: number | null;
+  /** Average speed of the changeup, in mph. Schema `numeric`. */
+  ch_avg_speed?: number | null;
+  /** Average speed of the curveball, in mph. Schema `numeric`. */
+  cu_avg_speed?: number | null;
+  /** Average speed of the splitter, in mph. Schema `numeric`. */
+  fs_avg_speed?: number | null;
+  /** Average speed of the knuckleball, in mph. Schema `numeric`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  kn_avg_speed?: unknown;
+  /** Average speed of the sweeper, in mph. Schema `numeric`. */
+  st_avg_speed?: number | null;
+  /** Average speed of the slurve, in mph. Schema `numeric`. */
+  sv_avg_speed?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_pitch_movement({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_pitch_movement`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardPitchMovementRow {
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM id of the pitcher. Schema `integer` (an id). */
+  pitcher_id?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** Team name abbrev. Schema `character`. */
+  team_name_abbrev?: string | null;
+  /** Pitcher handedness (R/L). Schema `character`. */
+  pitch_hand?: string | null;
+  /** Average pitch velocity (mph). Schema `numeric`. */
+  avg_speed?: number | null;
+  /** Pitches thrown. Schema `integer`. */
+  pitches_thrown?: number | null;
+  /** Total pitches. Schema `integer`. */
+  total_pitches?: number | null;
+  /** Pitches per game. Schema `numeric`. */
+  pitches_per_game?: number | null;
+  /** Pitch per. Schema `numeric`. */
+  pitch_per?: number | null;
+  /** Pitch type code. Schema `character`. */
+  pitch_type?: string | null;
+  /** Pitch type name. Schema `character`. */
+  pitch_type_name?: string | null;
+  /** Pitcher break z. Schema `numeric`. */
+  pitcher_break_z?: number | null;
+  /** League break z. Schema `numeric`. */
+  league_break_z?: number | null;
+  /** Diff z. Schema `numeric`. */
+  diff_z?: number | null;
+  /** Rise. Schema `integer`. */
+  rise?: number | null;
+  /** Pitcher break z induced. Schema `numeric`. */
+  pitcher_break_z_induced?: number | null;
+  /** Pitcher break x. Schema `numeric`. */
+  pitcher_break_x?: number | null;
+  /** League break x. Schema `numeric`. */
+  league_break_x?: number | null;
+  /** Diff x. Schema `numeric`. */
+  diff_x?: number | null;
+  /** Tail. Schema `integer`. */
+  tail?: number | null;
+  /** Percent rank diff z. Schema `numeric`. */
+  percent_rank_diff_z?: number | null;
+  /** Percent rank diff x. Schema `numeric`. */
+  percent_rank_diff_x?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_pitch_tempo({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_pitch_tempo`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardPitchTempoRow {
+  /** MLBAM id of the player/team entity. Schema `integer` (an id). */
+  entity_id?: string | null;
+  /** Player (or team) entity name. Schema `character`. */
+  entity_name?: string | null;
+  /** Entity code. Schema `character`. */
+  entity_code?: string | null;
+  /** MLBAM team id. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Total pitches. Schema `integer`. */
+  total_pitches?: number | null;
+  /** Repeat of total_pitches (Savant names two columns the same). Schema `integer`. */
+  total_pitches_1?: number | null;
+  /** Total pitches empty. Schema `integer`. */
+  total_pitches_empty?: number | null;
+  /** Median tempo (s) with bases empty. Schema `numeric`. */
+  median_seconds_empty?: number | null;
+  /** Total pitches onbase. Schema `integer`. */
+  total_pitches_onbase?: number | null;
+  /** Repeat of median_seconds_empty (Savant names two columns the same). Schema `numeric`. */
+  median_seconds_empty_1?: number | null;
+  /** Freq hot. Schema `numeric`. */
+  freq_hot?: number | null;
+  /** Freq warm. Schema `numeric`. */
+  freq_warm?: number | null;
+  /** Freq cold. Schema `numeric`. */
+  freq_cold?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_pitcher_running_game({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_pitcher_running_game`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardPitcherRunningGameRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player name. Schema `character`. */
+  player_name?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** First season in the range. Schema `integer`. */
+  start_year?: number | null;
+  /** Last season in the range. Schema `integer`. */
+  end_year?: number | null;
+  /** Key target base. Schema `character`. */
+  key_target_base?: string | null;
+  /** Runs prevented on running attr. Schema `numeric`. */
+  runs_prevented_on_running_attr?: number | null;
+  /** Number of pitcher cs aa. Schema `numeric`. */
+  n_pitcher_cs_aa?: number | null;
+  /** Number of init. Schema `integer`. */
+  n_init?: number | null;
+  /** Rate sbx. Schema `numeric`. */
+  rate_sbx?: number | null;
+  /** Stolen bases allowed (count). Schema `integer`. */
+  n_sb?: number | null;
+  /** Caught stealing (count). Schema `integer`. */
+  n_cs?: number | null;
+  /** Number of pk. Schema `integer`. */
+  n_pk?: number | null;
+  /** Number of bk. Schema `integer`. */
+  n_bk?: number | null;
+  /** Number of fb. Schema `integer`. */
+  n_fb?: number | null;
+  /** Number of plus. Schema `integer`. */
+  n_plus?: number | null;
+  /** Number of minus. Schema `integer`. */
+  n_minus?: number | null;
+  /** Net attr plus. Schema `numeric`. */
+  net_attr_plus?: number | null;
+  /** Net attr minus. Schema `numeric`. */
+  net_attr_minus?: number | null;
+  /** Average primary lead distance (ft). Schema `numeric`. */
+  r_primary_lead?: number | null;
+  /** Average secondary lead (ft). Schema `numeric`. */
+  r_secondary_lead?: number | null;
+  /** R sec minus prim lead. Schema `numeric`. */
+  r_sec_minus_prim_lead?: number | null;
+  /** R primary lead sbx. Schema `numeric`. */
+  r_primary_lead_sbx?: number | null;
+  /** R secondary lead sbx. Schema `numeric`. */
+  r_secondary_lead_sbx?: number | null;
+  /** R sec minus prim lead sbx. Schema `numeric`. */
+  r_sec_minus_prim_lead_sbx?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_poptime({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_poptime`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardPoptimeRow {
+  /** Player (or team) entity name. Schema `character`. */
+  entity_name?: string | null;
+  /** MLBAM id of the player/team entity. Schema `integer` (an id). */
+  entity_id?: string | null;
+  /** MLBAM team id. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Player age. Schema `integer`. */
+  age?: number | null;
+  /** Max-effort arm velo to 2B/3B (mph). Schema `numeric`. */
+  maxeff_arm_2b_3b_sba?: number | null;
+  /** Transfer/exchange time (s). Schema `numeric`. */
+  exchange_2b_3b_sba?: number | null;
+  /** Pop-time sample (throws to 2B). Schema `integer`. */
+  pop_2b_sba_count?: number | null;
+  /** Pop time to 2B on stolen-base attempts (s). Schema `numeric`. */
+  pop_2b_sba?: number | null;
+  /** Pop 2b cs. Schema `numeric`. */
+  pop_2b_cs?: number | null;
+  /** Pop 2b sb. Schema `numeric`. */
+  pop_2b_sb?: number | null;
+  /** Pop 3b sba count. Schema `integer`. */
+  pop_3b_sba_count?: number | null;
+  /** Pop 3b sba. Schema `numeric`. */
+  pop_3b_sba?: number | null;
+  /** Pop 3b cs. Schema `numeric`. */
+  pop_3b_cs?: number | null;
+  /** Pop 3b sb. Schema `numeric`. */
+  pop_3b_sb?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_running_splits({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_running_splits`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardRunningSplitsRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Team/name abbreviation. Schema `character`. */
+  name_abbrev?: string | null;
+  /** MLBAM team id. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Position name. Schema `character`. */
+  position_name?: string | null;
+  /** Player age. Schema `integer`. */
+  age?: number | null;
+  /** Batter side (R/L/S). Schema `character`. */
+  bat_side?: string | null;
+  /** Seconds since hit 000. Schema `numeric`. */
+  seconds_since_hit_000?: number | null;
+  /** Seconds since hit 005. Schema `numeric`. */
+  seconds_since_hit_005?: number | null;
+  /** Seconds since hit 010. Schema `numeric`. */
+  seconds_since_hit_010?: number | null;
+  /** Seconds since hit 015. Schema `numeric`. */
+  seconds_since_hit_015?: number | null;
+  /** Seconds since hit 020. Schema `numeric`. */
+  seconds_since_hit_020?: number | null;
+  /** Seconds since hit 025. Schema `numeric`. */
+  seconds_since_hit_025?: number | null;
+  /** Seconds since hit 030. Schema `numeric`. */
+  seconds_since_hit_030?: number | null;
+  /** Seconds since hit 035. Schema `numeric`. */
+  seconds_since_hit_035?: number | null;
+  /** Seconds since hit 040. Schema `numeric`. */
+  seconds_since_hit_040?: number | null;
+  /** Seconds since hit 045. Schema `numeric`. */
+  seconds_since_hit_045?: number | null;
+  /** Seconds since hit 050. Schema `numeric`. */
+  seconds_since_hit_050?: number | null;
+  /** Seconds since hit 055. Schema `numeric`. */
+  seconds_since_hit_055?: number | null;
+  /** Seconds since hit 060. Schema `numeric`. */
+  seconds_since_hit_060?: number | null;
+  /** Seconds since hit 065. Schema `numeric`. */
+  seconds_since_hit_065?: number | null;
+  /** Seconds since hit 070. Schema `numeric`. */
+  seconds_since_hit_070?: number | null;
+  /** Seconds since hit 075. Schema `numeric`. */
+  seconds_since_hit_075?: number | null;
+  /** Seconds since hit 080. Schema `numeric`. */
+  seconds_since_hit_080?: number | null;
+  /** Seconds since hit 085. Schema `numeric`. */
+  seconds_since_hit_085?: number | null;
+  /** Seconds since hit 090. Schema `numeric`. */
+  seconds_since_hit_090?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_spin_direction({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_spin_direction`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardSpinDirectionRow {
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Pitcher handedness (R/L). Schema `character`. */
+  pitch_hand?: string | null;
+  /** Pitch type (API code). Schema `character`. */
+  api_pitch_type?: string | null;
+  /** Number of pitches. Schema `integer`. */
+  n_pitches?: number | null;
+  /** Release speed. Schema `numeric`. */
+  release_speed?: number | null;
+  /** Spin rate (rpm). Schema `integer`. */
+  spin_rate?: number | null;
+  /** Movement inches. Schema `numeric`. */
+  movement_inches?: number | null;
+  /** Alan active spin rate. Schema `numeric`. */
+  alan_active_spin_pct?: number | null;
+  /** Active (useful) spin (%). Schema `numeric`. */
+  active_spin?: number | null;
+  /** Hawkeye measured. Schema `numeric`. */
+  hawkeye_measured?: number | null;
+  /** Movement inferred. Schema `numeric`. */
+  movement_inferred?: number | null;
+  /** Api pitch name. Schema `character`. */
+  api_pitch_name?: string | null;
+  /** Active spin (formatted, %). Schema `integer`. */
+  active_spin_formatted?: number | null;
+  /** Hawkeye measured clock minutes. Schema `integer`. */
+  hawkeye_measured_clock_minutes?: number | null;
+  /** Movement inferred clock minutes. Schema `integer`. */
+  movement_inferred_clock_minutes?: number | null;
+  /** Diff measured inferred. Schema `numeric`. */
+  diff_measured_inferred?: number | null;
+  /** Diff2. Schema `numeric`. */
+  diff2?: number | null;
+  /** Diff measured inferred minutes. Schema `integer`. */
+  diff_measured_inferred_minutes?: number | null;
+  /** Hawkeye measured clock hh. Schema `integer`. */
+  hawkeye_measured_clock_hh?: number | null;
+  /** Hawkeye measured clock mm. Schema `integer`. */
+  hawkeye_measured_clock_mm?: number | null;
+  /** Movement inferred clock hh. Schema `integer`. */
+  movement_inferred_clock_hh?: number | null;
+  /** Movement inferred clock mm. Schema `integer`. */
+  movement_inferred_clock_mm?: number | null;
+  /** Diff clock hh. Schema `integer`. */
+  diff_clock_hh?: number | null;
+  /** Diff clock mm. Schema `integer`. */
+  diff_clock_mm?: number | null;
+  /** Hawkeye measured clock label. Schema `character`. */
+  hawkeye_measured_clock_label?: string | null;
+  /** Movement inferred clock label. Schema `character`. */
+  movement_inferred_clock_label?: string | null;
+  /** Diff clock label. Schema `character`. */
+  diff_clock_label?: string | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_sprint_speed({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_sprint_speed`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardSprintSpeedRow {
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** MLBAM team id. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Team abbreviation. Schema `character`. */
+  team?: string | null;
+  /** Position. Schema `character`. */
+  position?: string | null;
+  /** Player age. Schema `integer`. */
+  age?: number | null;
+  /** Competitive runs (qualifying sprint-speed runs). Schema `integer`. */
+  competitive_runs?: number | null;
+  /** Bolts. Schema `integer`. */
+  bolts?: number | null;
+  /** Home-to-first time (s). Schema `numeric`. */
+  hp_to_1b?: number | null;
+  /** Sprint speed (ft/sec, top 50% of competitive runs). Schema `numeric`. */
+  sprint_speed?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_swing_path({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_swing_path`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardSwingPathRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  id?: string | null;
+  /** Player (or entity) name. Schema `character`. */
+  name?: string | null;
+  /** Side. Schema `character`. */
+  side?: string | null;
+  /** Average bat speed (mph). Schema `numeric`. */
+  avg_bat_speed?: number | null;
+  /** Swing tilt (deg). Schema `numeric`. */
+  swing_tilt?: number | null;
+  /** Attack angle (deg, bat path at contact). Schema `numeric`. */
+  attack_angle?: number | null;
+  /** Attack direction (deg, pull/oppo). Schema `numeric`. */
+  attack_direction?: number | null;
+  /** Rate of swings in the ideal attack-angle window. Schema `numeric`. */
+  ideal_attack_angle_rate?: number | null;
+  /** Avg intercept y vs plate. Schema `numeric`. */
+  avg_intercept_y_vs_plate?: number | null;
+  /** Avg intercept y vs batter. Schema `numeric`. */
+  avg_intercept_y_vs_batter?: number | null;
+  /** Avg batter y position. Schema `numeric`. */
+  avg_batter_y_position?: number | null;
+  /** Avg batter x position. Schema `numeric`. */
+  avg_batter_x_position?: number | null;
+  /** Competitive swings. Schema `integer`. */
+  competitive_swings?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_swing_take({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_swing_take`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardSwingTakeRow {
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Last name, first name. Schema `character`. */
+  "last_name, first_name"?: string | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** MLBAM team id. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Plate appearances. Schema `integer`. */
+  pa?: number | null;
+  /** Pitches. Schema `integer`. */
+  pitches?: number | null;
+  /** Runs all. Schema `double`. */
+  runs_all?: number | null;
+  /** Runs heart. Schema `double`. */
+  runs_heart?: number | null;
+  /** Runs shadow. Schema `double`. */
+  runs_shadow?: number | null;
+  /** Runs chase. Schema `double`. */
+  runs_chase?: number | null;
+  /** Runs waste. Schema `double`. */
+  runs_waste?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_swing_timing({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_swing_timing`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardSwingTimingRow {
+  /** MLBAM player id. Schema `integer` (an id). */
+  id?: string | null;
+  /** Player (or entity) name. Schema `character`. */
+  name?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** Batter side (formatted). Schema `character`. */
+  bat_side_formatted?: string | null;
+  /** Average miss distance (in) on swings. Schema `numeric`. */
+  miss_distance?: number | null;
+  /** Flawed rate. Schema `numeric`. */
+  flawed_percent?: number | null;
+  /** Perfect rate. Schema `numeric`. */
+  perfect_percent?: number | null;
+  /** Tied up rate. Schema `numeric`. */
+  tied_up_percent?: number | null;
+  /** Avg x tied up. Schema `numeric`. */
+  avg_x_tied_up?: number | null;
+  /** Centered rate. Schema `numeric`. */
+  centered_percent?: number | null;
+  /** Flailed rate. Schema `numeric`. */
+  flailed_percent?: number | null;
+  /** Avg x flail. Schema `numeric`. */
+  avg_x_flail?: number | null;
+  /** Early rate. Schema `numeric`. */
+  early_percent?: number | null;
+  /** Avg y early. Schema `numeric`. */
+  avg_y_early?: number | null;
+  /** On time rate. Schema `numeric`. */
+  on_time_percent?: number | null;
+  /** Late rate. Schema `numeric`. */
+  late_percent?: number | null;
+  /** Avg y late. Schema `numeric`. */
+  avg_y_late?: number | null;
+  /** Number of swings. Schema `integer`. */
+  n_swings?: number | null;
+  /** Whiff rate. Schema `numeric`. */
+  whiff_rate?: number | null;
+  /** Competitive rate. Schema `numeric`. */
+  competitive_percent?: number | null;
+  /** Over rate. Schema `numeric`. */
+  over_percent?: number | null;
+  /** Avg z over. Schema `numeric`. */
+  avg_z_over?: number | null;
+  /** Lined up rate. Schema `numeric`. */
+  lined_up_percent?: number | null;
+  /** Under rate. Schema `numeric`. */
+  under_percent?: number | null;
+  /** Avg z under. Schema `numeric`. */
+  avg_z_under?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_timer_infractions({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_timer_infractions`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardTimerInfractionsRow {
+  /** MLBAM id of the player/team entity. Schema `integer` (an id). */
+  entity_id?: string | null;
+  /** Player (or team) entity name. Schema `character`. */
+  entity_name?: string | null;
+  /** Season year. Schema `integer`. */
+  year?: number | null;
+  /** Pitches. Schema `integer`. */
+  pitches?: number | null;
+  /** Pitch-timer violations (total). Schema `integer`. */
+  all_violations?: number | null;
+  /** Pitcher timer. Schema `integer`. */
+  pitcher_timer?: number | null;
+  /** Batter timer. Schema `integer`. */
+  batter_timer?: number | null;
+  /** Batter timeout. Schema `integer`. */
+  batter_timeout?: number | null;
+  /** Catcher timer. Schema `integer`. */
+  catcher_timer?: number | null;
+  /** Defensive shift. Schema `integer`. */
+  defensive_shift?: number | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_year_to_year({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_year_to_year`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardYearToYearRow {
+  /** Player (or entity) name. Schema `character`. */
+  name?: string | null;
+  /** MLBAM id of the player/team entity. Schema `integer` (an id). */
+  entity_id?: string | null;
+  /** 2015. Schema `double`. */
+  "2015"?: number | null;
+  /** 2016. Schema `double`. */
+  "2016"?: number | null;
+  /** Delta 2015 2016. Schema `double`. */
+  delta_2015_2016?: number | null;
+  /** 2017. Schema `double`. */
+  "2017"?: number | null;
+  /** Delta 2016 2017. Schema `double`. */
+  delta_2016_2017?: number | null;
+  /** 2018. Schema `double`. */
+  "2018"?: number | null;
+  /** Delta 2017 2018. Schema `double`. */
+  delta_2017_2018?: number | null;
+  /** 2019. Schema `double`. */
+  "2019"?: number | null;
+  /** Delta 2018 2019. Schema `double`. */
+  delta_2018_2019?: number | null;
+  /** 2020. Schema `double`. */
+  "2020"?: number | null;
+  /** Delta 2019 2020. Schema `double`. */
+  delta_2019_2020?: number | null;
+  /** 2021. Schema `double`. */
+  "2021"?: number | null;
+  /** Delta 2020 2021. Schema `double`. */
+  delta_2020_2021?: number | null;
+  /** 2022. Schema `double`. */
+  "2022"?: number | null;
+  /** Delta 2021 2022. Schema `double`. */
+  delta_2021_2022?: number | null;
+  /** 2023. Schema `double`. */
+  "2023"?: number | null;
+  /** Delta 2022 2023. Schema `double`. */
+  delta_2022_2023?: number | null;
+  /** 2024. Schema `double`. */
+  "2024"?: number | null;
+  /** Delta 2023 2024. Schema `double`. */
+  delta_2023_2024?: number | null;
+  /** 2025. Schema `double`. */
+  "2025"?: number | null;
+  /** Delta 2024 2025. Schema `double`. */
+  delta_2024_2025?: number | null;
+  /** 2026. Schema `double`. */
+  "2026"?: number | null;
+  /** Delta 2025 2026. Schema `double`. */
+  delta_2025_2026?: number | null;
 }
 
 /**

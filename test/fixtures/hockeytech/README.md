@@ -83,3 +83,12 @@ Byte copies of saved replies in sdv-py's `tests/fixtures/hockeytech/` at aa0b309
 
 A shot game holds `pbp` (`gameCenterPlayByPlay`), `summary` (the part of `gc/gamesummary` that
 `enrich_pbp` reads) and `box`.
+
+## Added 2026-12-31 (sdv-py b388f4e608)
+
+Byte copy of a saved reply in sdv-py's `tests/fixtures/hockeytech/` at b388f4e608, read by the
+`parse_hockeytech_teams` test in `test/parsers/hockeytech.test.js`.
+
+| File | Request | Notes |
+|---|---|---|
+| `pwhl_teams_5.json` | `modulekit/teamsbyseason`, PWHL `season_id` 5 | the API key it echoes is redacted, as in sdv-py |

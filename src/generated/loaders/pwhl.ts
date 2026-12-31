@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 21 dataset loaders for `sdv.pwhl`: each reads a published
+// 24 dataset loaders for `sdv.pwhl`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -31,6 +31,9 @@ import type {
   LoadPwhlSkaterBoxscoresRow,
   LoadPwhlTeamBoxscoresRow,
   LoadPwhlThreeStarsRow,
+  LoadPwhlTeamRatingsRow,
+  LoadPwhlGamePredictionsRow,
+  LoadPwhlUpcomingPredictionsRow,
 } from "../loader_rows/pwhl.js";
 
 const LOAD_PHF_PBP: ReleaseLoaderDef = {"fn":"load_phf_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/phf_pbp/play_by_play_{season}.parquet","minSeason":2016};
@@ -494,3 +497,75 @@ const LOAD_PWHL_THREE_STARS: ReleaseLoaderDef = {"fn":"load_pwhl_three_stars","u
 export const loadPwhlThreeStars = seasonLoader<LoadPwhlThreeStarsRow>(LOAD_PWHL_THREE_STARS);
 /** snake_case alias of {@link loadPwhlThreeStars} (py/R parity). */
 export const load_pwhl_three_stars = loadPwhlThreeStars;
+
+const LOAD_PWHL_TEAM_RATINGS: ReleaseLoaderDef = {"fn":"load_pwhl_team_ratings","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_team_ratings/pwhl_team_ratings_{season}.parquet","minSeason":2024};
+
+/**
+ * Load `pwhl_team_ratings` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_team_ratings
+ *
+ * Note: One row per team and game date: opponent-adjusted expected goals and goals for and against, from the games played before that day, with ranks. Filter to one as_of_date for a table of the league. A season's first game date has no rows. Built by fastRhockey-pwhl-data from the league's play-by-play. season is the END year, 2024 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2024); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2024.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.pwhl.loadPwhlTeamRatings({ seasons: 2026 });
+ */
+export const loadPwhlTeamRatings = seasonLoader<LoadPwhlTeamRatingsRow>(LOAD_PWHL_TEAM_RATINGS);
+/** snake_case alias of {@link loadPwhlTeamRatings} (py/R parity). */
+export const load_pwhl_team_ratings = loadPwhlTeamRatings;
+
+const LOAD_PWHL_GAME_PREDICTIONS: ReleaseLoaderDef = {"fn":"load_pwhl_game_predictions","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_game_predictions/pwhl_game_predictions_{season}.parquet","minSeason":2024};
+
+/**
+ * Load `pwhl_game_predictions` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_game_predictions
+ *
+ * Note: One row per game already played: its pregame expected goals, win and regulation-tie probabilities from the two teams' ratings on that day. The first game date of a season has no rows, and a team's first game is null. load_pwhl_upcoming_predictions has the games still to come. Built by fastRhockey-pwhl-data from the league's play-by-play. season is the END year, 2024 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2024); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2024.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.pwhl.loadPwhlGamePredictions({ seasons: 2026 });
+ */
+export const loadPwhlGamePredictions = seasonLoader<LoadPwhlGamePredictionsRow>(LOAD_PWHL_GAME_PREDICTIONS);
+/** snake_case alias of {@link loadPwhlGamePredictions} (py/R parity). */
+export const load_pwhl_game_predictions = loadPwhlGamePredictions;
+
+const LOAD_PWHL_UPCOMING_PREDICTIONS: ReleaseLoaderDef = {"fn":"load_pwhl_upcoming_predictions","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_upcoming_predictions/pwhl_upcoming_predictions_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `pwhl_upcoming_predictions` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_upcoming_predictions
+ *
+ * Note: One row per game of the season still to be played: expected goals, win and regulation-tie probabilities from the two teams' ratings on as_of_date, the day the file was built. Rebuilt after each daily PWHL build; a game leaves the table once it is played and is then in load_pwhl_game_predictions, except the games of the season's first game date, which that table leaves out. Not a full schedule: a postponed game is missing until it has a new date. When the season is over the file has no rows. The forecasts are not kept, so yesterday's are gone. season is the END year, 2027 on. Built by fastRhockey-pwhl-data with pwhl_upcoming_predictions.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.pwhl.loadPwhlUpcomingPredictions({ seasons: 2027 });
+ */
+export const loadPwhlUpcomingPredictions = seasonLoader<LoadPwhlUpcomingPredictionsRow>(LOAD_PWHL_UPCOMING_PREDICTIONS);
+/** snake_case alias of {@link loadPwhlUpcomingPredictions} (py/R parity). */
+export const load_pwhl_upcoming_predictions = loadPwhlUpcomingPredictions;

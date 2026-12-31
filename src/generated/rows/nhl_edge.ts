@@ -231,6 +231,56 @@ export interface NhlEdgeGoalie5v5DetailRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_edge_goalie_5v5_top_10({ parsed: true })` (returns schema `native/nhl_edge/goalie_5v5_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeGoalie5v5Top10Row {
+  /** Save percentage. Schema `double`. */
+  save_pctg?: number | null;
+  /** Goalie's save percentage at 5-on-5 while the score is close, as a fraction from 0 to 1. Schema `double`. */
+  save_pctg_close?: number | null;
+  /** Shots on goal. Schema `integer`. */
+  shots?: number | null;
+  /** Shots on goal the goalie faced per 60 minutes of 5-on-5 play. Schema `double`. */
+  shots_per60?: number | null;
+  /** Player first name (default language). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL to the player headshot image. Schema `character`. */
+  player_headshot?: string | null;
+  /** Player last name (default language). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Primary player position. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug for the player. Schema `character`. */
+  player_slug?: string | null;
+  /** Player jersey number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Player team abbreviation. Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Player team common name (default locale). Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Player team place name with preposition (default locale). Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Player team place name with preposition (French locale). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** Player team URL-friendly slug. Schema `character`. */
+  player_team_slug?: string | null;
+  /** Player team dark-mode logo URL. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** Player team light-mode logo URL. Schema `character`. */
+  player_team_team_logo_light?: string | null;
+  /** Player first name (Czech locale). Schema `character`. */
+  player_first_name_cs?: string | null;
+  /** Player first name (Slovak locale). Schema `character`. */
+  player_first_name_sk?: string | null;
+  /** Player last name (Czech locale). Schema `character`. */
+  player_last_name_cs?: string | null;
+  /** Player last name (Finnish). Schema `character`. */
+  player_last_name_fi?: string | null;
+  /** Player last name (Slovak locale). Schema `character`. */
+  player_last_name_sk?: string | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_edge_goalie_comparison({ parsed: true })` (returns schema `native/nhl_edge/goalie_comparison`, verified on a real sdv-py capture).
  */
 export interface NhlEdgeGoalieComparisonRow {
@@ -384,6 +434,56 @@ export interface NhlEdgeGoalieDetailRow {
   stats_point_pctg_percentile?: number | null;
   /** League-average points percentage (team winning percentage when the goalie starts) used as the EDGE comparative baseline. Schema `double`. */
   stats_point_pctg_league_avg?: number | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_edge_goalie_edge_save_pctg_top_10({ parsed: true })` (returns schema `native/nhl_edge/goalie_edge_save_pctg_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeGoalieEdgeSavePctgTop10Row {
+  /** Games in which the goalie posted a save percentage above .900. Schema `integer`. */
+  games_over900?: number | null;
+  /** Share of the goalie's games with a save percentage above .900, as a fraction (e.g., 0.6429). Schema `double`. */
+  pctg_games_over900?: number | null;
+  /** Player's first name (default locale). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL of the player's headshot image for the season. Schema `character`. */
+  player_headshot?: string | null;
+  /** Player's last name (default locale). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Position code: C, L, R, D or G. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug of the player's NHL.com page (name plus player id, e.g. 'kyle-connor-8478398'). Schema `character`. */
+  player_slug?: string | null;
+  /** Player's sweater (jersey) number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Three-letter abbreviation of the player's team (e.g., 'WPG'). Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Team nickname (default locale), e.g. 'Jets'. Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Team's place name (default locale), e.g. 'Winnipeg'. Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Team's place name with its French preposition (e.g., 'de Winnipeg'). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** URL slug of the team's NHL.com page (e.g., 'winnipeg-jets-52'). Schema `character`. */
+  player_team_slug?: string | null;
+  /** URL of the team's logo for dark backgrounds. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** URL of the team's logo for light backgrounds. Schema `character`. */
+  player_team_team_logo_light?: string | null;
+  /** Team nickname in French, when it differs from the default. Schema `character`. */
+  player_team_common_name_fr?: string | null;
+  /** Player's first name in Czech, when it differs from the default. Schema `character`. */
+  player_first_name_cs?: string | null;
+  /** Player's first name in Slovak, when it differs from the default. Schema `character`. */
+  player_first_name_sk?: string | null;
+  /** Player's last name in Czech, when it differs from the default. Schema `character`. */
+  player_last_name_cs?: string | null;
+  /** Player's last name in Finnish, when it differs from the default. Schema `character`. */
+  player_last_name_fi?: string | null;
+  /** Player's last name in Slovak, when it differs from the default. Schema `character`. */
+  player_last_name_sk?: string | null;
+  /** Player's first name in Finnish, when it differs from the default. Schema `character`. */
+  player_first_name_fi?: string | null;
 }
 
 /**
@@ -590,6 +690,56 @@ export interface NhlEdgeGoalieShotLocationDetailRow {
   goals_against_percentile?: number | null;
   /** League percentile rank for save percentage. Schema `double`. */
   save_pctg_percentile?: number | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_edge_goalie_shot_location_top_10({ parsed: true })` (returns schema `native/nhl_edge/goalie_shot_location_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeGoalieShotLocationTop10Row {
+  /** The ranked stat over every shot location; the list is sorted by it. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. Schema `double`. */
+  all?: number | null;
+  /** The ranked stat on high-danger shots only. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. Schema `double`. */
+  high_danger?: number | null;
+  /** The ranked stat on long-range shots only. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. Schema `double`. */
+  long_range?: number | null;
+  /** The ranked stat on mid-range shots only. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. Schema `double`. */
+  mid_range?: number | null;
+  /** Player's first name (default locale). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL of the player's headshot image for the season. Schema `character`. */
+  player_headshot?: string | null;
+  /** NHL player id of the goalie (e.g., 8476999 for Linus Ullmark). Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player's last name (default locale). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Position code: C, L, R, D or G. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug of the player's NHL.com page (name plus player id, e.g. 'kyle-connor-8478398'). Schema `character`. */
+  player_slug?: string | null;
+  /** Player's sweater (jersey) number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Three-letter abbreviation of the player's team (e.g., 'WPG'). Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Team nickname (default locale), e.g. 'Jets'. Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Team nickname in French, when it differs from the default. Schema `character`. */
+  player_team_common_name_fr?: string | null;
+  /** Team's place name (default locale), e.g. 'Winnipeg'. Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Team's place name with its French preposition (e.g., 'de Winnipeg'). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** URL of the team's logo for dark backgrounds. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** URL of the team's logo for light backgrounds. Schema `character`. */
+  player_team_team_logo_light?: string | null;
+  /** Player's first name in Czech, when it differs from the default. Schema `character`. */
+  player_first_name_cs?: string | null;
+  /** Player's first name in Finnish, when it differs from the default. Schema `character`. */
+  player_first_name_fi?: string | null;
+  /** Player's first name in Slovak, when it differs from the default. Schema `character`. */
+  player_first_name_sk?: string | null;
+  /** Player's last name in Finnish, when it differs from the default. Schema `character`. */
+  player_last_name_fi?: string | null;
 }
 
 /**
@@ -1007,6 +1157,104 @@ export interface NhlEdgeSkaterDetailRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_edge_skater_distance_top_10({ parsed: true })` (returns schema `native/nhl_edge/skater_distance_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeSkaterDistanceTop10Row {
+  /** Maximum single-game skating distance (imperial units). Schema `double`. */
+  distance_max_per_game_imperial?: number | null;
+  /** Maximum distance skated in a single game, in kilometers. Schema `double`. */
+  distance_max_per_game_metric?: number | null;
+  /** Away team abbreviation in the max-per-game game. Schema `character`. */
+  distance_max_per_game_overlay_away_team_abbrev?: string | null;
+  /** Away team score in the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_away_team_score?: number | null;
+  /** Game date of the max-per-game performance. Schema `character`. */
+  distance_max_per_game_overlay_game_date?: string | null;
+  /** Last period type of the max-per-game game outcome. Schema `character`. */
+  distance_max_per_game_overlay_game_outcome_last_period_type?: string | null;
+  /** Game type of the max-per-game performance. Schema `integer`. */
+  distance_max_per_game_overlay_game_type?: number | null;
+  /** Home team abbreviation in the max-per-game game. Schema `character`. */
+  distance_max_per_game_overlay_home_team_abbrev?: string | null;
+  /** Home team score in the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_home_team_score?: number | null;
+  /** Maximum regulation periods for the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_period_descriptor_max_regulation_periods?: number | null;
+  /** Period number for the max-per-game game descriptor. Schema `integer`. */
+  distance_max_per_game_overlay_period_descriptor_number?: number | null;
+  /** Period type for the max-per-game game descriptor. Schema `character`. */
+  distance_max_per_game_overlay_period_descriptor_period_type?: string | null;
+  /** Max-per-game player first name (default locale). Schema `character`. */
+  distance_max_per_game_overlay_player_first_name_default?: string | null;
+  /** Max-per-game player last name (default locale). Schema `character`. */
+  distance_max_per_game_overlay_player_last_name_default?: string | null;
+  /** Maximum single-period skating distance (imperial units). Schema `double`. */
+  distance_max_per_period_imperial?: number | null;
+  /** Maximum distance skated in a single period, in kilometers. Schema `double`. */
+  distance_max_per_period_metric?: number | null;
+  /** Away team abbreviation in the max-per-period game. Schema `character`. */
+  distance_max_per_period_overlay_away_team_abbrev?: string | null;
+  /** Away team score in the max-per-period game. Schema `integer`. */
+  distance_max_per_period_overlay_away_team_score?: number | null;
+  /** Game date of the max-per-period performance. Schema `character`. */
+  distance_max_per_period_overlay_game_date?: string | null;
+  /** Last period type of the max-per-period game outcome. Schema `character`. */
+  distance_max_per_period_overlay_game_outcome_last_period_type?: string | null;
+  /** Game type of the max-per-period performance. Schema `integer`. */
+  distance_max_per_period_overlay_game_type?: number | null;
+  /** Home team abbreviation in the max-per-period game. Schema `character`. */
+  distance_max_per_period_overlay_home_team_abbrev?: string | null;
+  /** Home team score in the max-per-period game. Schema `integer`. */
+  distance_max_per_period_overlay_home_team_score?: number | null;
+  /** Maximum regulation periods for the max-per-period game. Schema `integer`. */
+  distance_max_per_period_overlay_period_descriptor_max_regulation_periods?: number | null;
+  /** Period number for the max-per-period game descriptor. Schema `integer`. */
+  distance_max_per_period_overlay_period_descriptor_number?: number | null;
+  /** Period type for the max-per-period game descriptor. Schema `character`. */
+  distance_max_per_period_overlay_period_descriptor_period_type?: string | null;
+  /** Max-per-period player first name (default locale). Schema `character`. */
+  distance_max_per_period_overlay_player_first_name_default?: string | null;
+  /** Max-per-period player last name (default locale). Schema `character`. */
+  distance_max_per_period_overlay_player_last_name_default?: string | null;
+  /** Skating distance per 60 minutes (imperial units). Schema `double`. */
+  distance_per60_imperial?: number | null;
+  /** Skating distance per 60 minutes (metric units). Schema `double`. */
+  distance_per60_metric?: number | null;
+  /** Total skating distance (imperial units). Schema `double`. */
+  distance_total_imperial?: number | null;
+  /** Total skating distance (metric units). Schema `double`. */
+  distance_total_metric?: number | null;
+  /** Player first name (default language). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL to the player headshot image. Schema `character`. */
+  player_headshot?: string | null;
+  /** Player last name (default language). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Primary player position. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug for the player. Schema `character`. */
+  player_slug?: string | null;
+  /** Player jersey number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Player team abbreviation. Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Player team common name (default locale). Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Player team place name with preposition (default locale). Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Player team place name with preposition (French locale). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** Player team URL-friendly slug. Schema `character`. */
+  player_team_slug?: string | null;
+  /** Player team dark-mode logo URL. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** Player team light-mode logo URL. Schema `character`. */
+  player_team_team_logo_light?: string | null;
+  /** Number of overtime periods in the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_game_outcome_ot_periods?: number | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_edge_skater_landing({ parsed: true })` (returns schema `native/nhl_edge/skater_landing`, verified on a real sdv-py capture).
  */
 export interface NhlEdgeSkaterLandingRow {
@@ -1323,6 +1571,46 @@ export interface NhlEdgeSkaterShotLocationDetailRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_edge_skater_shot_location_top_10({ parsed: true })` (returns schema `native/nhl_edge/skater_shot_location_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeSkaterShotLocationTop10Row {
+  /** The ranked stat over every shot location; the list is sorted by it. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  all?: number | null;
+  /** The ranked stat on high-danger shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  high_danger?: number | null;
+  /** The ranked stat on long-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  long_range?: number | null;
+  /** The ranked stat on mid-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  mid_range?: number | null;
+  /** Player's first name (default locale). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL of the player's headshot image for the season. Schema `character`. */
+  player_headshot?: string | null;
+  /** Player's last name (default locale). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Position code: C, L, R, D or G. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug of the player's NHL.com page (name plus player id, e.g. 'kyle-connor-8478398'). Schema `character`. */
+  player_slug?: string | null;
+  /** Player's sweater (jersey) number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Three-letter abbreviation of the player's team (e.g., 'WPG'). Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Team nickname (default locale), e.g. 'Jets'. Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Team's place name (default locale), e.g. 'Winnipeg'. Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Team's place name with its French preposition (e.g., 'de Winnipeg'). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** URL slug of the team's NHL.com page (e.g., 'winnipeg-jets-52'). Schema `character`. */
+  player_team_slug?: string | null;
+  /** URL of the team's logo for dark backgrounds. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** URL of the team's logo for light backgrounds. Schema `character`. */
+  player_team_team_logo_light?: string | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_edge_skater_shot_speed_detail({ parsed: true })` (returns schema `native/nhl_edge/skater_shot_speed_detail`, verified on a real sdv-py capture).
  */
 export interface NhlEdgeSkaterShotSpeedDetailRow {
@@ -1401,6 +1689,80 @@ export interface NhlEdgeSkaterShotSpeedDetailRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_edge_skater_shot_speed_top_10({ parsed: true })` (returns schema `native/nhl_edge/skater_shot_speed_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeSkaterShotSpeedTop10Row {
+  /** Number of the player's shot attempts recorded at 70 to 80 mph. Schema `integer`. */
+  shot_attempts70_to80?: number | null;
+  /** Number of the player's shot attempts recorded at 80 to 90 mph. Schema `integer`. */
+  shot_attempts80_to90?: number | null;
+  /** Number of the player's shot attempts recorded at 90 to 100 mph. Schema `integer`. */
+  shot_attempts90_to100?: number | null;
+  /** Number of the player's shot attempts recorded at over 100 mph. Schema `integer`. */
+  shot_attempts_over100?: number | null;
+  /** Speed of the player's hardest shot, in miles per hour. Schema `double`. */
+  hardest_shot_imperial?: number | null;
+  /** Speed of the player's hardest shot, in kilometers per hour. Schema `double`. */
+  hardest_shot_metric?: number | null;
+  /** Abbreviation of the away team in the game where the player's hardest shot was recorded. Schema `character`. */
+  hardest_shot_overlay_away_team_abbrev?: string | null;
+  /** Away team score in the game where the player's hardest shot was recorded. Schema `integer`. */
+  hardest_shot_overlay_away_team_score?: number | null;
+  /** Date of the game where the player's hardest shot was recorded, in YYYY-MM-DD format. Schema `character`. */
+  hardest_shot_overlay_game_date?: string | null;
+  /** Type of the last period in the game where the player's hardest shot was recorded: `REG` for regulation, `OT` for overtime or `SO` for shootout. Schema `character`. */
+  hardest_shot_overlay_game_outcome_last_period_type?: string | null;
+  /** Number of overtime periods in the game where the player's hardest shot was recorded, null when the game ended in regulation. Schema `integer`. */
+  hardest_shot_overlay_game_outcome_ot_periods?: number | null;
+  /** NHL game type code of the game where the player's hardest shot was recorded, where 2 is the regular season. Schema `integer`. */
+  hardest_shot_overlay_game_type?: number | null;
+  /** Abbreviation of the home team in the game where the player's hardest shot was recorded. Schema `character`. */
+  hardest_shot_overlay_home_team_abbrev?: string | null;
+  /** Home team score in the game where the player's hardest shot was recorded. Schema `integer`. */
+  hardest_shot_overlay_home_team_score?: number | null;
+  /** Maximum number of regulation periods in the game where the player's hardest shot was recorded. Schema `integer`. */
+  hardest_shot_overlay_period_descriptor_max_regulation_periods?: number | null;
+  /** Number of the period in which the player's hardest shot was recorded, such as 1 for the first period. Schema `integer`. */
+  hardest_shot_overlay_period_descriptor_number?: number | null;
+  /** Type of the period in which the player's hardest shot was recorded, such as `REG` for regulation. Schema `character`. */
+  hardest_shot_overlay_period_descriptor_period_type?: string | null;
+  /** First name of the player who took the hardest shot (default language). Schema `character`. */
+  hardest_shot_overlay_player_first_name_default?: string | null;
+  /** Last name of the player who took the hardest shot (default language). Schema `character`. */
+  hardest_shot_overlay_player_last_name_default?: string | null;
+  /** Time in the period at which the player's hardest shot was recorded, in MM:SS format. Schema `character`. */
+  hardest_shot_overlay_time_in_period?: string | null;
+  /** Player first name (default language). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL to the player headshot image. Schema `character`. */
+  player_headshot?: string | null;
+  /** Player last name (default language). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Primary player position. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug for the player. Schema `character`. */
+  player_slug?: string | null;
+  /** Player jersey number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Player team abbreviation. Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Player team common name (default locale). Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Player team place name with preposition (default locale). Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Player team place name with preposition (French locale). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** Player team URL-friendly slug. Schema `character`. */
+  player_team_slug?: string | null;
+  /** Player team dark-mode logo URL. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** Player team light-mode logo URL. Schema `character`. */
+  player_team_team_logo_light?: string | null;
+  /** Player team common name (French locale). Schema `character`. */
+  player_team_common_name_fr?: string | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_edge_skater_skating_distance_detail({ parsed: true })` (returns schema `native/nhl_edge/skater_skating_distance_detail`, verified on a real sdv-py capture).
  */
 export interface NhlEdgeSkaterSkatingDistanceDetailRow {
@@ -1473,6 +1835,78 @@ export interface NhlEdgeSkaterSkatingSpeedDetailRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_edge_skater_speed_top_10({ parsed: true })` (returns schema `native/nhl_edge/skater_speed_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeSkaterSpeedTop10Row {
+  /** Number of skating bursts by the player at speeds from 18 to 20 miles per hour. Schema `integer`. */
+  bursts18_to20?: number | null;
+  /** Number of skating bursts by the player at speeds from 20 to 22 miles per hour. Schema `integer`. */
+  bursts20_to22?: number | null;
+  /** Number of skating bursts by the player at speeds over 22 miles per hour. Schema `integer`. */
+  bursts_over22?: number | null;
+  /** Player's top skating speed, in miles per hour. Schema `double`. */
+  max_speed_imperial?: number | null;
+  /** Player's top skating speed, in kilometers per hour. Schema `double`. */
+  max_speed_metric?: number | null;
+  /** Abbreviation of the away team in the game where the player reached top speed, such as VAN. Schema `character`. */
+  max_speed_overlay_away_team_abbrev?: string | null;
+  /** Goals credited to the away team in the game where the player reached top speed. Schema `integer`. */
+  max_speed_overlay_away_team_score?: number | null;
+  /** Date of the game where the player reached top speed, in YYYY-MM-DD format. Schema `character`. */
+  max_speed_overlay_game_date?: string | null;
+  /** Type of the last period of the game where the player reached top speed: REG for regulation, OT for overtime or SO for shootout. Schema `character`. */
+  max_speed_overlay_game_outcome_last_period_type?: string | null;
+  /** NHL game type code for the game where the player reached top speed, where 2 is the regular season. Schema `integer`. */
+  max_speed_overlay_game_type?: number | null;
+  /** Abbreviation of the home team in the game where the player reached top speed, such as NYR. Schema `character`. */
+  max_speed_overlay_home_team_abbrev?: string | null;
+  /** Goals credited to the home team in the game where the player reached top speed. Schema `integer`. */
+  max_speed_overlay_home_team_score?: number | null;
+  /** Number of regulation periods in the format of the game where the player reached top speed. Schema `integer`. */
+  max_speed_overlay_period_descriptor_max_regulation_periods?: number | null;
+  /** Number of the period in which the player reached top speed, with 4 being the first overtime period. Schema `integer`. */
+  max_speed_overlay_period_descriptor_number?: number | null;
+  /** Type of the period in which the player reached top speed: REG for regulation or OT for overtime. Schema `character`. */
+  max_speed_overlay_period_descriptor_period_type?: string | null;
+  /** First name of the player who reached the top speed (default language). Schema `character`. */
+  max_speed_overlay_player_first_name_default?: string | null;
+  /** Last name of the player who reached the top speed (default language). Schema `character`. */
+  max_speed_overlay_player_last_name_default?: string | null;
+  /** Time elapsed within the period when the player reached top speed, in MM:SS format. Schema `character`. */
+  max_speed_overlay_time_in_period?: string | null;
+  /** Player first name (default language). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL to the player headshot image. Schema `character`. */
+  player_headshot?: string | null;
+  /** Player last name (default language). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Primary player position. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug for the player. Schema `character`. */
+  player_slug?: string | null;
+  /** Player jersey number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Player team abbreviation. Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Player team common name (default locale). Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Player team place name with preposition (default locale). Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Player team place name with preposition (French locale). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** Player team URL-friendly slug. Schema `character`. */
+  player_team_slug?: string | null;
+  /** Player team dark-mode logo URL. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** Player team light-mode logo URL. Schema `character`. */
+  player_team_team_logo_light?: string | null;
+  /** Number of overtime periods in the game where the player reached top speed. Schema `integer`. */
+  max_speed_overlay_game_outcome_ot_periods?: number | null;
+  /** Player team common name (French locale). Schema `character`. */
+  player_team_common_name_fr?: string | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_edge_skater_zone_time({ parsed: true })` (returns schema `native/nhl_edge/skater_zone_time`, verified on a real sdv-py capture).
  */
 export interface NhlEdgeSkaterZoneTimeRow {
@@ -1496,6 +1930,44 @@ export interface NhlEdgeSkaterZoneTimeRow {
   defensive_zone_percentile?: number | null;
   /** League average defensive-zone time percentage. Schema `double`. */
   defensive_zone_league_avg?: number | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_edge_skater_zone_time_top_10({ parsed: true })` (returns schema `native/nhl_edge/skater_zone_time_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeSkaterZoneTimeTop10Row {
+  /** Percentage of time spent in the defensive zone. Schema `double`. */
+  defensive_zone_time?: number | null;
+  /** Percentage of time spent in the neutral zone. Schema `double`. */
+  neutral_zone_time?: number | null;
+  /** Percentage of time spent in the offensive zone. Schema `double`. */
+  offensive_zone_time?: number | null;
+  /** Player first name (default language). Schema `character`. */
+  player_first_name_default?: string | null;
+  /** URL to the player headshot image. Schema `character`. */
+  player_headshot?: string | null;
+  /** Player last name (default language). Schema `character`. */
+  player_last_name_default?: string | null;
+  /** Primary player position. Schema `character`. */
+  player_position?: string | null;
+  /** URL slug for the player. Schema `character`. */
+  player_slug?: string | null;
+  /** Player jersey number. Schema `integer`. */
+  player_sweater_number?: number | null;
+  /** Player team abbreviation. Schema `character`. */
+  player_team_abbrev?: string | null;
+  /** Player team common name (default locale). Schema `character`. */
+  player_team_common_name_default?: string | null;
+  /** Player team place name with preposition (default locale). Schema `character`. */
+  player_team_place_name_with_preposition_default?: string | null;
+  /** Player team place name with preposition (French locale). Schema `character`. */
+  player_team_place_name_with_preposition_fr?: string | null;
+  /** Player team URL-friendly slug. Schema `character`. */
+  player_team_slug?: string | null;
+  /** Player team dark-mode logo URL. Schema `character`. */
+  player_team_team_logo_dark?: string | null;
+  /** Player team light-mode logo URL. Schema `character`. */
+  player_team_team_logo_light?: string | null;
 }
 
 /**
@@ -1863,6 +2335,36 @@ export interface NhlEdgeTeamShotLocationDetailRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_edge_team_shot_location_top_10({ parsed: true })` (returns schema `native/nhl_edge/team_shot_location_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeTeamShotLocationTop10Row {
+  /** The ranked stat over every shot location; the list is sorted by it. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  all?: number | null;
+  /** The ranked stat on high-danger shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  high_danger?: number | null;
+  /** The ranked stat on long-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  long_range?: number | null;
+  /** The ranked stat on mid-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). Schema `integer`. */
+  mid_range?: number | null;
+  /** Three-letter team abbreviation (e.g., 'CAR'). Schema `character`. */
+  team_abbrev?: string | null;
+  /** Team nickname (default locale), e.g. 'Jets'. Schema `character`. */
+  team_common_name_default?: string | null;
+  /** NHL team id (e.g., 12 for the Carolina Hurricanes). Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Team's place name (default locale), e.g. 'Winnipeg'. Schema `character`. */
+  team_place_name_with_preposition_default?: string | null;
+  /** Team's place name with its French preposition (e.g., 'de Winnipeg'). Schema `character`. */
+  team_place_name_with_preposition_fr?: string | null;
+  /** URL slug of the team's NHL.com page (e.g., 'winnipeg-jets-52'). Schema `character`. */
+  team_slug?: string | null;
+  /** URL of the team's logo for dark backgrounds. Schema `character`. */
+  team_team_logo_dark?: string | null;
+  /** URL of the team's logo for light backgrounds. Schema `character`. */
+  team_team_logo_light?: string | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_edge_team_shot_speed_detail({ parsed: true })` (returns schema `native/nhl_edge/team_shot_speed_detail`, verified on a real sdv-py capture).
  */
 export interface NhlEdgeTeamShotSpeedDetailRow {
@@ -1870,6 +2372,146 @@ export interface NhlEdgeTeamShotSpeedDetailRow {
   hardest_shots?: string | null;
   /** Serialized shot-speed breakdown object containing aggregate and top-speed metrics for the team. Schema `character`. */
   shot_speed_details?: string | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_edge_team_skating_distance_top_10({ parsed: true })` (returns schema `native/nhl_edge/team_skating_distance_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeTeamSkatingDistanceTop10Row {
+  /** Maximum single-game skating distance (imperial units). Schema `double`. */
+  distance_max_per_game_imperial?: number | null;
+  /** Maximum distance skated in a single game, in kilometers. Schema `double`. */
+  distance_max_per_game_metric?: number | null;
+  /** Away team abbreviation in the max-per-game game. Schema `character`. */
+  distance_max_per_game_overlay_away_team_abbrev?: string | null;
+  /** Away team score in the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_away_team_score?: number | null;
+  /** Game date of the max-per-game performance. Schema `character`. */
+  distance_max_per_game_overlay_game_date?: string | null;
+  /** Last period type of the max-per-game game outcome. Schema `character`. */
+  distance_max_per_game_overlay_game_outcome_last_period_type?: string | null;
+  /** Game type of the max-per-game performance. Schema `integer`. */
+  distance_max_per_game_overlay_game_type?: number | null;
+  /** Home team abbreviation in the max-per-game game. Schema `character`. */
+  distance_max_per_game_overlay_home_team_abbrev?: string | null;
+  /** Home team score in the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_home_team_score?: number | null;
+  /** Maximum regulation periods for the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_period_descriptor_max_regulation_periods?: number | null;
+  /** Period number for the max-per-game game descriptor. Schema `integer`. */
+  distance_max_per_game_overlay_period_descriptor_number?: number | null;
+  /** Period type for the max-per-game game descriptor. Schema `character`. */
+  distance_max_per_game_overlay_period_descriptor_period_type?: string | null;
+  /** Maximum single-period skating distance (imperial units). Schema `double`. */
+  distance_max_per_period_imperial?: number | null;
+  /** Maximum distance skated in a single period, in kilometers. Schema `double`. */
+  distance_max_per_period_metric?: number | null;
+  /** Away team abbreviation in the max-per-period game. Schema `character`. */
+  distance_max_per_period_overlay_away_team_abbrev?: string | null;
+  /** Away team score in the max-per-period game. Schema `integer`. */
+  distance_max_per_period_overlay_away_team_score?: number | null;
+  /** Game date of the max-per-period performance. Schema `character`. */
+  distance_max_per_period_overlay_game_date?: string | null;
+  /** Last period type of the max-per-period game outcome. Schema `character`. */
+  distance_max_per_period_overlay_game_outcome_last_period_type?: string | null;
+  /** Game type of the max-per-period performance. Schema `integer`. */
+  distance_max_per_period_overlay_game_type?: number | null;
+  /** Home team abbreviation in the max-per-period game. Schema `character`. */
+  distance_max_per_period_overlay_home_team_abbrev?: string | null;
+  /** Home team score in the max-per-period game. Schema `integer`. */
+  distance_max_per_period_overlay_home_team_score?: number | null;
+  /** Maximum regulation periods for the max-per-period game. Schema `integer`. */
+  distance_max_per_period_overlay_period_descriptor_max_regulation_periods?: number | null;
+  /** Period number for the max-per-period game descriptor. Schema `integer`. */
+  distance_max_per_period_overlay_period_descriptor_number?: number | null;
+  /** Period type for the max-per-period game descriptor. Schema `character`. */
+  distance_max_per_period_overlay_period_descriptor_period_type?: string | null;
+  /** Skating distance per 60 minutes (imperial units). Schema `double`. */
+  distance_per60_imperial?: number | null;
+  /** Skating distance per 60 minutes (metric units). Schema `double`. */
+  distance_per60_metric?: number | null;
+  /** Total skating distance (imperial units). Schema `double`. */
+  distance_total_imperial?: number | null;
+  /** Total skating distance (metric units). Schema `double`. */
+  distance_total_metric?: number | null;
+  /** Team abbreviation. Schema `character`. */
+  team_abbrev?: string | null;
+  /** Team common name (default language). Schema `character`. */
+  team_common_name_default?: string | null;
+  /** Team place name with preposition (default). Schema `character`. */
+  team_place_name_with_preposition_default?: string | null;
+  /** Team URL slug. Schema `character`. */
+  team_slug?: string | null;
+  /** URL to the team dark logo. Schema `character`. */
+  team_team_logo_dark?: string | null;
+  /** URL to the team light logo. Schema `character`. */
+  team_team_logo_light?: string | null;
+  /** Number of overtime periods in the max-per-game game. Schema `integer`. */
+  distance_max_per_game_overlay_game_outcome_ot_periods?: number | null;
+  /** Number of overtime periods in the max-per-period game. Schema `integer`. */
+  distance_max_per_period_overlay_game_outcome_ot_periods?: number | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_edge_team_skating_speed_top_10({ parsed: true })` (returns schema `native/nhl_edge/team_skating_speed_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeTeamSkatingSpeedTop10Row {
+  /** Number of skating bursts by the team at speeds from 18 to 20 miles per hour. Schema `integer`. */
+  bursts18_to20?: number | null;
+  /** Number of skating bursts by the team at speeds from 20 to 22 miles per hour. Schema `integer`. */
+  bursts20_to22?: number | null;
+  /** Number of skating bursts by the team at speeds over 22 miles per hour. Schema `integer`. */
+  bursts_over22?: number | null;
+  /** Fastest skating speed reached by a player on the team, in miles per hour. Schema `double`. */
+  max_skating_speed_imperial?: number | null;
+  /** Fastest skating speed reached by a player on the team, in kilometers per hour. Schema `double`. */
+  max_skating_speed_metric?: number | null;
+  /** Abbreviation of the away team in the game where the team's fastest skating speed was recorded. Schema `character`. */
+  max_skating_speed_overlay_away_team_abbrev?: string | null;
+  /** Goals credited to the away team in the game where the team's fastest skating speed was recorded. Schema `integer`. */
+  max_skating_speed_overlay_away_team_score?: number | null;
+  /** Date of the game where the team's fastest skating speed was recorded, as YYYY-MM-DD. Schema `character`. */
+  max_skating_speed_overlay_game_date?: string | null;
+  /** Type of the last period in the game where the team's fastest skating speed was recorded: `REG` for regulation, `OT` for overtime or `SO` for shootout. Schema `character`. */
+  max_skating_speed_overlay_game_outcome_last_period_type?: string | null;
+  /** NHL numeric game type code for the game where the team's fastest skating speed was recorded, such as 2. Schema `integer`. */
+  max_skating_speed_overlay_game_type?: number | null;
+  /** Abbreviation of the home team in the game where the team's fastest skating speed was recorded. Schema `character`. */
+  max_skating_speed_overlay_home_team_abbrev?: string | null;
+  /** Goals credited to the home team in the game where the team's fastest skating speed was recorded. Schema `integer`. */
+  max_skating_speed_overlay_home_team_score?: number | null;
+  /** Number of regulation periods in the game format for the game where the team's fastest skating speed was recorded. Schema `integer`. */
+  max_skating_speed_overlay_period_descriptor_max_regulation_periods?: number | null;
+  /** Number of the period in which the team's fastest skating speed was recorded, with 4 being the first overtime. Schema `integer`. */
+  max_skating_speed_overlay_period_descriptor_number?: number | null;
+  /** Type of period in which the team's fastest skating speed was recorded: `REG` for regulation or `OT` for overtime. Schema `character`. */
+  max_skating_speed_overlay_period_descriptor_period_type?: string | null;
+  /** First name of the player who reached the team's fastest skating speed (default language). Schema `character`. */
+  max_skating_speed_overlay_player_first_name_default?: string | null;
+  /** Last name of the player who reached the team's fastest skating speed (default language). Schema `character`. */
+  max_skating_speed_overlay_player_last_name_default?: string | null;
+  /** Time in the period when the team's fastest skating speed was recorded, as MM:SS. Schema `character`. */
+  max_skating_speed_overlay_time_in_period?: string | null;
+  /** Team abbreviation. Schema `character`. */
+  team_abbrev?: string | null;
+  /** Team common name (default language). Schema `character`. */
+  team_common_name_default?: string | null;
+  /** Unique team identifier. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Team place name with preposition (default). Schema `character`. */
+  team_place_name_with_preposition_default?: string | null;
+  /** Team place name with preposition (French). Schema `character`. */
+  team_place_name_with_preposition_fr?: string | null;
+  /** Team URL slug. Schema `character`. */
+  team_slug?: string | null;
+  /** URL to the team dark logo. Schema `character`. */
+  team_team_logo_dark?: string | null;
+  /** URL to the team light logo. Schema `character`. */
+  team_team_logo_light?: string | null;
+  /** Number of overtime periods in the game where the team's fastest skating speed was recorded. Schema `integer`. */
+  max_skating_speed_overlay_game_outcome_ot_periods?: number | null;
+  /** Team common name (French localization). Schema `character`. */
+  team_common_name_fr?: string | null;
 }
 
 /**
@@ -1896,4 +2538,32 @@ export interface NhlEdgeTeamZoneTimeDetailsRow {
   defensive_zone_rank?: number | null;
   /** League average defensive-zone time percentage. Schema `double`. */
   defensive_zone_league_avg?: number | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_edge_team_zone_time_top_10({ parsed: true })` (returns schema `native/nhl_edge/team_zone_time_top_10`, verified on a real sdv-py capture).
+ */
+export interface NhlEdgeTeamZoneTimeTop10Row {
+  /** Percentage of time spent in the defensive zone. Schema `double`. */
+  defensive_zone_time?: number | null;
+  /** Percentage of time spent in the neutral zone. Schema `double`. */
+  neutral_zone_time?: number | null;
+  /** Percentage of time spent in the offensive zone. Schema `double`. */
+  offensive_zone_time?: number | null;
+  /** Team abbreviation. Schema `character`. */
+  team_abbrev?: string | null;
+  /** Team common name (default language). Schema `character`. */
+  team_common_name_default?: string | null;
+  /** Team place name with preposition (default). Schema `character`. */
+  team_place_name_with_preposition_default?: string | null;
+  /** Team place name with preposition (French). Schema `character`. */
+  team_place_name_with_preposition_fr?: string | null;
+  /** Team URL slug. Schema `character`. */
+  team_slug?: string | null;
+  /** URL to the team dark logo. Schema `character`. */
+  team_team_logo_dark?: string | null;
+  /** URL to the team light logo. Schema `character`. */
+  team_team_logo_light?: string | null;
+  /** Team common name (French localization). Schema `character`. */
+  team_common_name_fr?: string | null;
 }

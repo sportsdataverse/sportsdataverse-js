@@ -1,0 +1,94 @@
+{
+  "return_summary": {
+    "subject": {
+      "eligible": "punt_and_kickoffs",
+      "grade_keys": [
+        "return",
+        "kick_return",
+        "punt_return"
+      ],
+      "league_id": 1,
+      "player_id": 11932,
+      "roster": "special",
+      "season": 2022,
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    },
+    "week_totals": [
+      {
+        "franchise_id": 7,
+        "grades_punt_return": 62.7,
+        "grades_return": 62,
+        "kickoff_attempts": 0,
+        "kickoff_count_of_yards": 0,
+        "kickoff_fair_catches": 0,
+        "kickoff_long": 0,
+        "kickoff_muffed_returns": 0,
+        "kickoff_touchdowns": 0,
+        "kickoff_yards": 0,
+        "kickoff_ypa": null,
+        "league_id": 1,
+        "player_game_count": 1,
+        "punt_attempts": 5,
+        "punt_count_of_yards": 5,
+        "punt_fair_catches": 1,
+        "punt_long": 10,
+        "punt_muffed_returns": 0,
+        "punt_touchdowns": 0,
+        "punt_yards": 31,
+        "punt_ypa": 6.2,
+        "season": 2022,
+        "season_id": 2022,
+        "team_name": "CIN",
+        "total_attempts": 5
+      }
+    ],
+    "weeks": [
+      {
+        "away_franchise_id": 25,
+        "away_team_name": "PIT",
+        "game": {
+          "away_franchise_id": 25,
+          "away_team_name": "PIT",
+          "game_id": 23108,
+          "home_franchise_id": 7,
+          "home_team_name": "CIN",
+          "player_franchise_id": 7,
+          "position": "ST",
+          "status": "P",
+          "week": 1
+        },
+        "game_id": 23108,
+        "grades_punt_return": 62.7,
+        "grades_return": 62,
+        "home_franchise_id": 7,
+        "home_team_name": "CIN",
+        "jersey_number": "11",
+        "kickoff_attempts": 0,
+        "kickoff_count_of_yards": 0,
+        "kickoff_fair_catches": 0,
+        "kickoff_long": 0,
+        "kickoff_muffed_returns": 0,
+        "kickoff_touchdowns": 0,
+        "kickoff_yards": 0,
+        "kickoff_ypa": null,
+        "player_franchise_id": 7,
+        "player_id": 11932,
+        "position": "ST",
+        "punt_attempts": 5,
+        "punt_count_of_yards": 5,
+        "punt_fair_catches": 1,
+        "punt_long": 10,
+        "punt_muffed_returns": 0,
+        "punt_touchdowns": 0,
+        "punt_yards": 31,
+        "punt_ypa": 6.2,
+        "status": "P",
+        "total_attempts": 5,
+        "week": 1
+      }
+    ]
+  }
+}

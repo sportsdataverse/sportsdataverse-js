@@ -1,0 +1,127 @@
+{
+  "games": [
+    {
+      "away_franchise_id": 8,
+      "away_team": {
+        "abbreviation": "CLV",
+        "city": "Cleveland",
+        "color_metadata": null,
+        "display_abbreviation": "CLV",
+        "franchise_id": 8,
+        "mid_abbreviation": null,
+        "nickname": "Browns",
+        "slug": "cleveland-browns"
+      },
+      "has_stats": true,
+      "home_franchise_id": 5,
+      "home_team": {
+        "abbreviation": "CAR",
+        "city": "Carolina",
+        "color_metadata": null,
+        "display_abbreviation": "CAR",
+        "franchise_id": 5,
+        "mid_abbreviation": null,
+        "nickname": "Panthers",
+        "slug": "carolina-panthers"
+      },
+      "id": 23101,
+      "league": {
+        "abbreviation": "NFL",
+        "id": 1,
+        "name": "NFL"
+      },
+      "league_id": 1,
+      "lock_status": "processed",
+      "score": {
+        "away_team": 26,
+        "home_team": 24
+      },
+      "season": 2022,
+      "stadium_id": 8,
+      "start": "2022-09-11T17:00:00Z",
+      "week": 1
+    },
+    {
+      "away_franchise_id": 4,
+      "away_team": {
+        "abbreviation": "BUF",
+        "city": "Buffalo",
+        "color_metadata": null,
+        "display_abbreviation": "BUF",
+        "franchise_id": 4,
+        "mid_abbreviation": null,
+        "nickname": "Bills",
+        "slug": "buffalo-bills"
+      },
+      "has_stats": true,
+      "home_franchise_id": 26,
+      "home_team": {
+        "abbreviation": "LA",
+        "city": "Los Angeles",
+        "color_metadata": null,
+        "display_abbreviation": "LA",
+        "franchise_id": 26,
+        "mid_abbreviation": null,
+        "nickname": "Rams",
+        "slug": "los-angeles-rams"
+      },
+      "id": 23098,
+      "league": {
+        "abbreviation": "NFL",
+        "id": 1,
+        "name": "NFL"
+      },
+      "league_id": 1,
+      "lock_status": "processed",
+      "score": {
+        "away_team": 31,
+        "home_team": 10
+      },
+      "season": 2022,
+      "stadium_id": 56,
+      "start": "2022-09-09T00:20:00Z",
+      "week": 1
+    },
+    {
+      "away_franchise_id": 12,
+      "away_team": {
+        "abbreviation": "GB",
+        "city": "Green Bay",
+        "color_metadata": null,
+        "display_abbreviation": "GB",
+        "franchise_id": 12,
+        "mid_abbreviation": null,
+        "nickname": "Packers",
+        "slug": "green-bay-packers"
+      },
+      "has_stats": true,
+      "home_franchise_id": 18,
+      "home_team": {
+        "abbreviation": "MIN",
+        "city": "Minnesota",
+        "color_metadata": null,
+        "display_abbreviation": "MIN",
+        "franchise_id": 18,
+        "mid_abbreviation": null,
+        "nickname": "Vikings",
+        "slug": "minnesota-vikings"
+      },
+      "id": 23111,
+      "league": {
+        "abbreviation": "NFL",
+        "id": 1,
+        "name": "NFL"
+      },
+      "league_id": 1,
+      "lock_status": "processed",
+      "score": {
+        "away_team": 7,
+        "home_team": 23
+      },
+      "season": 2022,
+      "stadium_id": 54,
+      "start": "2022-09-11T20:25:00Z",
+      "week": 1
+    }
+  ]
+}

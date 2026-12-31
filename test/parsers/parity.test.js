@@ -8,14 +8,15 @@ import { FLAT_WRAPPERS } from '../../dist/index.js';
 import { parserFor } from '../../dist/parsers/_registry.js';
 import { MULTI_TABLE_SECTIONS } from '../../dist/parsers/_frames.js';
 import { loadManifest, transformFamily } from '../../tools/codegen/vendor.mjs';
-import { isIdColumn, pyOracleReviver, same, sameType } from '../helpers/parity.mjs';
+import { assertFrame, columnsOf, isIdColumn, pyOracleReviver, same, sameType } from '../helpers/parity.mjs';
 
 // Parser-parity harness: the gate that a vendored py returns schema describes
 // what the JS parser returns, on sdv-py's REAL committed captures
 // (test/fixtures/py/manifest.yaml). For a DOCUMENTED endpoint (its py returns
 // table is attached by the vendor.yaml declaration and has columns) the parser's
-// rows must (1) contain every schema column and (2) hold, per column, only nulls
-// and values of the schema type's JS runtime type. For every manifest entry (3)
+// rows must (1) contain every schema column, over all its captures together, and
+// (2) hold, per column, only nulls and values of the schema type's JS runtime
+// type. For every manifest entry (3)
 // the rows equal sdv-py's own parser output on the same bytes
 // (py/oracle/<family>.json.gz, tools/parity/py_oracle.py): row count, column set,
 // every non-null JS value's type against the oracle's polars dtype, and the first
@@ -47,6 +48,12 @@ import { isIdColumn, pyOracleReviver, same, sameType } from '../helpers/parity.m
 // SDV_PARITY_WRITE=1 rewrites it) lists the verified endpoints with their
 // unexercised columns; generated row types (Task 18a) are emitted only for
 // verified endpoints and type every unexercised column `unknown`.
+//
+// A documented endpoint whose captures all leave out a schema column (a field the
+// provider sent for some requests only) equals sdv-py on those bytes but does not
+// show the whole table: it is PARTIAL, never verified. The coverage file lists each
+// one with its absent columns, so a parser that stops returning a column shows up
+// there as well as in (3).
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FIX = join(here, '..', 'fixtures');
@@ -155,43 +162,6 @@ const PRIMARY_FRAME = {
   parse_yahoo_scores_boxscore: 'player_stats',
 };
 
-const columnsOf = (rows) => [...new Set(rows.flatMap((r) => Object.keys(r)))];
-
-/** (3) JS rows vs one py oracle frame `{columns, dtypes, n_rows, rows}`. */
-function assertFrame(rows, py, label, parser) {
-  rows.length.should.equal(py.n_rows, `${label}: row count`);
-  if (!py.n_rows) return;
-  columnsOf(rows).sort().should.eql([...py.columns].sort(), `${label}: column set`);
-  // every non-null JS value has the JS type of py's polars dtype for that column
-  const bad = [];
-  py.columns.forEach((c, k) => {
-    // Known sdv-py divergence, parse_on3_rdb + parse_cbs_standings ONLY: pandas stringifies a bool column
-    // that has a null in it ('True' / 'False', 'nan' for the null), so py's dtype
-    // is String; the JS port keeps booleans. Same values (same() folds case and
-    // 'nan'); the column's py returns type (`character`) is wrong for JS, so
-    // vendor.yaml marks those tables schema_incompatible. Scoped to that parser so
-    // a "True"/"False" text column elsewhere (the nfl_pro ruling) stays strict.
-    const boolText =
-      (parser === 'parse_on3_rdb' || parser === 'parse_cbs_standings') &&
-      py.dtypes[k] === 'String' &&
-      py.rows.some((r) => r[c] === 'True' || r[c] === 'False') &&
-      py.rows.every((r) => nil(r[c]) || ['True', 'False', 'nan'].includes(r[c]));
-    const v = rows
-      .map((r) => r[c])
-      .find((x) => !nil(x) && !sameType(x, py.dtypes[k], c) && !(boolText && typeof x === 'boolean'));
-    if (v !== undefined) bad.push(`${c}: py ${py.dtypes[k]}, JS ${typeof v} ${JSON.stringify(String(v)).slice(0, 40)}`);
-  });
-  bad.should.eql([], `${label}: JS value types disagree with sdv-py's dtypes`);
-  py.rows.forEach((pr, i) => {
-    for (const c of py.columns) {
-      same(rows[i][c], pr[c], c).should.equal(
-        true,
-        `${label}[${i}].${c}: js=${JSON.stringify(rows[i][c])?.slice(0, 120)} py=${JSON.stringify(pr[c])?.slice(0, 120)}`
-      );
-    }
-  });
-}
-
 const manifest = parse(readFileSync(join(FIX, 'py', 'manifest.yaml'), 'utf8'));
 const status = pySchemaStatus();
 // family -> Map(short -> ref) of DOCUMENTED endpoints (attached py table with columns)
@@ -248,6 +218,31 @@ function exerciseUncached(family, short) {
   return { columns: cols.length, exercised: cols.length - unexercised.length, unexercised_columns: unexercised };
 }
 
+/**
+ * (1) The schema columns no capture of the endpoint shows. A frame that is empty in
+ * every capture shows no columns at all: those are unexercised, not absent.
+ */
+function absentColumns(family, short) {
+  const outs = [...runs.values()].filter((r) => r.family === family && r.short === short && r.out).map((r) => r.out);
+  return schemaTables(docs.get(family).get(short)).flatMap(({ section, columns }) => {
+    const seen = new Set(outs.flatMap((o) => columnsOf(frameRows(o, section))));
+    return seen.size ? columns.filter((c) => !seen.has(c.name)).map((c) => label([section, c])) : [];
+  });
+}
+
+/** Columns both languages return on a capture that the returns table leaves out (py's schema is behind the provider). */
+function undocumentedColumns(family, short) {
+  const outs = [...runs.values()].filter((r) => r.family === family && r.short === short && r.out).map((r) => r.out);
+  return schemaTables(docs.get(family).get(short)).flatMap(({ section, columns }) => {
+    const named = new Set(columns.map((c) => c.name));
+    return [...new Set(outs.flatMap((o) => columnsOf(frameRows(o, section))))]
+      .filter((name) => !named.has(name))
+      .map((name) => label([section, { name }]));
+  });
+}
+
+const complete = (family, short) => !absentColumns(family, short).length && !undocumentedColumns(family, short).length;
+
 for (const [family, fixtures] of Object.entries(manifest)) {
   const oracle = readOracle(family);
   describe(`parser parity: ${family} (sdv-py real captures)`, () => {
@@ -255,8 +250,9 @@ for (const [family, fixtures] of Object.entries(manifest)) {
       const ref = verifiable(family, short);
       const ex = ref && exercise(family, short);
       const framesBy = !ref && docs.get(family)?.get(short);
+      const absent = ref ? absentColumns(family, short) : [];
       const tag = ref
-        ? ` [${ex.exercised}/${ex.columns} columns exercised]`
+        ? ` [${ex.exercised}/${ex.columns} columns exercised${absent.length ? `, partial: ${absent.length} in no capture` : ''}]`
         : framesBy
           ? ` (frames_by ${schemaDoc(framesBy).frames_by}: unverified, parity only)`
           : ' (no returns table: parity only)';
@@ -265,9 +261,11 @@ for (const [family, fixtures] of Object.entries(manifest)) {
         should.exist(def, `${family}.${short} is not a wrapper`);
         if (error) throw error;
         let py = oracle[path].out;
-        // a fixed default sub-frame; a `default: null` parser returns py's own shape
+        // The one sub-frame JS returns, where py returned {name: frame}: a fixed default
+        // (a `default: null` parser returns py's own shape), else the endpoint's primary.
+        const isFrame = 'n_rows' in py && Array.isArray(py.columns);
         const dflt = MULTI_TABLE_SECTIONS[def.parser]?.default;
-        if (dflt && Array.isArray(out)) py = py[dflt];
+        if (dflt && Array.isArray(out) && !isFrame) py = py[dflt];
         const primary = PRIMARY_FRAME[short] ?? PRIMARY_FRAME[def.parser];
         if (primary) py = py[primary];
 
@@ -282,15 +280,11 @@ for (const [family, fixtures] of Object.entries(manifest)) {
             (out !== null && typeof out === 'object' && !Array.isArray(out)).should.equal(true, `${def.parser} returned rows, not frames`);
             Object.keys(out).should.eql(tables.map((t) => t.section), 'frame names');
           }
-          const missing = [];
           const bad = [];
           for (const { section, columns } of tables) {
             const rows = frameRows(out, section);
             if (!rows.length) continue; // an empty frame shows no columns: all unexercised
             const at = section === null ? '' : `${section}.`;
-            // (1) every schema column is present
-            const cols = columnsOf(rows);
-            missing.push(...columns.filter((c) => !cols.includes(c.name)).map((c) => at + c.name));
             // (2) runtime types agree with the schema (nulls allowed; an all-null column is unexercised)
             for (const { name, type } of columns) {
               const ok = typeCheck(type, name);
@@ -299,7 +293,6 @@ for (const [family, fixtures] of Object.entries(manifest)) {
               if (v !== undefined) bad.push(`${at}${name}: ${type}, JS ${typeof v} ${JSON.stringify(String(v)).slice(0, 60)}`);
             }
           }
-          missing.should.eql([], 'schema columns missing from the rows');
           bad.should.eql([], 'JS runtime types disagree with the schema');
           ex.exercised.should.be.above(0, 'no schema column is exercised by this capture');
         }
@@ -394,12 +387,14 @@ const BUCKETS = ['documented', 'no_schema', 'incompatible', 'overridden', 'overl
 
 /**
  * Per family with at least one py returns table: `py_tables`, how they split into
- * BUCKETS, `verified` / `unverified` (documented endpoints with / without a real
- * capture here) and `verified_endpoints` (short -> exercised-column report).
+ * BUCKETS, `verified` / `partial` / `unverified` (documented endpoints whose real
+ * captures show every column / leave some out / that have none), `verified_endpoints`
+ * (short -> exercised-column report) and `partial_endpoints` (short -> that report
+ * plus the columns in no capture).
  */
 function coverage() {
   const families = {};
-  const totals = Object.fromEntries(['py_tables', ...BUCKETS, 'verified', 'unverified', 'unexercised_columns'].map((k) => [k, 0]));
+  const totals = Object.fromEntries(['py_tables', ...BUCKETS, 'verified', 'partial', 'unverified', 'unexercised_columns'].map((k) => [k, 0]));
   for (const [key, eps] of [...status].sort(([a], [b]) => a.localeCompare(b))) {
     if (!eps.length) continue;
     const row = Object.fromEntries(['py_tables', ...BUCKETS].map((k) => [k, 0]));
@@ -410,10 +405,19 @@ function coverage() {
       row[b]++;
     }
     const captured = new Set(Object.values(manifest[key] ?? {}));
-    const verified = [...docs.get(key).keys()].filter((s) => captured.has(s) && verifiable(key, s)).sort();
+    const checked = [...docs.get(key).keys()].filter((s) => captured.has(s) && verifiable(key, s)).sort();
+    const verified = checked.filter((s) => complete(key, s));
+    const partial = checked.filter((s) => !complete(key, s));
     row.verified = verified.length;
-    row.unverified = row.documented - verified.length;
+    row.partial = partial.length;
+    row.unverified = row.documented - checked.length;
     row.verified_endpoints = Object.fromEntries(verified.map((s) => [s, exercise(key, s)]));
+    row.partial_endpoints = Object.fromEntries(
+      partial.map((s) => [
+        s,
+        { ...exercise(key, s), absent_columns: absentColumns(key, s), undocumented_columns: undocumentedColumns(key, s) },
+      ]),
+    );
     for (const k of Object.keys(totals)) {
       totals[k] +=
         k === 'unexercised_columns'
@@ -428,7 +432,9 @@ function coverage() {
       '(SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or ' +
       'empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden ' +
       '(parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no ' +
-      'declaration). verified = documented endpoints checked on a real sdv-py capture; generated row types ' +
+      'declaration). verified = documented endpoints checked on real sdv-py captures that show exactly its columns; ' +
+      'partial = equal to sdv-py on a real capture, but the table is not checked in full: its absent_columns are in ' +
+      'no capture, or the capture has undocumented_columns the table leaves out; unverified = no capture here. Generated row types ' +
       'are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so ' +
       'its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, ' +
       'and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a ' +
@@ -511,17 +517,17 @@ describe('parser parity: manifest + coverage', () => {
     const out = `${JSON.stringify(cov, null, 2)}\n`;
     if (process.env.SDV_PARITY_WRITE) writeFileSync(file, out);
     if (process.env.SDV_PARITY_REPORT) {
-      console.log(`family | py_tables | ${BUCKETS.join(' | ')} | verified | unverified | exercised (verified)`);
+      console.log(`family | py_tables | ${BUCKETS.join(' | ')} | verified | partial | unverified | exercised (verified)`);
       for (const [f, c] of Object.entries(cov.families)) {
         const v = Object.values(c.verified_endpoints);
         const ex = `${v.reduce((n, e) => n + e.exercised, 0)}/${v.reduce((n, e) => n + e.columns, 0)}`;
-        console.log(`${f} | ${c.py_tables} | ${BUCKETS.map((b) => c[b]).join(' | ')} | ${c.verified} | ${c.unverified} | ${ex}`);
+        console.log(`${f} | ${c.py_tables} | ${BUCKETS.map((b) => c[b]).join(' | ')} | ${c.verified} | ${c.partial} | ${c.unverified} | ${ex}`);
       }
     }
     // the buckets partition every py returns table, per family and in total
     for (const [f, c] of Object.entries(cov.families)) {
       BUCKETS.reduce((n, b) => n + c[b], 0).should.equal(c.py_tables, `${f}: buckets sum to py_tables`);
-      (c.verified + c.unverified).should.equal(c.documented, f);
+      (c.verified + c.partial + c.unverified).should.equal(c.documented, f);
       for (const [s, e] of Object.entries(c.verified_endpoints)) {
         (e.exercised + e.unexercised_columns.length).should.equal(e.columns, `${f}.${s}: exercised-column report`);
       }

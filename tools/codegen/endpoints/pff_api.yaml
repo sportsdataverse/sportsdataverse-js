@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@22e0d82e802a3c459563a4f01de827145c26b249
+# VENDORED from sportsdataverse/sportsdataverse-py@b388f4e6089851333772a596040aade81434f306
 # tools/codegen/endpoints/pff_api.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/pff_api.yaml; shared changes land in sdv-py first.
@@ -7,6 +7,7 @@ api: pff_api
 auth: true
 docstring:
   example_import: true
+  example_import_from: sportsdataverse.nfl.pff_api
   headers_doc: 'optional headers dict reused across calls; an ``Authorization: Bearer <key>`` here wins over ``api_key=`` (a keyword accepted by every wrapper) and the ``PFF_API_KEY`` / ``SDV_PY_PFF_API_KEY`` environment. With no key anywhere the call raises RuntimeError -- there is no anonymous access.'
   raises:
   - 'RuntimeError: No PFF API key (pass ``api_key=`` or set ``PFF_API_KEY``).'
@@ -101,7 +102,6 @@ endpoints:
     type: int
   parser: parse_pff_report
   path: /v1/teams
-  returns_schema: native/pff/franchise_groups
   short: team_list
   summary: List a season's teams, franchise groups and schedule
 - example_args:
@@ -1352,7 +1352,6 @@ endpoints:
     type: str
   parser: parse_pff_report
   path: /v1/facet/rushing/direction
-  returns_schema: native/pff/rushing_direction_stats
   short: facet_rushing_direction
   summary: League-wide rushing-by-direction leaderboard
 - example_args:

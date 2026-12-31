@@ -148,6 +148,7 @@ const ENV = [...Object.keys(CREDENTIALS), 'SDV_PFF_API_KEY', 'KENPOM_PASSWORD', 
 function answer(req) {
   const json = (data) => ({ status: 200, headers: { 'content-type': 'application/json' }, data, url: req.url });
   if (/\/identity\/v3\/token/.test(req.url)) return json({ accessToken: 'test-access-token', expiresIn: 3600 });
+  if (req.url === 'https://247sports.com/') return { status: 200, headers: { 'content-type': 'text/html', 'set-cookie': 'JWT=test-guest-token; path=/' }, data: '', url: req.url };
   if (/kenpom\.com/.test(req.url)) return { status: 200, headers: { 'content-type': 'text/html', 'set-cookie': 'PHPSESSID=test' }, data: '<html><body><table></table></body></html>', url: req.url };
   return json({ resultSets: [{ name: 'Stub', headers: ['A'], rowSet: [[1]] }], data: [], items: [] });
 }
@@ -162,14 +163,15 @@ const POST_REQUEST_ERRORS = { hockeytech: 16, nfl_pro: 16 };
 const SWEEP_SKIPS = { hockeytech: ['league'] };
 const SWEEP_SKIPPED_TRANSFORMS = 181; // declared extra_params with a `transform`, checked against resolveFlat only
 
-const sentinel = (name) => `x_${name}`;
+// stats.nba.com / stats.wnba.com refuse a GameID that is not a game id, so that one is swept with a short id.
+const sentinel = (api, p) => (['nba_stats', 'wnba_stats'].includes(api) && (p.query_key ?? p.name) === 'GameID' ? '22300061' : `x_${p.name}`);
 /** `params` plus every untransformed extra_param (except a SWEEP_SKIPS one) set to its sentinel. */
 function sweepParams(def, ep, params) {
   const out = { ...params };
   const swept = [];
   for (const p of ep.extra_params ?? []) {
     if (p.transform || (SWEEP_SKIPS[def.api] ?? []).includes(p.name)) continue;
-    out[p.name] = sentinel(p.name);
+    out[p.name] = sentinel(def.api, p);
     swept.push(p);
   }
   return { params: out, swept };
@@ -285,7 +287,7 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
       for (const p of sweepParams(def, ep, params).swept) {
         const key = p.query_key ?? p.name;
         const padded = (def.api === 'nba_stats' || def.api === 'wnba_stats') && key === 'GameID';
-        const expected = padded ? sentinel(p.name).padStart(10, '0') : sentinel(p.name);
+        const expected = padded ? sentinel(def.api, p).padStart(10, '0') : sentinel(def.api, p);
         for (const k of def.api === 'mlb_statcast' ? savantNames(want.url, key) : [key]) {
           if (got[k] !== expected) failures.push(`${tag}: swept param ${p.name} should reach the wire as ${k}=${expected}, got ${got[k]}`);
         }

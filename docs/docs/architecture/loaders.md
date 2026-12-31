@@ -12,9 +12,9 @@ sidebar_position: 5
 every loader's frame, captured from the release parquet), both vendored verbatim at the pin.
 
 <!-- gen:status -->
-sdv-py pin: [`22e0d82e802a`](https://github.com/sportsdataverse/sportsdataverse-py/commit/22e0d82e802a3c459563a4f01de827145c26b249).
+sdv-py pin: [`b388f4e60898`](https://github.com/sportsdataverse/sportsdataverse-py/commit/b388f4e6089851333772a596040aade81434f306).
 
-612 loaders on 11 namespaces: `sdv.cfb`, `sdv.mbb`, `sdv.mlb`, `sdv.nba`, `sdv.nhl`, `sdv.wbb`, `sdv.wnba`, `sdv.pwhl`, `sdv.nfl`, `sdv.venues`, `sdv.soccer`.
+618 loaders on 11 namespaces: `sdv.cfb`, `sdv.mbb`, `sdv.mlb`, `sdv.nba`, `sdv.nhl`, `sdv.wbb`, `sdv.wnba`, `sdv.pwhl`, `sdv.nfl`, `sdv.venues`, `sdv.soccer`.
 <!-- /gen:status -->
 
 **Generator step:** `tools/codegen/render-loaders.mjs` turns each entry into a written

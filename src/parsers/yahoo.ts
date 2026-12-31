@@ -24,7 +24,7 @@
 
 import { idColumnsToStrings } from "../core/int64.js";
 import type { ParserRow } from "../core/types.js";
-import { isPlainObject, underscore } from "./_normalize.js";
+import { isPlainObject, underscore, uniqueColumnNames } from "./_normalize.js";
 
 /**
  * Python's `str()` of a JSON number in a mixed (pandas object) column.
@@ -79,18 +79,9 @@ export function pyFrame(rows: unknown[]): ParserRow[] {
   }
   const flat = rows.map((r) => (isPlainObject(r) ? flattenRecord(r) : { value: r }));
   // raw joined key -> py column name, in order of first appearance
-  const names = new Map<string, string>();
-  const seen = new Map<string, number>();
-  for (const r of flat) {
-    for (const k of Object.keys(r)) {
-      if (names.has(k)) continue;
-      let name = pyName(k);
-      const n = (seen.get(name) ?? 0) + 1;
-      seen.set(name, n);
-      if (n > 1) name = `${name}_${n}`;
-      names.set(k, name);
-    }
-  }
+  const keys = [...new Set(flat.flatMap((r) => Object.keys(r)))];
+  const unique = uniqueColumnNames(keys.map(pyName));
+  const names = new Map(keys.map((k, i) => [k, unique[i]]));
   const cols = [...new Set(names.values())];
   const out: Record<string, unknown>[] = flat.map((r) => {
     const o: Record<string, unknown> = {};
@@ -220,16 +211,19 @@ const id = (v: unknown): string | null => (Number.isInteger(v) ? String(v) : tex
 
 /**
  * One side of a match as `player_<side>_*`. `sets_won` is Yahoo's own count, else the sets of a
- * finished match counted (`tennisTournamentsByDate` sends no count); a forfeited match keeps the
- * null Yahoo gives it, because its last set was not played out.
+ * finished match counted (`tennisTournamentsByDate` sends no count): null when a set lacks a
+ * side's score, because a missing score is not a lost set. A forfeited match keeps the null
+ * Yahoo gives it, because its last set was not played out.
  */
 function tennisSide(match: Record<string, unknown>, side: 1 | 2): ParserRow {
   const scores = objs(match.setScores);
   const [first = {}, second = {}] = objs(match[`side${side}Players`]);
   let setsWon = int(match[`side${side}SetsWon`]);
   if (setsWon === null && match.status === "FINAL" && scores.length) {
-    const games = (s: Record<string, unknown>, n: number): number => int(s[`side${n}Score`]) ?? 0;
-    setsWon = scores.filter((s) => games(s, side) > games(s, 3 - side)).length;
+    const sets = scores.map((s) => [int(s[`side${side}Score`]), int(s[`side${3 - side}Score`])]);
+    if (sets.every(([mine, theirs]) => mine !== null && theirs !== null)) {
+      setsWon = sets.filter(([mine, theirs]) => mine! > theirs!).length;
+    }
   }
   const row: ParserRow = {
     id: id(first.playerId),

@@ -9,6 +9,7 @@ toc_max_heading_level: 2
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 - **NBA and WNBA Stats season and career highs parsed: the column is `stat_value`, not `stats_value`** — In the `SeasonHighs` and `CareerHighs` tables of `playercareerstats` and `playerprofilev2` (sdv-py #1434). Read `row.stat_value` where you read `row.stats_value`. Raw mode is unchanged. ([changelog](/CHANGELOG#nba-and-wnba-stats-season-and-career-highs-parsed-the-column-is-stat_value-not-stats_value))
+- **NBA and WNBA Stats calls reject a `GameID` that is not a whole number** — Anything but a whole number of up to ten digits, or a `GameID` given twice, rejects with `InvalidParameterError` before the request (sdv-py #2263); it used to be padded and sent. A blank one is still sent blank. ([changelog](/CHANGELOG#nba-and-wnba-stats-calls-reject-a-gameid-that-is-not-a-whole-number))
 
 :::
 
@@ -8294,7 +8295,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `home_wl` | character | Home team's win-loss record at the time of the request, the same on every row of a team. |
 | `visitor_wl` | character | Visiting team's win-loss record at the time of the request, the same on every row of a team. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsPlayernextngamesRow` (exported from the package root).
 
 ### Returns — `nba_stats_playerprofilev2` / `nbaStatsPlayerprofilev2`
 

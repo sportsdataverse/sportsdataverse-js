@@ -111,7 +111,7 @@ Flat (non-ESPN) wrappers for the NFL.com "Shield" data API. Host: `https://api.n
 | `twenty_yard_shuttle_designation` | character | Designation for the 20-yard-shuttle result (OFFICIAL or UNOFFICIAL). |
 | `twenty_yard_shuttle_seconds` | numeric | 20-yard-shuttle time, in seconds. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiCombineProfilesRow` (exported from the package root).
 
 ### Returns — `nfl_draft_picks` / `nflDraftPicks`
 
@@ -128,7 +128,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `tweet_sent` | logical | Whether the announcement tweet has been sent for the pick. |
 | `tweets_sent` | character | JSON-stringified array of per-account tweet-sent status objects. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiDraftPicksRow` (exported from the package root).
 
 ### Returns — `nfl_game_summaries` / `nflGameSummaries`
 
@@ -169,7 +169,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_timeouts_remaining` | integer | Home team timeouts remaining at the snapshot. |
 | `home_team_timeouts_used` | integer | Home team timeouts used at the snapshot. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiGameSummariesRow` (exported from the package root).
 
 ### Returns — `nfl_injuries` / `nflInjuries`
 
@@ -195,7 +195,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_gsis_id` | character | Player's NFL GSIS identifier (e.g. "00-0036948"). |
 | `person_headshot` | character | Templated URL of the player's headshot image. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiInjuriesRow` (exported from the package root).
 
 ### Returns — `nfl_rosters` / `nflRosters`
 
@@ -216,7 +216,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_nick_name` | character | Team nickname (e.g. "Cardinals"). |
 | `team_venues` | character | JSON-stringified array of the team's venue objects (id, name, etc.). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiRostersRow` (exported from the package root).
 
 ### Returns — `nfl_standings` / `nflStandings`
 
@@ -276,7 +276,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `road_points_for` | integer | Points scored in road games. |
 | `road_points_against` | integer | Points allowed in road games. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiStandingsRow` (exported from the package root).
 
 ### Returns — `nfl_team` / `nflTeam`
 
@@ -298,7 +298,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `socials` | character | JSON-stringified array of the team's social-media links (platform, link). |
 | `vll_channel_callsign` | character | Verizon Live League (VLL) channel call sign for the team. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiTeamRow` (exported from the package root).
 
 ### Returns — `nfl_teams_history` / `nflTeamsHistory`
 
@@ -318,7 +318,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `nick_name` | character | Team nickname. |
 | `venues` | character | JSON-stringified array of the team's venue objects (empty for non-club entries). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiTeamsHistoryRow` (exported from the package root).
 
 ### Returns — `nfl_weekly_game_details` / `nflWeeklyGameDetails`
 
@@ -402,7 +402,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `drive_chart_plays` | character | JSON-stringified array of play objects within the drive chart. |
 | `drive_chart_scoring_summaries` | character | JSON-stringified array of scoring-summary objects (sequence, scores, clock). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiWeeklyGameDetailsRow` (exported from the package root).
 
 ### Returns — `nfl_weeks` / `nflWeeks`
 
@@ -416,7 +416,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `date_end` | character | End date of the week (YYYY-MM-DD). |
 | `week_type` | character | Week type code (e.g. PRE, REG, WC, DIV, CONF, SB). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiWeeksRow` (exported from the package root).
 
 ### Returns — `nfl_weeks_by_date` / `nflWeeksByDate`
 
@@ -430,7 +430,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `date_end` | character | End date of the week (YYYY-MM-DD). |
 | `week_type` | character | Week type code (e.g. PRE, REG, WC, DIV, CONF, SB). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflApiWeeksByDateRow` (exported from the package root).
 
 ## Native API — PFF Developer API
 
@@ -556,7 +556,7 @@ Flat (non-ESPN) wrappers for the PFF Developer API (api.pff.com; PFF Pro subscri
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 | `touchdowns` | numeric | Touchdowns allowed into the player's coverage. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffCoverageSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_defense_coverage_matchup` / `pffApiFacetDefenseCoverageMatchup`
 
@@ -728,7 +728,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `man_yards_per_coverage_snap` | numeric | Receiving yards allowed per coverage snap when in man coverage. |
 | `zone_catch_rate` | numeric | Completion percentage allowed on targets into the player's coverage when in zone coverage. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffCoverageSchemeRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_defense_pass_rush` / `pffApiFacetDefensePassRush`
 
@@ -773,7 +773,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `grades_pass_rush_defense` | numeric | PFF pass-rush grade, 0-100. |
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPassRushSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_defense_run` / `pffApiFacetDefenseRun`
 
@@ -808,7 +808,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `team_name` | character | Team abbreviation the player is credited to for the range. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffRunDefenseSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_defense_summary` / `pffApiFacetDefenseSummary`
 
@@ -874,7 +874,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `touchdowns` | numeric | Touchdowns allowed into the player's coverage. |
 | `snap_counts_dl_outside_t` | numeric | Defensive-line snaps aligned outside the offensive tackle. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffDefenseSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_field_goal_summary` / `pffApiFacetFieldGoalSummary`
 
@@ -915,7 +915,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `thirty_made` | numeric | Field goals made from 30-39 yards. |
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffFieldGoalSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_kickoff_summary` / `pffApiFacetKickoffSummary`
 
@@ -949,7 +949,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `total_hangtime` | numeric | Total kickoff hangtime in seconds. |
 | `touchbacks` | numeric | Kickoffs resulting in touchbacks. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffKickingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_offense_blocking` / `pffApiFacetOffenseBlocking`
 
@@ -991,7 +991,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `snap_counts_lg` | numeric | Snaps aligned at left guard. |
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffBlockingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_offense_pass_blocking` / `pffApiFacetOffensePassBlocking`
 
@@ -1032,7 +1032,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pass_block_percent` | numeric | Share of pass-play snaps spent pass blocking. |
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPassBlockingRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_offense_run_blocking` / `pffApiFacetOffenseRunBlocking`
 
@@ -1065,7 +1065,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `zone_snap_counts_run_block_percent` | numeric | Share of the player's run-blocking snaps on zone-scheme runs. |
 | `zone_snap_counts_run_play` | numeric | Run-play snaps on zone-scheme runs. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffRunBlockingRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_offense_summary` / `pffApiFacetOffenseSummary`
 
@@ -1143,7 +1143,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rg_percent` | numeric | Share of allowed pressures attributed to right guard, expressed as a percentage. |
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPassingAllowedPressureRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_passing_concept` / `pffApiFacetPassingConcept`
 
@@ -1930,7 +1930,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_medium_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts on medium (10-19 air yards) throws to the center of the field, per PFF charting. |
 | `left_deep_grades_pass` | numeric | PFF passing grade (0-100) on deep (20+ air yards) throws to the left side of the field. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPassingDepthRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_passing_detail` / `pffApiFacetPassingDetail`
 
@@ -3200,7 +3200,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 | `snaps` | numeric | Punting snaps played. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPuntingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_receiving_concept` / `pffApiFacetReceivingConcept`
 
@@ -3282,7 +3282,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `slot_yards` | numeric | Receiving yards gained when aligned in the slot. |
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffReceivingConceptRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_receiving_coverage` / `pffApiFacetReceivingCoverage`
 
@@ -3894,7 +3894,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_behind_los_drops` | numeric | PFF-charted drops on passes thrown behind the line of scrimmage to the right third of the field. |
 | `left_behind_los_first_downs` | numeric | Receptions that converted a first down on passes thrown behind the line of scrimmage to the left third of the field. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffReceivingDepthRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_receiving_scheme` / `pffApiFacetReceivingScheme`
 
@@ -3976,7 +3976,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `zone_routes` | numeric | Pass routes run by the player against zone coverage. |
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffReceivingSchemeRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_receiving_summary` / `pffApiFacetReceivingSummary`
 
@@ -4034,7 +4034,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
 | `touchdowns` | numeric | Receiving touchdowns. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffReceivingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_return_summary` / `pffApiFacetReturnSummary`
 
@@ -4070,24 +4070,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_name` | character | Team abbreviation the player is credited to for the range. |
 | `total_attempts` | numeric | Total return attempts, kickoffs and punts combined. |
 | `grades_punt_return` | numeric | PFF punt-return grade, 0-100. |
-
-_Rows are untyped `Row[]` (not parity-verified yet)._
-
-### Returns — `pff_api_facet_rushing_direction` / `pffApiFacetRushingDirection`
-
-| col_name | type | description |
-|---|---|---|
-| `directions` | character | Per-direction rushing splits (attempts and results by run direction) as returned by the PFF API, JSON-stringified. |
-| `draft_season` | numeric | Season of the player's NFL draft class, per PFF. |
-| `eligible_season` | numeric | Season of the player's NFL draft eligibility, per PFF. |
-| `franchise_id` | numeric | PFF franchise (team) id (integer join key). |
-| `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
-| `player` | character | Player's display name as PFF lists it. |
-| `player_id` | numeric | PFF player id (integer; matches the /players id and every player_id join key). |
-| `position` | character | PFF position code the player is listed at (e.g. QB, HB, FB, WR, TE, T, G, C, ED, DI, LB, CB, S, K, P). |
-| `team` | character | Team abbreviation the player is credited to for the range. |
-| `team_name` | character | Team abbreviation the player is credited to for the range. |
-| `total_attempts` | numeric | Total rushing attempts across all run directions. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -4147,7 +4129,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `touchdowns` | numeric | Rushing touchdowns. |
 | `grades_pass` | numeric | PFF passing grade, 0-100. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffRushingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_facet_special_summary` / `pffApiFacetSpecialSummary`
 
@@ -4263,7 +4245,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerDefenseSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_field_goal_summary` / `pffApiPlayerFieldGoalSummary`
 
@@ -4314,7 +4296,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerFieldGoalSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_kickoff_summary` / `pffApiPlayerKickoffSummary`
 
@@ -4358,7 +4340,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerKickoffSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_offense_blocking` / `pffApiPlayerOffenseBlocking`
 
@@ -4413,7 +4395,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerOffenseBlockingRow` (exported from the package root).
 
 ### Returns — `pff_api_player_offense_pass_blocking` / `pffApiPlayerOffensePassBlocking`
 
@@ -4467,7 +4449,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerOffensePassBlockingRow` (exported from the package root).
 
 ### Returns — `pff_api_player_offense_run_blocking` / `pffApiPlayerOffenseRunBlocking`
 
@@ -4510,7 +4492,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerOffenseRunBlockingRow` (exported from the package root).
 
 ### Returns — `pff_api_player_offense_summary` / `pffApiPlayerOffenseSummary`
 
@@ -5635,7 +5617,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerPassingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_position_pivot` / `pffApiPlayerPositionPivot`
 
@@ -5645,7 +5627,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `group_order` | integer | Sort order of the group on PFF's page (0 = first). |
 | `positions` | character | JSON-encoded list of the group's alignments, each with its per-week snap counts by snap type (PFF has no group rollup row: group totals are summed from these weeks). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerPositionPivotRow` (exported from the package root).
 
 ### Returns — `pff_api_player_punting_summary` / `pffApiPlayerPuntingSummary`
 
@@ -5695,7 +5677,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerPuntingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_receiving_depth` / `pffApiPlayerReceivingDepth`
 
@@ -6283,7 +6265,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerReceivingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_return_summary` / `pffApiPlayerReturnSummary`
 
@@ -6354,7 +6336,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `yco_attempt` | numeric | Average yards after contact per attempt in this direction. |
 | `ypa` | numeric | Yards per rushing attempt in this direction. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerRushingDirectionRow` (exported from the package root).
 
 ### Returns — `pff_api_player_rushing_summary` / `pffApiPlayerRushingSummary`
 
@@ -6422,7 +6404,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_id` | integer | PFF league id (1 = NFL, 2 = NCAA), filled from the report's subject. |
 | `season` | integer | Season (starting year) of the report, filled from the report's subject. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerRushingSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_seasons` / `pffApiPlayerSeasons`
 
@@ -6430,7 +6412,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `value` | integer | A season (starting year) PFF has data for the player in, newest first. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerSeasonsRow` (exported from the package root).
 
 ### Returns — `pff_api_player_snaps_summary` / `pffApiPlayerSnapsSummary`
 
@@ -6460,7 +6442,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `snap_counts_run_defense` | integer | Run-defense snaps played. |
 | `snap_counts_special_teams` | integer | Total special-teams snaps played. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiPlayerSnapsSummaryRow` (exported from the package root).
 
 ### Returns — `pff_api_player_special_summary` / `pffApiPlayerSpecialSummary`
 
@@ -8247,7 +8229,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `start` | character | Kickoff timestamp (ISO 8601 string). |
 | `week` | numeric | Week number of the game. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffGamesRow` (exported from the package root).
 
 ### Returns — `pff_api_ref_leagues` / `pffApiRefLeagues`
 
@@ -8264,7 +8246,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `week_groups` | character | Week-group objects (phase label and week span) defined for the league, JSON-stringified. |
 | `weeks` | character | Week objects available for the league, JSON-stringified. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffLeaguesRow` (exported from the package root).
 
 ### Returns — `pff_api_ref_players` / `pffApiRefPlayers`
 
@@ -8285,7 +8267,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team` | character | Current team of the player as the source ships it (a nested team object, stringified, or a team code). |
 | `weight` | numeric | Player's weight as the source lists it (pounds for US sources). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPlayersRow` (exported from the package root).
 
 ### Returns — `pff_api_signature_defense_outside_pass_rush` / `pffApiSignatureDefenseOutsidePassRush`
 
@@ -8336,7 +8318,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `lhs_tackles` | numeric | Tackles made when rushing from the left side. |
 | `lhs_misses` | numeric | Missed tackles when rushing from the left side. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPrpsRow` (exported from the package root).
 
 ### Returns — `pff_api_signature_defense_slot_coverage` / `pffApiSignatureDefenseSlotCoverage`
 
@@ -8364,7 +8346,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `yards_after_catch` | numeric | Yards after the catch allowed in the player's coverage while covering the slot. |
 | `yards_per_coverage_snap` | numeric | Receiving yards allowed per coverage snap while covering the slot. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffSlotCoveragesRow` (exported from the package root).
 
 ### Returns — `pff_api_signature_pass_blocking_efficiency_line` / `pffApiSignaturePassBlockingEfficiencyLine`
 
@@ -8382,7 +8364,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `season_id` | numeric | Season (year) the row covers (e.g. 2022). |
 | `team_name` | character | Abbreviation of the team whose offensive line the row describes (e.g. "ATL"). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffPbesRow` (exported from the package root).
 
 ### Returns — `pff_api_signature_passing_time_in_pocket` / `pffApiSignaturePassingTimeInPocket`
 
@@ -8520,7 +8502,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `secondary_color` | character | Team secondary color as a hex string (e.g. "#ffffff"); null when PFF has no colors for the team. |
 | `group_ids` | character | Ids of the conference, division or tier groups the team belongs to, joined with ";" (e.g. "6;10"); they resolve against the groups list in the raw response. Empty string for none. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiTeamDirectoryRow` (exported from the package root).
 
 ### Returns — `pff_api_team_leaders` / `pffApiTeamLeaders`
 
@@ -8788,17 +8770,6 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
-### Returns — `pff_api_team_list` / `pffApiTeamList`
-
-| col_name | type | description |
-|---|---|---|
-| `heirarchy` | character | Hierarchy of franchise groupings as returned by the PFF API, JSON-stringified; the field name's spelling follows the source. |
-| `id` | numeric | PFF id of the conference, division or tier group (e.g. 1 = AFC, 2 = AFC East). |
-| `name` | character | Group name (e.g. "AFC", "AFC East"; NCAA groups such as "FBS" or "The American"). |
-| `slug` | character | URL-style slug of the group (e.g. "afc-east"). |
-
-_Rows are untyped `Row[]` (not parity-verified yet)._
-
 ### Returns — `pff_api_team_overview` / `pffApiTeamOverview`
 
 | col_name | type | description |
@@ -8825,7 +8796,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ties` | numeric | Games the team tied over the covered span. |
 | `wins` | numeric | Games the team won over the covered span. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffTeamOverviewRow` (exported from the package root).
 
 ### Returns — `pff_api_team_report` / `pffApiTeamReport`
 
@@ -10476,7 +10447,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `snap_counts` | integer | Snaps the player played for the team in the requested season; null when they played none. |
 | `snap_pct` | numeric | Player's snap share in percent (e.g. 98.8), PFF's 'Snap %'; null when they played no snaps. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiTeamRosterRow` (exported from the package root).
 
 ### Returns — `pff_api_team_rushing_direction` / `pffApiTeamRushingDirection`
 
@@ -10498,7 +10469,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `avoided_tackles` | integer | Missed tackles forced on carries in this direction (PFF column 'MTF'). |
 | `fumbles` | integer | Fumbles on carries in this direction. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiTeamRushingDirectionRow` (exported from the package root).
 
 ### Returns — `pff_api_team_schedule` / `pffApiTeamSchedule`
 
@@ -10822,7 +10793,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `start` | character | Kickoff timestamp of the game in UTC (e.g. "2022-09-11T17:00:00Z"). |
 | `week` | integer | Week id of the game, as PFF numbers weeks. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `PffApiTeamSummaryRow` (exported from the package root).
 
 ## Native API — NFL Pro (Next Gen Stats)
 
@@ -11224,7 +11195,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `top5_k_wk_ppr` | integer | Whether the player finished the week as a top-5 K by fantasy points, full-PPR scoring (1/0). |
 | `top12_k_wk_ppr` | integer | Whether the player finished the week as a top-12 K by fantasy points, full-PPR scoring (1/0). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflproFantasyGameRow` (exported from the package root).
 
 ### Returns — `nfl_pro_fantasy_season` / `nflProFantasySeason`
 
@@ -11486,7 +11457,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `drop_pg` | double | Receiver drops per game (drop / gp). |
 | `tw_att_pg` | double | Tight-window pass attempts per game; tw_att_pct = tw_att_pg / att_pg. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflproPlayersOffensePassingSeasonRow` (exported from the package root).
 
 ### Returns — `nfl_pro_players_offense_passing_week` / `nflProPlayersOffensePassingWeek`
 
@@ -11950,7 +11921,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `qbp` | integer | Quarterback pressures on pass plays, season total. |
 | `qbp_pct` | double | Pressure rate: share of pass plays with a quarterback pressure. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NflproTeamOffenseOverviewSeasonRow` (exported from the package root).
 
 ### Returns — `nfl_pro_team_offense_overview_week` / `nflProTeamOffenseOverviewWeek`
 

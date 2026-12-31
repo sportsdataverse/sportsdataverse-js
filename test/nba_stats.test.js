@@ -7,6 +7,7 @@ import sdv, {
   resetConfig,
   FLAT_WRAPPERS,
   AssetFetchError,
+  InvalidParameterError,
   NoDataError,
   TransportUnavailableError,
 } from '../dist/index.js';
@@ -16,7 +17,7 @@ import { _impitLoader } from '../dist/core/transport.js';
 import { _timer } from '../dist/core/request.js';
 import { parse_nba_stats_result_sets } from '../dist/parsers/nba_stats.js';
 import { parserFor } from '../dist/parsers/_registry.js';
-import { statsHeaders } from '../dist/core/nba_stats_runtime.js';
+import { nbaStatsGet, statsHeaders } from '../dist/core/nba_stats_runtime.js';
 
 // No-network tests for the stats.nba.com / stats.wnba.com families. Parser tests
 // run on REAL captures (test/fixtures/nba_stats, copied from sdv-py); the runtime
@@ -212,6 +213,45 @@ describe('nba_stats runtime (fake transport)', () => {
     calls = [];
     await sdv.nba.nba_stats_boxscoretraditionalv3({ game_id: '22300001' });
     calls[0].query.GameID.should.equal('0022300001');
+  });
+
+  it('GameID: a blank one is sent blank, a whole-number export is read as the integer, anything else is refused (sdv-py `_normalize_game_id`)', async () => {
+    configure({ transport: { nba_stats: fake(ok) } });
+    const url = 'https://stats.nba.com/stats/leaguegamefinder';
+    const sent = async (GameID) => {
+      calls = [];
+      await nbaStatsGet(url, { params: { GameID }, family: 'nba_stats' });
+      return calls[0].query.GameID;
+    };
+    (await sent('')).should.equal(''); // "every game" on the season endpoints
+    (await sent('22300001.0')).should.equal('0022300001');
+    (await sent(' 0022300001 ')).should.equal('0022300001');
+    (await sent(22300001)).should.equal('0022300001');
+    for (const bad of ['22300001.5', '12345678901', 'abc', ' ', -5, 22300001.5, 12345678901, NaN]) {
+      calls = [];
+      const err = await nbaStatsGet(url, { params: { GameID: bad }, family: 'nba_stats' }).then(() => null, (e) => e);
+      should(err).be.instanceOf(InvalidParameterError, `GameID ${JSON.stringify(bad)}`);
+      err.message.should.match(/GameID must be an integer of up to ten digits/);
+      calls.length.should.equal(0);
+    }
+  });
+
+  it('GameID in the URL: normalized in place, the other fields as written; a second one is refused (sdv-py `_query_game_id`)', async () => {
+    configure({ transport: { nba_stats: fake(ok) } });
+    const base = 'https://stats.nba.com/stats/boxscoretraditionalv3';
+    const get = (query, params) => nbaStatsGet(`${base}?${query}`, { params, family: 'nba_stats' });
+    await get('Season=2023-24&Name=a%20b+c&GameID=22300001.0&X');
+    calls[0].url.should.equal(`${base}?Season=2023-24&Name=a%20b+c&GameID=0022300001&X`);
+    calls = [];
+    await get('Game%49D=22300001');
+    calls[0].url.should.equal(`${base}?GameID=0022300001`);
+    for (const [query, params] of [['GameID=1&GameID=2'], ['GameID=1', { GameID: 1 }]]) {
+      calls = [];
+      const err = await get(query, params).then(() => null, (e) => e);
+      should(err).be.instanceOf(InvalidParameterError);
+      err.message.should.match(/GameID must appear only once/);
+      calls.length.should.equal(0);
+    }
   });
 
   it('403 is a failure, never retried; 404 is NoDataError', async () => {

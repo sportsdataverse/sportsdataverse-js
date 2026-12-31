@@ -1,0 +1,33 @@
+{
+  "kicking_summary": [
+    {
+      "attempts": 6,
+      "attempts_with_hangtime": 5,
+      "average_distance": 69.7,
+      "average_hangtime": 4.1,
+      "average_starting_field_position": 24.3,
+      "average_yards_per_return": 1,
+      "declined_penalties": 0,
+      "draft_season": 2021,
+      "eligible_season": 2021,
+      "fair_catches": 0,
+      "franchise_id": 7,
+      "grades_kickoff_kicker": 60,
+      "jersey_number": "02",
+      "kicked_yards": 418,
+      "kicks_returned": 1,
+      "onside_kicks": 0,
+      "penalties": 0,
+      "percent_returned": 16.7,
+      "player": "Evan McPherson",
+      "player_game_count": 1,
+      "player_id": 82583,
+      "position": "K",
+      "return_yards": 1,
+      "team": "CIN",
+      "team_name": "CIN",
+      "total_hangtime": 20.48,
+      "touchbacks": 5
+    }
+  ]
+}

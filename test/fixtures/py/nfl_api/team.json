@@ -1,0 +1,34 @@
+{
+  "id": "10403800-517c-7b8c-65a3-c61b95d86123",
+  "bio": null,
+  "currentBackground": "https://static.www.nfl.com/image/private/{formatInstructions}/league/uqupqfv5xghh0qon7np1",
+  "currentCoach": "Mike LaFleur",
+  "currentLogo": "https://static.www.nfl.com/{formatInstructions}/league/api/clubs/logos/AZ",
+  "primaryColor": "#97233F",
+  "secondaryColor": "#000000",
+  "yearEstablished": 1920,
+  "fullName": "Arizona Cardinals",
+  "nflShopUrl": "https://www.nflshop.com/arizona-cardinals/t-36045697+z-9791086-4017153551?_s=bm-nflcom-team-page-buy-gear-052220-Cardinals",
+  "officialWebsiteUrl": "https://www.azcardinals.com/",
+  "owners": "Michael Bidwill",
+  "teamType": "TEAM",
+  "socials": [
+    {
+      "platform": "Facebook",
+      "link": "https://www.facebook.com/arizonacardinals"
+    },
+    {
+      "platform": "Instagram",
+      "link": "https://www.instagram.com/azcardinals"
+    },
+    {
+      "platform": "Snapchat",
+      "link": "https://www.snapchat.com/add/SnapAZCardinals"
+    },
+    {
+      "platform": "Twitter",
+      "link": "https://twitter.com/AZCardinals"
+    }
+  ],
+  "vllChannelCallsign": "AZDC"
+}

@@ -121,6 +121,18 @@ nhl_edge:
   py/nhl_edge/team_landing.json: team_landing
   py/nhl_edge/cat_skater_detail.json: cat_skater_detail
   py/nhl_edge/cat_goalie_detail.json: cat_goalie_detail
+  py/nhl_edge/skater_shot_location_top_10.json: skater_shot_location_top_10
+  py/nhl_edge/skater_shot_speed_top_10.json: skater_shot_speed_top_10
+  py/nhl_edge/skater_speed_top_10.json: skater_speed_top_10
+  py/nhl_edge/skater_distance_top_10.json.gz: skater_distance_top_10
+  py/nhl_edge/skater_zone_time_top_10.json: skater_zone_time_top_10
+  py/nhl_edge/goalie_5v5_top_10.json: goalie_5v5_top_10
+  py/nhl_edge/goalie_edge_save_pctg_top_10.json: goalie_edge_save_pctg_top_10
+  py/nhl_edge/goalie_shot_location_top_10.json: goalie_shot_location_top_10
+  py/nhl_edge/team_shot_location_top_10.json: team_shot_location_top_10
+  py/nhl_edge/team_skating_distance_top_10.json: team_skating_distance_top_10
+  py/nhl_edge/team_skating_speed_top_10.json: team_skating_speed_top_10
+  py/nhl_edge/team_zone_time_top_10.json: team_zone_time_top_10
 nhl_records:
   py/nhl_records/records_franchise.json: franchises
   py/nhl_records/records_franchise_team_totals.json: franchise_team_totals
@@ -163,6 +175,7 @@ nhl_records:
   py/nhl_records/records_home_team_record.json: home_team_record
   py/nhl_records/records_away_team_record.json: away_team_record
   py/nhl_records/records_attendance.json: attendance
+  py/nhl_records/records_skater_career_stats.json: skater_career_stats
 nhl_stats_rest:
   py/nhl_stats_rest/stats_rest_season.json.gz: season
   py/nhl_stats_rest/stats_rest_franchise.json: franchise
@@ -186,6 +199,40 @@ mlb_statcast:
   py/mlb_statcast/leaderboard_park_factors.html: leaderboard_park_factors
   py/mlb_statcast/gamefeed.json: gamefeed
   py/mlb_statcast/schedule.json: schedule
+  py/mlb_statcast/leaderboard_expected_stats.csv: leaderboard_expected_stats
+  py/mlb_statcast/leaderboard_percentile_rankings.csv: leaderboard_percentile_rankings
+  py/mlb_statcast/leaderboard_sprint_speed.csv: leaderboard_sprint_speed
+  py/mlb_statcast/leaderboard_running_splits.csv: leaderboard_running_splits
+  py/mlb_statcast/leaderboard_bat_tracking.csv: leaderboard_bat_tracking
+  py/mlb_statcast/leaderboard_swing_path.csv: leaderboard_swing_path
+  py/mlb_statcast/leaderboard_swing_timing.csv: leaderboard_swing_timing
+  py/mlb_statcast/leaderboard_swing_take.csv: leaderboard_swing_take
+  py/mlb_statcast/leaderboard_exit_velocity_barrels.csv: leaderboard_exit_velocity_barrels
+  py/mlb_statcast/leaderboard_batted_ball.csv: leaderboard_batted_ball
+  py/mlb_statcast/leaderboard_home_runs.csv: leaderboard_home_runs
+  py/mlb_statcast/leaderboard_pitch_arsenals.csv: leaderboard_pitch_arsenals
+  py/mlb_statcast/leaderboard_pitch_arsenal_stats.csv: leaderboard_pitch_arsenal_stats
+  py/mlb_statcast/leaderboard_pitch_movement.csv: leaderboard_pitch_movement
+  py/mlb_statcast/leaderboard_pitch_tempo.csv: leaderboard_pitch_tempo
+  py/mlb_statcast/leaderboard_active_spin.csv: leaderboard_active_spin
+  py/mlb_statcast/leaderboard_spin_direction.csv: leaderboard_spin_direction
+  py/mlb_statcast/leaderboard_arm_angles.csv: leaderboard_arm_angles
+  py/mlb_statcast/leaderboard_pitcher_running_game.csv: leaderboard_pitcher_running_game
+  py/mlb_statcast/leaderboard_outs_above_average.csv: leaderboard_outs_above_average
+  py/mlb_statcast/leaderboard_outfield_directional_oaa.csv: leaderboard_outfield_directional_oaa
+  py/mlb_statcast/leaderboard_outfield_jump.csv: leaderboard_outfield_jump
+  py/mlb_statcast/leaderboard_catch_probability.csv: leaderboard_catch_probability
+  py/mlb_statcast/leaderboard_arm_strength.csv: leaderboard_arm_strength
+  py/mlb_statcast/leaderboard_poptime.csv: leaderboard_poptime
+  py/mlb_statcast/leaderboard_catcher_framing.csv: leaderboard_catcher_framing
+  py/mlb_statcast/leaderboard_catcher_blocking.csv: leaderboard_catcher_blocking
+  py/mlb_statcast/leaderboard_catcher_throwing.csv: leaderboard_catcher_throwing
+  py/mlb_statcast/leaderboard_basestealing_run_value.csv: leaderboard_basestealing_run_value
+  py/mlb_statcast/leaderboard_baserunning_run_value.csv: leaderboard_baserunning_run_value
+  py/mlb_statcast/leaderboard_baserunning.csv: leaderboard_baserunning
+  py/mlb_statcast/leaderboard_year_to_year.csv: leaderboard_year_to_year
+  py/mlb_statcast/leaderboard_timer_infractions.csv: leaderboard_timer_infractions
+  py/mlb_statcast/leaderboard_custom.csv: leaderboard_custom
 on3:
   on3/player_profile.json: player_profile
   on3/player_all_rankings.json: player_all_rankings
@@ -217,6 +264,7 @@ on3:
   py/on3/transfers_best_available.json.gz: transfers_best_available
   py/on3/transfers_latest.json.gz: transfers_latest
   on3/filters_status.json: filters_status
+  py/on3/coaches_history.json: coaches_history
 asa:
   asa/teams.json: teams
   asa/players.json: players
@@ -225,6 +273,15 @@ asa:
   asa/players_salaries.json: players_salaries
   asa/players_goals-added.json: players_goals_added
   asa/teams_goals-added.json: teams_goals_added
+  py/asa/games_xgoals.json: games_xgoals
+  py/asa/goalkeepers_goals_added.json: goalkeepers_goals_added
+  py/asa/goalkeepers_xgoals.json: goalkeepers_xgoals
+  py/asa/managers.json: managers
+  py/asa/players_xpass.json: players_xpass
+  py/asa/referees.json: referees
+  py/asa/stadia.json: stadia
+  py/asa/teams_xgoals.json: teams_xgoals
+  py/asa/teams_xpass.json: teams_xpass
 mls_api:
   mls_api/statsapi_competitions.json: competitions
   mls_api/statsapi_competitions_seasons.json: competition_seasons
@@ -237,7 +294,11 @@ mls_api:
   mls_api/sportapi_match_single.json: sportapi_match
   mls_api/sportapi_players_byclub.json: sportapi_club_players
   mls_api/dapi_seasons_query.json: content_seasons
+  py/mls_api/content_season.json.gz: content_season
+  py/mls_api/sportapi_clubs_by_sportec_ids.json: sportapi_clubs_by_sportec_ids
+  py/mls_api/sportapi_matches_by_sportec_ids.json: sportapi_matches_by_sportec_ids
 nwsl_api:
+  py/nwsl_api/stages.json: stages
   nwsl_api/sdp_competitions.json: competitions
   nwsl_api/sdp_teams.json: teams
   nwsl_api/sdp_standings_overall.json: standings
@@ -245,7 +306,9 @@ nwsl_api:
   nwsl_api/sdp_stats_teams.json: team_stats
   nwsl_api/sdp_match_lineups.json: match_lineups
   nwsl_api/sdp_multipleSeasonMatches.json: season_matches
+  py/nwsl_api/matchdays.json: matchdays
 nba_stats:
+  py/nba_stats/playernextngames.json: playernextngames
   nba_stats/cap_leaguedashplayerstats_nba.json: leaguedashplayerstats
   nba_stats/cap_leaguedashplayerstats_gleague.json: leaguedashplayerstats
   nba_stats/cap_leaguedashplayerstats_summer.json: leaguedashplayerstats
@@ -400,6 +463,7 @@ nba_stats:
   py/nba_stats/endpoints/zonedefenseteamleaders.json: zonedefenseteamleaders
   py/nba_stats/endpoints/playbyplayv3.json.gz: playbyplayv3
 wnba_stats:
+  py/wnba_stats/playbyplayv3.json.gz: playbyplayv3
   nba_stats/cap_leaguedashplayerstats_wnba.json: leaguedashplayerstats
   nba_stats/cap_boxscoretraditionalv3_wnba.json: boxscoretraditionalv3
   nba_stats/cap_boxscoresummaryv3_wnba.json: boxscoresummaryv3
@@ -532,6 +596,138 @@ sports247:
   sports247/sports247_sports_year_fb.json: sport_years
   sports247/sports247_tags_autocomplete.json: tags_autocomplete
   sports247/sports247_positions_fb_2026.json: positions
+nfl_api:
+  py/nfl_api/team.json: team
+  py/nfl_api/standings.json: standings
+  py/nfl_api/rosters.json.gz: rosters
+  py/nfl_api/teams_history.json: teams_history
+  py/nfl_api/weeks.json: weeks
+  py/nfl_api/weeks_by_date.json: weeks_by_date
+  py/nfl_api/combine_profiles.json.gz: combine_profiles
+  py/nfl_api/draft_picks.json: draft_picks
+  py/nfl_api/injuries.json: injuries
+  py/nfl_api/game_summaries.json: game_summaries
+  py/nfl_api/weekly_game_details.json.gz: weekly_game_details
+sports247_site_pages:
+  sports247_site_pages/coach.json: coach
+  sports247_site_pages/coach_almamater.json: coach_alma_mater
+  sports247_site_pages/coach_hometown.json: coach_hometown
+  sports247_site_pages/coachranking.json: coach_ranking
+  sports247_site_pages/coach_rankings.json: coach_rankings
+  sports247_site_pages/event.json: event
+  sports247_site_pages/institution.json: institution
+  sports247_site_pages/institution_list.json: institution_list
+  sports247_site_pages/institution_location.json: institution_location
+  sports247_site_pages/institution_timeline.json: institution_timeline_events
+  sports247_site_pages/draft_picks.json: league_draft_picks
+  sports247_site_pages/league_institutions.json: league_institutions
+  sports247_site_pages/page_feeds.json: page_feeds
+  sports247_site_pages/player.json: player
+  sports247_site_pages/player_currentinst.json: player_current_institution
+  sports247_site_pages/player_highschool.json: player_high_school
+  sports247_site_pages/player_institution.json: player_institution
+  sports247_site_pages/pi_evaluation.json: player_institution_evaluation
+  sports247_site_pages/player_primarysport.json: player_primary_sport
+  sports247_site_pages/player_search.json: player_search
+  sports247_site_pages/playersport.json: playersport
+  sports247_site_pages/playersport_inst.json: playersport_institution
+  sports247_site_pages/playersport_rankhist.json: playersport_rank_history
+  sports247_site_pages/position_ranks.json: position_rankings
+  sports247_site_pages/recruit_interest.json: recruit_interest
+  sports247_site_pages/recruitment_finalchoice.json: recruitment_final_choice
+  sports247_site_pages/recruitment_inst.json: recruitment_institution
+  sports247_site_pages/recruitment_interests.json: recruitment_interests
+  sports247_site_pages/recruitment_offers.json: recruitment_offers
+  sports247_site_pages/recruitment_playersport.json: recruitment_player_sport
+  sports247_site_pages/current_expert_pred.json: season_current_expert_predictions
+  sports247_site_pages/season_recruit_int_ev.json: season_recruit_interest_events
+  sports247_site_pages/season_recruit_ints.json: season_recruit_interests
+  sports247_site_pages/recruits_season.json: season_recruits
+  sports247_site_pages/roster_embed.json: season_roster_embed
+pff_api:
+  py/pff_api/ref_leagues.json: ref_leagues
+  py/pff_api/ref_games.json: ref_games
+  py/pff_api/ref_players.json: ref_players
+  py/pff_api/team_list.json: team_list
+  py/pff_api/team_overview.json: team_overview
+  py/pff_api/player_seasons.json: player_seasons
+  py/pff_api/player_position_pivot.json: player_position_pivot
+  py/pff_api/player_offense_summary__career.json: player_offense_summary
+  py/pff_api/player_offense_summary.json: player_offense_summary
+  py/pff_api/player_offense_blocking__career.json: player_offense_blocking
+  py/pff_api/player_offense_blocking.json: player_offense_blocking
+  py/pff_api/player_offense_run_blocking__career.json: player_offense_run_blocking
+  py/pff_api/player_offense_run_blocking.json: player_offense_run_blocking
+  py/pff_api/player_passing_summary__career.json: player_passing_summary
+  py/pff_api/player_passing_summary.json: player_passing_summary
+  py/pff_api/player_passing_depth.json.gz: player_passing_depth
+  py/pff_api/player_passing_pressure.json: player_passing_pressure
+  py/pff_api/player_rushing_summary__career.json: player_rushing_summary
+  py/pff_api/player_rushing_summary.json: player_rushing_summary
+  py/pff_api/player_receiving_depth.json.gz: player_receiving_depth
+  py/pff_api/player_receiving_summary__career.json: player_receiving_summary
+  py/pff_api/player_receiving_summary.json: player_receiving_summary
+  py/pff_api/player_defense_summary__career.json: player_defense_summary
+  py/pff_api/player_defense_summary.json: player_defense_summary
+  py/pff_api/player_field_goal_summary__career.json: player_field_goal_summary
+  py/pff_api/player_field_goal_summary.json: player_field_goal_summary
+  py/pff_api/player_kickoff_summary__career.json: player_kickoff_summary
+  py/pff_api/player_kickoff_summary.json: player_kickoff_summary
+  py/pff_api/player_punting_summary__career.json: player_punting_summary
+  py/pff_api/player_punting_summary.json: player_punting_summary
+  py/pff_api/player_return_summary__career.json: player_return_summary
+  py/pff_api/player_return_summary.json: player_return_summary
+  py/pff_api/player_special_summary__career.json: player_special_summary
+  py/pff_api/player_special_summary.json: player_special_summary
+  py/pff_api/facet_offense_summary.json: facet_offense_summary
+  py/pff_api/facet_offense_blocking.json: facet_offense_blocking
+  py/pff_api/facet_offense_pass_blocking.json: facet_offense_pass_blocking
+  py/pff_api/facet_offense_run_blocking.json: facet_offense_run_blocking
+  py/pff_api/facet_passing_allowed_pressure.json: facet_passing_allowed_pressure
+  py/pff_api/facet_passing_concept.json: facet_passing_concept
+  py/pff_api/facet_passing_depth.json.gz: facet_passing_depth
+  py/pff_api/facet_passing_detail.json.gz: facet_passing_detail
+  py/pff_api/facet_passing_pressure.json: facet_passing_pressure
+  py/pff_api/facet_receiving_concept.json: facet_receiving_concept
+  py/pff_api/facet_receiving_coverage.json: facet_receiving_coverage
+  py/pff_api/facet_receiving_depth.json.gz: facet_receiving_depth
+  py/pff_api/facet_receiving_scheme.json: facet_receiving_scheme
+  py/pff_api/facet_receiving_summary.json: facet_receiving_summary
+  py/pff_api/facet_rushing_direction.json: facet_rushing_direction
+  py/pff_api/facet_rushing_summary.json: facet_rushing_summary
+  py/pff_api/facet_defense_coverage.json: facet_defense_coverage
+  py/pff_api/facet_defense_coverage_scheme.json: facet_defense_coverage_scheme
+  py/pff_api/facet_defense_coverage_matchup.json: facet_defense_coverage_matchup
+  py/pff_api/facet_defense_pass_rush.json: facet_defense_pass_rush
+  py/pff_api/facet_defense_run.json: facet_defense_run
+  py/pff_api/facet_defense_summary.json: facet_defense_summary
+  py/pff_api/facet_field_goal_summary.json: facet_field_goal_summary
+  py/pff_api/facet_kickoff_summary.json: facet_kickoff_summary
+  py/pff_api/facet_punting_summary.json: facet_punting_summary
+  py/pff_api/facet_return_summary.json: facet_return_summary
+  py/pff_api/facet_special_summary.json: facet_special_summary
+  py/pff_api/signature_passing_time_in_pocket.json: signature_passing_time_in_pocket
+  py/pff_api/signature_pass_blocking_efficiency_line.json: signature_pass_blocking_efficiency_line
+  py/pff_api/signature_defense_outside_pass_rush.json: signature_defense_outside_pass_rush
+  py/pff_api/signature_defense_slot_coverage.json: signature_defense_slot_coverage
+  py/pff_api/team_report.json: team_report
+  py/pff_api/player_offense_pass_blocking__weekly.json: player_offense_pass_blocking
+  pff_api/team_summary.json: team_summary
+  py/pff_api/player_snaps_summary.json: player_snaps_summary
+  pff_api/player_offense_pass_blocking.json: player_offense_pass_blocking
+  pff_api/player_passing_concept.json: player_passing_concept
+  py/pff_api/player_rushing_direction.json: player_rushing_direction
+  pff_api/facet_passing_summary.json: facet_passing_summary
+  pff_api/position_report.json: position_report
+  pff_api/team_directory.json: team_directory
+  pff_api/team_stats.json: team_stats
+  pff_api/team_roster.json: team_roster
+  pff_api/team_leaders.json: team_leaders
+  pff_api/team_rushing_direction.json: team_rushing_direction
+nfl_pro:
+  nfl_pro/players_offense_passing_season.json: players_offense_passing_season
+  nfl_pro/team_offense_overview_season.json: team_offense_overview_season
+  nfl_pro/fantasy_game.json: fantasy_game
 # Provider families whose JS parsers were written independently of sdv-py's
 # (schema_compatible: false): no py returns table, so these are parity-only —
 # the JS parser must emit what sdv-py's does on the same bytes. The captures

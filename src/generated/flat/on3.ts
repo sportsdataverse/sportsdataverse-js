@@ -8,6 +8,7 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  On3CoachesHistoryRow,
   On3CollectiveGroupsRow,
   On3DraftsByStarsRow,
   On3FiltersDraftRoundsRow,
@@ -148,11 +149,11 @@ const COACHES_HISTORY_DEF: WrapperDef = {
  * @param params.page - `number | string` — the `page` query parameter.
  * @param params.page_size - `number | string` — the `pageSize` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<On3CoachesHistoryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.on3.on3CoachesHistory({ person_key: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/on3#native-api--on3-recruit-database
  */
-export const on3CoachesHistory: Wrapper<Row[], On3CoachesHistoryParams> = (params: WrapperParams = {}) => callFlat(COACHES_HISTORY_DEF, params);
+export const on3CoachesHistory: Wrapper<On3CoachesHistoryRow[], On3CoachesHistoryParams> = (params: WrapperParams = {}) => callFlat(COACHES_HISTORY_DEF, params);
 /** snake_case alias of {@link on3CoachesHistory} (py/R parity). */
 export const on3_coaches_history = on3CoachesHistory;
 

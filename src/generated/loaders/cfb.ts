@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 104 dataset loaders for `sdv.cfb`: each reads a published
+// 105 dataset loaders for `sdv.cfb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -80,6 +80,7 @@ import type {
   LoadNcaaMfbScheduleRow,
   LoadNcaaMfbRostersRow,
   LoadNcaaMfbTeamsRow,
+  LoadNcaaMfbPlayerCrosswalkRow,
   LoadNcaaMfbTeamStatsRow,
   LoadNcaaMfbPlayerStatsRow,
   LoadNcaaMfbPlayerDefenseRow,
@@ -1516,7 +1517,7 @@ export const loadCfbCoachCareers = assetLoader<LoadCfbCoachCareersRow>(LOAD_CFB_
 /** snake_case alias of {@link loadCfbCoachCareers} (py/R parity). */
 export const load_cfb_coach_careers = loadCfbCoachCareers;
 
-const LOAD_CFB_PBP_R: ReleaseLoaderDef = {"fn":"load_cfb_pbp_r","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfbfastR_cfb_pbp/play_by_play_{season}.parquet","minSeason":2014,"idInt64":["id_play"]};
+const LOAD_CFB_PBP_R: ReleaseLoaderDef = {"fn":"load_cfb_pbp_r","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfbfastR_cfb_pbp/play_by_play_{season}.parquet","minSeason":2014,"idInt64":["id_play","home_team_id","away_team_id"]};
 
 /**
  * Load `cfbfastR_cfb_pbp` (sportsdataverse-data releases).
@@ -1673,6 +1674,30 @@ const LOAD_NCAA_MFB_TEAMS: ReleaseLoaderDef = {"fn":"load_ncaa_mfb_teams","url":
 export const loadNcaaMfbTeams = seasonLoader<LoadNcaaMfbTeamsRow>(LOAD_NCAA_MFB_TEAMS);
 /** snake_case alias of {@link loadNcaaMfbTeams} (py/R parity). */
 export const load_ncaa_mfb_teams = loadNcaaMfbTeams;
+
+const LOAD_NCAA_MFB_PLAYER_CROSSWALK: ReleaseLoaderDef = {"fn":"load_ncaa_mfb_player_crosswalk","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mfb_player_crosswalk/ncaa_mfb_player_crosswalk_{season}.parquet","minSeason":2013};
+
+/**
+ * Load `ncaa_mfb_player_crosswalk` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mfb_player_crosswalk
+ *
+ * Note: One row per player on a stats.ncaa.org roster. A player no ESPN roster has keeps an empty espn_athlete_id, and unmatched_reason says why.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2013); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2013.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadNcaaMfbPlayerCrosswalk({ seasons: 2024 });
+ */
+export const loadNcaaMfbPlayerCrosswalk = seasonLoader<LoadNcaaMfbPlayerCrosswalkRow>(LOAD_NCAA_MFB_PLAYER_CROSSWALK);
+/** snake_case alias of {@link loadNcaaMfbPlayerCrosswalk} (py/R parity). */
+export const load_ncaa_mfb_player_crosswalk = loadNcaaMfbPlayerCrosswalk;
 
 const LOAD_NCAA_MFB_TEAM_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_mfb_team_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mfb_team_stats/ncaa_mfb_team_stats_{season}.parquet","minSeason":2013};
 
@@ -2407,22 +2432,22 @@ export const loadCfbMatchupFeatures = seasonLoader<LoadCfbMatchupFeaturesRow>(LO
 /** snake_case alias of {@link loadCfbMatchupFeatures} (py/R parity). */
 export const load_cfb_matchup_features = loadCfbMatchupFeatures;
 
-const LOAD_CFB_MATCHUP_LINE: ReleaseLoaderDef = {"fn":"load_cfb_matchup_line","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_line/cfb_matchup_line_{season}.parquet","minSeason":2015};
+const LOAD_CFB_MATCHUP_LINE: ReleaseLoaderDef = {"fn":"load_cfb_matchup_line","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_line/cfb_matchup_line_{season}.parquet","minSeason":2004};
 
 /**
  * Load `cfb_matchup_line` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_matchup_line
  *
- * Note: One row per game between two FBS teams, wide: both teams' form before the game (the load_cfb_matchup_features blocks), last season's full-season figures (prev_), coaches, talent and returning production, pace, betting lines, weather, venue and opponent Elo. Bowl games are left out, College Football Playoff games kept. Two cautions for a pregame model: the quarterback columns name the season's actual main quarterback, known only afterwards, and team and venue details are the current ones for each school. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale. Published 2015-2026.
+ * Note: One row per game between two FBS teams, wide: both teams' form before the game (the load_cfb_matchup_features blocks), last season's full-season figures (prev_), coaches, talent and returning production, pace, betting lines, weather, venue and opponent Elo. Bowl games are left out, College Football Playoff games kept. Two cautions for a pregame model: the quarterback columns name the season's actual main quarterback, known only afterwards, and team and venue details are the current ones for each school. The EPA columns are SportsDataverse's own, on one model for every season; files published before December 25, 2026 held CollegeFootballData's ppa on another scale. Published 2004-2026; 2004 has no season before it, so its prev_ columns are null.
  *
- * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SeasonNotFoundError if a season is below 2004.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.cfb.loadCfbMatchupLine({ seasons: 2025 });

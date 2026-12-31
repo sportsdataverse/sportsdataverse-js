@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 90 dataset loaders for `sdv.nba`: each reads a published
+// 92 dataset loaders for `sdv.nba`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -94,6 +94,8 @@ import type {
   LoadNbaTransactionsRow,
   LoadNbaStatsGameRotationsRow,
   LoadNbaStatsGameHustleRow,
+  LoadNbaStatsL2mRow,
+  LoadNbaStatsRefereeAssignmentsRow,
   LoadNbaTimeoutHabitsTeamRow,
   LoadNbaTimeoutHabitsCoachRow,
   LoadNbaGameStintsRow,
@@ -2161,6 +2163,58 @@ const LOAD_NBA_STATS_GAME_HUSTLE: ReleaseLoaderDef = {"fn":"load_nba_stats_game_
 export const loadNbaStatsGameHustle = seasonLoader<LoadNbaStatsGameHustleRow>(LOAD_NBA_STATS_GAME_HUSTLE);
 /** snake_case alias of {@link loadNbaStatsGameHustle} (py/R parity). */
 export const load_nba_stats_game_hustle = loadNbaStatsGameHustle;
+
+const LOAD_NBA_STATS_L2M: ReleaseLoaderDef = {"fn":"load_nba_stats_l2m","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_l2m/l2m_{season + 1}.parquet","minSeason":2018};
+
+/**
+ * Load `nba_stats_l2m` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_l2m
+ *
+ * Note: One row per play the NBA reviewed in a Last Two Minute report, with its grade in decision: CC (correct call), CNC (correct non-call), IC (incorrect call) or INC (incorrect non-call). Regular season, playoffs and play-in. Player ids are matched to the game's box score by name, and null for a team or a coach. Earlier reports are PDFs and are not included. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data from official.nba.com.
+ *
+ * Pass the season's START year (e.g. `2018` for the 2018-19 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2018); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2018.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsL2m({ seasons: 2025 });
+ */
+export const loadNbaStatsL2m = seasonLoader<LoadNbaStatsL2mRow>(LOAD_NBA_STATS_L2M);
+/** snake_case alias of {@link loadNbaStatsL2m} (py/R parity). */
+export const load_nba_stats_l2m = loadNbaStatsL2m;
+
+const LOAD_NBA_STATS_REFEREE_ASSIGNMENTS: ReleaseLoaderDef = {"fn":"load_nba_stats_referee_assignments","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_referee_assignments/referee_assignments_{season + 1}.parquet","minSeason":2015};
+
+/**
+ * Load `nba_stats_referee_assignments` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_referee_assignments
+ *
+ * Note: One row per official per game: the crew the NBA announced that morning, from December 2, 2015 on. A late change can differ from load_nba_stats_officials, which has the officials of the box score. Match the two by official_id first and then by name. The 12 games of April 3, 2019 are missing at the source. Files carry the season's END year, so seasons=2025 returns season 2026 (2025-26). Built by hoopR-nba-stats-data from official.nba.com.
+ *
+ * Pass the season's START year (e.g. `2015` for the 2015-16 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsRefereeAssignments({ seasons: 2025 });
+ */
+export const loadNbaStatsRefereeAssignments = seasonLoader<LoadNbaStatsRefereeAssignmentsRow>(LOAD_NBA_STATS_REFEREE_ASSIGNMENTS);
+/** snake_case alias of {@link loadNbaStatsRefereeAssignments} (py/R parity). */
+export const load_nba_stats_referee_assignments = loadNbaStatsRefereeAssignments;
 
 const LOAD_NBA_TIMEOUT_HABITS_TEAM: ReleaseLoaderDef = {"fn":"load_nba_timeout_habits_team","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_timeout_habits/nba_timeout_habits_team.parquet"};
 

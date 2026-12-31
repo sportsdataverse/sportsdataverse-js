@@ -1,0 +1,126 @@
+{
+  "punting_summary": {
+    "career": {
+      "attempts": 55,
+      "attempts_with_hangtime": 55,
+      "average_hangtime": 4.34,
+      "average_net_yards": 41.09,
+      "average_yards_per_attempt": 45.78,
+      "average_yards_per_return": 6,
+      "blocks": 0,
+      "downeds": 5,
+      "fair_catches": 13,
+      "inside_twenties": 21,
+      "long": 70,
+      "out_of_bounds": 8,
+      "percent_returned": 41.8,
+      "player_id": 5066,
+      "return_yards": 138,
+      "returns": 23,
+      "snaps": 55,
+      "total_hangtime": 238.64,
+      "total_net_yards": 2260,
+      "touchbacks": 6,
+      "yards": 2518
+    },
+    "seasons": [
+      {
+        "attempts": 3,
+        "attempts_with_hangtime": 3,
+        "average_hangtime": 4.48,
+        "average_net_yards": 39.33,
+        "average_yards_per_attempt": 52.67,
+        "average_yards_per_return": 20,
+        "blocks": 0,
+        "downeds": 0,
+        "fair_catches": 1,
+        "franchise_id": [
+          7
+        ],
+        "grades_punter": 63,
+        "inside_twenties": 1,
+        "long": 58,
+        "out_of_bounds": 0,
+        "percent_returned": 33.3,
+        "return_yards": 20,
+        "returns": 1,
+        "season": 2022,
+        "season_id": 2022,
+        "snaps": 3,
+        "total_hangtime": 13.44,
+        "total_net_yards": 118,
+        "touchbacks": 1,
+        "yards": 158
+      },
+      {
+        "attempts": 7,
+        "attempts_with_hangtime": 7,
+        "average_hangtime": 4.29,
+        "average_net_yards": 42.86,
+        "average_yards_per_attempt": 47.43,
+        "average_yards_per_return": 12,
+        "blocks": 0,
+        "downeds": 1,
+        "fair_catches": 3,
+        "franchise_id": [
+          7
+        ],
+        "grades_punter": 66.4,
+        "inside_twenties": 3,
+        "long": 61,
+        "out_of_bounds": 1,
+        "percent_returned": 14.3,
+        "return_yards": 12,
+        "returns": 1,
+        "season": 2021,
+        "season_id": 2021,
+        "snaps": 7,
+        "total_hangtime": 30,
+        "total_net_yards": 300,
+        "touchbacks": 1,
+        "yards": 332
+      },
+      {
+        "attempts": 6,
+        "attempts_with_hangtime": 6,
+        "average_hangtime": 4.58,
+        "average_net_yards": 43.83,
+        "average_yards_per_attempt": 55,
+        "average_yards_per_return": 3.5,
+        "blocks": 0,
+        "downeds": 0,
+        "fair_catches": 1,
+        "franchise_id": [
+          7
+        ],
+        "grades_punter": 75.2,
+        "inside_twenties": 3,
+        "long": 70,
+        "out_of_bounds": 0,
+        "percent_returned": 33.3,
+        "return_yards": 7,
+        "returns": 2,
+        "season": 2020,
+        "season_id": 2020,
+        "snaps": 6,
+        "total_hangtime": 27.48,
+        "total_net_yards": 263,
+        "touchbacks": 3,
+        "yards": 330
+      }
+    ],
+    "subject": {
+      "eligible": "punts",
+      "grade_keys": [
+        "punter"
+      ],
+      "league_id": 1,
+      "player_id": 5066,
+      "roster": "special",
+      "secondary": false,
+      "week": [
+        "1"
+      ]
+    }
+  }
+}

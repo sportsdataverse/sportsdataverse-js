@@ -1607,7 +1607,7 @@ Flat (non-ESPN) wrappers for NHL EDGE player/team tracking. Host: `https://api-w
 | `player_last_name_fi` | character | Player last name (Finnish). |
 | `player_last_name_sk` | character | Player last name (Slovak locale). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeGoalie5v5Top10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_goalie_comparison` / `nhlEdgeGoalieComparison`
 
@@ -1722,7 +1722,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_last_name_sk` | character | Player's last name in Slovak, when it differs from the default. |
 | `player_first_name_fi` | character | Player's first name in Finnish, when it differs from the default. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeGoalieEdgeSavePctgTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_goalie_landing` / `nhlEdgeGoalieLanding`
 
@@ -1866,7 +1866,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_first_name_sk` | character | Player's first name in Slovak, when it differs from the default. |
 | `player_last_name_fi` | character | Player's last name in Finnish, when it differs from the default. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeGoalieShotLocationTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_skater_comparison` / `nhlEdgeSkaterComparison`
 
@@ -2134,7 +2134,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_team_logo_light` | character | Player team light-mode logo URL. |
 | `distance_max_per_game_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the max-per-game game. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeSkaterDistanceTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_skater_landing` / `nhlEdgeSkaterLanding`
 
@@ -2324,7 +2324,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_team_logo_dark` | character | URL of the team's logo for dark backgrounds. |
 | `player_team_team_logo_light` | character | URL of the team's logo for light backgrounds. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeSkaterShotLocationTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_skater_shot_speed_detail` / `nhlEdgeSkaterShotSpeedDetail`
 
@@ -2408,7 +2408,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_team_logo_light` | character | Player team light-mode logo URL. |
 | `player_team_common_name_fr` | character | Player team common name (French locale). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeSkaterShotSpeedTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_skater_skating_distance_detail` / `nhlEdgeSkaterSkatingDistanceDetail`
 
@@ -2492,7 +2492,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `max_speed_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the game where the player reached top speed. |
 | `player_team_common_name_fr` | character | Player team common name (French locale). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeSkaterSpeedTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_skater_zone_time` / `nhlEdgeSkaterZoneTime`
 
@@ -2532,7 +2532,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_team_logo_dark` | character | Player team dark-mode logo URL. |
 | `player_team_team_logo_light` | character | Player team light-mode logo URL. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeSkaterZoneTimeTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_team_detail` / `nhlEdgeTeamDetail`
 
@@ -2745,7 +2745,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_team_logo_dark` | character | URL of the team's logo for dark backgrounds. |
 | `team_team_logo_light` | character | URL of the team's logo for light backgrounds. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeTeamShotLocationTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_team_shot_speed_detail` / `nhlEdgeTeamShotSpeedDetail`
 
@@ -2797,7 +2797,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `distance_max_per_game_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the max-per-game game. |
 | `distance_max_per_period_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the max-per-period game. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeTeamSkatingDistanceTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_team_skating_speed_top_10` / `nhlEdgeTeamSkatingSpeedTop10`
 
@@ -2832,7 +2832,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `max_skating_speed_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the game where the team's fastest skating speed was recorded. |
 | `team_common_name_fr` | character | Team common name (French localization). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeTeamSkatingSpeedTop10Row` (exported from the package root).
 
 ### Returns — `nhl_edge_team_zone_time_details` / `nhlEdgeTeamZoneTimeDetails`
 
@@ -2867,7 +2867,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_team_logo_light` | character | URL to the team light logo. |
 | `team_common_name_fr` | character | Team common name (French localization). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlEdgeTeamZoneTimeTop10Row` (exported from the package root).
 
 ## Native API — NHL Stats REST
 
@@ -4523,6 +4523,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_abbrevs` | character | Comma-separated abbreviations of every team played for, in order (e.g., 'EDM,LAK,STL,NYR'). |
 | `team_names` | character | Comma-separated full names of every team played for, in the same order as team_abbrevs. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlRecordsSkaterCareerStatsRow` (exported from the package root).
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/nhl_api_web.yaml (vendored from sdv-py) + tools/codegen/endpoints/nhl_edge.yaml (vendored from sdv-py) + tools/codegen/endpoints/nhl_stats_rest.yaml (vendored from sdv-py) + tools/codegen/endpoints/nhl_records.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/flat-vendored)._

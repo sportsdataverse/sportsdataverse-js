@@ -272,6 +272,33 @@ describe('parsers/hockeytech: statviewfeed + modulekit shape parsers', () => {
     parse_hockeytech_team_roster({ SiteKit: { Roster: [{ id: 9, first_name: 'A' }] } }).length.should.equal(1);
   });
 
+  // sdv-py's cases for the season it asked for (tests/hockeytech, parse_teams).
+  describe('parse_hockeytech_teams keeps the teams of the season it asked for', () => {
+    const capture = () => JSON.parse(readFileSync(new URL('../fixtures/hockeytech/pwhl_teams_5.json', import.meta.url), 'utf8'));
+
+    it('drops a renamed team of another season and a row that is no team, and blanks a zero id', () => {
+      const raw = capture();
+      const teams = raw.SiteKit.Teamsbyseason;
+      const before = parse_hockeytech_teams(capture());
+      before.length.should.equal(teams.length);
+      before[0].id.should.equal('1');
+      const boston = { ...teams[0], name: 'PWHL Boston' };
+      teams.push({ ...boston, season_id: '1' }, { ...boston, id: null }, { ...boston, id: '0', season_id: 5 }, []);
+      const rows = parse_hockeytech_teams(raw);
+      rows.slice(0, before.length).map((r) => r.name).should.eql(before.map((r) => r.name));
+      rows.slice(before.length).map((r) => [r.name, r.id]).should.eql([['PWHL Boston', null], ['PWHL Boston', null]]);
+    });
+
+    for (const selector of ['current', '0', '', null]) {
+      it(`a season of ${JSON.stringify(selector)} names no season, so it rules out no team`, () => {
+        const raw = capture();
+        raw.SiteKit.Parameters.season = selector;
+        raw.SiteKit.Teamsbyseason[0].season_id = '1';
+        parse_hockeytech_teams(raw).length.should.equal(raw.SiteKit.Teamsbyseason.length);
+      });
+    }
+  });
+
   it('parse_hockeytech_player_stats concatenates regular/exhibition/playoff with stat_class', () => {
     const payload = {
       SiteKit: {
