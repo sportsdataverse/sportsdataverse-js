@@ -64,6 +64,7 @@ copy:
   - schemas/loader_schemas.yaml
   - manual_column_descriptions.yaml
   - r_column_descriptions.yaml
+  - basketball_competitions.yaml # tools/codegen/competitions.mjs derives three families from it
 
 # sdv-py endpoint files with no family here, each with its reason. A source in neither
 # `families:`, `copy:` nor this list fails vendor:check (vendor/upstream/SOURCES names

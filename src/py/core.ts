@@ -518,6 +518,13 @@ export function getattr(o: unknown, name: unknown, dflt?: unknown): unknown {
     throw e;
   }
 }
+/** `getattr(module, name)`: a name of a translated module (one that is a word JavaScript keeps ends in `_`). */
+export function modattr(m: object, name: unknown, dflt?: unknown): unknown {
+  const at = m as Obj_;
+  for (const k of [`${name}`, `${name}_`]) if (Object.hasOwn(at, k)) return at[k];
+  if (dflt !== undefined) return dflt;
+  throw new AttributeError(`module has no attribute '${str(name)}'`);
+}
 export function hasattr(o: unknown, name: unknown): boolean {
   try {
     attr(o, name as string);
@@ -1405,14 +1412,20 @@ export function percent(f: unknown, args: unknown): string {
 
 const WS = '\\t-\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000';
 const L = new RegExp(`^[${WS}]+`);
-const R = new RegExp(`[${WS}]+$`);
+const SPACE = new RegExp(`[${WS}]`);
+/** Trailing whitespace off, read from the end: a `[ ]+$` pattern retries at every run of spaces in a long page. */
+const rstrip = (s: string): string => {
+  let n = s.length;
+  while (n > 0 && SPACE.test(s[n - 1])) n--;
+  return n === s.length ? s : s.slice(0, n);
+};
 const RUN = new RegExp(`[${WS}]+`);
 export const PY_SPACE = WS;
-export const pyStrip = (s: string): string => s.replace(L, '').replace(R, '');
+export const pyStrip = (s: string): string => rstrip(s.replace(L, ''));
 function strip(s: string, cs: unknown, left: boolean, right: boolean): string {
   if (cs === undefined || cs === null) {
     const x = left ? s.replace(L, '') : s;
-    return right ? x.replace(R, '') : x;
+    return right ? rstrip(x) : x;
   }
   const set1 = new Set(chars(cs as string));
   const a = chars(s);
@@ -1430,7 +1443,7 @@ function split(s: string, sep: unknown, max_: unknown): string[] {
     while (rest) {
       const w = out.length < n ? RUN.exec(rest) : null;
       if (!w) {
-        out.push(out.length < n ? rest : rest.replace(R, ''));
+        out.push(out.length < n ? rest : rstrip(rest));
         break;
       }
       out.push(rest.slice(0, w.index));
@@ -1455,7 +1468,7 @@ function rsplit(s: string, sep: unknown, max_: unknown): string[] {
   if (n === Infinity) return split(s, sep, undefined);
   const out: string[] = [];
   if (sep === undefined || sep === null) {
-    let rest = s.replace(R, '');
+    let rest = rstrip(s);
     while (rest) {
       const w = out.length < n ? new RegExp(`[${WS}]+(?=[^${WS}]*$)`).exec(rest) : null;
       if (!w) {

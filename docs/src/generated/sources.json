@@ -4,8 +4,8 @@
     "sources": 111,
     "espnShorts": 148,
     "espnLeagues": 52,
-    "flatWrappers": 2483,
-    "flatFamilies": 123,
+    "flatWrappers": 2737,
+    "flatFamilies": 126,
     "loaders": 618
   },
   "sources": [
@@ -173,7 +173,10 @@
       "wrapperCount": 94,
       "auth": "impersonation",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 94,
+        "total": 94
+      },
       "descriptionFill": {
         "filled": 9474,
         "total": 9657
@@ -822,7 +825,10 @@
       "wrapperCount": 15,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 15
+      },
       "descriptionFill": {
         "filled": 486,
         "total": 546
@@ -849,7 +855,10 @@
       "wrapperCount": 16,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 16
+      },
       "descriptionFill": {
         "filled": 210,
         "total": 210
@@ -876,7 +885,10 @@
       "wrapperCount": 33,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 33
+      },
       "descriptionFill": {
         "filled": 272,
         "total": 272
@@ -904,7 +916,10 @@
       "wrapperCount": 13,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 13
+      },
       "descriptionFill": {
         "filled": 192,
         "total": 192
@@ -933,7 +948,10 @@
       "wrapperCount": 13,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 13
+      },
       "descriptionFill": {
         "filled": 283,
         "total": 283
@@ -963,7 +981,10 @@
       "wrapperCount": 7,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 7
+      },
       "descriptionFill": {
         "filled": 876,
         "total": 886
@@ -992,7 +1013,10 @@
       "wrapperCount": 9,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 9
+      },
       "descriptionFill": {
         "filled": 352,
         "total": 352
@@ -1021,7 +1045,10 @@
       "wrapperCount": 11,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 11
+      },
       "descriptionFill": {
         "filled": 131,
         "total": 141
@@ -1050,7 +1077,10 @@
       "wrapperCount": 3,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 3
+      },
       "descriptionFill": {
         "filled": 241,
         "total": 251
@@ -1078,7 +1108,10 @@
       "wrapperCount": 15,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 15
+      },
       "descriptionFill": {
         "filled": 246,
         "total": 246
@@ -1106,7 +1139,10 @@
       "wrapperCount": 14,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 14
+      },
       "descriptionFill": {
         "filled": 350,
         "total": 472
@@ -1134,7 +1170,10 @@
       "wrapperCount": 9,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 9
+      },
       "descriptionFill": {
         "filled": 139,
         "total": 157
@@ -1162,7 +1201,10 @@
       "wrapperCount": 12,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 12
+      },
       "descriptionFill": {
         "filled": 459,
         "total": 486
@@ -1190,7 +1232,10 @@
       "wrapperCount": 3,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 3
+      },
       "descriptionFill": {
         "filled": 103,
         "total": 105
@@ -1217,7 +1262,10 @@
       "wrapperCount": 15,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 15
+      },
       "descriptionFill": {
         "filled": 644,
         "total": 644
@@ -1235,19 +1283,29 @@
           "host": "fibalivestats.dcd.shared.geniussports.com",
           "count": 11,
           "ownership": "vendored"
+        },
+        {
+          "api": "genius_comps",
+          "label": "Genius Sports LiveStats",
+          "host": "fibalivestats.dcd.shared.geniussports.com",
+          "count": 78,
+          "ownership": "js-owned"
         }
       ],
       "leagues": [],
       "namespaces": [
         "genius"
       ],
-      "wrapperCount": 11,
+      "wrapperCount": 89,
       "auth": "none",
-      "ownership": "vendored",
-      "parity": null,
+      "ownership": "mixed",
+      "parity": {
+        "verified": 0,
+        "total": 11
+      },
       "descriptionFill": {
-        "filled": 252,
-        "total": 252
+        "filled": 430,
+        "total": 430
       },
       "docsPath": "/docs/reference/genius"
     },
@@ -1262,19 +1320,29 @@
           "host": "embed-api.eui.connect.sportradar.com",
           "count": 22,
           "ownership": "vendored"
+        },
+        {
+          "api": "atrium_comps",
+          "label": "Sportradar Atrium embed API",
+          "host": "embed-api.eui.connect.sportradar.com",
+          "count": 40,
+          "ownership": "js-owned"
         }
       ],
       "leagues": [],
       "namespaces": [
         "atrium"
       ],
-      "wrapperCount": 22,
+      "wrapperCount": 62,
       "auth": "none",
-      "ownership": "vendored",
-      "parity": null,
+      "ownership": "mixed",
+      "parity": {
+        "verified": 0,
+        "total": 22
+      },
       "descriptionFill": {
-        "filled": 505,
-        "total": 505
+        "filled": 721,
+        "total": 721
       },
       "docsPath": "/docs/reference/atrium"
     },
@@ -1296,6 +1364,13 @@
           "host": "www.fiba.basketball",
           "count": 6,
           "ownership": "vendored"
+        },
+        {
+          "api": "fiba_comps",
+          "label": "FIBA digital API and game pages",
+          "host": "digital-api.fiba.basketball",
+          "count": 136,
+          "ownership": "js-owned"
         }
       ],
       "leagues": [
@@ -1304,13 +1379,16 @@
       "namespaces": [
         "fiba"
       ],
-      "wrapperCount": 37,
+      "wrapperCount": 173,
       "auth": "none",
-      "ownership": "vendored",
-      "parity": null,
+      "ownership": "mixed",
+      "parity": {
+        "verified": 0,
+        "total": 37
+      },
       "descriptionFill": {
-        "filled": 1156,
-        "total": 1156
+        "filled": 1454,
+        "total": 1454
       },
       "docsPath": "/docs/fiba/reference/native"
     },
@@ -1336,7 +1414,10 @@
       "wrapperCount": 22,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 22
+      },
       "descriptionFill": {
         "filled": 927,
         "total": 927
@@ -1363,7 +1444,10 @@
       "wrapperCount": 11,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 11
+      },
       "descriptionFill": {
         "filled": 233,
         "total": 233
@@ -1390,7 +1474,10 @@
       "wrapperCount": 11,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 11
+      },
       "descriptionFill": {
         "filled": 155,
         "total": 155
@@ -1417,7 +1504,10 @@
       "wrapperCount": 4,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 4
+      },
       "descriptionFill": {
         "filled": 44,
         "total": 44
@@ -1444,7 +1534,10 @@
       "wrapperCount": 12,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 12
+      },
       "descriptionFill": {
         "filled": 260,
         "total": 260
@@ -1473,7 +1566,10 @@
       "wrapperCount": 26,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 26
+      },
       "descriptionFill": {
         "filled": 365,
         "total": 365
@@ -1503,7 +1599,10 @@
       "wrapperCount": 19,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 19
+      },
       "descriptionFill": {
         "filled": 702,
         "total": 702
@@ -1533,7 +1632,10 @@
       "wrapperCount": 17,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 17
+      },
       "descriptionFill": {
         "filled": 341,
         "total": 341
@@ -1563,7 +1665,10 @@
       "wrapperCount": 6,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 6
+      },
       "descriptionFill": {
         "filled": 71,
         "total": 71
@@ -1593,7 +1698,10 @@
       "wrapperCount": 9,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 9
+      },
       "descriptionFill": {
         "filled": 123,
         "total": 123
@@ -1621,7 +1729,10 @@
       "wrapperCount": 18,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 18
+      },
       "descriptionFill": {
         "filled": 172,
         "total": 172
@@ -1651,7 +1762,10 @@
       "wrapperCount": 4,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 4
+      },
       "descriptionFill": {
         "filled": 135,
         "total": 135
@@ -1679,7 +1793,10 @@
       "wrapperCount": 4,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 4
+      },
       "descriptionFill": {
         "filled": 67,
         "total": 67
@@ -1707,7 +1824,10 @@
       "wrapperCount": 4,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 4
+      },
       "descriptionFill": {
         "filled": 61,
         "total": 61
@@ -1735,7 +1855,10 @@
       "wrapperCount": 13,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 13
+      },
       "descriptionFill": {
         "filled": 127,
         "total": 127
@@ -1765,7 +1888,10 @@
       "wrapperCount": 10,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 10
+      },
       "descriptionFill": {
         "filled": 144,
         "total": 144
@@ -1795,7 +1921,10 @@
       "wrapperCount": 8,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 8
+      },
       "descriptionFill": {
         "filled": 161,
         "total": 161
@@ -1823,7 +1952,10 @@
       "wrapperCount": 4,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 4
+      },
       "descriptionFill": {
         "filled": 43,
         "total": 43
@@ -1853,7 +1985,10 @@
       "wrapperCount": 8,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 8
+      },
       "descriptionFill": {
         "filled": 106,
         "total": 106
@@ -1883,7 +2018,10 @@
       "wrapperCount": 7,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 7
+      },
       "descriptionFill": {
         "filled": 85,
         "total": 85
@@ -1913,7 +2051,10 @@
       "wrapperCount": 4,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 4
+      },
       "descriptionFill": {
         "filled": 58,
         "total": 58
@@ -1942,7 +2083,10 @@
       "wrapperCount": 8,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 8
+      },
       "descriptionFill": {
         "filled": 286,
         "total": 286
@@ -1972,7 +2116,10 @@
       "wrapperCount": 10,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 10
+      },
       "descriptionFill": {
         "filled": 193,
         "total": 193
@@ -2000,7 +2147,10 @@
       "wrapperCount": 8,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 8
+      },
       "descriptionFill": {
         "filled": 124,
         "total": 124
@@ -2030,7 +2180,10 @@
       "wrapperCount": 12,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 12
+      },
       "descriptionFill": {
         "filled": 138,
         "total": 138
@@ -2060,7 +2213,10 @@
       "wrapperCount": 4,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 4
+      },
       "descriptionFill": {
         "filled": 63,
         "total": 63
@@ -2090,7 +2246,10 @@
       "wrapperCount": 11,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 11
+      },
       "descriptionFill": {
         "filled": 111,
         "total": 111
@@ -2120,7 +2279,10 @@
       "wrapperCount": 13,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 13
+      },
       "descriptionFill": {
         "filled": 174,
         "total": 174
@@ -2150,7 +2312,10 @@
       "wrapperCount": 15,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 15
+      },
       "descriptionFill": {
         "filled": 361,
         "total": 361
@@ -2178,7 +2343,10 @@
       "wrapperCount": 15,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 15
+      },
       "descriptionFill": {
         "filled": 322,
         "total": 322
@@ -2206,7 +2374,10 @@
       "wrapperCount": 8,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 8
+      },
       "descriptionFill": {
         "filled": 116,
         "total": 116
@@ -2234,7 +2405,10 @@
       "wrapperCount": 9,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 9
+      },
       "descriptionFill": {
         "filled": 150,
         "total": 150
@@ -2264,7 +2438,10 @@
       "wrapperCount": 9,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 9
+      },
       "descriptionFill": {
         "filled": 141,
         "total": 141
@@ -2294,7 +2471,10 @@
       "wrapperCount": 10,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 10
+      },
       "descriptionFill": {
         "filled": 157,
         "total": 157
@@ -2322,7 +2502,10 @@
       "wrapperCount": 6,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 6
+      },
       "descriptionFill": {
         "filled": 121,
         "total": 121
@@ -2349,7 +2532,10 @@
       "wrapperCount": 16,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 16
+      },
       "descriptionFill": {
         "filled": 230,
         "total": 230
@@ -2377,7 +2563,10 @@
       "wrapperCount": 33,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 33
+      },
       "descriptionFill": {
         "filled": 621,
         "total": 621
@@ -2428,7 +2617,10 @@
       "wrapperCount": 41,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 41
+      },
       "descriptionFill": {
         "filled": 1618,
         "total": 1618
@@ -2455,7 +2647,10 @@
       "wrapperCount": 8,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 8
+      },
       "descriptionFill": {
         "filled": 156,
         "total": 156
@@ -2482,7 +2677,10 @@
       "wrapperCount": 23,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 23
+      },
       "descriptionFill": {
         "filled": 766,
         "total": 766
@@ -2509,7 +2707,10 @@
       "wrapperCount": 27,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 27
+      },
       "descriptionFill": {
         "filled": 961,
         "total": 961
@@ -2536,7 +2737,10 @@
       "wrapperCount": 11,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 11
+      },
       "descriptionFill": {
         "filled": 317,
         "total": 317
@@ -2563,7 +2767,10 @@
       "wrapperCount": 17,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 17
+      },
       "descriptionFill": {
         "filled": 1087,
         "total": 1087
@@ -2590,7 +2797,10 @@
       "wrapperCount": 11,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 11
+      },
       "descriptionFill": {
         "filled": 171,
         "total": 171
@@ -2624,7 +2834,10 @@
       "wrapperCount": 23,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 23
+      },
       "descriptionFill": {
         "filled": 727,
         "total": 740
@@ -2651,7 +2864,10 @@
       "wrapperCount": 13,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 13
+      },
       "descriptionFill": {
         "filled": 292,
         "total": 292
@@ -2678,7 +2894,10 @@
       "wrapperCount": 23,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 23
+      },
       "descriptionFill": {
         "filled": 760,
         "total": 760
@@ -2705,7 +2924,10 @@
       "wrapperCount": 19,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 19
+      },
       "descriptionFill": {
         "filled": 625,
         "total": 625
@@ -2732,7 +2954,10 @@
       "wrapperCount": 10,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 10
+      },
       "descriptionFill": {
         "filled": 184,
         "total": 184
@@ -2759,7 +2984,10 @@
       "wrapperCount": 45,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 45
+      },
       "descriptionFill": {
         "filled": 1134,
         "total": 1134
@@ -2793,7 +3021,10 @@
       "wrapperCount": 22,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 22
+      },
       "descriptionFill": {
         "filled": 423,
         "total": 423
@@ -2827,7 +3058,10 @@
       "wrapperCount": 38,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 38
+      },
       "descriptionFill": {
         "filled": 1090,
         "total": 1090
@@ -2854,7 +3088,10 @@
       "wrapperCount": 10,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 10
+      },
       "descriptionFill": {
         "filled": 194,
         "total": 194
@@ -2881,7 +3118,10 @@
       "wrapperCount": 23,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 23
+      },
       "descriptionFill": {
         "filled": 624,
         "total": 624
@@ -2908,7 +3148,10 @@
       "wrapperCount": 14,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 14
+      },
       "descriptionFill": {
         "filled": 219,
         "total": 219
@@ -2935,7 +3178,10 @@
       "wrapperCount": 32,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 32
+      },
       "descriptionFill": {
         "filled": 475,
         "total": 475
@@ -2962,7 +3208,10 @@
       "wrapperCount": 8,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 8
+      },
       "descriptionFill": {
         "filled": 200,
         "total": 200
@@ -2989,7 +3238,10 @@
       "wrapperCount": 12,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 12
+      },
       "descriptionFill": {
         "filled": 250,
         "total": 250
@@ -3016,7 +3268,10 @@
       "wrapperCount": 12,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 12
+      },
       "descriptionFill": {
         "filled": 244,
         "total": 244
@@ -3043,7 +3298,10 @@
       "wrapperCount": 12,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 12
+      },
       "descriptionFill": {
         "filled": 233,
         "total": 233
@@ -3070,7 +3328,10 @@
       "wrapperCount": 28,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 28
+      },
       "descriptionFill": {
         "filled": 566,
         "total": 566
@@ -3097,7 +3358,10 @@
       "wrapperCount": 25,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 25
+      },
       "descriptionFill": {
         "filled": 816,
         "total": 816
@@ -3124,7 +3388,10 @@
       "wrapperCount": 19,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 19
+      },
       "descriptionFill": {
         "filled": 385,
         "total": 385
@@ -3151,7 +3418,10 @@
       "wrapperCount": 22,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 22
+      },
       "descriptionFill": {
         "filled": 516,
         "total": 516
@@ -3178,7 +3448,10 @@
       "wrapperCount": 14,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 14
+      },
       "descriptionFill": {
         "filled": 387,
         "total": 387
@@ -3205,7 +3478,10 @@
       "wrapperCount": 18,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 18
+      },
       "descriptionFill": {
         "filled": 899,
         "total": 899
@@ -3232,7 +3508,10 @@
       "wrapperCount": 17,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 17
+      },
       "descriptionFill": {
         "filled": 671,
         "total": 671
@@ -3266,7 +3545,10 @@
       "wrapperCount": 18,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 18
+      },
       "descriptionFill": {
         "filled": 336,
         "total": 336
@@ -3293,7 +3575,10 @@
       "wrapperCount": 27,
       "auth": "none",
       "ownership": "vendored",
-      "parity": null,
+      "parity": {
+        "verified": 0,
+        "total": 27
+      },
       "descriptionFill": {
         "filled": 645,
         "total": 645

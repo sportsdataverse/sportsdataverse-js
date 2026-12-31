@@ -39,6 +39,11 @@ export interface TransportRequest {
    * `"arraybuffer"` returns the raw bytes.
    */
   responseType?: "json" | "text" | "arraybuffer";
+  /**
+   * `"manual"` hands a 3xx answer back as it came, `location` header included; by default
+   * redirects are followed. A few sources name a page's address only in its redirect.
+   */
+  redirect?: "follow" | "manual";
 }
 
 /**
@@ -193,6 +198,7 @@ export const axiosTransport: Transport = async (req) => {
     // Keep text / bytes untouched; "json" keeps axios' parse-if-JSON default.
     ...(responseType === "json" ? {} : { transformResponse: [(d: unknown) => d] }),
     validateStatus: () => true,
+    ...(req.redirect === "manual" ? { maxRedirects: 0 } : {}),
   };
   // ponytail: axios.get / axios.post (not axios.request) — the existing NFL auth
   // tests stub `axios.post`, and both helpers take the same config.
@@ -280,7 +286,7 @@ function withQuery(url: string, query?: Record<string, unknown>): string {
 interface ImpitClient {
   fetch(
     url: string,
-    init?: { method?: string; headers?: Record<string, string>; body?: unknown; timeout?: number }
+    init?: { method?: string; headers?: Record<string, string>; body?: unknown; timeout?: number; redirect?: "manual" }
   ): Promise<{
     status: number;
     url: string;
@@ -394,6 +400,7 @@ export function createImpersonatingTransport(
         headers,
         body: body ?? undefined,
         timeout: req.timeoutMs,
+        ...(req.redirect === "manual" ? { redirect: "manual" as const } : {}),
       });
     } catch (err) {
       // same boundary rule as axiosTransport: never surface a raw client error

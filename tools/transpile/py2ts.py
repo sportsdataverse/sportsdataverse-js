@@ -808,6 +808,11 @@ class Emitter:
     def c_hasattr(self, n):
         return f"$.hasattr({self.args(n)})", "bool"
 
+    def c_getattr(self, n):
+        # A module here is an ES namespace, which not every bundler marks as one: it has its own lookup.
+        at = re.fullmatch(r"m_\w+", self.ex(n.args[0])[0])
+        return f"$.{'modattr' if at else 'getattr'}({self.args(n)})", None
+
     def c_str(self, n):
         if len(n.args) == 1 and not n.keywords:
             c, t = self.ex(n.args[0])
@@ -1194,6 +1199,8 @@ class Emitter:
     # ---- module level ----
     def module(self):
         body = self.mod.tree.body
+        if self.mod.name.endswith("_competitions_runtime"):
+            body = [s for s in body if not isinstance(s, ast.For) and "__all__" not in ast.unparse(s).split("=")[0]]
         counts: dict = {}
         mutated = set()
         for n in ast.walk(self.mod.tree):
@@ -1266,8 +1273,11 @@ class Emitter:
             need = {}
             for f in body:
                 if isinstance(f, ast.FunctionDef) and not is_overload(f):
-                    a = f.args.posonlyargs + f.args.args
-                    need[f.name] = [x.arg for x in a[: len(a) - len(f.args.defaults)]] + [x.arg for x, d in zip(f.args.kwonlyargs, f.args.kw_defaults) if d is None]
+                    need[f.name] = required(f)
+            if self.mod.name.endswith("_competitions_runtime"):  # made when the module loads; an ES export needs its name written
+                for f, key, req in minted(self.world, self.mod):
+                    need[f] = req
+                    self.w(f"export const {js(f)} = $.get($.get(FAMILIES, {q(key)}), {q(f)}) as $.Fn;")
             self.w("/** The arguments each function cannot do without. */")
             self.w(f"export const $required: Record<string, string[]> = {json.dumps({k: v for k, v in need.items() if v})};")
         return self.lines
@@ -1521,6 +1531,104 @@ def requests_only(m: Module):
     m.tree.body = keep
 
 
+#: The module that mints the ``<competition>_<frame>`` functions, and the parser each listing it reads needs.
+MINTERS = "basketball._competitions"
+LISTINGS = {
+    "fiba_gdap_editions": ("sportsdataverse.basketball.fiba_hub.fiba_gdap_parsers", "parse_fiba_gdap_editions"),
+    "genius_competitions": ("sportsdataverse.basketball.genius.genius_parsers", "parse_genius_competitions"),
+}
+FLAGS = {"return_parsed", "return_as_pandas"}
+
+
+class Minters(ast.NodeTransformer):
+    """The minted functions without their help pages: ``_finish(fn, ...)`` is ``fn``, and each returns the raw body."""
+
+    DOCS = {"_section", "_indent", "_doc", "_finish", "_BoundDoc", "_SEE_ALSO", "_FLAGS", "_PANDAS", "_KW", "_GENIUS_RAW"}
+
+    def __init__(self):
+        self.listing = 0  # inside a listing read through _cached
+
+    def visit_Call(self, n):
+        name = n.func.id if isinstance(n.func, ast.Name) else getattr(n.func, "attr", None)
+        if name == "_finish":
+            return self.visit(n.args[0])
+        cached = name == "_cached"
+        self.listing += cached
+        self.generic_visit(n)
+        self.listing -= cached
+        n.keywords = [k for k in n.keywords if k.arg not in FLAGS]
+        if self.listing and name in LISTINGS:  # this one is read as a table, so its body is parsed here
+            where, parser = LISTINGS[name]
+            return ast.copy_location(ast.Call(func=ast.Name(id=parser, ctx=ast.Load()), args=[n], keywords=[]), n)
+        return n
+
+    def visit_FunctionDef(self, n):
+        a = n.args
+        pairs = [(x, d) for x, d in zip(a.kwonlyargs, a.kw_defaults) if x.arg not in FLAGS]
+        a.kwonlyargs, a.kw_defaults = [x for x, _ in pairs], [d for _, d in pairs]
+        self.generic_visit(n)
+        while True:  # locals only the help pages read
+            used = {x.id for x in ast.walk(n) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load)}
+            body = [s for s in n.body if not self.unread(s, used)]
+            if len(body) == len(n.body):
+                return n
+            n.body = body
+
+    @staticmethod
+    def unread(s, used):
+        if not isinstance(s, ast.Assign) or len(s.targets) != 1:
+            return False
+        t = s.targets[0]
+        if isinstance(t, ast.Tuple) and isinstance(s.value, ast.Tuple):
+            keep = [(x, v) for x, v in zip(t.elts, s.value.elts) if x.id in used]
+            t.elts, s.value.elts = [x for x, _ in keep], [v for _, v in keep]
+            return not keep
+        return isinstance(t, ast.Name) and t.id not in used
+
+
+def minters(m: Module):
+    """Rewrite ``_competitions.py`` for this package (see :class:`Minters`)."""
+    names = lambda s: {getattr(s, "name", None), *(t.id for t in getattr(s, "targets", ()) if isinstance(t, ast.Name))}  # noqa: E731
+    body = [s for s in m.tree.body if not names(s) & Minters.DOCS]
+    m.tree.body = [Minters().visit(s) for s in body]
+    if any(isinstance(n, ast.Name) and n.id in Minters.DOCS | FLAGS for n in ast.walk(m.tree)):
+        raise Unsupported(f"{m.name}: a help page or return_parsed is used another way")
+    imports = [ast.ImportFrom(module=w, names=[ast.alias(name=p)], level=0) for w, p in LISTINGS.values()]
+    m.tree.body[1:1] = [ast.copy_location(ast.fix_missing_locations(i), m.tree.body[0]) for i in imports]
+
+
+def minted(world, m: Module):
+    """``(name, minter's entry key)`` of every function a ``*_competitions_runtime`` module spreads into itself."""
+    kind = re.search(r'entries\("(\w+)"\)', ast.unparse(m.tree).replace("'", '"'))[1]
+    reg = next(s for s in world.get(MINTERS + "_registry").tree.body if getattr(getattr(s, "target", None), "id", None) == "REGISTRY")
+    maker = world.get(MINTERS)
+    fns = {s.name: s for s in maker.tree.body if isinstance(s, ast.FunctionDef)}
+    need: dict = {}
+
+    def suffixes(fn):
+        """The frames one minter makes, in its order, with the arguments each cannot do without."""
+        local = {s.name: s for s in fn.body if isinstance(s, ast.FunctionDef)}
+        for s in fn.body:
+            if isinstance(s, ast.Assign) and isinstance(s.targets[0], ast.Subscript):
+                f = local[s.value.id]
+                need[s.targets[0].slice.values[1].value.lstrip("_")] = required(f)
+            elif isinstance(s, ast.Expr) and isinstance(s.value, ast.Call):
+                c = s.value
+                if isinstance(c.func, ast.Name) and c.func.id in local:
+                    need[c.args[1].value] = required(next(x for x in local[c.func.id].body if isinstance(x, ast.FunctionDef)))
+                elif ast.unparse(c.func) == "out.update":
+                    suffixes(fns[c.args[0].func.id])
+
+    suffixes(fns[f"mint_{kind}"])
+    return [(f"{e['prefix']}_{x}", e["key"], r) for e in ast.literal_eval(reg.value)[kind] for x, r in need.items()]
+
+
+def required(f):
+    """The arguments a function has no default for."""
+    a = f.args.posonlyargs + f.args.args
+    return [x.arg for x in a[: len(a) - len(f.args.defaults)]] + [x.arg for x, d in zip(f.args.kwonlyargs, f.args.kw_defaults) if d is None]
+
+
 class World:
     """Every module being translated, plus those the TypeScript side provides by hand."""
 
@@ -1542,6 +1650,8 @@ class World:
             self.mods[name] = load(self.root, name)
             if name in self.wrappers:
                 requests_only(self.mods[name])
+            if name == MINTERS:
+                minters(self.mods[name])
         return self.mods[name]
 
     def find(self, name, attr):
@@ -1669,7 +1779,8 @@ def pin() -> str:
 def translate(root: Path, ref: str, only=("parsers", "runtime", "wrappers")) -> dict:
     """Every output file by name: the listed modules, and each module those use."""
     cfg = json.loads((HERE / "modules.json").read_text(encoding="utf-8"))
-    todo = [m for f in cfg["families"].values() for k in only if (m := f.get(k)) and m not in cfg["hand"]]
+    roots = [m for f in cfg["families"].values() for k in only for m in ([f[k]] if isinstance(f.get(k), str) else f.get(k, []))]
+    todo = [m for m in roots if m not in cfg["hand"]]
     world = World(root, cfg)
     seen: set = set()
     failed = []

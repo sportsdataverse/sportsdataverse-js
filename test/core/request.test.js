@@ -643,6 +643,11 @@ describe('core/transport', () => {
   let base;
   before(async () => {
     server = http.createServer((req, res) => {
+      if (req.url.startsWith('/moved')) {
+        res.writeHead(307, { location: '/there' });
+        res.end();
+        return;
+      }
       if (req.url.startsWith('/fail')) {
         res.writeHead(500, { 'content-type': 'text/plain' });
         res.end('nope');
@@ -669,6 +674,13 @@ describe('core/transport', () => {
     res.headers['set-cookie'].should.equal('a=1; Path=/\nb=2; Path=/');
   });
 
+  it('axiosTransport follows a redirect unless told to hand it back', async () => {
+    const followed = await axiosTransport({ method: 'GET', url: `${base}/moved` });
+    [followed.status, followed.data.path].should.eql([200, '/there']);
+    const kept = await axiosTransport({ method: 'GET', url: `${base}/moved`, redirect: 'manual' });
+    [kept.status, kept.headers.location].should.eql([307, '/there']);
+  });
+
   it('missing impersonation dependency -> TransportUnavailableError naming the install command', async () => {
     const real = _impitLoader.load;
     _impitLoader.load = async () => {
@@ -693,6 +705,9 @@ describe('core/transport', () => {
     }
     if (!impitAvailable) this.skip();
     const t = createImpersonatingTransport({ browser: 'chrome' });
+    const kept = await t({ method: 'GET', url: `${base}/moved`, redirect: 'manual' });
+    [kept.status, kept.headers.location].should.eql([307, '/there']);
+    (await t({ method: 'GET', url: `${base}/moved` })).data.path.should.equal('/there');
     const res = await t({ method: 'GET', url: `${base}/imp`, query: { q: 'x' } });
     res.status.should.equal(200);
     res.data.path.should.equal('/imp?q=x');

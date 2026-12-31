@@ -27,6 +27,11 @@
       "total": 505,
       "rate": 1
     },
+    "atrium_comps": {
+      "filled": 216,
+      "total": 216,
+      "rate": 1
+    },
     "ausl": {
       "filled": 116,
       "total": 116,
@@ -127,6 +132,11 @@
       "total": 233,
       "rate": 1
     },
+    "fiba_comps": {
+      "filled": 298,
+      "total": 298,
+      "rate": 1
+    },
     "fiba_gamepage": {
       "filled": 163,
       "total": 163,
@@ -165,6 +175,11 @@
     "genius": {
       "filled": 252,
       "total": 252,
+      "rate": 1
+    },
+    "genius_comps": {
+      "filled": 178,
+      "total": 178,
       "rate": 1
     },
     "ha": {
@@ -619,9 +634,9 @@
     }
   },
   "totals": {
-    "filled": 125657,
-    "total": 129617,
-    "rate": 0.9694
+    "filled": 126349,
+    "total": 130309,
+    "rate": 0.9696
   },
   "breaking_pages": 379
 }

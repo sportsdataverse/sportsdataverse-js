@@ -35,6 +35,7 @@ import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, parseDocument } from "yaml";
+import { REGISTRY_FILE, competitionFamilies } from "./competitions.mjs";
 
 // SDV_VENDOR_ROOT: test hook so a spawned `vendor.mjs` (and vendor-lock-online.mjs, which
 // imports this) works on a temp copy of tools/codegen. Empty counts as unset.
@@ -583,6 +584,13 @@ export function deriveAll(root = CODEGEN_DIR, only = null) {
         out.set(`schemas/${rewriteSchema(f, cfg.schemas)}`, text);
       }
     }
+  }
+  // The basketball competition names call the base families above; their registry is a `copy:` file.
+  if (!only && out.has(REGISTRY_FILE)) {
+    const refFile = join(up, REF_FILE);
+    const ref = existsSync(refFile) ? read(refFile).trim() : "(missing)";
+    for (const [api, text] of competitionFamilies(out.get(REGISTRY_FILE), (f) => out.get(`endpoints/${f}.yaml`), ref))
+      out.set(`endpoints/${api}.yaml`, text);
   }
   const clash = [...jsOwned].filter((p) => out.has(p));
   if (clash.length) {

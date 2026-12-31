@@ -8,6 +8,366 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  NbaglStatsAlltimeleadersgridsTables,
+  NbaglStatsAlltimeleadersgridsGPLeadersRow,
+  NbaglStatsAlltimeleadersgridsPTSLeadersRow,
+  NbaglStatsAlltimeleadersgridsASTLeadersRow,
+  NbaglStatsAlltimeleadersgridsSTLLeadersRow,
+  NbaglStatsAlltimeleadersgridsOREBLeadersRow,
+  NbaglStatsAlltimeleadersgridsDREBLeadersRow,
+  NbaglStatsAlltimeleadersgridsREBLeadersRow,
+  NbaglStatsAlltimeleadersgridsBLKLeadersRow,
+  NbaglStatsAlltimeleadersgridsFGMLeadersRow,
+  NbaglStatsAlltimeleadersgridsFGALeadersRow,
+  NbaglStatsAlltimeleadersgridsFGPCTLeadersRow,
+  NbaglStatsAlltimeleadersgridsTOVLeadersRow,
+  NbaglStatsAlltimeleadersgridsFG3MLeadersRow,
+  NbaglStatsAlltimeleadersgridsFG3ALeadersRow,
+  NbaglStatsAlltimeleadersgridsFG3PCTLeadersRow,
+  NbaglStatsAlltimeleadersgridsPFLeadersRow,
+  NbaglStatsAlltimeleadersgridsFTMLeadersRow,
+  NbaglStatsAlltimeleadersgridsFTALeadersRow,
+  NbaglStatsAlltimeleadersgridsFTPCTLeadersRow,
+  NbaglStatsAssistleadersRow,
+  NbaglStatsAssisttrackerRow,
+  NbaglStatsBoxscoreadvancedv2Tables,
+  NbaglStatsBoxscoreadvancedv2PlayerStatsRow,
+  NbaglStatsBoxscoreadvancedv2TeamStatsRow,
+  NbaglStatsBoxscoreadvancedv3Tables,
+  NbaglStatsBoxscoreadvancedv3PlayerStatsRow,
+  NbaglStatsBoxscoreadvancedv3TeamStatsRow,
+  NbaglStatsBoxscorefourfactorsv2Tables,
+  NbaglStatsBoxscorefourfactorsv2SqlPlayersFourFactorsRow,
+  NbaglStatsBoxscorefourfactorsv2SqlTeamsFourFactorsRow,
+  NbaglStatsBoxscorefourfactorsv3Tables,
+  NbaglStatsBoxscorefourfactorsv3PlayerStatsRow,
+  NbaglStatsBoxscorefourfactorsv3TeamStatsRow,
+  NbaglStatsBoxscorehustlev2Tables,
+  NbaglStatsBoxscorehustlev2PlayerStatsRow,
+  NbaglStatsBoxscorehustlev2TeamStatsRow,
+  NbaglStatsBoxscorematchupsv3Tables,
+  NbaglStatsBoxscorematchupsv3PlayerStatsRow,
+  NbaglStatsBoxscorematchupsv3TeamStatsRow,
+  NbaglStatsBoxscoremiscv2Tables,
+  NbaglStatsBoxscoremiscv2SqlPlayersMiscRow,
+  NbaglStatsBoxscoremiscv2SqlTeamsMiscRow,
+  NbaglStatsBoxscoremiscv3Tables,
+  NbaglStatsBoxscoremiscv3PlayerStatsRow,
+  NbaglStatsBoxscoremiscv3TeamStatsRow,
+  NbaglStatsBoxscoreplayertrackv3Tables,
+  NbaglStatsBoxscoreplayertrackv3PlayerStatsRow,
+  NbaglStatsBoxscoreplayertrackv3TeamStatsRow,
+  NbaglStatsBoxscorescoringv2Tables,
+  NbaglStatsBoxscorescoringv2SqlPlayersScoringRow,
+  NbaglStatsBoxscorescoringv2SqlTeamsScoringRow,
+  NbaglStatsBoxscorescoringv3Tables,
+  NbaglStatsBoxscorescoringv3PlayerStatsRow,
+  NbaglStatsBoxscorescoringv3TeamStatsRow,
+  NbaglStatsBoxscoresummaryv2Tables,
+  NbaglStatsBoxscoresummaryv2GameSummaryRow,
+  NbaglStatsBoxscoresummaryv2OtherStatsRow,
+  NbaglStatsBoxscoresummaryv2OfficialsRow,
+  NbaglStatsBoxscoresummaryv2InactivePlayersRow,
+  NbaglStatsBoxscoresummaryv2GameInfoRow,
+  NbaglStatsBoxscoresummaryv2LineScoreRow,
+  NbaglStatsBoxscoresummaryv2LastMeetingRow,
+  NbaglStatsBoxscoresummaryv2SeasonSeriesRow,
+  NbaglStatsBoxscoresummaryv2AvailableVideoRow,
+  NbaglStatsBoxscoresummaryv3Tables,
+  NbaglStatsBoxscoresummaryv3PlayerStatsRow,
+  NbaglStatsBoxscoresummaryv3TeamStatsRow,
+  NbaglStatsBoxscoresummaryv3OfficialsRow,
+  NbaglStatsBoxscoretraditionalv2Tables,
+  NbaglStatsBoxscoretraditionalv2PlayerStatsRow,
+  NbaglStatsBoxscoretraditionalv2TeamStatsRow,
+  NbaglStatsBoxscoretraditionalv2TeamStarterBenchStatsRow,
+  NbaglStatsBoxscoretraditionalv3Tables,
+  NbaglStatsBoxscoretraditionalv3PlayerStatsRow,
+  NbaglStatsBoxscoretraditionalv3TeamStatsRow,
+  NbaglStatsBoxscoreusagev2Tables,
+  NbaglStatsBoxscoreusagev2SqlPlayersUsageRow,
+  NbaglStatsBoxscoreusagev2SqlTeamsUsageRow,
+  NbaglStatsBoxscoreusagev3Tables,
+  NbaglStatsBoxscoreusagev3PlayerStatsRow,
+  NbaglStatsBoxscoreusagev3TeamStatsRow,
+  NbaglStatsCommonallplayersRow,
+  NbaglStatsCommonplayerinfoTables,
+  NbaglStatsCommonplayerinfoCommonPlayerInfoRow,
+  NbaglStatsCommonplayerinfoPlayerHeadlineStatsRow,
+  NbaglStatsCommonplayerinfoAvailableSeasonsRow,
+  NbaglStatsCommonplayoffseriesRow,
+  NbaglStatsCommonteamrosterTables,
+  NbaglStatsCommonteamrosterCommonTeamRosterRow,
+  NbaglStatsCommonteamrosterCoachesRow,
+  NbaglStatsCommonteamyearsRow,
+  NbaglStatsCumestatsteamTables,
+  NbaglStatsCumestatsteamGameByGameStatsRow,
+  NbaglStatsCumestatsteamTotalTeamStatsRow,
+  NbaglStatsCumestatsteamGLeagueFreeThrowsRow,
+  NbaglStatsDraftcombinestatsRow,
+  NbaglStatsFantasywidgetRow,
+  NbaglStatsFranchisehistoryTables,
+  NbaglStatsFranchisehistoryFranchiseHistoryRow,
+  NbaglStatsFranchisehistoryDefunctTeamsRow,
+  NbaglStatsFranchiseleadersRow,
+  NbaglStatsFranchiseleaderswrankRow,
+  NbaglStatsFranchiseplayersRow,
+  NbaglStatsGamerotationTables,
+  NbaglStatsGamerotationAwayTeamRow,
+  NbaglStatsGamerotationHomeTeamRow,
+  NbaglStatsHomepagev2Tables,
+  NbaglStatsHomepagev2HomePageStat1Row,
+  NbaglStatsHomepagev2HomePageStat2Row,
+  NbaglStatsHomepagev2HomePageStat3Row,
+  NbaglStatsHomepagev2HomePageStat4Row,
+  NbaglStatsHomepagev2HomePageStat5Row,
+  NbaglStatsHomepagev2HomePageStat6Row,
+  NbaglStatsHomepagev2HomePageStat7Row,
+  NbaglStatsHomepagev2HomePageStat8Row,
+  NbaglStatsHustlestatsboxscoreTables,
+  NbaglStatsHustlestatsboxscoreHustleStatsAvailableRow,
+  NbaglStatsHustlestatsboxscorePlayerStatsRow,
+  NbaglStatsHustlestatsboxscoreTeamStatsRow,
+  NbaglStatsInfographicfanduelplayerRow,
+  NbaglStatsLeaderstilesTables,
+  NbaglStatsLeaderstilesLeadersTilesRow,
+  NbaglStatsLeaderstilesAllTimeSeasonHighRow,
+  NbaglStatsLeaderstilesLastSeasonHighRow,
+  NbaglStatsLeaderstilesLowSeasonHighRow,
+  NbaglStatsLeaguedashlineupsRow,
+  NbaglStatsLeaguedashplayerbiostatsRow,
+  NbaglStatsLeaguedashplayerclutchRow,
+  NbaglStatsLeaguedashplayershotlocationsRow,
+  NbaglStatsLeaguedashplayerstatsRow,
+  NbaglStatsLeaguedashteamclutchRow,
+  NbaglStatsLeaguedashteamshotlocationsRow,
+  NbaglStatsLeaguedashteamstatsRow,
+  NbaglStatsLeaguegamelogRow,
+  NbaglStatsLeagueleadersRow,
+  NbaglStatsLeaguelineupvizRow,
+  NbaglStatsLeagueplayerondetailsRow,
+  NbaglStatsLeaguestandingsv3Row,
+  NbaglStatsPlaybyplayv2Tables,
+  NbaglStatsPlaybyplayv2PlayByPlayRow,
+  NbaglStatsPlaybyplayv2AvailableVideoRow,
+  NbaglStatsPlaybyplayv3Row,
+  NbaglStatsPlayercareerstatsTables,
+  NbaglStatsPlayercareerstatsSeasonTotalsRegularSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsRegularSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsPostSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsPostSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsAllStarSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsAllStarSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsCollegeSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsCollegeSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonTotalsShowcaseSeasonRow,
+  NbaglStatsPlayercareerstatsCareerTotalsShowcaseSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonRankingsRegularSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonRankingsPostSeasonRow,
+  NbaglStatsPlayercareerstatsSeasonHighsRow,
+  NbaglStatsPlayercareerstatsCareerHighsRow,
+  NbaglStatsPlayerdashboardbyclutchTables,
+  NbaglStatsPlayerdashboardbyclutchOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast5Min5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast3Min5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast1Min5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast30Sec3PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast10Sec3PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast5MinPlusMinus5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast3MinPlusMinus5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast1MinPlusMinus5PointPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast30Sec3Point2PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyclutchLast10Sec3Point2PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsTables,
+  NbaglStatsPlayerdashboardbygamesplitsOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsByHalfPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsByPeriodPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsByScoreMarginPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygamesplitsByActualMarginPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsTables,
+  NbaglStatsPlayerdashboardbygeneralsplitsOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsLocationPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsWinsLossesPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsMonthPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsPrePostAllStarPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsStartingPositionRow,
+  NbaglStatsPlayerdashboardbygeneralsplitsDaysRestPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesTables,
+  NbaglStatsPlayerdashboardbylastngamesOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast5PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast10PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast15PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesLast20PlayerDashboardRow,
+  NbaglStatsPlayerdashboardbylastngamesGameNumberPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentTables,
+  NbaglStatsPlayerdashboardbyopponentOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentConferencePlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentDivisionPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyopponentOpponentPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsTables,
+  NbaglStatsPlayerdashboardbyshootingsplitsOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShot5FTPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShot8FTPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShotAreaPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsAssitedShotPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShotTypeSummaryPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsShotTypePlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyshootingsplitsAssistedByRow,
+  NbaglStatsPlayerdashboardbyteamperformanceTables,
+  NbaglStatsPlayerdashboardbyteamperformanceOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyteamperformanceScoreDifferentialPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyteamperformancePointsScoredPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyteamperformancePontsAgainstPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyyearoveryearTables,
+  NbaglStatsPlayerdashboardbyyearoveryearOverallPlayerDashboardRow,
+  NbaglStatsPlayerdashboardbyyearoveryearByYearPlayerDashboardRow,
+  NbaglStatsPlayerestimatedmetricsRow,
+  NbaglStatsPlayerfantasyprofileTables,
+  NbaglStatsPlayerfantasyprofileOverallRow,
+  NbaglStatsPlayerfantasyprofileLocationRow,
+  NbaglStatsPlayerfantasyprofileLastNGamesRow,
+  NbaglStatsPlayerfantasyprofileDaysRestModifiedRow,
+  NbaglStatsPlayerfantasyprofileOpponentRow,
+  NbaglStatsPlayerfantasyprofilebargraphTables,
+  NbaglStatsPlayerfantasyprofilebargraphSeasonAvgRow,
+  NbaglStatsPlayerfantasyprofilebargraphLastFiveGamesAvgRow,
+  NbaglStatsPlayergamelogRow,
+  NbaglStatsPlayergamelogsRow,
+  NbaglStatsPlayerindexRow,
+  NbaglStatsPlayerprofilev2Tables,
+  NbaglStatsPlayerprofilev2SeasonTotalsRegularSeasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsRegularSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsPostSeasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsPostSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsAllStarSeasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsAllStarSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsCollegeSeasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsCollegeSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonTotalsPreseasonRow,
+  NbaglStatsPlayerprofilev2CareerTotalsPreseasonRow,
+  NbaglStatsPlayerprofilev2SeasonRankingsRegularSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonRankingsPostSeasonRow,
+  NbaglStatsPlayerprofilev2SeasonHighsRow,
+  NbaglStatsPlayerprofilev2CareerHighsRow,
+  NbaglStatsPlayerprofilev2NextGameRow,
+  NbaglStatsPlayervsplayerTables,
+  NbaglStatsPlayervsplayerOverallRow,
+  NbaglStatsPlayervsplayerOnOffCourtRow,
+  NbaglStatsPlayervsplayerShotDistanceOverallRow,
+  NbaglStatsPlayervsplayerShotDistanceOnCourtRow,
+  NbaglStatsPlayervsplayerShotDistanceOffCourtRow,
+  NbaglStatsPlayervsplayerShotAreaOverallRow,
+  NbaglStatsPlayervsplayerShotAreaOnCourtRow,
+  NbaglStatsPlayervsplayerShotAreaOffCourtRow,
+  NbaglStatsPlayervsplayerPlayerInfoRow,
+  NbaglStatsPlayervsplayerVsPlayerInfoRow,
+  NbaglStatsScheduleleaguev2Row,
+  NbaglStatsScheduleleaguev2intRow,
+  NbaglStatsScoreboardv3Row,
+  NbaglStatsShotchartdetailTables,
+  NbaglStatsShotchartdetailShotChartDetailRow,
+  NbaglStatsShotchartdetailLeagueAveragesRow,
+  NbaglStatsShotchartleaguewideRow,
+  NbaglStatsShotchartlineupdetailTables,
+  NbaglStatsShotchartlineupdetailShotChartLineupDetailRow,
+  NbaglStatsShotchartlineupdetailShotChartLineupLeagueAverageRow,
+  NbaglStatsTeamdashboardbyclutchTables,
+  NbaglStatsTeamdashboardbyclutchOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast5Min5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast3Min5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast1Min5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast30Sec3PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast10Sec3PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast5MinPlusMinus5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast3MinPlusMinus5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast1MinPlusMinus5PointTeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast30Sec3Point2TeamDashboardRow,
+  NbaglStatsTeamdashboardbyclutchLast10Sec3Point2TeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsTables,
+  NbaglStatsTeamdashboardbygamesplitsOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsByHalfTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsByPeriodTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsByScoreMarginTeamDashboardRow,
+  NbaglStatsTeamdashboardbygamesplitsByActualMarginTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsTables,
+  NbaglStatsTeamdashboardbygeneralsplitsOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsLocationTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsWinsLossesTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsMonthTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsPrePostAllStarTeamDashboardRow,
+  NbaglStatsTeamdashboardbygeneralsplitsDaysRestTeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesTables,
+  NbaglStatsTeamdashboardbylastngamesOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast5TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast10TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast15TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesLast20TeamDashboardRow,
+  NbaglStatsTeamdashboardbylastngamesGameNumberTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentTables,
+  NbaglStatsTeamdashboardbyopponentOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentConferenceTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentDivisionTeamDashboardRow,
+  NbaglStatsTeamdashboardbyopponentOpponentTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsTables,
+  NbaglStatsTeamdashboardbyshootingsplitsOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShot5FTTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShot8FTTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShotAreaTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsAssitedShotTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsShotTypeTeamDashboardRow,
+  NbaglStatsTeamdashboardbyshootingsplitsAssistedByRow,
+  NbaglStatsTeamdashboardbyteamperformanceTables,
+  NbaglStatsTeamdashboardbyteamperformanceOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyteamperformanceScoreDifferentialTeamDashboardRow,
+  NbaglStatsTeamdashboardbyteamperformancePointsScoredTeamDashboardRow,
+  NbaglStatsTeamdashboardbyteamperformancePontsAgainstTeamDashboardRow,
+  NbaglStatsTeamdashboardbyyearoveryearTables,
+  NbaglStatsTeamdashboardbyyearoveryearOverallTeamDashboardRow,
+  NbaglStatsTeamdashboardbyyearoveryearByYearTeamDashboardRow,
+  NbaglStatsTeamdashlineupsTables,
+  NbaglStatsTeamdashlineupsOverallRow,
+  NbaglStatsTeamdashlineupsLineupsRow,
+  NbaglStatsTeamdetailsTables,
+  NbaglStatsTeamdetailsTeamBackgroundRow,
+  NbaglStatsTeamdetailsTeamHistoryRow,
+  NbaglStatsTeamdetailsTeamSocialSitesRow,
+  NbaglStatsTeamdetailsTeamAwardsChampionshipsRow,
+  NbaglStatsTeamdetailsTeamAwardsConfRow,
+  NbaglStatsTeamdetailsTeamAwardsDivRow,
+  NbaglStatsTeamdetailsTeamHofRow,
+  NbaglStatsTeamdetailsTeamRetiredRow,
+  NbaglStatsTeamdetailsTeamAwardsCommCupRow,
+  NbaglStatsTeamestimatedmetricsRow,
+  NbaglStatsTeamgamelogRow,
+  NbaglStatsTeamgamelogsRow,
+  NbaglStatsTeaminfocommonTables,
+  NbaglStatsTeaminfocommonTeamInfoCommonRow,
+  NbaglStatsTeaminfocommonTeamSeasonRanksRow,
+  NbaglStatsTeaminfocommonAvailableSeasonsRow,
+  NbaglStatsTeamplayerdashboardTables,
+  NbaglStatsTeamplayerdashboardTeamOverallRow,
+  NbaglStatsTeamplayerdashboardPlayersSeasonTotalsRow,
+  NbaglStatsTeamplayeronoffdetailsTables,
+  NbaglStatsTeamplayeronoffdetailsOverallTeamPlayerOnOffDetailsRow,
+  NbaglStatsTeamplayeronoffdetailsPlayersOnCourtTeamPlayerOnOffDetailsRow,
+  NbaglStatsTeamplayeronoffdetailsPlayersOffCourtTeamPlayerOnOffDetailsRow,
+  NbaglStatsTeamplayeronoffsummaryTables,
+  NbaglStatsTeamplayeronoffsummaryOverallTeamPlayerOnOffSummaryRow,
+  NbaglStatsTeamplayeronoffsummaryPlayersOnCourtTeamPlayerOnOffSummaryRow,
+  NbaglStatsTeamplayeronoffsummaryPlayersOffCourtTeamPlayerOnOffSummaryRow,
+  NbaglStatsTeamvsplayerTables,
+  NbaglStatsTeamvsplayerOverallRow,
+  NbaglStatsTeamvsplayerVsPlayerOverallRow,
+  NbaglStatsTeamvsplayerOnOffCourtRow,
+  NbaglStatsTeamvsplayerShotDistanceOverallRow,
+  NbaglStatsTeamvsplayerShotDistanceOnCourtRow,
+  NbaglStatsTeamvsplayerShotDistanceOffCourtRow,
+  NbaglStatsTeamvsplayerShotAreaOverallRow,
+  NbaglStatsTeamvsplayerShotAreaOnCourtRow,
+  NbaglStatsTeamvsplayerShotAreaOffCourtRow,
+  NbaglStatsTeamyearbyyearstatsRow,
+} from "../rows/nbagl_stats.js";
+import type {
   NbaglStatsAlltimeleadersgridsParams,
   NbaglStatsAssistleadersParams,
   NbaglStatsAssisttrackerParams,
@@ -149,11 +509,11 @@ const ALLTIMELEADERSGRIDS_DEF: WrapperDef = {
  * @param params.topx - `number | string` — the `TopX` query parameter; default `10`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `GPLeaders`, `PTSLeaders`, `ASTLeaders`, `STLLeaders`, `OREBLeaders`, `DREBLeaders`, `REBLeaders`, `BLKLeaders`, `FGMLeaders`, `FGALeaders`, `FG_PCTLeaders`, `TOVLeaders`, `FG3MLeaders`, `FG3ALeaders`, `FG3_PCTLeaders`, `PFLeaders`, `FTMLeaders`, `FTALeaders`, `FT_PCTLeaders` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsAlltimeleadersgridsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `GPLeaders`, `PTSLeaders`, `ASTLeaders`, `STLLeaders`, `OREBLeaders`, `DREBLeaders`, `REBLeaders`, `BLKLeaders`, `FGMLeaders`, `FGALeaders`, `FG_PCTLeaders`, `TOVLeaders`, `FG3MLeaders`, `FG3ALeaders`, `FG3_PCTLeaders`, `PFLeaders`, `FTMLeaders`, `FTALeaders`, `FT_PCTLeaders`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsAlltimeleadersgrids({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsAlltimeleadersgrids: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsAlltimeleadersgridsParams> = (params: WrapperParams = {}) => callFlat(ALLTIMELEADERSGRIDS_DEF, params);
+export const nbaglStatsAlltimeleadersgrids: SectionedWrapper<NbaglStatsAlltimeleadersgridsTables | Row[], NbaglStatsAlltimeleadersgridsTables, NbaglStatsAlltimeleadersgridsParams> = (params: WrapperParams = {}) => callFlat(ALLTIMELEADERSGRIDS_DEF, params);
 /** snake_case alias of {@link nbaglStatsAlltimeleadersgrids} (py/R parity). */
 export const nbagl_stats_alltimeleadersgrids = nbaglStatsAlltimeleadersgrids;
 
@@ -209,11 +569,11 @@ const ASSISTLEADERS_DEF: WrapperDef = {
  * @param params.season_type_playoffs - `number | string` — Season type, a label: `Regular Season`, `Pre Season` or `Playoffs` (each endpoint takes a subset; the G League has no `All Star` rows). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in May; default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsAssistleadersRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsAssistleaders({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsAssistleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsAssistleadersParams> = (params: WrapperParams = {}) => callFlat(ASSISTLEADERS_DEF, params);
+export const nbaglStatsAssistleaders: SectionedWrapper<NbaglStatsAssistleadersRow[] | ParsedTables, {}, NbaglStatsAssistleadersParams> = (params: WrapperParams = {}) => callFlat(ASSISTLEADERS_DEF, params);
 /** snake_case alias of {@link nbaglStatsAssistleaders} (py/R parity). */
 export const nbagl_stats_assistleaders = nbaglStatsAssistleaders;
 
@@ -407,11 +767,11 @@ const ASSISTTRACKER_DEF: WrapperDef = {
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default `null`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsAssisttrackerRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsAssisttracker({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsAssisttracker: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsAssisttrackerParams> = (params: WrapperParams = {}) => callFlat(ASSISTTRACKER_DEF, params);
+export const nbaglStatsAssisttracker: SectionedWrapper<NbaglStatsAssisttrackerRow[] | ParsedTables, {}, NbaglStatsAssisttrackerParams> = (params: WrapperParams = {}) => callFlat(ASSISTTRACKER_DEF, params);
 /** snake_case alias of {@link nbaglStatsAssisttracker} (py/R parity). */
 export const nbagl_stats_assisttracker = nbaglStatsAssisttracker;
 
@@ -472,11 +832,11 @@ const BOXSCOREADVANCEDV2_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoreadvancedv2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoreadvancedv2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoreadvancedv2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoreadvancedv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREADVANCEDV2_DEF, params);
+export const nbaglStatsBoxscoreadvancedv2: SectionedWrapper<NbaglStatsBoxscoreadvancedv2Tables | Row[], NbaglStatsBoxscoreadvancedv2Tables, NbaglStatsBoxscoreadvancedv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREADVANCEDV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoreadvancedv2} (py/R parity). */
 export const nbagl_stats_boxscoreadvancedv2 = nbaglStatsBoxscoreadvancedv2;
 
@@ -537,11 +897,11 @@ const BOXSCOREADVANCEDV3_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoreadvancedv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoreadvancedv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoreadvancedv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoreadvancedv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREADVANCEDV3_DEF, params);
+export const nbaglStatsBoxscoreadvancedv3: SectionedWrapper<NbaglStatsBoxscoreadvancedv3Tables | Row[], NbaglStatsBoxscoreadvancedv3Tables, NbaglStatsBoxscoreadvancedv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREADVANCEDV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoreadvancedv3} (py/R parity). */
 export const nbagl_stats_boxscoreadvancedv3 = nbaglStatsBoxscoreadvancedv3;
 
@@ -602,11 +962,11 @@ const BOXSCOREFOURFACTORSV2_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersFourFactors`, `sqlTeamsFourFactors` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscorefourfactorsv2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersFourFactors`, `sqlTeamsFourFactors`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscorefourfactorsv2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscorefourfactorsv2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscorefourfactorsv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREFOURFACTORSV2_DEF, params);
+export const nbaglStatsBoxscorefourfactorsv2: SectionedWrapper<NbaglStatsBoxscorefourfactorsv2Tables | Row[], NbaglStatsBoxscorefourfactorsv2Tables, NbaglStatsBoxscorefourfactorsv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREFOURFACTORSV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscorefourfactorsv2} (py/R parity). */
 export const nbagl_stats_boxscorefourfactorsv2 = nbaglStatsBoxscorefourfactorsv2;
 
@@ -667,11 +1027,11 @@ const BOXSCOREFOURFACTORSV3_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscorefourfactorsv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscorefourfactorsv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscorefourfactorsv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscorefourfactorsv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREFOURFACTORSV3_DEF, params);
+export const nbaglStatsBoxscorefourfactorsv3: SectionedWrapper<NbaglStatsBoxscorefourfactorsv3Tables | Row[], NbaglStatsBoxscorefourfactorsv3Tables, NbaglStatsBoxscorefourfactorsv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREFOURFACTORSV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscorefourfactorsv3} (py/R parity). */
 export const nbagl_stats_boxscorefourfactorsv3 = nbaglStatsBoxscorefourfactorsv3;
 
@@ -702,11 +1062,11 @@ const BOXSCOREHUSTLEV2_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `GameID` query parameter; default `2022500137`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscorehustlev2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscorehustlev2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscorehustlev2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscorehustlev2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREHUSTLEV2_DEF, params);
+export const nbaglStatsBoxscorehustlev2: SectionedWrapper<NbaglStatsBoxscorehustlev2Tables | Row[], NbaglStatsBoxscorehustlev2Tables, NbaglStatsBoxscorehustlev2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREHUSTLEV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscorehustlev2} (py/R parity). */
 export const nbagl_stats_boxscorehustlev2 = nbaglStatsBoxscorehustlev2;
 
@@ -737,11 +1097,11 @@ const BOXSCOREMATCHUPSV3_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `GameID` query parameter; default `2022500137`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscorematchupsv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscorematchupsv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscorematchupsv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscorematchupsv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREMATCHUPSV3_DEF, params);
+export const nbaglStatsBoxscorematchupsv3: SectionedWrapper<NbaglStatsBoxscorematchupsv3Tables | Row[], NbaglStatsBoxscorematchupsv3Tables, NbaglStatsBoxscorematchupsv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREMATCHUPSV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscorematchupsv3} (py/R parity). */
 export const nbagl_stats_boxscorematchupsv3 = nbaglStatsBoxscorematchupsv3;
 
@@ -802,11 +1162,11 @@ const BOXSCOREMISCV2_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersMisc`, `sqlTeamsMisc` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoremiscv2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersMisc`, `sqlTeamsMisc`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoremiscv2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoremiscv2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoremiscv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREMISCV2_DEF, params);
+export const nbaglStatsBoxscoremiscv2: SectionedWrapper<NbaglStatsBoxscoremiscv2Tables | Row[], NbaglStatsBoxscoremiscv2Tables, NbaglStatsBoxscoremiscv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREMISCV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoremiscv2} (py/R parity). */
 export const nbagl_stats_boxscoremiscv2 = nbaglStatsBoxscoremiscv2;
 
@@ -867,11 +1227,11 @@ const BOXSCOREMISCV3_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoremiscv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoremiscv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoremiscv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoremiscv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREMISCV3_DEF, params);
+export const nbaglStatsBoxscoremiscv3: SectionedWrapper<NbaglStatsBoxscoremiscv3Tables | Row[], NbaglStatsBoxscoremiscv3Tables, NbaglStatsBoxscoremiscv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREMISCV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoremiscv3} (py/R parity). */
 export const nbagl_stats_boxscoremiscv3 = nbaglStatsBoxscoremiscv3;
 
@@ -902,11 +1262,11 @@ const BOXSCOREPLAYERTRACKV3_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `GameID` query parameter; default `2022500137`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoreplayertrackv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoreplayertrackv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoreplayertrackv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoreplayertrackv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREPLAYERTRACKV3_DEF, params);
+export const nbaglStatsBoxscoreplayertrackv3: SectionedWrapper<NbaglStatsBoxscoreplayertrackv3Tables | Row[], NbaglStatsBoxscoreplayertrackv3Tables, NbaglStatsBoxscoreplayertrackv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREPLAYERTRACKV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoreplayertrackv3} (py/R parity). */
 export const nbagl_stats_boxscoreplayertrackv3 = nbaglStatsBoxscoreplayertrackv3;
 
@@ -967,11 +1327,11 @@ const BOXSCORESCORINGV2_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersScoring`, `sqlTeamsScoring` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscorescoringv2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersScoring`, `sqlTeamsScoring`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscorescoringv2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscorescoringv2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscorescoringv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESCORINGV2_DEF, params);
+export const nbaglStatsBoxscorescoringv2: SectionedWrapper<NbaglStatsBoxscorescoringv2Tables | Row[], NbaglStatsBoxscorescoringv2Tables, NbaglStatsBoxscorescoringv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESCORINGV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscorescoringv2} (py/R parity). */
 export const nbagl_stats_boxscorescoringv2 = nbaglStatsBoxscorescoringv2;
 
@@ -1032,11 +1392,11 @@ const BOXSCORESCORINGV3_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscorescoringv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscorescoringv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscorescoringv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscorescoringv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESCORINGV3_DEF, params);
+export const nbaglStatsBoxscorescoringv3: SectionedWrapper<NbaglStatsBoxscorescoringv3Tables | Row[], NbaglStatsBoxscorescoringv3Tables, NbaglStatsBoxscorescoringv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESCORINGV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscorescoringv3} (py/R parity). */
 export const nbagl_stats_boxscorescoringv3 = nbaglStatsBoxscorescoringv3;
 
@@ -1067,11 +1427,11 @@ const BOXSCORESUMMARYV2_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `GameID` query parameter; default `2022500137`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `GameSummary`, `OtherStats`, `Officials`, `InactivePlayers`, `GameInfo`, `LineScore`, `LastMeeting`, `SeasonSeries`, `AvailableVideo` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoresummaryv2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `GameSummary`, `OtherStats`, `Officials`, `InactivePlayers`, `GameInfo`, `LineScore`, `LastMeeting`, `SeasonSeries`, `AvailableVideo`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoresummaryv2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoresummaryv2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoresummaryv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESUMMARYV2_DEF, params);
+export const nbaglStatsBoxscoresummaryv2: SectionedWrapper<NbaglStatsBoxscoresummaryv2Tables | Row[], NbaglStatsBoxscoresummaryv2Tables, NbaglStatsBoxscoresummaryv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESUMMARYV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoresummaryv2} (py/R parity). */
 export const nbagl_stats_boxscoresummaryv2 = nbaglStatsBoxscoresummaryv2;
 
@@ -1102,11 +1462,11 @@ const BOXSCORESUMMARYV3_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `GameID` query parameter; default `2022500137`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`, `Officials` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoresummaryv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`, `Officials`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoresummaryv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoresummaryv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoresummaryv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESUMMARYV3_DEF, params);
+export const nbaglStatsBoxscoresummaryv3: SectionedWrapper<NbaglStatsBoxscoresummaryv3Tables | Row[], NbaglStatsBoxscoresummaryv3Tables, NbaglStatsBoxscoresummaryv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCORESUMMARYV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoresummaryv3} (py/R parity). */
 export const nbagl_stats_boxscoresummaryv3 = nbaglStatsBoxscoresummaryv3;
 
@@ -1167,11 +1527,11 @@ const BOXSCORETRADITIONALV2_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`, `TeamStarterBenchStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoretraditionalv2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`, `TeamStarterBenchStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoretraditionalv2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoretraditionalv2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoretraditionalv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCORETRADITIONALV2_DEF, params);
+export const nbaglStatsBoxscoretraditionalv2: SectionedWrapper<NbaglStatsBoxscoretraditionalv2Tables | Row[], NbaglStatsBoxscoretraditionalv2Tables, NbaglStatsBoxscoretraditionalv2Params> = (params: WrapperParams = {}) => callFlat(BOXSCORETRADITIONALV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoretraditionalv2} (py/R parity). */
 export const nbagl_stats_boxscoretraditionalv2 = nbaglStatsBoxscoretraditionalv2;
 
@@ -1232,11 +1592,11 @@ const BOXSCORETRADITIONALV3_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoretraditionalv3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoretraditionalv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoretraditionalv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoretraditionalv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCORETRADITIONALV3_DEF, params);
+export const nbaglStatsBoxscoretraditionalv3: SectionedWrapper<NbaglStatsBoxscoretraditionalv3Tables | Row[], NbaglStatsBoxscoretraditionalv3Tables, NbaglStatsBoxscoretraditionalv3Params> = (params: WrapperParams = {}) => callFlat(BOXSCORETRADITIONALV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoretraditionalv3} (py/R parity). */
 export const nbagl_stats_boxscoretraditionalv3 = nbaglStatsBoxscoretraditionalv3;
 
@@ -1297,11 +1657,11 @@ const BOXSCOREUSAGEV2_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersUsage`, `sqlTeamsUsage` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoreusagev2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `sqlPlayersUsage`, `sqlTeamsUsage`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoreusagev2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoreusagev2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoreusagev2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREUSAGEV2_DEF, params);
+export const nbaglStatsBoxscoreusagev2: SectionedWrapper<NbaglStatsBoxscoreusagev2Tables | Row[], NbaglStatsBoxscoreusagev2Tables, NbaglStatsBoxscoreusagev2Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREUSAGEV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoreusagev2} (py/R parity). */
 export const nbagl_stats_boxscoreusagev2 = nbaglStatsBoxscoreusagev2;
 
@@ -1362,11 +1722,11 @@ const BOXSCOREUSAGEV3_DEF: WrapperDef = {
  * @param params.start_range - `number | string` — the `StartRange` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsBoxscoreusagev3Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsBoxscoreusagev3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsBoxscoreusagev3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsBoxscoreusagev3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREUSAGEV3_DEF, params);
+export const nbaglStatsBoxscoreusagev3: SectionedWrapper<NbaglStatsBoxscoreusagev3Tables | Row[], NbaglStatsBoxscoreusagev3Tables, NbaglStatsBoxscoreusagev3Params> = (params: WrapperParams = {}) => callFlat(BOXSCOREUSAGEV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsBoxscoreusagev3} (py/R parity). */
 export const nbagl_stats_boxscoreusagev3 = nbaglStatsBoxscoreusagev3;
 
@@ -1410,11 +1770,11 @@ const COMMONALLPLAYERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season label, e.g. `2024-25`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. A G League regular season starts in late December and becomes the default in January (`2025-26` from January 2026); a draft combine (May) in June. With season type `Playoffs` (or `commonplayoffseries`) it rolls over in May, after the late-March playoffs start; the G League has no All-Star rows. A month table cannot follow a lockout or pandemic calendar: pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsCommonallplayersRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsCommonallplayers({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsCommonallplayers: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsCommonallplayersParams> = (params: WrapperParams = {}) => callFlat(COMMONALLPLAYERS_DEF, params);
+export const nbaglStatsCommonallplayers: SectionedWrapper<NbaglStatsCommonallplayersRow[] | ParsedTables, {}, NbaglStatsCommonallplayersParams> = (params: WrapperParams = {}) => callFlat(COMMONALLPLAYERS_DEF, params);
 /** snake_case alias of {@link nbaglStatsCommonallplayers} (py/R parity). */
 export const nbagl_stats_commonallplayers = nbaglStatsCommonallplayers;
 
@@ -1451,11 +1811,11 @@ const COMMONPLAYERINFO_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — the `PlayerID` query parameter; default `1642443`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `CommonPlayerInfo`, `PlayerHeadlineStats`, `AvailableSeasons` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsCommonplayerinfoTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `CommonPlayerInfo`, `PlayerHeadlineStats`, `AvailableSeasons`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsCommonplayerinfo({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsCommonplayerinfo: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsCommonplayerinfoParams> = (params: WrapperParams = {}) => callFlat(COMMONPLAYERINFO_DEF, params);
+export const nbaglStatsCommonplayerinfo: SectionedWrapper<NbaglStatsCommonplayerinfoTables | Row[], NbaglStatsCommonplayerinfoTables, NbaglStatsCommonplayerinfoParams> = (params: WrapperParams = {}) => callFlat(COMMONPLAYERINFO_DEF, params);
 /** snake_case alias of {@link nbaglStatsCommonplayerinfo} (py/R parity). */
 export const nbagl_stats_commonplayerinfo = nbaglStatsCommonplayerinfo;
 
@@ -1499,11 +1859,11 @@ const COMMONPLAYOFFSERIES_DEF: WrapperDef = {
  * @param params.series_id_nullable - `number | string` — the `SeriesID` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsCommonplayoffseriesRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsCommonplayoffseries({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsCommonplayoffseries: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsCommonplayoffseriesParams> = (params: WrapperParams = {}) => callFlat(COMMONPLAYOFFSERIES_DEF, params);
+export const nbaglStatsCommonplayoffseries: SectionedWrapper<NbaglStatsCommonplayoffseriesRow[] | ParsedTables, {}, NbaglStatsCommonplayoffseriesParams> = (params: WrapperParams = {}) => callFlat(COMMONPLAYOFFSERIES_DEF, params);
 /** snake_case alias of {@link nbaglStatsCommonplayoffseries} (py/R parity). */
 export const nbagl_stats_commonplayoffseries = nbaglStatsCommonplayoffseries;
 
@@ -1547,11 +1907,11 @@ const COMMONTEAMROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `CommonTeamRoster`, `Coaches` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsCommonteamrosterTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `CommonTeamRoster`, `Coaches`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsCommonteamroster({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsCommonteamroster: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsCommonteamrosterParams> = (params: WrapperParams = {}) => callFlat(COMMONTEAMROSTER_DEF, params);
+export const nbaglStatsCommonteamroster: SectionedWrapper<NbaglStatsCommonteamrosterTables | Row[], NbaglStatsCommonteamrosterTables, NbaglStatsCommonteamrosterParams> = (params: WrapperParams = {}) => callFlat(COMMONTEAMROSTER_DEF, params);
 /** snake_case alias of {@link nbaglStatsCommonteamroster} (py/R parity). */
 export const nbagl_stats_commonteamroster = nbaglStatsCommonteamroster;
 
@@ -1582,11 +1942,11 @@ const COMMONTEAMYEARS_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `20`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsCommonteamyearsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsCommonteamyears({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsCommonteamyears: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsCommonteamyearsParams> = (params: WrapperParams = {}) => callFlat(COMMONTEAMYEARS_DEF, params);
+export const nbaglStatsCommonteamyears: SectionedWrapper<NbaglStatsCommonteamyearsRow[] | ParsedTables, {}, NbaglStatsCommonteamyearsParams> = (params: WrapperParams = {}) => callFlat(COMMONTEAMYEARS_DEF, params);
 /** snake_case alias of {@link nbaglStatsCommonteamyears} (py/R parity). */
 export const nbagl_stats_commonteamyears = nbaglStatsCommonteamyears;
 
@@ -1642,11 +2002,11 @@ const CUMESTATSTEAM_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709925`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `GameByGameStats`, `TotalTeamStats`, `GLeagueFreeThrows` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsCumestatsteamTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `GameByGameStats`, `TotalTeamStats`, `GLeagueFreeThrows`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsCumestatsteam({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsCumestatsteam: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsCumestatsteamParams> = (params: WrapperParams = {}) => callFlat(CUMESTATSTEAM_DEF, params);
+export const nbaglStatsCumestatsteam: SectionedWrapper<NbaglStatsCumestatsteamTables | Row[], NbaglStatsCumestatsteamTables, NbaglStatsCumestatsteamParams> = (params: WrapperParams = {}) => callFlat(CUMESTATSTEAM_DEF, params);
 /** snake_case alias of {@link nbaglStatsCumestatsteam} (py/R parity). */
 export const nbagl_stats_cumestatsteam = nbaglStatsCumestatsteam;
 
@@ -1684,11 +2044,11 @@ const DRAFTCOMBINESTATS_DEF: WrapperDef = {
  * @param params.season_all_time - `number | string` — Season label, e.g. `2024-25`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. A G League regular season starts in late December and becomes the default in January (`2025-26` from January 2026); a draft combine (May) in June. With season type `Playoffs` (or `commonplayoffseries`) it rolls over in May, after the late-March playoffs start; the G League has no All-Star rows. A month table cannot follow a lockout or pandemic calendar: pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsDraftcombinestatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsDraftcombinestats({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsDraftcombinestats: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsDraftcombinestatsParams> = (params: WrapperParams = {}) => callFlat(DRAFTCOMBINESTATS_DEF, params);
+export const nbaglStatsDraftcombinestats: SectionedWrapper<NbaglStatsDraftcombinestatsRow[] | ParsedTables, {}, NbaglStatsDraftcombinestatsParams> = (params: WrapperParams = {}) => callFlat(DRAFTCOMBINESTATS_DEF, params);
 /** snake_case alias of {@link nbaglStatsDraftcombinestats} (py/R parity). */
 export const nbagl_stats_draftcombinestats = nbaglStatsDraftcombinestats;
 
@@ -1828,11 +2188,11 @@ const FANTASYWIDGET_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsFantasywidgetRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsFantasywidget({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsFantasywidget: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsFantasywidgetParams> = (params: WrapperParams = {}) => callFlat(FANTASYWIDGET_DEF, params);
+export const nbaglStatsFantasywidget: SectionedWrapper<NbaglStatsFantasywidgetRow[] | ParsedTables, {}, NbaglStatsFantasywidgetParams> = (params: WrapperParams = {}) => callFlat(FANTASYWIDGET_DEF, params);
 /** snake_case alias of {@link nbaglStatsFantasywidget} (py/R parity). */
 export const nbagl_stats_fantasywidget = nbaglStatsFantasywidget;
 
@@ -1863,11 +2223,11 @@ const FRANCHISEHISTORY_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `20`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `FranchiseHistory`, `DefunctTeams` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsFranchisehistoryTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `FranchiseHistory`, `DefunctTeams`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsFranchisehistory({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsFranchisehistory: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsFranchisehistoryParams> = (params: WrapperParams = {}) => callFlat(FRANCHISEHISTORY_DEF, params);
+export const nbaglStatsFranchisehistory: SectionedWrapper<NbaglStatsFranchisehistoryTables | Row[], NbaglStatsFranchisehistoryTables, NbaglStatsFranchisehistoryParams> = (params: WrapperParams = {}) => callFlat(FRANCHISEHISTORY_DEF, params);
 /** snake_case alias of {@link nbaglStatsFranchisehistory} (py/R parity). */
 export const nbagl_stats_franchisehistory = nbaglStatsFranchisehistory;
 
@@ -1904,11 +2264,11 @@ const FRANCHISELEADERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsFranchiseleadersRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsFranchiseleaders({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsFranchiseleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsFranchiseleadersParams> = (params: WrapperParams = {}) => callFlat(FRANCHISELEADERS_DEF, params);
+export const nbaglStatsFranchiseleaders: SectionedWrapper<NbaglStatsFranchiseleadersRow[] | ParsedTables, {}, NbaglStatsFranchiseleadersParams> = (params: WrapperParams = {}) => callFlat(FRANCHISELEADERS_DEF, params);
 /** snake_case alias of {@link nbaglStatsFranchiseleaders} (py/R parity). */
 export const nbagl_stats_franchiseleaders = nbaglStatsFranchiseleaders;
 
@@ -1957,11 +2317,11 @@ const FRANCHISELEADERSWRANK_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsFranchiseleaderswrankRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsFranchiseleaderswrank({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsFranchiseleaderswrank: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsFranchiseleaderswrankParams> = (params: WrapperParams = {}) => callFlat(FRANCHISELEADERSWRANK_DEF, params);
+export const nbaglStatsFranchiseleaderswrank: SectionedWrapper<NbaglStatsFranchiseleaderswrankRow[] | ParsedTables, {}, NbaglStatsFranchiseleaderswrankParams> = (params: WrapperParams = {}) => callFlat(FRANCHISELEADERSWRANK_DEF, params);
 /** snake_case alias of {@link nbaglStatsFranchiseleaderswrank} (py/R parity). */
 export const nbagl_stats_franchiseleaderswrank = nbaglStatsFranchiseleaderswrank;
 
@@ -2010,11 +2370,11 @@ const FRANCHISEPLAYERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsFranchiseplayersRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsFranchiseplayers({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsFranchiseplayers: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsFranchiseplayersParams> = (params: WrapperParams = {}) => callFlat(FRANCHISEPLAYERS_DEF, params);
+export const nbaglStatsFranchiseplayers: SectionedWrapper<NbaglStatsFranchiseplayersRow[] | ParsedTables, {}, NbaglStatsFranchiseplayersParams> = (params: WrapperParams = {}) => callFlat(FRANCHISEPLAYERS_DEF, params);
 /** snake_case alias of {@link nbaglStatsFranchiseplayers} (py/R parity). */
 export const nbagl_stats_franchiseplayers = nbaglStatsFranchiseplayers;
 
@@ -2051,11 +2411,11 @@ const GAMEROTATION_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `20`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `AwayTeam`, `HomeTeam` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsGamerotationTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `AwayTeam`, `HomeTeam`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsGamerotation({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsGamerotation: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsGamerotationParams> = (params: WrapperParams = {}) => callFlat(GAMEROTATION_DEF, params);
+export const nbaglStatsGamerotation: SectionedWrapper<NbaglStatsGamerotationTables | Row[], NbaglStatsGamerotationTables, NbaglStatsGamerotationParams> = (params: WrapperParams = {}) => callFlat(GAMEROTATION_DEF, params);
 /** snake_case alias of {@link nbaglStatsGamerotation} (py/R parity). */
 export const nbagl_stats_gamerotation = nbaglStatsGamerotation;
 
@@ -2123,11 +2483,11 @@ const HOMEPAGEV2_DEF: WrapperDef = {
  * @param params.stat_type - `number | string` — the `StatType` query parameter; default `Traditional`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `HomePageStat1`, `HomePageStat2`, `HomePageStat3`, `HomePageStat4`, `HomePageStat5`, `HomePageStat6`, `HomePageStat7`, `HomePageStat8` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsHomepagev2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `HomePageStat1`, `HomePageStat2`, `HomePageStat3`, `HomePageStat4`, `HomePageStat5`, `HomePageStat6`, `HomePageStat7`, `HomePageStat8`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsHomepagev2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsHomepagev2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsHomepagev2Params> = (params: WrapperParams = {}) => callFlat(HOMEPAGEV2_DEF, params);
+export const nbaglStatsHomepagev2: SectionedWrapper<NbaglStatsHomepagev2Tables | Row[], NbaglStatsHomepagev2Tables, NbaglStatsHomepagev2Params> = (params: WrapperParams = {}) => callFlat(HOMEPAGEV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsHomepagev2} (py/R parity). */
 export const nbagl_stats_homepagev2 = nbaglStatsHomepagev2;
 
@@ -2158,11 +2518,11 @@ const HUSTLESTATSBOXSCORE_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `GameID` query parameter; default `2022500137`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `HustleStatsAvailable`, `PlayerStats`, `TeamStats` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsHustlestatsboxscoreTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `HustleStatsAvailable`, `PlayerStats`, `TeamStats`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsHustlestatsboxscore({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsHustlestatsboxscore: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsHustlestatsboxscoreParams> = (params: WrapperParams = {}) => callFlat(HUSTLESTATSBOXSCORE_DEF, params);
+export const nbaglStatsHustlestatsboxscore: SectionedWrapper<NbaglStatsHustlestatsboxscoreTables | Row[], NbaglStatsHustlestatsboxscoreTables, NbaglStatsHustlestatsboxscoreParams> = (params: WrapperParams = {}) => callFlat(HUSTLESTATSBOXSCORE_DEF, params);
 /** snake_case alias of {@link nbaglStatsHustlestatsboxscore} (py/R parity). */
 export const nbagl_stats_hustlestatsboxscore = nbaglStatsHustlestatsboxscore;
 
@@ -2193,11 +2553,11 @@ const INFOGRAPHICFANDUELPLAYER_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `GameID` query parameter; default `2022500137`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsInfographicfanduelplayerRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsInfographicfanduelplayer({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsInfographicfanduelplayer: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsInfographicfanduelplayerParams> = (params: WrapperParams = {}) => callFlat(INFOGRAPHICFANDUELPLAYER_DEF, params);
+export const nbaglStatsInfographicfanduelplayer: SectionedWrapper<NbaglStatsInfographicfanduelplayerRow[] | ParsedTables, {}, NbaglStatsInfographicfanduelplayerParams> = (params: WrapperParams = {}) => callFlat(INFOGRAPHICFANDUELPLAYER_DEF, params);
 /** snake_case alias of {@link nbaglStatsInfographicfanduelplayer} (py/R parity). */
 export const nbagl_stats_infographicfanduelplayer = nbaglStatsInfographicfanduelplayer;
 
@@ -2265,11 +2625,11 @@ const LEADERSTILES_DEF: WrapperDef = {
  * @param params.stat - `number | string` — the `Stat` query parameter; default `PTS`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `LeadersTiles`, `AllTimeSeasonHigh`, `LastSeasonHigh`, `LowSeasonHigh` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaderstilesTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `LeadersTiles`, `AllTimeSeasonHigh`, `LastSeasonHigh`, `LowSeasonHigh`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaderstiles({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaderstiles: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaderstilesParams> = (params: WrapperParams = {}) => callFlat(LEADERSTILES_DEF, params);
+export const nbaglStatsLeaderstiles: SectionedWrapper<NbaglStatsLeaderstilesTables | Row[], NbaglStatsLeaderstilesTables, NbaglStatsLeaderstilesParams> = (params: WrapperParams = {}) => callFlat(LEADERSTILES_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaderstiles} (py/R parity). */
 export const nbagl_stats_leaderstiles = nbaglStatsLeaderstiles;
 
@@ -2451,11 +2811,11 @@ const LEAGUEDASHLINEUPS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashlineupsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashlineups({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashlineups: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashlineupsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHLINEUPS_DEF, params);
+export const nbaglStatsLeaguedashlineups: SectionedWrapper<NbaglStatsLeaguedashlineupsRow[] | ParsedTables, {}, NbaglStatsLeaguedashlineupsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHLINEUPS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashlineups} (py/R parity). */
 export const nbagl_stats_leaguedashlineups = nbaglStatsLeaguedashlineups;
 
@@ -2667,11 +3027,11 @@ const LEAGUEDASHPLAYERBIOSTATS_DEF: WrapperDef = {
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashplayerbiostatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashplayerbiostats({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashplayerbiostats: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashplayerbiostatsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERBIOSTATS_DEF, params);
+export const nbaglStatsLeaguedashplayerbiostats: SectionedWrapper<NbaglStatsLeaguedashplayerbiostatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerbiostatsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERBIOSTATS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashplayerbiostats} (py/R parity). */
 export const nbagl_stats_leaguedashplayerbiostats = nbaglStatsLeaguedashplayerbiostats;
 
@@ -2925,11 +3285,11 @@ const LEAGUEDASHPLAYERCLUTCH_DEF: WrapperDef = {
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashplayerclutchRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashplayerclutch({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashplayerclutch: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashplayerclutchParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERCLUTCH_DEF, params);
+export const nbaglStatsLeaguedashplayerclutch: SectionedWrapper<NbaglStatsLeaguedashplayerclutchRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerclutchParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERCLUTCH_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashplayerclutch} (py/R parity). */
 export const nbagl_stats_leaguedashplayerclutch = nbaglStatsLeaguedashplayerclutch;
 
@@ -3171,11 +3531,11 @@ const LEAGUEDASHPLAYERSHOTLOCATIONS_DEF: WrapperDef = {
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashplayershotlocationsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashplayershotlocations({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashplayershotlocations: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashplayershotlocationsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERSHOTLOCATIONS_DEF, params);
+export const nbaglStatsLeaguedashplayershotlocations: SectionedWrapper<NbaglStatsLeaguedashplayershotlocationsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayershotlocationsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERSHOTLOCATIONS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashplayershotlocations} (py/R parity). */
 export const nbagl_stats_leaguedashplayershotlocations = nbaglStatsLeaguedashplayershotlocations;
 
@@ -3417,11 +3777,11 @@ const LEAGUEDASHPLAYERSTATS_DEF: WrapperDef = {
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashplayerstatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashplayerstats({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashplayerstats: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashplayerstatsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERSTATS_DEF, params);
+export const nbaglStatsLeaguedashplayerstats: SectionedWrapper<NbaglStatsLeaguedashplayerstatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashplayerstatsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHPLAYERSTATS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashplayerstats} (py/R parity). */
 export const nbagl_stats_leaguedashplayerstats = nbaglStatsLeaguedashplayerstats;
 
@@ -3639,11 +3999,11 @@ const LEAGUEDASHTEAMCLUTCH_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashteamclutchRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashteamclutch({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashteamclutch: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashteamclutchParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHTEAMCLUTCH_DEF, params);
+export const nbaglStatsLeaguedashteamclutch: SectionedWrapper<NbaglStatsLeaguedashteamclutchRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamclutchParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHTEAMCLUTCH_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashteamclutch} (py/R parity). */
 export const nbagl_stats_leaguedashteamclutch = nbaglStatsLeaguedashteamclutch;
 
@@ -3849,11 +4209,11 @@ const LEAGUEDASHTEAMSHOTLOCATIONS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashteamshotlocationsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashteamshotlocations({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashteamshotlocations: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashteamshotlocationsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHTEAMSHOTLOCATIONS_DEF, params);
+export const nbaglStatsLeaguedashteamshotlocations: SectionedWrapper<NbaglStatsLeaguedashteamshotlocationsRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamshotlocationsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHTEAMSHOTLOCATIONS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashteamshotlocations} (py/R parity). */
 export const nbagl_stats_leaguedashteamshotlocations = nbaglStatsLeaguedashteamshotlocations;
 
@@ -4059,11 +4419,11 @@ const LEAGUEDASHTEAMSTATS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguedashteamstatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguedashteamstats({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguedashteamstats: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguedashteamstatsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHTEAMSTATS_DEF, params);
+export const nbaglStatsLeaguedashteamstats: SectionedWrapper<NbaglStatsLeaguedashteamstatsRow[] | ParsedTables, {}, NbaglStatsLeaguedashteamstatsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEDASHTEAMSTATS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguedashteamstats} (py/R parity). */
 export const nbagl_stats_leaguedashteamstats = nbaglStatsLeaguedashteamstats;
 
@@ -4143,11 +4503,11 @@ const LEAGUEGAMELOG_DEF: WrapperDef = {
  * @param params.sorter - `number | string` — the `Sorter` query parameter; default `DATE`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguegamelogRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguegamelog({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguegamelog: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguegamelogParams> = (params: WrapperParams = {}) => callFlat(LEAGUEGAMELOG_DEF, params);
+export const nbaglStatsLeaguegamelog: SectionedWrapper<NbaglStatsLeaguegamelogRow[] | ParsedTables, {}, NbaglStatsLeaguegamelogParams> = (params: WrapperParams = {}) => callFlat(LEAGUEGAMELOG_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguegamelog} (py/R parity). */
 export const nbagl_stats_leaguegamelog = nbaglStatsLeaguegamelog;
 
@@ -4215,11 +4575,11 @@ const LEAGUELEADERS_DEF: WrapperDef = {
  * @param params.stat_category_abbreviation - `number | string` — the `StatCategory` query parameter; default `PTS`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeagueleadersRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeagueleaders({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeagueleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeagueleadersParams> = (params: WrapperParams = {}) => callFlat(LEAGUELEADERS_DEF, params);
+export const nbaglStatsLeagueleaders: SectionedWrapper<NbaglStatsLeagueleadersRow[] | ParsedTables, {}, NbaglStatsLeagueleadersParams> = (params: WrapperParams = {}) => callFlat(LEAGUELEADERS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeagueleaders} (py/R parity). */
 export const nbagl_stats_leagueleaders = nbaglStatsLeagueleaders;
 
@@ -4407,11 +4767,11 @@ const LEAGUELINEUPVIZ_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguelineupvizRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguelineupviz({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguelineupviz: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguelineupvizParams> = (params: WrapperParams = {}) => callFlat(LEAGUELINEUPVIZ_DEF, params);
+export const nbaglStatsLeaguelineupviz: SectionedWrapper<NbaglStatsLeaguelineupvizRow[] | ParsedTables, {}, NbaglStatsLeaguelineupvizParams> = (params: WrapperParams = {}) => callFlat(LEAGUELINEUPVIZ_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguelineupviz} (py/R parity). */
 export const nbagl_stats_leaguelineupviz = nbaglStatsLeaguelineupviz;
 
@@ -4563,11 +4923,11 @@ const LEAGUEPLAYERONDETAILS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeagueplayerondetailsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeagueplayerondetails({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeagueplayerondetails: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeagueplayerondetailsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEPLAYERONDETAILS_DEF, params);
+export const nbaglStatsLeagueplayerondetails: SectionedWrapper<NbaglStatsLeagueplayerondetailsRow[] | ParsedTables, {}, NbaglStatsLeagueplayerondetailsParams> = (params: WrapperParams = {}) => callFlat(LEAGUEPLAYERONDETAILS_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeagueplayerondetails} (py/R parity). */
 export const nbagl_stats_leagueplayerondetails = nbaglStatsLeagueplayerondetails;
 
@@ -4617,11 +4977,11 @@ const LEAGUESTANDINGSV3_DEF: WrapperDef = {
  * @param params.season_nullable - `number | string` — the `SeasonYear` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsLeaguestandingsv3Row[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsLeaguestandingsv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsLeaguestandingsv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsLeaguestandingsv3Params> = (params: WrapperParams = {}) => callFlat(LEAGUESTANDINGSV3_DEF, params);
+export const nbaglStatsLeaguestandingsv3: SectionedWrapper<NbaglStatsLeaguestandingsv3Row[] | ParsedTables, {}, NbaglStatsLeaguestandingsv3Params> = (params: WrapperParams = {}) => callFlat(LEAGUESTANDINGSV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsLeaguestandingsv3} (py/R parity). */
 export const nbagl_stats_leaguestandingsv3 = nbaglStatsLeaguestandingsv3;
 
@@ -4664,11 +5024,11 @@ const PLAYBYPLAYV2_DEF: WrapperDef = {
  * @param params.start_period - `number | string` — the `StartPeriod` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayByPlay`, `AvailableVideo` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlaybyplayv2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PlayByPlay`, `AvailableVideo`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlaybyplayv2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlaybyplayv2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlaybyplayv2Params> = (params: WrapperParams = {}) => callFlat(PLAYBYPLAYV2_DEF, params);
+export const nbaglStatsPlaybyplayv2: SectionedWrapper<NbaglStatsPlaybyplayv2Tables | Row[], NbaglStatsPlaybyplayv2Tables, NbaglStatsPlaybyplayv2Params> = (params: WrapperParams = {}) => callFlat(PLAYBYPLAYV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlaybyplayv2} (py/R parity). */
 export const nbagl_stats_playbyplayv2 = nbaglStatsPlaybyplayv2;
 
@@ -4711,11 +5071,11 @@ const PLAYBYPLAYV3_DEF: WrapperDef = {
  * @param params.start_period - `number | string` — the `StartPeriod` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlaybyplayv3Row[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlaybyplayv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlaybyplayv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlaybyplayv3Params> = (params: WrapperParams = {}) => callFlat(PLAYBYPLAYV3_DEF, params);
+export const nbaglStatsPlaybyplayv3: SectionedWrapper<NbaglStatsPlaybyplayv3Row[] | ParsedTables, {}, NbaglStatsPlaybyplayv3Params> = (params: WrapperParams = {}) => callFlat(PLAYBYPLAYV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlaybyplayv3} (py/R parity). */
 export const nbagl_stats_playbyplayv3 = nbaglStatsPlaybyplayv3;
 
@@ -4758,11 +5118,11 @@ const PLAYERCAREERSTATS_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — the `PlayerID` query parameter; default `1642443`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `SeasonTotalsRegularSeason`, `CareerTotalsRegularSeason`, `SeasonTotalsPostSeason`, `CareerTotalsPostSeason`, `SeasonTotalsAllStarSeason`, `CareerTotalsAllStarSeason`, `SeasonTotalsCollegeSeason`, `CareerTotalsCollegeSeason`, `SeasonTotalsShowcaseSeason`, `CareerTotalsShowcaseSeason`, `SeasonRankingsRegularSeason`, `SeasonRankingsPostSeason`, `SeasonHighs`, `CareerHighs` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayercareerstatsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `SeasonTotalsRegularSeason`, `CareerTotalsRegularSeason`, `SeasonTotalsPostSeason`, `CareerTotalsPostSeason`, `SeasonTotalsAllStarSeason`, `CareerTotalsAllStarSeason`, `SeasonTotalsCollegeSeason`, `CareerTotalsCollegeSeason`, `SeasonTotalsShowcaseSeason`, `CareerTotalsShowcaseSeason`, `SeasonRankingsRegularSeason`, `SeasonRankingsPostSeason`, `SeasonHighs`, `CareerHighs`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayercareerstats({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayercareerstats: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayercareerstatsParams> = (params: WrapperParams = {}) => callFlat(PLAYERCAREERSTATS_DEF, params);
+export const nbaglStatsPlayercareerstats: SectionedWrapper<NbaglStatsPlayercareerstatsTables | Row[], NbaglStatsPlayercareerstatsTables, NbaglStatsPlayercareerstatsParams> = (params: WrapperParams = {}) => callFlat(PLAYERCAREERSTATS_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayercareerstats} (py/R parity). */
 export const nbagl_stats_playercareerstats = nbaglStatsPlayercareerstats;
 
@@ -4926,11 +5286,11 @@ const PLAYERDASHBOARDBYCLUTCH_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `Last5Min5PointPlayerDashboard`, `Last3Min5PointPlayerDashboard`, `Last1Min5PointPlayerDashboard`, `Last30Sec3PointPlayerDashboard`, `Last10Sec3PointPlayerDashboard`, `Last5MinPlusMinus5PointPlayerDashboard`, `Last3MinPlusMinus5PointPlayerDashboard`, `Last1MinPlusMinus5PointPlayerDashboard`, `Last30Sec3Point2PlayerDashboard`, `Last10Sec3Point2PlayerDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbyclutchTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `Last5Min5PointPlayerDashboard`, `Last3Min5PointPlayerDashboard`, `Last1Min5PointPlayerDashboard`, `Last30Sec3PointPlayerDashboard`, `Last10Sec3PointPlayerDashboard`, `Last5MinPlusMinus5PointPlayerDashboard`, `Last3MinPlusMinus5PointPlayerDashboard`, `Last1MinPlusMinus5PointPlayerDashboard`, `Last30Sec3Point2PlayerDashboard`, `Last10Sec3Point2PlayerDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbyclutch({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbyclutch: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbyclutchParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYCLUTCH_DEF, params);
+export const nbaglStatsPlayerdashboardbyclutch: SectionedWrapper<NbaglStatsPlayerdashboardbyclutchTables | Row[], NbaglStatsPlayerdashboardbyclutchTables, NbaglStatsPlayerdashboardbyclutchParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYCLUTCH_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbyclutch} (py/R parity). */
 export const nbagl_stats_playerdashboardbyclutch = nbaglStatsPlayerdashboardbyclutch;
 
@@ -5094,11 +5454,11 @@ const PLAYERDASHBOARDBYGAMESPLITS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ByHalfPlayerDashboard`, `ByPeriodPlayerDashboard`, `ByScoreMarginPlayerDashboard`, `ByActualMarginPlayerDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbygamesplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ByHalfPlayerDashboard`, `ByPeriodPlayerDashboard`, `ByScoreMarginPlayerDashboard`, `ByActualMarginPlayerDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbygamesplits({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbygamesplits: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbygamesplitsParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYGAMESPLITS_DEF, params);
+export const nbaglStatsPlayerdashboardbygamesplits: SectionedWrapper<NbaglStatsPlayerdashboardbygamesplitsTables | Row[], NbaglStatsPlayerdashboardbygamesplitsTables, NbaglStatsPlayerdashboardbygamesplitsParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYGAMESPLITS_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbygamesplits} (py/R parity). */
 export const nbagl_stats_playerdashboardbygamesplits = nbaglStatsPlayerdashboardbygamesplits;
 
@@ -5262,11 +5622,11 @@ const PLAYERDASHBOARDBYGENERALSPLITS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `LocationPlayerDashboard`, `WinsLossesPlayerDashboard`, `MonthPlayerDashboard`, `PrePostAllStarPlayerDashboard`, `StartingPosition`, `DaysRestPlayerDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbygeneralsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `LocationPlayerDashboard`, `WinsLossesPlayerDashboard`, `MonthPlayerDashboard`, `PrePostAllStarPlayerDashboard`, `StartingPosition`, `DaysRestPlayerDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbygeneralsplits({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbygeneralsplits: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbygeneralsplitsParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYGENERALSPLITS_DEF, params);
+export const nbaglStatsPlayerdashboardbygeneralsplits: SectionedWrapper<NbaglStatsPlayerdashboardbygeneralsplitsTables | Row[], NbaglStatsPlayerdashboardbygeneralsplitsTables, NbaglStatsPlayerdashboardbygeneralsplitsParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYGENERALSPLITS_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbygeneralsplits} (py/R parity). */
 export const nbagl_stats_playerdashboardbygeneralsplits = nbaglStatsPlayerdashboardbygeneralsplits;
 
@@ -5430,11 +5790,11 @@ const PLAYERDASHBOARDBYLASTNGAMES_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `Last5PlayerDashboard`, `Last10PlayerDashboard`, `Last15PlayerDashboard`, `Last20PlayerDashboard`, `GameNumberPlayerDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbylastngamesTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `Last5PlayerDashboard`, `Last10PlayerDashboard`, `Last15PlayerDashboard`, `Last20PlayerDashboard`, `GameNumberPlayerDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbylastngames({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbylastngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbylastngamesParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYLASTNGAMES_DEF, params);
+export const nbaglStatsPlayerdashboardbylastngames: SectionedWrapper<NbaglStatsPlayerdashboardbylastngamesTables | Row[], NbaglStatsPlayerdashboardbylastngamesTables, NbaglStatsPlayerdashboardbylastngamesParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYLASTNGAMES_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbylastngames} (py/R parity). */
 export const nbagl_stats_playerdashboardbylastngames = nbaglStatsPlayerdashboardbylastngames;
 
@@ -5598,11 +5958,11 @@ const PLAYERDASHBOARDBYOPPONENT_DEF: WrapperDef = {
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ConferencePlayerDashboard`, `DivisionPlayerDashboard`, `OpponentPlayerDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbyopponentTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ConferencePlayerDashboard`, `DivisionPlayerDashboard`, `OpponentPlayerDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbyopponent({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbyopponent: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbyopponentParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYOPPONENT_DEF, params);
+export const nbaglStatsPlayerdashboardbyopponent: SectionedWrapper<NbaglStatsPlayerdashboardbyopponentTables | Row[], NbaglStatsPlayerdashboardbyopponentTables, NbaglStatsPlayerdashboardbyopponentParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYOPPONENT_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbyopponent} (py/R parity). */
 export const nbagl_stats_playerdashboardbyopponent = nbaglStatsPlayerdashboardbyopponent;
 
@@ -5766,11 +6126,11 @@ const PLAYERDASHBOARDBYSHOOTINGSPLITS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `Shot5FTPlayerDashboard`, `Shot8FTPlayerDashboard`, `ShotAreaPlayerDashboard`, `AssitedShotPlayerDashboard`, `ShotTypeSummaryPlayerDashboard`, `ShotTypePlayerDashboard`, `AssistedBy` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbyshootingsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `Shot5FTPlayerDashboard`, `Shot8FTPlayerDashboard`, `ShotAreaPlayerDashboard`, `AssitedShotPlayerDashboard`, `ShotTypeSummaryPlayerDashboard`, `ShotTypePlayerDashboard`, `AssistedBy`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbyshootingsplits({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbyshootingsplits: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbyshootingsplitsParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYSHOOTINGSPLITS_DEF, params);
+export const nbaglStatsPlayerdashboardbyshootingsplits: SectionedWrapper<NbaglStatsPlayerdashboardbyshootingsplitsTables | Row[], NbaglStatsPlayerdashboardbyshootingsplitsTables, NbaglStatsPlayerdashboardbyshootingsplitsParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYSHOOTINGSPLITS_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbyshootingsplits} (py/R parity). */
 export const nbagl_stats_playerdashboardbyshootingsplits = nbaglStatsPlayerdashboardbyshootingsplits;
 
@@ -5934,11 +6294,11 @@ const PLAYERDASHBOARDBYTEAMPERFORMANCE_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ScoreDifferentialPlayerDashboard`, `PointsScoredPlayerDashboard`, `PontsAgainstPlayerDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbyteamperformanceTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ScoreDifferentialPlayerDashboard`, `PointsScoredPlayerDashboard`, `PontsAgainstPlayerDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbyteamperformance({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbyteamperformance: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbyteamperformanceParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYTEAMPERFORMANCE_DEF, params);
+export const nbaglStatsPlayerdashboardbyteamperformance: SectionedWrapper<NbaglStatsPlayerdashboardbyteamperformanceTables | Row[], NbaglStatsPlayerdashboardbyteamperformanceTables, NbaglStatsPlayerdashboardbyteamperformanceParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYTEAMPERFORMANCE_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbyteamperformance} (py/R parity). */
 export const nbagl_stats_playerdashboardbyteamperformance = nbaglStatsPlayerdashboardbyteamperformance;
 
@@ -6102,11 +6462,11 @@ const PLAYERDASHBOARDBYYEAROVERYEAR_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ByYearPlayerDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerdashboardbyyearoveryearTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ByYearPlayerDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerdashboardbyyearoveryear({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerdashboardbyyearoveryear: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerdashboardbyyearoveryearParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYYEAROVERYEAR_DEF, params);
+export const nbaglStatsPlayerdashboardbyyearoveryear: SectionedWrapper<NbaglStatsPlayerdashboardbyyearoveryearTables | Row[], NbaglStatsPlayerdashboardbyyearoveryearTables, NbaglStatsPlayerdashboardbyyearoveryearParams> = (params: WrapperParams = {}) => callFlat(PLAYERDASHBOARDBYYEAROVERYEAR_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerdashboardbyyearoveryear} (py/R parity). */
 export const nbagl_stats_playerdashboardbyyearoveryear = nbaglStatsPlayerdashboardbyyearoveryear;
 
@@ -6150,11 +6510,11 @@ const PLAYERESTIMATEDMETRICS_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season type, a label: `Regular Season`, `Pre Season` or `Playoffs` (each endpoint takes a subset; the G League has no `All Star` rows). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in May; default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerestimatedmetricsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerestimatedmetrics({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerestimatedmetrics: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerestimatedmetricsParams> = (params: WrapperParams = {}) => callFlat(PLAYERESTIMATEDMETRICS_DEF, params);
+export const nbaglStatsPlayerestimatedmetrics: SectionedWrapper<NbaglStatsPlayerestimatedmetricsRow[] | ParsedTables, {}, NbaglStatsPlayerestimatedmetricsParams> = (params: WrapperParams = {}) => callFlat(PLAYERESTIMATEDMETRICS_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerestimatedmetrics} (py/R parity). */
 export const nbagl_stats_playerestimatedmetrics = nbaglStatsPlayerestimatedmetrics;
 
@@ -6234,11 +6594,11 @@ const PLAYERFANTASYPROFILE_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season type, a label: `Regular Season`, `Pre Season` or `Playoffs` (each endpoint takes a subset; the G League has no `All Star` rows). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in May; default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `Location`, `LastNGames`, `DaysRestModified`, `Opponent` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerfantasyprofileTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `Location`, `LastNGames`, `DaysRestModified`, `Opponent`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerfantasyprofile({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerfantasyprofile: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerfantasyprofileParams> = (params: WrapperParams = {}) => callFlat(PLAYERFANTASYPROFILE_DEF, params);
+export const nbaglStatsPlayerfantasyprofile: SectionedWrapper<NbaglStatsPlayerfantasyprofileTables | Row[], NbaglStatsPlayerfantasyprofileTables, NbaglStatsPlayerfantasyprofileParams> = (params: WrapperParams = {}) => callFlat(PLAYERFANTASYPROFILE_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerfantasyprofile} (py/R parity). */
 export const nbagl_stats_playerfantasyprofile = nbaglStatsPlayerfantasyprofile;
 
@@ -6288,11 +6648,11 @@ const PLAYERFANTASYPROFILEBARGRAPH_DEF: WrapperDef = {
  * @param params.season_type_all_star_nullable - `number | string` — Season type, a label: `Regular Season`, `Pre Season` or `Playoffs` (each endpoint takes a subset; the G League has no `All Star` rows). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in May; default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `SeasonAvg`, `LastFiveGamesAvg` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerfantasyprofilebargraphTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `SeasonAvg`, `LastFiveGamesAvg`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerfantasyprofilebargraph({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerfantasyprofilebargraph: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerfantasyprofilebargraphParams> = (params: WrapperParams = {}) => callFlat(PLAYERFANTASYPROFILEBARGRAPH_DEF, params);
+export const nbaglStatsPlayerfantasyprofilebargraph: SectionedWrapper<NbaglStatsPlayerfantasyprofilebargraphTables | Row[], NbaglStatsPlayerfantasyprofilebargraphTables, NbaglStatsPlayerfantasyprofilebargraphParams> = (params: WrapperParams = {}) => callFlat(PLAYERFANTASYPROFILEBARGRAPH_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerfantasyprofilebargraph} (py/R parity). */
 export const nbagl_stats_playerfantasyprofilebargraph = nbaglStatsPlayerfantasyprofilebargraph;
 
@@ -6354,11 +6714,11 @@ const PLAYERGAMELOG_DEF: WrapperDef = {
  * @param params.season_type_all_star - `number | string` — Season type, a label: `Regular Season`, `Pre Season` or `Playoffs` (each endpoint takes a subset; the G League has no `All Star` rows). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in May; default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayergamelogRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayergamelog({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayergamelog: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayergamelogParams> = (params: WrapperParams = {}) => callFlat(PLAYERGAMELOG_DEF, params);
+export const nbaglStatsPlayergamelog: SectionedWrapper<NbaglStatsPlayergamelogRow[] | ParsedTables, {}, NbaglStatsPlayergamelogParams> = (params: WrapperParams = {}) => callFlat(PLAYERGAMELOG_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayergamelog} (py/R parity). */
 export const nbagl_stats_playergamelog = nbaglStatsPlayergamelog;
 
@@ -6510,11 +6870,11 @@ const PLAYERGAMELOGS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayergamelogsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayergamelogs({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayergamelogs: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayergamelogsParams> = (params: WrapperParams = {}) => callFlat(PLAYERGAMELOGS_DEF, params);
+export const nbaglStatsPlayergamelogs: SectionedWrapper<NbaglStatsPlayergamelogsRow[] | ParsedTables, {}, NbaglStatsPlayergamelogsParams> = (params: WrapperParams = {}) => callFlat(PLAYERGAMELOGS_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayergamelogs} (py/R parity). */
 export const nbagl_stats_playergamelogs = nbaglStatsPlayergamelogs;
 
@@ -6618,11 +6978,11 @@ const PLAYERINDEX_DEF: WrapperDef = {
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerindexRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerindex({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerindex: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerindexParams> = (params: WrapperParams = {}) => callFlat(PLAYERINDEX_DEF, params);
+export const nbaglStatsPlayerindex: SectionedWrapper<NbaglStatsPlayerindexRow[] | ParsedTables, {}, NbaglStatsPlayerindexParams> = (params: WrapperParams = {}) => callFlat(PLAYERINDEX_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerindex} (py/R parity). */
 export const nbagl_stats_playerindex = nbaglStatsPlayerindex;
 
@@ -6665,11 +7025,11 @@ const PLAYERPROFILEV2_DEF: WrapperDef = {
  * @param params.player_id - `number | string` — the `PlayerID` query parameter; default `1642443`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `SeasonTotalsRegularSeason`, `CareerTotalsRegularSeason`, `SeasonTotalsPostSeason`, `CareerTotalsPostSeason`, `SeasonTotalsAllStarSeason`, `CareerTotalsAllStarSeason`, `SeasonTotalsCollegeSeason`, `CareerTotalsCollegeSeason`, `SeasonTotalsPreseason`, `CareerTotalsPreseason`, `SeasonRankingsRegularSeason`, `SeasonRankingsPostSeason`, `SeasonHighs`, `CareerHighs`, `NextGame` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayerprofilev2Tables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `SeasonTotalsRegularSeason`, `CareerTotalsRegularSeason`, `SeasonTotalsPostSeason`, `CareerTotalsPostSeason`, `SeasonTotalsAllStarSeason`, `CareerTotalsAllStarSeason`, `SeasonTotalsCollegeSeason`, `CareerTotalsCollegeSeason`, `SeasonTotalsPreseason`, `CareerTotalsPreseason`, `SeasonRankingsRegularSeason`, `SeasonRankingsPostSeason`, `SeasonHighs`, `CareerHighs`, `NextGame`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayerprofilev2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayerprofilev2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayerprofilev2Params> = (params: WrapperParams = {}) => callFlat(PLAYERPROFILEV2_DEF, params);
+export const nbaglStatsPlayerprofilev2: SectionedWrapper<NbaglStatsPlayerprofilev2Tables | Row[], NbaglStatsPlayerprofilev2Tables, NbaglStatsPlayerprofilev2Params> = (params: WrapperParams = {}) => callFlat(PLAYERPROFILEV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayerprofilev2} (py/R parity). */
 export const nbagl_stats_playerprofilev2 = nbaglStatsPlayerprofilev2;
 
@@ -6827,11 +7187,11 @@ const PLAYERVSPLAYER_DEF: WrapperDef = {
  * @param params.vs_player_id - `number | string` — the `VsPlayerID` query parameter; default `1631457`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `OnOffCourt`, `ShotDistanceOverall`, `ShotDistanceOnCourt`, `ShotDistanceOffCourt`, `ShotAreaOverall`, `ShotAreaOnCourt`, `ShotAreaOffCourt`, `PlayerInfo`, `VsPlayerInfo` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsPlayervsplayerTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `OnOffCourt`, `ShotDistanceOverall`, `ShotDistanceOnCourt`, `ShotDistanceOffCourt`, `ShotAreaOverall`, `ShotAreaOnCourt`, `ShotAreaOffCourt`, `PlayerInfo`, `VsPlayerInfo`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsPlayervsplayer({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsPlayervsplayer: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsPlayervsplayerParams> = (params: WrapperParams = {}) => callFlat(PLAYERVSPLAYER_DEF, params);
+export const nbaglStatsPlayervsplayer: SectionedWrapper<NbaglStatsPlayervsplayerTables | Row[], NbaglStatsPlayervsplayerTables, NbaglStatsPlayervsplayerParams> = (params: WrapperParams = {}) => callFlat(PLAYERVSPLAYER_DEF, params);
 /** snake_case alias of {@link nbaglStatsPlayervsplayer} (py/R parity). */
 export const nbagl_stats_playervsplayer = nbaglStatsPlayervsplayer;
 
@@ -6869,11 +7229,11 @@ const SCHEDULELEAGUEV2_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season label, e.g. `2024-25`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. A G League regular season starts in late December and becomes the default in January (`2025-26` from January 2026); a draft combine (May) in June. With season type `Playoffs` (or `commonplayoffseries`) it rolls over in May, after the late-March playoffs start; the G League has no All-Star rows. A month table cannot follow a lockout or pandemic calendar: pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsScheduleleaguev2Row[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsScheduleleaguev2({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsScheduleleaguev2: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsScheduleleaguev2Params> = (params: WrapperParams = {}) => callFlat(SCHEDULELEAGUEV2_DEF, params);
+export const nbaglStatsScheduleleaguev2: SectionedWrapper<NbaglStatsScheduleleaguev2Row[] | ParsedTables, {}, NbaglStatsScheduleleaguev2Params> = (params: WrapperParams = {}) => callFlat(SCHEDULELEAGUEV2_DEF, params);
 /** snake_case alias of {@link nbaglStatsScheduleleaguev2} (py/R parity). */
 export const nbagl_stats_scheduleleaguev2 = nbaglStatsScheduleleaguev2;
 
@@ -6911,11 +7271,11 @@ const SCHEDULELEAGUEV2INT_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season label, e.g. `2024-25`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. A G League regular season starts in late December and becomes the default in January (`2025-26` from January 2026); a draft combine (May) in June. With season type `Playoffs` (or `commonplayoffseries`) it rolls over in May, after the late-March playoffs start; the G League has no All-Star rows. A month table cannot follow a lockout or pandemic calendar: pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsScheduleleaguev2intRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsScheduleleaguev2int({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsScheduleleaguev2int: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsScheduleleaguev2intParams> = (params: WrapperParams = {}) => callFlat(SCHEDULELEAGUEV2INT_DEF, params);
+export const nbaglStatsScheduleleaguev2int: SectionedWrapper<NbaglStatsScheduleleaguev2intRow[] | ParsedTables, {}, NbaglStatsScheduleleaguev2intParams> = (params: WrapperParams = {}) => callFlat(SCHEDULELEAGUEV2INT_DEF, params);
 /** snake_case alias of {@link nbaglStatsScheduleleaguev2int} (py/R parity). */
 export const nbagl_stats_scheduleleaguev2int = nbaglStatsScheduleleaguev2int;
 
@@ -6952,11 +7312,11 @@ const SCOREBOARDV3_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `20`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsScoreboardv3Row[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsScoreboardv3({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsScoreboardv3: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsScoreboardv3Params> = (params: WrapperParams = {}) => callFlat(SCOREBOARDV3_DEF, params);
+export const nbaglStatsScoreboardv3: SectionedWrapper<NbaglStatsScoreboardv3Row[] | ParsedTables, {}, NbaglStatsScoreboardv3Params> = (params: WrapperParams = {}) => callFlat(SCOREBOARDV3_DEF, params);
 /** snake_case alias of {@link nbaglStatsScoreboardv3} (py/R parity). */
 export const nbagl_stats_scoreboardv3 = nbaglStatsScoreboardv3;
 
@@ -7168,11 +7528,11 @@ const SHOTCHARTDETAIL_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Shot_Chart_Detail`, `LeagueAverages` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsShotchartdetailTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Shot_Chart_Detail`, `LeagueAverages`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsShotchartdetail({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsShotchartdetail: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsShotchartdetailParams> = (params: WrapperParams = {}) => callFlat(SHOTCHARTDETAIL_DEF, params);
+export const nbaglStatsShotchartdetail: SectionedWrapper<NbaglStatsShotchartdetailTables | Row[], NbaglStatsShotchartdetailTables, NbaglStatsShotchartdetailParams> = (params: WrapperParams = {}) => callFlat(SHOTCHARTDETAIL_DEF, params);
 /** snake_case alias of {@link nbaglStatsShotchartdetail} (py/R parity). */
 export const nbagl_stats_shotchartdetail = nbaglStatsShotchartdetail;
 
@@ -7210,11 +7570,11 @@ const SHOTCHARTLEAGUEWIDE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season label, e.g. `2024-25`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. A G League regular season starts in late December and becomes the default in January (`2025-26` from January 2026); a draft combine (May) in June. With season type `Playoffs` (or `commonplayoffseries`) it rolls over in May, after the late-March playoffs start; the G League has no All-Star rows. A month table cannot follow a lockout or pandemic calendar: pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsShotchartleaguewideRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsShotchartleaguewide({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsShotchartleaguewide: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsShotchartleaguewideParams> = (params: WrapperParams = {}) => callFlat(SHOTCHARTLEAGUEWIDE_DEF, params);
+export const nbaglStatsShotchartleaguewide: SectionedWrapper<NbaglStatsShotchartleaguewideRow[] | ParsedTables, {}, NbaglStatsShotchartleaguewideParams> = (params: WrapperParams = {}) => callFlat(SHOTCHARTLEAGUEWIDE_DEF, params);
 /** snake_case alias of {@link nbaglStatsShotchartleaguewide} (py/R parity). */
 export const nbagl_stats_shotchartleaguewide = nbaglStatsShotchartleaguewide;
 
@@ -7360,11 +7720,11 @@ const SHOTCHARTLINEUPDETAIL_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `ShotChartLineupDetail`, `ShotChartLineupLeagueAverage` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsShotchartlineupdetailTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `ShotChartLineupDetail`, `ShotChartLineupLeagueAverage`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsShotchartlineupdetail({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsShotchartlineupdetail: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsShotchartlineupdetailParams> = (params: WrapperParams = {}) => callFlat(SHOTCHARTLINEUPDETAIL_DEF, params);
+export const nbaglStatsShotchartlineupdetail: SectionedWrapper<NbaglStatsShotchartlineupdetailTables | Row[], NbaglStatsShotchartlineupdetailTables, NbaglStatsShotchartlineupdetailParams> = (params: WrapperParams = {}) => callFlat(SHOTCHARTLINEUPDETAIL_DEF, params);
 /** snake_case alias of {@link nbaglStatsShotchartlineupdetail} (py/R parity). */
 export const nbagl_stats_shotchartlineupdetail = nbaglStatsShotchartlineupdetail;
 
@@ -7528,11 +7888,11 @@ const TEAMDASHBOARDBYCLUTCH_DEF: WrapperDef = {
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Last5Min5PointTeamDashboard`, `Last3Min5PointTeamDashboard`, `Last1Min5PointTeamDashboard`, `Last30Sec3PointTeamDashboard`, `Last10Sec3PointTeamDashboard`, `Last5MinPlusMinus5PointTeamDashboard`, `Last3MinPlusMinus5PointTeamDashboard`, `Last1MinPlusMinus5PointTeamDashboard`, `Last30Sec3Point2TeamDashboard`, `Last10Sec3Point2TeamDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbyclutchTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Last5Min5PointTeamDashboard`, `Last3Min5PointTeamDashboard`, `Last1Min5PointTeamDashboard`, `Last30Sec3PointTeamDashboard`, `Last10Sec3PointTeamDashboard`, `Last5MinPlusMinus5PointTeamDashboard`, `Last3MinPlusMinus5PointTeamDashboard`, `Last1MinPlusMinus5PointTeamDashboard`, `Last30Sec3Point2TeamDashboard`, `Last10Sec3Point2TeamDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbyclutch({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbyclutch: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbyclutchParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYCLUTCH_DEF, params);
+export const nbaglStatsTeamdashboardbyclutch: SectionedWrapper<NbaglStatsTeamdashboardbyclutchTables | Row[], NbaglStatsTeamdashboardbyclutchTables, NbaglStatsTeamdashboardbyclutchParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYCLUTCH_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbyclutch} (py/R parity). */
 export const nbagl_stats_teamdashboardbyclutch = nbaglStatsTeamdashboardbyclutch;
 
@@ -7696,11 +8056,11 @@ const TEAMDASHBOARDBYGAMESPLITS_DEF: WrapperDef = {
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ByHalfTeamDashboard`, `ByPeriodTeamDashboard`, `ByScoreMarginTeamDashboard`, `ByActualMarginTeamDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbygamesplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ByHalfTeamDashboard`, `ByPeriodTeamDashboard`, `ByScoreMarginTeamDashboard`, `ByActualMarginTeamDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbygamesplits({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbygamesplits: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbygamesplitsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYGAMESPLITS_DEF, params);
+export const nbaglStatsTeamdashboardbygamesplits: SectionedWrapper<NbaglStatsTeamdashboardbygamesplitsTables | Row[], NbaglStatsTeamdashboardbygamesplitsTables, NbaglStatsTeamdashboardbygamesplitsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYGAMESPLITS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbygamesplits} (py/R parity). */
 export const nbagl_stats_teamdashboardbygamesplits = nbaglStatsTeamdashboardbygamesplits;
 
@@ -7864,11 +8224,11 @@ const TEAMDASHBOARDBYGENERALSPLITS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `LocationTeamDashboard`, `WinsLossesTeamDashboard`, `MonthTeamDashboard`, `PrePostAllStarTeamDashboard`, `DaysRestTeamDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbygeneralsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `LocationTeamDashboard`, `WinsLossesTeamDashboard`, `MonthTeamDashboard`, `PrePostAllStarTeamDashboard`, `DaysRestTeamDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbygeneralsplits({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbygeneralsplits: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbygeneralsplitsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYGENERALSPLITS_DEF, params);
+export const nbaglStatsTeamdashboardbygeneralsplits: SectionedWrapper<NbaglStatsTeamdashboardbygeneralsplitsTables | Row[], NbaglStatsTeamdashboardbygeneralsplitsTables, NbaglStatsTeamdashboardbygeneralsplitsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYGENERALSPLITS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbygeneralsplits} (py/R parity). */
 export const nbagl_stats_teamdashboardbygeneralsplits = nbaglStatsTeamdashboardbygeneralsplits;
 
@@ -8032,11 +8392,11 @@ const TEAMDASHBOARDBYLASTNGAMES_DEF: WrapperDef = {
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Last5TeamDashboard`, `Last10TeamDashboard`, `Last15TeamDashboard`, `Last20TeamDashboard`, `GameNumberTeamDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbylastngamesTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Last5TeamDashboard`, `Last10TeamDashboard`, `Last15TeamDashboard`, `Last20TeamDashboard`, `GameNumberTeamDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbylastngames({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbylastngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbylastngamesParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYLASTNGAMES_DEF, params);
+export const nbaglStatsTeamdashboardbylastngames: SectionedWrapper<NbaglStatsTeamdashboardbylastngamesTables | Row[], NbaglStatsTeamdashboardbylastngamesTables, NbaglStatsTeamdashboardbylastngamesParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYLASTNGAMES_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbylastngames} (py/R parity). */
 export const nbagl_stats_teamdashboardbylastngames = nbaglStatsTeamdashboardbylastngames;
 
@@ -8200,11 +8560,11 @@ const TEAMDASHBOARDBYOPPONENT_DEF: WrapperDef = {
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ConferenceTeamDashboard`, `DivisionTeamDashboard`, `OpponentTeamDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbyopponentTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ConferenceTeamDashboard`, `DivisionTeamDashboard`, `OpponentTeamDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbyopponent({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbyopponent: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbyopponentParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYOPPONENT_DEF, params);
+export const nbaglStatsTeamdashboardbyopponent: SectionedWrapper<NbaglStatsTeamdashboardbyopponentTables | Row[], NbaglStatsTeamdashboardbyopponentTables, NbaglStatsTeamdashboardbyopponentParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYOPPONENT_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbyopponent} (py/R parity). */
 export const nbagl_stats_teamdashboardbyopponent = nbaglStatsTeamdashboardbyopponent;
 
@@ -8368,11 +8728,11 @@ const TEAMDASHBOARDBYSHOOTINGSPLITS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Shot5FTTeamDashboard`, `Shot8FTTeamDashboard`, `ShotAreaTeamDashboard`, `AssitedShotTeamDashboard`, `ShotTypeTeamDashboard`, `AssistedBy` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbyshootingsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Shot5FTTeamDashboard`, `Shot8FTTeamDashboard`, `ShotAreaTeamDashboard`, `AssitedShotTeamDashboard`, `ShotTypeTeamDashboard`, `AssistedBy`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbyshootingsplits({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbyshootingsplits: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbyshootingsplitsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYSHOOTINGSPLITS_DEF, params);
+export const nbaglStatsTeamdashboardbyshootingsplits: SectionedWrapper<NbaglStatsTeamdashboardbyshootingsplitsTables | Row[], NbaglStatsTeamdashboardbyshootingsplitsTables, NbaglStatsTeamdashboardbyshootingsplitsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYSHOOTINGSPLITS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbyshootingsplits} (py/R parity). */
 export const nbagl_stats_teamdashboardbyshootingsplits = nbaglStatsTeamdashboardbyshootingsplits;
 
@@ -8536,11 +8896,11 @@ const TEAMDASHBOARDBYTEAMPERFORMANCE_DEF: WrapperDef = {
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ScoreDifferentialTeamDashboard`, `PointsScoredTeamDashboard`, `PontsAgainstTeamDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbyteamperformanceTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ScoreDifferentialTeamDashboard`, `PointsScoredTeamDashboard`, `PontsAgainstTeamDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbyteamperformance({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbyteamperformance: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbyteamperformanceParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYTEAMPERFORMANCE_DEF, params);
+export const nbaglStatsTeamdashboardbyteamperformance: SectionedWrapper<NbaglStatsTeamdashboardbyteamperformanceTables | Row[], NbaglStatsTeamdashboardbyteamperformanceTables, NbaglStatsTeamdashboardbyteamperformanceParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYTEAMPERFORMANCE_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbyteamperformance} (py/R parity). */
 export const nbagl_stats_teamdashboardbyteamperformance = nbaglStatsTeamdashboardbyteamperformance;
 
@@ -8704,11 +9064,11 @@ const TEAMDASHBOARDBYYEAROVERYEAR_DEF: WrapperDef = {
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ByYearTeamDashboard` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashboardbyyearoveryearTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ByYearTeamDashboard`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashboardbyyearoveryear({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashboardbyyearoveryear: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashboardbyyearoveryearParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYYEAROVERYEAR_DEF, params);
+export const nbaglStatsTeamdashboardbyyearoveryear: SectionedWrapper<NbaglStatsTeamdashboardbyyearoveryearTables | Row[], NbaglStatsTeamdashboardbyyearoveryearTables, NbaglStatsTeamdashboardbyyearoveryearParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHBOARDBYYEAROVERYEAR_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashboardbyyearoveryear} (py/R parity). */
 export const nbagl_stats_teamdashboardbyyearoveryear = nbaglStatsTeamdashboardbyyearoveryear;
 
@@ -8884,11 +9244,11 @@ const TEAMDASHLINEUPS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `Lineups` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdashlineupsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `Lineups`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdashlineups({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdashlineups: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdashlineupsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHLINEUPS_DEF, params);
+export const nbaglStatsTeamdashlineups: SectionedWrapper<NbaglStatsTeamdashlineupsTables | Row[], NbaglStatsTeamdashlineupsTables, NbaglStatsTeamdashlineupsParams> = (params: WrapperParams = {}) => callFlat(TEAMDASHLINEUPS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdashlineups} (py/R parity). */
 export const nbagl_stats_teamdashlineups = nbaglStatsTeamdashlineups;
 
@@ -8919,11 +9279,11 @@ const TEAMDETAILS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `TeamBackground`, `TeamHistory`, `TeamSocialSites`, `TeamAwardsChampionships`, `TeamAwardsConf`, `TeamAwardsDiv`, `TeamHof`, `TeamRetired`, `TeamAwardsCommCup` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamdetailsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `TeamBackground`, `TeamHistory`, `TeamSocialSites`, `TeamAwardsChampionships`, `TeamAwardsConf`, `TeamAwardsDiv`, `TeamHof`, `TeamRetired`, `TeamAwardsCommCup`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamdetails({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamdetails: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamdetailsParams> = (params: WrapperParams = {}) => callFlat(TEAMDETAILS_DEF, params);
+export const nbaglStatsTeamdetails: SectionedWrapper<NbaglStatsTeamdetailsTables | Row[], NbaglStatsTeamdetailsTables, NbaglStatsTeamdetailsParams> = (params: WrapperParams = {}) => callFlat(TEAMDETAILS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamdetails} (py/R parity). */
 export const nbagl_stats_teamdetails = nbaglStatsTeamdetails;
 
@@ -8967,11 +9327,11 @@ const TEAMESTIMATEDMETRICS_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season type, a label: `Regular Season`, `Pre Season` or `Playoffs` (each endpoint takes a subset; the G League has no `All Star` rows). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in May; default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamestimatedmetricsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamestimatedmetrics({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamestimatedmetrics: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamestimatedmetricsParams> = (params: WrapperParams = {}) => callFlat(TEAMESTIMATEDMETRICS_DEF, params);
+export const nbaglStatsTeamestimatedmetrics: SectionedWrapper<NbaglStatsTeamestimatedmetricsRow[] | ParsedTables, {}, NbaglStatsTeamestimatedmetricsParams> = (params: WrapperParams = {}) => callFlat(TEAMESTIMATEDMETRICS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamestimatedmetrics} (py/R parity). */
 export const nbagl_stats_teamestimatedmetrics = nbaglStatsTeamestimatedmetrics;
 
@@ -9033,11 +9393,11 @@ const TEAMGAMELOG_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamgamelogRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamgamelog({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamgamelog: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamgamelogParams> = (params: WrapperParams = {}) => callFlat(TEAMGAMELOG_DEF, params);
+export const nbaglStatsTeamgamelog: SectionedWrapper<NbaglStatsTeamgamelogRow[] | ParsedTables, {}, NbaglStatsTeamgamelogParams> = (params: WrapperParams = {}) => callFlat(TEAMGAMELOG_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamgamelog} (py/R parity). */
 export const nbagl_stats_teamgamelog = nbaglStatsTeamgamelog;
 
@@ -9189,11 +9549,11 @@ const TEAMGAMELOGS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamgamelogsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamgamelogs({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamgamelogs: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamgamelogsParams> = (params: WrapperParams = {}) => callFlat(TEAMGAMELOGS_DEF, params);
+export const nbaglStatsTeamgamelogs: SectionedWrapper<NbaglStatsTeamgamelogsRow[] | ParsedTables, {}, NbaglStatsTeamgamelogsParams> = (params: WrapperParams = {}) => callFlat(TEAMGAMELOGS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamgamelogs} (py/R parity). */
 export const nbagl_stats_teamgamelogs = nbaglStatsTeamgamelogs;
 
@@ -9243,11 +9603,11 @@ const TEAMINFOCOMMON_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `TeamInfoCommon`, `TeamSeasonRanks`, `AvailableSeasons` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeaminfocommonTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `TeamInfoCommon`, `TeamSeasonRanks`, `AvailableSeasons`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeaminfocommon({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeaminfocommon: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeaminfocommonParams> = (params: WrapperParams = {}) => callFlat(TEAMINFOCOMMON_DEF, params);
+export const nbaglStatsTeaminfocommon: SectionedWrapper<NbaglStatsTeaminfocommonTables | Row[], NbaglStatsTeaminfocommonTables, NbaglStatsTeaminfocommonParams> = (params: WrapperParams = {}) => callFlat(TEAMINFOCOMMON_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeaminfocommon} (py/R parity). */
 export const nbagl_stats_teaminfocommon = nbaglStatsTeaminfocommon;
 
@@ -9411,11 +9771,11 @@ const TEAMPLAYERDASHBOARD_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `TeamOverall`, `PlayersSeasonTotals` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamplayerdashboardTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `TeamOverall`, `PlayersSeasonTotals`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamplayerdashboard({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamplayerdashboard: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamplayerdashboardParams> = (params: WrapperParams = {}) => callFlat(TEAMPLAYERDASHBOARD_DEF, params);
+export const nbaglStatsTeamplayerdashboard: SectionedWrapper<NbaglStatsTeamplayerdashboardTables | Row[], NbaglStatsTeamplayerdashboardTables, NbaglStatsTeamplayerdashboardParams> = (params: WrapperParams = {}) => callFlat(TEAMPLAYERDASHBOARD_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamplayerdashboard} (py/R parity). */
 export const nbagl_stats_teamplayerdashboard = nbaglStatsTeamplayerdashboard;
 
@@ -9567,11 +9927,11 @@ const TEAMPLAYERONOFFDETAILS_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamPlayerOnOffDetails`, `PlayersOnCourtTeamPlayerOnOffDetails`, `PlayersOffCourtTeamPlayerOnOffDetails` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamplayeronoffdetailsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamPlayerOnOffDetails`, `PlayersOnCourtTeamPlayerOnOffDetails`, `PlayersOffCourtTeamPlayerOnOffDetails`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamplayeronoffdetails({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamplayeronoffdetails: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamplayeronoffdetailsParams> = (params: WrapperParams = {}) => callFlat(TEAMPLAYERONOFFDETAILS_DEF, params);
+export const nbaglStatsTeamplayeronoffdetails: SectionedWrapper<NbaglStatsTeamplayeronoffdetailsTables | Row[], NbaglStatsTeamplayeronoffdetailsTables, NbaglStatsTeamplayeronoffdetailsParams> = (params: WrapperParams = {}) => callFlat(TEAMPLAYERONOFFDETAILS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamplayeronoffdetails} (py/R parity). */
 export const nbagl_stats_teamplayeronoffdetails = nbaglStatsTeamplayeronoffdetails;
 
@@ -9723,11 +10083,11 @@ const TEAMPLAYERONOFFSUMMARY_DEF: WrapperDef = {
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamPlayerOnOffSummary`, `PlayersOnCourtTeamPlayerOnOffSummary`, `PlayersOffCourtTeamPlayerOnOffSummary` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamplayeronoffsummaryTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamPlayerOnOffSummary`, `PlayersOnCourtTeamPlayerOnOffSummary`, `PlayersOffCourtTeamPlayerOnOffSummary`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamplayeronoffsummary({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamplayeronoffsummary: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamplayeronoffsummaryParams> = (params: WrapperParams = {}) => callFlat(TEAMPLAYERONOFFSUMMARY_DEF, params);
+export const nbaglStatsTeamplayeronoffsummary: SectionedWrapper<NbaglStatsTeamplayeronoffsummaryTables | Row[], NbaglStatsTeamplayeronoffsummaryTables, NbaglStatsTeamplayeronoffsummaryParams> = (params: WrapperParams = {}) => callFlat(TEAMPLAYERONOFFSUMMARY_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamplayeronoffsummary} (py/R parity). */
 export const nbagl_stats_teamplayeronoffsummary = nbaglStatsTeamplayeronoffsummary;
 
@@ -9891,11 +10251,11 @@ const TEAMVSPLAYER_DEF: WrapperDef = {
  * @param params.vs_player_id - `number | string` — the `VsPlayerID` query parameter; default `1631457`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `vsPlayerOverall`, `OnOffCourt`, `ShotDistanceOverall`, `ShotDistanceOnCourt`, `ShotDistanceOffCourt`, `ShotAreaOverall`, `ShotAreaOnCourt`, `ShotAreaOffCourt` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamvsplayerTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `vsPlayerOverall`, `OnOffCourt`, `ShotDistanceOverall`, `ShotDistanceOnCourt`, `ShotDistanceOffCourt`, `ShotAreaOverall`, `ShotAreaOnCourt`, `ShotAreaOffCourt`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamvsplayer({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamvsplayer: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamvsplayerParams> = (params: WrapperParams = {}) => callFlat(TEAMVSPLAYER_DEF, params);
+export const nbaglStatsTeamvsplayer: SectionedWrapper<NbaglStatsTeamvsplayerTables | Row[], NbaglStatsTeamvsplayerTables, NbaglStatsTeamvsplayerParams> = (params: WrapperParams = {}) => callFlat(TEAMVSPLAYER_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamvsplayer} (py/R parity). */
 export const nbagl_stats_teamvsplayer = nbaglStatsTeamvsplayer;
 
@@ -9944,10 +10304,10 @@ const TEAMYEARBYYEARSTATS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1612709914`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NbaglStatsTeamyearbyyearstatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nbagl.nbaglStatsTeamyearbyyearstats({});
  * @see https://js.sportsdataverse.org/docs/nbagl/reference/native#native-api--nba-g-league-stats-api-statsnbacom
  */
-export const nbaglStatsTeamyearbyyearstats: SectionedWrapper<Row[] | ParsedTables, {}, NbaglStatsTeamyearbyyearstatsParams> = (params: WrapperParams = {}) => callFlat(TEAMYEARBYYEARSTATS_DEF, params);
+export const nbaglStatsTeamyearbyyearstats: SectionedWrapper<NbaglStatsTeamyearbyyearstatsRow[] | ParsedTables, {}, NbaglStatsTeamyearbyyearstatsParams> = (params: WrapperParams = {}) => callFlat(TEAMYEARBYYEARSTATS_DEF, params);
 /** snake_case alias of {@link nbaglStatsTeamyearbyyearstats} (py/R parity). */
 export const nbagl_stats_teamyearbyyearstats = nbaglStatsTeamyearbyyearstats;

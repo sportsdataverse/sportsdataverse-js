@@ -169,10 +169,28 @@
       "source": "genius_livestats",
       "sport": "basketball"
     },
+    "genius_comps": {
+      "parsers": "basketball.genius.genius_parsers",
+      "wrappers": "basketball.genius.genius_competitions_runtime",
+      "namespace": "genius",
+      "label": "Genius Sports LiveStats",
+      "home": "https://fibalivestats.dcd.shared.geniussports.com",
+      "source": "genius_livestats",
+      "sport": "basketball"
+    },
     "atrium": {
       "parsers": "basketball.atrium.atrium_parsers",
       "runtime": "basketball.atrium.atrium_runtime",
       "wrappers": "basketball.atrium.atrium",
+      "namespace": "atrium",
+      "label": "Sportradar Atrium embed API",
+      "home": "https://embed-api.eui.connect.sportradar.com",
+      "source": "atrium_embed",
+      "sport": "basketball"
+    },
+    "atrium_comps": {
+      "parsers": "basketball.atrium.atrium_parsers",
+      "wrappers": "basketball.atrium.atrium_competitions_runtime",
       "namespace": "atrium",
       "label": "Sportradar Atrium embed API",
       "home": "https://embed-api.eui.connect.sportradar.com",
@@ -193,6 +211,18 @@
       "parsers": "basketball.fiba_hub.fiba_gamepage_parsers",
       "runtime": "basketball.fiba_hub.fiba_runtime",
       "wrappers": "basketball.fiba_hub.fiba_gamepage",
+      "namespace": "fiba",
+      "label": "FIBA digital API and game pages",
+      "home": "https://www.fiba.basketball",
+      "source": "fiba",
+      "sport": "basketball"
+    },
+    "fiba_comps": {
+      "parsers": [
+        "basketball.fiba_hub.fiba_gdap_parsers",
+        "basketball.fiba_hub.fiba_gamepage_parsers"
+      ],
+      "wrappers": "basketball.fiba_hub.fiba_competitions_runtime",
       "namespace": "fiba",
       "label": "FIBA digital API and game pages",
       "home": "https://www.fiba.basketball",

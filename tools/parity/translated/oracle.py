@@ -9,6 +9,8 @@ answers was broken (``altered``). test/translated.test.js runs the TypeScript on
 
 ``--find`` tries the captures of sportsdataverse-py/tests/fixtures and the answers ``record.py`` kept, one request
 at a time, until the function returns rows. ``--only a,b`` limits it to those endpoints.
+
+``--live <file> fiba_comps genius_comps atrium_comps`` asks the providers themselves (see ``live.py``).
 """
 
 from __future__ import annotations
@@ -36,6 +38,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 JS = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(JS / "tools")]
+import live  # noqa: E402
 import wire  # noqa: E402
 from sdv_py_pin import pinned_checkout, vendor_pin  # noqa: E402
 
@@ -93,7 +96,7 @@ class Net:
     def __init__(self, answers):
         self.answers, self.log, self.count = answers, [], {}
 
-    def send(self, method, url, headers, body):
+    def send(self, method, url, headers, body, follow=True):
         if isinstance(body, bytes):
             body = body.decode("latin-1")
         if urlsplit(url).path == "/identity/v3/token":  # api.nfl.com's sign-in: this package has its own, so it is not recorded
@@ -102,6 +105,8 @@ class Net:
         key = json.dumps([method, url, body])
         n = self.count[key] = self.count.get(key, -1) + 1
         got = self.answers.get(key)
+        if got is None and LIVE:
+            got = [LIVE(key, method, url, headers, body, follow)]
         if got is None:
             raise Unanswered(key, method, url, body)
         got = got[min(n, len(got) - 1)]
@@ -111,7 +116,7 @@ class Net:
         return got
 
 
-NET = Net({})
+NET, LIVE = Net({}), None
 
 
 def response(url, got, request=None):
@@ -120,6 +125,8 @@ def response(url, got, request=None):
     r._content = got["body"].encode("latin-1")
     if got.get("ctype"):
         r.headers["Content-Type"] = got["ctype"]
+    if got.get("location"):
+        r.headers["Location"] = got["location"]
     r.encoding = requests.utils.get_encoding_from_headers(r.headers)
     return r
 
@@ -134,9 +141,9 @@ class CurlSession:
     def __init__(self, **_):
         self.headers, self.cookies = {}, requests.cookies.RequestsCookieJar()
 
-    def request(self, method, url, params=None, data=None, json=None, headers=None, **_):
+    def request(self, method, url, params=None, data=None, json=None, headers=None, allow_redirects=True, **_):
         p = requests.Request(method, url, params=params, headers=headers, data=data, json=json).prepare()
-        return response(p.url, NET.send(method, p.url, headers, p.body))
+        return response(p.url, NET.send(method, p.url, headers, p.body, allow_redirects))
 
     def get(self, url, **kwargs):
         return self.request("GET", url, **kwargs)
@@ -238,12 +245,50 @@ def record(ep, fn, args, answers):
 
 
 def endpoints(family, root):
-    spec = yaml.safe_load((root / f"tools/codegen/endpoints/{family}.yaml").read_text(encoding="utf-8"))
+    # The competition names are minted at run time in Python, so their endpoint file is this package's own.
+    spec = yaml.safe_load(((JS if family.endswith("_comps") else root) / f"tools/codegen/endpoints/{family}.yaml").read_text(encoding="utf-8"))
     wrappers = importlib.import_module("sportsdataverse." + FAMILIES[family]["wrappers"])
-    parsers = importlib.import_module("sportsdataverse." + FAMILIES[family]["parsers"])
+    several = FAMILIES[family]["parsers"]
+    parsers = {}
+    for name in [several] if isinstance(several, str) else several:
+        parsers.update(vars(importlib.import_module("sportsdataverse." + name)))
     for ep in spec["endpoints"]:
-        named = [n for n in wrappers.__all__ if n.endswith("_" + ep["short"])]
-        yield {**ep, "parse": getattr(parsers, ep["parser"])}, getattr(wrappers, min(named, key=len))
+        named = [ep["public_name"]] if family.endswith("_comps") else [n for n in wrappers.__all__ if n.endswith("_" + ep["short"])]
+        yield {**ep, "parse": parsers[ep["parser"]]}, getattr(wrappers, min(named, key=len))
+
+
+def shared(records):
+    """The records with every long body and value that several of them hold written once."""
+    kept, seen = [], {}
+
+    def once(value):
+        text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        if len(text) < 500:
+            return value
+        if text not in seen:
+            seen[text] = len(kept)
+            kept.append(value)
+        return {"__at__": seen[text]}
+
+    for r in records:
+        r["raw"] = once(r["raw"])
+        for x in r["log"]:
+            x["res"] = {**x["res"], "body": once(x["res"]["body"])}
+        for a in r["altered"]:
+            if "raw" in a["out"]:
+                a["out"]["raw"] = once(a["out"]["raw"])
+    return {"kept": kept, "records": records}
+
+
+def unshared(data):
+    if isinstance(data, list):
+        return data
+    whole = lambda v: data["kept"][v["__at__"]] if isinstance(v, dict) and v.keys() == {"__at__"} else v  # noqa: E731
+    for r in data["records"]:
+        r["raw"] = whole(r["raw"])
+        for x in r["log"]:
+            x["res"] = {**x["res"], "body": whole(x["res"]["body"])}
+    return data["records"]
 
 
 # ------------------------------------------------------------------ looking for answers
@@ -345,12 +390,37 @@ class Finder:
         return fallback
 
 
+def asked_now(family, eps, path):
+    """The records of a family on answers its provider gives now (or gave when ``path`` was written)."""
+    global LIVE
+    LIVE = keep = live.Live(path)
+    out, missing = [], []
+    try:
+        chosen = live.run(family, list(eps), clean_call, copied)
+        calls = [(ep, fn, args, *clean_call(functools.partial(fn, **args, return_parsed=False), {})) for ep, fn, args in chosen]
+    finally:
+        LIVE = None
+        keep.save()
+    for ep, fn, args, kind, got, log in calls:
+        if kind != "ok":
+            missing.append(f"{fn.__name__} {args}: {type(got).__name__}: {got}"[:260])
+            continue
+        answers = {}
+        for x in log:
+            answers.setdefault(json.dumps([x["method"], x["url"], x["body"]]), []).append(x["res"])
+        out.append(record(ep, fn, args, answers))
+    empty = [r["fn"] for r in out if not (r["parsed"].get("n") or any(f["n"] for f in r["parsed"].get("frames", {}).values()))]
+    print(f"{family}: {len(out)}; no rows: {' '.join(empty)}\nrefused:\n" + "\n".join(missing), flush=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--find", nargs="*", default=None)
     ap.add_argument("--answers", nargs="*", default=[])
     ap.add_argument("--only", default="")
     ap.add_argument("--seconds", type=float, default=20)
+    ap.add_argument("--live", default="")
     ap.add_argument("families", nargs="*")
     opt = ap.parse_args()
     _, root = pinned_checkout(vendor_pin())
@@ -359,7 +429,11 @@ def main():
     recorded = [r for f in opt.answers for r in json.load(gzip.open(f, "rt"))]
     for family in (opt.find or opt.families or FAMILIES):
         path = OUT / f"{family}.json.gz"
-        have = {r["fn"]: r for r in json.loads(gzip.decompress(path.read_bytes()))} if path.exists() else {}
+        if opt.live:
+            made = asked_now(family, endpoints(family, root), opt.live)
+            path.write_bytes(gzip.compress(json.dumps(shared(made), ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+            continue
+        have = {r["fn"]: r for r in unshared(json.loads(gzip.decompress(path.read_bytes())))} if path.exists() else {}
         finder = Finder(family, root, recorded, opt.seconds) if opt.find is not None else None
         out, missing = [], []
         for ep, fn in endpoints(family, root):
@@ -373,7 +447,7 @@ def main():
                 out.append(made)
             else:
                 missing.append(fn.__name__)
-        data = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode()
+        data = json.dumps(shared(out) if family.endswith("_comps") else out, ensure_ascii=False, separators=(",", ":")).encode()
         path.write_bytes(gzip.compress(data, 9, mtime=0))
         print(f"{family}: {len(out)}" + (f", no answer for {' '.join(missing)}" if missing else ""), flush=True)
 

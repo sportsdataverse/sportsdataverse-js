@@ -52,8 +52,10 @@ def pytest_configure(config) -> None:
     from sportsdataverse import _codegen_runtime, dl_utils
 
     for family in MODULES["families"].values():
-        for part in ("runtime", "wrappers", "parsers"):
-            importlib.import_module("sportsdataverse." + family[part])
+        parsers = family["parsers"]
+        for name in (family.get("runtime"), family["wrappers"], *([parsers] if isinstance(parsers, str) else parsers)):
+            if name:
+                importlib.import_module("sportsdataverse." + name)
 
     def reading(f):
         @functools.wraps(f)

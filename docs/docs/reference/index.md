@@ -28,7 +28,7 @@ Every league below exposes the same generated `espn<League><Endpoint>` surface (
 
 Every endpoint also accepts `{ parsed: true }` to return tidy rows instead of raw JSON — see [**ESPN parsed returns**](./espn-parsed-returns) for the column reference (148 endpoints across 43 parsers).
 
-Some leagues additionally ship **native (non-ESPN) API** wrappers — NBA Stats API (stats.nba.com) (`nba`), WNBA Stats API (stats.wnba.com) (`wnba`), NBA G League Stats API (stats.nba.com) (`nbagl`), NBL Rosetta proxy (NBL, WNBL, NBL1) (`nbl`), FIBA digital API and game pages + FIBA digital API and game pages (`fiba`), KenPom (`mbb`), NFL.com Shield API + PFF Developer API + NFL Pro (Next Gen Stats) + Sleeper fantasy API + NFL.com Shield API (`nfl`), MLB Stats API + Baseball Savant / Statcast (`mlb`), NHL api-web (game feed) + NHL EDGE (player tracking) + NHL Stats REST + NHL Records (`nhl`), UEFA + FIFA + OpenLigaDB + Football-Data.co.uk (`soccer`), MLS web API (`mls`), NWSL (StatsPerform SDP) (`nwsl`), Cricsheet (`cricket`), Premier Lacrosse League stats API + National Lacrosse League stats feed (`lacrosse`), PGA TOUR GraphQL API + LPGA and Epson Tour site data + DP World Tour page data + World Amateur Golf Ranking + Ladies European Tour (`golf`), WTA API (`tennis`), NASCAR results files + IndyCar results + MotoGP results API (`racing`), UFC event statistics files (`mma`), World Rugby API v3 (`rugby`), NRL.com page data (`rugby_league`), AFL API v2 + Squiggle API (`australian_football`), FIVB VIS web service + League One Volleyball site + Major League Volleyball site API (`volleyball`). They're listed in the **Native API** sections of each league page; the `native` column below counts them. The [Sources & coverage](/docs/sources) page lists every upstream source with its auth, ownership and parity.
+Some leagues additionally ship **native (non-ESPN) API** wrappers — NBA Stats API (stats.nba.com) (`nba`), WNBA Stats API (stats.wnba.com) (`wnba`), NBA G League Stats API (stats.nba.com) (`nbagl`), NBL Rosetta proxy (NBL, WNBL, NBL1) (`nbl`), FIBA digital API and game pages + FIBA digital API and game pages + FIBA digital API and game pages (`fiba`), KenPom (`mbb`), NFL.com Shield API + PFF Developer API + NFL Pro (Next Gen Stats) + Sleeper fantasy API + NFL.com Shield API (`nfl`), MLB Stats API + Baseball Savant / Statcast (`mlb`), NHL api-web (game feed) + NHL EDGE (player tracking) + NHL Stats REST + NHL Records (`nhl`), UEFA + FIFA + OpenLigaDB + Football-Data.co.uk (`soccer`), MLS web API (`mls`), NWSL (StatsPerform SDP) (`nwsl`), Cricsheet (`cricket`), Premier Lacrosse League stats API + National Lacrosse League stats feed (`lacrosse`), PGA TOUR GraphQL API + LPGA and Epson Tour site data + DP World Tour page data + World Amateur Golf Ranking + Ladies European Tour (`golf`), WTA API (`tennis`), NASCAR results files + IndyCar results + MotoGP results API (`racing`), UFC event statistics files (`mma`), World Rugby API v3 (`rugby`), NRL.com page data (`rugby_league`), AFL API v2 + Squiggle API (`australian_football`), FIVB VIS web service + League One Volleyball site + Major League Volleyball site API (`volleyball`). They're listed in the **Native API** sections of each league page; the `native` column below counts them. The [Sources & coverage](/docs/sources) page lists every upstream source with its auth, ownership and parity.
 
 | League | sport | ESPN slug | scopes | wrappers | native |
 |---|---|---|---|---:|---:|
@@ -36,7 +36,7 @@ Some leagues additionally ship **native (non-ESPN) API** wrappers — NBA Stats 
 | [wnba](../wnba/) | `basketball` | `wnba` | universal | 118 | 113 |
 | [nbagl](../nbagl/) | `basketball` | `nba-development` | universal | 114 | 94 |
 | [nbl](../nbl/) | `basketball` | `nbl` | universal | 114 | 22 |
-| [fiba](../fiba/) | `basketball` | `fiba` | universal | 114 | 37 |
+| [fiba](../fiba/) | `basketball` | `fiba` | universal | 114 | 173 |
 | [olympics_mbk](../olympics_mbk/) | `basketball` | `mens-olympics-basketball` | universal | 114 | — |
 | [olympics_wbk](../olympics_wbk/) | `basketball` | `womens-olympics-basketball` | universal | 114 | — |
 | [nbasl_lv](../nbasl_lv/) | `basketball` | `nba-summer-las-vegas` | universal | 114 | — |
@@ -108,8 +108,8 @@ Native providers that aren't a single ESPN league — each gets its own `sdv.<na
 | [thesportsdb](./thesportsdb) | *cross-sport* | TheSportsDB | 12 |
 | [espn_content](./espn_content) | *cross-sport* | ESPN content API | 3 |
 | [euroleague](./euroleague) | Basketball | EuroLeague Competition Engine | 15 |
-| [genius](./genius) | Basketball | Genius Sports LiveStats | 11 |
-| [atrium](./atrium) | Basketball | Sportradar Atrium embed API | 22 |
+| [genius](./genius) | Basketball | Genius Sports LiveStats, Genius Sports LiveStats | 89 |
+| [atrium](./atrium) | Basketball | Sportradar Atrium embed API, Sportradar Atrium embed API | 62 |
 | [feb](./feb) | Basketball | Spanish FEB LiveStats + baloncestoenvivo | 11 |
 | [laliganacional](./laliganacional) | Basketball | Liga Nacional and Liga Femenina (Argentina) | 11 |
 | [cibacopa](./cibacopa) | Basketball | CIBACOPA (Mexico, Pacific coast) | 4 |

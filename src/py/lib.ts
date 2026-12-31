@@ -23,6 +23,7 @@ class JSONDecodeError extends ValueError {
 }
 const NUM = /-?(?:0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/y;
 const CHUNK = /[^"\\\u0000-\u001f]*/y;
+const WORDS: [string, unknown][] = [['null', null], ['true', true], ['false', false], ['NaN', NaN], ['Infinity', Infinity], ['-Infinity', -Infinity]];
 const ESCAPES: Record<string, string> = { '"': '"', '\\': '\\', '/': '/', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t' };
 /** An object whose keys JavaScript would reorder (or that repeats a key) becomes a `PyDict`. */
 const ORDERLY = /^(?:0|[1-9]\d{0,9})$/;
@@ -35,7 +36,7 @@ class Reader {
     this.at = at;
   }
   skip(): void {
-    while (this.at < this.s.length && ' \t\n\r'.includes(this.s[this.at])) this.at++;
+    for (let c = this.s.charCodeAt(this.at); c === 32 || c === 10 || c === 13 || c === 9; c = this.s.charCodeAt(this.at)) this.at++;
   }
   fail(m: string, at = this.at): never {
     throw new JSONDecodeError(m, this.s, at);
@@ -98,11 +99,12 @@ class Reader {
         this.at++;
       }
     }
-    for (const [w, v] of [['null', null], ['true', true], ['false', false], ['NaN', NaN], ['Infinity', Infinity], ['-Infinity', -Infinity]] as [string, unknown][])
-      if (s.startsWith(w, this.at)) {
-        this.at += w.length;
-        return v;
-      }
+    if (c > '9' || c === '-')
+      for (const [w, v] of WORDS)
+        if (s.startsWith(w, this.at)) {
+          this.at += w.length;
+          return v;
+        }
     NUM.lastIndex = this.at;
     const n = NUM.exec(s);
     if (!n) this.fail('Expecting value');

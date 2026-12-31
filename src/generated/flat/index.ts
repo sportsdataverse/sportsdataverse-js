@@ -10,6 +10,7 @@ import * as acbFlat from "./acb.js";
 import * as aflFlat from "./afl.js";
 import * as asaFlat from "./asa.js";
 import * as atriumFlat from "./atrium.js";
+import * as atriumCompsFlat from "./atrium_comps.js";
 import * as auslFlat from "./ausl.js";
 import * as bartWbbFlat from "./bart_wbb.js";
 import * as bleagueFlat from "./bleague.js";
@@ -30,6 +31,7 @@ import * as espnFantasyFlat from "./espn_fantasy.js";
 import * as euroleagueFlat from "./euroleague.js";
 import * as f1Flat from "./f1.js";
 import * as febFlat from "./feb.js";
+import * as fibaCompsFlat from "./fiba_comps.js";
 import * as fibaGamepageFlat from "./fiba_gamepage.js";
 import * as fibaGdapFlat from "./fiba_gdap.js";
 import * as fifaFlat from "./fifa.js";
@@ -38,6 +40,7 @@ import * as fleaflickerFlat from "./fleaflicker.js";
 import * as footballDataFlat from "./football_data.js";
 import * as foxFlat from "./fox.js";
 import * as geniusFlat from "./genius.js";
+import * as geniusCompsFlat from "./genius_comps.js";
 import * as haFlat from "./ha.js";
 import * as hockeytechFlat from "./hockeytech.js";
 import * as hunbasketFlat from "./hunbasket.js";
@@ -135,6 +138,7 @@ export const WRITTEN_FLAT: Record<string, Record<string, WrapperFn>> = {
   afl: aflFlat,
   asa: asaFlat,
   atrium: atriumFlat,
+  atrium_comps: atriumCompsFlat,
   ausl: auslFlat,
   bart_wbb: bartWbbFlat,
   bleague: bleagueFlat,
@@ -155,6 +159,7 @@ export const WRITTEN_FLAT: Record<string, Record<string, WrapperFn>> = {
   euroleague: euroleagueFlat,
   f1: f1Flat,
   feb: febFlat,
+  fiba_comps: fibaCompsFlat,
   fiba_gamepage: fibaGamepageFlat,
   fiba_gdap: fibaGdapFlat,
   fifa: fifaFlat,
@@ -163,6 +168,7 @@ export const WRITTEN_FLAT: Record<string, Record<string, WrapperFn>> = {
   football_data: footballDataFlat,
   fox: foxFlat,
   genius: geniusFlat,
+  genius_comps: geniusCompsFlat,
   ha: haFlat,
   hockeytech: hockeytechFlat,
   hunbasket: hunbasketFlat,

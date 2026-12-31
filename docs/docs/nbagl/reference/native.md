@@ -321,7 +321,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `ft_pct_rank` | integer | All-time league rank of the player's career free throw percentage on the leaders grid (1 = highest). |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsAlltimeleadersgridsTables`, `NbaglStatsAlltimeleadersgridsGPLeadersRow`, `NbaglStatsAlltimeleadersgridsPTSLeadersRow`, `NbaglStatsAlltimeleadersgridsASTLeadersRow`, `NbaglStatsAlltimeleadersgridsSTLLeadersRow`, `NbaglStatsAlltimeleadersgridsOREBLeadersRow`, `NbaglStatsAlltimeleadersgridsDREBLeadersRow`, `NbaglStatsAlltimeleadersgridsREBLeadersRow`, `NbaglStatsAlltimeleadersgridsBLKLeadersRow`, `NbaglStatsAlltimeleadersgridsFGMLeadersRow`, `NbaglStatsAlltimeleadersgridsFGALeadersRow`, `NbaglStatsAlltimeleadersgridsFGPCTLeadersRow`, `NbaglStatsAlltimeleadersgridsTOVLeadersRow`, `NbaglStatsAlltimeleadersgridsFG3MLeadersRow`, `NbaglStatsAlltimeleadersgridsFG3ALeadersRow`, `NbaglStatsAlltimeleadersgridsFG3PCTLeadersRow`, `NbaglStatsAlltimeleadersgridsPFLeadersRow`, `NbaglStatsAlltimeleadersgridsFTMLeadersRow`, `NbaglStatsAlltimeleadersgridsFTALeadersRow`, `NbaglStatsAlltimeleadersgridsFTPCTLeadersRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_assistleaders` / `nbaglStatsAssistleaders`
 
@@ -337,7 +337,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_position` | character | Player's position abbreviation as stats.nba.com lists it (e.g. 'G', 'F-G', 'C'). |
 | `ast` | numeric | Assists. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsAssistleadersRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_assisttracker` / `nbaglStatsAssisttracker`
 
@@ -345,7 +345,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `assists` | numeric | Total assists. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsAssisttrackerRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoreadvancedv2` / `nbaglStatsBoxscoreadvancedv2`
 
@@ -422,7 +422,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `poss` | integer | Poss. |
 | `pie` | numeric | Player Impact Estimate (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoreadvancedv2Tables`, `NbaglStatsBoxscoreadvancedv2PlayerStatsRow`, `NbaglStatsBoxscoreadvancedv2TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoreadvancedv3` / `nbaglStatsBoxscoreadvancedv3`
 
@@ -509,7 +509,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `possessions` | numeric | Possessions used. |
 | `pie` | numeric | Player Impact Estimate (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoreadvancedv3Tables`, `NbaglStatsBoxscoreadvancedv3PlayerStatsRow`, `NbaglStatsBoxscoreadvancedv3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscorefourfactorsv2` / `nbaglStatsBoxscorefourfactorsv2`
 
@@ -557,7 +557,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `opp_tov_pct` | numeric | Opponent turnovers per 100 possessions while on the floor. |
 | `opp_oreb_pct` | numeric | Percentage of available offensive rebounds grabbed by the opponent while on the floor. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscorefourfactorsv2Tables`, `NbaglStatsBoxscorefourfactorsv2SqlPlayersFourFactorsRow`, `NbaglStatsBoxscorefourfactorsv2SqlTeamsFourFactorsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscorefourfactorsv3` / `nbaglStatsBoxscorefourfactorsv3`
 
@@ -615,7 +615,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `opp_team_turnover_percentage` | numeric | Opponent turnovers forced per 100 possessions while on the floor. |
 | `opp_offensive_rebound_percentage` | numeric | Opponent's offensive rebound percentage while on the floor, as a decimal. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscorefourfactorsv3Tables`, `NbaglStatsBoxscorefourfactorsv3PlayerStatsRow`, `NbaglStatsBoxscorefourfactorsv3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscorehustlev2` / `nbaglStatsBoxscorehustlev2`
 
@@ -689,7 +689,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `box_out_player_rebounds` | integer | Rebounds the player secured directly off their own box-outs. |
 | `box_outs` | integer | Total box-outs recorded in the game (hustle stats tracking). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscorehustlev2Tables`, `NbaglStatsBoxscorehustlev2PlayerStatsRow`, `NbaglStatsBoxscorehustlev2TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscorematchupsv3` / `nbaglStatsBoxscorematchupsv3`
 
@@ -711,7 +711,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_tricode` | character | Three-letter team code used by NBA or WNBA Stats schedule and scoreboard feeds. |
 | `team_slug` | character | URL slug for teamslug used by NBA or WNBA Stats pages. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscorematchupsv3Tables`, `NbaglStatsBoxscorematchupsv3PlayerStatsRow`, `NbaglStatsBoxscorematchupsv3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoremiscv2` / `nbaglStatsBoxscoremiscv2`
 
@@ -767,7 +767,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pf` | integer | Personal fouls. |
 | `pfd` | integer | Personal fouls drawn. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoremiscv2Tables`, `NbaglStatsBoxscoremiscv2SqlPlayersMiscRow`, `NbaglStatsBoxscoremiscv2SqlTeamsMiscRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoremiscv3` / `nbaglStatsBoxscoremiscv3`
 
@@ -833,7 +833,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `fouls_personal` | integer | Personal fouls committed. |
 | `fouls_drawn` | integer | Personal fouls drawn. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoremiscv3Tables`, `NbaglStatsBoxscoremiscv3PlayerStatsRow`, `NbaglStatsBoxscoremiscv3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoreplayertrackv3` / `nbaglStatsBoxscoreplayertrackv3`
 
@@ -914,7 +914,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `defended_at_rim_field_goals_attempted` | integer | Shooting metric for defendedatrimfieldgoalsattempted in the requested NBA or WNBA Stats split. |
 | `defended_at_rim_field_goal_percentage` | numeric | Percentage or rate for defendedatrimfieldgoalpercentage in the requested NBA or WNBA Stats split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoreplayertrackv3Tables`, `NbaglStatsBoxscoreplayertrackv3PlayerStatsRow`, `NbaglStatsBoxscoreplayertrackv3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscorescoringv2` / `nbaglStatsBoxscorescoringv2`
 
@@ -976,7 +976,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pct_ast_fgm` | numeric | Share of all made field goals that were assisted. |
 | `pct_uast_fgm` | numeric | Share of all made field goals that were unassisted. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscorescoringv2Tables`, `NbaglStatsBoxscorescoringv2SqlPlayersScoringRow`, `NbaglStatsBoxscorescoringv2SqlTeamsScoringRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscorescoringv3` / `nbaglStatsBoxscorescoringv3`
 
@@ -1048,7 +1048,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `percentage_assisted_fgm` | numeric | Percentage of made field goals that were assisted, as a decimal. |
 | `percentage_unassisted_fgm` | numeric | Percentage of made field goals that were unassisted, as a decimal. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscorescoringv3Tables`, `NbaglStatsBoxscorescoringv3PlayerStatsRow`, `NbaglStatsBoxscorescoringv3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoresummaryv2` / `nbaglStatsBoxscoresummaryv2`
 
@@ -1192,7 +1192,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `hustle_status` | integer | Hustle status. |
 | `historical_status` | integer | Historical status. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoresummaryv2Tables`, `NbaglStatsBoxscoresummaryv2GameSummaryRow`, `NbaglStatsBoxscoresummaryv2OtherStatsRow`, `NbaglStatsBoxscoresummaryv2OfficialsRow`, `NbaglStatsBoxscoresummaryv2InactivePlayersRow`, `NbaglStatsBoxscoresummaryv2GameInfoRow`, `NbaglStatsBoxscoresummaryv2LineScoreRow`, `NbaglStatsBoxscoresummaryv2LastMeetingRow`, `NbaglStatsBoxscoresummaryv2SeasonSeriesRow`, `NbaglStatsBoxscoresummaryv2AvailableVideoRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoresummaryv3` / `nbaglStatsBoxscoresummaryv3`
 
@@ -1301,7 +1301,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `jersey_num` | character | Jersey number worn by the player. |
 | `assignment` | character | Assignment. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoresummaryv3Tables`, `NbaglStatsBoxscoresummaryv3PlayerStatsRow`, `NbaglStatsBoxscoresummaryv3TeamStatsRow`, `NbaglStatsBoxscoresummaryv3OfficialsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoretraditionalv2` / `nbaglStatsBoxscoretraditionalv2`
 
@@ -1401,7 +1401,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pf` | integer | Personal fouls. |
 | `pts` | integer | Points scored. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoretraditionalv2Tables`, `NbaglStatsBoxscoretraditionalv2PlayerStatsRow`, `NbaglStatsBoxscoretraditionalv2TeamStatsRow`, `NbaglStatsBoxscoretraditionalv2TeamStarterBenchStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoretraditionalv3` / `nbaglStatsBoxscoretraditionalv3`
 
@@ -1481,7 +1481,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `points` | integer | Points scored. |
 | `plus_minus_points` | numeric | Team point differential while the player was on the floor (plus-minus). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoretraditionalv3Tables`, `NbaglStatsBoxscoretraditionalv3PlayerStatsRow`, `NbaglStatsBoxscoretraditionalv3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoreusagev2` / `nbaglStatsBoxscoreusagev2`
 
@@ -1549,7 +1549,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pct_pfd` | numeric | Share of the team's personal fouls drawn accounted for while on the floor. |
 | `pct_pts` | numeric | Share of the team's points accounted for while on the floor. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoreusagev2Tables`, `NbaglStatsBoxscoreusagev2SqlPlayersUsageRow`, `NbaglStatsBoxscoreusagev2SqlTeamsUsageRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_boxscoreusagev3` / `nbaglStatsBoxscoreusagev3`
 
@@ -1627,7 +1627,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `percentage_personal_fouls_drawn` | numeric | Share of the team's personal fouls drawn accounted for by the player while on the floor, as a decimal. |
 | `percentage_points` | numeric | Share of the team's points accounted for by the player while on the floor, as a decimal. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsBoxscoreusagev3Tables`, `NbaglStatsBoxscoreusagev3PlayerStatsRow`, `NbaglStatsBoxscoreusagev3TeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_commonallplayers` / `nbaglStatsCommonallplayers`
 
@@ -1652,7 +1652,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `games_played_flag` | character | Y/N flag for whether the player has appeared in a league game. |
 | `otherleague_experience_ch` | character | Code for the player's experience in another league (e.g. G League), as reported by the stats API. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsCommonallplayersRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_commonplayerinfo` / `nbaglStatsCommonplayerinfo`
 
@@ -1714,7 +1714,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `season_id` | character | Unique season identifier. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsCommonplayerinfoTables`, `NbaglStatsCommonplayerinfoCommonPlayerInfoRow`, `NbaglStatsCommonplayerinfoPlayerHeadlineStatsRow`, `NbaglStatsCommonplayerinfoAvailableSeasonsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_commonplayoffseries` / `nbaglStatsCommonplayoffseries`
 
@@ -1726,7 +1726,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `series_id` | character | Playoff series id, the game id stem without the game sequence digit (e.g. '004230010' for the 2023-24 playoffs' first series). |
 | `game_num` | integer | NBA or WNBA Stats value for game number in the commonplayoffseries result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsCommonplayoffseriesRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_commonteamroster` / `nbaglStatsCommonteamroster`
 
@@ -1767,7 +1767,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `coach_type` | character | Text label for the staff member's role on the team's staff (e.g., "Head Coach" or "Trainer"). |
 | `sort_sequence` | integer |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsCommonteamrosterTables`, `NbaglStatsCommonteamrosterCommonTeamRosterRow`, `NbaglStatsCommonteamrosterCoachesRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_commonteamyears` / `nbaglStatsCommonteamyears`
 
@@ -1779,7 +1779,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `max_year` | character | Maximum year queried (echoes `max_year`). |
 | `abbreviation` | character | Short abbreviation. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsCommonteamyearsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_cumestatsteam` / `nbaglStatsCumestatsteam`
 
@@ -1900,7 +1900,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `fta_3_pt` | numeric |  |
 | `ft_pct_3_pt` | numeric |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsCumestatsteamTables`, `NbaglStatsCumestatsteamGameByGameStatsRow`, `NbaglStatsCumestatsteamTotalTeamStatsRow`, `NbaglStatsCumestatsteamGLeagueFreeThrowsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_draftcombinestats` / `nbaglStatsDraftcombinestats`
 
@@ -1954,7 +1954,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `on_move_fifteen` | character | Made-attempted result from the 15-foot shooting-on-the-move station at the combine. |
 | `on_move_college` | character | Made-attempted result from the college three-point shooting-on-the-move station at the combine. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsDraftcombinestatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_fantasywidget` / `nbaglStatsFantasywidget`
 
@@ -1981,7 +1981,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `fta` | numeric | Free throw attempts. |
 | `ft_pct` | numeric | Free throw percentage (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsFantasywidgetRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_franchisehistory` / `nbaglStatsFranchisehistory`
 
@@ -2027,7 +2027,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `conf_titles` | integer | NBA or WNBA Stats value for conf titles in the franchisehistory result set. |
 | `league_titles` | integer | NBA or WNBA Stats value for league titles in the franchisehistory result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsFranchisehistoryTables`, `NbaglStatsFranchisehistoryFranchiseHistoryRow`, `NbaglStatsFranchisehistoryDefunctTeamsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_franchiseleaders` / `nbaglStatsFranchiseleaders`
 
@@ -2050,7 +2050,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `stl_person_id` | integer | Stats API identifier for steals person identifier associated with this NBA or WNBA Stats row. |
 | `stl_player` | character | NBA or WNBA Stats value for steals player in the franchiseleaders result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsFranchiseleadersRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_franchiseleaderswrank` / `nbaglStatsFranchiseleaderswrank`
 
@@ -2104,7 +2104,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `f_rank_blk` | integer | Franchise all-time rank of the player's career blocked shots. |
 | `f_rank_pts` | integer | Franchise all-time rank of the player's career points scored. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsFranchiseleaderswrankRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_franchiseplayers` / `nbaglStatsFranchiseplayers`
 
@@ -2137,7 +2137,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `blk` | numeric | Blocks. |
 | `pts` | numeric | Points scored. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsFranchiseplayersRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_gamerotation` / `nbaglStatsGamerotation`
 
@@ -2177,7 +2177,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pt_diff` | numeric | NBA or WNBA Stats value for pt diff in the gamerotation result set. |
 | `usg_pct` | numeric | Percentage or rate for usage percentage in the requested NBA or WNBA Stats split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsGamerotationTables`, `NbaglStatsGamerotationAwayTeamRow`, `NbaglStatsGamerotationHomeTeamRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_homepagev2` / `nbaglStatsHomepagev2`
 
@@ -2295,7 +2295,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_position` | character | Player's position abbreviation as stats.nba.com lists it (e.g. 'G', 'F-G', 'C'). |
 | `blk` | numeric | Blocks. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsHomepagev2Tables`, `NbaglStatsHomepagev2HomePageStat1Row`, `NbaglStatsHomepagev2HomePageStat2Row`, `NbaglStatsHomepagev2HomePageStat3Row`, `NbaglStatsHomepagev2HomePageStat4Row`, `NbaglStatsHomepagev2HomePageStat5Row`, `NbaglStatsHomepagev2HomePageStat6Row`, `NbaglStatsHomepagev2HomePageStat7Row`, `NbaglStatsHomepagev2HomePageStat8Row` (exported from the package root).
 
 ### Returns — `nbagl_stats_hustlestatsboxscore` / `nbaglStatsHustlestatsboxscore`
 
@@ -2365,7 +2365,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `box_out_player_rebs` | integer | Rebounds the player secured directly off their own box-outs. |
 | `box_outs` | integer | Box-outs executed. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsHustlestatsboxscoreTables`, `NbaglStatsHustlestatsboxscoreHustleStatsAvailableRow`, `NbaglStatsHustlestatsboxscorePlayerStatsRow`, `NbaglStatsHustlestatsboxscoreTeamStatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_infographicfanduelplayer` / `nbaglStatsInfographicfanduelplayer`
 
@@ -2405,7 +2405,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pts` | integer | Points scored. |
 | `plus_minus` | integer | Plus/minus point differential while on court. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsInfographicfanduelplayerRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaderstiles` / `nbaglStatsLeaderstiles`
 
@@ -2459,7 +2459,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_abbreviation` | character | Short team abbreviation (e.g. 'LAS'). |
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaderstilesTables`, `NbaglStatsLeaderstilesLeadersTilesRow`, `NbaglStatsLeaderstilesAllTimeSeasonHighRow`, `NbaglStatsLeaderstilesLastSeasonHighRow`, `NbaglStatsLeaderstilesLowSeasonHighRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashlineups` / `nbaglStatsLeaguedashlineups`
 
@@ -2524,7 +2524,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `plus_minus_rank` | integer | Rank for plus-minus within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `sum_time_played` | integer | Time value for sum time played in the NBA or WNBA Stats result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashlineupsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashplayerbiostats` / `nbaglStatsLeaguedashplayerbiostats`
 
@@ -2554,7 +2554,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ts_pct` | numeric | True shooting percentage (0-1). |
 | `ast_pct` | numeric | Assist percentage. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashplayerbiostatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashplayerclutch` / `nbaglStatsLeaguedashplayerclutch`
 
@@ -2629,7 +2629,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `wnba_fantasy_pts_rank` | integer | League rank of the row's WNBA fantasy points (league scoring formula) for the season and split. |
 | `team_count` | integer | Number of distinct teams aggregated into the split row. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashplayerclutchRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashplayershotlocations` / `nbaglStatsLeaguedashplayershotlocations`
 
@@ -2669,7 +2669,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `40+_ft_fga` | numeric | Field goals attempted from 40 feet and beyond, per the stats API's shot-location distance bands. |
 | `40+_ft_fg_pct` | numeric | Field-goal percentage on attempts from 40 feet and beyond, as a decimal. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashplayershotlocationsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashplayerstats` / `nbaglStatsLeaguedashplayerstats`
 
@@ -2743,7 +2743,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `wnba_fantasy_pts_rank` | integer | Player's league rank for WNBA fantasy points scored (1 = most fantasy points). |
 | `team_count` | integer | Number of teams the player appeared for within the span. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashplayerstatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashteamclutch` / `nbaglStatsLeaguedashteamclutch`
 
@@ -2804,7 +2804,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pts_rank` | integer | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | integer | League rank of the row's plus-minus point differential while on the floor for the season and split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashteamclutchRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashteamshotlocations` / `nbaglStatsLeaguedashteamshotlocations`
 
@@ -2840,7 +2840,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `40+_ft_fga` | numeric | Team field goals attempted from 40 feet and beyond, per the stats API's shot-location distance bands. |
 | `40+_ft_fg_pct` | numeric | Team field-goal percentage on attempts from 40 feet and beyond, as a decimal. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashteamshotlocationsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguedashteamstats` / `nbaglStatsLeaguedashteamstats`
 
@@ -2901,7 +2901,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pts_rank` | integer | Rank for points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `plus_minus_rank` | integer | Rank for plus-minus within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguedashteamstatsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguegamelog` / `nbaglStatsLeaguegamelog`
 
@@ -2937,7 +2937,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `plus_minus` | integer | Plus/minus point differential while on court. |
 | `video_available` | integer | Video available. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguegamelogRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leagueleaders` / `nbaglStatsLeagueleaders`
 
@@ -2969,7 +2969,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pts` | numeric | Points scored. |
 | `eff` | numeric | Eff. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeagueleadersRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguelineupviz` / `nbaglStatsLeaguelineupviz`
 
@@ -3001,7 +3001,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `opp_tov_pct` | numeric | Opponent turnover percentage forced by the lineup. |
 | `sum_tm_min` | numeric | Total team minutes summed across the lineup's stints on the floor. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguelineupvizRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leagueplayerondetails` / `nbaglStatsLeagueplayerondetails`
 
@@ -3067,7 +3067,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pts_rank` | integer | Rank for points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `plus_minus_rank` | integer | Rank for plus-minus within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeagueplayerondetailsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_leaguestandingsv3` / `nbaglStatsLeaguestandingsv3`
 
@@ -3166,7 +3166,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `clinched_post_season` | integer | Flag indicating clinchedpostseason for the requested NBA or WNBA Stats context. |
 | `neutral` | character | Neutral. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsLeaguestandingsv3Row` (exported from the package root).
 
 ### Returns — `nbagl_stats_playbyplayv2` / `nbaglStatsPlaybyplayv2`
 
@@ -3217,7 +3217,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `video_available_flag` | integer | Video available flag. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlaybyplayv2Tables`, `NbaglStatsPlaybyplayv2PlayByPlayRow`, `NbaglStatsPlaybyplayv2AvailableVideoRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playbyplayv3` / `nbaglStatsPlaybyplayv3`
 
@@ -3248,7 +3248,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `shot_value` | integer | Points a field-goal attempt was worth (2 or 3); 0 on free throws and non-shot actions. |
 | `action_id` | integer | Sequential id of the action in the feed's order (1-based); unlike action_number it has no gaps. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlaybyplayv3Row` (exported from the package root).
 
 ### Returns — `nbagl_stats_playercareerstats` / `nbaglStatsPlayercareerstats`
 
@@ -3653,7 +3653,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `stat_order` | integer |  |
 | `date_est` | character |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayercareerstatsTables`, `NbaglStatsPlayercareerstatsSeasonTotalsRegularSeasonRow`, `NbaglStatsPlayercareerstatsCareerTotalsRegularSeasonRow`, `NbaglStatsPlayercareerstatsSeasonTotalsPostSeasonRow`, `NbaglStatsPlayercareerstatsCareerTotalsPostSeasonRow`, `NbaglStatsPlayercareerstatsSeasonTotalsAllStarSeasonRow`, `NbaglStatsPlayercareerstatsCareerTotalsAllStarSeasonRow`, `NbaglStatsPlayercareerstatsSeasonTotalsCollegeSeasonRow`, `NbaglStatsPlayercareerstatsCareerTotalsCollegeSeasonRow`, `NbaglStatsPlayercareerstatsSeasonTotalsShowcaseSeasonRow`, `NbaglStatsPlayercareerstatsCareerTotalsShowcaseSeasonRow`, `NbaglStatsPlayercareerstatsSeasonRankingsRegularSeasonRow`, `NbaglStatsPlayercareerstatsSeasonRankingsPostSeasonRow`, `NbaglStatsPlayercareerstatsSeasonHighsRow`, `NbaglStatsPlayercareerstatsCareerHighsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbyclutch` / `nbaglStatsPlayerdashboardbyclutch`
 
@@ -4407,7 +4407,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | Rank for WNBA fantasy points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the playerdashboardbyclutch result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbyclutchTables`, `NbaglStatsPlayerdashboardbyclutchOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast5Min5PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast3Min5PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast1Min5PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast30Sec3PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast10Sec3PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast5MinPlusMinus5PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast3MinPlusMinus5PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast1MinPlusMinus5PointPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast30Sec3Point2PlayerDashboardRow`, `NbaglStatsPlayerdashboardbyclutchLast10Sec3Point2PlayerDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbygamesplits` / `nbaglStatsPlayerdashboardbygamesplits`
 
@@ -4753,7 +4753,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | Rank for WNBA fantasy points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the playerdashboardbygamesplits result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbygamesplitsTables`, `NbaglStatsPlayerdashboardbygamesplitsOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygamesplitsByHalfPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygamesplitsByPeriodPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygamesplitsByScoreMarginPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygamesplitsByActualMarginPlayerDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbygeneralsplits` / `nbaglStatsPlayerdashboardbygeneralsplits`
 
@@ -5235,7 +5235,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | Rank for WNBA fantasy points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the playerdashboardbygeneralsplits result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbygeneralsplitsTables`, `NbaglStatsPlayerdashboardbygeneralsplitsOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygeneralsplitsLocationPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygeneralsplitsWinsLossesPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygeneralsplitsMonthPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygeneralsplitsPrePostAllStarPlayerDashboardRow`, `NbaglStatsPlayerdashboardbygeneralsplitsStartingPositionRow`, `NbaglStatsPlayerdashboardbygeneralsplitsDaysRestPlayerDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbylastngames` / `nbaglStatsPlayerdashboardbylastngames`
 
@@ -5649,7 +5649,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | Rank for WNBA fantasy points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the playerdashboardbylastngames result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbylastngamesTables`, `NbaglStatsPlayerdashboardbylastngamesOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbylastngamesLast5PlayerDashboardRow`, `NbaglStatsPlayerdashboardbylastngamesLast10PlayerDashboardRow`, `NbaglStatsPlayerdashboardbylastngamesLast15PlayerDashboardRow`, `NbaglStatsPlayerdashboardbylastngamesLast20PlayerDashboardRow`, `NbaglStatsPlayerdashboardbylastngamesGameNumberPlayerDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbyopponent` / `nbaglStatsPlayerdashboardbyopponent`
 
@@ -5927,7 +5927,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | League rank of the row's WNBA fantasy points (league scoring formula) for the season and split. |
 | `team_count` | integer | Number of distinct teams aggregated into the split row. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbyopponentTables`, `NbaglStatsPlayerdashboardbyopponentOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyopponentConferencePlayerDashboardRow`, `NbaglStatsPlayerdashboardbyopponentDivisionPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyopponentOpponentPlayerDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbyshootingsplits` / `nbaglStatsPlayerdashboardbyshootingsplits`
 
@@ -6200,7 +6200,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pct_ast_fgm_rank` | integer | Rank for percentage assists fgm within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `pct_uast_fgm_rank` | integer | Rank for percentage uast fgm within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbyshootingsplitsTables`, `NbaglStatsPlayerdashboardbyshootingsplitsOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyshootingsplitsShot5FTPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyshootingsplitsShot8FTPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyshootingsplitsShotAreaPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyshootingsplitsAssitedShotPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyshootingsplitsShotTypeSummaryPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyshootingsplitsShotTypePlayerDashboardRow`, `NbaglStatsPlayerdashboardbyshootingsplitsAssistedByRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbyteamperformance` / `nbaglStatsPlayerdashboardbyteamperformance`
 
@@ -6484,7 +6484,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | Rank for WNBA fantasy points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the playerdashboardbyteamperformance result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbyteamperformanceTables`, `NbaglStatsPlayerdashboardbyteamperformanceOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyteamperformanceScoreDifferentialPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyteamperformancePointsScoredPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyteamperformancePontsAgainstPlayerDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerdashboardbyyearoveryear` / `nbaglStatsPlayerdashboardbyyearoveryear`
 
@@ -6632,7 +6632,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | Rank for WNBA fantasy points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the playerdashboardbyyearoveryear result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerdashboardbyyearoveryearTables`, `NbaglStatsPlayerdashboardbyyearoveryearOverallPlayerDashboardRow`, `NbaglStatsPlayerdashboardbyyearoveryearByYearPlayerDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerestimatedmetrics` / `nbaglStatsPlayerestimatedmetrics`
 
@@ -6671,7 +6671,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `e_usg_pct_rank` | integer | Rank for e usage percentage within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `e_pace_rank` | integer | Rank for e pace within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerestimatedmetricsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerfantasyprofile` / `nbaglStatsPlayerfantasyprofile`
 
@@ -6863,7 +6863,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `fan_duel_pts` | numeric | Fantasy points under FanDuel's scoring formula. |
 | `nba_fantasy_pts` | numeric | Fantasy points under the NBA's fantasy scoring formula. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerfantasyprofileTables`, `NbaglStatsPlayerfantasyprofileOverallRow`, `NbaglStatsPlayerfantasyprofileLocationRow`, `NbaglStatsPlayerfantasyprofileLastNGamesRow`, `NbaglStatsPlayerfantasyprofileDaysRestModifiedRow`, `NbaglStatsPlayerfantasyprofileOpponentRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerfantasyprofilebargraph` / `nbaglStatsPlayerfantasyprofilebargraph`
 
@@ -6909,7 +6909,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `tov` | numeric | Turnovers. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerfantasyprofilebargraphTables`, `NbaglStatsPlayerfantasyprofilebargraphSeasonAvgRow`, `NbaglStatsPlayerfantasyprofilebargraphLastFiveGamesAvgRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playergamelog` / `nbaglStatsPlayergamelog`
 
@@ -6943,7 +6943,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `plus_minus` | integer | Plus/minus point differential while on court. |
 | `video_available` | integer | Video available. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayergamelogRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playergamelogs` / `nbaglStatsPlayergamelogs`
 
@@ -7020,7 +7020,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `min_sec` | character | Minutes and seconds played, formatted as a game-clock duration string. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the playergamelogs result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayergamelogsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerindex` / `nbaglStatsPlayerindex`
 
@@ -7052,7 +7052,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ast` | numeric | Assists. |
 | `stats_timeframe` | character | Time value for stats timeframe in the NBA or WNBA Stats result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerindexRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playerprofilev2` / `nbaglStatsPlayerprofilev2`
 
@@ -7474,7 +7474,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `vs_team_nickname` | character |  |
 | `vs_team_abbreviation` | character |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayerprofilev2Tables`, `NbaglStatsPlayerprofilev2SeasonTotalsRegularSeasonRow`, `NbaglStatsPlayerprofilev2CareerTotalsRegularSeasonRow`, `NbaglStatsPlayerprofilev2SeasonTotalsPostSeasonRow`, `NbaglStatsPlayerprofilev2CareerTotalsPostSeasonRow`, `NbaglStatsPlayerprofilev2SeasonTotalsAllStarSeasonRow`, `NbaglStatsPlayerprofilev2CareerTotalsAllStarSeasonRow`, `NbaglStatsPlayerprofilev2SeasonTotalsCollegeSeasonRow`, `NbaglStatsPlayerprofilev2CareerTotalsCollegeSeasonRow`, `NbaglStatsPlayerprofilev2SeasonTotalsPreseasonRow`, `NbaglStatsPlayerprofilev2CareerTotalsPreseasonRow`, `NbaglStatsPlayerprofilev2SeasonRankingsRegularSeasonRow`, `NbaglStatsPlayerprofilev2SeasonRankingsPostSeasonRow`, `NbaglStatsPlayerprofilev2SeasonHighsRow`, `NbaglStatsPlayerprofilev2CareerHighsRow`, `NbaglStatsPlayerprofilev2NextGameRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_playervsplayer` / `nbaglStatsPlayervsplayer`
 
@@ -7668,7 +7668,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `country` | character | Venue country. |
 | `last_affiliation` | character |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsPlayervsplayerTables`, `NbaglStatsPlayervsplayerOverallRow`, `NbaglStatsPlayervsplayerOnOffCourtRow`, `NbaglStatsPlayervsplayerShotDistanceOverallRow`, `NbaglStatsPlayervsplayerShotDistanceOnCourtRow`, `NbaglStatsPlayervsplayerShotDistanceOffCourtRow`, `NbaglStatsPlayervsplayerShotAreaOverallRow`, `NbaglStatsPlayervsplayerShotAreaOnCourtRow`, `NbaglStatsPlayervsplayerShotAreaOffCourtRow`, `NbaglStatsPlayervsplayerPlayerInfoRow`, `NbaglStatsPlayervsplayerVsPlayerInfoRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_scheduleleaguev2` / `nbaglStatsScheduleleaguev2`
 
@@ -7727,7 +7727,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `week_name` | character | Name of the schedule week, blank outside the regular season. |
 | `week_number` | integer | Schedule week number, 0 outside the regular season. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsScheduleleaguev2Row` (exported from the package root).
 
 ### Returns — `nbagl_stats_scheduleleaguev2int` / `nbaglStatsScheduleleaguev2int`
 
@@ -7786,7 +7786,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `week_name` | character | Name of the schedule week, blank outside the regular season. |
 | `week_number` | integer | Schedule week number, 0 outside the regular season. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsScheduleleaguev2intRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_scoreboardv3` / `nbaglStatsScoreboardv3`
 
@@ -7873,7 +7873,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `teamleaders_homeleaders_teamtricode` | character | Team tricode of the home team's season statistical leader. |
 | `teamleaders_seasonleadersflag` | integer | Flag indicating the team-leaders block carries season-long leaders rather than in-game leaders. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsScoreboardv3Row` (exported from the package root).
 
 ### Returns — `nbagl_stats_shotchartdetail` / `nbaglStatsShotchartdetail`
 
@@ -7920,7 +7920,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `fgm` | integer | Field goals made. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsShotchartdetailTables`, `NbaglStatsShotchartdetailShotChartDetailRow`, `NbaglStatsShotchartdetailLeagueAveragesRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_shotchartleaguewide` / `nbaglStatsShotchartleaguewide`
 
@@ -7934,7 +7934,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `fgm` | integer | Field goals made. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsShotchartleaguewideRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_shotchartlineupdetail` / `nbaglStatsShotchartlineupdetail`
 
@@ -7983,7 +7983,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `fgm` | integer | Field goals made. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsShotchartlineupdetailTables`, `NbaglStatsShotchartlineupdetailShotChartLineupDetailRow`, `NbaglStatsShotchartlineupdetailShotChartLineupLeagueAverageRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbyclutch` / `nbaglStatsTeamdashboardbyclutch`
 
@@ -8638,7 +8638,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | integer | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | integer | League rank of the row's plus-minus point differential while on the floor for the season and split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbyclutchTables`, `NbaglStatsTeamdashboardbyclutchOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast5Min5PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast3Min5PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast1Min5PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast30Sec3PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast10Sec3PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast5MinPlusMinus5PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast3MinPlusMinus5PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast1MinPlusMinus5PointTeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast30Sec3Point2TeamDashboardRow`, `NbaglStatsTeamdashboardbyclutchLast10Sec3Point2TeamDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbygamesplits` / `nbaglStatsTeamdashboardbygamesplits`
 
@@ -8939,7 +8939,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | integer | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | integer | League rank of the row's plus-minus point differential while on the floor for the season and split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbygamesplitsTables`, `NbaglStatsTeamdashboardbygamesplitsOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbygamesplitsByHalfTeamDashboardRow`, `NbaglStatsTeamdashboardbygamesplitsByPeriodTeamDashboardRow`, `NbaglStatsTeamdashboardbygamesplitsByScoreMarginTeamDashboardRow`, `NbaglStatsTeamdashboardbygamesplitsByActualMarginTeamDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbygeneralsplits` / `nbaglStatsTeamdashboardbygeneralsplits`
 
@@ -9305,7 +9305,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | integer | Rank for points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `plus_minus_rank` | integer | Rank for plus-minus within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbygeneralsplitsTables`, `NbaglStatsTeamdashboardbygeneralsplitsOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbygeneralsplitsLocationTeamDashboardRow`, `NbaglStatsTeamdashboardbygeneralsplitsWinsLossesTeamDashboardRow`, `NbaglStatsTeamdashboardbygeneralsplitsMonthTeamDashboardRow`, `NbaglStatsTeamdashboardbygeneralsplitsPrePostAllStarTeamDashboardRow`, `NbaglStatsTeamdashboardbygeneralsplitsDaysRestTeamDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbylastngames` / `nbaglStatsTeamdashboardbylastngames`
 
@@ -9665,7 +9665,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | integer | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | integer | League rank of the row's plus-minus point differential while on the floor for the season and split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbylastngamesTables`, `NbaglStatsTeamdashboardbylastngamesOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbylastngamesLast5TeamDashboardRow`, `NbaglStatsTeamdashboardbylastngamesLast10TeamDashboardRow`, `NbaglStatsTeamdashboardbylastngamesLast15TeamDashboardRow`, `NbaglStatsTeamdashboardbylastngamesLast20TeamDashboardRow`, `NbaglStatsTeamdashboardbylastngamesGameNumberTeamDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbyopponent` / `nbaglStatsTeamdashboardbyopponent`
 
@@ -9907,7 +9907,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | integer | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | integer | League rank of the row's plus-minus point differential while on the floor for the season and split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbyopponentTables`, `NbaglStatsTeamdashboardbyopponentOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbyopponentConferenceTeamDashboardRow`, `NbaglStatsTeamdashboardbyopponentDivisionTeamDashboardRow`, `NbaglStatsTeamdashboardbyopponentOpponentTeamDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbyshootingsplits` / `nbaglStatsTeamdashboardbyshootingsplits`
 
@@ -10159,7 +10159,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pct_ast_fgm_rank` | integer | Rank for percentage assists fgm within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `pct_uast_fgm_rank` | integer | Rank for percentage uast fgm within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbyshootingsplitsTables`, `NbaglStatsTeamdashboardbyshootingsplitsOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbyshootingsplitsShot5FTTeamDashboardRow`, `NbaglStatsTeamdashboardbyshootingsplitsShot8FTTeamDashboardRow`, `NbaglStatsTeamdashboardbyshootingsplitsShotAreaTeamDashboardRow`, `NbaglStatsTeamdashboardbyshootingsplitsAssitedShotTeamDashboardRow`, `NbaglStatsTeamdashboardbyshootingsplitsShotTypeTeamDashboardRow`, `NbaglStatsTeamdashboardbyshootingsplitsAssistedByRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbyteamperformance` / `nbaglStatsTeamdashboardbyteamperformance`
 
@@ -10407,7 +10407,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | integer | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | integer | League rank of the row's plus-minus point differential while on the floor for the season and split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbyteamperformanceTables`, `NbaglStatsTeamdashboardbyteamperformanceOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbyteamperformanceScoreDifferentialTeamDashboardRow`, `NbaglStatsTeamdashboardbyteamperformancePointsScoredTeamDashboardRow`, `NbaglStatsTeamdashboardbyteamperformancePontsAgainstTeamDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashboardbyyearoveryear` / `nbaglStatsTeamdashboardbyyearoveryear`
 
@@ -10531,7 +10531,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | integer | League rank of the row's points scored for the season and split. |
 | `plus_minus_rank` | integer | League rank of the row's plus-minus point differential while on the floor for the season and split. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashboardbyyearoveryearTables`, `NbaglStatsTeamdashboardbyyearoveryearOverallTeamDashboardRow`, `NbaglStatsTeamdashboardbyyearoveryearByYearTeamDashboardRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdashlineups` / `nbaglStatsTeamdashlineups`
 
@@ -10660,7 +10660,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `plus_minus_rank` | integer | Rank for plus-minus within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `sum_time_played` | integer |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdashlineupsTables`, `NbaglStatsTeamdashlineupsOverallRow`, `NbaglStatsTeamdashlineupsLineupsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamdetails` / `nbaglStatsTeamdetails`
 
@@ -10749,7 +10749,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `yearawarded` | integer |  |
 | `oppositeteam` | character |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamdetailsTables`, `NbaglStatsTeamdetailsTeamBackgroundRow`, `NbaglStatsTeamdetailsTeamHistoryRow`, `NbaglStatsTeamdetailsTeamSocialSitesRow`, `NbaglStatsTeamdetailsTeamAwardsChampionshipsRow`, `NbaglStatsTeamdetailsTeamAwardsConfRow`, `NbaglStatsTeamdetailsTeamAwardsDivRow`, `NbaglStatsTeamdetailsTeamHofRow`, `NbaglStatsTeamdetailsTeamRetiredRow`, `NbaglStatsTeamdetailsTeamAwardsCommCupRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamestimatedmetrics` / `nbaglStatsTeamestimatedmetrics`
 
@@ -10786,7 +10786,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `e_tm_tov_pct_rank` | integer | Rank for e team turnovers percentage within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `e_pace_rank` | integer | Rank for e pace within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamestimatedmetricsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamgamelog` / `nbaglStatsTeamgamelog`
 
@@ -10820,7 +10820,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pf` | integer | Personal fouls. |
 | `pts` | integer | Points scored. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamgamelogRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamgamelogs` / `nbaglStatsTeamgamelogs`
 
@@ -10884,7 +10884,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `plus_minus_rank` | integer | Rank for plus-minus within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `available_flag` | integer | Flag indicating whether the requested NBA or WNBA Stats video or data asset is available. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamgamelogsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teaminfocommon` / `nbaglStatsTeaminfocommon`
 
@@ -10933,7 +10933,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `season_id` | character | Unique season identifier. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeaminfocommonTables`, `NbaglStatsTeaminfocommonTeamInfoCommonRow`, `NbaglStatsTeaminfocommonTeamSeasonRanksRow`, `NbaglStatsTeaminfocommonAvailableSeasonsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamplayerdashboard` / `nbaglStatsTeamplayerdashboard`
 
@@ -11070,7 +11070,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wnba_fantasy_pts_rank` | integer | Rank for WNBA fantasy points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `team_count` | integer | NBA or WNBA Stats value for team count in the teamplayerdashboard result set. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamplayerdashboardTables`, `NbaglStatsTeamplayerdashboardTeamOverallRow`, `NbaglStatsTeamplayerdashboardPlayersSeasonTotalsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamplayeronoffdetails` / `nbaglStatsTeamplayeronoffdetails`
 
@@ -11266,7 +11266,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pts_rank` | character | Rank for points within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 | `plus_minus_rank` | character | Rank for plus-minus within the requested NBA or WNBA Stats leaderboard or split, where 1 is the leader. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamplayeronoffdetailsTables`, `NbaglStatsTeamplayeronoffdetailsOverallTeamPlayerOnOffDetailsRow`, `NbaglStatsTeamplayeronoffdetailsPlayersOnCourtTeamPlayerOnOffDetailsRow`, `NbaglStatsTeamplayeronoffdetailsPlayersOffCourtTeamPlayerOnOffDetailsRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamplayeronoffsummary` / `nbaglStatsTeamplayeronoffsummary`
 
@@ -11370,7 +11370,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `def_rating` | character | Defensive rating (points allowed per 100 possessions). |
 | `net_rating` | character | Net rating (off rating - def rating). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamplayeronoffsummaryTables`, `NbaglStatsTeamplayeronoffsummaryOverallTeamPlayerOnOffSummaryRow`, `NbaglStatsTeamplayeronoffsummaryPlayersOnCourtTeamPlayerOnOffSummaryRow`, `NbaglStatsTeamplayeronoffsummaryPlayersOffCourtTeamPlayerOnOffSummaryRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamvsplayer` / `nbaglStatsTeamvsplayer`
 
@@ -11660,7 +11660,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `fga` | character | Field goal attempts. |
 | `fg_pct` | character | Field goal percentage (0-1). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamvsplayerTables`, `NbaglStatsTeamvsplayerOverallRow`, `NbaglStatsTeamvsplayerVsPlayerOverallRow`, `NbaglStatsTeamvsplayerOnOffCourtRow`, `NbaglStatsTeamvsplayerShotDistanceOverallRow`, `NbaglStatsTeamvsplayerShotDistanceOnCourtRow`, `NbaglStatsTeamvsplayerShotDistanceOffCourtRow`, `NbaglStatsTeamvsplayerShotAreaOverallRow`, `NbaglStatsTeamvsplayerShotAreaOnCourtRow`, `NbaglStatsTeamvsplayerShotAreaOffCourtRow` (exported from the package root).
 
 ### Returns — `nbagl_stats_teamyearbyyearstats` / `nbaglStatsTeamyearbyyearstats`
 
@@ -11701,6 +11701,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pts` | numeric | Points scored. |
 | `pts_rank` | integer | League rank of the team's points scored for the season. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaglStatsTeamyearbyyearstatsRow` (exported from the package root).
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/nbagl_stats.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/flat-vendored)._

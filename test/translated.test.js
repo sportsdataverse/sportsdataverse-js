@@ -21,7 +21,17 @@ import { captureWarnings } from './helpers/warnings.mjs';
 
 const DIR = new URL('./fixtures/py/translated/', import.meta.url);
 const TOKEN = /\/identity\/v3\/token/; // api.nfl.com's: nflAuth fetches it here, the runtime in Python
-const records = (family) => JSON.parse(gunzipSync(readFileSync(new URL(`${family}.json.gz`, DIR))));
+/** The records of a family. A competition family writes a long body its records share once, under `kept`. */
+function records(family) {
+  const data = JSON.parse(gunzipSync(readFileSync(new URL(`${family}.json.gz`, DIR))));
+  if (Array.isArray(data)) return data;
+  const whole = (v) => (Number.isInteger(v?.__at__) ? data.kept[v.__at__] : v);
+  for (const r of data.records) {
+    for (const o of [r, ...r.altered.map((a) => a.out)]) if ('raw' in o) o.raw = whole(o.raw);
+    for (const x of r.log) x.res.body = whole(x.res.body);
+  }
+  return data.records;
+}
 const families = Object.keys(PY_FAMILIES).filter((f) => !process.env.SDV_TRANSLATED || process.env.SDV_TRANSLATED.split(',').includes(f));
 
 const decoded = (s) => {
@@ -56,7 +66,7 @@ function standIn(answers) {
     const { res } = mine[Math.min(turn, mine.length - 1)];
     if (res.status === -1) throw new Error('dead');
     const data = Buffer.from(res.body, 'latin1');
-    return { status: res.status, headers: res.ctype ? { 'content-type': res.ctype } : {}, url: r.url, data: data.buffer.slice(data.byteOffset, data.byteOffset + data.length) };
+    return { status: res.status, headers: { ...(res.ctype && { 'content-type': res.ctype }), ...(res.location && { location: res.location }) }, url: r.url, data: data.buffer.slice(data.byteOffset, data.byteOffset + data.length) };
   };
   return { transport, sent };
 }

@@ -57268,6 +57268,1410 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "returnsSchema": "native/genius/widget_games"
   },
   {
+    "short": "wbbl_competitions",
+    "publicName": "wbbl_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/WBBL/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "wbbl_schedule",
+    "publicName": "wbbl_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/WBBL/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "wbbl_team_box",
+    "publicName": "wbbl_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "wbbl_player_box",
+    "publicName": "wbbl_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "wbbl_pbp",
+    "publicName": "wbbl_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "wbbl_shots",
+    "publicName": "wbbl_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "slb_competitions",
+    "publicName": "slb_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/SLB/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "slb_schedule",
+    "publicName": "slb_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/SLB/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "slb_team_box",
+    "publicName": "slb_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "slb_player_box",
+    "publicName": "slb_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "slb_pbp",
+    "publicName": "slb_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "slb_shots",
+    "publicName": "slb_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "bal_competitions",
+    "publicName": "bal_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/BAL/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "bal_schedule",
+    "publicName": "bal_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/BAL/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "bal_team_box",
+    "publicName": "bal_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "bal_player_box",
+    "publicName": "bal_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "bal_pbp",
+    "publicName": "bal_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "bal_shots",
+    "publicName": "bal_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "nznbl_competitions",
+    "publicName": "nznbl_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/NZNBL/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "nznbl_schedule",
+    "publicName": "nznbl_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/NZNBL/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "nznbl_team_box",
+    "publicName": "nznbl_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "nznbl_player_box",
+    "publicName": "nznbl_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "nznbl_pbp",
+    "publicName": "nznbl_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "nznbl_shots",
+    "publicName": "nznbl_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "esake_competitions",
+    "publicName": "esake_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/ESAKE/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "esake_schedule",
+    "publicName": "esake_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/ESAKE/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "esake_team_box",
+    "publicName": "esake_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "esake_player_box",
+    "publicName": "esake_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "esake_pbp",
+    "publicName": "esake_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "esake_shots",
+    "publicName": "esake_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "lfb_competitions",
+    "publicName": "lfb_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/FFBB/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "lfb_schedule",
+    "publicName": "lfb_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/FFBB/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "lfb_team_box",
+    "publicName": "lfb_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "lfb_player_box",
+    "publicName": "lfb_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "lfb_pbp",
+    "publicName": "lfb_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "lfb_shots",
+    "publicName": "lfb_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "lnbm_competitions",
+    "publicName": "lnbm_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/FRB/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "lnbm_schedule",
+    "publicName": "lnbm_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/FRB/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "lnbm_team_box",
+    "publicName": "lnbm_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "lnbm_player_box",
+    "publicName": "lnbm_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "lnbm_pbp",
+    "publicName": "lnbm_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "lnbm_shots",
+    "publicName": "lnbm_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "lub_competitions",
+    "publicName": "lub_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/FUBB/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "lub_schedule",
+    "publicName": "lub_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/FUBB/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "lub_team_box",
+    "publicName": "lub_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "lub_player_box",
+    "publicName": "lub_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "lub_pbp",
+    "publicName": "lub_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "lub_shots",
+    "publicName": "lub_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "mpbl_competitions",
+    "publicName": "mpbl_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/MPBL/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "mpbl_schedule",
+    "publicName": "mpbl_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/MPBL/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "mpbl_team_box",
+    "publicName": "mpbl_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "mpbl_player_box",
+    "publicName": "mpbl_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "mpbl_pbp",
+    "publicName": "mpbl_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "mpbl_shots",
+    "publicName": "mpbl_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "ibl_competitions",
+    "publicName": "ibl_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/IBL/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "ibl_schedule",
+    "publicName": "ibl_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/IBL/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "ibl_team_box",
+    "publicName": "ibl_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "ibl_player_box",
+    "publicName": "ibl_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "ibl_pbp",
+    "publicName": "ibl_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "ibl_shots",
+    "publicName": "ibl_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "sbl_herr_competitions",
+    "publicName": "sbl_herr_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/SBF/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "sbl_herr_schedule",
+    "publicName": "sbl_herr_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/SBF/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "sbl_herr_team_box",
+    "publicName": "sbl_herr_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "sbl_herr_player_box",
+    "publicName": "sbl_herr_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "sbl_herr_pbp",
+    "publicName": "sbl_herr_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "sbl_herr_shots",
+    "publicName": "sbl_herr_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "sbl_dam_competitions",
+    "publicName": "sbl_dam_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/SBF/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "sbl_dam_schedule",
+    "publicName": "sbl_dam_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/SBF/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "sbl_dam_team_box",
+    "publicName": "sbl_dam_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "sbl_dam_player_box",
+    "publicName": "sbl_dam_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "sbl_dam_pbp",
+    "publicName": "sbl_dam_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "sbl_dam_shots",
+    "publicName": "sbl_dam_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
+    "short": "urvalsdeild_competitions",
+    "publicName": "urvalsdeild_competitions",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/KKI/en/schedule",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_genius_competitions",
+    "returnsSchema": "native/genius/competitions"
+  },
+  {
+    "short": "urvalsdeild_schedule",
+    "publicName": "urvalsdeild_schedule",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://hosted.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/KKI/en/competition/{comp_id}/schedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp_id",
+        "queryKey": "comp_id"
+      },
+      {
+        "name": "round_number",
+        "queryKey": "round_number",
+        "default": -1
+      }
+    ],
+    "parser": "parse_genius_schedule",
+    "returnsSchema": "native/genius/schedule"
+  },
+  {
+    "short": "urvalsdeild_team_box",
+    "publicName": "urvalsdeild_team_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_team_box",
+    "returnsSchema": "native/genius/team_box"
+  },
+  {
+    "short": "urvalsdeild_player_box",
+    "publicName": "urvalsdeild_player_box",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_player_box",
+    "returnsSchema": "native/genius/player_box"
+  },
+  {
+    "short": "urvalsdeild_pbp",
+    "publicName": "urvalsdeild_pbp",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_pbp",
+    "returnsSchema": "native/genius/pbp"
+  },
+  {
+    "short": "urvalsdeild_shots",
+    "publicName": "urvalsdeild_shots",
+    "flat": true,
+    "api": "genius_comps",
+    "host": "https://fibalivestats.dcd.shared.geniussports.com",
+    "scope": "universal",
+    "path": "/data/{match_id}/data.json",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_genius_shots",
+    "returnsSchema": "native/genius/shots"
+  },
+  {
     "short": "fixtures",
     "flat": true,
     "api": "atrium",
@@ -57983,6 +59387,986 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "returnsSchema": "native/atrium/competition_team_stats"
   },
   {
+    "short": "lnb_seasons",
+    "publicName": "lnb_seasons",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_seasons",
+    "returnsSchema": "native/atrium/seasons"
+  },
+  {
+    "short": "lnb_schedule",
+    "publicName": "lnb_schedule",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_fixtures",
+    "returnsSchema": "native/atrium/fixtures"
+  },
+  {
+    "short": "lnb_standings",
+    "publicName": "lnb_standings",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_standings",
+    "returnsSchema": "native/atrium/standings"
+  },
+  {
+    "short": "lnb_teams",
+    "publicName": "lnb_teams",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/entities",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_teams",
+    "returnsSchema": "native/atrium/teams"
+  },
+  {
+    "short": "lnb_player_box",
+    "publicName": "lnb_player_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_box_score",
+    "returnsSchema": "native/atrium/box_score"
+  },
+  {
+    "short": "lnb_team_box",
+    "publicName": "lnb_team_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_team_box_score",
+    "returnsSchema": "native/atrium/team_box_score"
+  },
+  {
+    "short": "lnb_pbp",
+    "publicName": "lnb_pbp",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_pbp",
+    "returnsSchema": "native/atrium/pbp"
+  },
+  {
+    "short": "lnb_shots",
+    "publicName": "lnb_shots",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/12/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_shots",
+    "returnsSchema": "native/atrium/shots"
+  },
+  {
+    "short": "lnbp_seasons",
+    "publicName": "lnbp_seasons",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_seasons",
+    "returnsSchema": "native/atrium/seasons"
+  },
+  {
+    "short": "lnbp_schedule",
+    "publicName": "lnbp_schedule",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_fixtures",
+    "returnsSchema": "native/atrium/fixtures"
+  },
+  {
+    "short": "lnbp_standings",
+    "publicName": "lnbp_standings",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_standings",
+    "returnsSchema": "native/atrium/standings"
+  },
+  {
+    "short": "lnbp_teams",
+    "publicName": "lnbp_teams",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/entities",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_teams",
+    "returnsSchema": "native/atrium/teams"
+  },
+  {
+    "short": "lnbp_player_box",
+    "publicName": "lnbp_player_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_box_score",
+    "returnsSchema": "native/atrium/box_score"
+  },
+  {
+    "short": "lnbp_team_box",
+    "publicName": "lnbp_team_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_team_box_score",
+    "returnsSchema": "native/atrium/team_box_score"
+  },
+  {
+    "short": "lnbp_pbp",
+    "publicName": "lnbp_pbp",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_pbp",
+    "returnsSchema": "native/atrium/pbp"
+  },
+  {
+    "short": "lnbp_shots",
+    "publicName": "lnbp_shots",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/14/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_shots",
+    "returnsSchema": "native/atrium/shots"
+  },
+  {
+    "short": "nbl1_seasons",
+    "publicName": "nbl1_seasons",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_seasons",
+    "returnsSchema": "native/atrium/seasons"
+  },
+  {
+    "short": "nbl1_schedule",
+    "publicName": "nbl1_schedule",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_fixtures",
+    "returnsSchema": "native/atrium/fixtures"
+  },
+  {
+    "short": "nbl1_standings",
+    "publicName": "nbl1_standings",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_standings",
+    "returnsSchema": "native/atrium/standings"
+  },
+  {
+    "short": "nbl1_teams",
+    "publicName": "nbl1_teams",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/entities",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_teams",
+    "returnsSchema": "native/atrium/teams"
+  },
+  {
+    "short": "nbl1_player_box",
+    "publicName": "nbl1_player_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_box_score",
+    "returnsSchema": "native/atrium/box_score"
+  },
+  {
+    "short": "nbl1_team_box",
+    "publicName": "nbl1_team_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_team_box_score",
+    "returnsSchema": "native/atrium/team_box_score"
+  },
+  {
+    "short": "nbl1_pbp",
+    "publicName": "nbl1_pbp",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_pbp",
+    "returnsSchema": "native/atrium/pbp"
+  },
+  {
+    "short": "nbl1_shots",
+    "publicName": "nbl1_shots",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/3/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_shots",
+    "returnsSchema": "native/atrium/shots"
+  },
+  {
+    "short": "lmb_seasons",
+    "publicName": "lmb_seasons",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_seasons",
+    "returnsSchema": "native/atrium/seasons"
+  },
+  {
+    "short": "lmb_schedule",
+    "publicName": "lmb_schedule",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_fixtures",
+    "returnsSchema": "native/atrium/fixtures"
+  },
+  {
+    "short": "lmb_standings",
+    "publicName": "lmb_standings",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_standings",
+    "returnsSchema": "native/atrium/standings"
+  },
+  {
+    "short": "lmb_teams",
+    "publicName": "lmb_teams",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/entities",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_teams",
+    "returnsSchema": "native/atrium/teams"
+  },
+  {
+    "short": "lmb_player_box",
+    "publicName": "lmb_player_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_box_score",
+    "returnsSchema": "native/atrium/box_score"
+  },
+  {
+    "short": "lmb_team_box",
+    "publicName": "lmb_team_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_team_box_score",
+    "returnsSchema": "native/atrium/team_box_score"
+  },
+  {
+    "short": "lmb_pbp",
+    "publicName": "lmb_pbp",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_pbp",
+    "returnsSchema": "native/atrium/pbp"
+  },
+  {
+    "short": "lmb_shots",
+    "publicName": "lmb_shots",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/13/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_shots",
+    "returnsSchema": "native/atrium/shots"
+  },
+  {
+    "short": "lpb_seasons",
+    "publicName": "lpb_seasons",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_seasons",
+    "returnsSchema": "native/atrium/seasons"
+  },
+  {
+    "short": "lpb_schedule",
+    "publicName": "lpb_schedule",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/fixtures",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_fixtures",
+    "returnsSchema": "native/atrium/fixtures"
+  },
+  {
+    "short": "lpb_standings",
+    "publicName": "lpb_standings",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/standings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_standings",
+    "returnsSchema": "native/atrium/standings"
+  },
+  {
+    "short": "lpb_teams",
+    "publicName": "lpb_teams",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/entities",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "season_id",
+        "queryKey": "season_id"
+      },
+      {
+        "name": "competition_id",
+        "queryKey": "competition_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_teams",
+    "returnsSchema": "native/atrium/teams"
+  },
+  {
+    "short": "lpb_player_box",
+    "publicName": "lpb_player_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_box_score",
+    "returnsSchema": "native/atrium/box_score"
+  },
+  {
+    "short": "lpb_team_box",
+    "publicName": "lpb_team_box",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_team_box_score",
+    "returnsSchema": "native/atrium/team_box_score"
+  },
+  {
+    "short": "lpb_pbp",
+    "publicName": "lpb_pbp",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_pbp",
+    "returnsSchema": "native/atrium/pbp"
+  },
+  {
+    "short": "lpb_shots",
+    "publicName": "lpb_shots",
+    "flat": true,
+    "api": "atrium_comps",
+    "host": "https://embed-api.eui.connect.sportradar.com/v1/embed",
+    "scope": "universal",
+    "path": "/22/fixture_detail",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fixture_id",
+        "queryKey": "fixture_id"
+      },
+      {
+        "name": "locale",
+        "queryKey": "locale"
+      }
+    ],
+    "parser": "parse_atrium_shots",
+    "returnsSchema": "native/atrium/shots"
+  },
+  {
     "short": "awards",
     "flat": true,
     "api": "fiba_gdap",
@@ -58694,6 +61078,3270 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "queryParams": [
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_wc_editions",
+    "publicName": "fiba_wc_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_wc_schedule",
+    "publicName": "fiba_wc_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_wc_standings",
+    "publicName": "fiba_wc_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_wc_teams",
+    "publicName": "fiba_wc_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_wc_player_box",
+    "publicName": "fiba_wc_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_wc_team_box",
+    "publicName": "fiba_wc_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_wc_pbp",
+    "publicName": "fiba_wc_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_wc_shots",
+    "publicName": "fiba_wc_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_wwc_editions",
+    "publicName": "fiba_wwc_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_wwc_schedule",
+    "publicName": "fiba_wwc_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_wwc_standings",
+    "publicName": "fiba_wwc_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_wwc_teams",
+    "publicName": "fiba_wwc_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_wwc_player_box",
+    "publicName": "fiba_wwc_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_wwc_team_box",
+    "publicName": "fiba_wwc_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_wwc_pbp",
+    "publicName": "fiba_wwc_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_wwc_shots",
+    "publicName": "fiba_wwc_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_oly_editions",
+    "publicName": "fiba_oly_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_oly_schedule",
+    "publicName": "fiba_oly_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_oly_standings",
+    "publicName": "fiba_oly_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_oly_teams",
+    "publicName": "fiba_oly_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_oly_player_box",
+    "publicName": "fiba_oly_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_oly_team_box",
+    "publicName": "fiba_oly_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_oly_pbp",
+    "publicName": "fiba_oly_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_oly_shots",
+    "publicName": "fiba_oly_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_woly_editions",
+    "publicName": "fiba_woly_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_woly_schedule",
+    "publicName": "fiba_woly_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_woly_standings",
+    "publicName": "fiba_woly_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_woly_teams",
+    "publicName": "fiba_woly_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_woly_player_box",
+    "publicName": "fiba_woly_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_woly_team_box",
+    "publicName": "fiba_woly_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_woly_pbp",
+    "publicName": "fiba_woly_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_woly_shots",
+    "publicName": "fiba_woly_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_bcl_editions",
+    "publicName": "fiba_bcl_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_bcl_schedule",
+    "publicName": "fiba_bcl_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_bcl_standings",
+    "publicName": "fiba_bcl_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_bcl_teams",
+    "publicName": "fiba_bcl_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_bcl_player_box",
+    "publicName": "fiba_bcl_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_bcl_team_box",
+    "publicName": "fiba_bcl_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_bcl_pbp",
+    "publicName": "fiba_bcl_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_bcl_shots",
+    "publicName": "fiba_bcl_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_elw_editions",
+    "publicName": "fiba_elw_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_elw_schedule",
+    "publicName": "fiba_elw_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_elw_standings",
+    "publicName": "fiba_elw_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_elw_teams",
+    "publicName": "fiba_elw_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_elw_player_box",
+    "publicName": "fiba_elw_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_elw_team_box",
+    "publicName": "fiba_elw_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_elw_pbp",
+    "publicName": "fiba_elw_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_elw_shots",
+    "publicName": "fiba_elw_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_afrobasket_editions",
+    "publicName": "fiba_afrobasket_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_afrobasket_schedule",
+    "publicName": "fiba_afrobasket_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_afrobasket_standings",
+    "publicName": "fiba_afrobasket_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_afrobasket_teams",
+    "publicName": "fiba_afrobasket_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_afrobasket_player_box",
+    "publicName": "fiba_afrobasket_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_afrobasket_team_box",
+    "publicName": "fiba_afrobasket_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_afrobasket_pbp",
+    "publicName": "fiba_afrobasket_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_afrobasket_shots",
+    "publicName": "fiba_afrobasket_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_weurobasket_editions",
+    "publicName": "fiba_weurobasket_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_weurobasket_schedule",
+    "publicName": "fiba_weurobasket_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_weurobasket_standings",
+    "publicName": "fiba_weurobasket_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_weurobasket_teams",
+    "publicName": "fiba_weurobasket_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_weurobasket_player_box",
+    "publicName": "fiba_weurobasket_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_weurobasket_team_box",
+    "publicName": "fiba_weurobasket_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_weurobasket_pbp",
+    "publicName": "fiba_weurobasket_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_weurobasket_shots",
+    "publicName": "fiba_weurobasket_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_eurobasket_editions",
+    "publicName": "fiba_eurobasket_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_eurobasket_schedule",
+    "publicName": "fiba_eurobasket_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_eurobasket_standings",
+    "publicName": "fiba_eurobasket_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_eurobasket_teams",
+    "publicName": "fiba_eurobasket_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_eurobasket_player_box",
+    "publicName": "fiba_eurobasket_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_eurobasket_team_box",
+    "publicName": "fiba_eurobasket_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_eurobasket_pbp",
+    "publicName": "fiba_eurobasket_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_eurobasket_shots",
+    "publicName": "fiba_eurobasket_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_americup_editions",
+    "publicName": "fiba_americup_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_americup_schedule",
+    "publicName": "fiba_americup_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_americup_standings",
+    "publicName": "fiba_americup_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_americup_teams",
+    "publicName": "fiba_americup_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_americup_player_box",
+    "publicName": "fiba_americup_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_americup_team_box",
+    "publicName": "fiba_americup_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_americup_pbp",
+    "publicName": "fiba_americup_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_americup_shots",
+    "publicName": "fiba_americup_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_asiacup_editions",
+    "publicName": "fiba_asiacup_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_asiacup_schedule",
+    "publicName": "fiba_asiacup_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_asiacup_standings",
+    "publicName": "fiba_asiacup_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_asiacup_teams",
+    "publicName": "fiba_asiacup_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_asiacup_player_box",
+    "publicName": "fiba_asiacup_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_asiacup_team_box",
+    "publicName": "fiba_asiacup_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_asiacup_pbp",
+    "publicName": "fiba_asiacup_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_asiacup_shots",
+    "publicName": "fiba_asiacup_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_icup_editions",
+    "publicName": "fiba_icup_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_icup_schedule",
+    "publicName": "fiba_icup_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_icup_standings",
+    "publicName": "fiba_icup_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_icup_teams",
+    "publicName": "fiba_icup_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_icup_player_box",
+    "publicName": "fiba_icup_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_icup_team_box",
+    "publicName": "fiba_icup_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_icup_pbp",
+    "publicName": "fiba_icup_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_icup_shots",
+    "publicName": "fiba_icup_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_bcla_editions",
+    "publicName": "fiba_bcla_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_bcla_schedule",
+    "publicName": "fiba_bcla_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_bcla_standings",
+    "publicName": "fiba_bcla_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_bcla_teams",
+    "publicName": "fiba_bcla_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_bcla_player_box",
+    "publicName": "fiba_bcla_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_bcla_team_box",
+    "publicName": "fiba_bcla_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_bcla_pbp",
+    "publicName": "fiba_bcla_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_bcla_shots",
+    "publicName": "fiba_bcla_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_ecw_editions",
+    "publicName": "fiba_ecw_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_ecw_schedule",
+    "publicName": "fiba_ecw_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_ecw_standings",
+    "publicName": "fiba_ecw_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_ecw_teams",
+    "publicName": "fiba_ecw_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_ecw_player_box",
+    "publicName": "fiba_ecw_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_ecw_team_box",
+    "publicName": "fiba_ecw_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_ecw_pbp",
+    "publicName": "fiba_ecw_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_ecw_shots",
+    "publicName": "fiba_ecw_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_wamericup_editions",
+    "publicName": "fiba_wamericup_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_wamericup_schedule",
+    "publicName": "fiba_wamericup_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_wamericup_standings",
+    "publicName": "fiba_wamericup_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_wamericup_teams",
+    "publicName": "fiba_wamericup_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_wamericup_player_box",
+    "publicName": "fiba_wamericup_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_wamericup_team_box",
+    "publicName": "fiba_wamericup_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_wamericup_pbp",
+    "publicName": "fiba_wamericup_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_wamericup_shots",
+    "publicName": "fiba_wamericup_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_wasiacup_editions",
+    "publicName": "fiba_wasiacup_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_wasiacup_schedule",
+    "publicName": "fiba_wasiacup_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_wasiacup_standings",
+    "publicName": "fiba_wasiacup_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_wasiacup_teams",
+    "publicName": "fiba_wasiacup_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_wasiacup_player_box",
+    "publicName": "fiba_wasiacup_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_wasiacup_team_box",
+    "publicName": "fiba_wasiacup_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_wasiacup_pbp",
+    "publicName": "fiba_wasiacup_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_wasiacup_shots",
+    "publicName": "fiba_wasiacup_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_shots",
+    "returnsSchema": "native/fiba_gamepage/shots"
+  },
+  {
+    "short": "fiba_wafrobasket_editions",
+    "publicName": "fiba_wafrobasket_editions",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionsbyseasonsandcompetitionmarketingname",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "to_season",
+        "queryKey": "to_season"
+      }
+    ],
+    "parser": "parse_fiba_gdap_editions",
+    "returnsSchema": "native/fiba_gdap/editions"
+  },
+  {
+    "short": "fiba_wafrobasket_schedule",
+    "publicName": "fiba_wafrobasket_schedule",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapgamesbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_schedule",
+    "returnsSchema": "native/fiba_gdap/schedule"
+  },
+  {
+    "short": "fiba_wafrobasket_standings",
+    "publicName": "fiba_wafrobasket_standings",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionfinalstandingbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_final_standings",
+    "returnsSchema": "native/fiba_gdap/final_standings"
+  },
+  {
+    "short": "fiba_wafrobasket_teams",
+    "publicName": "fiba_wafrobasket_teams",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://digital-api.fiba.basketball/hapi",
+    "scope": "universal",
+    "path": "/getgdapcompetitionteamsbycompetitionid",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gdap_teams",
+    "returnsSchema": "native/fiba_gdap/teams"
+  },
+  {
+    "short": "fiba_wafrobasket_player_box",
+    "publicName": "fiba_wafrobasket_player_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_players",
+    "returnsSchema": "native/fiba_gamepage/box_players"
+  },
+  {
+    "short": "fiba_wafrobasket_team_box",
+    "publicName": "fiba_wafrobasket_team_box",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_box_teams",
+    "returnsSchema": "native/fiba_gamepage/box_teams"
+  },
+  {
+    "short": "fiba_wafrobasket_pbp",
+    "publicName": "fiba_wafrobasket_pbp",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
+      {
+        "name": "comp",
+        "queryKey": "comp"
+      }
+    ],
+    "parser": "parse_fiba_gamepage_pbp",
+    "returnsSchema": "native/fiba_gamepage/pbp"
+  },
+  {
+    "short": "fiba_wafrobasket_shots",
+    "publicName": "fiba_wafrobasket_shots",
+    "flat": true,
+    "api": "fiba_comps",
+    "host": "https://www.fiba.basketball",
+    "scope": "universal",
+    "path": "/en/games/{game_id}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      },
       {
         "name": "comp",
         "queryKey": "comp"

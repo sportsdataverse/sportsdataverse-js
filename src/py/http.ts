@@ -54,8 +54,13 @@ export class Response {
     const type = String(this.headers.get('content-type', ''));
     this.encoding = /charset=["']?([\w-]+)/i.exec(type)?.[1] ?? (/^text\//i.test(type) ? 'ISO-8859-1' : /json/i.test(type) ? 'utf-8' : null);
   }
+  #text?: [encoding: string, text: string];
   get text(): string {
     const e = this.encoding ?? 'utf-8';
+    if (this.#text?.[0] !== e) this.#text = [e, this.#decode(e)];
+    return this.#text[1];
+  }
+  #decode(e: string): string {
     if (/^iso-8859-1$/i.test(e)) return latin1(this.content);
     try {
       return new TextDecoder(e, { ignoreBOM: true }).decode(this.content);
@@ -77,6 +82,7 @@ export class Response {
   }
 }
 const latin1 = (b: Uint8Array): string => {
+  if (typeof Buffer !== 'undefined') return Buffer.from(b.buffer, b.byteOffset, b.byteLength).toString('latin1');
   let s = '';
   for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
   return s;
