@@ -53,8 +53,8 @@ export function translate(p: string, flags: number): { source: string; flags: st
         const at = c === 'b' ? `(?:(?<=${w})(?!${w})|(?<!${w})(?=${w}))` : `(?:(?<=${w})(?=${w})|(?<!${w})(?!${w}))`;
         return at;
       }
-      if (c === 'A') return '(?<![^])';
-      if (c === 'Z') return '(?![^])';
+      if (c === 'A') return '(?<![\\s\\S])';
+      if (c === 'Z') return '(?![\\s\\S])';
       if (/[1-9]/.test(c)) {
         let d = c;
         while (/\d/.test(p[i] ?? '')) d += p[i++];
@@ -119,13 +119,14 @@ export function translate(p: string, flags: number): { source: string; flags: st
         i += head[0].length;
       }
     } else if (c === '^') {
-      out += flags & 8 ? '(?<![^\\n])' : '(?<![^])';
+      out += flags & 8 ? '(?<![^\\n])' : '(?<![\\s\\S])';
       i++;
     } else if (c === '$') {
-      out += flags & 8 ? '(?![^\\n])' : '(?=\\n?(?![^]))';
+      out += flags & 8 ? '(?![^\\n])' : '(?=\\n?(?![\\s\\S]))';
       i++;
     } else if (c === '.') {
-      out += flags & 16 ? '[^]' : '[^\\n]';
+      // not `[^]`: with the `v` flag Node 20 fails to match `[^]*`
+      out += flags & 16 ? '[\\s\\S]' : '[^\\n]';
       i++;
     } else if (c === '{') {
       const q = /^\{\d*,?\d*\}/.exec(p.slice(i));
@@ -265,7 +266,7 @@ export class Pattern {
     return this.run(this.atStart, s, pos);
   }
   fullmatch(s: unknown, pos?: unknown): Match | null {
-    this.entire ??= new RegExp(`(?:${this.source})(?![^])`, `${this.jsFlags}y`);
+    this.entire ??= new RegExp(`(?:${this.source})(?![\\s\\S])`, `${this.jsFlags}y`);
     return this.run(this.entire, s, pos);
   }
   *finditer(s: unknown): Generator<Match> {

@@ -269,7 +269,7 @@ def patterns():
     p = re.compile(r"a(b)?", re.I)
     return [
         m.span(), m.span(1), m.span("w"), m.start(), m.end(2), m.pos, m.lastindex, m.groupdict(), m.groups(), m.group(0, 1), m["w"], p == re.compile(r"a(b)?", re.I), {p: 1}[p], p.pattern, re.search(r"z", "a"), re.fullmatch(r"a+", "aaa").group(),
-        p.findall("abA"), re.split(r"[,;]\s*", "a, b;c"), re.sub(r"(\w)(\d)", r"\2\1", "a1 b2"), re.sub("a", lambda x: x.group().upper(), "banana", count=2), re.escape("a.b*"), [x.start() for x in re.finditer("a", "banana")], re.match(r"(a)|b", "b").lastindex,
+        p.findall("abA"), re.split(r"[,;]\s*", "a, b;c"), re.sub(r"(\w)(\d)", r"\2\1", "a1 b2"), re.sub("a", lambda x: x.group().upper(), "banana", count=2), re.escape("a.b*"), [x.start() for x in re.finditer("a", "banana")], re.match(r"(a)|b", "b").lastindex, re.search(r"<a>(.*?)</a>", "x<a>1\n2</a>", re.S).group(1), re.search(r"a.*b$", "a\nb\n", re.S).group(), re.sub(r"\Aa|b\Z", "-", "ab"),
     ]
 
 

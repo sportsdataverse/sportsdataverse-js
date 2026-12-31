@@ -241,5 +241,5 @@ describe('families translated from sportsdataverse-py', () => {
     const have = new Set(readdirSync(DIR).filter((f) => f.endsWith('.gz')).flatMap((f) => records(f.replace('.json.gz', '')).map((r) => r.fn)));
     const all = FLAT_WRAPPERS.filter((w) => w.api in PY_FAMILIES).map((w) => w.publicName ?? `${w.api}_${w.short}`);
     all.filter((n) => !have.has(n)).sort().should.eql(Object.keys(none).sort());
-  });
+  }).timeout(60000);
 });

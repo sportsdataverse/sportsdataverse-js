@@ -226,7 +226,7 @@ export function patterns() {
     p = $.re.compile("a(b)?", $.re.I);
     return [$.m(m, "span"), $.m(m, "span", 1), $.m(m, "span", "w"), $.m(m, "start"), $.m(m, "end", 2), $.attr(m, "pos"), $.attr(m, "lastindex"), $.m(m, "groupdict"), $.m(m, "groups"), $.m(m, "group", 0, 1), $.get(m, "w"), $.eq(p, $.re.compile("a(b)?", $.re.I)), $.get($.dict_([p, 1]), p), $.attr(p, "pattern"), $.re.search("z", "a"), $.m($.re.fullmatch("a+", "aaa"), "group"), $.m(p, "findall", "abA"), $.re.split("[,;]\\s*", "a, b;c"), $.re.sub("(\\w)(\\d)", "\\2\\1", "a1 b2"), $.re.sub("a", $.fn("x", (x) => ($.m($.m(x, "group"), "upper"))), "banana", $.kw({ count: 2 })), $.re.escape("a.b*"), (() => { const $r = []; for (const x of $.iter($.re.finditer("a", "banana"))) {
             $r.push($.m(x, "start"));
-        } return $r; })(), $.attr($.re.match("(a)|b", "b"), "lastindex")];
+        } return $r; })(), $.attr($.re.match("(a)|b", "b"), "lastindex"), $.m($.re.search("<a>(.*?)</a>", "x<a>1\n2</a>", $.re.S), "group", 1), $.m($.re.search("a.*b$", "a\nb\n", $.re.S), "group"), $.re.sub("\\Aa|b\\Z", "-", "ab")];
 }
 export function emoji() {
     let s, out, m, e;
