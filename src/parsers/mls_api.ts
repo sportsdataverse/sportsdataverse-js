@@ -68,6 +68,9 @@ export function parse_mls_standings(raw: any, section?: string): Row[] {
   return pickSection("parse_mls_standings", parse_mls_standings_tables(raw), section);
 }
 
+// The lists of people in a team block: never a column of `teams`, except `official_staff`, documented there when null.
+const PERSON_LISTS = new Set(["players", "trainer_staff"]);
+
 const MATCH_TABLES = [
   "match_information",
   "environment",
@@ -91,7 +94,9 @@ export function parse_mls_match_tables(raw: any): MatchTables {
     if (!isPlainObject(block)) continue;
     const scalars: Record<string, any> = {};
     for (const [k, v] of Object.entries(block)) {
-      if (!Array.isArray(v) && !isPlainObject(v)) scalars[k] = v;
+      if (Array.isArray(v) || isPlainObject(v) || PERSON_LISTS.has(k)) continue;
+      if (k === "official_staff" && v !== null) continue;
+      scalars[k] = v;
     }
     teams.push({ side, ...scalars });
     const keys = { side, team_id: scalars.team_id, team_name: scalars.team_name };

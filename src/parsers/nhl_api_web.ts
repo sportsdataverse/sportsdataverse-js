@@ -43,7 +43,7 @@ function isRowObject(v: any): boolean {
  * `sortOrder` and typed via `typeCode` / `typeDescKey`.
  */
 export function parse_nhl_web_pbp(raw: any): ParserRow[] {
-  return normalizeRecords((raw ?? {})?.plays ?? []);
+  return normalizeRecords(raw?.plays ?? []);
 }
 
 /**
@@ -157,7 +157,7 @@ export function parse_nhl_web_schedule(raw: any): ParserRow[] {
  * `{currentDate, games: [...], gameWeek: [...]}` — the `games` array flattened.
  */
 export function parse_nhl_web_score(raw: any): ParserRow[] {
-  return normalizeRecords((raw ?? {})?.games ?? []);
+  return normalizeRecords(raw?.games ?? []);
 }
 
 /**
@@ -186,12 +186,12 @@ export function parse_nhl_web_club_schedule(raw: any): ParserRow[] {
 
 /** Parse `nhl_api_web_standings()` into one row per team. */
 export function parse_nhl_web_standings(raw: any): ParserRow[] {
-  return normalizeRecords((raw ?? {})?.standings ?? []);
+  return normalizeRecords(raw?.standings ?? []);
 }
 
 /** Parse `nhl_api_web_standings_season()` into one row per season. */
 export function parse_nhl_web_standings_season(raw: any): ParserRow[] {
-  return normalizeRecords((raw ?? {})?.seasons ?? []);
+  return normalizeRecords(raw?.seasons ?? []);
 }
 
 // ---------------------------------------------------------------------------
@@ -244,7 +244,7 @@ export function parse_nhl_web_player_landing(raw: any): ParserRow[] {
  * `payload.gameLog` (~76 games/season for a regular skater).
  */
 export function parse_nhl_web_player_game_log(raw: any): ParserRow[] {
-  return normalizeRecords((raw ?? {})?.gameLog ?? []);
+  return normalizeRecords(raw?.gameLog ?? []);
 }
 
 // ---------------------------------------------------------------------------
@@ -275,7 +275,7 @@ export function parse_nhl_web_leaders(raw: any): ParserRow[] {
 
 /** Parse `nhl_api_web_draft_picks()` (and `_now` variants) into one row per pick. */
 export function parse_nhl_web_draft_picks(raw: any): ParserRow[] {
-  return normalizeRecords((raw ?? {})?.picks ?? []);
+  return normalizeRecords(raw?.picks ?? []);
 }
 
 /**

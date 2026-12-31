@@ -321,7 +321,7 @@ export function parse_pff_v2_table(raw: any, section?: string): Row[] {
   const table = fixedSection("parse_pff_v2_table", section);
   const body = isPlainObject(raw) ? raw : {};
   // A column that is not an object, or has no text key, is a table this parser does not know.
-  const declared = objectRows(body[V2_TABLES[table] ?? `${table}Columns`]);
+  const declared = objectRows(body[V2_TABLES[table]]);
   if (!declared?.every((c) => typeof c.key === "string" && c.key)) return [];
   const schema = new Map<string, string>();
   for (const c of declared) {

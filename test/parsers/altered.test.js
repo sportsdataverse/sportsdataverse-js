@@ -36,6 +36,7 @@ function alter(raw, edits = []) {
     else if (op === 'delete') Array.isArray(node) ? node.splice(last, 1) : delete node[last];
     else if (op === 'wrap') node[last] = { [args.key]: node[last] };
     else if (op === 'keep') node[last] = Object.fromEntries(args.keys.map((k) => [k, node[last][k]]));
+    else if (op === 'take') root[0] = node[last];
     else if (op === 'slice') node[last] = node[last].slice(args.from ?? 0, args.to);
     else throw new Error(`unknown operation: ${op}`);
   }
@@ -50,7 +51,8 @@ const oracle = existsSync(new URL(oracleFile, FIX)) ? JSON.parse(text(oracleFile
 function compare(out, py, name) {
   if (Array.isArray(py.columns) && 'n_rows' in py) {
     out.should.be.an.Array();
-    if (py.n_rows === 0) out.should.eql([], `${name}: sdv-py returns no rows`);
+    // a frame without a column holds nothing, whatever its height (sdv-py `_documented_empty` reads it as empty)
+    if (py.n_rows === 0 || !py.columns.length) out.should.eql([], `${name}: sdv-py returns no rows`);
     else assertFrame(out, py, name, name);
     return;
   }

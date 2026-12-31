@@ -53,6 +53,8 @@ def alter(body, edits):
             node[last] = {args["key"]: node[last]}
         elif op == "keep":
             node[last] = {k: node[last][k] for k in args["keys"]}
+        elif op == "take":
+            root[0] = node[last]
         elif op == "slice":
             node[last] = node[last][args.get("from", 0) : args.get("to")]
         else:

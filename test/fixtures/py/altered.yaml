@@ -11,6 +11,7 @@
 # An edit is one operation; `at` is the path from the body, `[]` the body itself:
 #   set {at, value} | insert {at, value} (before that list position) | delete {at}
 #   wrap {at, key} (x -> {key: x}) | keep {at, keys} | slice {at, from, to}
+#   take {at} (that part becomes the body)
 #   replace [old, new] (a text body, first occurrence)
 
 - module: nhl.nhl_edge_parsers
@@ -405,3 +406,71 @@
     - name: stages that are all empty give no rows
       capture: py/nwsl_api/stages.json
       edits: [{ set: { at: [stages], value: [{}, {}] } }]
+
+# A list the answer does not hold, or holds as something else, is no rows.
+- module: nhl.nhl_api_web_parsers
+  cases:
+    - { parser: parse_nhl_web_score, name: no list of games, capture: py/nhl_api_web/score_2024_06_24.json, edits: [{ delete: { at: [games] } }] }
+    - { parser: parse_nhl_web_standings, name: no list of standings, capture: py/nhl_api_web/standings_now.json.gz, edits: [{ delete: { at: [standings] } }] }
+    - { parser: parse_nhl_web_standings_season, name: no list of seasons, capture: py/nhl_api_web/standings_season.json.gz, edits: [{ delete: { at: [seasons] } }] }
+    - { parser: parse_nhl_web_player_game_log, name: no list of games, capture: py/nhl_api_web/player_mcdavid_gamelog.json.gz, edits: [{ delete: { at: [gameLog] } }] }
+    - { parser: parse_nhl_web_draft_picks, name: no list of picks, capture: py/nhl_api_web/draft_picks_now.json, edits: [{ delete: { at: [picks] } }] }
+
+- module: nhl.nhl_edge_parsers
+  cases:
+    - { parser: parse_edge_sog_details, name: a list instead of the answer, capture: py/nhl_edge/skater_detail.json, edits: [{ take: { at: [sogDetails] } }] }
+    - { parser: parse_edge_payload, name: no list at all leaves the single detail row, capture: py/nhl_edge/skater_detail.json, edits: [{ keep: { at: [], keys: [player] } }] }
+    - { parser: parse_edge_payload, name: an unfamiliar list wins over the seasons, capture: py/nhl_edge/skater_detail.json, edits: [{ keep: { at: [], keys: [seasonsWithEdgeStats, sogSummary] } }, { wrap: { at: [sogSummary], key: x } }, { set: { at: [unfamiliar], value: [{ shots: 3 }] } }] }
+    - { parser: parse_edge_payload, name: a table of empty rows is no rows, capture: py/nhl_edge/skater_detail.json, edits: [{ keep: { at: [], keys: [sogSummary] } }, { set: { at: [sogSummary], value: [{}, {}] } }] }
+
+- module: soccer.mls.mls_api_parsers
+  parser: parse_mls_match
+  js_parser: parse_mls_match_tables
+  cases:
+    - name: null people, staff, referees and last matches are no rows
+      capture: mls_api/statsapi_match_single.json
+      edits:
+        - { set: { at: [home, players], value: null } }
+        - { set: { at: [home, trainer_staff], value: null } }
+        - { set: { at: [away, official_staff], value: none } }
+        - { set: { at: [referees], value: null } }
+        - { set: { at: [last_matches], value: null } }
+    - name: a list holding a row that is not an object is no rows
+      capture: mls_api/statsapi_match_single.json
+      edits:
+        - { insert: { at: [home, players, 1], value: text } }
+        - { insert: { at: [home, trainer_staff, 0], value: text } }
+        - { insert: { at: [referees, 1], value: text } }
+        - { insert: { at: [last_matches, 0], value: text } }
+
+- module: soccer.nwsl.nwsl_api_parsers
+  parser: parse_nwsl_lineups
+  js_parser: parse_nwsl_lineups_tables
+  cases:
+    - name: null players and staff are no rows
+      capture: nwsl_api/sdp_match_lineups.json
+      edits: [{ set: { at: [home, benched], value: null } }, { set: { at: [home, staff], value: null } }]
+    - name: a list holding a row that is not an object is no rows
+      capture: nwsl_api/sdp_match_lineups.json
+      edits: [{ insert: { at: [home, fielded, 1], value: text } }, { insert: { at: [home, staff, 0], value: text } }]
+
+- module: nfl.nfl_api_parsers
+  parser: parse_nfl_weeks_by_date
+  cases:
+    - name: a list of weeks is one row each
+      capture: py/nfl_api/weeks.json
+      edits: [{ take: { at: [weeks] } }]
+
+- module: nfl.pff_parsers
+  cases:
+    - name: a player's own envelope is no report
+      parser: parse_pff_report
+      capture: pff_api/player_offense_pass_blocking.json
+    - name: no rows beside the columns
+      parser: parse_pff_v2_table
+      capture: pff_api/team_rushing_direction.json
+      edits: [{ delete: { at: [rows] } }]
+    - name: a row that is not an object is no table
+      parser: parse_pff_v2_table
+      capture: pff_api/team_rushing_direction.json
+      edits: [{ insert: { at: [rows, 1], value: text } }]

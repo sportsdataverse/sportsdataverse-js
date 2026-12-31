@@ -1044,7 +1044,7 @@ function isRowObject(v) {
   return isPlainObject4(v) && Object.keys(v).length > 0 && !isErrorEnvelope(v);
 }
 function parse_nhl_web_pbp(raw) {
-  return normalizeRecords((raw ?? {})?.plays ?? []);
+  return normalizeRecords(raw?.plays ?? []);
 }
 function parse_nhl_web_boxscore(raw) {
   if (!isPlainObject4(raw)) return [];
@@ -1104,7 +1104,7 @@ function parse_nhl_web_schedule(raw) {
   return normalizeRecords(rows);
 }
 function parse_nhl_web_score(raw) {
-  return normalizeRecords((raw ?? {})?.games ?? []);
+  return normalizeRecords(raw?.games ?? []);
 }
 function parse_nhl_web_club_schedule(raw) {
   if (!isPlainObject4(raw)) return [];
@@ -1118,10 +1118,10 @@ function parse_nhl_web_club_schedule(raw) {
   return normalizeRecords(rows);
 }
 function parse_nhl_web_standings(raw) {
-  return normalizeRecords((raw ?? {})?.standings ?? []);
+  return normalizeRecords(raw?.standings ?? []);
 }
 function parse_nhl_web_standings_season(raw) {
-  return normalizeRecords((raw ?? {})?.seasons ?? []);
+  return normalizeRecords(raw?.seasons ?? []);
 }
 function parse_nhl_web_club_stats_tables(raw) {
   const p = isPlainObject4(raw) ? raw : {};
@@ -1145,7 +1145,7 @@ function parse_nhl_web_player_landing(raw) {
   return normalizeRecords([raw]);
 }
 function parse_nhl_web_player_game_log(raw) {
-  return normalizeRecords((raw ?? {})?.gameLog ?? []);
+  return normalizeRecords(raw?.gameLog ?? []);
 }
 function parse_nhl_web_leaders(raw) {
   if (!isPlainObject4(raw)) return [];
@@ -1160,7 +1160,7 @@ function parse_nhl_web_leaders(raw) {
   return normalizeRecords(rows);
 }
 function parse_nhl_web_draft_picks(raw) {
-  return normalizeRecords((raw ?? {})?.picks ?? []);
+  return normalizeRecords(raw?.picks ?? []);
 }
 function parse_nhl_web_player_spotlight(raw) {
   if (!Array.isArray(raw)) return [];
@@ -3365,7 +3365,7 @@ function inferredKind(values) {
 function parse_pff_v2_table(raw, section) {
   const table = fixedSection("parse_pff_v2_table", section);
   const body = isPlainObject(raw) ? raw : {};
-  const declared = objectRows(body[V2_TABLES[table] ?? `${table}Columns`]);
+  const declared = objectRows(body[V2_TABLES[table]]);
   if (!declared?.every((c) => typeof c.key === "string" && c.key)) return [];
   const schema = /* @__PURE__ */ new Map();
   for (const c of declared) {
@@ -3556,6 +3556,7 @@ function parse_mls_standings_tables(raw) {
 function parse_mls_standings(raw, section) {
   return pickSection("parse_mls_standings", parse_mls_standings_tables(raw), section);
 }
+var PERSON_LISTS = /* @__PURE__ */ new Set(["players", "trainer_staff"]);
 var MATCH_TABLES = [
   "match_information",
   "environment",
@@ -3575,7 +3576,9 @@ function parse_mls_match_tables(raw) {
     if (!isPlainObject2(block)) continue;
     const scalars = {};
     for (const [k, v] of Object.entries(block)) {
-      if (!Array.isArray(v) && !isPlainObject2(v)) scalars[k] = v;
+      if (Array.isArray(v) || isPlainObject2(v) || PERSON_LISTS.has(k)) continue;
+      if (k === "official_staff" && v !== null) continue;
+      scalars[k] = v;
     }
     teams.push({ side, ...scalars });
     const keys = { side, team_id: scalars.team_id, team_name: scalars.team_name };
@@ -3888,7 +3891,7 @@ function parse_nwsl_stats(raw) {
     return r;
   });
 }
-var PERSON_LISTS = /* @__PURE__ */ new Set(["fielded", "benched", "staff"]);
+var PERSON_LISTS2 = /* @__PURE__ */ new Set(["fielded", "benched", "staff"]);
 function parse_nwsl_lineups_tables(raw) {
   const body = isPlainObject2(raw) ? raw : {};
   const matchId = body.matchId;
@@ -3900,7 +3903,7 @@ function parse_nwsl_lineups_tables(raw) {
     if (!isPlainObject2(block)) continue;
     const scalars = {};
     for (const [k, v] of Object.entries(block)) {
-      if (!Array.isArray(v) && !isPlainObject2(v) && !PERSON_LISTS.has(k)) scalars[k] = v;
+      if (!Array.isArray(v) && !isPlainObject2(v) && !PERSON_LISTS2.has(k)) scalars[k] = v;
     }
     const context = { matchId, side };
     teams.push(withParentFields(context, scalars));

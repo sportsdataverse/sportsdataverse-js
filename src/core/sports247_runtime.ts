@@ -130,7 +130,7 @@ const GUEST_ROUTES = new Set([
   "positions",
 ]);
 const needsGuestSession = (url: string): boolean =>
-  GUEST_ROUTES.has(url.split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() ?? "");
+  GUEST_ROUTES.has(url.split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop()!);
 
 let tokens = tokenAuth({ mint: mintWithCooldown });
 let warnedMintFailure = false;
@@ -180,11 +180,10 @@ export function sports247ClearTokenCache(): void {
  * inside an HTTP 200 body stays a `NoDataError`, without the body's own words.
  */
 function withoutReply(err: unknown, url: string): unknown {
-  if (!(err instanceof SdvError)) return err;
-  const { url: at, status } = err as AssetFetchError | NoDataError;
-  if (at !== url) return err;
+  const { url: at, status, cause } = err as SdvError & { url?: string; status?: number };
+  if (at !== url) return err; // an error without a URL included
   if (status === undefined) {
-    return err.cause === undefined ? err : new AssetFetchError("sports247: 247Sports request failed during transport", { url });
+    return cause === undefined ? err : new AssetFetchError("sports247: 247Sports request failed during transport", { url });
   }
   const what = `sports247: 247Sports returned an invalid response (HTTP ${status})`;
   if (err instanceof InvalidParameterError) return new InvalidParameterError(what, { url, status });
